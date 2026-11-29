@@ -749,7 +749,7 @@ def clear_media(media_dir=None, *, verbose=True) -> bool
 | Constraint | Value | Notes |
 | --- | --- | --- |
 | Output resolution | **fixed 1920×1080** | other sizes forced; prints `[rtm] forcing 1920x1080: ...` (`SUPPORTED_WIDTH`/`SUPPORTED_HEIGHT`) |
-| Frame aspect | **follows `config.frame_width` × `config.frame_height`** | a non-16:9 frame is contain-fit into the surface (`screen_scale` = `min(w/fw, h/fh)`, bars outside the frame rect) and `FrameServer.save_frame`/`save_frame_async`/`export_frames` crop stills to the frame's aspect; the MovingCamera frame mobject is re-shaped to the declared aspect after `setup()` (CE's `ScreenRectangle` hard-locks 16:9). Videos stay 1920×1080 |
+| Frame aspect | **follows `config.frame_width` × `config.frame_height`** | a non-16:9 frame is contain-fit into the surface (`screen_scale` = `min(w/fw, h/fh)`, bars outside the frame rect); `FrameServer.save_frame`/`save_frame_async`/`export_frames` crop stills to the frame's aspect and `fast_record_scene`/workers crop videos via an auto filter in `fast_pipe_ffmpeg_args` (16:10 → 1728×1080 `yuvj420p`, full range kept); the MovingCamera frame mobject is re-shaped to the declared aspect after `setup()` (CE's `ScreenRectangle` hard-locks 16:9). Live `record_scene` keeps 1920×1080 |
 | Frame rate | **fixed 60 fps** | `SUPPORTED_FPS = 60`; other values print `[rtm] forcing 60 fps: ...` |
 | Window | each Scene creates its own `MLWindow` | no global window; `win.scene = self` is a required binding |
 | Teardown | must call `win.close()` | without it nothing is flushed and the run may not exit |
