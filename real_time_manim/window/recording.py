@@ -107,7 +107,26 @@ def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
     the output size.  The live recorder passes a ``scale=1920:1080`` prefix
     (a visible macOS window is Retina-backed, so its framebuffer is larger than
     RTM's one output format); the range fix is still appended after it.
+
+    A non-16:9 ``config.frame_*`` frame crops the pipe to the frame's pixel
+    rect first (``camera_state.frame_pixel_rect``, config-only and
+    zoom-invariant; ``None`` for the 16:9 default), so the recorded video FITS
+    the declared frame -- a 16:10 config gives a 1728x1080 mp4 -- instead of
+    carrying bars.  The crop is skipped when the caller already resizes (the
+    live record's ``scale=`` prefix keeps its fixed 1920x1080 output
+    contract); crop dims are floored to even for yuv420p chroma (the stills
+    crop keeps the exact rect).
     """
+    try:
+        from real_time_manim.camera_state import frame_pixel_rect
+        rect = frame_pixel_rect(width, height)
+    except Exception:                              # pragma: no cover - defensive
+        rect = None
+    if rect is not None and (video_filter is None or "scale=" not in video_filter):
+        x0, y0, x1, y1 = rect
+        crop = "crop=%d:%d:%d:%d" % ((x1 - x0) - ((x1 - x0) % 2),
+                                     (y1 - y0) - ((y1 - y0) % 2), x0, y0)
+        video_filter = crop if video_filter is None else crop + "," + video_filter
     if video_filter is None:
         video_filter = "scale=out_range=pc"
     else:
