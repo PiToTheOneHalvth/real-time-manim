@@ -117,6 +117,19 @@ class FrameServer:
         """``(w, h)`` of the swapchain -- what a raw pipe must be told."""
         return self._readback_extent()
 
+    def _frame_rect(self):
+        """Pixel rect of the manim frame in the swapchain, or ``None`` = full.
+
+        ``config.frame_width`` x ``config.frame_height`` may declare a frame
+        whose aspect is not the swapchain's fixed 16:9; ``screen_scale`` maps
+        it contain-fit, so the frame sits as a centred sub-rect with bars
+        around it.  ``save_frame`` crops to this rect, so a final picture
+        follows the frame setting's aspect.  Zoom-invariant, config-only; the
+        16:9 default returns ``None`` and changes nothing.
+        """
+        from real_time_manim.camera_state import frame_pixel_rect
+        return frame_pixel_rect(*self._readback_extent())
+
     def grab_pixels(self, t):
         """Render ``t`` and return this window's pixels in `readback_format`.
 
@@ -217,8 +230,16 @@ class FrameServer:
         return self._read_pixels()
 
     def save_frame(self, t, path, quality=6):
-        """Render ``t``, read it back, encode PNG and write it (synchronous)."""
+        """Render ``t``, read it back, encode PNG and write it (synchronous).
+
+        A non-16:9 ``config.frame_*`` frame is cropped to its own aspect (see
+        ``_frame_rect``): the picture follows the frame setting, while the
+        default 16:9 frame fills the surface and is unchanged.
+        """
         pixels, w, h, rb = self.grab(t)
+        rect = self._frame_rect()
+        if rect is not None:
+            pixels, w, h, rb = _crop_bgr(pixels, w, h, rb, rect)
         _write_png(path, pixels, w, h, rb, quality)
         return path
 
@@ -226,9 +247,13 @@ class FrameServer:
         """Render ``t`` on the main thread; encode+write on a worker thread.
 
         The main thread never blocks on the disk, so saving many frames does not
-        stall rendering.  Call ``flush()`` to wait for completion.
+        stall rendering.  Call ``flush()`` to wait for completion.  Crops to
+        the manim frame's aspect like :meth:`save_frame`.
         """
         pixels, w, h, rb = self.grab(t)
+        rect = self._frame_rect()
+        if rect is not None:
+            pixels, w, h, rb = _crop_bgr(pixels, w, h, rb, rect)
         self._slots.acquire()                    # backpressure: cap pending writes
         fut = self._pool.submit(_write_png, path, pixels, w, h, rb, quality)
         self._futures.append(fut)
@@ -272,6 +297,16 @@ def _write_png(path, pixels, w, h, row_bytes, quality):
     img = Image.frombytes("RGB", (w, h), pixels, "raw", "BGR", row_bytes, 1)
     img.save(path, format="PNG", compress_level=quality)
     return path
+
+
+def _crop_bgr(pixels, w, h, row_bytes, rect):
+    """Crop a raw BGR buffer to ``rect``; returns ``(pixels, w, h, row_bytes)``."""
+    x0, y0, x1, y1 = rect
+    if (x0, y0, x1, y1) == (0, 0, w, h):
+        return pixels, w, h, row_bytes
+    import numpy as np
+    buf = np.frombuffer(pixels, dtype=np.uint8).reshape(h, row_bytes)
+    return (buf[y0:y1, x0 * 3:x1 * 3].tobytes(), x1 - x0, y1 - y0, (x1 - x0) * 3)
 
 
 # windows created during the most recent FrameServer build

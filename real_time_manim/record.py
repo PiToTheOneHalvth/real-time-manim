@@ -85,6 +85,13 @@ def scene_lifecycle(scene) -> None:
     from real_time_manim import audio_track
     audio_track.install_add_sound_hook(scene)
     scene.setup()
+    # A non-16:9 config.frame_* frame: CE's ScreenRectangle locks the moving
+    # camera frame to 16:9 and the frame_width assignment shrinks it, so the
+    # declared aspect never materialises.  Repair it BEFORE construct() runs --
+    # after construct, the user's own frame.set_height zoom would be
+    # indistinguishable from the distortion.
+    from real_time_manim.camera_state import sync_frame_aspect
+    sync_frame_aspect(getattr(scene, "camera", None))
     try:
         scene.construct()
     finally:

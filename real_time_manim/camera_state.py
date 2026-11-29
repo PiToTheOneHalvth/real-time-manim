@@ -74,18 +74,103 @@ def screen_scale(w, h, frame_height=None):
     At an exact 16:9 size the two formulas coincide (``1920/(128/9) == 1080/8 ==
     135``), so this never moved the 1920x1080 renders.
 
+    The base scale is the **contain fit**: ``min(w/frame_width, h/frame_height)``,
+    not the bare width anchor.  When the declared frame is not 16:9 (a
+    ``config.frame_*`` override), the frame must fit INSIDE the fixed 16:9
+    surface whole -- the old width anchor let the frame's taller side run off
+    the surface (a 16:10 frame clipped top and bottom).  Bars land outside the
+    frame rect, which is exactly what ``FrameServer.save_frame`` crops away
+    (see ``frame_pixel_rect``).  At 16:9 both terms are 135, so every default
+    render is bit-identical.
+
     ``frame_height`` is how many manim units are currently visible; ``None``
     means the default full frame.  A zoomed viewport therefore scales up by
-    ``config.frame_height / frame_height``, matching manim's MovingCamera.
+    ``config.frame_height / frame_height``, matching manim's MovingCamera --
+    and since a zoom shrinks the frame by the same factor it multiplies the
+    scale by, the frame's PIXEL rect is zoom-invariant (``frame_pixel_rect``).
     """
     fw, fh = _frame_size()
     if fw > 0.0:
         s = float(w) / fw
+        if fh > 0.0:
+            fit = float(h) / fh
+            if fit < s:
+                s = fit
         if frame_height is not None and fh > 0.0:
             s *= fh / float(frame_height)
         return s
     # manim unavailable: keep the pre-existing pixel-aspect derivation.
     return float(h) / (float(frame_height) if frame_height else DEFAULT_FRAME_HEIGHT)
+
+
+def frame_pixel_rect(w, h):
+    """The manim frame's pixel rect inside a ``w``x``h`` surface, or ``None``.
+
+    The swapchain is fixed 1920x1080 while ``config.frame_width`` x
+    ``config.frame_height`` may declare any aspect.  ``screen_scale`` maps the
+    frame contain-fit into the surface, so the frame itself occupies the
+    centred ``round(fw * s)`` x ``round(fh * s)`` rect and bars sit outside it.
+    ``None`` means the frame fills the surface (the 16:9 default) and nothing
+    needs cropping.  Zoom-invariant: a zoomed camera multiplies the scale and
+    shrinks the frame by the same factor.
+    """
+    fw, fh = _frame_size()
+    if not (fw > 0.0 and fh > 0.0):
+        return None
+    s = screen_scale(w, h)
+    pw = int(round(fw * s))
+    ph = int(round(fh * s))
+    if pw >= w and ph >= h:
+        return None
+    x0 = max(0, (w - pw) // 2)
+    y0 = max(0, (h - ph) // 2)
+    return (x0, y0, min(x0 + pw, w), min(y0 + ph, h))
+
+
+def sync_frame_aspect(camera):
+    """Re-shape a moving-camera frame to a non-16:9 ``config.frame_*`` frame.
+
+    Bundled CE 0.21 builds the MovingCamera frame as
+    ``ScreenRectangle(height=config.frame_height)`` -- a rectangle HARD-LOCKED
+    to 16:9 (mobject/frame.py defaults ``aspect_ratio`` to 16/9 and
+    MovingCamera never overrides it) -- and ``Camera.__init__`` then assigns
+    ``self.frame_width = config.frame_width``, which the moving-camera property
+    setter turns into a uniform ``stretch_to_fit_width``.  A 16:10 config
+    (12.8 x 8.0) therefore ends up with a 12.8 x 7.2 (still 16:9) frame: the
+    declared height never materialises and the world renders 11 % too large
+    (measured: a unit square at 167 px instead of 150, and everything outside
+    the centre pushed off-screen).  Restore the declared shape once, right
+    after ``setup()`` and before ``construct()`` runs -- a later sync would
+    misread the user's own ``frame.set_height`` zoom as the CE distortion.
+
+    Only a frame still in its born 16:9 state is repaired; a frame the user
+    deliberately re-shaped keeps its own aspect.  Idempotent.
+    """
+    try:
+        frame = getattr(camera, "frame", None)
+    except Exception:                              # pragma: no cover - defensive
+        return
+    if frame is None:
+        return
+    fw, fh = _frame_size()
+    if not (fw > 0.0 and fh > 0.0):
+        return
+    try:
+        current = float(frame.width) / float(frame.height)
+    except Exception:                              # pragma: no cover - defensive
+        return
+    target = fw / fh
+    if abs(current - target) < 1e-9:
+        return                                      # already the right shape
+    if abs(current - 16.0 / 9.0) > 1e-9:
+        return                                      # user gave the frame its own shape
+    try:
+        frame.stretch_to_fit_height(fh)             # undo the width-stretch shrink
+        setter = getattr(type(frame), "aspect_ratio", None)
+        if setter is not None:
+            setattr(frame, "aspect_ratio", target)  # stretch the width to fw
+    except Exception:                               # pragma: no cover - defensive
+        pass
 
 
 class Viewport:

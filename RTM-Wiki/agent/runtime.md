@@ -466,7 +466,7 @@ def __init__(self, scene_cls, width=1920, height=1080, max_workers=4, max_pendin
 | `render_frame(self, t, readback=False)` | none; draw frame at `t` (~10 ms, O(1)). `readback=True` copies before present |
 | `show_frame(self, t)` | none; `set_visible(True)` then `render_frame(t)` |
 | `grab(self, t)` | `(bytes, w, h, row_bytes)`; render with readback + read pixels |
-| `save_frame(self, t, path, quality=6)` | `path`; render → read → PNG (synchronous) |
+| `save_frame(self, t, path, quality=6)` | `path`; render → read → PNG (synchronous). Crops to the manim frame's aspect when `config.frame_*` is not 16:9 (see `_frame_rect` / `camera_state.frame_pixel_rect`); the 16:9 default is the full surface, unchanged |
 | `save_frame_async(self, t, path, quality=6)` | `Future`; render on main thread, encode/write on pool |
 | `export_frames(self, out_dir, times, async_=True)` | `list[str]`; writes `f_{i:05d}_t{t:.3f}.png` |
 | `frame_times(self, fps=60)` | `list[float]`; evaluation time of every frame (from `Timeline.frame_times`) |
@@ -749,6 +749,7 @@ def clear_media(media_dir=None, *, verbose=True) -> bool
 | Constraint | Value | Notes |
 | --- | --- | --- |
 | Output resolution | **fixed 1920×1080** | other sizes forced; prints `[rtm] forcing 1920x1080: ...` (`SUPPORTED_WIDTH`/`SUPPORTED_HEIGHT`) |
+| Frame aspect | **follows `config.frame_width` × `config.frame_height`** | a non-16:9 frame is contain-fit into the surface (`screen_scale` = `min(w/fw, h/fh)`, bars outside the frame rect) and `FrameServer.save_frame`/`save_frame_async`/`export_frames` crop stills to the frame's aspect; the MovingCamera frame mobject is re-shaped to the declared aspect after `setup()` (CE's `ScreenRectangle` hard-locks 16:9). Videos stay 1920×1080 |
 | Frame rate | **fixed 60 fps** | `SUPPORTED_FPS = 60`; other values print `[rtm] forcing 60 fps: ...` |
 | Window | each Scene creates its own `MLWindow` | no global window; `win.scene = self` is a required binding |
 | Teardown | must call `win.close()` | without it nothing is flushed and the run may not exit |
