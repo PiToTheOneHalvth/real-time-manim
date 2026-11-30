@@ -1,0 +1,37 @@
+# Dependabot configuration for real-time-manim.
+#
+# Scoped to github-actions only.
+#
+# Runtime dependencies live in pyproject.toml and are pinned with upper bounds
+# (`moderngl<6`, `manimpango<1`, ...) rather than a lockfile, so scheduled
+# version-bump PRs against them would fight the bounds RTM is tested against.
+# CVE-driven updates for those are enabled separately through the repository
+# setting Settings -> Code security -> Dependabot security updates: those fire
+# only when a published advisory affects an installed version, and they open one
+# PR per advisory instead of one per week.
+#
+# github-actions is the exception: every `uses:` in this repository is pinned to
+# a full commit SHA (see .github/workflows), so the pins have to be refreshed
+# when upstream actions publish a patch -- usually themselves security fixes.
+# Dependabot opens a PR with the new SHA and release notes; we review and merge
+# it like any other PR.
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(actions)"
+      include: "scope"
+    groups:
+      actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
