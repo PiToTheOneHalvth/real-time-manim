@@ -1,6 +1,6 @@
-# RTM-Wiki (영문 매뉴얼)
+# RTM-Wiki (한국어 매뉴얼)
 
-Real-Time-Manim (RTM)에 대한 영문 매뉴얼 스냅샷: **123페이지**, 9개 챕터, **351**개의 예제 클립.
+Real-Time-Manim (RTM)의 한국어 매뉴얼 스냅샷: **123페이지**, 9개 챕터, **351**개의 예제 클립.
 
 모든 API는 각각의 섹션을 가지며, 각 섹션에는 예제 비디오가 있습니다. 매개변수 표에는 "전달할 수 있는 값 / 전달하지 말아야 할 값 / 효과가 없는 이유"가 명시되어 있습니다.
 
@@ -8,17 +8,17 @@ Real-Time-Manim (RTM)에 대한 영문 매뉴얼 스냅샷: **123페이지**, 9�
 
 ```
 RTM-Wiki/
-└─ en_US/
+└─ ko_KR/
    ├─ README.md          ← 이 파일 (개요)
-   ├─ 00-Getting-Started/           6페이지   설치, 빠른 시작, 녹화 방법, ManimCE/ManimGL 사용자 가이드, LLM 및 에이전트
-   ├─ 01-Scenes-and-Cameras/       17페이지   씬 수명 주기, play, 특수 씬, 카메라, config
-   ├─ 02-Mobjects/                 16페이지   생성 및 컨테이너, 위치 지정, 측정, 변환, 스타일, 복사, 업데이터
-   ├─ 03-Animations/               32페이지   생성/제거, 페이드, 변환, 강조, 성장, 이동/회전, 합성, 텍스트와 숫자
-   ├─ 04-Shapes-and-Text/          23페이지   기하, 선과 화살표, 다각형, 주석, 부울, 스타일, Text/LaTeX/Typst/행렬/표/이미지
-   ├─ 05-Coordinates-and-Plots/    14페이지   수직선, Axes, 변환, 그리드, 곡선, 영역, 극좌표, BarChart, 눈금
-   ├─ 06-Three-Dimensional/         5페이지   3D 기본체, 곡면, 다면체, 유틸리티
-   ├─ 07-Graphs-and-Vector-Fields/  4페이지   Graph/DiGraph, 벡터장, 유선
-   └─ 08-Utilities/                 6페이지   색상, rate function, 방향 상수, 벡터 및 기하 유틸리티
+   ├─ 00-시작하기/           6페이지   설치, 빠른 시작, 녹화 방법, ManimCE/ManimGL 사용자 가이드, LLM 및 에이전트
+   ├─ 01-씬과-카메라/       17페이지   씬 수명 주기, play, 특수 씬, 카메라, config
+   ├─ 02-Mobject/                 16페이지   생성 및 컨테이너, 위치 지정, 측정, 변환, 스타일, 복사, 업데이터
+   ├─ 03-애니메이션/               32페이지   생성/제거, 페이드, 변환, 강조, 성장, 이동/회전, 합성, 텍스트와 숫자
+   ├─ 04-도형과-텍스트/          23페이지   기하, 선과 화살표, 다각형, 주석, 부울, 스타일, Text/LaTeX/Typst/행렬/표/이미지
+   ├─ 05-좌표와-그래프/    14페이지   수직선, Axes, 변환, 그리드, 곡선, 영역, 극좌표, BarChart, 눈금
+   ├─ 06-3차원/         5페이지   3D 기본체, 곡면, 다면체, 유틸리티
+   ├─ 07-그래프와-벡터장/  4페이지   Graph/DiGraph, 벡터장, 유선
+   └─ 08-유틸리티/                 6페이지   색상, rate function, 방향 상수, 벡터 및 기하 유틸리티
 ```
 
 챕터 내부:
@@ -26,7 +26,7 @@ RTM-Wiki/
 ```
 <chapter>/README.md             챕터 인덱스 (페이지 목록 + 각 페이지의 예제 클립 및 소스 진입점)
 <chapter>/<page>.md             페이지 (제목 + 소개 + 함수별 섹션: 시그니처 / 매개변수 표 / 예제 코드 / 비디오 / 참고 사항)
-<chapter>/../en_US/assets/RTM output    챕터의 예제 클립 (페이지에 포함된 mp4 파일)
+<chapter>/../ko_KR/assets/RTM output    챕터의 예제 클립 (페이지에 포함된 mp4 파일)
 <chapter>/assets/RTM code/      해당 클립을 생성하는 데모 스크립트 (페이지의 코드 블록과 단어 하나까지 일치)
 ```
 
@@ -42,7 +42,7 @@ RTM-Wiki/
 예제 스크립트는 RTM 자체에만 의존합니다 (`fast_record_scene`은 오프라인으로 렌더링하며 창이 필요하지 않습니다):
 
 ```powershell
-# 한 페이지: 페이지의 모든 예제를 렌더링하고 페이지 비디오로 연결합니다 (../en_US/assets/RTM output에 기록됨)
+# 한 페이지: 페이지의 모든 예제를 렌더링하고 페이지 비디오로 연결합니다 (../ko_KR/assets/RTM output에 기록됨)
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
 
 # 단일 예제 렌더링
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 
 - 출력은 **1920×1080@60**으로 고정되어 있습니다 (`MLWindow(960, 540)`을 작성하는 스크립트는 수정되고 알림이 인쇄됩니다. 이는 예상된 동작입니다);
 - 스크립트를 실행하려면 `PYTHONPATH`가 real-time-manim 저장소 루트를 가리켜야 합니다 (또는 해당 저장소 내부에서 실행해야 합니다);
-- 모든 페이지의 `<video>`는 `../en_US/assets/RTM output` 아래에 있으며, 이름은 `<page>-<sample>.mp4`입니다.
+- 모든 페이지의 `<video>`는 `../ko_KR/assets/RTM output` 아래에 있으며, 이름은 `<page>-<sample>.mp4`입니다.
 
 ## 캐시 (세 개의 계층, 다르게 정리됨)
 
