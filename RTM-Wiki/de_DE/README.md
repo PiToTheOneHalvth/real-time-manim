@@ -1,6 +1,6 @@
-# RTM-Wiki (englisches Handbuch)
+# RTM-Wiki (deutsches Handbuch)
 
-Eine Momentaufnahme des englischen Handbuchs für Real-Time-Manim (RTM): **123 Seiten**, 9 Kapitel, **351** Beispielclips.
+Eine Momentaufnahme des deutschen Handbuchs für Real-Time-Manim (RTM): **123 Seiten**, 9 Kapitel, **351** Beispielclips.
 
 Jede API erhält ihren eigenen Abschnitt, jeweils mit einem Beispielvideo; die Parametertabellen legen dar, „was übergeben werden darf / was man vermeiden sollte / warum es keine Wirkung hat“.
 
@@ -8,17 +8,17 @@ Jede API erhält ihren eigenen Abschnitt, jeweils mit einem Beispielvideo; die P
 
 ```
 RTM-Wiki/
-└─ en_US/
+└─ de_DE/
    ├─ README.md          ← diese Datei (Übersicht)
-   ├─ 00-Getting-Started/           6 Seiten   Installation, Quickstart, Aufnahmemethoden, Benutzerhandbücher für ManimCE/ManimGL, LLMs und Agenten
-   ├─ 01-Scenes-and-Cameras/       17 Seiten   Szenen-Lebenszyklus, play, spezielle Szenen, Kameras, config
-   ├─ 02-Mobjects/                 16 Seiten   Konstruktion und Container, Positionierung, Messung, Transformationen, Stil, Kopieren, Updater
-   ├─ 03-Animations/               32 Seiten   Erzeugen/Entfernen, Ein-/Ausblenden, Transformationen, Betonung, Wachstum, Bewegung/Rotation, Komposition, Text und Zahlen
-   ├─ 04-Shapes-and-Text/          23 Seiten   Geometrie, Linien und Pfeile, Polygone, Annotationen, Boolesche Operationen, Stile, Text/LaTeX/Typst/Matrizen/Tabellen/Bilder
-   ├─ 05-Coordinates-and-Plots/    14 Seiten   Zahlenstrahl, Axes, Umrechnung, Gitter, Kurven, Flächen, Polar, BarChart, Ticks
-   ├─ 06-Three-Dimensional/         5 Seiten   3D-Primitive, Oberflächen, Polyeder, Utilities
-   ├─ 07-Graphs-and-Vector-Fields/  4 Seiten   Graph/DiGraph, Vektorfelder, Stromlinien
-   └─ 08-Utilities/                 6 Seiten   Farben, Rate Functions, Richtungskonstanten, Vektor- und Geometrie-Utilities
+   ├─ 00-Erste-Schritte/           6 Seiten   Installation, Quickstart, Aufnahmemethoden, Benutzerhandbücher für ManimCE/ManimGL, LLMs und Agenten
+   ├─ 01-Szenen-und-Kameras/       17 Seiten   Szenen-Lebenszyklus, play, spezielle Szenen, Kameras, config
+   ├─ 02-Mobject/                 16 Seiten   Konstruktion und Container, Positionierung, Messung, Transformationen, Stil, Kopieren, Updater
+   ├─ 03-Animationen/               32 Seiten   Erzeugen/Entfernen, Ein-/Ausblenden, Transformationen, Betonung, Wachstum, Bewegung/Rotation, Komposition, Text und Zahlen
+   ├─ 04-Formen-und-Text/          23 Seiten   Geometrie, Linien und Pfeile, Polygone, Annotationen, Boolesche Operationen, Stile, Text/LaTeX/Typst/Matrizen/Tabellen/Bilder
+   ├─ 05-Koordinaten-und-Diagramme/    14 Seiten   Zahlenstrahl, Axes, Umrechnung, Gitter, Kurven, Flächen, Polar, BarChart, Ticks
+   ├─ 06-Dreidimensional/         5 Seiten   3D-Primitive, Oberflächen, Polyeder, Utilities
+   ├─ 07-Graphen-und-Vektorfelder/  4 Seiten   Graph/DiGraph, Vektorfelder, Stromlinien
+   └─ 08-Hilfsprogramme/                 6 Seiten   Farben, Rate Functions, Richtungskonstanten, Vektor- und Geometrie-Utilities
 ```
 
 Innerhalb eines Kapitels:
@@ -26,7 +26,7 @@ Innerhalb eines Kapitels:
 ```
 <chapter>/README.md             der Kapitelindex (Seitenliste + Beispielclip und Einstiegspunkt im Quellcode jeder Seite)
 <chapter>/<page>.md             die Seite (Titel + Einleitung + ein Abschnitt pro Funktion: Signatur / Parametertabelle / Beispielcode / Video / Hinweise)
-<chapter>/../en_US/assets/RTM output    die Beispielclips des Kapitels (die in den Seiten eingebetteten mp4s)
+<chapter>/../de_DE/assets/RTM output    die Beispielclips des Kapitels (die in den Seiten eingebetteten mp4s)
 <chapter>/assets/RTM code/      die Demo-Skripte, die diese Clips erzeugen (die Codeblöcke der Seiten stimmen Wort für Wort damit überein)
 ```
 
@@ -42,7 +42,7 @@ Innerhalb eines Kapitels:
 Die Beispielskripte hängen nur von RTM selbst ab (`fast_record_scene` rendert offline, ohne Fenster):
 
 ```powershell
-# eine Seite: alle Beispiele der Seite rendern und zum Video der Seite zusammenfügen (geschrieben nach ../en_US/assets/RTM output)
+# eine Seite: alle Beispiele der Seite rendern und zum Video der Seite zusammenfügen (geschrieben nach ../de_DE/assets/RTM output)
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
 
 # ein einzelnes Beispiel rendern
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 
 - Die Ausgabe ist fest auf **1920×1080@60** (ein Skript, das `MLWindow(960, 540)` schreibt, wird korrigiert und gibt einen Hinweis aus; das ist beabsichtigt);
 - Zum Ausführen eines Skripts muss `PYTHONPATH` auf das Wurzelverzeichnis des real-time-manim-Repositories zeigen (oder man führt es innerhalb dieses Repositories aus);
-- Das `<video>` jeder Seite liegt unter `../en_US/assets/RTM output` und heißt `<page>-<sample>.mp4`.
+- Das `<video>` jeder Seite liegt unter `../de_DE/assets/RTM output` und heißt `<page>-<sample>.mp4`.
 
 ## Caches (drei Ebenen, unterschiedlich geleert)
 
