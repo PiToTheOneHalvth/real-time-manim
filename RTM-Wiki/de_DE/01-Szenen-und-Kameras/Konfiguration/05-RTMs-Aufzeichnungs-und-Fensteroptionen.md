@@ -126,9 +126,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 
 Was dieser Code tut: Der Szeneninhalt ist derselbe wie im vorherigen Beispiel, nur enthält der Aufruf `out_path="clips/demo.mp4"` — die Ausgabe landet direkt in `demo.mp4` unter dem Unterverzeichnis `clips/`, und `clips/` wird automatisch erstellt, falls es nicht existiert.
 
-Das in die Seite eingebettete Video ist diese Datei selbst (schließlich gemäß der Namenskonvention als `../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4` veröffentlicht).
+Das in die Seite eingebettete Video ist diese Datei selbst (schließlich gemäß der Namenskonvention als `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4` veröffentlicht).
 
-<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
 
 > Hinweis:
 >

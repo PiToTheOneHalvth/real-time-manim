@@ -135,7 +135,7 @@ class GetCellDemo(Scene):
 
 Что делает этот код: создаётся таблица 2×2, `cell = t.get_cell((1, 2))` извлекает полигон верхней правой ячейки, а `cell.animate.set_fill(RED, 0.45)` окрашивает только эту ячейку в красный. Затем `get_highlighted_cell((2, 2), TEAL)` напрямую получает фоновый блок нижней правой ячейки и проявляет его.
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > **Примечание**: `get_cell` возвращает **полигон ячейки** (с видимой обводкой), и это не то же самое, что **фоновый прямоугольник** из `get_highlighted_cell`; для «ячейки с цветным фоном» проще второй вариант (он сам обрабатывает `buff`/`fill_opacity` у `BackgroundRectangle`).
 
@@ -202,7 +202,7 @@ class GetCellDemo(Scene):
 
 Что делает этот код: это вторая половина той же сцены, что и в предыдущем пункте — `hl = t.get_highlighted_cell((2, 2), color=TEAL)` получает фоновый блок нижней правой ячейки, затем `win.play(FadeIn(hl))` показывает его. Поскольку возвращается обычный mobject, можно также сначала выполнить `hl.set_opacity(0)`, а анимировать позже.
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > **Примечание**: возвращаемый объект **не** добавляется в таблицу автоматически — чтобы подсветка трансформировалась вместе с таблицей, выполните `t.add(hl)`; чтобы просто показать её временно, используйте `FadeIn` напрямую.
 
