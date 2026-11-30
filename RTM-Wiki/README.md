@@ -22,8 +22,10 @@ Real-Time-Manim (RTM) user manual snapshot: 145 pages, 9 chapters, sample videos
 - **zh_HK** is a mechanical conversion of zh_CN (OpenCC `s2hk` + Hong Kong terminology):
   filenames, prose and code comments are converted, while every sample video/image
   reference points back at the real files in the zh_CN tree (`../../zh_CN/...`).
-- The 8 other languages are translations of **en_US**. Filenames are identical to
-  en_US, and every asset reference points at the real files in the en_US tree.
+- The 8 other languages are translations of **en_US**. Chapter directories, page
+  filenames and README titles are localized in each tree (API/class names stay in
+  English), and every asset reference points at the real files in the en_US tree.
+  `scripts/path_maps/<lang>.json` records the en_US → localized page mapping.
 - **Assets are not duplicated.** Only zh_CN and en_US carry the actual videos/images
   and sample code; all other trees reference them relatively. Regenerating the
   samples therefore only ever happens in the zh_CN/en_US trees.
@@ -31,7 +33,8 @@ Real-Time-Manim (RTM) user manual snapshot: 145 pages, 9 chapters, sample videos
 ## Verification
 
 ```bash
-# links, assets, fences, code byte-parity and heading structure vs en_US:
+# links, assets, fences, code byte-parity and heading structure vs en_US
+# (uses scripts/path_maps/<lang>.json for localized filenames):
 python3 scripts/verify_translation.py <lang>
 # zh_HK links + asset refs (converted tree has no en twin):
 python3 scripts/check_links.py zh_HK    # (see scripts/)

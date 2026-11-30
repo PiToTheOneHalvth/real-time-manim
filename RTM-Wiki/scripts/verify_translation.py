@@ -14,6 +14,7 @@ Checks:
    page title or a demoted section heading)
 Exit 1 if any check fails.
 """
+import json
 import os
 import re
 import sys
@@ -23,6 +24,7 @@ WIKI = os.path.join(ROOT, "RTM-Wiki")
 SRC = os.path.join(WIKI, "en_US")
 
 FENCE_RE = re.compile(r"^```(\w*)\s*$")
+MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "path_maps")
 HEADING_RE = re.compile(r"^(#{1,6})\s")
 
 # Only fences whose info string names a CODE language are compared byte-wise;
@@ -106,6 +108,13 @@ def main():
         sys.exit(f"no tree: {tgt}")
     problems = []
     n_files = 0
+    path_map = {}
+    map_path = os.path.join(MAPS, lang + ".json")
+    if os.path.exists(map_path):
+        path_map = json.load(open(map_path, encoding="utf-8"))
+
+    def target_rel(rel):
+        return path_map.get(rel, rel)
 
     # 1. parity
     src_files, tgt_files = set(), set()
@@ -115,34 +124,44 @@ def main():
             continue
         for fn in fns:
             if fn.endswith(".md"):
-                src_files.add(os.path.join(rel_dir, fn))
+                src_files.add(os.path.normpath(os.path.join(rel_dir, fn)))
     for dp, dn, fns in os.walk(tgt):
         rel_dir = os.path.relpath(dp, tgt)
         if "assets" in rel_dir.split(os.sep):
             continue
         for fn in fns:
             if fn.endswith(".md"):
-                tgt_files.add(os.path.join(rel_dir, fn))
-    for f in sorted(src_files - tgt_files):
+                tgt_files.add(os.path.normpath(os.path.join(rel_dir, fn)))
+    expected_tgt = {target_rel(f) for f in src_files}
+    missing_src = sorted(f for f in src_files if not os.path.exists(os.path.join(tgt, target_rel(f))))
+    for f in missing_src:
         problems.append(f"missing page: {f}")
-    for f in sorted(tgt_files - src_files):
+    for f in sorted(tgt_files - expected_tgt):
         problems.append(f"unexpected page: {f}")
     if sys.argv[-1] == "--list-only":
-        for f in sorted(src_files - tgt_files):
+        for f in missing_src:
             print(f)
-        sys.exit(1 if src_files - tgt_files else 0)
+        sys.exit(1 if missing_src else 0)
 
     # 2. manifest
-    sm = os.path.join(SRC, "manifest.json")
     tm = os.path.join(tgt, "manifest.json")
     if not os.path.exists(tm):
         problems.append("manifest.json missing")
-    elif open(sm, encoding="utf-8").read() != open(tm, encoding="utf-8").read():
-        problems.append("manifest.json differs from en_US")
+    else:
+        try:
+            tm_files = set(json.load(open(tm, encoding="utf-8"))["files"])
+        except Exception as exc:
+            problems.append(f"manifest.json unreadable: {exc}")
+        else:
+            missing = expected_tgt - tm_files
+            extra = tm_files - expected_tgt
+            if missing or extra:
+                problems.append(
+                    f"manifest.json mismatch: {len(missing)} missing, {len(extra)} extra")
 
     # 3+4. links + asset refs
     for rel in sorted(src_files):
-        tp = os.path.join(tgt, rel)
+        tp = os.path.join(tgt, target_rel(rel))
         sp = os.path.join(SRC, rel)
         if not os.path.exists(tp):
             continue  # already reported as missing page
