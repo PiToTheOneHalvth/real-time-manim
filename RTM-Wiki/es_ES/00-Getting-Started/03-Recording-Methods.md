@@ -1,0 +1,110 @@
+# Métodos de grabación
+
+real-time-manim **no tiene línea de comandos**: se renderiza mediante llamadas a funciones de Python. Los tres métodos corresponden a tres respuestas distintas a "qué va a ver":
+
+| Método | Qué se ve | Salida | ¿Exacto por fotograma? | Uso recomendado |
+| --- | --- | --- | --- | --- |
+| `fast_record_scene` | No aparece nada; el progreso se imprime en la consola | mp4 | Sí | Renderizado por lotes, la opción predeterminada del día a día |
+| `record_scene` | Aparece una ventana y reproduce la animación en tiempo real | mp4 | No (reloj de pared) | Renderizar mientras hay gente mirando |
+| `FramePreview` | Una ventana estática + una barra de control; se recorre fotograma a fotograma | None (puede guardar PNG) | Sí | Ajustar animaciones, localizar un fotograma |
+
+A continuación, los detalles.
+
+## 1. `fast_record_scene` — grabación rápida sin conexión (sin ventana)
+
+La ventana **nunca aparece**; RTM lee el framebuffer de Vulkan fotograma a fotograma en segundo plano y lo envía directamente a ffmpeg. Esta es la ruta más rápida y es exacta por fotograma. Úsela para renderizado por lotes y salidas automatizadas por script.
+
+```python
+from real_time_manim import *
+
+class Demo(Scene):
+    def construct(self):
+        win = MLWindow(960, 540)   # crear una ventana de RTM
+        win.scene = self   # vincular la escena a la ventana
+        circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
+        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1 segundo
+        win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # desplazar el círculo hacia la derecha
+        win.play(Wait(0.5))   # esperar 0.5 segundos
+        win.close()   # cerrar la ventana
+
+fast_record_scene(Demo, "demo.mp4")# exportar a demo.mp4 en el directorio del proyecto
+```
+
+**Qué verá**: nada en pantalla; la consola imprime, en orden:
+
+```
+[rtm] forcing 1920x1080: RTM supports high quality only (asked for 960x540)
+[FastRecord] Pipe: 1920x1080 @ 60 fps (bgra) -> .../demo.mp4
+[record] window #1 -> .../demo.mp4
+[FastRecord] Saved: .../demo.mp4 (150 frames, ... KB)
+```
+
+La primera línea es el aviso habitual de "tamaño corregido a la fuerza a 1920×1080". `150 frames` = una animación de 2.5 segundos × 60 fps: **cada fotograma se escribe en disco exactamente**, coincidiendo con las duraciones de las llamadas a `win.play`.
+
+Parámetros comunes: `out_path` (por defecto `~/Downloads/output.mp4` si se omite), `hidden=False` (**hace aparecer la ventana mientras renderiza y aun así sigue siendo exacto por fotograma**; úselo cuando quiera verlo y seguir necesitando un vídeo exacto), `fps` (solo 60). Todos los parámetros: [RTM record and window options](../01-Scenes-and-Cameras/Configuration/05-RTM-Record-and-Window-Options.md).
+
+## 2. `record_scene` — grabación en vivo y visible (se ve la ventana)
+
+La ventana **aparece realmente** y la animación se reproduce en tiempo real, mientras un hilo en segundo plano captura fotogramas según el reloj de pared y compone un mp4. Úselo cuando quiera renderizar y mostrar a la gente al mismo tiempo.
+
+```python
+from real_time_manim import *
+from real_time_manim.record import record_scene
+
+class Demo(Scene):
+    def construct(self):
+        win = MLWindow(960, 540)   # crear una ventana de RTM
+        win.scene = self   # vincular la escena a la ventana
+        circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
+        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1 segundo
+        win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # desplazar el círculo hacia la derecha
+        win.play(Wait(0.5))   # esperar 0.5 segundos
+        win.close()   # cerrar la ventana
+
+record_scene(Demo, "demo_live.mp4")# abrir la ventana y reproducir en vivo, grabando en demo_live.mp4
+```
+
+**Qué verá**: aparece una ventana real y reproduce la animación hasta el final (`[Record] Recording to ... at 60 fps` al empezar, `[Record] Captured N frames in X.Xs ... encoding ...` al terminar). La duración del mp4 grabado coincide con la reproducción real.
+
+> Nota: el recuento de fotogramas de esta ruta **no está garantizado que coincida con el renderizado sin conexión**: se basa en el reloj de pared (incluido el tiempo de inicio y cierre de la ventana), y la velocidad de captura está limitada por la máquina (la captura medida es de ~6.5 fotogramas por segundo, y el resultado se reajusta a 60 fps según su duración real: la misma animación da 114 fotogramas / 1.90s sin conexión, pero 130 fotogramas / 2.17s en vivo). Para una salida reproducible y exacta por fotograma, use `fast_record_scene`.
+
+## 3. `FramePreview` — vista previa por fotograma (recorrer, sin vídeo)
+
+Abre una **ventana estática + una barra de control** que por defecto no reproduce nada. Escriba cualquier número de fotograma o tiempo en la barra de control y ese fotograma **aparece inmediatamente** en la ventana: sin reproducir desde el fotograma 0 ni pre-renderizar todo el vídeo.
+
+Tome el archivo de la sección 1, reemplace la última línea `fast_record_scene(Demo, "demo.mp4")` por el fragmento siguiente (deje la escena `Demo` tal cual) y añada un import al principio del archivo:
+
+```python
+from real_time_manim import FramePreview   # añadir al principio del archivo
+
+FramePreview(Demo).run()   # abrir la ventana de vista previa por fotograma (por defecto: modo caja de texto)
+```
+
+**Qué verá**: una ventana de vídeo con una barra de control justo debajo (una caja de texto y tres botones: Jump / Save PNG / Quit), y la barra de título muestra en vivo `frame 0/150   t=0.000s`. En la caja de texto puede escribir:
+
+| Entrada | Significado |
+| --- | --- |
+| `120` / `120f` | saltar al fotograma 120 |
+| `1.5` / `1.5s` | saltar a 1.5 segundos |
+| `+10` / `-1` | avanzar/retroceder N fotogramas desde el fotograma actual |
+| `s` | guardar el fotograma actual como PNG (directorio `frames/` por defecto) |
+| `p` | reproducir desde el fotograma actual (cualquier entrada lo interrumpe) |
+| `q` | salir |
+
+Para el modo deslizador, arrastre el deslizador para muestrear fotogramas directamente: `FramePreview(Demo, controls="slider").run()`.
+
+Para capturar y guardar un fotograma concreto directamente desde un script (sin barra de control), enganche el `FrameServer` que hay detrás a la escena `Demo` de la sección 1 (de nuevo, añada el import al principio del archivo):
+
+```python
+from real_time_manim import FrameServer   # añadir al principio del archivo
+
+fs = FrameServer(Demo)            # ejecutar construct() una vez, sin dibujar nada
+fs.save_frame(1.5, "frame_1.5.png")# guardar el fotograma en 1.5 segundos como PNG (~10 ms, cualquier fotograma es igual de rápido)
+fs.close()
+```
+
+---
+
+**Resumen**: para la salida diaria, `fast_record_scene`; para mostrar a la gente el renderizado mientras ocurre, `record_scene` (o `fast_record_scene(hidden=False)`: aparece una ventana pero el resultado sigue siendo exacto por fotograma); para ajustar animaciones y localizar un fotograma, `FramePreview` / `FrameServer`.
+
+Véase también: [Installation](01-Installation.md) · [RTM record and window options](../01-Scenes-and-Cameras/Configuration/05-RTM-Record-and-Window-Options.md)
