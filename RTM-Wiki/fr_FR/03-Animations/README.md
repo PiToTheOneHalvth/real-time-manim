@@ -6,90 +6,90 @@
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Create-and-the-Drawing-Family](Creation-and-Removal/01-Create-and-the-Drawing-Family.md) | Create · Write · DrawBorderThenFill · ShowPartial |
-| [02-Reverse-Removal](Creation-and-Removal/02-Reverse-Removal.md) | Uncreate · Unwrite · Add |
-| [03-Revealing-Subsets](Creation-and-Removal/03-Revealing-Subsets.md) | ShowIncreasingSubsets · ShowSubmobjectsOneByOne · SpiralIn |
+| [01-Create-et-la-famille-de-dessin-Create-Write-DrawBorderThenFill-ShowPartial](Création-et-suppression/01-Create-et-la-famille-de-dessin-Create-Write-DrawBorderThenFill-ShowPartial.md) | Create · Write · DrawBorderThenFill · ShowPartial |
+| [02-Suppression-inversée-Uncreate-Unwrite-Add](Création-et-suppression/02-Suppression-inversée-Uncreate-Unwrite-Add.md) | Uncreate · Unwrite · Add |
+| [03-Révéler-les-sous-objets-un-par-un-ShowIncreasingSubsets-ShowSubmobjectsOneByOne-SpiralIn](Création-et-suppression/03-Révéler-les-sous-objets-un-par-un-ShowIncreasingSubsets-ShowSubmobjectsOneByOne-SpiralIn.md) | ShowIncreasingSubsets · ShowSubmobjectsOneByOne · SpiralIn |
 
 ## Transformations par correspondance
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Matching-Transforms](Matching-Transforms/01-Matching-Transforms.md) | TransformMatchingShapes · TransformMatchingTex · TransformMatchingAbstractBase · TransformMatchingStrings |
+| [01-Transformations-par-correspondance-TransformMatchingShapes-Tex](Transformations-par-correspondance/01-Transformations-par-correspondance-TransformMatchingShapes-Tex.md) | TransformMatchingShapes · TransformMatchingTex · TransformMatchingAbstractBase · TransformMatchingStrings |
 
 ## Transformations
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Transform-Core](Transforms/01-Transform-Core.md) | Transform · ReplacementTransform · MoveToTarget |
-| [02-Method-and-Function-Driven](Transforms/02-Method-and-Function-Driven.md) | ApplyMethod · ApplyFunction · ApplyPointwiseFunction |
-| [02b-More-Function-Driven](Transforms/02b-More-Function-Driven.md) | ApplyPointwiseFunctionToCenter · ApplyComplexFunction · ApplyMatrix |
-| [03-Saving-State-and-Style-Transform](Transforms/03-Saving-State-and-Style-Transform.md) | Restore · ScaleInPlace |
-| [03b-Shrink-and-Recolor](Transforms/03b-Shrink-and-Recolor.md) | ShrinkToCenter · FadeToColor |
-| [04-Swapping-and-Copy-Transforms](Transforms/04-Swapping-and-Copy-Transforms.md) | TransformFromCopy · ClockwiseTransform / CounterclockwiseTransform · CyclicReplace / Swap |
-| [05-Fade-Through-Transforms](Transforms/05-Fade-Through-Transforms.md) | FadeTransform · FadeTransformPieces · TransformAnimations |
+| [01-Cœur-de-transformation-transformer-A-en-B](Transformations/01-Cœur-de-transformation-transformer-A-en-B.md) | Transform · ReplacementTransform · MoveToTarget |
+| [02-Transformations-pilotées-par-méthode-et-fonction](Transformations/02-Transformations-pilotées-par-méthode-et-fonction.md) | ApplyMethod · ApplyFunction · ApplyPointwiseFunction |
+| [02b-Autres-transformations-pilotées-par-fonction-centre-complexe-matrice](Transformations/02b-Autres-transformations-pilotées-par-fonction-centre-complexe-matrice.md) | ApplyPointwiseFunctionToCenter · ApplyComplexFunction · ApplyMatrix |
+| [03-Enregistrement-de-l-état-style-sur-place-Restore-ScaleInPlace](Transformations/03-Enregistrement-de-l-état-style-sur-place-Restore-ScaleInPlace.md) | Restore · ScaleInPlace |
+| [03b-Style-sur-place-ShrinkToCenter-FadeToColor](Transformations/03b-Style-sur-place-ShrinkToCenter-FadeToColor.md) | ShrinkToCenter · FadeToColor |
+| [04-Transformations-de-permutation-copie](Transformations/04-Transformations-de-permutation-copie.md) | TransformFromCopy · ClockwiseTransform / CounterclockwiseTransform · CyclicReplace / Swap |
+| [05-Transformations-par-fondu-de-sortie-fondu-d-entrée](Transformations/05-Transformations-par-fondu-de-sortie-fondu-d-entrée.md) | FadeTransform · FadeTransformPieces · TransformAnimations |
 
 ## Mise en valeur et points forts
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Indicate-and-Flash](Emphasis-and-Highlights/01-Indicate-and-Flash.md) | Indicate · Flash · Blink |
-| [01b-Sweeps-and-Waves](Emphasis-and-Highlights/01b-Sweeps-and-Waves.md) | ShowPassingFlash · ShowPassingFlashWithThinningStrokeWidth · ApplyWave |
-| [02-Circumscribe-and-Focus](Emphasis-and-Highlights/02-Circumscribe-and-Focus.md) | Circumscribe · FocusOn · Wiggle |
+| [01-Indicate-et-Flash-Indicate-Flash-Blink](Mise-en-valeur-et-points-forts/01-Indicate-et-Flash-Indicate-Flash-Blink.md) | Indicate · Flash · Blink |
+| [01b-Balayages-et-ondes-ShowPassingFlash-ApplyWave](Mise-en-valeur-et-points-forts/01b-Balayages-et-ondes-ShowPassingFlash-ApplyWave.md) | ShowPassingFlash · ShowPassingFlashWithThinningStrokeWidth · ApplyWave |
+| [02-Circumscribe-et-Focus-Circumscribe-FocusOn-Wiggle](Mise-en-valeur-et-points-forts/02-Circumscribe-et-Focus-Circumscribe-FocusOn-Wiggle.md) | Circumscribe · FocusOn · Wiggle |
 
 ## Texte et nombres
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Writing-and-Unwriting](Text-and-Numbers/01-Writing-and-Unwriting.md) | AddTextLetterByLetter · RemoveTextLetterByLetter · AddTextWordByWord |
-| [01b-Typing-with-a-Cursor](Text-and-Numbers/01b-Typing-with-a-Cursor.md) | TypeWithCursor · UntypeWithCursor |
-| [02-Number-Animations](Text-and-Numbers/02-Number-Animations.md) | ChangingDecimal · ChangeDecimalToValue |
+| [01-Écriture-et-effacement-lettre-par-lettre-AddTextLetterByLetter-et-compagnie](Texte-et-nombres/01-Écriture-et-effacement-lettre-par-lettre-AddTextLetterByLetter-et-compagnie.md) | AddTextLetterByLetter · RemoveTextLetterByLetter · AddTextWordByWord |
+| [01b-Saisie-avec-un-curseur-TypeWithCursor-UntypeWithCursor](Texte-et-nombres/01b-Saisie-avec-un-curseur-TypeWithCursor-UntypeWithCursor.md) | TypeWithCursor · UntypeWithCursor |
+| [02-Animations-de-nombres-ChangingDecimal-ChangeDecimalToValue](Texte-et-nombres/02-Animations-de-nombres-ChangingDecimal-ChangeDecimalToValue.md) | ChangingDecimal · ChangeDecimalToValue |
 
 ## Animations avec updater
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Updater-Animations](Updater-Animations/01-Updater-Animations.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
-| [01b-Updater-Tools](Updater-Animations/01b-Updater-Tools.md) | 12.1 updater utility functions · TracedPath · AnimatedBoundary |
+| [01-Animations-d-updater-et-outils-d-updater-UpdateFromFunc-et-compagnie](Animations-avec-updater/01-Animations-d-updater-et-outils-d-updater-UpdateFromFunc-et-compagnie.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
+| [01b-Fonctions-utilitaires-d-updater-et-objets-à-changement-automatique-12.1-changing.py](Animations-avec-updater/01b-Fonctions-utilitaires-d-updater-et-objets-à-changement-automatique-12.1-changing.py.md) | 12.1 updater utility functions · TracedPath · AnimatedBoundary |
 
 ## Fondus
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-The-Fade-Family](Fades/01-The-Fade-Family.md) | FadeIn · FadeOut · AnimationGroup |
+| [01-La-famille-Fade-FadeIn-FadeOut](Fondus/01-La-famille-Fade-FadeIn-FadeOut.md) | FadeIn · FadeOut · AnimationGroup |
 
 ## Croissance
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-The-Grow-Family](Growth/01-The-Grow-Family.md) | GrowFromPoint · GrowFromCenter · GrowFromEdge |
-| [01b-Arrows-and-Spin-In](Growth/01b-Arrows-and-Spin-In.md) | GrowArrow · SpinInFromNothing |
+| [01-Grow-la-famille-Grow-depuis-un-point-un-centre-un-bord](Croissance/01-Grow-la-famille-Grow-depuis-un-point-un-centre-un-bord.md) | GrowFromPoint · GrowFromCenter · GrowFromEdge |
+| [01b-Grow-GrowArrow-SpinInFromNothing](Croissance/01b-Grow-GrowArrow-SpinInFromNothing.md) | GrowArrow · SpinInFromNothing |
 
 ## Déplacement et rotation
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Rotation](Movement-and-Rotation/01-Rotation.md) | Rotate · Rotating |
-| [02-Along-Path-and-Homotopy](Movement-and-Rotation/02-Along-Path-and-Homotopy.md) | MoveAlongPath · Homotopy |
-| [02b-More-Homotopy-Classes](Movement-and-Rotation/02b-More-Homotopy-Classes.md) | SmoothedVectorizedHomotopy · ComplexHomotopy · PhaseFlow |
-| [03-Special-Entrances](Movement-and-Rotation/03-Special-Entrances.md) | Broadcast |
+| [01-Animations-de-rotation-Rotate-et-Rotating](Mouvement-et-rotation/01-Animations-de-rotation-Rotate-et-Rotating.md) | Rotate · Rotating |
+| [02-Se-déplacer-le-long-d-un-chemin-et-homotopie-MoveAlongPath-Homotopy](Mouvement-et-rotation/02-Se-déplacer-le-long-d-un-chemin-et-homotopie-MoveAlongPath-Homotopy.md) | MoveAlongPath · Homotopy |
+| [02b-Les-classes-d-homotopie-restantes-Smoothed-Complex-PhaseFlow](Mouvement-et-rotation/02b-Les-classes-d-homotopie-restantes-Smoothed-Complex-PhaseFlow.md) | SmoothedVectorizedHomotopy · ComplexHomotopy · PhaseFlow |
+| [03-Entrées-spéciales-Broadcast](Mouvement-et-rotation/03-Entrées-spéciales-Broadcast.md) | Broadcast |
 
 ## Attente et rate function
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Wait-Rate-and-Speed](Waiting-and-Rate/01-Wait-Rate-and-Speed.md) | Wait · ChangeSpeed · Animation |
+| [01-Attente-cadence-et-vitesse-Wait-ChangeSpeed-Animation](Attente-et-cadence/01-Attente-cadence-et-vitesse-Wait-ChangeSpeed-Animation.md) | Wait · ChangeSpeed · Animation |
 
 ## Composition
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-AnimationGroup-and-Lag-Ratios](Composition/01-AnimationGroup-and-Lag-Ratios.md) | AnimationGroup · LaggedStart · LaggedStartMap |
-| [02-Succession](Composition/02-Succession.md) | Succession · difference from lag ratios |
+| [01-AnimationGroup-et-les-ratios-de-décalage-LaggedStart-LaggedStartMap](Composition/01-AnimationGroup-et-les-ratios-de-décalage-LaggedStart-LaggedStartMap.md) | AnimationGroup · LaggedStart · LaggedStartMap |
+| [02-Succession-lecture-séquentielle](Composition/02-Succession-lecture-séquentielle.md) | Succession · difference from lag ratios |
 
 ## Commun
 
 | Page | Fonctionnalités |
 | --- | --- |
-| [01-Lifecycle-and-Common-Parameters](Common/01-Lifecycle-and-Common-Parameters.md) | Animation · Animation.set_default · set_rate_func |
-| [02-play-and-wait-Parameters](Common/02-play-and-wait-Parameters.md) | Scene.play · Wait · Scene.pause |
-| [03-animate-Syntax](Common/03-animate-Syntax.md) | Mobject.animate · generate_target |
+| [01-Cycle-de-vie-des-animations-et-paramètres-de-constructeur-communs](Commun/01-Cycle-de-vie-des-animations-et-paramètres-de-constructeur-communs.md) | Animation · Animation.set_default · set_rate_func |
+| [02-Paramètres-de-Scene.play-wait-pause-wait_until](Commun/02-Paramètres-de-Scene.play-wait-pause-wait_until.md) | Scene.play · Wait · Scene.pause |
+| [03-Syntaxe-de-.animate-et-generate_target-MoveToTarget](Commun/03-Syntaxe-de-.animate-et-generate_target-MoveToTarget.md) | Mobject.animate · generate_target |
