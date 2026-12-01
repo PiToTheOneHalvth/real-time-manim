@@ -1,0 +1,44 @@
+name: windows-build
+
+on:
+  push:
+    paths:
+      - "native/**"
+      - ".github/workflows/windows-build.yml"
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/windows-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # The MSVC build is the one the Windows wheel ships.  It had no CI at all,
+    # so a refactor could only be checked by hand on a machine with Visual
+    # Studio + the Vulkan SDK.
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+
+      - name: Install the Vulkan SDK
+        shell: pwsh
+        run: |
+          choco install vulkan-sdk -y --no-progress
+          Write-Host "VULKAN_SDK=$env:VULKAN_SDK"
+
+      - name: Build vulkan_core.dll
+        shell: cmd
+        run: native\build_msvc.bat
+
+      - name: Verify the exported entry points
+        shell: cmd
+        run: native\build_msvc.bat --check
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: vulkan_core-windows-x86_64
+          path: real_time_manim/vulkan_core.dll
+          if-no-files-found: error
