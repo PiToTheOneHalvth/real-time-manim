@@ -26,7 +26,7 @@ RTM-Wiki/
 ```
 <chapter>/README.md             챕터 인덱스 (페이지 목록 + 각 페이지의 예제 클립 및 소스 진입점)
 <chapter>/<page>.md             페이지 (제목 + 소개 + 함수별 섹션: 시그니처 / 매개변수 표 / 예제 코드 / 비디오 / 참고 사항)
-<chapter>/../ko_KR/assets/RTM output    챕터의 예제 클립 (페이지에 포함된 mp4 파일)
+../en_US/<chapter>/assets/RTM output    챕터의 예제 클립 (페이지에 포함된 mp4 파일)
 <chapter>/assets/RTM code/      해당 클립을 생성하는 데모 스크립트 (페이지의 코드 블록과 단어 하나까지 일치)
 ```
 
@@ -42,7 +42,7 @@ RTM-Wiki/
 예제 스크립트는 RTM 자체에만 의존합니다 (`fast_record_scene`은 오프라인으로 렌더링하며 창이 필요하지 않습니다):
 
 ```powershell
-# 한 페이지: 페이지의 모든 예제를 렌더링하고 페이지 비디오로 연결합니다 (../ko_KR/assets/RTM output에 기록됨)
+# 한 페이지: 페이지의 모든 예제를 렌더링하고 페이지 비디오로 연결합니다 (../en_US/<chapter>/assets/RTM output에 기록됨)
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
 
 # 단일 예제 렌더링
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 
 - 출력은 **1920×1080@60**으로 고정되어 있습니다 (`MLWindow(960, 540)`을 작성하는 스크립트는 수정되고 알림이 인쇄됩니다. 이는 예상된 동작입니다);
 - 스크립트를 실행하려면 `PYTHONPATH`가 real-time-manim 저장소 루트를 가리켜야 합니다 (또는 해당 저장소 내부에서 실행해야 합니다);
-- 모든 페이지의 `<video>`는 `../ko_KR/assets/RTM output` 아래에 있으며, 이름은 `<page>-<sample>.mp4`입니다.
+- 모든 페이지의 `<video>`는 `../en_US/<chapter>/assets/RTM output` 아래에 있으며, 이름은 `<page>-<sample>.mp4`입니다.
 
 ## 캐시 (세 개의 계층, 다르게 정리됨)
 

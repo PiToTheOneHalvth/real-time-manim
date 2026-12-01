@@ -26,7 +26,7 @@ RTM-Wiki/
 ```
 <chapter>/README.md             章のインデックス（ページ一覧 + 各ページのサンプルクリップとソースのエントリポイント）
 <chapter>/<page>.md             ページ（タイトル + 導入 + 関数ごとに 1 セクション: シグネチャ / 引数表 / サンプルコード / 動画 / 注意）
-<chapter>/../ja_JP/assets/RTM output    章のサンプルクリップ（ページに埋め込まれた mp4）
+../en_US/<chapter>/assets/RTM output    章のサンプルクリップ（ページに埋め込まれた mp4）
 <chapter>/assets/RTM code/      それらのクリップを生成するデモスクリプト（ページのコードブロックは一字一句一致）
 ```
 
@@ -42,7 +42,7 @@ RTM-Wiki/
 サンプルスクリプトは RTM 自体にのみ依存します（`fast_record_scene` はオフラインでレンダリングし、ウィンドウは不要です）。
 
 ```powershell
-# 1 ページ: ページ上のすべてのサンプルをレンダリングし、ページ動画に連結（../ja_JP/assets/RTM output に出力）
+# 1 ページ: ページ上のすべてのサンプルをレンダリングし、ページ動画に連結（../en_US/<chapter>/assets/RTM output に出力）
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
 
 # 単一のサンプルをレンダリング
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 
 - 出力は **1920×1080@60** に固定されます（`MLWindow(960, 540)` を書いたスクリプトは修正され、通知が表示されます。これは想定どおりです）。
 - スクリプトの実行には、`PYTHONPATH` が real-time-manim リポジトリのルートを指している必要があります（またはそのリポジトリ内から実行します）。
-- 各ページの `<video>` は `../ja_JP/assets/RTM output` の下にあり、名前は `<page>-<sample>.mp4` です。
+- 各ページの `<video>` は `../en_US/<chapter>/assets/RTM output` の下にあり、名前は `<page>-<sample>.mp4` です。
 
 ## キャッシュ（3 層、クリア方法が異なる）
 

@@ -26,7 +26,7 @@ RTM-Wiki/
 ```
 <章>/README.md             該章索引（頁面列表 + 每頁樣例視頻與源碼入口）
 <章>/<頁>.md               正文（標題 + 導語 + 每函數一節：簽名 / 參數表 / 樣例代碼 / 視頻 / 提醒）
-<章>/../zh_CN/assets/RTM output    該章樣例成片（頁面裏嵌的就是這些 mp4）
+../zh_CN/<章>/assets/RTM output    該章樣例成片（頁面裏嵌的就是這些 mp4）
 <章>/assets/RTM code/      生成這些成片的 demo 腳本（頁面代碼塊與它逐字一致）
 ```
 
@@ -42,7 +42,7 @@ RTM-Wiki/
 樣例腳本只依賴 RTM 本身（`fast_record_scene` 離線渲染，無需窗口）：
 
 ```powershell
-# 單頁：渲染該頁全部樣例並拼成頁面裏的視頻（輸出到 ../zh_CN/assets/RTM output）
+# 單頁：渲染該頁全部樣例並拼成頁面裏的視頻（輸出到 ../zh_CN/<章>/assets/RTM output）
 python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py"
 
 # 只渲染其中一條
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量
 
 - 輸出固定 **1920×1080@60**（腳本里寫 `MLWindow(960, 540)` 會被糾正並打印一行提示，屬正常）；
 - 跑腳本需要 `PYTHONPATH` 指向 real-time-manim 倉庫根目錄（或直接在該倉庫裏運行）；
-- 每頁的 `<video>` 都在 `../zh_CN/assets/RTM output` 下，文件名形如 `<頁名>-<樣例名>.mp4`。
+- 每頁的 `<video>` 都在 `../zh_CN/<章>/assets/RTM output` 下，文件名形如 `<頁名>-<樣例名>.mp4`。
 
 ## 緩存（三層，清理方式各不相同）
 
