@@ -47,6 +47,7 @@ SRC_W="$(win "$HERE")"
 
 SOURCES=(
     platform.c
+    readback_common.c
     vulkan_init.c
     vulkan_draw.c
     vulkan_texture.c
