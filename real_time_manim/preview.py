@@ -30,10 +30,10 @@ Input bar
 On Windows and macOS the bar is native -- no GUI toolkit needed.  It comes in
 two flavours (``controls=``):
 
-``"input"`` (default)
-    a text field + *Jump* / *Save PNG* / *Quit*.
-``"slider"``
-    a draggable progress bar (scrubber) + *Save PNG* / *Quit*.
+``"slider"`` (default)
+    a real progress bar you can drag (the scrubber) + *Save PNG* / *Quit*.
+``"input"``
+    a text field + *Jump* / *Save PNG* / *Quit*, for typing an exact frame.
 
 The current frame always shows in the bar window's title.  Accepted input:
 
@@ -162,10 +162,10 @@ CONTROL_ALIASES = {
 def normalize_controls(value):
     """Map whatever the caller called it to ``"input"`` or ``"slider"``.
 
-    ``"slider"`` is the draggable scrubber (a progress bar you can drag);
-    everything else means the text field.
+    ``"slider"`` is the default: a draggable scrubber (a progress bar you can
+    drag).  ``"input"`` is the text field for typing an exact frame.
     """
-    key = str(value or "input").strip().lower().replace("_", "").replace("-", "")
+    key = str(value or "slider").strip().lower().replace("_", "").replace("-", "")
     if key not in CONTROL_ALIASES:
         raise ValueError("controls must be 'input' or 'slider', got %r"
                          % (value,))
@@ -383,13 +383,13 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
 
     Two looks, picked by ``controls``:
 
-    ``"input"`` (default)
-        ``[ frame ] [Jump] [Save PNG] [Quit]`` -- type a frame number.
-
-    ``"slider"``
+    ``"slider"`` (default)
         ``[========|===== ] [Save PNG] [Quit]`` -- drag the trackbar to scrub
         (a "progress bar" you can drag); the current frame is in the title bar
         either way.
+
+    ``"input"``
+        ``[ frame ] [Jump] [Save PNG] [Quit]`` -- type a frame number.
 
     Everything (create, message loop, destroy) happens on one worker thread; the
     main thread only enqueues, so no rendering ever runs here.
@@ -860,7 +860,7 @@ class FramePreview:
     """A still window plus an input bar; every seek is a single O(1) draw."""
 
     def __init__(self, scene_cls, fps=60, out_dir="frames", use_bar=True,
-                 width=None, height=None, verbose=True, controls="input",
+                 width=None, height=None, verbose=True, controls="slider",
                  position=None):
         self.fps = int(fps)
         self.out_dir = out_dir
@@ -1154,9 +1154,9 @@ def main(argv=None):
     ap.add_argument("--fps", type=int, default=60, help="frame numbering rate")
     ap.add_argument("--at", type=int, default=0, help="first frame to show")
     ap.add_argument("--out", default="frames", help="where 's' writes PNGs")
-    ap.add_argument("--controls", default="input", metavar="{input,slider}",
-                    help="docked bar: 'input' = type a frame (default), "
-                         "'slider' = drag a progress bar to scrub")
+    ap.add_argument("--controls", default="slider", metavar="{slider,input}",
+                    help="docked bar: 'slider' = drag a progress bar (default), "
+                         "'input' = type a frame")
     ap.add_argument("--pos", default=None, metavar="X,Y",
                     help="place the window (keeps several previews apart)")
     ap.add_argument("--no-bar", action="store_true",
