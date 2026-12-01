@@ -135,7 +135,7 @@ class GetCellDemo(Scene):
 
 यह कोड क्या करता है: यह 2×2 टेबल बनाता है, `cell = t.get_cell((1, 2))` ऊपर-दाएँ सेल का पॉलीगॉन निकालता है, और `cell.animate.set_fill(RED, 0.45)` केवल उसी सेल को लाल रंगता है। फिर `get_highlighted_cell((2, 2), TEAL)` नीचे-दाएँ सेल का बैकग्राउंड ब्लॉक सीधे प्राप्त करता है और उसे फ़ेड-इन करता है।
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > नोट: `get_cell` **सेल पॉलीगॉन** (दिखाई देने वाले स्ट्रोक के साथ) लौटाता है, जो `get_highlighted_cell` के **बैकग्राउंड आयत** से अलग चीज़ है; "बैकग्राउंड रंग वाले सेल" के लिए बाद वाला आसान है (यह आपके लिए `BackgroundRectangle` के `buff`/`fill_opacity` संभाल लेता है)।
 
@@ -202,7 +202,7 @@ class GetCellDemo(Scene):
 
 यह कोड क्या करता है: पिछली प्रविष्टि जैसे ही दृश्य का दूसरा भाग — `hl = t.get_highlighted_cell((2, 2), color=TEAL)` नीचे-दाएँ सेल का बैकग्राउंड ब्लॉक प्राप्त करता है, फिर `win.play(FadeIn(hl))` उसे प्रकट करता है। चूँकि जो लौटता है वह सामान्य mobject है, आप पहले `hl.set_opacity(0)` करके बाद में एनिमेट भी कर सकते हैं।
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > नोट: यह जो ऑब्जेक्ट लौटाता है वह **स्वतः** टेबल में नहीं जोड़ा जाता — हाइलाइट को टेबल के साथ ट्रांसफ़ॉर्म कराने के लिए `t.add(hl)` करें; बस अस्थायी रूप से दिखाने के लिए सीधे `FadeIn` करें।
 

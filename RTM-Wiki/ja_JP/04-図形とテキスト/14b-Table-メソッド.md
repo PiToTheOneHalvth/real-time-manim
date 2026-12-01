@@ -135,7 +135,7 @@ class GetCellDemo(Scene):
 
 このコードの動作: 2×2のテーブルを構築し、`cell = t.get_cell((1, 2))` が右上のセルのポリゴンを取り出し、`cell.animate.set_fill(RED, 0.45)` がそのセルだけを赤く塗ります。その後 `get_highlighted_cell((2, 2), TEAL)` が右下のセルの背景ブロックを直接取得し、フェードインさせます。
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > 注意: `get_cell` は**セルのポリゴン** (可視のストローク付き) を返しますが、`get_highlighted_cell` の**背景矩形**とは異なります。「背景色付きのセル」を作るには後者の方が簡単です (`BackgroundRectangle` の `buff`/`fill_opacity` を自動処理してくれます)。
 
@@ -202,7 +202,7 @@ class GetCellDemo(Scene):
 
 このコードの動作: 前の項目と同じシーンの後半です — `hl = t.get_highlighted_cell((2, 2), color=TEAL)` が右下のセルの背景ブロックを取得し、`win.play(FadeIn(hl))` が表示させます。返されるのは通常の mobject なので、先に `hl.set_opacity(0)` を行って後からアニメーションさせることもできます。
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > 注意: 返されるオブジェクトは自動的にテーブルに**追加されません** — ハイライトをテーブルと一緒に変形させるには `t.add(hl)` を行ってください。一時的に表示するだけなら直接 `FadeIn` します。
 

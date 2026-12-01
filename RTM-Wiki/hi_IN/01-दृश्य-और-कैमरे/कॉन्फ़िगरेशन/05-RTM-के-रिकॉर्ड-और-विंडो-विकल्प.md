@@ -126,9 +126,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 
 यह कोड क्या करता है: दृश्य की सामग्री पिछले उदाहरण जैसी ही है, बस कॉल में `out_path="clips/demo.mp4"` है — आउटपुट सीधे `clips/` सबडायरेक्टरी के अंदर `demo.mp4` में जाता है, और `clips/` मौजूद न हो तो स्वचालित रूप से बन जाती है।
 
-पेज में एम्बेड किया गया वीडियो यही फ़ाइल है (अंत में नामकरण परंपरा के अनुसार `../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4` के रूप में प्रकाशित)।
+पेज में एम्बेड किया गया वीडियो यही फ़ाइल है (अंत में नामकरण परंपरा के अनुसार `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4` के रूप में प्रकाशित)।
 
-<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
 
 > नोट:
 >

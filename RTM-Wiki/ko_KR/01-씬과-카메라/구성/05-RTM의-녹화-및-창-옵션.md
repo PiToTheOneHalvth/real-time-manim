@@ -126,9 +126,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 
 이 코드가 하는 일: 씬 내용은 이전 예제와 같고, 호출에 `out_path="clips/demo.mp4"`가 들어간 것만 달라요 — 출력은 `clips/` 하위 디렉터리의 `demo.mp4`로 바로 떨어지고, `clips/`가 없으면 자동으로 만들어져요.
 
-페이지에 삽입된 영상은 이 파일 자체예요(최종적으로 명명 규칙에 따라 `../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`로 게시됨).
+페이지에 삽입된 영상은 이 파일 자체예요(최종적으로 명명 규칙에 따라 `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`로 게시됨).
 
-<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
 
 > 참고:
 >
