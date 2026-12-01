@@ -14,7 +14,8 @@
 - **There is no `manim` CLI.** It is a Python library: `MLWindow`, `fast_record_scene` / `record_scene`, `FrameServer`, `FramePreview`, `Timeline`.
 - Key capabilities: live 1920×1080@60 window, 1.9–2.8× faster MP4 recording, O(1) frame seeking, `MathTex` routed to an in-process Typst backend (no LaTeX install needed).
 - Version: read `pyproject.toml` (`project.version`); at runtime use `import real_time_manim; real_time_manim.__version__` (note: a repo-tree run can print the version of the last pip-installed copy — check `git log -1` when it matters).
-- Python >= 3.11. Windows 10+ out of the box; macOS needs MoltenVK at runtime. Recording requires `ffmpeg` on `PATH`.
+- Python >= 3.11. Windows 10+ and Linux (X11 through XCB; an XWayland desktop works) run out of the box once the native library is built or installed; macOS needs MoltenVK at runtime. Recording requires `ffmpeg` on `PATH`.
+- A machine with no display (server, container, bare SSH) cannot open a window: `RuntimeError: no X11 display ...`. Use Xvfb for headless frame export.
 
 ## 2. How to read this repository
 
@@ -30,7 +31,7 @@ Layered documentation. Work top-down and stop at the layer that answers your que
 | 6 | `RTM-Wiki/zh_CN/` | Full human manual, 144 pages, one section per API with rendered sample clips. **zh_CN is the source of truth**; every agent entry carries a `see` path back to it. |
 | 7 | `RTM-Wiki/en_US/` | English translation of the same manual (sample clips re-rendered in English). |
 | 8 | [`real_time_manim/`](real_time_manim/) | The source. Read it for ground truth: `__init__.py` (namespace re-export), `window/` (live window + play), `record.py` (recorders), `frames.py`, `preview.py`, `timeline.py`, `vulkan_*.py` (native binding). |
-| 9 | [GitHub wiki](https://github.com/Team-Axioviva/real-time-manim/wiki) | Source-level walkthrough in 9 chapters, 01 Overview → 09 Performance by Scene Type. |
+| 9 | [GitHub wiki](https://github.com/Team-Axioviva/real-time-manim/wiki) | Source-level walkthrough in 10 chapters, 01 Overview → 10 The llms.txt Strategy. |
 
 Core mental model (from the agent README §5): **the data model is ManimCE** — RTM only rasterizes it. `Scene.setup()` → `construct()` → `tear_down()` are called for you; `Scene.render()` is never driven. One window per process; `win.scene = self` and `win.close()` are required.
 
