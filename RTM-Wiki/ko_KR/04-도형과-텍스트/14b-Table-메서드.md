@@ -135,7 +135,7 @@ class GetCellDemo(Scene):
 
 이 코드가 하는 일: 2×2 테이블을 만든 후 `cell = t.get_cell((1, 2))`로 오른쪽 위 셀의 다각형을 꺼내고, `cell.animate.set_fill(RED, 0.45)`로 그 셀만 빨간색으로 칠합니다. 그 다음 `get_highlighted_cell((2, 2), TEAL)`로 오른쪽 아래 셀의 배경 블록을 직접 가져와 페이드 인합니다.
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > 참고: `get_cell`은 **셀 다각형**(보이는 획이 있음)을 반환하며, `get_highlighted_cell`의 **배경 사각형**과는 다릅니다. "배경색이 있는 셀"을 원한다면 후자가 더 쉽습니다(`BackgroundRectangle`의 `buff`/`fill_opacity`를 알아서 처리해 줍니다).
 
@@ -202,7 +202,7 @@ class GetCellDemo(Scene):
 
 이 코드가 하는 일: 이전 항목과 같은 씬의 후반부입니다 — `hl = t.get_highlighted_cell((2, 2), color=TEAL)`로 오른쪽 아래 셀의 배경 블록을 가져온 후 `win.play(FadeIn(hl))`로 나타나게 합니다. 반환되는 것이 일반 mobject이므로 먼저 `hl.set_opacity(0)`을 하고 나중에 애니메이션할 수도 있습니다.
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > 참고: 반환되는 객체는 테이블에 **자동으로 추가되지 않습니다** — 하이라이트가 테이블과 함께 변형되도록 하려면 `t.add(hl)`을 수행하세요. 일시적으로만 보여주려면 직접 `FadeIn` 하면 됩니다.
 

@@ -135,7 +135,7 @@ class GetCellDemo(Scene):
 
 O que este código faz: constrói uma tabela 2×2, `cell = t.get_cell((1, 2))` extrai o polígono da célula superior direita, e `cell.animate.set_fill(RED, 0.45)` pinta apenas essa célula de vermelho. Depois `get_highlighted_cell((2, 2), TEAL)` obtém diretamente o bloco de fundo da célula inferior direita e o faz aparecer com fade in.
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > Nota: `get_cell` retorna o **polígono da célula** (com contorno visível), que não é a mesma coisa que o **retângulo de fundo** de `get_highlighted_cell`; para "uma célula com cor de fundo", o último é mais fácil (ele cuida do `buff`/`fill_opacity` do `BackgroundRectangle` para você).
 
@@ -202,7 +202,7 @@ class GetCellDemo(Scene):
 
 O que este código faz: a segunda metade da mesma cena da entrada anterior — `hl = t.get_highlighted_cell((2, 2), color=TEAL)` obtém o bloco de fundo da célula inferior direita, e então `win.play(FadeIn(hl))` o faz aparecer. Como o que ele retorna é um mobject comum, você também pode fazer `hl.set_opacity(0)` primeiro e animar depois.
 
-<video src="../../en_US/04-Shapes-and-Text/../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
+<video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14b-Table-Methods-getcell.mp4" controls width="560"></video>
 
 > Nota: o objeto que ele retorna **não** é adicionado à tabela automaticamente — para fazer o destaque se transformar junto com a tabela, faça `t.add(hl)`; para apenas mostrá-lo temporariamente, use `FadeIn` diretamente.
 

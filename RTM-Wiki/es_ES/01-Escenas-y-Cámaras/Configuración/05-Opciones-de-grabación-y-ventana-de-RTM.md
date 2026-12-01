@@ -126,9 +126,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 
 Qué hace este código: el contenido de la escena es el mismo que el del ejemplo anterior, salvo que la llamada tiene `out_path="clips/demo.mp4"` — la salida queda directamente en `demo.mp4` dentro del subdirectorio `clips/`, y `clips/` se crea automáticamente si no existe.
 
-El video incrustado en la página es este mismo archivo (finalmente publicado, según la convención de nombres, como `../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`).
+El video incrustado en la página es este mismo archivo (finalmente publicado, según la convención de nombres, como `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`).
 
-<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
 
 > Nota:
 >

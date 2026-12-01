@@ -15,7 +15,7 @@ ManimCE 自己的 `Mobject` / `Animation` 資料模型，透過原生 Vulkan 管
 > **從這裡開始：** 先看[專案官網](https://team-axioviva.github.io/real-time-manim_website/)
 > （概覽、示範和互動式 wiki 圖譜），再看
 > [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki)（原始碼級講解）。
-> 完整手冊目前以簡體中文提供：[`RTM-Wiki/zh_CN/`](RTM-Wiki/zh_CN/README.md)。
+> 完整繁體中文手冊在 [`RTM-Wiki/zh_HK/`](RTM-Wiki/zh_HK/README.md)。
 >
 > **AI agent 請從這裡開始：** 先讀 [`RTM-Wiki/agent/README.md`](RTM-Wiki/agent/README.md)
 > —— 整套 API 已壓縮成一份可 grep 的參考，另有 [`gotchas.md`](RTM-Wiki/agent/gotchas.md)、

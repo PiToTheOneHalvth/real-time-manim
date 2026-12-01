@@ -126,9 +126,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 
 Что делает этот код: содержимое сцены совпадает с предыдущим примером, за исключением того, что в вызове указано `out_path="clips/demo.mp4"` — результат попадает прямо в `demo.mp4` в подкаталоге `clips/`, и `clips/` создаётся автоматически, если его нет.
 
-Видео, встроенное на странице, — это сам этот файл (в итоге опубликованный по соглашению об именовании как `../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`).
+Видео, встроенное на странице, — это сам этот файл (в итоге опубликованный по соглашению об именовании как `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`).
 
-<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
 
 > Примечание:
 >

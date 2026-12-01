@@ -126,9 +126,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 
 このコードの動作：シーン内容は前のサンプルと同じですが、呼び出しに`out_path="clips/demo.mp4"`を指定しています。出力は`clips/`サブディレクトリ内の`demo.mp4`に直接保存され、`clips/`が存在しなければ自動的に作成されます。
 
-ページに埋め込まれた動画はこのファイルそのものです（命名規則に従い最終的に`../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`として公開）。
+ページに埋め込まれた動画はこのファイルそのものです（命名規則に従い最終的に`../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4`として公開）。
 
-<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
 
 > 注意：
 >

@@ -17,7 +17,7 @@
 > पर अवलोकन, डेमो और इंटरैक्टिव wiki ग्राफ़ देखें, और
 > [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki) पर सोर्स-लेवल
 > walkthrough।
-> पूरा अंग्रेज़ी मैनुअल [`RTM-Wiki/en_US/`](RTM-Wiki/en_US/README.md) में है।
+> पूरा हिन्दी मैनुअल [`RTM-Wiki/hi_IN/`](RTM-Wiki/hi_IN/README.md) में है।
 >
 > **AI एजेंट:** पहले [`RTM-Wiki/agent/README.md`](RTM-Wiki/agent/README.md) पढ़ें — पूरा API
 > एक grep-friendly संदर्भ में, साथ में [`gotchas.md`](RTM-Wiki/agent/gotchas.md),

@@ -26,7 +26,7 @@ Innerhalb eines Kapitels:
 ```
 <chapter>/README.md             der Kapitelindex (Seitenliste + Beispielclip und Einstiegspunkt im Quellcode jeder Seite)
 <chapter>/<page>.md             die Seite (Titel + Einleitung + ein Abschnitt pro Funktion: Signatur / Parametertabelle / Beispielcode / Video / Hinweise)
-<chapter>/../de_DE/assets/RTM output    die Beispielclips des Kapitels (die in den Seiten eingebetteten mp4s)
+../en_US/<chapter>/assets/RTM output    die Beispielclips des Kapitels (die in den Seiten eingebetteten mp4s)
 <chapter>/assets/RTM code/      die Demo-Skripte, die diese Clips erzeugen (die Codeblöcke der Seiten stimmen Wort für Wort damit überein)
 ```
 
@@ -42,7 +42,7 @@ Innerhalb eines Kapitels:
 Die Beispielskripte hängen nur von RTM selbst ab (`fast_record_scene` rendert offline, ohne Fenster):
 
 ```powershell
-# eine Seite: alle Beispiele der Seite rendern und zum Video der Seite zusammenfügen (geschrieben nach ../de_DE/assets/RTM output)
+# eine Seite: alle Beispiele der Seite rendern und zum Video der Seite zusammenfügen (geschrieben nach ../en_US/<chapter>/assets/RTM output)
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
 
 # ein einzelnes Beispiel rendern
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 
 - Die Ausgabe ist fest auf **1920×1080@60** (ein Skript, das `MLWindow(960, 540)` schreibt, wird korrigiert und gibt einen Hinweis aus; das ist beabsichtigt);
 - Zum Ausführen eines Skripts muss `PYTHONPATH` auf das Wurzelverzeichnis des real-time-manim-Repositories zeigen (oder man führt es innerhalb dieses Repositories aus);
-- Das `<video>` jeder Seite liegt unter `../de_DE/assets/RTM output` und heißt `<page>-<sample>.mp4`.
+- Das `<video>` jeder Seite liegt unter `../en_US/<chapter>/assets/RTM output` und heißt `<page>-<sample>.mp4`.
 
 ## Caches (drei Ebenen, unterschiedlich geleert)
 
