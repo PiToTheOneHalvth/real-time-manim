@@ -3,8 +3,8 @@
 ![Real-Time-Manim V2 banner](https://raw.githubusercontent.com/Team-Axioviva/real-time-manim/main/banner.jpg)
 
 [![PyPI](https://img.shields.io/pypi/v/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
-[![Python](https://img.shields.io/pypi/pyversions/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS-lightgrey.svg)](https://github.com/Team-Axioviva/real-time-manim)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://pypi.org/project/real-time-manim/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](https://github.com/Team-Axioviva/real-time-manim#install)
 [![Downloads](https://img.shields.io/pypi/dm/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Team-Axioviva/real-time-manim/blob/main/LICENSE)
 [![AI agents](https://img.shields.io/badge/AI%20agents-llms.txt-blueviolet.svg)](https://github.com/Team-Axioviva/real-time-manim/blob/main/llms.txt)
@@ -15,11 +15,23 @@ A **Vulkan-accelerated, real-time rendering backend for
 watched **live**, seeked to any frame instantly, and recorded to MP4 several
 times faster than the default renderer.
 
+```python
+from real_time_manim import *          # NOT `import manim` — see below
+
+class Hello(Scene):
+    def construct(self):
+        win = MLWindow(1920, 1080)     # always 1920x1080 @ 60
+        win.scene = self               # required
+        win.play(Create(Circle()), run_time=1.0)
+        win.close()                    # required: flushes the encoder
+
+fast_record_scene(Hello, "hello.mp4")
+```
+
 > **Start here:** the [project website](https://team-axioviva.github.io/real-time-manim_website/)
-> for demos and the interactive wiki graph, and the
-> [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki) for the
-> source-level walkthrough. 中文说明：
-> [README.zh-CN.md](https://github.com/Team-Axioviva/real-time-manim/blob/main/README.zh-CN.md).
+> for demos, the [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki)
+> for the source-level walkthrough (10 chapters), and the
+> [Chinese README](https://github.com/Team-Axioviva/real-time-manim/blob/main/README.zh-CN.md).
 >
 > **AI agents:** start with
 > [`RTM-Wiki/agent/README.md`](https://github.com/Team-Axioviva/real-time-manim/blob/main/RTM-Wiki/agent/README.md)
@@ -35,11 +47,27 @@ pip install real-time-manim
 pip install "real-time-manim[typst]"   # optional: in-process Typst math backend
 ```
 
-The wheel bundles the platform binary (`vulkan_core.dll` on Windows,
-`vulkan_core.dylib` on Apple Silicon); no native build step. You need a Vulkan
-GPU/driver, and `ffmpeg` on `PATH` to record. **macOS** also needs MoltenVK at
-runtime (`brew install molten-vk`); Intel Macs can build the dylib with
-`bash native/build_mac.sh`.
+| Platform | Wheel on PyPI | Native binary | Extra runtime needs |
+| --- | --- | --- | --- |
+| **Windows 10+** (x86-64) | yes | bundled `vulkan_core.dll` | a Vulkan driver (comes with the GPU driver) |
+| **macOS 12+** (Apple Silicon) | yes | bundled `vulkan_core.dylib` | `brew install molten-vk` |
+| **Linux** (x86-64, X11) | **not yet** — use the sdist | build once (below) | `libvulkan1`, `libxcb1` |
+
+**Linux** talks to X11 through XCB, so a Wayland desktop works through XWayland. There is no
+Linux wheel on PyPI yet, so `pip install` falls back to the sdist; build the shared object once
+and it is picked up from next to the package:
+
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg                 # runtime (Debian/Ubuntu)
+sudo apt install build-essential libvulkan-dev libxcb1-dev # only to build
+pip install real-time-manim
+bash native/build_linux.sh --install                       # -> real_time_manim/vulkan_core.so
+python -c "import real_time_manim"                         # smoke test
+```
+
+A machine **without a desktop** (server, container, bare SSH) has no display to attach to and
+raises `RuntimeError: no X11 display: DISPLAY is unset …`. Run it under Xvfb for headless frame
+export: `Xvfb :99 & DISPLAY=:99 python scene.py`.
 
 ---
 
@@ -97,13 +125,38 @@ fs = FrameServer(MyScene)
 fs.save_frame(2.5, "frame.png")
 fs.export_frames("frames/", [0.0, 1.5, 3.0])
 fs.close()
-FramePreview(MyScene).run()
+FramePreview(MyScene).run()           # draggable bar by default; controls="input" for the text field
 ```
 
 The recorders accept a `Scene` subclass / instance / no-arg callable and return
 `{out_path, windows, files, with_audio}`. `jobs="auto"` splits only for an
 importable single-window scene of at least 240 frames; move expensive pure setup
 into `prepare()` so every worker shares it.
+
+---
+
+## What's new in 2.0.14
+
+**Linux support.** The renderer now builds and runs on Linux through an X11/XCB backend:
+
+- `native/platform_linux.c` — XCB window creation (hidden when offline), event pump, swapchain
+  rebuild on resize, `WM_DELETE_WINDOW` handling, shutdown;
+- `vulkan_init.c` selects `VK_KHR_xcb_surface` on Linux; Windows and macOS keep their existing
+  branches untouched;
+- the readback ring and the primitive queues are now shared by Windows and Linux
+  (`readback_common.c`, `draw_state.c`) instead of duplicated per platform;
+- `native/build_linux.sh` builds `vulkan_core.so`; `core.py` finds it next to the package;
+- a machine with no display fails with an actionable `RuntimeError` that names `Xvfb`.
+
+**Verified on three platforms in CI:** Linux (Ubuntu + Xvfb + Mesa lavapipe, which renders a
+frame with no GPU at all), Windows (MSVC build with an export check) and macOS (dylib + wheel).
+The port was also checked on real hardware: on macOS the dylib built from this tree is
+byte-identical to the one built from 2.0.13 on the same machine, with unchanged frame hashes; on
+Windows the refactored readback produces identical PNGs.
+
+**Smaller changes:** `FramePreview` opens with the draggable progress bar by default
+(`controls="input"` restores the text field); the Linux install path is documented in all eleven
+READMEs and in the wiki.
 
 ---
 
@@ -126,11 +179,7 @@ into `prepare()` so every worker shares it.
   `from manim import ...` code.
 - **Math without LaTeX** — `MathTex` routes to an in-process **Typst** backend
   (`RTM_TYPST=0` disables it).
-
-**New in 2.0.13:** documentation refresh — a redesigned package page, a Chinese
-README, and the recovered pull-request history in `PR_HISTORY.md`. No engine
-changes: `native/` is identical to 2.0.12, and `real_time_manim/` differs only
-in the version fallback.
+- **Three platforms** — Windows 10+, macOS (MoltenVK) and Linux (X11/XCB).
 
 ---
 
@@ -181,6 +230,8 @@ class Terrain(ThreeDScene):
   (`atexit` is only a best-effort fallback and cannot report encoder errors).
 - There is no `manim` CLI — RTM is a library: `MLWindow`, the recorders,
   `FrameServer`, `FramePreview`, `Timeline`.
+- **Linux needs a display.** No `DISPLAY` means `RuntimeError: no X11 display …`;
+  use Xvfb for headless rendering.
 
 ---
 
