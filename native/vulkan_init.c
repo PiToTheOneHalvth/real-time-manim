@@ -101,7 +101,7 @@ VkImageView g_depth_view = VK_NULL_HANDLE;
 HWND g_hwnd = NULL;
 
 HINSTANCE g_hinst = NULL;
-#else
+#elif defined(__APPLE__)
 void *g_metal_layer = NULL;
 
 uint32_t g_last_img_idx = 0;
@@ -112,6 +112,15 @@ uint32_t g_readback_fence_idx = 0;
 VkBuffer g_readback_buf = VK_NULL_HANDLE;
 VkDeviceMemory g_readback_mem = VK_NULL_HANDLE;
 void *g_readback_map = NULL;
+#else /* __linux__ */
+#include <xcb/xcb.h>
+// vulkan.h does not pull in the platform surface headers; VkXcbSurfaceCreateInfoKHR,
+// vkCreateXcbSurfaceKHR and VK_KHR_XCB_SURFACE_EXTENSION_NAME live here.
+#include <vulkan/vulkan_xcb.h>
+xcb_connection_t *g_xcb_conn = NULL;
+xcb_window_t g_xcb_win = 0;
+int g_xcb_w = 0;
+int g_xcb_h = 0;
 #endif
 
 bool g_is_ready = false;
@@ -257,14 +266,17 @@ static int CreateInstance(void) {
 
     ci.ppEnabledExtensionNames = extensions;
 
-    if (vkCreateInstance(&ci, NULL, &g_inst) != VK_SUCCESS) {
+    VkResult create_res = vkCreateInstance(&ci, NULL, &g_inst);
 
-        fprintf(stderr, "Failed to create Vulkan instance!\n");
+    if (create_res != VK_SUCCESS) {
+
+        fprintf(stderr, "Failed to create Vulkan instance! (VkResult %d)\n",
+                (int)create_res);
 
         return 0;
 
     }
-#else
+#elif defined(__APPLE__)
     const char *extensions[] = {
 
         VK_KHR_SURFACE_EXTENSION_NAME,
@@ -294,6 +306,70 @@ static int CreateInstance(void) {
         return 0;
 
     }
+#else /* __linux__ */
+    const char *extensions[] = {
+
+        VK_KHR_SURFACE_EXTENSION_NAME,
+
+        VK_KHR_XCB_SURFACE_EXTENSION_NAME
+
+    };
+
+    VkInstanceCreateInfo ci = {0};
+
+    ci.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+
+    ci.pApplicationInfo = &app_info;
+
+    ci.enabledExtensionCount = 2;
+
+    ci.ppEnabledExtensionNames = extensions;
+
+    VkResult create_res = vkCreateInstance(&ci, NULL, &g_inst);
+
+    if (create_res != VK_SUCCESS) {
+
+        fprintf(stderr, "Failed to create Vulkan instance! (VkResult %d)\n",
+                (int)create_res);
+
+        // -9 is VK_ERROR_EXTENSION_NOT_PRESENT: the loader cannot offer
+        // VK_KHR_xcb_surface when no Vulkan driver (ICD) is installed, which is
+        // the usual cause on a machine without a GPU/driver.
+        uint32_t ext_count = 0;
+
+        vkEnumerateInstanceExtensionProperties(NULL, &ext_count, NULL);
+
+        int has_xcb = 0;
+
+        if (ext_count) {
+
+            VkExtensionProperties *props =
+                (VkExtensionProperties *)malloc(sizeof(*props) * ext_count);
+
+            if (props &&
+                vkEnumerateInstanceExtensionProperties(NULL, &ext_count, props)
+                    == VK_SUCCESS) {
+
+                for (uint32_t i = 0; i < ext_count; i++) {
+
+                    if (strcmp(props[i].extensionName, "VK_KHR_xcb_surface") == 0)
+                        has_xcb = 1;
+
+                }
+
+            }
+
+            free(props);
+
+        }
+
+        fprintf(stderr, "  %u instance extension(s) available; "
+                        "VK_KHR_xcb_surface=%s\n", ext_count,
+                has_xcb ? "yes" : "NO");
+
+        return 0;
+
+    }
 #endif
 
     return 1;
@@ -317,7 +393,7 @@ static int CreateSurface(void) {
         return 0;
 
     }
-#else
+#elif defined(__APPLE__)
     VkMetalSurfaceCreateInfoEXT ci = {0};
 
     ci.sType = VK_STRUCTURE_TYPE_METAL_SURFACE_CREATE_INFO_EXT;
@@ -327,6 +403,22 @@ static int CreateSurface(void) {
     if (vkCreateMetalSurfaceEXT(g_inst, &ci, NULL, &g_surface) != VK_SUCCESS) {
 
         fprintf(stderr, "Failed to create Metal surface!\n");
+
+        return 0;
+
+    }
+#else /* __linux__ */
+    VkXcbSurfaceCreateInfoKHR ci = {0};
+
+    ci.sType = VK_STRUCTURE_TYPE_XCB_SURFACE_CREATE_INFO_KHR;
+
+    ci.connection = g_xcb_conn;
+
+    ci.window = g_xcb_win;
+
+    if (vkCreateXcbSurfaceKHR(g_inst, &ci, NULL, &g_surface) != VK_SUCCESS) {
+
+        fprintf(stderr, "Failed to create XCB surface!\n");
 
         return 0;
 
@@ -387,7 +479,7 @@ static void CreateLogicalDevice(void) {
     dci.enabledExtensionCount = 1;
 
     dci.ppEnabledExtensionNames = exts;
-#else
+#elif defined(__APPLE__)
     const char *exts[] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME, "VK_KHR_portability_subset" };
 
     VkDeviceCreateInfo dci = {0};
@@ -399,6 +491,20 @@ static void CreateLogicalDevice(void) {
     dci.pQueueCreateInfos = &qci;
 
     dci.enabledExtensionCount = 2;
+
+    dci.ppEnabledExtensionNames = exts;
+#else /* __linux__ */
+    const char *exts[] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME };
+
+    VkDeviceCreateInfo dci = {0};
+
+    dci.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
+
+    dci.queueCreateInfoCount = 1;
+
+    dci.pQueueCreateInfos = &qci;
+
+    dci.enabledExtensionCount = 1;
 
     dci.ppEnabledExtensionNames = exts;
 #endif
@@ -1428,7 +1534,7 @@ void Render_Init(HWND hwnd, int width, int height, HINSTANCE hinst) {
     g_hinst = hinst;
 
     g_swapchain_ext = (VkExtent2D){(uint32_t)width, (uint32_t)height};
-#else
+#elif defined(__APPLE__)
 void Render_Init(void *metal_layer, int width, int height) {
 
     g_metal_layer = metal_layer;
@@ -1436,6 +1542,18 @@ void Render_Init(void *metal_layer, int width, int height) {
     // The swapchain must track the CAMetalLayer's PHYSICAL pixel size
     // (drawableSize), not the requested point size.
     Mac_GetDrawableSize(&width, &height);
+
+    g_swapchain_ext = (VkExtent2D){(uint32_t)width, (uint32_t)height};
+#else /* __linux__ */
+void Render_Init(xcb_connection_t *conn, xcb_window_t win, int width, int height) {
+
+    g_xcb_conn = conn;
+
+    g_xcb_win = win;
+
+    g_xcb_w = width;
+
+    g_xcb_h = height;
 
     g_swapchain_ext = (VkExtent2D){(uint32_t)width, (uint32_t)height};
 #endif
@@ -1578,8 +1696,11 @@ void RecreateSwapchain(void) {
         width = rect.right - rect.left;
         height = rect.bottom - rect.top;
     }
-#else
+#elif defined(__APPLE__)
     Mac_GetDrawableSize(&width, &height);
+#else /* __linux__ */
+    width = g_xcb_w;
+    height = g_xcb_h;
 #endif
     if (width == 0 || height == 0) return;
 

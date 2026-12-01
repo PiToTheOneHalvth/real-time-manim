@@ -58,7 +58,10 @@ echo [msvc] Vulkan SDK: %VK%
 if not exist "..\dist\release" mkdir "..\dist\release" >nul 2>&1
 
 set "SRC="
-for %%f in (*.c) do set "SRC=!SRC! %%f"
+rem platform_linux.c needs <xcb/xcb.h>; it is built by build_linux.sh, not here.
+for %%f in (*.c) do (
+    if /I not "%%f"=="platform_linux.c" set "SRC=!SRC! %%f"
+)
 for %%f in (draw\*.c) do set "SRC=!SRC! %%f"
 
 echo [msvc] sources:!SRC!

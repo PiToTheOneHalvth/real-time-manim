@@ -190,6 +190,7 @@ $OutputPath = Join-Path $OutputDir $OutputName
 $SourceFiles = @(
     "platform.c",
     "readback_common.c",
+    "draw_state.c",
     "vulkan_init.c",
     "vulkan_draw.c",
     "vulkan_texture.c",
