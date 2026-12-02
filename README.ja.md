@@ -80,7 +80,7 @@ class Hello(Scene):
         win.scene = self              # 必須
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # 必須：フラッシュしてエンコーダーを終了
+        win.close()                   # 必須：残りのデータを書き出してエンコーダーを完了させる
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```
@@ -90,7 +90,7 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 
 > **ManimCE を別途インストールする必要はなく、`import manim` も不要です。** RTM は
 > ManimCE **0.21.0** を同梱し、名前空間全体を再エクスポートします。`manim` ではなく
-> `real_time_manim` をインポートしてください。クラス identity が分裂します。
+> `real_time_manim` を先にインポートしてください。順序を誤るとクラス同一性が分裂します。
 
 ---
 
@@ -192,8 +192,8 @@ FramePreview(MyScene).run()
 
 レコーダーは `Scene` サブクラス / インスタンス / 引数なし callable を受け取り、
 `{out_path, windows, files, with_audio}` を返します。`jobs="auto"` はインポート可能で
-単一ウィンドウ、240 フレーム以上のシーンだけを分割します。高コストな純粋データの準備は
-`prepare()` に移し、各ワーカーで共有してください。
+単一ウィンドウ、240 フレーム以上のシーンだけを分割します。重い純粋な準備処理は
+`prepare()` に移してワーカー間で共有してください。
 
 ---
 
@@ -202,8 +202,8 @@ FramePreview(MyScene).run()
 - 出力は**1920×1080 @ 60 fps に固定**です。他の値は `[rtm] forcing ...` を出して補正されます。
 - **1 プロセスにつき 1 ウィンドウ**。`win.scene = self` と `win.close()` が必須です
   （`atexit` はベストエフォートのフォールバックで、エンコーダーのエラーを報告できません）。
-- `manim` CLI はありません——RTM はライブラリです：`MLWindow`、レコーダー、`FrameServer`、
-  `FramePreview`、`Timeline`。
+- `manim` CLI はありません。RTM はライブラリです（`MLWindow`、レコーダー、`FrameServer`、
+  `FramePreview`、`Timeline`）。
 
 ---
 
