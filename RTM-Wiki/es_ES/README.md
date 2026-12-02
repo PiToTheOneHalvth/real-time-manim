@@ -34,7 +34,7 @@ Dentro de un capítulo:
 
 1. Empiece por el `README.md` del capítulo y luego abra las páginas que necesite;
 2. Cada página tiene una forma fija: **una sección por función (o grupo de parámetros)**, que contiene una firma, una tabla de parámetros, código de ejemplo completo, un vídeo de ejemplo y notas opcionales;
-3. En las tablas de parámetros: `accepted` = valores utilizables; `not recommended` = utilizables pero evítelos; `not wired / unwired` = RTM no lo leerá (la descripción indica la alternativa);
+3. En las tablas de parámetros: **puede rellenar** = valores utilizables; **no rellenar** = la clave sí actúa, déjala en paz; **no cableado/a** = RTM no lee esa clave (la descripción indica la alternativa);
 4. El vídeo solo demuestra el efecto del parámetro; la tabla de parámetros y el texto «Qué hace este código» son la autoridad.
 
 ## Cómo producir los ejemplos

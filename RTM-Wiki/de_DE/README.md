@@ -34,7 +34,7 @@ Innerhalb eines Kapitels:
 
 1. Mit der `README.md` des Kapitels beginnen und dann in die benötigten Seiten wechseln;
 2. Jede Seite hat eine feste Struktur: **ein Abschnitt pro Funktion (oder Parametergruppe)** mit Signatur, Parametertabelle, vollständigem Beispielcode, einem Beispielvideo und optionalen Hinweisen;
-3. In den Parametertabellen: `accepted` = verwendbare Werte; `not recommended` = verwendbar, aber nicht empfohlen; `not wired / unwired` = RTM liest den Wert nicht (die Beschreibung nennt die Alternative);
+3. In den Parametertabellen bedeutet **eintragen** = zulässige Werte, **nicht ausfüllen** = der Schlüssel wirkt tatsächlich, also Finger weg, und **nicht angebunden** = RTM liest den Schlüssel nicht (die Beschreibung nennt den Ersatz).
 4. Das Video zeigt nur die Wirkung des Parameters — maßgeblich sind die Parametertabelle und der Text unter „Was dieser Code tut“.
 
 ## Wie die Beispiele erzeugt werden
