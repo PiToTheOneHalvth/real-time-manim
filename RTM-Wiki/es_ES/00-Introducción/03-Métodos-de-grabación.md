@@ -107,4 +107,4 @@ fs.close()
 
 **Resumen**: para la salida diaria, `fast_record_scene`; para mostrar a la gente el renderizado mientras ocurre, `record_scene` (o `fast_record_scene(hidden=False)`: aparece una ventana pero el resultado sigue siendo exacto por fotograma); para ajustar animaciones y localizar un fotograma, `FramePreview` / `FrameServer`.
 
-Véase también: [Installation](01-Instalación.md) · [RTM record and window options](../01-Escenas-y-Cámaras/Configuración/05-Opciones-de-grabación-y-ventana-de-RTM.md)
+Véase también: [Instalación](01-Instalación.md) · [RTM record and window options](../01-Escenas-y-Cámaras/Configuración/05-Opciones-de-grabación-y-ventana-de-RTM.md)

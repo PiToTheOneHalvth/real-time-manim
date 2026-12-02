@@ -381,4 +381,4 @@ Qué hace este código: tres cuadrados azules contiguos reproducen primero `spac
 
 ---
 
-Véase también: [Positioning](02-Posicionamiento.md) · [Scaling, Rotation and Stretching](04-Escalado-rotación-y-estiramiento.md)
+Véase también: [Posicionamiento](02-Posicionamiento.md) · [Scaling, Rotation and Stretching](04-Escalado-rotación-y-estiramiento.md)

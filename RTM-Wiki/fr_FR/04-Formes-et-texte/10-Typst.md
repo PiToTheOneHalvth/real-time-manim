@@ -4,7 +4,7 @@ RTM dispose d'un chemin de rendu **Typst** intégré : composez des formules et 
 
 > **Spécifique à RTM** : `Typst` / `TypstMath` sont des classes de composition RTM ; ManimCE 0.21 n'a **pas** `TypstMath`, donc les trois exemples de cette section sont **des rendus RTM uniquement** (il n'y a pas d'équivalent ManimCE).
 >
-> **Le premier rendu attend le compilateur** : avec un cache froid, une compilation Typst (ou LaTeX en repli) prend de quelques centaines de millisecondes à une ou deux secondes ; avec une fenêtre visible, RTM affiche un petit message « compilation de la formule » (voir [Quickstart](../00-Premiers-pas/02-Démarrage-rapide.md)) ; ce n'est pas un blocage.
+> **Le premier rendu attend le compilateur** : avec un cache froid, une compilation Typst (ou LaTeX en repli) prend de quelques centaines de millisecondes à une ou deux secondes ; avec une fenêtre visible, RTM affiche un petit message « compilation de la formule » (voir [Démarrage rapide](../00-Premiers-pas/02-Démarrage-rapide.md)) ; ce n'est pas un blocage.
 
 ## Paramètres
 

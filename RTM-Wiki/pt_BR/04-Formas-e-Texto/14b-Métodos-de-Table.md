@@ -1,6 +1,6 @@
 # Métodos de Table
 
-Os quatro métodos de instância de [Tables](14-Tabelas.md): adicionar um bloco de destaque a uma célula, extrair uma célula, obter um bloco de fundo "já destacado" e a própria animação de entrada organizada da tabela. Um exemplo por método.
+Os quatro métodos de instância de [Tabelas](14-Tabelas.md): adicionar um bloco de destaque a uma célula, extrair uma célula, obter um bloco de fundo "já destacado" e a própria animação de entrada organizada da tabela. Um exemplo por método.
 
 > **A posição `pos` é `(row, column)`, começando em 1**: `(1, 1)` é a célula superior esquerda — diferente da indexação do Python (que começa em 0), os quatro métodos usam esse mesmo sistema de coordenadas.
 
@@ -270,4 +270,4 @@ O que este código faz: a primeira tabela é simplesmente `win.play(t1.create())
 
 ---
 
-Veja também: [Tables](14-Tabelas.md) · [Matrices](13-Matrizes.md) · [Text](08-Texto.md)
+Veja também: [Tabelas](14-Tabelas.md) · [Matrizes](13-Matrizes.md) · [Text](08-Texto.md)

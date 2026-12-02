@@ -268,4 +268,4 @@ Qué hace este código: se colocan cinco puntos rojos en un círculo de radio 1.
 
 ---
 
-Véase también: [Positioning](02-Posicionamiento.md) · [Updaters](08-Updaters-métodos-en-Mobject.md)
+Véase también: [Posicionamiento](02-Posicionamiento.md) · [Updaters](08-Updaters-métodos-en-Mobject.md)

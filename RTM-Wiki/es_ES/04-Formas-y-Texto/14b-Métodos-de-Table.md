@@ -1,6 +1,6 @@
 # Métodos de Table
 
-Los cuatro métodos de instancia de [Tables](14-Tablas.md): añadir un bloque de resaltado a una celda, extraer una celda, obtener un bloque de fondo "ya resaltado" y la propia animación de entrada organizada de la tabla. Un ejemplo por método.
+Los cuatro métodos de instancia de [Tablas](14-Tablas.md): añadir un bloque de resaltado a una celda, extraer una celda, obtener un bloque de fondo "ya resaltado" y la propia animación de entrada organizada de la tabla. Un ejemplo por método.
 
 > **La posición `pos` es `(row, column)`, con base 1**: `(1, 1)` es la celda superior izquierda; a diferencia del indexado de Python (que empieza en 0), los cuatro métodos usan este mismo sistema de coordenadas.
 
@@ -270,4 +270,4 @@ Qué hace este código: la primera tabla es simplemente `win.play(t1.create())`,
 
 ---
 
-Véase también: [Tables](14-Tablas.md) · [Matrices](13-Matrices.md) · [Text](08-Text.md)
+Véase también: [Tablas](14-Tablas.md) · [Matrices](13-Matrices.md) · [Text](08-Text.md)
