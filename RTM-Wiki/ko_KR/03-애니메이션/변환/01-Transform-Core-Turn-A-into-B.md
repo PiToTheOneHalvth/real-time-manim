@@ -38,7 +38,7 @@ Transform(mobject, target_mobject, path_func=None, path_arc=0, path_arc_axis=Non
 ReplacementTransform(mobject, target_mobject, **kwargs)
 ```
 
-`Transform`과 동일한 모프이지만 `replace_mobject_with_target_in_scene`이 `True`로 고정됩니다: **완료되면 소스 객체가 사라지고 대상이 씬을接管합니다**. 수식 유도/개념 교체에 첫 번째 선택입니다.
+`Transform`과 동일한 모프이지만 `replace_mobject_with_target_in_scene`이 `True`로 고정됩니다: **완료되면 소스 객체가 사라지고 대상이 씬을 넘겨받습니다**. 수식 유도/개념 교체에 첫 번째 선택입니다.
 
 | 매개변수 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ MoveToTarget(mobject, **kwargs)
 
 #### 예제: Transform / ReplacementTransform / MoveToTarget
 
-페이지별 예제 (`../../../en_US/03-Animations/Transforms/assets/RTM code/01-Transform-Core.py`): `Transform`의 `path_arc` 호 경로와 사용자 정의 `path_func`, `ReplacementTransform`의 "소스 사라지고 대상接管", 그리고 `MoveToTarget` `generate_target()` 흐름에 대해 각각 한 세그먼트씩 있습니다. 소스와 대상은 모양/위치/색상이 다르므로 각 단계에서 정확히 무엇이 변하는지 볼 수 있습니다.
+페이지별 예제 (`../../../en_US/03-Animations/Transforms/assets/RTM code/01-Transform-Core.py`): `Transform`의 `path_arc` 호 경로와 사용자 정의 `path_func`, `ReplacementTransform`의 "소스 사라지고 대상이 넘겨받기", 그리고 `MoveToTarget` `generate_target()` 흐름에 대해 각각 한 세그먼트씩 있습니다. 소스와 대상은 모양/위치/색상이 다르므로 각 단계에서 정확히 무엇이 변하는지 볼 수 있습니다.
 
 ```python
 import os
@@ -179,7 +179,7 @@ class Page_01_Transform_Core(Scene):
         win.play(FadeOut(VGroup(lab2, sq2)), run_time=0.5)
 
         # --- 3. ReplacementTransform: when done the source disappears and the target takes over the scene ---
-        # --- 3. ReplacementTransform: 완료 시 소스가 사라지고 대상이 씬을接管합니다 ---
+        # --- 3. ReplacementTransform: 완료 시 소스가 사라지고 대상이 씬을 넘겨받습니다 ---
         lab3 = VGroup(
             Text("ReplacementTransform(left, right,", font_size=30, color=GREY_B),
             Text("                     run_time=1.2)", font_size=30, color=GREY_B),
@@ -216,7 +216,7 @@ class Page_01_Transform_Core(Scene):
 
 - 첫 번째 세그먼트는 파란색 사각형을 90° 호를 따라 녹색 원으로 모프합니다(`path_arc=PI/2`; 모양/위치/색상이 모두 변경되며, 완료 시 사각형은 원 모양 그대로 제자리에 남습니다).
 - 두 번째 세그먼트는 사용자 정의 `path_func=arc_up`으로 교체합니다: 사각형이 삼각형으로 변할 때 보간된 모든 점들이 위로 호를 그린 후 다시 내려옵니다.
-- 세 번째 세그먼트는 `ReplacementTransform`을 사용하여 왼쪽의 `left` 텍스트를 오른쪽의 `right` 텍스트로 변환합니다 — 소스는 단순히 사라지고 대상이接管합니다.
+- 세 번째 세그먼트는 `ReplacementTransform`을 사용하여 왼쪽의 `left` 텍스트를 오른쪽의 `right` 텍스트로 변환합니다 — 소스는 단순히 사라지고 대상이 넘겨받습니다.
 - 네 번째 세그먼트는 `generate_target()`을 호출하여 대상 상태(오른쪽으로 3단위 이동, 1.6배 확대, 녹색 채우기)를 설정한 후 `MoveToTarget`을 한 번에 재생합니다.
 
 <video src="../../../en_US/03-Animations/Transforms/assets/RTM output/01-Transform-Core.mp4" controls width="560"></video>
