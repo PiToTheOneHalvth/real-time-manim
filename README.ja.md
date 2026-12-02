@@ -65,6 +65,7 @@ python -c "import real_time_manim"            # スモークテスト
 **デスクトップのない**マシン（サーバー、コンテナ、素の SSH セッション）には表示先がないため、
 `RuntimeError: no X11 display ...` になります。ヘッドレスでフレームを書き出すには Xvfb を使います
 （`Xvfb :99 & DISPLAY=:99 python scene.py`）。
+
 ---
 
 ## クイックスタート

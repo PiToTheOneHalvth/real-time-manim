@@ -65,6 +65,7 @@ python -c "import real_time_manim"            # test de fumée
 Une machine **sans bureau** (serveur, conteneur, session SSH nue) n'a pas d'affichage et lève
 `RuntimeError: no X11 display ...`. Pour exporter des images sans écran, lancez-la sous Xvfb
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## Démarrage rapide

@@ -65,6 +65,7 @@ python -c "import real_time_manim"            # prueba rápida
 Una máquina **sin escritorio** (servidor, contenedor, sesión SSH sin X) no tiene pantalla y lanza
 `RuntimeError: no X11 display ...`. Para exportar fotogramas sin cabeza, ejecútalo bajo Xvfb
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## Inicio rápido

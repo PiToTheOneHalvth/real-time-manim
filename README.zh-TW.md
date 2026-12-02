@@ -61,6 +61,7 @@ python -c "import real_time_manim"            # 快速驗證
 **沒有桌面的機器**（伺服器、容器、純 SSH 連線）沒有可顯示的畫面，會拋出
 `RuntimeError: no X11 display ...`。需要無介面匯出畫格時，改用 Xvfb 執行
 （`Xvfb :99 & DISPLAY=:99 python scene.py`）。
+
 ---
 
 ## 快速開始

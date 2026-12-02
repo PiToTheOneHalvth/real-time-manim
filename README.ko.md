@@ -65,6 +65,7 @@ python -c "import real_time_manim"            # 스모크 테스트
 **데스크톱이 없는** 머신(서버, 컨테이너, 순수 SSH 세션)은 표시할 화면이 없어
 `RuntimeError: no X11 display ...`를 던집니다. 헤드리스로 프레임을 내보내려면 Xvfb에서 실행하세요
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## 빠른 시작

@@ -65,6 +65,7 @@ python -c "import real_time_manim"            # teste rápido
 Uma máquina **sem desktop** (servidor, contêiner, sessão SSH pura) não tem display e levanta
 `RuntimeError: no X11 display ...`. Para exportar quadros sem interface, rode sob Xvfb
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## Início rápido

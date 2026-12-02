@@ -67,6 +67,7 @@ python -c "import real_time_manim"            # Rauchtest
 Eine Maschine **ohne Desktop** (Server, Container, reine SSH-Sitzung) hat kein Display und wirft
 `RuntimeError: no X11 display ...`. Für kopflosen Frame-Export unter Xvfb starten
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## Schnellstart
