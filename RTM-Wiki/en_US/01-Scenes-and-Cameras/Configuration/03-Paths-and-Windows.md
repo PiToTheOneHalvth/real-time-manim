@@ -10,7 +10,7 @@ Everything you want can be done, only the entry point has changed — for the co
 
 ### `config` output-path keys (cheat-sheet C; the final clip is not wired up, intermediate products see `tex_dir` / `text_dir` / `assets_dir`)
 
-**What it does**: in ManimCE this batch of keys assembles directory templates like `media/videos/...` and `media/Tex`; RTM's **final clip** does not go through this template — the product is a single file, `out_path` (plus a temporary manim `media/` directory that is cleaned up automatically after recording).
+**What it does**: in ManimCE these keys assemble directory templates like `media/videos/...` and `media/Tex`; RTM's **final clip** does not go through this template — the product is a single file, `out_path` (plus a temporary manim `media/` directory that is cleaned up automatically after recording).
 
 But manim's own LaTeX / Text / image pipeline is still running, and the directory keys they read still take effect.
 
@@ -44,7 +44,7 @@ But manim's own LaTeX / Text / image pipeline is still running, and the director
 
 ### `config` window keys (cheat-sheet D, all not wired up)
 
-**What it does**: in ManimCE this batch of keys configures the OpenGL preview window (position, size, fullscreen, debug switches); RTM's window is created by `MLWindow(w, h, hidden)`, and the size can only be 1920×1080.
+**What it does**: in ManimCE these keys configure the OpenGL preview window (position, size, fullscreen, debug switches); RTM's window is created by `MLWindow(w, h, hidden)`, and the size can only be 1920×1080.
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |

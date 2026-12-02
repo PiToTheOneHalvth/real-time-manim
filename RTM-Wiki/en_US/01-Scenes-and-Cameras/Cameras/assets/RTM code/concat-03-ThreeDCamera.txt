@@ -1,0 +1,2 @@
+file 'C:\Users\begin\Desktop\real-time-manim\RTM-Wiki\en_US\01-Scenes-and-Cameras\Cameras\assets\RTM code\final\03-ThreeDCamera\03-ThreeDCamera-project_coords_1.mp4'
+file 'C:\Users\begin\Desktop\real-time-manim\RTM-Wiki\en_US\01-Scenes-and-Cameras\Cameras\assets\RTM code\final\03-ThreeDCamera\03-ThreeDCamera-project_exponential_2.mp4'

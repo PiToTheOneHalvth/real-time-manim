@@ -1,6 +1,6 @@
 # Quality and Output
 
-The batch of keys in manim's `config` that govern "quality and output" — resolution, frame rate, format, output file name, ... — are **mostly not wired up** in RTM: RTM does not go through the manim renderer, quality is fixed at 1920×1080@60, and the frame rate and output file name are given by the recording function's `fps` / `out_path`.
+The group of manim `config` keys covering "quality and output" — resolution, frame rate, format, output file name, ... — is **mostly not wired up** in RTM: RTM does not go through the manim renderer, quality is fixed at 1920×1080@60, and the frame rate and output file name are given by the recording function's `fps` / `out_path`.
 
 Only one key on this whole page is actually wired up: `background_color` (background colour); change it and the effect is immediate — there is a clip below. There are two other exceptions: `seed` takes effect indirectly, and `renderer` is one key you should never set.
 
@@ -8,7 +8,7 @@ Only one key on this whole page is actually wired up: `background_color` (backgr
 
 ### `config` quality-and-output keys (most are not wired up; `seed` / `renderer` see the table)
 
-**What it does**: in ManimCE this batch of keys controls resolution, frame rate, output format, file name, etc.; RTM does not read the quality-and-output path at all (writing them in a script has no on-screen effect). There are only two exceptions: `seed` indirectly fixes the random numbers via `Scene.__init__`, and `renderer` is read by the bundled ManimCE (so don't set it).
+**What it does**: In ManimCE these keys control resolution, frame rate, output format, file name, etc.; RTM does not read the quality-and-output path at all (setting them in a script has no on-screen effect). There are only two exceptions: `seed` indirectly fixes the random numbers via `Scene.__init__`, and `renderer` is read by the bundled ManimCE (so leave it alone).
 
 The table below marks, item by item, RTM's wiring status and "who is in charge of this".
 
@@ -57,7 +57,7 @@ To change quality/output, the corresponding entry points in RTM are these (for t
 
 None of these keys change what is drawn (apart from `background_color`), so this section has no clip; the only one you can actually see is the background colour, covered next.
 
-> Note: setting these keys in a script **does not raise an error**, and the vast majority **have no effect either** (two exceptions: `seed` indirectly fixes the random numbers through the default value of `Scene.__init__`'s `random_seed`; `renderer` is one you **should not set**, since the bundled ManimCE reads it).
+> Note: setting these keys in a script **does not raise an error**, and the vast majority **have no effect** (two exceptions: `seed` indirectly fixes the random numbers through the default value of `Scene.__init__`'s `random_seed`; `renderer` is one you **should not set**, since the bundled ManimCE reads it).
 >
 > The easiest pitfall is thinking that `config.frame_rate = 30` will produce a 30fps video — in fact RTM always outputs at 60fps. If you want a non-60fps video, your only option is to convert it yourself with ffmpeg after rendering.
 >

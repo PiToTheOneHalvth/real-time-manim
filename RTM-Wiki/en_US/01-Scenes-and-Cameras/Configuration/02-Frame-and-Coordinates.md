@@ -2,7 +2,7 @@
 
 The picture's **logical coordinate system**: by default it is 8.0 tall and 14.222... wide (= 8×16/9), with the centre at the origin — coordinates like `to_edge(UP)` and `[7.11, 0, 0]` are all computed within this box.
 
-This batch of keys serves as **layout reference values** in RTM: reading them is fine (layout functions work as usual, and the two engines' pictures match), but **writing them is not controlled** — RTM's imaging is not guaranteed to be the same as ManimCE (the earlier "curves do not scale with straight lines" bug was fixed on 2026-10-16, but the two engines still read them at different times, see the samples below).
+These keys serve as **layout reference values** in RTM: reading them is fine (layout functions work as usual, and the two engines' pictures match), but **writing them is not controlled** — RTM's imaging is not guaranteed to be the same as ManimCE (the earlier "curves do not scale with straight lines" bug was fixed on 2026-10-16, but the two engines still read them at different times, see the samples below).
 
 If you want to move the camera, use `MovingCameraScene`'s `self.camera.frame` (see [Special Scenes / 01-MovingCameraScene](../Special-Scenes/01-MovingCameraScene.md)).
 
