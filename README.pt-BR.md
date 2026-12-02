@@ -8,8 +8,8 @@
 
 Um **backend de renderização em tempo real para o [ManimCE](https://www.manim.community/)
 acelerado por Vulkan**. O RTM conduz o próprio modelo `Mobject` / `Animation` do ManimCE por um
-pipeline Vulkan nativo, então a mesma cena pode ser assistida **ao vivo**, avançar para qualquer
-quadro instantaneamente e ser gravada em MP4 várias vezes mais rápido que o renderizador padrão.
+pipeline Vulkan nativo, então dá para acompanhar a mesma cena **ao vivo**, pular para qualquer
+quadro instantaneamente e gravá-la em MP4 várias vezes mais rápido que o renderizador padrão.
 
 **PyPI:** [pypi.org/project/real-time-manim](https://pypi.org/project/real-time-manim/)
 
@@ -42,12 +42,12 @@ quadro instantaneamente e ser gravada em MP4 várias vezes mais rápido que o re
 
 ```bash
 pip install real-time-manim
-pip install "real-time-manim[typst]"   # opcional: backend Typst em processo
+pip install "real-time-manim[typst]"   # opcional: backend Typst no próprio processo
 ```
 
 A wheel inclui o binário da plataforma (`vulkan_core.dll` no Windows, `vulkan_core.dylib` no
 Apple Silicon); não é preciso compilar nada.
-Você precisa de uma GPU/driver com Vulkan e `ffmpeg` no `PATH` para gravar. **macOS** também
+Você precisa de uma GPU/driver compatíveis com Vulkan e `ffmpeg` no `PATH` para gravar. **macOS** também
 requer MoltenVK em tempo de execução (`brew install molten-vk`); em Macs Intel você pode compilar
 o dylib com `bash native/build_mac.sh`.
 
@@ -62,7 +62,7 @@ bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.s
 python -c "import real_time_manim"            # teste rápido
 ```
 
-Uma máquina **sem desktop** (servidor, contêiner, sessão SSH pura) não tem display e levanta
+Uma máquina **sem desktop** (servidor, contêiner, sessão SSH pura) não tem display e lança
 `RuntimeError: no X11 display ...`. Para exportar quadros sem interface, rode sob Xvfb
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
 
@@ -99,18 +99,19 @@ sair do bloco.
 - **Janela em tempo real** — 1920×1080 @ 60 fps, sem etapa de exportação entre o código e a
   imagem.
 - **Gravação rápida** — cerca de **1.9–2.8×** mais rápida que o ManimCE Cairo. As raízes
-  estáticas são assadas em uma textura por play e um `Wait` é codificado sem redesenhar a cena.
+  estáticas são pré-renderizadas em uma textura por play e um `Wait` é codificado sem redesenhar a
+  cena.
 - **Quadros em paralelo** — `jobs="auto"` divide uma cena longa entre workers;
   `prepare()` / `shared_prepare()` evitam repetir a preparação cara em cada worker.
 - **Busca exata de quadros** — qualquer quadro de uma cena preparada em O(1), com `FrameServer` /
   `FramePreview`.
 - **3D com teste de profundidade** — `MeshMobject` / `MeshBatch` / `MeshGroup` usam um buffer de
   profundidade da GPU, então superfícies que se cruzam ou se auto-ocultam são resolvidas pixel a
-  pixel. Sombreado Manim assado na CPU ou material iluminado nativo.
+  pixel. Sombreado Manim pré-renderizado na CPU ou material iluminado nativo.
 - **Pós-processamento** — bloom nativo opcional e tonemapping ACES/Reinhard.
 - **ManimCE completo** — cenas existentes funcionam sem mudanças, incluindo código com
   `from manim import ...`.
-- **Matemática sem LaTeX** — `MathTex` é roteado para um backend **Typst** em processo
+- **Matemática sem LaTeX** — `MathTex` é roteado para um backend **Typst** no próprio processo
   (`RTM_TYPST=0` para desativar).
 
 **Novidades em 2.0.13:** atualização de documentação — página do pacote redesenhada, README em
@@ -153,7 +154,7 @@ class Terrain(ThreeDScene):
   `shade=True` e `lit=True` são mutuamente exclusivos.
 - Bloom/tonemap: `win.set_post(bloom=0.8, threshold=0.75, tonemap="aces")`;
   `set_post(False)` desativa e `RTM_POST=1` ativa em tudo.
-- `from_surface()` só assa quads opacos; a malha não ordena transparência por pixel.
+- `from_surface()` só pré-renderiza quads opacos; a malha não ordena transparência por pixel.
   `MeshBatch.MAX_QUADS = 131072`, uma malha nativa por quadro.
 
 ---
@@ -191,8 +192,8 @@ FramePreview(MyScene).run()
 
 Os gravadores aceitam uma subclasse / instância de `Scene` ou um callable sem argumentos e
 retornam `{out_path, windows, files, with_audio}`. `jobs="auto"` só divide cenas importáveis de
-janela única com pelo menos 240 quadros; mova a preparação pura cara para `prepare()` para que
-cada worker a compartilhe.
+janela única com pelo menos 240 quadros; coloque a parte custosa de preparação pura em `prepare()`
+para que todos os workers a compartilhem.
 
 ---
 
@@ -201,7 +202,7 @@ cada worker a compartilhe.
 - A saída é **fixa em 1920×1080 @ 60 fps**; outros valores são corrigidos com uma linha
   `[rtm] forcing ...`.
 - **Uma janela por processo**; `win.scene = self` e `win.close()` são obrigatórios (`atexit` é
-  apenas um fallback de melhor esforço e não consegue relatar erros do codificador).
+  apenas um fallback de emergência e não consegue relatar erros do codificador).
 - Não há CLI `manim` — o RTM é uma biblioteca: `MLWindow`, os gravadores, `FrameServer`,
   `FramePreview`, `Timeline`.
 
