@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 
-基于 **Vulkan 加速的 [ManimCE](https://www.manim.community/) 实时渲染后端**。RTM 直接驱动
+**[ManimCE](https://www.manim.community/) 的 Vulkan 加速实时渲染后端**。RTM 直接驱动
 ManimCE 自己的 `Mobject` / `Animation` 数据模型，通过原生 Vulkan 管线渲染，因此同一个场景可以
 **实时预览**、瞬间定位到任意一帧，并以比默认渲染器快数倍的速度录制为 MP4。
 
@@ -49,7 +49,7 @@ Vulkan 的 GPU/驱动，录制视频还需要 `ffmpeg` 在 `PATH` 中。**macOS*
 （`brew install molten-vk`）；Intel Mac 可用 `bash native/build_mac.sh` 自行构建 dylib。
 
 **Linux** 通过 XCB 走 X11，所以 XWayland 桌面同样可用。Linux 的 wheel 还没上 PyPI：先本地编译一次，
-之后它会从包目录旁被自动加载。
+编译产物放在包目录旁即可被自动加载。
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # 运行时（Debian/Ubuntu）
