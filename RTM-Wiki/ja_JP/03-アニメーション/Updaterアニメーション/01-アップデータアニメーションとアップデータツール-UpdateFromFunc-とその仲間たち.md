@@ -199,10 +199,10 @@ class Page_01_Updater_Animations(Scene):
 
 <video src="../../../en_US/03-Animations/Updater-Animations/assets/RTM output/01-Updater-Animations.mp4" controls width="560"></video>
 
-> 注意：
+> 注意:
 >
 > - `UpdateFromFunc` の `run_time` は**明示的に指定する必要があります**。指定しないと、内部デフォルトの1秒でコールバックの呼び出しが停止し、オブジェクトが途中で止まります。
 > - `suspend_mobject_updating` を `False` に保ちます。`True` を渡すとオブジェクト自身のアップデータも一時停止され、「フレームごとの駆動」が壊れます。
 > - `UpdateFromAlphaFunc` のコールバックは追加の進捗引数を1つ受け取ります（既に `rate_func` で処理済み）。シグネチャが間違っていると最初のフレームでスローされます。
 
-関連：[アップデータユーティリティ関数と自動変化オブジェクト](01b-Updater-ユーティリティ関数と自動変化オブジェクト-12.1-changing.py.md) · [アップデータ（Mobject メソッド）](../../02-Mobject/08-Updaters-Mobject-のメソッド.md) · [ValueTracker](../../02-Mobject/10-ValueTracker-アニメーション可能な数値.md)
+関連: [アップデータユーティリティ関数と自動変化オブジェクト](01b-Updater-ユーティリティ関数と自動変化オブジェクト-12.1-changing.py.md) · [アップデータ（Mobject メソッド）](../../02-Mobject/08-Updaters-Mobject-のメソッド.md) · [ValueTracker](../../02-Mobject/10-ValueTracker-アニメーション可能な数値.md)

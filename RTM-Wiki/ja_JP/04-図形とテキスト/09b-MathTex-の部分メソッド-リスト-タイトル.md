@@ -66,7 +66,7 @@ class ColorByTexDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-colorbytex.mp4" controls width="560"></video>
 
-> 注意：`tex` は部分の `tex_string` と**完全に一致**する必要があります（部分文字列一致や空白の差異の許容はありません）。色付けは色のみを変更し、ジオメトリは変更しないため、`get_part_by_tex` の検索には影響しません。
+> 注意: `tex` は部分の `tex_string` と**完全に一致**する必要があります（部分文字列一致や空白の差異の許容はありません）。色付けは色のみを変更し、ジオメトリは変更しないため、`get_part_by_tex` の検索には影響しません。
 
 ### `MathTex.set_color_by_tex_to_color_map`
 
@@ -124,7 +124,7 @@ class ColorMapDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-colormap.mp4" controls width="560"></video>
 
-> 注意：辞書に指定された名前の部分が数式内に存在しない場合、**黙って無視**されます（エラーなし）。そのためキーのタイプミスがあってもクラッシュしませんが、何も色付けされません。後でフレームを一目確認するのが最も安全です。
+> 注意: 辞書に指定された名前の部分が数式内に存在しない場合、**黙って無視**されます（エラーなし）。そのためキーのタイプミスがあってもクラッシュしませんが、何も色付けされません。後でフレームを一目確認するのが最も安全です。
 
 ### `MathTex.get_part_by_tex`
 
@@ -184,7 +184,7 @@ class GetPartDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-getpart.mp4" controls width="560"></video>
 
-> 注意：返されるのは**シーン内のサブオブジェクトそのもの**（コピーではない）なので、それを変換すると画面上の数式が直接変更されます。一致するものがない場合は `None` が返るため、使用する前に null チェックを行ってください。
+> 注意: 返されるのは**シーン内のサブオブジェクトそのもの**（コピーではない）なので、それを変換すると画面上の数式が直接変更されます。一致するものがない場合は `None` が返るため、使用する前に null チェックを行ってください。
 
 ### `MathTex.set_opacity_by_tex`
 
@@ -255,7 +255,7 @@ class OpacityByTexDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-opacitybytex.mp4" controls width="560"></video>
 
-> 注意：`remaining_opacity` と `opacity` は**独立した 2 つの値**です。前者を省略すると他の部分はそのままです。指定するとそれらが変化します。連続して呼び出すと、前回その部分に設定した値を上書きします。
+> 注意: `remaining_opacity` と `opacity` は**独立した 2 つの値**です。前者を省略すると他の部分はそのままです。指定するとそれらが変化します。連続して呼び出すと、前回その部分に設定した値を上書きします。
 
 ### `MathTexPart`
 
@@ -312,7 +312,7 @@ class PartsDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-parts.mp4" controls width="560"></video>
 
-> 注意：**`submobjects` の順序は LaTeX の記述順**です（`^2` や `+` などの非文字部分も含む）。インデックスベースの検索を行う場合はその順序で数えてください。
+> 注意: **`submobjects` の順序は LaTeX の記述順**です（`^2` や `+` などの非文字部分も含む）。インデックスベースの検索を行う場合はその順序で数えてください。
 
 ### `BulletedList`
 
@@ -390,7 +390,7 @@ class BulletedListDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-bulletedlist.mp4" controls width="560"></video>
 
-> 注意：`fade_all_but` は**暗くする**項目のみを与えられた `opacity` に変更します。以前に暗くされ、この呼び出しの「残り」に含まれない項目は**自動的には復元されません**（サンプルの 2 回目の呼び出し後も `beta` は暗いままです）。1 つずつ復元するには、各項目に対して自分で `set_opacity` を呼び出してください。
+> 注意: `fade_all_but` は**暗くする**項目のみを与えられた `opacity` に変更します。以前に暗くされ、この呼び出しの「残り」に含まれない項目は**自動的には復元されません**（サンプルの 2 回目の呼び出し後も `beta` は暗いままです）。1 つずつ復元するには、各項目に対して自分で `set_opacity` を呼び出してください。
 
 ### `Title`
 
@@ -457,8 +457,8 @@ class TitleDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-title.mp4" controls width="560"></video>
 
-> 注意：デフォルトでは `Title` は画面の**上端**にぴったり付き、全幅に広がるため、ページヘッダーとして機能します。複数のテキスト部分（`Title("A", "B")`）は 1 行に結合され、別々に色付けできます。
+> 注意: デフォルトでは `Title` は画面の**上端**にぴったり付き、全幅に広がるため、ページヘッダーとして機能します。複数のテキスト部分（`Title("A", "B")`）は 1 行に結合され、別々に色付けできます。
 
 ---
 
-関連：[LaTeX](09-LaTeX.md) · [Text](08-テキスト.md) · [Braces](16-Brace-アノテーション.md)
+関連: [LaTeX](09-LaTeX.md) · [Text](08-テキスト.md) · [Braces](16-Brace-アノテーション.md)

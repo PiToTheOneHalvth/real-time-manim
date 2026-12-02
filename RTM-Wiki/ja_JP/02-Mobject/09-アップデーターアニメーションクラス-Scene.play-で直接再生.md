@@ -57,7 +57,7 @@ class UpdateFromFuncDemo(Scene):
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/09-Updater-Animations-update_func.mp4" controls width="560"></video>
 
-> 注意：`add_updater` との使い分け — 「永遠に追従」する場合はアップデータを使用し、「1つのアニメーション中のみ追従」する場合は `UpdateFromFunc` を使用します。
+> 注意: `add_updater` との使い分け — 「永遠に追従」する場合はアップデータを使用し、「1つのアニメーション中のみ追従」する場合は `UpdateFromFunc` を使用します。
 >
 > 駆動されるオブジェクトは自動的にシーンに追加されます（最初に `add` する必要はありません）。`suspend_mobject_updating=True` はコールバック中に自身のアップデータを抑制し、競合しないようにします。
 
@@ -110,7 +110,7 @@ class UpdateAlphaDemo(Scene):
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/09-Updater-Animations-update_alpha.mp4" controls width="560"></video>
 
-> 注意：
+> 注意:
 >
 > - `alpha` は既に `rate_func` を通過しています。一定速度にするには `rate_func=linear` を渡します。
 > - コールバックが行うことは**アルファの純粋関数でなければなりません**（同じアルファは同じ状態を与える）。そうでないと、再生が繰り返しフレーム間でジャンプします。
@@ -160,10 +160,10 @@ class MaintainDemo(Scene):
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/09-Updater-Animations-maintain.mp4" controls width="560"></video>
 
-> 注意：相対位置は**アニメーション開始時**に記録されます。再生前に位置を設定しておいてください。
+> 注意: 相対位置は**アニメーション開始時**に記録されます。再生前に位置を設定しておいてください。
 >
 > アニメーション終了後、バインディングは自動的に解除されます（永続的な追従ではありません）。永続的な追従には `add_updater(lambda m: m.move_to(ref.get_center() + offset))` または `always` を使用してください。
 
 ---
 
-関連：[アップデータ](08-Updaters-Mobject-のメソッド.md) | [アップデータユーティリティ](08b-アップデータユーティリティ-モジュールレベル.md) | [ValueTracker](10-ValueTracker-アニメーション可能な数値.md)
+関連: [アップデータ](08-Updaters-Mobject-のメソッド.md) | [アップデータユーティリティ](08b-アップデータユーティリティ-モジュールレベル.md) | [ValueTracker](10-ValueTracker-アニメーション可能な数値.md)

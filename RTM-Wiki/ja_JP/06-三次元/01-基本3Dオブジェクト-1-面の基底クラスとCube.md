@@ -72,7 +72,7 @@ class CubeDemo(ThreeDScene):
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
-> 注意：
+> 注意:
 >
 > - `move_camera` は内部で `self.play` を呼びます。RTMでは先に `self.play = win.play` と書く必要があります。そうしないとカメラは動きません。
 > - `Cube` の既定は `fill_opacity=0.75`（半透明）なので、背面の面がかすかに透けて見えます。不透明にするには `1.0` を渡します。
@@ -124,7 +124,7 @@ class PrismDemo(ThreeDScene):
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
-> 注意：`Prism` は `Cube` を3辺に沿って再スケールしたものです。`dimensions` の順序は `[x, y, z]`（zが垂直）なので、入れ替えないでください。`[1, 1, 1]` を渡すと辺長1の `Cube` になります。
+> 注意: `Prism` は `Cube` を3辺に沿って再スケールしたものです。`dimensions` の順序は `[x, y, z]`（zが垂直）なので、入れ替えないでください。`[1, 1, 1]` を渡すと辺長1の `Cube` になります。
 
 ## Dot3D
 
@@ -181,11 +181,11 @@ class Dot3DDemo(ThreeDScene):
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-dot3d.mp4" controls width="560"></video>
 
-> 注意：
+> 注意:
 >
 > - `Dot3D` の既定の `radius=0.08` は非常に小さいです。クリップでは見えるように0.4～0.5に拡大しています。実際の点をマークするときは、シーンのスケールに合った半径を選んでください。
 > - `resolution` が低いほどレンダリング時間が短くなります。マーキング目的ではそのままでも十分です。
 
 ---
 
-関連：[基本3Dオブジェクト（2）](01b-基本3Dオブジェクト-2-線分-矢印-回転体.md) · [曲面](02-3D曲面-Surface-Sphere-Torus.md)
+関連: [基本3Dオブジェクト（2）](01b-基本3Dオブジェクト-2-線分-矢印-回転体.md) · [曲面](02-3D曲面-Surface-Sphere-Torus.md)

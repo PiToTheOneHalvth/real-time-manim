@@ -58,7 +58,7 @@ RTM **にはコマンドラインがありません**。`manim` CLI のフラグ
 
 その他のサブコマンド（すべて非サポート）：**`manim cfg`** は `manim.cfg` を管理（`write`/`show`/`export -d directory`）；**`manim init`** はスキャフォールディング（`project`/`scene`）；**`manim plugins -l`** はプラグイン一覧；**`manim checkhealth`** はインストール健全性チェック。
 
-> 注意：RTM ではこの表は「記入されているが無効」というわけではなく、**これらの入口そのものが存在しません**。`manim` コマンドは **ManimCE を別途インストールした環境でのみ利用可能**です（RTM 自体は提供しません：`real_time_manim/manim/` には `cli/` と `__main__.py` がなく、`pyproject.toml` にもコンソールスクリプトがありません）。
+> 注意: RTM ではこの表は「記入されているが無効」というわけではなく、**これらの入口そのものが存在しません**。`manim` コマンドは **ManimCE を別途インストールした環境でのみ利用可能**です（RTM 自体は提供しません：`real_time_manim/manim/` には `cli/` と `__main__.py` がなく、`pyproject.toml` にもコンソールスクリプトがありません）。
 >
 > RTM のみをインストールした状態では `manim` コマンドを生成できません。ManimCE を別途インストールすれば動作しますが、レンダリングされるのは CE の映像です。RTM でレンダリングするには、`fast_record_scene` / `record_scene` を呼び出す Python スクリプトを書いてください。両者の画像比較は `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md` を参照。
 
@@ -115,7 +115,7 @@ class QualityTiersDemo(Scene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-quality_tiers.mp4" controls width="560"></video>
 
-> 注意：`-q` tier と `--fps` は RTM には一切の入口がありません。`MLWindow(w, h)` や `fast_record_scene(fps=...)` に値を入れるのは「強制ヒントを1行出す」ためだけです。より速くレンダリングされる低解像度プレビューが欲しい場合の唯一の選択肢は、レンダリング後に ffmpeg でダウンスケールすることです。
+> 注意: `-q` tier と `--fps` は RTM には一切の入口がありません。`MLWindow(w, h)` や `fast_record_scene(fps=...)` に値を入れるのは「強制ヒントを1行出す」ためだけです。より速くレンダリングされる低解像度プレビューが欲しい場合の唯一の選択肢は、レンダリング後に ffmpeg でダウンスケールすることです。
 
 #### サンプル：コマンドライン <-> RTM 呼び出し
 
@@ -152,7 +152,7 @@ class CliEquivDemo(Scene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-cli_equiv.mp4" controls width="560"></video>
 
-> 注意：`fast_record_scene` の第2引数は直接的に **ファイルパス**（`.mp4` 付き）であり、コマンドラインの「拡張子なしの名前」ではありません。シーン引数にはクラス、インスタンス、または引数なしの callable を渡せます（`scene` サンプルは [05-RTMの録画とウィンドウオプション](05-RTMの録画とウィンドウオプション.md) を参照）。
+> 注意: `fast_record_scene` の第2引数は直接的に **ファイルパス**（`.mp4` 付き）であり、コマンドラインの「拡張子なしの名前」ではありません。シーン引数にはクラス、インスタンス、または引数なしの callable を渡せます（`scene` サンプルは [05-RTMの録画とウィンドウオプション](05-RTMの録画とウィンドウオプション.md) を参照）。
 
 **まとめ**：ManimCE のコマンドラインフラグは RTM には一切存在しません。品質は 1080p60 に固定され、出力は `out_path`/`fps` の2つの引数で与えられ、効果を確認するには `hidden=False` または `record_scene` を使います。
 
@@ -162,4 +162,4 @@ class CliEquivDemo(Scene):
 
 ---
 
-関連：[01-品質と出力](01-品質と出力.md) | [03-パスとウィンドウ](03-パスとウィンドウ.md) | [05-RTMの録画とウィンドウオプション](05-RTMの録画とウィンドウオプション.md)
+関連: [01-品質と出力](01-品質と出力.md) | [03-パスとウィンドウ](03-パスとウィンドウ.md) | [05-RTMの録画とウィンドウオプション](05-RTMの録画とウィンドウオプション.md)
