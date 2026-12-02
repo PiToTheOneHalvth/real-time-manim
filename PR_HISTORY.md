@@ -1,10 +1,84 @@
-# Pull request history (recovered)
+# Pull request history
 
-> The GitHub organization that briefly hosted this repository was accidentally deleted. The code history is intact in the branches and merge commits below; GitHub's PR objects, review comments and discussions are not recoverable from git.
+> The current repository's merged PRs come first. The second half is a **recovered** history: the GitHub organization that briefly hosted this project was accidentally deleted, so those PR objects, review comments and discussions are not recoverable from git — only branches and merge commits survived.
 >
-> This file records every merged PR found in the local git history, plus the PR descriptions that were still present in the local OpenCode session log. Old issue/PR links in those descriptions point at the pre-deletion repository and will not resolve.
+> The recovered entries were rebuilt from the local git history plus the PR descriptions that were still in the local OpenCode session log. Old issue/PR links in them point at the pre-deletion repository and will not resolve.
 
-## Merged pull requests
+## Current repository (Team-Axioviva/real-time-manim)
+
+> This table is the live one: one row per merged PR in the current repository, newest numbers last.
+> PR numbers **overlap** with the recovered history below — the old #57 is "Update readme", the
+> current #57 is the readback refactor — so use the merge commit when in doubt.
+> Keep it current: when a PR merges, append the row (PR, title, merge commit, date).
+
+| PR | Title | Merge commit | Merged |
+| ---: | --- | --- | --- |
+| #6 | docs: refresh README for 2.0.12 and add V2 banner | `e56167d9c6` | 2026-11-24 |
+| #7 | docs: optimize the PyPI package page | `75be661857` | 2026-11-24 |
+| #10 | docs: add README translations for eight languages | `1110b5d84b` | 2026-11-25 |
+| #11 | docs: link translated READMEs to the English manual | `f7b1ed1728` | 2026-11-25 |
+| #12 | docs: add Hindi README | `404f6ed2d3` | 2026-11-25 |
+| #13 | docs: correct cleanup semantics in the zh/en wiki | `48186cf1a5` | 2026-11-25 |
+| #14 | docs: fix wiki page/clip counts and README tree | `3011d69c57` | 2026-11-25 |
+| #15 | docs: update macOS install notes for the prebuilt wheel | `9724720859` | 2026-11-25 |
+| #16 | docs(zh): sync the 3D mesh page with MeshMobject and indexed batches | `5680c09960` | 2026-11-25 |
+| #17 | docs(wiki): re-render English scenes & cameras videos (batch 1/8) | `cfe9a4c01d` | 2026-11-25 |
+| #18 | docs(wiki): re-render English animation videos (batch 2/8) | `ea2702ab7b` | 2026-11-25 |
+| #19 | docs(wiki): re-render English mobjects, shapes & text videos (batch 3/8) | `b3f3407033` | 2026-11-25 |
+| #20 | docs(wiki): re-render English plots, 3D and utilities videos (batch 4/8) | `c4dea44206` | 2026-11-25 |
+| #21 | docs(wiki): re-render Chinese scenes & cameras videos (batch 5/8) | `d0941c2f0d` | 2026-11-25 |
+| #22 | docs(wiki): re-render Chinese animation videos (batch 6/8) | `f42ca7b3d1` | 2026-11-25 |
+| #23 | docs(wiki): re-render Chinese shapes & text videos (batch 7/8) | `9cd05c6495` | 2026-11-25 |
+| #24 | docs(wiki): re-render Chinese mobjects, plots, 3D and utilities videos (batch 8/8) | `567fcaa3d2` | 2026-11-25 |
+| #25 | docs: add daily PyPI downloads chart (hard black & white) | `b3f8c5b8e8` | 2026-11-25 |
+| #26 | docs(agent): the promptΓåÆMP4 runbook + filmcraft quality bar | `f0bc00fe8e` | 2026-11-26 |
+| #27 | feat: contact_sheet ΓÇö one-image storyboard for stills QA | `e5971d404e` | 2026-11-26 |
+| #28 | feat(demos): ship the 4D Mandelbrot reference film (executable quality bar) | `c86087e319` | 2026-11-26 |
+| #29 | docs: 3b1b style spec for agents; propagate the values table | `e9579cec3c` | 2026-11-27 |
+| #30 | fix: remove demos from the package ΓÇö RTM is a library, not a demo host | `efe443c955` | 2026-11-27 |
+| #31 | typst: validate cached SVG before reuse | `a251d253fb` | 2026-11-28 |
+| #34 | docs(wiki): add Japanese manual (ja_JP) | `cd3e5dcc53` | 2026-11-30 |
+| #35 | docs(wiki): add Korean manual (ko_KR) | `a39ddaa984` | 2026-11-30 |
+| #36 | docs(wiki): add Hindi manual (hi_IN) | `8b81d5fad0` | 2026-11-30 |
+| #37 | docs(wiki): add Spanish manual (es_ES) | `952bb254ab` | 2026-11-30 |
+| #38 | docs(wiki): add Brazilian Portuguese manual (pt_BR) | `142d0f568c` | 2026-11-30 |
+| #39 | docs(wiki): add French manual (fr_FR) | `09049e47aa` | 2026-11-30 |
+| #40 | docs(wiki): add German manual (de_DE) | `ce86d70376` | 2026-11-30 |
+| #41 | docs(wiki): add Russian manual (ru_RU) | `741ec8f72f` | 2026-11-30 |
+| #42 | docs(wiki): add Hong Kong Traditional Chinese manual (zh_HK) | `a9867badef` | 2026-11-30 |
+| #43 | docs(wiki): add manifest for zh_HK | `53d36ffe20` | 2026-11-30 |
+| #44 | docs(wiki): add multilingual index and translation QA tools | `28b74610e2` | 2026-11-30 |
+| #45 | docs(wiki): localize Japanese chapter and page paths (ja_JP) | `2b1179e713` | 2026-11-30 |
+| #46 | docs(wiki): localize Korean chapter and page paths (ko_KR) | `590e5691dc` | 2026-11-30 |
+| #47 | docs(wiki): localize Hindi chapter and page paths (hi_IN) | `6102d4f19d` | 2026-11-30 |
+| #48 | docs(wiki): localize Spanish chapter and page paths (es_ES) | `980323a4a5` | 2026-11-30 |
+| #49 | docs(wiki): localize Brazilian Portuguese chapter and page paths (pt_BR) | `be7a65c17e` | 2026-11-30 |
+| #50 | docs(wiki): localize French chapter and page paths (fr_FR) | `3e418a9760` | 2026-11-30 |
+| #51 | docs(wiki): localize German chapter and page paths (de_DE) | `b3aee1caa5` | 2026-11-30 |
+| #52 | docs(wiki): localize Russian chapter and page paths (ru_RU) | `a86a5eaf35` | 2026-11-30 |
+| #53 | chore: security baseline (SECURITY.md, Dependabot, SHA-pinned actions) | `de0881f9d7` | 2026-11-30 |
+| #57 | refactor(native): split the Vulkan readback path out of platform.c | `477dd66b30` | 2026-12-01 |
+| #58 | feat(native): add the Linux X11/XCB backend | `fcfdabcefe` | 2026-12-01 |
+| #59 | feat: load the Linux backend from Python, package it, and test it headlessly | `61ba2366af` | 2026-12-01 |
+| #60 | ci(native): compile the Windows DLL on every native change | `af8264b235` | 2026-12-01 |
+| #61 | docs: document the Linux install path in both READMEs | `e76c3b62e0` | 2026-12-01 |
+| #62 | docs(wiki): add the Linux section to the installation pages | `ee7923d5b1` | 2026-12-01 |
+| #63 | refactor(native): share the queued-primitive lists between Windows and Linux | `d3e21a74e9` | 2026-12-01 |
+| #64 | ci: compile the macOS dylib on pull requests too | `282d4088c2` | 2026-12-01 |
+| #65 | docs: translate the Linux install section into the other nine READMEs | `ad721c9320` | 2026-12-01 |
+| #66 | docs: point each translated README at the wiki in its own language | `60d8bdd110` | 2026-12-01 |
+| #67 | fix(wiki): collapse self-duplicated asset paths in eight translations | `acc45e3b29` | 2026-12-01 |
+| #68 | fix(preview): default to the draggable progress bar | `824b3b4d4f` | 2026-12-01 |
+| #69 | ci: run the macOS job for Python and packaging changes | `22333d3682` | 2026-12-01 |
+| #70 | fix(wiki): the translated READMEs point at clip directories that do not exist | `a6a4a77ba8` | 2026-12-01 |
+| #71 | fix(wiki): ship the missing beep.wav and the clip-comparison README | `2b78c9e0c1` | 2026-12-01 |
+| #72 | feat: Linux support - X11/XCB backend, loader, packaging, CI and docs | `0b5a697189` | 2026-12-01 |
+| #73 | docs: Linux support and the tenth wiki chapter in llms.txt / AGENTS.md | `e27454689d` | 2026-12-02 |
+| #74 | docs(pypi): rewrite the long description for 2.0.14 | `ed12c55b48` | 2026-12-02 |
+| #76 | chore(chart): weekly refresh and a "downloads since v2" badge | `d5e792ada4` | 2026-12-02 |
+| #77 | docs: English style table (rtm-style-spec.md) and updated references | `5aa10e515a` | 2026-12-02 |
+
+## Recovered history (pre-deletion repository)
 
 | PR | Title | Branch | Merge commit |
 | ---: | --- | --- | --- |
