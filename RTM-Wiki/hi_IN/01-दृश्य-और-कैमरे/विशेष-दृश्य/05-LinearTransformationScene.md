@@ -233,7 +233,7 @@ class NonlinearDemo(LinearTransformationScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/05-LinearTransformationScene-nonlinear.mp4" controls width="560"></video>
 
-> नोट: फ़ंक्शन हस्ताक्षर `p -> np.array([x', y', z'])` है, और लौटाए गए मान में **तीन घटक होने चाहिए** (`p[2]` z घटक है; बस इसे ज्यों का त्यों कॉपी करें), दो लौटाने पर shape त्रुटि होती है।
+> नोट: फ़ंक्शन सिग्नेचर `p -> np.array([x', y', z'])` है, और लौटाए गए मान में **तीन घटक होने चाहिए** (`p[2]` z घटक है; बस इसे ज्यों का त्यों कॉपी करें), दो लौटाने पर shape त्रुटि होती है।
 >
 > `apply_nonlinear_transformation` पहले ग्रिड को उपविभाजित करता है (अधिक चिकनी रेखाएँ, भारी फ़्रेम), जबकि `apply_function` बिंदु-दर-बिंदु जाता है (`squash` जैसे सौम्य रूपांतरणों के लिए अच्छा)। दोनों एक साथ फ़ोरग्राउंड ग्रिड, आधार सदिशों, इकाई वर्ग और `moving_vectors` पर कार्य करते हैं।
 

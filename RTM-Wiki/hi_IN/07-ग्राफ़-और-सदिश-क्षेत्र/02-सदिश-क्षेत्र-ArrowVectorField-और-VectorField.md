@@ -105,7 +105,7 @@ VectorField(func: Callable[[Point3D], Vector3D], color: ParsableManimColor | Non
 
 ### सार्वजनिक विधियाँ
 
-| हस्ताक्षर | आवृत्ति | प्रभाव |
+| सिग्नेचर | आवृत्ति | प्रभाव |
 | --- | --- | --- |
 | `nudge(mob, dt=1, substeps=1, pointwise=False) -> VectorField` | 🔴 | `mob` को RK4 के साथ क्षेत्र के साथ एक चरण धकेलता है; बड़ा `dt` अधिक दूर ले जाता है, बड़ा `substeps` अधिक सटीक होता है; `pointwise=True` बिंदु-दर-बिंदु धकेलता है (जो विकृत करता है) |
 | `get_nudge_updater(speed=1, pointwise=False) -> Callable` | 🔴 | एक updater लौटाता है; mobject को क्षेत्र के साथ बहते रहने के लिए इसे `mob.add_updater(...)` को दें |
@@ -144,7 +144,7 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
-        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # दो-पंक्ति हस्ताक्षर लेबल
+        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # दो-पंक्ति सिग्नेचर लेबल
         win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # क्षेत्र फ़ंक्शन
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
@@ -199,7 +199,7 @@ class SubmobjectMoveDemo(Scene):
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
-                   font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # हस्ताक्षर लेबल
+                   font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # सिग्नेचर लेबल
         win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # क्षेत्र फ़ंक्शन
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],

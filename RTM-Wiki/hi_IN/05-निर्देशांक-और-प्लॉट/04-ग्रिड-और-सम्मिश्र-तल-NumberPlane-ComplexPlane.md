@@ -71,7 +71,7 @@ def __init__(self, **kwargs: Any) -> None:
 
 सम्मिश्र संख्याओं के लिए अनुकूलित `NumberPlane`: y-अक्ष के लेबल पर स्वतः एक `i` आ जाता है (`1i, 2i, -1i…`), और हर पैरामीटर `NumberPlane` से विरासत में मिलता है (`x_range`, `y_range`, `background_line_style`…)।
 
-| विधि | हस्ताक्षर | विवरण |
+| विधि | सिग्नेचर | विवरण |
 | --- | --- | --- |
 | `number_to_point` / `n2p` | `(number: float \| complex) -> np.ndarray` | `n2p(2 + 1j)` → दृश्य बिंदु; एक सम्मिश्र संख्या सीधे बिंदु का पता लगाती है |
 | `point_to_number` / `p2n` | `(point) -> complex` | दृश्य बिंदु → सम्मिश्र संख्या (`n2p` का व्युत्क्रम) |

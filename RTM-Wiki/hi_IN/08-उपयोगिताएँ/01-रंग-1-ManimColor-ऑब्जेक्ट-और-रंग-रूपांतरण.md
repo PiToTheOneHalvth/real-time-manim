@@ -37,7 +37,7 @@ ManimColor(value: ParsableManimColor | None, alpha: float = 1.0)
 
 **निर्माण के लिए स्टैटिक / क्लास मेथड**:
 
-| हस्ताक्षर | अर्थ |
+| सिग्नेचर | अर्थ |
 | --- | --- |
 | `ManimColor.parse(color, alpha=1.0) -> ManimColor \| list[ManimColor]` | एक रंग → एक `ManimColor`; एक अनुक्रम → `list` (**एक ट्यूपल को अनुक्रम माना जाता है** और तत्व-दर-तत्व पार्स किया जाता है) |
 | `ManimColor.from_rgb(rgb, alpha=1.0)` | 3-तत्व RGB से बनाएँ (int या float स्वतः पहचाना जाता है) |

@@ -71,7 +71,7 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | संचालित ऑब्जेक्ट |
-| `update_function` | `Callable[[Mobject, Any], Any]` | — | हस्ताक्षर `func(mobject, alpha)` है, जहाँ `alpha` `rate_func` के बाद 0→1 प्रगति है |
+| `update_function` | `Callable[[Mobject, Any], Any]` | — | सिग्नेचर `func(mobject, alpha)` है, जहाँ `alpha` `rate_func` के बाद 0→1 प्रगति है |
 | `suspend_mobject_updating` | `bool` | `False` | एनिमेशन के दौरान ऑब्जेक्ट के मौजूदा अपडेटर को रोकना है या नहीं |
 | `**kwargs` | `Any` | — | `Animation` को पास किया जाता है |
 
