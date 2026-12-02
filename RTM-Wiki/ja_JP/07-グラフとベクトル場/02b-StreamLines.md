@@ -33,7 +33,7 @@ StreamLines(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimColor 
 | シグネチャ | 頻度 | 効果 |
 | --- | --- | --- |
 | `create(lag_ratio=None, run_time=None, **kwargs) -> AnimationGroup` | 🔴 | **ランダムな順序**で流線を1本ずつ描画します。`run_time` の既定値は `virtual_time`、`lag_ratio` の既定値は `run_time/2/線の数` |
-| `start_animation(warm_up=True, flow_speed=1, time_width=0.3, rate_func=linear, line_animation_class=ShowPassingFlash, **kwargs) -> None` | 🔴 | **連続フロー**アニメーションを開始します（アップデーターをアタッチし、戻り値なし）。`warm_up=True` で最初に線を1本ずつ点灯し、`time_width` は各線が同時に表示される割合 |
+| `start_animation(warm_up=True, flow_speed=1, time_width=0.3, rate_func=linear, line_animation_class=ShowPassingFlash, **kwargs) -> None` | 🔴 | **連続フロー**アニメーションを開始します（アップデータをアタッチし、戻り値なし）。`warm_up=True` で最初に線を1本ずつ点灯し、`time_width` は各線が同時に表示される割合 |
 | `end_animation() -> AnimationGroup` | 🔴 | 連続アニメーションをスムーズに終了します（`start_animation` が呼ばれていない場合は `ValueError` を発生）。再生可能なアニメーションを返す |
 
 #### サンプル: create がランダムな順序で線を1本ずつ描画
@@ -111,14 +111,14 @@ class StreamLinesFlowDemo(Scene):
             virtual_time=1,                         # 引数 "virtual_time"
         )
         win.play(sl.create(run_time=0.8), run_time=0.8)   # まず流線を描画
-        self.add(sl)   # "sl"自体をシーンに追加: アップデーターはsl上にあり、追加しないと場全体が真っ黒になる
+        self.add(sl)   # "sl"自体をシーンに追加: アップデータはsl上にあり、追加しないと場全体が真っ黒になる
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   # 引数 "flow_speed" / "time_width"
         win.play(Wait(2.0))   # 光点が線に沿って2秒間流れ続ける
         win.play(sl.end_animation(), run_time=0.6)   # 連続アニメーションをスムーズに終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: `start_animation` は**アップデーターを直接アタッチ**します（戻り値がなく、単独では `play` できません）。そのため、`win.play(Wait(2.0))` の前に呼び出すだけです。
+このコードの動作: `start_animation` は**アップデータを直接アタッチ**します（戻り値がなく、単独では `play` できません）。そのため、`win.play(Wait(2.0))` の前に呼び出すだけです。
 
 3つの引数がそれぞれ1つの役割を担います:
 
@@ -128,7 +128,7 @@ class StreamLinesFlowDemo(Scene):
 
 最後に `end_animation()` が連続エフェクトをスムーズに減衰させる再生可能なアニメーションを返します。
 
-途中の `self.add(sl)` 行は省略できません: `create` は**各線**をシーンに入れるだけで、`sl` グループ自体はシーンに入っていませんが、アップデーターは `sl` に存在します。これがないと `begin()` が線を空にトリムした後アップデーターが実行されず、フレームは真っ黒になります（両エンジンで同じ結果を確認済み）。
+途中の `self.add(sl)` 行は省略できません: `create` は**各線**をシーンに入れるだけで、`sl` グループ自体はシーンに入っていませんが、アップデータは `sl` に存在します。これがないと `begin()` が線を空にトリムした後アップデータが実行されず、フレームは真っ黒になります（両エンジンで同じ結果を確認済み）。
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02b-StreamLines-flow.mp4" controls width="560"></video>
 

@@ -1,6 +1,6 @@
-# アップデーターアニメーションクラス（`Scene.play` で直接再生）
+# アップデータアニメーションクラス（`Scene.play` で直接再生）
 
-`Scene.play` に渡せる3つのアップデーターアニメーション：始まりと終わりを持つコールバック形式のアニメーション。
+`Scene.play` に渡せる3つのアップデータアニメーション：始まりと終わりを持つコールバック形式のアニメーション。
 
 ## 引数
 
@@ -15,10 +15,10 @@ def UpdateFromFunc(mobject: Mobject, update_function: Callable[[Mobject], Any],
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | 駆動されるオブジェクト（アニメーション中にシーンに表示されます） |
 | `update_function` | `Callable[[Mobject], Any]` | — | 毎フレーム `mobject` を受け取る関数 `f(mob)` |
-| `suspend_mobject_updating` | `bool` | `False` | アニメーション中にオブジェクトの**既存**のアップデーターを一時停止するかどうか |
+| `suspend_mobject_updating` | `bool` | `False` | アニメーション中にオブジェクトの**既存**のアップデータを一時停止するかどうか |
 | `**kwargs` | `Any` | — | `Animation` にそのまま渡されます（`run_time=`、`rate_func=`、…） |
 
-> **戻り値**: `Animation`。`play` の**全期間**にわたって `update_function(mobject)` を繰り返し呼び出します。`add_updater` との違い：これは**有限のアニメーション**であり（`run_time` が終了すると停止します）、アップデーターは永続的にマウントされたままです。
+> **戻り値**: `Animation`。`play` の**全期間**にわたって `update_function(mobject)` を繰り返し呼び出します。`add_updater` との違い：これは**有限のアニメーション**であり（`run_time` が終了すると停止します）、アップデータは永続的にマウントされたままです。
 
 #### サンプル：ドットに追従する読み出し表示
 
@@ -57,9 +57,9 @@ class UpdateFromFuncDemo(Scene):
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/09-Updater-Animations-update_func.mp4" controls width="560"></video>
 
-> 注意：`add_updater` との使い分け — 「永遠に追従」する場合はアップデーターを使用し、「1つのアニメーション中のみ追従」する場合は `UpdateFromFunc` を使用します。
+> 注意：`add_updater` との使い分け — 「永遠に追従」する場合はアップデータを使用し、「1つのアニメーション中のみ追従」する場合は `UpdateFromFunc` を使用します。
 >
-> 駆動されるオブジェクトは自動的にシーンに追加されます（最初に `add` する必要はありません）。`suspend_mobject_updating=True` はコールバック中に自身のアップデーターを抑制し、競合しないようにします。
+> 駆動されるオブジェクトは自動的にシーンに追加されます（最初に `add` する必要はありません）。`suspend_mobject_updating=True` はコールバック中に自身のアップデータを抑制し、競合しないようにします。
 
 ### UpdateFromAlphaFunc
 
@@ -72,7 +72,7 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | 駆動されるオブジェクト |
 | `update_function` | `Callable[[Mobject, Any], Any]` | — | シグネチャは `func(mobject, alpha)` で、`alpha` は `rate_func` 後の0→1の進捗 |
-| `suspend_mobject_updating` | `bool` | `False` | アニメーション中にオブジェクトの既存のアップデーターを一時停止するかどうか |
+| `suspend_mobject_updating` | `bool` | `False` | アニメーション中にオブジェクトの既存のアップデータを一時停止するかどうか |
 | `**kwargs` | `Any` | — | `Animation` にそのまま渡されます |
 
 > **戻り値**: `Animation`。`UpdateFromFunc` のサブクラスで、**進捗に正確に補間**するカスタムアニメーション用です。コールバックは追加の `alpha` を受け取るため、色のグラデーションや位置マッピングなどの**決定的**な変換を行うことができます。
@@ -114,7 +114,7 @@ class UpdateAlphaDemo(Scene):
 >
 > - `alpha` は既に `rate_func` を通過しています。一定速度にするには `rate_func=linear` を渡します。
 > - コールバックが行うことは**アルファの純粋関数でなければなりません**（同じアルファは同じ状態を与える）。そうでないと、再生が繰り返しフレーム間でジャンプします。
-> - 増分的な変換（毎フレーム5°回転など）は `UpdateFromFunc` + `dt` またはアップデーターを使用すべきです。
+> - 増分的な変換（毎フレーム5°回転など）は `UpdateFromFunc` + `dt` またはアップデータを使用すべきです。
 
 ### MaintainPositionRelativeTo
 
@@ -166,4 +166,4 @@ class MaintainDemo(Scene):
 
 ---
 
-関連：[アップデーター](08-Updaters-Mobject-のメソッド.md) | [アップデーターユーティリティ](08b-アップデータユーティリティ-モジュールレベル.md) | [ValueTracker](10-ValueTracker-アニメーション可能な数値.md)
+関連：[アップデータ](08-Updaters-Mobject-のメソッド.md) | [アップデータユーティリティ](08b-アップデータユーティリティ-モジュールレベル.md) | [ValueTracker](10-ValueTracker-アニメーション可能な数値.md)

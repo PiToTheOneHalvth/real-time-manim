@@ -18,7 +18,7 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 
 `Wait(Animation)` を継承します。「何もしない」アニメーションで、`run_time` 秒間の純粋な待機です。
 
-`stop_condition` は引数なしの関数で、毎フレーム評価されます。真の値を返すと早期終了します。`frozen_frame` は静止フレームとしてレンダリングするかどうかを制御します（`None` はシーンが自動的に判断し、`False` でもアップデーターは実行されます）。`Wait` を明示的に構築する必要があるのは、**`Succession`/`AnimationGroup` のタイムラインに載せる場合**のみです。
+`stop_condition` は引数なしの関数で、毎フレーム評価されます。真の値を返すと早期終了します。`frozen_frame` は静止フレームとしてレンダリングするかどうかを制御します（`None` はシーンが自動的に判断し、`False` でもアップデータは実行されます）。`Wait` を明示的に構築する必要があるのは、**`Succession`/`AnimationGroup` のタイムラインに載せる場合**のみです。
 
 関連API: `Scene.wait(duration=1.0, stop_condition=None, frozen_frame=None)`, `Scene.pause(duration)`, `Scene.wait_until(stop_condition, max_time=60)`.
 
@@ -26,7 +26,7 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 | --- | --- | --- | --- |
 | `run_time` | `float` | `1` | 待機秒数 |
 | `stop_condition` | `Callable[[], bool] \| None` | `None` | 毎フレーム評価される終了条件。真になると早期終了。**`frozen_frame=True` と同時に指定すると `ValueError` が発生します**（manimと同じエラー）。RTM独自の `Wait` もこれをサポートしています。[Play and Wait (Scene chapter)](../../01-シーンとカメラ/シーン/03-Play-と-wait-play-wait-ファミリー.md) を参照 |
-| `frozen_frame` | `bool \| None` | `None` | フレームを凍結するかどうか。`None` は自動判断します（アップデーターが全くないシーンでは凍結し、それ以外ではステップします）。`True` の間はアップデーターは駆動されず、画像は凍結されます |
+| `frozen_frame` | `bool \| None` | `None` | フレームを凍結するかどうか。`None` は自動判断します（アップデータが全くないシーンでは凍結し、それ以外ではステップします）。`True` の間はアップデータは駆動されず、画像は凍結されます |
 | `rate_func` | `Callable` | `linear` | 待機中の進行関数（通常は変更不要 — 待機中に画面上で補間されるものはないため） |
 | `**kwargs` | `Any` | — | `Animation` の共通引数 |
 
@@ -77,14 +77,14 @@ ChangeSpeed(anim, speedinfo, rate_func=None, affects_speed_updaters=True, **kwar
 
 `affects_speed_updaters=True` の `ChangeSpeed` は一度に1つしか再生できません。そうでない場合は `AssertionError` になります。
 
-静的メソッド `ChangeSpeed.add_updater(mobject, update_function, index=None, call_updater=False)`: このメソッドで追加されたアップデーターのみが速度変更に応答します（関数シグネチャが `dt` を受け取る場合、速度変更された `dt` が渡されます）。
+静的メソッド `ChangeSpeed.add_updater(mobject, update_function, index=None, call_updater=False)`: このメソッドで追加されたアップデータのみが速度変更に応答します（関数シグネチャが `dt` を受け取る場合、速度変更された `dt` が渡されます）。
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `anim` | `Animation \| _AnimationBuilder` | — | 速度変更されるアニメーション（`AnimationGroup` はサブアニメーションごとに処理され、そのまま再構築されます） |
 | `speedinfo` | `dict[float, float]` | — | `{時間の割合: 速度倍率}`。例: `{0.3:1, 0.6:0.1, 1:1}`。欠落した `0` は `1` で、欠落した `1` は最後の倍率で埋められます |
 | `rate_func` | `Callable \| None` | `None` | ラップされるアニメーションのレート関数を上書きします（`None` は元の関数を使用） |
-| `affects_speed_updaters` | `bool` | `True` | `ChangeSpeed.add_updater` で追加されたアップデーターも速度変更に追従するかどうか |
+| `affects_speed_updaters` | `bool` | `True` | `ChangeSpeed.add_updater` で追加されたアップデータも速度変更に追従するかどうか |
 | `**kwargs` | `Any` | — | `Animation` の共通引数（`run_time` は新しいタイムライン上で内部的に計算されます） |
 
 > **戻り値**: `Animation`（`play` に渡します）。
@@ -131,9 +131,9 @@ class ChangeSpeedDemo(Scene):
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-changespeed.mp4" controls width="560"></video>
 
-#### サンプル: add_updater で取り付けたアップデーターが速度変更に追従する
+#### サンプル: add_updater で取り付けたアップデータが速度変更に追従する
 
-黄色いドットの変位はアニメーションとして再生されるのではなく、`ChangeSpeed.add_updater` で取り付けられたアップデーターによって `dt` に応じて累積されます。`ChangeSpeed(Wait(1.6), ...)` でラップすることで、**アップデーターまでもが速度変更に追従します** — 中間の0.15倍セグメント中は黄色いドットがほぼ停止します。
+黄色いドットの変位はアニメーションとして再生されるのではなく、`ChangeSpeed.add_updater` で取り付けられたアップデータによって `dt` に応じて累積されます。`ChangeSpeed(Wait(1.6), ...)` でラップすることで、**アップデータまでもが速度変更に追従します** — 中間の0.15倍セグメント中は黄色いドットがほぼ停止します。
 
 ```python
 from real_time_manim import Scene, Text, VGroup, Dot, Line, YELLOW, GREY_B, UP, DOWN, \
@@ -156,15 +156,15 @@ class ChangeSpeedUpdaterDemo(Scene):
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
         win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.4)   # ラベルとトラックがフェードイン
-        ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))   # 引数 "ChangeSpeed.add_updater": 速度変更対応アップデーターを取り付ける
+        ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))   # 引数 "ChangeSpeed.add_updater": 速度変更対応アップデータを取り付ける
         win.play(ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # 引数 "speedinfo": 中間で0.15倍のスローモーション
                              affects_speed_updaters=True))
-        m.clear_updaters()   # アップデーターを取り外す
+        m.clear_updaters()   # アップデータを取り外す
         win.play(Wait(0.6))   # 0.6秒ポーズ
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 黄色いドットの変位は `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` で取り付けられたアップデーターによって `dt` に応じて累積され、`ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` でラップされます — 最初の30%は通常速度で滑走し、中間で0.15倍にほぼ停止し、その後再び通常速度に戻って終了します。
+このコードの動作: 黄色いドットの変位は `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` で取り付けられたアップデータによって `dt` に応じて累積され、`ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` でラップされます — 最初の30%は通常速度で滑走し、中間で0.15倍にほぼ停止し、その後再び通常速度に戻って終了します。
 
 再生後、`clear_updaters` で取り外します。
 
@@ -174,7 +174,7 @@ class ChangeSpeedUpdaterDemo(Scene):
 >
 > - `ChangeSpeed.speedinfo` のキーは**進行割合**（0〜1）であり、秒数ではありません。
 > - `affects_speed_updaters=True` は一度に1つしか再生できません。複数重ねると `AssertionError` が発生します。
-> - 自分のアップデーターが速度変更に応答するには、`ChangeSpeed.add_updater` で取り付ける必要があります。通常の `add_updater` の `dt` は速度変更の影響を受けません。
+> - 自分のアップデータが速度変更に応答するには、`ChangeSpeed.add_updater` で取り付ける必要があります。通常の `add_updater` の `dt` は速度変更の影響を受けません。
 
 ### `Animation`（基底クラスを直接使用する場合）
 
@@ -196,7 +196,7 @@ Animation(mobject, lag_ratio=0.0, run_time=1.0, rate_func=smooth, reverse_rate_f
 | `reverse_rate_function` | `bool` | `False` | 進行関数を反転するかどうか |
 | `name` | `str \| None` | `None` | アニメーション名 |
 | `remover` | `bool` | `False` | 終了時にシーンから削除するかどうか |
-| `suspend_mobject_updating` | `bool` | `True` | 再生中にそのmobject自身のアップデーターを一時停止するかどうか |
+| `suspend_mobject_updating` | `bool` | `True` | 再生中にそのmobject自身のアップデータを一時停止するかどうか |
 | `introducer` | `bool` | `False` | 再生前にシーンに追加するかどうか |
 | `use_override` | `bool` | `True` | `override_animation` の書き換えを使用するかどうか |
 
@@ -315,4 +315,4 @@ class RateFuncDemo(Scene):
 
 ---
 
-関連: [play と wait の引数](../共通/02-Scene.play-wait-pause-wait_until-の引数.md) · [Succession](../合成/02-Succession-逐次再生.md) · [アップデーターアニメーション](../Updaterアニメーション/01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md)
+関連: [play と wait の引数](../共通/02-Scene.play-wait-pause-wait_until-の引数.md) · [Succession](../合成/02-Succession-逐次再生.md) · [アップデータアニメーション](../Updaterアニメーション/01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md)

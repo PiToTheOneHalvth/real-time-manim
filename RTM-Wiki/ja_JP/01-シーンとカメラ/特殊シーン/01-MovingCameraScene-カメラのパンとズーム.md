@@ -15,7 +15,7 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 | `camera_class` | `type[Camera]` | `MovingCamera` | カメラクラス。**指定可能**: `MovingCamera`（既定）、`MultiCamera`（`frame` に加えて追加のズームカメラを1つ持つ）、その他の任意の `Camera` サブクラス。**非推奨**: `Camera` — `frame` を持たないため、パンとズーム全体が動作しなくなる |
 | `**kwargs` | `Any` | — | `Scene.__init__` にそのまま渡される。**以下の4つのキーワードのみ**を渡せる（`camera_class` はすでに上の同名パラメータで使われている）。それ以外は `TypeError` を送出する |
 
-> **返り値**: なし（インスタンスを構築する）。
+> **戻り値**: なし（インスタンスを構築する）。
 
 `**kwargs` が受け取る4つのキーワード:
 
@@ -133,7 +133,7 @@ class RandomSeedDemo(MovingCameraScene):
 | `height` | `float` | `8.0` | 任意の正の数 | **直接設定する価値なし**: `width` / `height` は16:9に固定されており、一方を変更するともう一方が自動的に従う（`width=4` → `height=2.25`） |
 | 位置（`move_to()` / `shift()`） | `Point3DLike` | `[0, 0, 0]`（フレーム中心） | 任意の座標 | 変更してもよい（パンはまさにこれ）。`center()` はメソッドであり代入できないことに注意 |
 
-**返り値**: プロパティ自体は `ScreenRectangle` であり、その位置とサイズを読み書きできる（既定は `height=8.0`, `width=14.222`）。
+**戻り値**: プロパティ自体は `ScreenRectangle` であり、その位置とサイズを読み書きできる（既定は `height=8.0`, `width=14.222`）。
 
 #### サンプル: `self.camera.frame`
 

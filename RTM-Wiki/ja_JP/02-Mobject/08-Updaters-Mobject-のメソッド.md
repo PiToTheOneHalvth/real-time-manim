@@ -17,11 +17,11 @@ def add_updater(update_function: _Updater, index: int | None = None,
 | `index` | `int` または `None` | `None` | 挿入位置；`None` は末尾に追加（実行順序を決定する） |
 | `call_updater` | `bool` | `False` | `True` の場合、アタッチ直後に一度だけ実行される（`dt=0`） |
 
-> **戻り値**: self。**アップデーターを持つオブジェクトは駆動されるために `self.add(...)` でシーンに追加されなければならない**（`ValueTracker` も同様、[ValueTracker](10-ValueTracker-アニメーション可能な数値.md) を参照）。アップデーターはアニメーション中も実行され続ける。
+> **戻り値**: self。**アップデータを持つオブジェクトは駆動されるために `self.add(...)` でシーンに追加されなければならない**（`ValueTracker` も同様、[ValueTracker](10-ValueTracker-アニメーション可能な数値.md) を参照）。アップデータはアニメーション中も実行され続ける。
 
 #### サンプル: 時間ベース vs 非時間ベース
 
-1つの回転する正方形が時間ベースのアップデーター（`f(mob, dt)`）を1つ持ち、ラベルが非時間ベースのものを2つ持つ——1つは毎フレーム幅を読み取って数値を書き、もう1つは `index=0, call_updater=True` を使って即座に正方形の下面にスナップし、ずっと追従する。
+1つの回転する正方形が時間ベースのアップデータ（`f(mob, dt)`）を1つ持ち、ラベルが非時間ベースのものを2つ持つ——1つは毎フレーム幅を読み取って数値を書き、もう1つは `index=0, call_updater=True` を使って即座に正方形の下面にスナップし、ずっと追従する。
 
 ```python
 from real_time_manim import Scene, Square, DecimalNumber, \
@@ -33,9 +33,9 @@ class AddUpdaterDemo(Scene):
         win = MLWindow(960, 540)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前のmanimウィンドウを「win」という名前のRTMウィンドウにバインド
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #青い正方形
-        self.add(sq)   #シーンに追加（アップデーターを持つオブジェクトは駆動されるためにシーン内にある必要がある）
+        self.add(sq)   #シーンに追加（アップデータを持つオブジェクトは駆動されるためにシーン内にある必要がある）
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #時間ベース f(mob, dt): 1秒あたり90°回転
-        sq.add_updater(spin)   #アップデーターをアタッチ
+        sq.add_updater(spin)   #アップデータをアタッチ
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #読み出しラベル
         val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #非時間ベース f(mob): 毎フレーム正方形のバウンディングボックス幅を読み取る
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #非時間ベース: ラベルが正方形に追従
@@ -43,22 +43,22 @@ class AddUpdaterDemo(Scene):
         lbl.add_updater(pos, index=0, call_updater=True)   #先頭に挿入し、アタッチ時に一度だけ即座に実行
         self.add(lbl)   #ラベルをシーンに追加
         win.play(Wait(1.0))   #1秒ホールド：正方形は回転を続け、数値は更新され続ける
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #アニメーション中もアップデーターは駆動し続ける
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #アニメーション中もアップデータは駆動し続ける
         win.play(Wait(0.4))   #0.4秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：青い正方形は**時間ベース**のアップデーターを持ち——`f(mob, dt)` が各フレームで `dt × 90°` 回転し（1秒でちょうど90°）——1秒の `Wait` の間、目に見えて安定した速度で回転する。
+このコードの動作：青い正方形は**時間ベース**のアップデータを持ち——`f(mob, dt)` が各フレームで `dt × 90°` 回転し（1秒でちょうど90°）——1秒の `Wait` の間、目に見えて安定した速度で回転する。
 
-回転に伴い、そのバウンディングボックス幅が変化し続ける；下の黄色い数値ラベル（2つの**非時間ベース**アップデーター）がその幅をリアルタイムで表示し、正方形の底に張り付いて追従する。`index=0` が位置アップデーターを実行リストの先頭に挿入し、`call_updater=True` がアタッチされた瞬間にそれを所定の位置に置く。
+回転に伴い、そのバウンディングボックス幅が変化し続ける；下の黄色い数値ラベル（2つの**非時間ベース**アップデータ）がその幅をリアルタイムで表示し、正方形の底に張り付いて追従する。`index=0` が位置アップデータを実行リストの先頭に挿入し、`call_updater=True` がアタッチされた瞬間にそれを所定の位置に置く。
 
 最後の `animate.shift` アニメーション中も、回転と読み出しは通常どおり続行される。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-add_updater.mp4" controls width="560"></video>
 
-> 注意: **非時間ベースのアップデーターのパラメータに値をキャッシュしないでください** — `d.next_to(sq, UP, buff=0.3)` のように `sq` の位置を毎回新しく読み取ることが追従を維持します。これは `always.next_to` の糖衣構文にも同じことが言えます。
+> 注意: **非時間ベースのアップデータのパラメータに値をキャッシュしないでください** — `d.next_to(sq, UP, buff=0.3)` のように `sq` の位置を毎回新しく読み取ることが追従を維持します。これは `always.next_to` の糖衣構文にも同じことが言えます。
 >
-> オブジェクトへの `self.add` を忘れることが「アップデーターが何もしない」最も一般的な理由です。
+> オブジェクトへの `self.add` を忘れることが「アップデータが何もしない」最も一般的な理由です。
 
 ### remove_updater / clear_updaters
 
@@ -97,7 +97,7 @@ class RemoveClearDemo(Scene):
         print("updaters after remove =", len(sq.get_updaters()))   #0
         sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #別の匿名関数をアタッチ：1秒あたり1落下
         win.play(Wait(0.5))   #落下する
-        sq.clear_updaters()   #すべてのアップデーターをクリア（再帰的）
+        sq.clear_updaters()   #すべてのアップデータをクリア（再帰的）
         print("updaters after clear =", len(sq.get_updaters()))   #0
         win.play(Wait(0.4))   #0.4秒待機
         win.close()   #RTMウィンドウを閉じる
@@ -122,7 +122,7 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `recursive` | `bool` | `True` | サブオブジェクトにも再帰的に作用するか |
-| `dt` | `float` | `0` | `update` のみ：時間ベースのアップデーターに渡される秒数 |
+| `dt` | `float` | `0` | `update` のみ：時間ベースのアップデータに渡される秒数 |
 
 > **戻り値**: self。`suspend_updating` は実行を一時停止するが**関数はリストに残る**；`resume_updating` は再開時に一度だけ `dt=0` で即座に実行する；`update(dt)` は手動で一度トリガーする——通常はレンダーループが呼び出すので、`Scene` の外（インタラクティブスクリプト、ユニットテスト）でのみ必要；停止中は `update` が完全にスキップする。
 
@@ -152,10 +152,10 @@ class SuspendDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：赤い正方形が回転アップデーターをアタッチした後、4つの段階を経る。
+このコードの動作：赤い正方形が回転アップデータをアタッチした後、4つの段階を経る。
 
 - 最初の `Wait` の間、安定した速度で回転する。
-- 2番目の `Wait` の間、`suspend_updating(recursive=True)` の後、完全に停止する（アップデーターはまだリストにアタッチされているが、実行されない）。
+- 2番目の `Wait` の間、`suspend_updating(recursive=True)` の後、完全に停止する（アップデータはまだリストにアタッチされているが、実行されない）。
 - `resume_updating` で再開し、3番目の段階で再び回転する。
 - 最後に `sq.update(dt=0, recursive=True)` で手動で一度トリガーする（`dt=0` なので目に見える効果はない——このAPIはレンダーループ外での使用のためのもので、ビデオが示すのは通常のリズムを壊さないこと）。
 
@@ -163,8 +163,8 @@ class SuspendDemo(Scene):
 
 > 注意:
 >
-> - 典型的な使用法は、**アニメーション中に** `suspend_updating` してアップデーターが補間に干渉しないようにし、終了時に `resume_updating` すること。
-> - 再開時には非時間ベースのアップデーターが一度 `dt=0` で実行されるため、追従ラベルは即座に正しい位置に戻る。
+> - 典型的な使用法は、**アニメーション中に** `suspend_updating` してアップデータが補間に干渉しないようにし、終了時に `resume_updating` すること。
+> - 再開時には非時間ベースのアップデータが一度 `dt=0` で実行されるため、追従ラベルは即座に正しい位置に戻る。
 > - `update` はほとんど必要ない——RTMは毎フレーム自動的に駆動する。
 
 ### always (property)
@@ -177,7 +177,7 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 | --- | --- | --- | --- |
 | `*args`, `**kwargs` | `Any` | — | ターゲットメソッドにそのまま渡されるパラメータ |
 
-> **戻り値**: `_UpdaterBuilder`（アタッチされるとすぐに有効）。`t.always.next_to(sq, UP)` は `t.add_updater(lambda m: m.next_to(sq, UP), call_updater=True)` と同等；チェーン内の各メソッドは**それぞれ独立した**アップデーター。読み取り専用メソッド（例：`mob.always.get_value(...)`）を書かないこと——パラメータはアタッチ時に一度だけ評価されるため、毎フレーム再計算が必要な値には `add_updater` を使うこと。
+> **戻り値**: `_UpdaterBuilder`（アタッチされるとすぐに有効）。`t.always.next_to(sq, UP)` は `t.add_updater(lambda m: m.next_to(sq, UP), call_updater=True)` と同等；チェーン内の各メソッドは**それぞれ独立した**アップデータ。読み取り専用メソッド（例：`mob.always.get_value(...)`）を書かないこと——パラメータはアタッチ時に一度だけ評価されるため、毎フレーム再計算が必要な値には `add_updater` を使うこと。
 
 #### サンプル: 追従ラベル
 
@@ -202,7 +202,7 @@ class AlwaysDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：1行、`tag.always.next_to(sq, UP, buff=0.3)` が「ラベルは常に正方形の上0.3の位置」というアップデーターをアタッチする（アタッチ時に一度実行されるため、最初から正しい位置にある）；0.8秒の間に正方形が右へ動く間、黄色い `tag` はずっと張り付いたままである。これは `add_updater(lambda m: m.next_to(...), call_updater=True)` の糖衣構文である。
+このコードの動作：1行、`tag.always.next_to(sq, UP, buff=0.3)` が「ラベルは常に正方形の上0.3の位置」というアップデータをアタッチする（アタッチ時に一度実行されるため、最初から正しい位置にある）；0.8秒の間に正方形が右へ動く間、黄色い `tag` はずっと張り付いたままである。これは `add_updater(lambda m: m.next_to(...), call_updater=True)` の糖衣構文である。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -221,7 +221,7 @@ def match_updaters(mobject: Mobject) -> Self
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `mobject` | `Mobject` | — | `match_updaters` のみ：そのアップデーターリストをコピーする（そのオブジェクト自身のもののみ） |
+| `mobject` | `Mobject` | — | `match_updaters` のみ：そのアップデータリストをコピーする（そのオブジェクト自身のもののみ） |
 
 > **戻り値**: 最初の3つはリスト / `bool` を返す（デバッグの神頼み）；`match_updaters` は self を返す。
 
@@ -246,7 +246,7 @@ class QueryMatchDemo(Scene):
         print("get_time_based_updaters =", len(sq.get_time_based_updaters()))   #1
         print("has_time_based_updater =", sq.has_time_based_updater())   #True
         d2 = Dot(color=RED, radius=0.1).shift(RIGHT * 3.0)   #赤い点
-        d2.match_updaters(sq)   #sqのアップデーターリストをコピー（sq自身のもののみ）
+        d2.match_updaters(sq)   #sqのアップデータリストをコピー（sq自身のもののみ）
         self.add(d2)   #シーンに追加
         print("d2 updaters =", len(d2.get_updaters()))   #1
         win.play(Wait(0.8))   #両方とも回転している
@@ -255,13 +255,13 @@ class QueryMatchDemo(Scene):
 
 このコードの動作：緑の正方形が時間ベースの `spin` をアタッチした後、3つのクエリがすべて成功する——`get_updaters` の長さは1、`get_time_based_updaters` の長さは1、`has_time_based_updater` は `True`。
 
-右側の赤い点に対する一度の `match_updaters(sq)` が正方形のアップデーターリストをコピーし（`d2 updaters = 1`）、それも安定して回転する——2つのオブジェクトは同じ関数オブジェクトを共有し、両方とも正しく回転する。
+右側の赤い点に対する一度の `match_updaters(sq)` が正方形のアップデータリストをコピーし（`d2 updaters = 1`）、それも安定して回転する——2つのオブジェクトは同じ関数オブジェクトを共有し、両方とも正しく回転する。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-query_match.mp4" controls width="560"></video>
 
 > 注意: `match_updaters` は相手の**自身の**リストのみをコピーする（サブオブジェクトには再帰しない）；コピーされるのは関数参照であり——同じ関数が2つのオブジェクトで実行される場合、それぞれが自分の `mob` を受け取るため、クロストークはない。
 >
-> 「アップデーターが実際にアタッチされているか」をデバッグするには、これら3兄弟のプリントだけで十分である。
+> 「アップデータが実際にアタッチされているか」をデバッグするには、これら3兄弟のプリントだけで十分である。
 
 ---
 

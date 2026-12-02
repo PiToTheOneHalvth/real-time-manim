@@ -20,7 +20,7 @@ MoveAlongPath(mobject, path, suspend_mobject_updating=False, **kwargs)
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | 移動されるオブジェクト |
 | `path` | `VMobject` | — | パス。**受け付ける**のはベクトルオブジェクトのみです: `Line`、`Arc`、`Circle`、カスタム `VMobject`… |
-| `suspend_mobject_updating` | `bool` | `False` | アップデーターを停止するかどうか（パスにアップデーターが必要な場合は `False` のままにしてください。アップデーターがないパスでは `True`/`False` は同じに見えます） |
+| `suspend_mobject_updating` | `bool` | `False` | アップデータを停止するかどうか（パスにアップデータが必要な場合は `False` のままにしてください。アップデータがないパスでは `True`/`False` は同じに見えます） |
 | `**kwargs` | `Any` | — | `Animation` 共通の引数（`run_time`、`rate_func`、`lag_ratio`…） |
 
 > **戻り値**: `Animation`（`play` に渡して再生します）。
