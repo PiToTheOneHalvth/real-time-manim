@@ -1,8 +1,8 @@
 # Style parameters (3b1b, measured)
 
-> Canonical editable spec: `rtm_风格参数表.md` (**repo root**, Chinese) — the user edits the
-> right column there and says "generate a new style from the table". This file mirrors it in
-> English for agents; **on conflict, the repo-root table wins**. Values measured from
+> Canonical editable spec: `rtm-style-spec.md` (**repo root**, English) — edit the right
+> column there and say "generate a new style from the table". This file is the agent-facing
+> copy of the same values; **on conflict, the repo-root table wins**. Values measured from
 > 10 Grant Sanderson videos, 2026-11-26 (report: `~/Desktop/rtm_3b1b_style/3b1b_测量报告.md`).
 > When a value changes in the table, propagate it into the scene files that instantiate it
 > (`~/gallary/code/<project>/` colour/lighting blocks + inline layout) — the table is the spec,
