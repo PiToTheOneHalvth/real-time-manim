@@ -7,7 +7,7 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <b>Español</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 
 Un **backend de renderizado en tiempo real para [ManimCE](https://www.manim.community/)
-acelerado por Vulkan**. RTM impulsa el propio modelo `Mobject` / `Animation` de ManimCE mediante
+acelerado por Vulkan**. RTM maneja el propio modelo `Mobject` / `Animation` de ManimCE mediante
 una tubería Vulkan nativa, así que una misma escena puede verse **en vivo**, saltar a cualquier
 fotograma al instante y grabarse a MP4 varias veces más rápido que el renderizador predeterminado.
 
@@ -42,12 +42,12 @@ fotograma al instante y grabarse a MP4 varias veces más rápido que el renderiz
 
 ```bash
 pip install real-time-manim
-pip install "real-time-manim[typst]"   # opcional: backend Typst en proceso
+pip install "real-time-manim[typst]"   # opcional: backend Typst dentro del proceso
 ```
 
 El wheel incluye el binario de la plataforma (`vulkan_core.dll` en Windows,
 `vulkan_core.dylib` en Apple Silicon); no hace falta compilar nada.
-Necesitas una GPU/driver con Vulkan y `ffmpeg` en el `PATH` para grabar. **macOS** también
+Necesitas una GPU/driver compatibles con Vulkan y `ffmpeg` en el `PATH` para grabar. **macOS** también
 requiere MoltenVK en tiempo de ejecución (`brew install molten-vk`); en Mac Intel puedes compilar
 el dylib con `bash native/build_mac.sh`.
 
@@ -62,7 +62,7 @@ bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.s
 python -c "import real_time_manim"            # prueba rápida
 ```
 
-Una máquina **sin escritorio** (servidor, contenedor, sesión SSH sin X) no tiene pantalla y lanza
+Una máquina **sin escritorio** (servidor, contenedor, una simple sesión SSH) no tiene pantalla y lanza
 `RuntimeError: no X11 display ...`. Para exportar fotogramas sin cabeza, ejecútalo bajo Xvfb
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
 
@@ -80,7 +80,7 @@ class Hello(Scene):
         win.scene = self              # obligatorio
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # obligatorio: vacía y termina el codificador
+        win.close()                   # obligatorio: vuelca lo pendiente y termina el codificador
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```
@@ -110,7 +110,7 @@ del bloque.
 - **Posprocesado** — bloom nativo opcional y tonemapping ACES/Reinhard.
 - **ManimCE completo** — las escenas existentes funcionan sin cambios, incluido el código con
   `from manim import ...`.
-- **Matemáticas sin LaTeX** — `MathTex` se enruta a un backend **Typst** en proceso
+- **Matemáticas sin LaTeX** — `MathTex` se enruta a un backend **Typst** integrado en el proceso
   (`RTM_TYPST=0` para desactivarlo).
 
 **Novedades en 2.0.13:** actualización de documentación — página del paquete rediseñada, README
@@ -192,8 +192,8 @@ FramePreview(MyScene).run()
 
 Los grabadores aceptan una subclase / instancia de `Scene` o un callable sin argumentos y
 devuelven `{out_path, windows, files, with_audio}`. `jobs="auto"` solo divide escenas importables
-de una sola ventana con al menos 240 fotogramas; mueve la preparación pura costosa a `prepare()`
-para que cada worker la comparta.
+de una sola ventana con al menos 240 fotogramas; la parte costosa de preparación pura va en
+`prepare()`, así todos los workers la comparten.
 
 ---
 
@@ -202,7 +202,7 @@ para que cada worker la comparta.
 - La salida está **fijada a 1920×1080 @ 60 fps**; otros valores se corrigen con una línea
   `[rtm] forcing ...`.
 - **Una ventana por proceso**; `win.scene = self` y `win.close()` son obligatorios (`atexit` es
-  solo un respaldo de mejor esfuerzo y no puede informar errores del codificador).
+  solo un recurso de emergencia y no puede informar errores del codificador).
 - No hay CLI de `manim`: RTM es una biblioteca: `MLWindow`, los grabadores, `FrameServer`,
   `FramePreview`, `Timeline`.
 
