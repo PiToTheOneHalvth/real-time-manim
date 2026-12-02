@@ -404,4 +404,4 @@ def capture_mobjects(self, mobjects: Iterable[Mobject], **kwargs: Any) -> None:
 
 ---
 
-関連: [ThreeDScene](../特殊シーン/02-ThreeDScene-3Dシーン.md), [Camera](01-Camera-Cairo-ベースカメラ.md), [MovingCamera](02-MovingCamera-可動カメラ.md), [Scene basics](../シーン/01-シーンの基本.md)
+関連: [ThreeDScene](../特殊シーン/02-ThreeDScene-3Dシーン.md), [Camera](01-Camera-Cairo-ベースカメラ.md), [MovingCamera](02-MovingCamera-可動カメラ.md), [シーンの基本](../シーン/01-シーンの基本.md)

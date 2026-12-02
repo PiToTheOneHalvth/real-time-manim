@@ -206,4 +206,4 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 - `UntypeWithCursor(reverse_rate_function=...)` / `(remover=...)` — RTM独自版には**これらの引数はどちらもない**(逆方向はクラス内でハードコード、`remover`は渡してもシーンから削除しない)。
 - `**kwargs`の残りの共通引数には視覚的効果がない。
 
-関連: [Writing and Unwriting](01-一文字ずつの書き込みと消去-AddTextLetterByLetter-と関連クラス.md) · [Number Animations](02-数値アニメーション-ChangingDecimal-ChangeDecimalToValue.md)
+関連: [一文字ずつの書き込みと消去: AddTextLetterByLetter と関連クラス](01-一文字ずつの書き込みと消去-AddTextLetterByLetter-と関連クラス.md) · [数値アニメーション: ChangingDecimal / ChangeDecimalToValue](02-数値アニメーション-ChangingDecimal-ChangeDecimalToValue.md)

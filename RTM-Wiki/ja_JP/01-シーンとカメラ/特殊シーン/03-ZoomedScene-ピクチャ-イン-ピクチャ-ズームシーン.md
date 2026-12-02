@@ -240,4 +240,4 @@ class ManualZoomDemo(ZoomedScene):
 
 ---
 
-関連: [MovingCameraScene](01-MovingCameraScene-カメラのパンとズーム.md), [MovingCamera](../カメラ/02-MovingCamera-可動カメラ.md), [Scene Basics](../シーン/01-シーンの基本.md)
+関連: [MovingCameraScene](01-MovingCameraScene-カメラのパンとズーム.md), [MovingCamera](../カメラ/02-MovingCamera-可動カメラ.md), [シーンの基本](../シーン/01-シーンの基本.md)

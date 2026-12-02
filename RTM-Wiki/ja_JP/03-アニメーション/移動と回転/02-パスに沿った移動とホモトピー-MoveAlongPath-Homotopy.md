@@ -122,4 +122,4 @@ class HomotopyDemo(Scene):
 
 ---
 
-関連: [Rotation animations](01-回転アニメーション-Rotate-と-Rotating.md) · [More Homotopy Classes](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) · [Updater Animations](../Updaterアニメーション/01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md)
+関連: [回転アニメーション: Rotate と Rotating](01-回転アニメーション-Rotate-と-Rotating.md) · [残りのホモトピークラス: Smoothed / Complex / PhaseFlow](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) · [アップデータアニメーションとアップデータツール：UpdateFromFunc とその仲間たち](../Updaterアニメーション/01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md)

@@ -243,4 +243,4 @@ class Page_02_Circumscribe_and_Focus(Scene):
 > - `Circumscribe` の `.mobject` は `None` であり、**囲まれるテキストを保持しないため**、サンプルでは `self.add(lbl, ...)` でラベルを手動でシーンに追加しています。2026-10-16 の「グループ化サブアニメーション提示」(ここで `_ensure_animated_present` は `animations` の mobject の 1 階層を走査します) 以降、内部フレーム `_frame` も自動的にシーンに持ち込まれるため、`self.add(cs1._frame)` は**冪等なフォールバック**になりました。追加してもしなくても見た目は同じで、`clean_up_from_scene` は終了時に `_frame` をクリアします。
 > - `FocusOn` は終了時に自分自身を除去するため (`remover=True`)、`FadeOut` する必要はありません。
 
-関連: [Indicate and Flash](01-Indicate-と-Flash-Indicate-Flash-Blink.md)、[Sweeps and Waves](01b-スイープと波-ShowPassingFlash-ApplyWave.md)、[The Grow Family](../成長/01-Grow-Grow-ファミリー-点-中心-辺から.md)
+関連: [Indicate と Flash (Indicate, Flash, Blink)](01-Indicate-と-Flash-Indicate-Flash-Blink.md)、[スイープと波 (ShowPassingFlash, ApplyWave)](01b-スイープと波-ShowPassingFlash-ApplyWave.md)、[Grow: Grow ファミリー (点 / 中心 / 辺から)](../成長/01-Grow-Grow-ファミリー-点-中心-辺から.md)

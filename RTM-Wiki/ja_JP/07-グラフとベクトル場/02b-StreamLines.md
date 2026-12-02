@@ -140,4 +140,4 @@ class StreamLinesFlowDemo(Scene):
 
 ---
 
-関連: [Vector Fields and Streamlines](02-ベクトル場-ArrowVectorField-と-VectorField.md) · [Graph and DiGraph](01-グラフ理論-Graph-と-DiGraph.md) · [Graph Editing and Layout](01b-グラフの編集とレイアウト変換.md)
+関連: [ベクトル場: ArrowVectorField と VectorField](02-ベクトル場-ArrowVectorField-と-VectorField.md) · [グラフ理論: Graph と DiGraph](01-グラフ理論-Graph-と-DiGraph.md) · [グラフの編集とレイアウト変換](01b-グラフの編集とレイアウト変換.md)

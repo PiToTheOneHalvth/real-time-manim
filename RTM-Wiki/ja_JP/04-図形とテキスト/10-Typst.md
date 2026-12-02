@@ -207,4 +207,4 @@ class AutoRouteDemo(Scene):
 
 ---
 
-関連: [LaTeX](09-LaTeX.md) · [Text](08-テキスト.md) · [Part methods](09b-MathTex-の部分メソッド-リスト-タイトル.md)
+関連: [LaTeX](09-LaTeX.md) · [テキスト](08-テキスト.md) · [MathTex の部分メソッド、リスト、タイトル](09b-MathTex-の部分メソッド-リスト-タイトル.md)

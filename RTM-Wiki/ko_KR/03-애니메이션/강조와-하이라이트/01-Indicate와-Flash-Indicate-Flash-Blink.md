@@ -206,4 +206,4 @@ class Page_01_Indicate_and_Flash(Scene):
 > - `Flash`의 `**kwargs`는 각 선의 `ShowPassingFlash`로 그대로 전달됩니다. 광선의 리듬을 바꾸려면 `rate_func`을 `Flash(...)` 안에 넣으세요.
 > - `Blink`는 기본적으로 `hide_at_end=False`이므로 깜빡인 후에도 객체가 그대로 있습니다. "끝나면 사라지게" 하려면 `True`를 전달하세요.
 
-관련: [Circumscribe and Focus](02-Circumscribe와-Focus-Circumscribe-FocusOn-Wiggle.md), [Sweeps and Waves](01b-Sweeps-and-Waves-ShowPassingFlash-ApplyWave.md), [The Grow Family](../성장/01-Grow-Grow-계열-한-점-중심-모서리에서.md)
+관련: [Circumscribe와 Focus (Circumscribe, FocusOn, Wiggle)](02-Circumscribe와-Focus-Circumscribe-FocusOn-Wiggle.md), [Sweeps and Waves](01b-Sweeps-and-Waves-ShowPassingFlash-ApplyWave.md), [Grow: Grow 계열 (한 점 / 중심 / 모서리에서)](../성장/01-Grow-Grow-계열-한-점-중심-모서리에서.md)

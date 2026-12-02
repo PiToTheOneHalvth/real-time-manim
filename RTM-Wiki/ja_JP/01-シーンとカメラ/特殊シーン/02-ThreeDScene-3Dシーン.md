@@ -462,4 +462,4 @@ class SpecialDemo(SpecialThreeDScene):
 
 ---
 
-関連: [ThreeDCamera](../カメラ/03-ThreeDCamera-3Dカメラ.md), [MovingCameraScene](01-MovingCameraScene-カメラのパンとズーム.md), [Scene Basics](../シーン/01-シーンの基本.md)
+関連: [ThreeDCamera](../カメラ/03-ThreeDCamera-3Dカメラ.md), [MovingCameraScene](01-MovingCameraScene-カメラのパンとズーム.md), [シーンの基本](../シーン/01-シーンの基本.md)

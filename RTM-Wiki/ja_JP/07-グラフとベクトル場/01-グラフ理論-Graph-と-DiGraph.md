@@ -271,4 +271,4 @@ class FromNetworkxDemo(Scene):
 
 ---
 
-関連: [Graph Editing and Layout](01b-グラフの編集とレイアウト変換.md) · [Vector Fields and Streamlines](02-ベクトル場-ArrowVectorField-と-VectorField.md) · [StreamLines](02b-StreamLines.md)
+関連: [グラフの編集とレイアウト変換](01b-グラフの編集とレイアウト変換.md) · [ベクトル場: ArrowVectorField と VectorField](02-ベクトル場-ArrowVectorField-と-VectorField.md) · [StreamLines](02b-StreamLines.md)

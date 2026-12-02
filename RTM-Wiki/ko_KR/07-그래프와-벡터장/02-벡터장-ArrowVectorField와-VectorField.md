@@ -223,4 +223,4 @@ class SubmobjectMoveDemo(Scene):
 
 ---
 
-관련: [StreamLines](02b-StreamLines.md) · [Graph and DiGraph](01-그래프-이론-Graph와-DiGraph.md) · [Graph Editing and Layout](01b-그래프-편집-및-레이아웃-변환.md)
+관련: [StreamLines](02b-StreamLines.md) · [그래프 이론: Graph와 DiGraph](01-그래프-이론-Graph와-DiGraph.md) · [그래프 편집 및 레이아웃 변환](01b-그래프-편집-및-레이아웃-변환.md)

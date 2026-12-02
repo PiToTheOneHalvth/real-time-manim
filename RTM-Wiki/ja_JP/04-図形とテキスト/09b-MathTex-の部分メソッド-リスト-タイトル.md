@@ -461,4 +461,4 @@ class TitleDemo(Scene):
 
 ---
 
-関連: [LaTeX](09-LaTeX.md) · [Text](08-テキスト.md) · [Braces](16-Brace-アノテーション.md)
+関連: [LaTeX](09-LaTeX.md) · [テキスト](08-テキスト.md) · [Brace アノテーション](16-Brace-アノテーション.md)

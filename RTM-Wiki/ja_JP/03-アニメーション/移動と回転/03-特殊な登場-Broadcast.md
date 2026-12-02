@@ -116,4 +116,4 @@ class BroadcastTunedDemo(Scene):
 
 ---
 
-関連: [AnimationGroup and Lag Ratios](../合成/01-AnimationGroup-とラグ比-LaggedStart-LaggedStartMap.md) · [Rotation animations](01-回転アニメーション-Rotate-と-Rotating.md)
+関連: [AnimationGroup とラグ比: LaggedStart / LaggedStartMap](../合成/01-AnimationGroup-とラグ比-LaggedStart-LaggedStartMap.md) · [回転アニメーション: Rotate と Rotating](01-回転アニメーション-Rotate-と-Rotating.md)

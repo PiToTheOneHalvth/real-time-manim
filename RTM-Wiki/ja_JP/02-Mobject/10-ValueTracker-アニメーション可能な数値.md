@@ -175,4 +175,4 @@ class ComplexDemo(Scene):
 
 ---
 
-関連: [Updaters](08-Updaters-Mobject-のメソッド.md) | [Updater Utilities](08b-アップデータユーティリティ-モジュールレベル.md)
+関連: [Updaters](08-Updaters-Mobject-のメソッド.md) | [アップデータユーティリティ（モジュールレベル）](08b-アップデータユーティリティ-モジュールレベル.md)

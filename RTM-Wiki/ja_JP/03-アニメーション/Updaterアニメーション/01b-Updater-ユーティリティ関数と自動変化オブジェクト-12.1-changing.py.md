@@ -299,4 +299,4 @@ class Page_01b_Updater_Tools(Scene):
 > - `always`/`f_always` の `method` は mobject の**バインドされたメソッド**でなければなりません。
 > - セグメントを切り替える前に `clear_updaters()` を忘れないでください。さもないとオブジェクトが古い updater に引きずられ続けます。
 
-関連: [Updater animations](01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md) · [Updaters (Mobject methods)](../../02-Mobject/08-Updaters-Mobject-のメソッド.md) · [Updater utility functions (Mobject)](../../02-Mobject/08b-アップデータユーティリティ-モジュールレベル.md)
+関連: [アップデータアニメーションとアップデータツール：UpdateFromFunc とその仲間たち](01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md) · [Updaters: Mobject のメソッド](../../02-Mobject/08-Updaters-Mobject-のメソッド.md) · [アップデータユーティリティ（モジュールレベル）](../../02-Mobject/08b-アップデータユーティリティ-モジュールレベル.md)

@@ -428,4 +428,4 @@ class SVGPathDemo(Scene):
 
 ---
 
-관련: [Text](08-Text.md) · [Braces](16-브레이스-주석.md) · [컨테이너와 그룹화](06-컨테이너-VGroup과-그룹화.md)
+관련: [Text](08-Text.md) · [브레이스 주석](16-브레이스-주석.md) · [컨테이너와 그룹화](06-컨테이너-VGroup과-그룹화.md)

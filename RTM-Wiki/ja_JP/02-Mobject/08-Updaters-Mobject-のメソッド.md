@@ -265,4 +265,4 @@ class QueryMatchDemo(Scene):
 
 ---
 
-関連: [Updater Utilities](08b-アップデータユーティリティ-モジュールレベル.md) | [ValueTracker](10-ValueTracker-アニメーション可能な数値.md)
+関連: [アップデータユーティリティ（モジュールレベル）](08b-アップデータユーティリティ-モジュールレベル.md) | [ValueTracker](10-ValueTracker-アニメーション可能な数値.md)

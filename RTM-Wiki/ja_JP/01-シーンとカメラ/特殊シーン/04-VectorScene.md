@@ -368,4 +368,4 @@ def show_ghost_movement(self, vector: Arrow | Vector2DLike | Vector3DLike) -> No
 
 ---
 
-関連: [LinearTransformationScene](05-LinearTransformationScene.md), [ThreeDScene](02-ThreeDScene-3Dシーン.md), [Scene Basics](../シーン/01-シーンの基本.md)
+関連: [LinearTransformationScene](05-LinearTransformationScene.md), [ThreeDScene](02-ThreeDScene-3Dシーン.md), [シーンの基本](../シーン/01-シーンの基本.md)

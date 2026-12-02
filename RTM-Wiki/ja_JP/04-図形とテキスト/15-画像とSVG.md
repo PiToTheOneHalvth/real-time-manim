@@ -428,4 +428,4 @@ class SVGPathDemo(Scene):
 
 ---
 
-関連: [Text](08-テキスト.md) · [Braces](16-Brace-アノテーション.md) · [Containers and grouping](06-コンテナ-VGroup-とグループ化.md)
+関連: [テキスト](08-テキスト.md) · [Brace アノテーション](16-Brace-アノテーション.md) · [コンテナ: VGroup とグループ化](06-コンテナ-VGroup-とグループ化.md)

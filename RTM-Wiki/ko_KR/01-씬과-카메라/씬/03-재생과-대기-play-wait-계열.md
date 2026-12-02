@@ -224,4 +224,4 @@ def validate_run_time(cls, run_time: float, method: Callable[[Any], Any], parame
 
 ---
 
-관련: [씬 기초](01-씬-기초.md) · [부제와 사운드](04-섹션-부제목-사운드.md) · [play와 wait 매개변수](../../03-애니메이션/공통/02-Scene.play-wait-pause-wait_until-매개변수.md) · [Updater](../../02-Mobject/08-업데이터-Mobject의-메서드.md) · [녹화 방법](../../00-시작하기/03-녹화-방법.md)
+관련: [씬 기초](01-씬-기초.md) · [부제와 사운드](04-섹션-부제목-사운드.md) · [play와 wait 매개변수](../../03-애니메이션/공통/02-Scene.play-wait-pause-wait_until-매개변수.md) · [업데이터: Mobject의 메서드](../../02-Mobject/08-업데이터-Mobject의-메서드.md) · [녹화 방법](../../00-시작하기/03-녹화-방법.md)

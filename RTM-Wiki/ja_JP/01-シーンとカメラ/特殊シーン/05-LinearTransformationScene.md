@@ -350,4 +350,4 @@ class ComposeDemo(LinearTransformationScene):
 
 ---
 
-関連: [VectorScene](04-VectorScene.md), [ThreeDScene](02-ThreeDScene-3Dシーン.md), [Scene Basics](../シーン/01-シーンの基本.md)
+関連: [VectorScene](04-VectorScene.md), [ThreeDScene](02-ThreeDScene-3Dシーン.md), [シーンの基本](../シーン/01-シーンの基本.md)

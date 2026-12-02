@@ -206,4 +206,4 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 - `UntypeWithCursor(reverse_rate_function=...)` / `(remover=...)` — RTM 자체 버전에는 **이 두 매개변수가 모두 없어요** (역방향은 클래스에 하드코딩되어 있고, `remover`를 전달해도 씬에서 제거하지 않아요).
 - `**kwargs`의 나머지 공통 매개변수들은 시각적 효과가 없어요.
 
-관련: [Writing and Unwriting](01-글자-단위-쓰기와-지우기-AddTextLetterByLetter-및-관련-기능들.md) · [Number Animations](02-숫자-애니메이션-ChangingDecimal-ChangeDecimalToValue.md)
+관련: [글자 단위 쓰기와 지우기: AddTextLetterByLetter 및 관련 기능들](01-글자-단위-쓰기와-지우기-AddTextLetterByLetter-및-관련-기능들.md) · [숫자 애니메이션: ChangingDecimal / ChangeDecimalToValue](02-숫자-애니메이션-ChangingDecimal-ChangeDecimalToValue.md)
