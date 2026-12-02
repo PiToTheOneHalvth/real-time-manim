@@ -25,7 +25,7 @@ ManimCE 自己的 `Mobject` / `Animation` 資料模型，透過原生 Vulkan 管
 [![PyPI](https://img.shields.io/pypi/v/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS-lightgrey.svg)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)
-[![PyPI downloads](https://img.shields.io/pypi/dm/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
+[![PyPI downloads since v2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FTeam-Axioviva%2Freal-time-manim%2Fmain%2Fassets%2Fv2-downloads.json)](https://pypi.org/project/real-time-manim/)
 ![GitHub stars](https://img.shields.io/github/stars/Team-Axioviva/real-time-manim.svg)
 ![Last commit](https://img.shields.io/github/last-commit/Team-Axioviva/real-time-manim.svg)
 ![Backend: Vulkan](https://img.shields.io/badge/Backend-Vulkan-red.svg)
@@ -209,5 +209,5 @@ Bug 與功能請求：[提交 issue](https://github.com/Team-Axioviva/real-time-
 
 ![PyPI downloads for real-time-manim](assets/pypi-downloads.svg)
 
-Refreshed daily at 00:00 GMT (UTC) from [pypistats.org](https://pypistats.org/packages/real-time-manim).
+Refreshed weekly, Mondays 00:00 GMT (UTC), from [pypistats.org](https://pypistats.org/packages/real-time-manim).
 The chart counts file downloads, not unique users.
