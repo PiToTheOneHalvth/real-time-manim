@@ -2,7 +2,7 @@
 
 > Funktionsindex · 5 Seiten.
 
-| Seite | Funktion |
+| Seite | Funktionen |
 | --- | --- |
 | [01 Grundlegende 3D-Objekte](01-Grundlegende-3D-Objekte-1-die-Flächen-Basisklasse-und-Cube.md) | ThreeDVMobject · Cube · Prism · Dot3D |
 | [01b Grundlegende 3D-Objekte – Erweitert](01b-Grundlegende-3D-Objekte-2-Liniensegmente-Pfeile-und-Rotationskörper.md) | Line3D · Arrow3D · Cone · Cylinder |

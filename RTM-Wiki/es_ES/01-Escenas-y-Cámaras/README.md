@@ -1,10 +1,10 @@
 # 01-Escenas-y-Cámaras
 
-> Índice de funciones · 17 páginas.
+> Índice de funcionalidades · 17 páginas.
 
 ## Escenas especiales
 
-| Página | Funciones |
+| Página | Funcionalidades |
 | --- | --- |
 | [01-MovingCameraScene-paneo-y-zoom-de-cámara](Escenas-especiales/01-MovingCameraScene-paneo-y-zoom-de-cámara.md) | MovingCameraScene · self.camera.frame |
 | [02-ThreeDScene-escena-3D](Escenas-especiales/02-ThreeDScene-escena-3D.md) | ThreeDScene · set_camera_orientation / move_camera · begin/stop_ambient_camera_rotation, begin/stop_3dillusion_camera_rotation · add/remove_fixed_in_frame_mobjects, add/remove_fixed_orientation_mobjects · SpecialThreeDScene |

@@ -1,6 +1,6 @@
 # 00-Erste-Schritte
 
-> Funktionsübersicht · 6 Seiten.
+> Funktionsindex · 6 Seiten.
 
 | Seite | Funktionen |
 | --- | --- |

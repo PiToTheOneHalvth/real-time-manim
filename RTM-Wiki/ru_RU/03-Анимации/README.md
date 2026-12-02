@@ -1,10 +1,10 @@
 # 03-Анимации
 
-> Индекс возможностей · 32 страницы.
+> Индекс функций · 32 страницы.
 
 ## Создание и удаление
 
-| Страница | Возможности |
+| Страница | Функции |
 | --- | --- |
 | [01-Create и семейство Drawing](Создание-и-удаление/01-Create-и-семейство-рисования-Create-Write-DrawBorderThenFill-ShowPartial.md) | Create · Write · DrawBorderThenFill · ShowPartial |
 | [02-Обратное удаление](Создание-и-удаление/02-Обратное-удаление-Uncreate-Unwrite-Add.md) | Uncreate · Unwrite · Add |

@@ -1,8 +1,8 @@
 # 07-Grafos-e-Campos-Vetoriais
 
-> Diretório de recursos · 4 páginas.
+> Índice de recursos · 4 páginas.
 
-| Página | Funções |
+| Página | Recursos |
 | --- | --- |
 | [01 Graph e DiGraph](01-Teoria-dos-grafos-Graph-e-DiGraph.md) | Graph · DiGraph · from_networkx |
 | [01b Edição e Layout de Grafos](01b-Edição-de-grafos-e-transformações-de-layout.md) | Transformações de edição e layout de grafos |

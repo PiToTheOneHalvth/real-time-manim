@@ -1,8 +1,8 @@
 # 02-Mobject
 
-> Índice de características · 16 páginas.
+> Índice de funcionalidades · 16 páginas.
 
-| Página | Características |
+| Página | Funcionalidades |
 | --- | --- |
 | [01-Construcción-contenedores-y-add-remove](01-Construcción-contenedores-y-add-remove.md) | Mobject · Group · add / remove / add_to_back / insert · indexación, segmentación e iteración |
 | [01b-Construcción-contenedores-y-añadir-eliminar-avanzado](01b-Construcción-contenedores-y-añadir-eliminar-avanzado.md) | get_family / family_members_with_points / split · has_points / has_no_points / get_num_points · set · set_default · reset_points / generate_points / init_colors |

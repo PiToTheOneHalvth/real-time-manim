@@ -2,7 +2,7 @@
 
 > Index des fonctionnalités · 5 pages.
 
-| Page | Fonctionnalité |
+| Page | Fonctionnalités |
 | --- | --- |
 | [01 Objets 3D de base](01-Objets-3D-de-base-1-la-classe-de-base-des-faces-et-Cube.md) | ThreeDVMobject · Cube · Prism · Dot3D |
 | [01b Objets 3D de base avancés](01b-Objets-3D-de-base-2-segments-de-droite-flèches-et-solides-de-révolution.md) | Line3D · Arrow3D · Cone · Cylinder |

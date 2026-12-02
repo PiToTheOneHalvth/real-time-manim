@@ -1,8 +1,8 @@
 # 06-Tridimensional
 
-> Índice de características · 5 páginas.
+> Índice de funcionalidades · 5 páginas.
 
-| Página | Característica |
+| Página | Funcionalidades |
 | --- | --- |
 | [01 Objetos 3D básicos](01-Objetos-3D-básicos-1-la-clase-base-de-caras-y-Cube.md) | ThreeDVMobject · Cube · Prism · Dot3D |
 | [01b Objetos 3D básicos avanzados](01b-Objetos-3D-básicos-2-segmentos-de-línea-flechas-y-sólidos-de-revolución.md) | Line3D · Arrow3D · Cone · Cylinder |

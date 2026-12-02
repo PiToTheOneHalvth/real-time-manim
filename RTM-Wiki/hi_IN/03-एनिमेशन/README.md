@@ -1,10 +1,10 @@
 # 03-एनिमेशन
 
-> विशेषता सूचकांक · 32 पृष्ठ।
+> फ़ीचर सूचकांक · 32 पृष्ठ।
 
 ## निर्माण और हटाना
 
-| पृष्ठ | विशेषताएँ |
+| पृष्ठ | फ़ीचर |
 | --- | --- |
 | [01-Create-और-ड्राइंग-परिवार-Create-Write-DrawBorderThenFill-ShowPartial](निर्माण-और-निष्कासन/01-Create-और-ड्राइंग-परिवार-Create-Write-DrawBorderThenFill-ShowPartial.md) | Create · Write · DrawBorderThenFill · ShowPartial |
 | [02-रिवर्स-रिमूवल-Uncreate-Unwrite-Add](निर्माण-और-निष्कासन/02-रिवर्स-रिमूवल-Uncreate-Unwrite-Add.md) | Uncreate · Unwrite · Add |
