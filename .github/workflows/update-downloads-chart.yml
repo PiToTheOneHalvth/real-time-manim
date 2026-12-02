@@ -2,8 +2,8 @@ name: update-downloads-chart
 
 on:
   schedule:
-    # 00:00 GMT (UTC).
-    - cron: "0 0 * * *"
+    # Mondays, 00:00 GMT (UTC).
+    - cron: "0 0 * * 1"
   workflow_dispatch:
     inputs:
       smoke_test:
@@ -43,13 +43,13 @@ jobs:
       - name: Commit if the chart changed
         if: ${{ !inputs.smoke_test }}
         run: |
-          if git diff --quiet -- assets/pypi-downloads.svg; then
+          if git diff --quiet -- assets/pypi-downloads.svg assets/v2-downloads.json; then
             echo "chart unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/pypi-downloads.svg
+          git add assets/pypi-downloads.svg assets/v2-downloads.json
           git commit -m "chore: refresh PyPI downloads chart [skip ci]"
           git push origin "HEAD:${{ github.event.repository.default_branch }}" \
             || { git pull --rebase --autostash; git push origin "HEAD:${{ github.event.repository.default_branch }}"; }
