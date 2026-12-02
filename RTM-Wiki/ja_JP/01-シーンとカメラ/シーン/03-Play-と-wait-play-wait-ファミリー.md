@@ -76,7 +76,7 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 | --- | --- | --- | --- |
 | `duration` / `run_time` | `float` | `DEFAULT_WAIT_TIME` (=1.0) | 待機時間（秒）。0より大きい必要があり、0や負の値を書くと manim と同様に直接 `ValueError` が発生します（`validate_run_time` 参照）。`win.play(Wait(0.5))`（RTM の `Wait`）を推奨。`self.wait(0.5)` も同等です |
 | `stop_condition` | `Callable[[], bool] \| None` | `None` | 毎フレーム評価されます：条件関数は各フレームの描画後に1回呼び出され、真なら待機が早期終了します（manim と同じチェックタイミング）。注意: 順方向再生（`play` / `wait`）中のみ有効で、ランダムアクセスフレーム抽出（`FrameServer`）では全時間レンダリングされます。条件関数が例外を発生させた場合、再生全体をクラッシュさせずに待機が正常終了します。`frozen_frame=True` とは排他であり、両方を渡すと `ValueError` が発生します（manim と同じエラー） |
-| `frozen_frame` | `bool \| None` | `None` | 待機中の画面が「フリーズ」か「ステップ実行」かを制御します：`True` = 待機中はアップデータが一切駆動されず画面がフリーズ（`self.pause` はまさにこれ）；`False` = シーン内のアップデータがフレームごとに駆動され続ける；`None`（デフォルト）は自動判定 — アップデータ、シーンレベルの更新関数、`stop_condition` がない場合はフリーズ、それ以外はステップ実行。manim と同じルール |
+| `frozen_frame` | `bool \| None` | `None` | 待機中の画面が「フリーズ」か「ステップ実行」かを制御します：`True` = 待機中はアップデータが一切駆動されず画面がフリーズ（`self.pause` はまさにこれ）。`False` = シーン内のアップデータがフレームごとに駆動され続ける。`None`（デフォルト）は自動判定 — アップデータ、シーンレベルの更新関数、`stop_condition` がない場合はフリーズ、それ以外はステップ実行。manim と同じルール |
 | `max_time` | `float` | `60` | `wait_until` のみ：待機時間の上限。`stop_condition` が早期に真になれば、この値より短く停止します |
 
 #### サンプル: 4つの待機方法

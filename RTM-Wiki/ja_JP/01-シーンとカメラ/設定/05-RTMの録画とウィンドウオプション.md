@@ -15,7 +15,7 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `scene` | `Scene` クラス / インスタンス / 引数なし呼び出し可能オブジェクト | —（必須） | 実行するシーン。**指定可能**: シーンクラス（最も一般的）、シーンインスタンス、引数を取らない任意の関数（サンプル参照） |
-| `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | 出力`.mp4`の**ファイルパス**（ディレクトリテンプレートではない）；サブディレクトリは自動的に作成される；1つのシーンが複数のウィンドウを開く場合、後続のウィンドウには`_partN`が付加される |
+| `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | 出力`.mp4`の**ファイルパス**（ディレクトリテンプレートではない）。サブディレクトリは自動的に作成される。1つのシーンが複数のウィンドウを開く場合、後続のウィンドウには`_partN`が付加される |
 | `fps` | `int` | `60` | 出力フレームレート。**60のみ指定可能**: それ以外は`[rtm] forcing 60 fps`と表示され、その後も60でレンダリングされる（サンプル参照） |
 | `hidden` | `bool` | `True` | `True`（ウィンドウは表示されず、オフラインでフルスピード） / `False`（レンダリング中にウィンドウを表示）を指定可能 |
 | `count_only` | `bool` | `False` | プローブモード：フレーム数のみカウントし、キャプチャ、GPUレンダリング、ファイル出力は行わない |
@@ -24,7 +24,7 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 | `cleanup` | `bool` | `True` | 録画後にこの実行の一時出力を削除する。共有の`media/Tex` / `media/texts`キャッシュは残る。`False`にするとこの実行の一時出力も保持する |
 | `verbose` | `bool` | `True` | 各ウィンドウの進捗行を表示するかどうか |
 
-**戻り値**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`；`files`は実際にディスク上に存在する出力（`count_only`のときは空）。
+**戻り値**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`。`files`は実際にディスク上に存在する出力（`count_only`のときは空）。
 
 **並列録画**（`jobs=N`）はシーンを複数プロセスで実行します。各ワーカーは依然としてモブジェクトを再構築する必要があります（manimシーンはpickle化できません）が、高価な純データは一度だけ準備できます：`@classmethod prepare()`に置き、`prepared()`で読み取ります。親がそれを一度計算し、各ワーカーがpickleをロードします。
 

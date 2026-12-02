@@ -3,7 +3,7 @@
 ビットマップ写真とSVGベクターファイルをシーンに配置するためのエントリクラス。クラスごとに1つのサンプルがあり、各サンプルはそのクラスの**変更可能なパラメータ**を1回ずつ変更します（`ImageMobjectFromCamera` と `VMobjectFromSVGPath` は以前は「個別に撮影されない」ものでしたが、今回追加されました）。
 
 > **3つの簡単な落とし穴（すべてサンプルで確認済み、両エンジンで同一）**
-> 1. クラス名は **`ImageMobject`**（小文字の `m`）であり、古いドキュメントの `ImageMObject` ではありません；`real_time_manim` はトップレベルで `ImageMobject`、`ImageMobjectFromCamera`、`SVGMobject`、`VMobjectFromSVGPath`、`Camera` をエクスポートします；`AbstractImageMobject` はトップレベルには**なく**、`manim.mobject.types.image_mobject` からインポートする必要があります（通常は直接構築しません）。
+> 1. クラス名は **`ImageMobject`**（小文字の `m`）であり、古いドキュメントの `ImageMObject` ではありません。`real_time_manim` はトップレベルで `ImageMobject`、`ImageMobjectFromCamera`、`SVGMobject`、`VMobjectFromSVGPath`、`Camera` をエクスポートします。`AbstractImageMobject` はトップレベルには**なく**、`manim.mobject.types.image_mobject` からインポートする必要があります（通常は直接構築しません）。
 > 2. `SVGMobject(..., svg_default={...})` は**全体**のデフォルトスタイルテーブルです：すべてのキーが存在する必要があります（`color` / `fill_color` / `fill_opacity` / `stroke_color` / `stroke_opacity` / `stroke_width` / `opacity`）。キーが1つでも欠けていると `KeyError: 'color'` が発生します。
 > 3. `VMobjectFromSVGPath(path_obj, ...)` は**既に解析済みの `svgelements.Path`** を要求します（`se.Path("M 0 0 L 2 0 L 2 2 Z")`）。`d` 文字列を直接渡すと `AttributeError: 'str' object has no attribute 'approximate_arcs_with_quads'` が発生します。このページの古い表に書かれていた `str` は誤りです。
 

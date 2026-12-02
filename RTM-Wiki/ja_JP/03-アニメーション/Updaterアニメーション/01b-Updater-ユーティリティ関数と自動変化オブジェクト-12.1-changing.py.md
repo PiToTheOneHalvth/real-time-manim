@@ -285,7 +285,7 @@ class Page_01b_Updater_Tools(Scene):
 - セグメント2: `always` が毎フレームオレンジの四角形を `next_to(赤いドット, DOWN)` に配置。`f_always` はラベルを**再評価される** `dot2.get_center` を使って赤いドットに貼り付けます。赤いドットは右へ5単位移動します。
 - セグメント3: `always_shift` + `always_rotate` が三角形を同時に上昇・回転させます。`Wait(1.5)` するだけで時間が自動的に進みます。
 - セグメント4: `turn_animation_into_updater(Write(...))` が0.3秒の遅延後に「Welcome」を自動書き込みし、`cycle_animation(ApplyWave(...))` が波を永久にループさせます。`Wait(2.0)` の間は updater だけが動きます。
-- セグメント5: `TracedPath` が回転する円の開始点の軌跡を黄色いトレイルとして描画（`dissipating_time=0.6`；描画されると同時に消散）。
+- セグメント5: `TracedPath` が回転する円の開始点の軌跡を黄色いトレイルとして描画（`dissipating_time=0.6`、描画されると同時に消散）。
 - セグメント6: `AnimatedBoundary` が「So shiny!」を赤/緑/青を循環する行ったり来たりの境界線で包みます。
 
 各セグメントはステージをクリアする前に `clear_updaters()` を呼んで、updater が次のセグメントに生き残らないようにしています。

@@ -4,8 +4,8 @@
 
 ## 最速の移行（3つのステップ）
 
-1. インポートを `from manim import ...` から `from real_time_manim import ...` に変更します（RTM は完全な ManimCE 0.21.0 を同梱しています — 図形、色、アニメーションは**まったく同じように**使用されます）；
-2. 各 `construct` の先頭に2行追加します：`win = MLWindow(960, 540)` と `win.scene = self`、そして末尾に `win.close()` を追加します；
+1. インポートを `from manim import ...` から `from real_time_manim import ...` に変更します（RTM は完全な ManimCE 0.21.0 を同梱しています — 図形、色、アニメーションは**まったく同じように**使用されます）。
+2. 各 `construct` の先頭に2行追加します：`win = MLWindow(960, 540)` と `win.scene = self`、そして末尾に `win.close()` を追加します。
 3. コマンドラインでのレンダリングを `fast_record_scene(SceneName, out_path="xxx.mp4")` に置き換えます。
 
 ## 関数対応表

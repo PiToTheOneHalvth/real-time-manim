@@ -29,7 +29,7 @@ Create(mobject, run_time=1.0, lag_ratio=1.0, **kwargs)
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `mobject` | `VMobject` | —(必須) | 描画するオブジェクト。任意の`VMobject`を受け付けます：`Square`/`Circle`/`Text`/`MathTex`/`Arrow`…；RTM独自版では型チェックを行わないため、単なる`Mobject`でも構築できます（絵はストロークごとに進みます） |
+| `mobject` | `VMobject` | —(必須) | 描画するオブジェクト。任意の`VMobject`を受け付けます：`Square`/`Circle`/`Text`/`MathTex`/`Arrow`…。RTM独自版では型チェックを行わないため、単なる`Mobject`でも構築できます（絵はストロークごとに進みます） |
 | `run_time` | `float` | `1.0` | 描画を完了するのに必要な秒数。**受け付けます**任意の正の数 |
 | `lag_ratio` | `float` | `1.0` | サブストロークのずらし比率。**受け付けます** `0`~`1`、`1.0` = 一つずつ順番に描画、`0` = すべてのストロークが同時に成長 |
 | `introducer` | `bool` | `False` | 再生前にオブジェクトをシーンに追加します。RTM独自の`Create`ではこの引数は**固定されません**（`Animation`のデフォルトである`False`を経由します。明示的に`True`を渡すと効果があります）。サンプルでは明示的に`True`を渡しているため、両バージョンは同等です |

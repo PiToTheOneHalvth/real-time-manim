@@ -229,7 +229,7 @@ class NonlinearDemo(LinearTransformationScene):
         win.close()   # RTM ウィンドウを閉じる
 ```
 
-このコードの動作: まず参照用に単位正方形を画面に置き、次に (1) `apply_nonlinear_transformation(swirl)` — すべての点が原点を中心に `0.5 × 半径` ラジアン回転し、グリッド全体が渦巻き状にねじれ、正方形は曲線の辺に変形します；(2) `apply_function(squash)` — y 座標が `3·tanh(y/3)` を通るため、x 軸から離れるほど強く圧縮され（遠くのグリッド線は密集した縞になり、中心はそのまま）、正方形は横に平たくなります。
+このコードの動作: まず参照用に単位正方形を画面に置き、次に (1) `apply_nonlinear_transformation(swirl)` — すべての点が原点を中心に `0.5 × 半径` ラジアン回転し、グリッド全体が渦巻き状にねじれ、正方形は曲線の辺に変形します。(2) `apply_function(squash)` — y 座標が `3·tanh(y/3)` を通るため、x 軸から離れるほど強く圧縮され（遠くのグリッド線は密集した縞になり、中心はそのまま）、正方形は横に平たくなります。
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/05-LinearTransformationScene-nonlinear.mp4" controls width="560"></video>
 

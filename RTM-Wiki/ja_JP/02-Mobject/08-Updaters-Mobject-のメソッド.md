@@ -13,8 +13,8 @@ def add_updater(update_function: _Updater, index: int | None = None,
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `update_function` | callable | — | `f(mob)` は非時間ベース形式で、フレームごとに1回呼ばれる；`f(mob, dt)` は時間ベース形式で、`dt` は前のフレームからの秒数 |
-| `index` | `int` または `None` | `None` | 挿入位置；`None` は末尾に追加（実行順序を決定する） |
+| `update_function` | callable | — | `f(mob)` は非時間ベース形式で、フレームごとに1回呼ばれる。`f(mob, dt)` は時間ベース形式で、`dt` は前のフレームからの秒数 |
+| `index` | `int` または `None` | `None` | 挿入位置。`None` は末尾に追加（実行順序を決定する） |
 | `call_updater` | `bool` | `False` | `True` の場合、アタッチ直後に一度だけ実行される（`dt=0`） |
 
 > **戻り値**: self。**アップデータを持つオブジェクトは駆動されるために `self.add(...)` でシーンに追加されなければならない**（`ValueTracker` も同様、[ValueTracker](10-ValueTracker-アニメーション可能な数値.md) を参照）。アップデータはアニメーション中も実行され続ける。
@@ -50,7 +50,7 @@ class AddUpdaterDemo(Scene):
 
 このコードの動作：青い正方形は**時間ベース**のアップデータを持ち——`f(mob, dt)` が各フレームで `dt × 90°` 回転し（1秒でちょうど90°）——1秒の `Wait` の間、目に見えて安定した速度で回転する。
 
-回転に伴い、そのバウンディングボックス幅が変化し続ける；下の黄色い数値ラベル（2つの**非時間ベース**アップデータ）がその幅をリアルタイムで表示し、正方形の底に張り付いて追従する。`index=0` が位置アップデータを実行リストの先頭に挿入し、`call_updater=True` がアタッチされた瞬間にそれを所定の位置に置く。
+回転に伴い、そのバウンディングボックス幅が変化し続ける。下の黄色い数値ラベル（2つの**非時間ベース**アップデータ）がその幅をリアルタイムで表示し、正方形の底に張り付いて追従する。`index=0` が位置アップデータを実行リストの先頭に挿入し、`call_updater=True` がアタッチされた瞬間にそれを所定の位置に置く。
 
 最後の `animate.shift` アニメーション中も、回転と読み出しは通常どおり続行される。
 
@@ -72,11 +72,11 @@ def clear_updaters(recursive: bool = True) -> Self
 | `update_function` | callable | — | 渡されるのは**同じ関数オブジェクト**でなければならない（変数に保持しておく） |
 | `recursive` | `bool` | `True` | `clear_updaters` のみ：サブオブジェクトもクリアするか |
 
-> **戻り値**: self。`remove_updater` は参照によって**1つ**を削除する；`clear_updaters` はすべてを空にする（同じ関数が複数回アタッチされていた場合はすべて削除される）。
+> **戻り値**: self。`remove_updater` は参照によって**1つ**を削除する。`clear_updaters` はすべてを空にする（同じ関数が複数回アタッチされていた場合はすべて削除される）。
 
 #### サンプル: アタッチ、削除、再アタッチ、クリア
 
-名前付きの `spin` がアタッチされて回転する；`remove_updater(spin)` が同じ関数オブジェクトによってそれを取り除く；匿名関数が入れ替わって落下させ、最後に `clear_updaters()` が一括ですべてを消去する——各ステップはカウントを出力して確認される。
+名前付きの `spin` がアタッチされて回転する。`remove_updater(spin)` が同じ関数オブジェクトによってそれを取り除く。匿名関数が入れ替わって落下させ、最後に `clear_updaters()` が一括ですべてを消去する——各ステップはカウントを出力して確認される。
 
 ```python
 from real_time_manim import Scene, Square, \
@@ -103,13 +103,13 @@ class RemoveClearDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：緑の正方形は最初に名前付きの `spin` をアタッチして0.6秒回転する（コンソールは `updaters after attach = 1`）；`remove_updater(spin)` が**同じ関数オブジェクト**を渡してそれを取り除き、正方形はすぐに停止する（`0`）；その後、匿名関数がアタッチされて0.5秒安定して落下する；最後に `clear_updaters()` がすべてを空にし、落下も停止する（`0`）。
+このコードの動作：緑の正方形は最初に名前付きの `spin` をアタッチして0.6秒回転する（コンソールは `updaters after attach = 1`）。`remove_updater(spin)` が**同じ関数オブジェクト**を渡してそれを取り除き、正方形はすぐに停止する（`0`）。その後、匿名関数がアタッチされて0.5秒安定して落下する。最後に `clear_updaters()` がすべてを空にし、落下も停止する（`0`）。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-remove_clear.mp4" controls width="560"></video>
 
 > 注意: `remove_updater` は**参照等価**で同じ関数を必要とする——匿名の `lambda m, dt: ...` は再度指し示すことができないため、削除したい場合は変数に格納しておくこと。
 >
-> `clear_updaters(recursive=True)` はサブオブジェクトを再帰的にクリアする；`recursive=False` を渡すと自身の分のみクリアする。
+> `clear_updaters(recursive=True)` はサブオブジェクトを再帰的にクリアする。`recursive=False` を渡すと自身の分のみクリアする。
 
 ### suspend_updating / resume_updating / update
 
@@ -124,7 +124,7 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 | `recursive` | `bool` | `True` | サブオブジェクトにも再帰的に作用するか |
 | `dt` | `float` | `0` | `update` のみ：時間ベースのアップデータに渡される秒数 |
 
-> **戻り値**: self。`suspend_updating` は実行を一時停止するが**関数はリストに残る**；`resume_updating` は再開時に一度だけ `dt=0` で即座に実行する；`update(dt)` は手動で一度トリガーする——通常はレンダーループが呼び出すので、`Scene` の外（インタラクティブスクリプト、ユニットテスト）でのみ必要；停止中は `update` が完全にスキップする。
+> **戻り値**: self。`suspend_updating` は実行を一時停止するが**関数はリストに残る**。`resume_updating` は再開時に一度だけ `dt=0` で即座に実行する。`update(dt)` は手動で一度トリガーする——通常はレンダーループが呼び出すので、`Scene` の外（インタラクティブスクリプト、ユニットテスト）でのみ必要。停止中は `update` が完全にスキップする。
 
 #### サンプル: 回転 → 停止 → 再回転 → 手動トリガー
 
@@ -177,7 +177,7 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 | --- | --- | --- | --- |
 | `*args`, `**kwargs` | `Any` | — | ターゲットメソッドにそのまま渡されるパラメータ |
 
-> **戻り値**: `_UpdaterBuilder`（アタッチされるとすぐに有効）。`t.always.next_to(sq, UP)` は `t.add_updater(lambda m: m.next_to(sq, UP), call_updater=True)` と同等；チェーン内の各メソッドは**それぞれ独立した**アップデータ。読み取り専用メソッド（例：`mob.always.get_value(...)`）を書かないこと——パラメータはアタッチ時に一度だけ評価されるため、毎フレーム再計算が必要な値には `add_updater` を使うこと。
+> **戻り値**: `_UpdaterBuilder`（アタッチされるとすぐに有効）。`t.always.next_to(sq, UP)` は `t.add_updater(lambda m: m.next_to(sq, UP), call_updater=True)` と同等。チェーン内の各メソッドは**それぞれ独立した**アップデータ。読み取り専用メソッド（例：`mob.always.get_value(...)`）を書かないこと——パラメータはアタッチ時に一度だけ評価されるため、毎フレーム再計算が必要な値には `add_updater` を使うこと。
 
 #### サンプル: 追従ラベル
 
@@ -202,7 +202,7 @@ class AlwaysDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：1行、`tag.always.next_to(sq, UP, buff=0.3)` が「ラベルは常に正方形の上0.3の位置」というアップデータをアタッチする（アタッチ時に一度実行されるため、最初から正しい位置にある）；0.8秒の間に正方形が右へ動く間、黄色い `tag` はずっと張り付いたままである。これは `add_updater(lambda m: m.next_to(...), call_updater=True)` の糖衣構文である。
+このコードの動作：1行、`tag.always.next_to(sq, UP, buff=0.3)` が「ラベルは常に正方形の上0.3の位置」というアップデータをアタッチする（アタッチ時に一度実行されるため、最初から正しい位置にある）。0.8秒の間に正方形が右へ動く間、黄色い `tag` はずっと張り付いたままである。これは `add_updater(lambda m: m.next_to(...), call_updater=True)` の糖衣構文である。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -223,11 +223,11 @@ def match_updaters(mobject: Mobject) -> Self
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | `match_updaters` のみ：そのアップデータリストをコピーする（そのオブジェクト自身のもののみ） |
 
-> **戻り値**: 最初の3つはリスト / `bool` を返す（デバッグの神頼み）；`match_updaters` は self を返す。
+> **戻り値**: 最初の3つはリスト / `bool` を返す（デバッグの神頼み）。`match_updaters` は self を返す。
 
 #### サンプル: クエリとコピー
 
-正方形が回転をアタッチした後、3つのクエリ結果が出力される；赤い点の `match_updaters(square)` がそれらをコピーした後、それも回転する。
+正方形が回転をアタッチした後、3つのクエリ結果が出力される。赤い点の `match_updaters(square)` がそれらをコピーした後、それも回転する。
 
 ```python
 from real_time_manim import Scene, Square, Dot, \
@@ -259,7 +259,7 @@ class QueryMatchDemo(Scene):
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-query_match.mp4" controls width="560"></video>
 
-> 注意: `match_updaters` は相手の**自身の**リストのみをコピーする（サブオブジェクトには再帰しない）；コピーされるのは関数参照であり——同じ関数が2つのオブジェクトで実行される場合、それぞれが自分の `mob` を受け取るため、クロストークはない。
+> 注意: `match_updaters` は相手の**自身の**リストのみをコピーする（サブオブジェクトには再帰しない）。コピーされるのは関数参照であり——同じ関数が2つのオブジェクトで実行される場合、それぞれが自分の `mob` を受け取るため、クロストークはない。
 >
 > 「アップデータが実際にアタッチされているか」をデバッグするには、これら3兄弟のプリントだけで十分である。
 

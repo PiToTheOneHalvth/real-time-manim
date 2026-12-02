@@ -17,11 +17,11 @@ RTM **にはコマンドラインがありません**。`manim` CLI のフラグ
 | `-qk` | tier | — | 4K 3840×2160 @ 60 FPS。RTM では同上 |
 | `-r, --resolution W,H` | `W,H` | `manim.cfg` から | カスタム解像度（`W;H`, `W,H`, `W-H` すべて可）。RTM では同等機能 `MLWindow(w, h)`、ただし 1920×1080 のみ |
 | `--fps, --frame_rate F` | `float` | `60` | カスタムフレームレート。RTM では同等機能 `fast_record_scene(fps=...)`、ただし 60 のみ |
-| `--format [png\|gif\|mp4\|webm\|mov]` | enum | `mp4` | 出力形式（`png` = 画像のみ）。RTM では mp4 のみ；フレームごとの画像は `segment=(...)` を使用 |
+| `--format [png\|gif\|mp4\|webm\|mov]` | enum | `mp4` | 出力形式（`png` = 画像のみ）。RTM では mp4 のみ。フレームごとの画像は `segment=(...)` を使用 |
 | `-o, --output_file name` | `str` | 自動命名 | 出力ファイル名を指定。RTM では同等機能 `out_path="my_video.mp4"` |
 | `--media_dir path` | path | `./media` | 動画/LaTeX などすべての成果物のルートディレクトリ。RTM では同等機能 `out_path` が直接ファイルパスを与える |
 | `-s, --save_last_frame` | flag | off | 最終フレームのみを PNG として保存（動画なし）。RTM では同等機能 `segment=(n, n+1)` が BMP を出力 |
-| `-n, --from_animation_number start[;end]` | `int` | `0` | `start` 番目の `play` からレンダリング開始；区切り文字 `;` `,` `-` すべて可（シェルでは `;` をクォートする必要がある、`3;7` または `3-7` と書く）。RTM では自分で前の `win.play(...)` をコメントアウト/削除 |
+| `-n, --from_animation_number start[;end]` | `int` | `0` | `start` 番目の `play` からレンダリング開始。区切り文字 `;` `,` `-` すべて可（シェルでは `;` をクォートする必要がある、`3;7` または `3-7` と書く）。RTM では自分で前の `win.play(...)` をコメントアウト/削除 |
 | `-a, --write_all` | flag | off | スクリプト内の全シーンをレンダリング。RTM ではスクリプト内で自分で1つずつ呼び出す |
 | `--save_sections` | flag | off | `next_section` 経由で各セクションを個別動画として保存。RTM では複数のシーンに分割して個別に録画 |
 | `--renderer [cairo\|opengl]` | enum | `cairo` | レンダラーを選択。RTM では独自の Vulkan レンダラーで選択不可 |
@@ -47,7 +47,7 @@ RTM **にはコマンドラインがありません**。`manim` CLI のフラグ
 | `--log_to_file` | flag | off | ログをファイルに書き込む。RTM では同上 |
 | `--tex_template path` | path | 既定テンプレート | カスタム LaTeX テンプレート。RTM 側の入口は `config.tex_template` / `config.tex_template_file`（**実際に効果あり**、2026-10-17 測定、[03-パスとウィンドウ](03-パスとウィンドウ.md) 参照）、ただしコマンドラインフラグはない |
 | `--notify_outdated_version / --silent` | flag | on | 新バージョン通知をするかどうか |
-| `--no_latex_cleanup` | flag | off | LaTeX 中間ファイルを保持。RTM は録画中に `media/Tex` を削除しない；消すには `clear_tex_cache()` を使用 |
+| `--no_latex_cleanup` | flag | off | LaTeX 中間ファイルを保持。RTM は録画中に `media/Tex` を削除しない。消すには `clear_tex_cache()` を使用 |
 | `--enable_gui` | flag | off | OpenGL GUI パネル |
 | `--gui_location x,y` | `x,y` | `0,0` | GUI パネル位置 |
 | `--fullscreen` | flag | off | ウィンドウ全画面表示 |
@@ -56,7 +56,7 @@ RTM **にはコマンドラインがありません**。`manim` CLI のフラグ
 | `--jupyter` | flag | off | Jupyter マジック用（即時レンダリングしない） |
 | `--preview_command command` | `str` | なし | カスタムプレビューコマンド |
 
-その他のサブコマンド（すべて非サポート）：**`manim cfg`** は `manim.cfg` を管理（`write`/`show`/`export -d directory`）；**`manim init`** はスキャフォールディング（`project`/`scene`）；**`manim plugins -l`** はプラグイン一覧；**`manim checkhealth`** はインストール健全性チェック。
+その他のサブコマンド（すべて非サポート）：**`manim cfg`** は `manim.cfg` を管理（`write`/`show`/`export -d directory`）。**`manim init`** はスキャフォールディング（`project`/`scene`）。**`manim plugins -l`** はプラグイン一覧。**`manim checkhealth`** はインストール健全性チェック。
 
 > 注意: RTM ではこの表は「記入されているが無効」というわけではなく、**これらの入口そのものが存在しません**。`manim` コマンドは **ManimCE を別途インストールした環境でのみ利用可能**です（RTM 自体は提供しません：`real_time_manim/manim/` には `cli/` と `__main__.py` がなく、`pyproject.toml` にもコンソールスクリプトがありません）。
 >
