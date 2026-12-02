@@ -2,7 +2,7 @@
 
 マニュアルの「7.2 Move along a path」と「7.3 Homotopy (pointwise function driven)」の2つの主要クラスです。一方はオブジェクトをベクトルパスに沿って比例的に進め、もう一方は形状全体を `(x, y, z, t) -> (x', y', z')` によって点ごとに再写像します。
 
-どちらのクラスもレンダリング可能であることが確認されており（RTMネイティブ実装を通ります）、2つのサンプルにはそれぞれ独自のクリップがあります。同じセクションの他の3つのクラスは[More Homotopy Classes](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md)にあります。
+どちらのクラスもレンダリング可能であることが確認されており（RTMネイティブ実装を通ります）、2つのサンプルにはそれぞれ独自のクリップがあります。同じセクションの他の3つのクラスは[残りのホモトピークラス](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md)にあります。
 
 ## 引数
 
@@ -118,7 +118,7 @@ class HomotopyDemo(Scene):
 
 <video src="../../../en_US/03-Animations/Movement-and-Rotation/assets/RTM output/02-Along-Path-and-Homotopy-homotopy.mp4" controls width="560"></video>
 
-> 注意: `Homotopy` は各フレームを**開始状態のコピー**から再計算するため、終了時に「中間状態で止まる」ことは期待しないでください。スムーズ化されたバージョン（毎フレーム `make_smooth()` を呼ぶ）については、[More Homotopy Classes](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) の `SmoothedVectorizedHomotopy` を参照してください。
+> 注意: `Homotopy` は各フレームを**開始状態のコピー**から再計算するため、終了時に「中間状態で止まる」ことは期待しないでください。スムーズ化されたバージョン（毎フレーム `make_smooth()` を呼ぶ）については、[残りのホモトピークラス](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) の `SmoothedVectorizedHomotopy` を参照してください。
 
 ---
 

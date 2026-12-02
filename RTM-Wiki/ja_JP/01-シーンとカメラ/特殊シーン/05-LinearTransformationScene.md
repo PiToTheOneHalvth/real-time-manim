@@ -24,7 +24,7 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 | `i_hat_color` | `ParsableManimColor` | `X_COLOR`（`GREEN_C`） | `î` の色。**任意の色を受け付けます** |
 | `j_hat_color` | `ParsableManimColor` | `Y_COLOR`（`RED_C`） | `ĵ` の色。**任意の色を受け付けます** |
 | `leave_ghost_vectors` | `bool` | `False` | 変換後の基底ベクトルの「ゴースト」を古い位置に残します。**`True` を受け付けます**（サンプル 1、4 番目のクリップ） |
-| `**kwargs` | `Any` | — | `VectorScene.__init__` → `Scene.__init__` に転送されます（[Scene Basics](../シーン/01-シーンの基本.md) 参照） |
+| `**kwargs` | `Any` | — | `VectorScene.__init__` → `Scene.__init__` に転送されます（[シーンの基本](../シーン/01-シーンの基本.md) 参照） |
 
 > **戻り値**: なし（インスタンスを構築します）。グリッドと基底ベクトルはシーン開始時に `setup()` によって自動的に追加され、`construct` 内で使用可能になります。
 

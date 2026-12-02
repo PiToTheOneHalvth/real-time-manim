@@ -208,7 +208,7 @@ class AlwaysDemo(Scene):
 
 > 注意: `.always.method(...)` のパラメータは**アタッチ時に一度だけ評価**される——`t.always.next_to(sq, UP)` と書くのは問題ない（`sq` は参照なので、実行ごとにその位置が新しく読み取られる）が、パラメータ式を毎フレーム再計算することを期待してはいけない。フレームごとに動的なパラメータには正直に `add_updater(lambda m: m.next_to(target(), UP))` を使うこと。
 >
-> モジュールレベルの `always` 関数（[Updater Utilities](08b-アップデータユーティリティ-モジュールレベル.md) 参照）とは別物である。
+> モジュールレベルの `always` 関数（[アップデータユーティリティ](08b-アップデータユーティリティ-モジュールレベル.md) 参照）とは別物である。
 
 ### get_updaters / get_time_based_updaters / has_time_based_updater / match_updaters
 

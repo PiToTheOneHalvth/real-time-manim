@@ -17,7 +17,7 @@ def __init__(self, basis_vector_stroke_width: float = 6.0, **kwargs: Any) -> Non
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `basis_vector_stroke_width` | `float` | `6.0` | 基底ベクトル（`get_basis_vectors` が構築する `i_hat` / `j_hat`）のストローク幅。**正の数を受け付ける**。サンプルでは `6.0` と `2.0` を対比し、小さいほど細くなる |
-| `**kwargs` | `Any` | — | `Scene.__init__` に転送される（`random_seed` など。 [Scene Basics](../シーン/01-シーンの基本.md) 参照） |
+| `**kwargs` | `Any` | — | `Scene.__init__` に転送される（`random_seed` など。 [シーンの基本](../シーン/01-シーンの基本.md) 参照） |
 
 > **戻り値**: なし（インスタンスを構築する）。
 

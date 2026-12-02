@@ -25,7 +25,7 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `run_time` | `float` | `1` | 待機秒数 |
-| `stop_condition` | `Callable[[], bool] \| None` | `None` | 毎フレーム評価される終了条件。真になると早期終了。**`frozen_frame=True` と同時に指定すると `ValueError` が発生します**（manimと同じエラー）。RTM独自の `Wait` もこれをサポートしています。[Play and Wait (Scene chapter)](../../01-シーンとカメラ/シーン/03-Play-と-wait-play-wait-ファミリー.md) を参照 |
+| `stop_condition` | `Callable[[], bool] \| None` | `None` | 毎フレーム評価される終了条件。真になると早期終了。**`frozen_frame=True` と同時に指定すると `ValueError` が発生します**（manimと同じエラー）。RTM独自の `Wait` もこれをサポートしています。[Play と wait](../../01-シーンとカメラ/シーン/03-Play-と-wait-play-wait-ファミリー.md) を参照 |
 | `frozen_frame` | `bool \| None` | `None` | フレームを凍結するかどうか。`None` は自動判断します（アップデータが全くないシーンでは凍結し、それ以外ではステップします）。`True` の間はアップデータは駆動されず、画像は凍結されます |
 | `rate_func` | `Callable` | `linear` | 待機中の進行関数（通常は変更不要 — 待機中に画面上で補間されるものはないため） |
 | `**kwargs` | `Any` | — | `Animation` の共通引数 |

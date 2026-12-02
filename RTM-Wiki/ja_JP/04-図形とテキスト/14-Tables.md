@@ -9,9 +9,9 @@
 > - `MobjectTable` のデフォルトは恒等関数（既製のオブジェクトを直接配置）
 > - `IntegerTable`/`DecimalTable` のデフォルトは `Integer`/`DecimalNumber`（**数値**）
 >
-> 要素の型がレンダリングクラスと一致しない場合、エラーが発生します（`Text`/`MathTex` に数値要素を渡すと `AttributeError` が発生します。これは [Matrices](13-行列.md) と同じ罠です）。
+> 要素の型がレンダリングクラスと一致しない場合、エラーが発生します（`Text`/`MathTex` に数値要素を渡すと `AttributeError` が発生します。これは [行列](13-行列.md) と同じ罠です）。
 >
-> **`Table` は `VGroup` を継承します**: したがって、一般的な `VGroup` のテクニック（`arrange`、`scale`、全体の色付け、添字によるインデックス）がすべて機能します。テーブル固有の3つのメソッド `get_cell` / `add_highlighted_cell` / `create` については [Table methods](14b-Table-メソッド.md) を参照してください。
+> **`Table` は `VGroup` を継承します**: したがって、一般的な `VGroup` のテクニック（`arrange`、`scale`、全体の色付け、添字によるインデックス）がすべて機能します。テーブル固有の3つのメソッド `get_cell` / `add_highlighted_cell` / `create` については [Table メソッド](14b-Table-メソッド.md) を参照してください。
 
 ## 引数
 

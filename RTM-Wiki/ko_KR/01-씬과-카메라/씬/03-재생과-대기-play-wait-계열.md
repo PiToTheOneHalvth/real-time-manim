@@ -157,7 +157,7 @@ def remove_updater(self, func: Callable[[float], None]) -> None:
 | --- | --- | --- | --- |
 | `func` | `Callable[[float], None]` | — | 프레임 간격 `dt`와 함께 매 프레임 호출되는 씬 수준 업데이트 함수예요; 모든 mobject 수준 updater가 실행된 후에 실행돼요(manim과 같은 순서). `remove_updater`는 목록에서 제거하며, 제거 직후 실행이 멈춰요 |
 
-mobject 수준 updater(`mobject.add_updater`)도 매 프레임 구동돼요, [Updater](../../02-Mobject/08-업데이터-Mobject의-메서드.md)를 참고하세요; 두 형식을 함께 사용할 수 있어요.
+mobject 수준 updater(`mobject.add_updater`)도 매 프레임 구동돼요, [업데이터](../../02-Mobject/08-업데이터-Mobject의-메서드.md)를 참고하세요; 두 형식을 함께 사용할 수 있어요.
 
 #### 예제: 씬 수준 vs mobject 수준 updater
 

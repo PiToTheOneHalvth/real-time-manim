@@ -25,7 +25,7 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 | 매개변수 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `run_time` | `float` | `1` | 대기 시간(초) |
-| `stop_condition` | `Callable[[], bool] \| None` | `None` | 매 프레임 평가되는 종료 조건; 참일 때 일찍 종료합니다; **`frozen_frame=True`와 함께 주면 `ValueError`가 발생합니다** (manim과 동일한 오류). RTM 자체 `Wait`도 이를 지원합니다. [Play and Wait (Scene chapter)](../../01-씬과-카메라/씬/03-재생과-대기-play-wait-계열.md) 참고 |
+| `stop_condition` | `Callable[[], bool] \| None` | `None` | 매 프레임 평가되는 종료 조건; 참일 때 일찍 종료합니다; **`frozen_frame=True`와 함께 주면 `ValueError`가 발생합니다** (manim과 동일한 오류). RTM 자체 `Wait`도 이를 지원합니다. [재생과 대기](../../01-씬과-카메라/씬/03-재생과-대기-play-wait-계열.md) 참고 |
 | `frozen_frame` | `bool \| None` | `None` | 프레임을 정지할지 여부; `None`은 자동으로 결정합니다 (씬에 업데이터가 전혀 없으면 정지하고, 그렇지 않으면 진행합니다); `True`인 동안 업데이터는 절대 구동되지 않고 화면이 정지됩니다 |
 | `rate_func` | `Callable` | `linear` | 대기 중 진행 함수 (보통 변경할 필요 없음 — 대기 중에는 화면에 보간할 것이 없습니다) |
 | `**kwargs` | `Any` | — | `Animation` 공통 매개변수 |
