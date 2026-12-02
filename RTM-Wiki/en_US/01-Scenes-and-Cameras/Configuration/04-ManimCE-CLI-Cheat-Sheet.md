@@ -58,7 +58,7 @@ This page is the only place in the whole wiki that contains ManimCE content; it 
 
 Other subcommands (all unsupported): **`manim cfg`** manages `manim.cfg` (`write`/`show`/`export -d directory`); **`manim init`** scaffolding (`project`/`scene`); **`manim plugins -l`** lists plugins; **`manim checkhealth`** installation health check.
 
-> Note: in RTM this table is not "filled in but ineffective" — rather, **these entry points simply do not exist** — the `manim` command **is available only in an environment where ManimCE is separately installed** (RTM itself does not provide it: `real_time_manim/manim/` has `cli/` and `__main__.py` removed, and `pyproject.toml` has no console script either).
+> Note: in RTM this table is not "set but ineffective" — rather, **these entry points simply do not exist** — the `manim` command **is available only in an environment where ManimCE is separately installed** (RTM itself does not provide it: `real_time_manim/manim/` has `cli/` and `__main__.py` removed, and `pyproject.toml` has no console script either).
 >
 > With only RTM installed you cannot produce the `manim` command; after installing ManimCE separately it will still run, except that what is rendered is the CE picture. To render with RTM, write a Python script that calls `fast_record_scene` / `record_scene`. For a picture comparison of the two sides see `assets/README.md`.
 
@@ -115,7 +115,7 @@ One thing is enough to remember from this video: **RTM has no tiers**; whatever 
 
 <video src="assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-quality_tiers.mp4" controls width="560"></video>
 
-> Note: the `-q` tiers and `--fps` have no entry point at all in RTM; the values you fill into `MLWindow(w, h)` or `fast_record_scene(fps=...)` only serve to "trigger one line of forced hint". If you want a low-resolution preview that renders faster, your only option is to downscale with ffmpeg after rendering.
+> Note: the `-q` tiers and `--fps` have no entry point at all in RTM; the values you pass to `MLWindow(w, h)` or `fast_record_scene(fps=...)` only serve to "trigger one line of forced hint". If you want a low-resolution preview that renders faster, your only option is to downscale with ffmpeg after rendering.
 
 #### Sample: command line <-> RTM call
 

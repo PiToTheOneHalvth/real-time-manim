@@ -14,10 +14,10 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `scene` | `Scene` class / instance / no-arg callable | —(required) | the scene to run. **Can fill in**: a scene class (most common), a scene instance, any function that takes no arguments (see sample) |
+| `scene` | `Scene` class / instance / no-arg callable | —(required) | the scene to run. **Accepts**: a scene class (most common), a scene instance, any function that takes no arguments (see sample) |
 | `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | the **file path** of the output `.mp4` (not a directory template); subdirectories are created automatically; when one scene opens several windows, later windows get `_partN` appended |
-| `fps` | `int` | `60` | output frame rate. **Can only fill in 60**: anything else prints `[rtm] forcing 60 fps` and then renders at 60 anyway (see sample) |
-| `hidden` | `bool` | `True` | **Can fill in** `True` (the window never pops up, offline at full speed) / `False` (pop up a window while rendering) |
+| `fps` | `int` | `60` | output frame rate. **Only 60 is accepted**: anything else prints `[rtm] forcing 60 fps` and then renders at 60 anyway (see sample) |
+| `hidden` | `bool` | `True` | **Accepts** `True` (the window never pops up, offline at full speed) / `False` (pop up a window while rendering) |
 | `count_only` | `bool` | `False` | probe mode: count frames only, no capture, no GPU rendering, no files written |
 | `segment` | `tuple \| None` | `None` | `(start_frame, end_frame)` exports a **BMP directory** by frame range (`out_path` becomes a directory), instead of a single MP4 |
 | `overwrite` | `bool` | `True` | when `False`, a target file that already exists raises `FileExistsError` |
@@ -275,9 +275,9 @@ def __init__(self, w=1920, h=1080, hidden=None):
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `w` | `int` | `1920` | window/framebuffer width = RTM's "resolution". **Can only fill in 1920**: passing anything else prints `[rtm] forcing 1920x1080` and then force-corrects |
+| `w` | `int` | `1920` | window/framebuffer width = RTM's "resolution". **Only 1920 is accepted**: passing anything else prints `[rtm] forcing 1920x1080` and then force-corrects |
 | `h` | `int` | `1080` | window/framebuffer height, same as above |
-| `hidden` | `bool \| None` | `None` → follows the class attribute `_hidden_default` | **Can fill in** `True` (build as a hidden window) / `False` / `None` (follow the default). Usually not passed directly: `fast_record_scene(hidden=...)` has already set it for you |
+| `hidden` | `bool \| None` | `None` → follows the class attribute `_hidden_default` | **Accepts** `True` (build as a hidden window) / `False` / `None` (follow the default). Usually not passed directly: `fast_record_scene(hidden=...)` has already set it for you |
 
 **Enforced specs**: the frame only supports `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), and the frame rate only supports `60` (`SUPPORTED_FPS`). Passing other values does not raise an error; instead they are force-corrected and a hint is printed — so `MLWindow(960, 540)` printing `[rtm] forcing 1920x1080` is **normal** and needs no change.
 
