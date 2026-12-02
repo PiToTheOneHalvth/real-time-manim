@@ -24,6 +24,9 @@ DEFAULT_OUT = os.path.join(ROOT, "assets", "pypi-downloads.svg")
 RTM_LOGO = os.path.join(ROOT, "assets", "rtm-logo-white.png")
 AX_LOGO = os.path.join(ROOT, "assets", "axioviva-mark-white.png")
 API = "https://pypistats.org/api/packages/{package}/overall"
+# v2.0.0 tag date: "downloads since v2" starts here.
+V2_DATE = dt.date(2026, 10, 23)
+BADGE_OUT = os.path.join(ROOT, "assets", "v2-downloads.json")
 
 BG = "#000000"
 CREAM = "#ffffff"
@@ -235,10 +238,36 @@ def build_svg(rows: list[dict], package: str, mirrors: bool) -> str:
   </g>
   <text x="{org_x}" y="{height-42}" class="org">Team-Axioviva</text>
   <text x="{right}" y="{height-13}" text-anchor="end" class="foot">
-    SOURCE: PYPISTATS.ORG / AUTO-REFRESH 00:00 GMT
+    SOURCE: PYPISTATS.ORG / WEEKLY, MON 00:00 GMT
   </text>
 </svg>
 '''
+
+
+def since_v2(rows: list[dict], mirrors: bool) -> int:
+    """Total downloads from the v2.0.0 tag to the newest day in the response."""
+    wanted = "with_mirrors" if mirrors else "without_mirrors"
+    total = 0
+    for row in rows:
+        if row.get("category") != wanted:
+            continue
+        if dt.date.fromisoformat(row["date"]) >= V2_DATE:
+            total += int(row.get("downloads", 0))
+    return total
+
+
+def write_badge(total: int, path: str = BADGE_OUT) -> None:
+    """shields.io endpoint document for the "downloads since v2" badge."""
+    payload = {
+        "schemaVersion": 1,
+        "label": "downloads since v2",
+        "message": f"{total:,}",
+        "color": "blue",
+    }
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
 
 
 def main() -> int:
@@ -249,11 +278,16 @@ def main() -> int:
     ap.add_argument("--out", default=DEFAULT_OUT)
     args = ap.parse_args()
 
-    svg = build_svg(fetch(args.package), args.package, args.mirrors)
+    rows = fetch(args.package)
+    svg = build_svg(rows, args.package, args.mirrors)
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(svg)
     print("wrote", args.out, "(%d bytes)" % len(svg.encode("utf-8")))
+
+    total = since_v2(rows, args.mirrors)
+    write_badge(total)
+    print("wrote", BADGE_OUT, "(since v2: %s)" % f"{total:,}")
     return 0
 
 
