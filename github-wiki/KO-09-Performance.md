@@ -1,4 +1,4 @@
-> [English](09-Performance) | [简体中文](ZH-09-Performance) | [繁體中文](TW-09-Performance) | [日本語](JA-09-Performance) | **한국어**
+> [English](09-Performance) · [简体中文](ZH-09-Performance) · [繁體中文](TW-09-Performance) · [日本語](JA-09-Performance) · **한국어** · [हिन्दी](HI-09-Performance) · [Español](ES-09-Performance) · [Português](PT-09-Performance) · [Français](FR-09-Performance) · [Deutsch](DE-09-Performance) · [Русский](RU-09-Performance)
 
 # 09 씬 유형별 성능
 

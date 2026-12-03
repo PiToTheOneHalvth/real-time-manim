@@ -1,4 +1,4 @@
-> [English](09-Performance) | [简体中文](ZH-09-Performance) | [繁體中文](TW-09-Performance) | [日本語](JA-09-Performance) | [한국어](KO-09-Performance) | [Español](ES-09-Performance) | [Français](FR-09-Performance) | [हिन्दी](HI-09-Performance) | [Deutsch](DE-09-Performance) | **Português**
+> [English](09-Performance) · [简体中文](ZH-09-Performance) · [繁體中文](TW-09-Performance) · [日本語](JA-09-Performance) · [한국어](KO-09-Performance) · [हिन्दी](HI-09-Performance) · [Español](ES-09-Performance) · **Português** · [Français](FR-09-Performance) · [Deutsch](DE-09-Performance) · [Русский](RU-09-Performance)
 
 # 09 Desempenho por tipo de cena
 

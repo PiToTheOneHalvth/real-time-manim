@@ -1,4 +1,4 @@
-> [English](Home) | [简体中文](ZH-Home) | **繁體中文**
+> [English](Home) · [简体中文](ZH-Home) · **繁體中文** · [日本語](JA-Home) · [한국어](KO-Home) · [हिन्दी](HI-Home) · [Español](ES-Home) · [Português](PT-Home) · [Français](FR-Home) · [Deutsch](DE-Home) · [Русский](RU-Home)
 
 # RTM 運行原理
 

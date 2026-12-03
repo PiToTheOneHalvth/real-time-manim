@@ -1,4 +1,4 @@
-> [English](06-Recording) | [简体中文](ZH-06-Recording) | [繁體中文](TW-06-Recording) | [日本語](JA-06-Recording) | [한국어](KO-06-Recording) | [Español](ES-06-Recording) | **Français**
+> [English](06-Recording) · [简体中文](ZH-06-Recording) · [繁體中文](TW-06-Recording) · [日本語](JA-06-Recording) · [한국어](KO-06-Recording) · [हिन्दी](HI-06-Recording) · [Español](ES-06-Recording) · [Português](PT-06-Recording) · **Français** · [Deutsch](DE-06-Recording) · [Русский](RU-06-Recording)
 
 # 06 Enregistrement et parallélisme
 

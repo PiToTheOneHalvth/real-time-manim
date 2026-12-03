@@ -1,4 +1,4 @@
-> [English](Home) | [简体中文](ZH-Home) | [繁體中文](TW-Home) | [日本語](JA-Home) | [한국어](KO-Home) | [Español](ES-Home) | [Français](FR-Home) | [हिन्दी](HI-Home) | [Deutsch](DE-Home) | **Português**
+> [English](Home) · [简体中文](ZH-Home) · [繁體中文](TW-Home) · [日本語](JA-Home) · [한국어](KO-Home) · [हिन्दी](HI-Home) · [Español](ES-Home) · **Português** · [Français](FR-Home) · [Deutsch](DE-Home) · [Русский](RU-Home)
 
 # Como o RTM funciona
 

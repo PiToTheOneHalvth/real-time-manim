@@ -1,4 +1,6 @@
-**RTM 运行原理** · [English](Home) | [中文](ZH-Home)
+# How RTM Works · RTM 运行原理
+
+> [English](Home) · [简体中文](ZH-Home) · [繁體中文](TW-Home) · [日本語](JA-Home) · [한국어](KO-Home) · [हिन्दी](HI-Home) · [Español](ES-Home) · [Português](PT-Home) · [Français](FR-Home) · [Deutsch](DE-Home) · [Русский](RU-Home)
 
 **English**
 
@@ -27,3 +29,5 @@
 - [08 缓存、性能与边界](ZH-08-Caching-and-Limits)
 - [09 场景类型性能基准](ZH-09-Performance)
 - [10 llms.txt 的策略](ZH-10-LLMs-Txt-Strategy)
+
+*Other languages: open the Home page of a language from the bar above — its chapter lists live there.*

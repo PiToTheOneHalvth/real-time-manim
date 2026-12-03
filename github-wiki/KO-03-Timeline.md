@@ -1,4 +1,4 @@
-> [English](03-Timeline) | [简体中文](ZH-03-Timeline) | [繁體中文](TW-03-Timeline) | [日本語](JA-03-Timeline) | **한국어**
+> [English](03-Timeline) · [简体中文](ZH-03-Timeline) · [繁體中文](TW-03-Timeline) · [日本語](JA-03-Timeline) · **한국어** · [हिन्दी](HI-03-Timeline) · [Español](ES-03-Timeline) · [Português](PT-03-Timeline) · [Français](FR-03-Timeline) · [Deutsch](DE-03-Timeline) · [Русский](RU-03-Timeline)
 
 # 03 타임라인과 프레임 주소 지정
 
