@@ -1,0 +1,280 @@
+# -*- coding: utf-8 -*-
+"""#85: choose the static roots and invalidate the bake when the frame changes.
+
+Pure Python -- no DLL, no GPU.  ``_static_root_ids`` is ManimCE's moving/static
+split (animated family, foreground, family updater), and ``_draw_static_layer``
+must stop compositing the bake as soon as the camera or clear colour differs
+from the one it was captured with.
+"""
+import ctypes
+import os
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+
+from manim import Circle, Square, VGroup  # noqa: E402
+
+from real_time_manim.camera_state import (  # noqa: E402
+    Viewport, set_viewport, get_viewport,
+)
+from real_time_manim.window.core import CoreMixin  # noqa: E402
+from real_time_manim.window.play import (  # noqa: E402
+    PlayMixin, _static_root_ids,
+)
+
+
+class _Scene:
+    def __init__(self, mobjects):
+        self.mobjects = list(mobjects)
+        self.foreground_mobjects = []
+        self.camera = _Camera()
+        self.updaters = []
+        self.always_update_mobjects = False
+
+    def get_mobject_family_members(self):
+        out = []
+        stack = list(self.mobjects)
+        while stack:
+            mob = stack.pop()
+            out.append(mob)
+            stack.extend(getattr(mob, "submobjects", ()) or ())
+        return out
+
+
+class _Camera:
+    frame = None
+    image_mobjects_from_cameras = None
+
+
+class _Anim:
+    def __init__(self, mobject):
+        self.mobject = mobject
+
+
+def _roots():
+    statics = [Square(side_length=0.2).move_to([i, 0, 0]) for i in range(20)]
+    moving = VGroup(*[Circle(radius=0.1).move_to([i, 2, 0])
+                     for i in range(3)])
+    return statics, moving
+
+
+def test_static_prefix_is_selected_and_moving_root_is_not():
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    ids = _static_root_ids(scene, [_Anim(moving)])
+    assert ids is not None
+    assert {id(m) for m in statics} <= ids
+    assert id(moving) not in ids
+
+
+def test_updater_on_a_submobject_keeps_the_whole_root_out():
+    statics, moving = _roots()
+    root = VGroup(*statics[:4])
+    root.submobjects[0].add_updater(lambda m, dt: None)
+    scene = _Scene([root, *statics[4:], moving])
+    ids = _static_root_ids(scene, [_Anim(moving)])
+    assert ids is not None
+    assert id(root) not in ids
+    # every other static root is still bakeable
+    assert all(id(m) in ids for m in statics[4:])
+
+
+def test_root_containing_a_moving_child_is_moving():
+    statics, moving = _roots()
+    parent = VGroup(*statics[:3], moving)
+    scene = _Scene([parent, *statics[3:]])
+    ids = _static_root_ids(scene, [_Anim(moving)])
+    assert ids is not None
+    assert id(parent) not in ids
+    assert all(id(m) in ids for m in statics[3:])
+
+
+def test_foreground_roots_are_moving():
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    scene.foreground_mobjects = [statics[3]]
+    ids = _static_root_ids(scene, [_Anim(moving)])
+    assert ids is not None
+    assert id(statics[3]) not in ids
+
+
+def test_detached_animation_copies_are_moving():
+    statics, moving = _roots()
+    ghost = Circle(radius=0.2).move_to([3, 3, 0])
+    target_copy = Square(side_length=0.3).move_to([-3, 3, 0])
+
+    class _Morph:
+        mobject = moving
+        _ghost = ghost
+        _fade_target_copy = target_copy
+
+    scene = _Scene(statics + [moving, ghost, target_copy])
+    ids = _static_root_ids(scene, [_Morph()])
+    assert ids is not None
+    assert id(ghost) not in ids
+    assert id(target_copy) not in ids
+    assert all(id(m) in ids for m in statics)
+
+
+def test_no_layer_without_a_moving_root():
+    statics, _ = _roots()
+    assert _static_root_ids(_Scene(statics), []) is None
+
+
+def test_no_layer_for_a_tiny_scene():
+    statics, _ = _roots()
+    moving = VGroup(*[Circle(radius=0.1) for _ in range(3)])
+    scene = _Scene(statics[:4] + [moving])   # fewer than the min_roots floor
+    assert _static_root_ids(scene, [_Anim(moving)]) is None
+
+
+def test_one_grouped_static_root_is_enough_to_bake():
+    statics, moving = _roots()
+    group = VGroup(*statics)
+    scene = _Scene([group, moving])
+    ids = _static_root_ids(scene, [_Anim(moving)])
+    assert ids == {id(group)}
+
+
+# ---------------------------------------------------------------------------
+# _draw_static_layer / _prepare_static_layer without a native library
+# ---------------------------------------------------------------------------
+
+class _DLL:
+    def __init__(self):
+        self.quads = []
+
+    def AddImageQuad(self, token, digest, rgba, w, h, xy, opacity):
+        self.quads.append((token, digest, w, h))
+
+
+class _Window(CoreMixin):
+    win_w = 8
+    win_h = 4
+
+    def __init__(self):
+        self.dll = _DLL()
+        self._clear_rgb = (0.0, 0.0, 0.0)
+        self._static_baked_ids = None
+        self._static_layer = None
+        self._static_key = None
+
+
+def _bake_on(win):
+    win._static_layer = (123, 8, 4, (ctypes.c_ubyte * 16)())
+    win._static_baked_ids = {1}
+    win._static_key = win._static_frame_key(None)
+
+
+def test_draw_static_layer_composites_the_bake():
+    win = _Window()
+    set_viewport(None)
+    _bake_on(win)
+    win._draw_static_layer(None)
+    assert len(win.dll.quads) == 1
+    assert win.dll.quads[0][0] == 0x5A71C1A7
+    assert win._static_layer is not None
+
+
+def test_draw_static_layer_drops_when_the_viewport_moves():
+    win = _Window()
+    set_viewport(Viewport(center=(0.0, 0.0), height=8.0))
+    _bake_on(win)
+    set_viewport(Viewport(center=(0.5, 0.0), height=8.0))
+    win._draw_static_layer(None)
+    assert win.dll.quads == []
+    assert win._static_layer is None
+    assert win._static_baked_ids is None
+    set_viewport(None)
+
+
+def test_draw_static_layer_drops_when_the_background_changes():
+    win = _Window()
+    set_viewport(None)
+    _bake_on(win)
+    win._clear_rgb = (0.1, 0.0, 0.0)
+    win._draw_static_layer(None)
+    assert win.dll.quads == []
+    assert win._static_layer is None
+
+
+class _PrepWindow(PlayMixin):
+    def __init__(self, fast, hidden):
+        self._fast_record = fast
+        self.hidden = hidden
+        self.calls = 0
+        self._mesh = None
+
+    def _drop_static_layer(self):
+        pass
+
+    def bake_static_layer(self, scene, ids):
+        self.calls += 1
+        return True
+
+    def _camera_needs_raster(self, scene, cam):
+        return False
+
+
+def test_prepare_layer_only_runs_for_hidden_fast_record():
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    win = _PrepWindow(fast=False, hidden=True)
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 0
+
+    win = _PrepWindow(fast=True, hidden=False)
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 0
+
+    win = _PrepWindow(fast=True, hidden=True)
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 1
+
+
+def test_prepare_layer_honours_the_escape_hatch(monkeypatch):
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    win = _PrepWindow(fast=True, hidden=True)
+    monkeypatch.setenv("RTM_NO_STATIC_LAYER", "1")
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 0
+
+
+def test_scene_updater_disables_the_bake():
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    scene.updaters = [lambda dt: None]
+    win = _PrepWindow(fast=True, hidden=True)
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 0
+
+
+def test_always_update_mobjects_disables_the_bake():
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    scene.always_update_mobjects = True
+    win = _PrepWindow(fast=True, hidden=True)
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 0
+
+
+def test_a_mobject_updater_on_another_root_disables_the_bake():
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    # The updater lives on one root but writes another; the bake cannot know.
+    statics[0].add_updater(lambda m, dt: None)
+    win = _PrepWindow(fast=True, hidden=True)
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 0
+
+
+def test_a_non_time_updater_disables_the_bake():
+    statics, moving = _roots()
+    scene = _Scene(statics + [moving])
+    statics[0].add_updater(lambda m: None)       # no dt parameter
+    win = _PrepWindow(fast=True, hidden=True)
+    win._prepare_static_layer(scene, [_Anim(moving)])
+    assert win.calls == 0
