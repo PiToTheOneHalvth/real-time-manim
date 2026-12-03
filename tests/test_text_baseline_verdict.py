@@ -29,6 +29,12 @@ from real_time_manim.vulkan_bind import MLWindow
 # Measured values of the demo suite (font_size=30 @1080p: 135 px per unit).
 HIGHLIGHT_DY = -0.0451172
 
+# Font rasterisers disagree in the fourth decimal: Windows Pango measures
+# -0.0451172 here, macOS CoreText -0.045410 (2.9e-4 apart).  The bug this
+# pins moved the word by a whole 6 px = 0.045 units, so a 2e-3 window still
+# fails it loudly while surviving the platform's metrics.
+FONT_TOL = 1e-4 if sys.platform == "win32" else 2e-3
+
 
 def _bare_window():
     """An MLWindow instance without running __init__ (no DLL, no window)."""
@@ -64,11 +70,11 @@ def test_word_first_drawn_on_a_row_keeps_its_offset():
     win, word = _bare_window(), _word("highlight me")
     win._row_text_ids = {id(word), id(_word("cross me out"))}
     dy = win._text_baseline_for(word)
-    assert dy == pytest.approx(HIGHLIGHT_DY, abs=1e-4)
+    assert dy == pytest.approx(HIGHLIGHT_DY, abs=FONT_TOL)
 
     win._row_text_ids = set()               # row dissolves: still no movement
     assert win._text_baseline_for(word) == dy
-    assert word._baseline_dy == pytest.approx(HIGHLIGHT_DY, abs=1e-4)
+    assert word._baseline_dy == pytest.approx(HIGHLIGHT_DY, abs=FONT_TOL)
 
 
 def test_each_word_of_a_row_gets_its_own_offset():
@@ -76,8 +82,8 @@ def test_each_word_of_a_row_gets_its_own_offset():
     is per word (that is the whole point of aligning the baselines)."""
     win, a, b = _bare_window(), _word("highlight me"), _word("cross me out")
     win._row_text_ids = {id(a), id(b)}
-    assert win._text_baseline_for(a) == pytest.approx(HIGHLIGHT_DY, abs=1e-4)
-    assert win._text_baseline_for(b) == pytest.approx(-0.000879, abs=1e-4)
+    assert win._text_baseline_for(a) == pytest.approx(HIGHLIGHT_DY, abs=FONT_TOL)
+    assert win._text_baseline_for(b) == pytest.approx(-0.000879, abs=FONT_TOL)
     assert a._baseline_dy != b._baseline_dy
 
 
@@ -96,4 +102,4 @@ def test_mid_fade_does_not_lock_a_verdict():
     finally:
         set_anim_opacity(word, 1.0)
 
-    assert win._text_baseline_for(word) == pytest.approx(HIGHLIGHT_DY, abs=1e-4)
+    assert win._text_baseline_for(word) == pytest.approx(HIGHLIGHT_DY, abs=FONT_TOL)

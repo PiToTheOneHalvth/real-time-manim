@@ -182,7 +182,11 @@ def test_string_difference_shifts_shared_text_rigidly(label):
         # magnitude: centred line -> exactly half the width delta
         target = -half_delta if which == "head" else +half_delta
         assert mean == pytest.approx(target, abs=FLOAT32_PX_TOL), label
-        assert SHIFT_BAND_PX[0] <= abs(mean) <= SHIFT_BAND_PX[1], label
+        # Non-vacuity: the spelling change must move the shared text visibly.
+        # The amount is font-specific (Windows Pango reads 3.8 px, macOS
+        # CoreText 2.4 px for the same strings); ``target`` above already
+        # pins it to this machine's layout, so do not code a Windows band in.
+        assert abs(mean) > 0.5, label
 
 
 def test_control_lines_never_move():

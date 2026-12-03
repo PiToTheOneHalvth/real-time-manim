@@ -41,10 +41,23 @@ def frame_mean(fs, t):
 
 def collect(times):
     """Read every t twice inside one window (a fresh window per call)."""
+    from manim import BLACK, FadeIn, Rectangle, Scene, WHITE
     from real_time_manim.frames import FrameServer
-    from examples.scenes import DemoCreate
+    from real_time_manim.vulkan_bind import MLWindow
 
-    fs = FrameServer(DemoCreate)
+    class FrameAccessProbe(Scene):
+        """Black at t=0, fully white at t=6 -- nothing else moves."""
+
+        def construct(self):
+            win = MLWindow(1920, 1080)
+            win.scene = self
+            self.camera.background_color = BLACK
+            card = Rectangle(width=20, height=20,
+                             fill_color=WHITE, fill_opacity=1.0, stroke_width=0)
+            win.play(FadeIn(card), run_time=6.0)
+            win.close()
+
+    fs = FrameServer(FrameAccessProbe)
     try:
         return {t: [frame_mean(fs, t) for _ in range(2)] for t in times}
     finally:
