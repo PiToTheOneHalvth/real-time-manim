@@ -127,8 +127,10 @@ def test_controls_accepts_the_obvious_spellings():
     for word in ("slider", "bar", "progress", "progressbar", "scrub",
                  "Slider", "progress-bar", "progress_bar"):
         assert normalize_controls(word) == "slider", word
-    assert normalize_controls(None) == "input"
-    assert normalize_controls("") == "input"
+    # a1e3af2 made the draggable bar the documented default, so the fallback
+    # for an unset value is "slider", not "input"
+    assert normalize_controls(None) == "slider"
+    assert normalize_controls("") == "slider"
 
 
 def test_controls_rejects_nonsense():
