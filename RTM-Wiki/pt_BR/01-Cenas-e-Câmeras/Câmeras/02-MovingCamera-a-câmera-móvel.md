@@ -92,7 +92,7 @@ class FrameCenterDemo(MovingCameraScene):
         win.close()   #fecha a janela RTM
 ```
 
-O que este código faz: o primeiro trecho primeiro mostra dois quadrados afastados por 5 unidades no quadro padrão (`8.00 × 14.22`), depois define `frame_height` como 4.0 e `frame_width` como 7.11 em 16:9 — atribuir ambos é o que dá um zoom proporcional limpo, a imagem se torna instantaneamente um close de 2×, e a leitura se atualiza em sincronia.
+O que este código faz: o primeiro trecho mostra dois quadrados afastados por 5 unidades no quadro padrão (`8.00 × 14.22`), depois define `frame_height` como 4.0 e `frame_width` como 7.11 em 16:9 — atribuir ambos é o que dá um zoom proporcional limpo, a imagem se torna instantaneamente um close de 2×, e a leitura se atualiza em sincronia.
 
 O segundo trecho demonstra o pan: `cam.frame_center = b` move todo o centro do visor para o quadrado vermelho (esta linha também aceita um array de coordenadas, por exemplo, `cam.frame_center = [4, 0, 0]`), a imagem faz pan para a direita, o quadrado vermelho fica centralizado e o quadrado azul sai da vista.
 

@@ -39,7 +39,7 @@ Dentro de un capítulo:
 
 ## Cómo producir los ejemplos
 
-Los scripts de ejemplo dependen solo de RTM (`fast_record_scene` renderiza sin conexión, sin necesidad de ventana):
+Los scripts de ejemplo dependen solo de RTM (`fast_record_scene` renderiza offline, sin ventana):
 
 ```powershell
 # una página: renderiza todos los ejemplos de la página y los concatena en el vídeo de la página (escrito en ../en_US/<chapter>/assets/RTM output)
@@ -59,7 +59,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 | --- | --- | --- | --- |
 | fórmulas LaTeX / Typst | `media/Tex` (+ `tex_cache/`) | recompilar matemáticas | `clear_tex_cache()` (`dry_run=True` para previsualizar) |
 | texto → SVG (Pango) | `media/texts/<hash>.svg` | volver a ejecutar el layout de Pango, ~2 ms por cadena | `clear_media()` |
-| SVG analizado → mobjects | memoria del proceso (`SVG_HASH_TO_MOB_MAP`) | análisis con `svgelements` + un VMobject por glifo, 4–20 ms por cadena | salida del proceso; `Text(use_svg_cache=False)` lo omite por objeto |
+| SVG analizado → mobjects | memoria del proceso (`SVG_HASH_TO_MOB_MAP`) | análisis con `svgelements` + un VMobject por glifo, 4–20 ms por cadena | fin del proceso; `Text(use_svg_cache=False)` lo desactiva por objeto |
 
 ```python
 from real_time_manim import (

@@ -25,7 +25,7 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 | `zoomed_camera_frame_starting_position` | `Point3DLike` | `ORIGIN` | initial position of the zoom view frame (decides what is zoomed right after it is switched on); you can change it, but the samples move it on the spot with `frame.move_to()` |
 | `zoom_factor` | `float` | `0.15` | the reciprocal of the zoom factor: view-frame size = small window × `zoom_factor`, so **the smaller, the bigger the zoom**; **accepts** `0.05` ~ `0.5`, the samples contrast `0.15` and `0.08` |
 | `image_frame_stroke_width` | `float` | `3` | stroke width of the small window's white border; **accepts** `0` (no border) ~ `6` |
-| `zoom_activated` | `bool` | `False` | **not recommended to set by hand**: managed by `activate_zooming()`; setting it to `True` manually only skips the registration step and fails outright |
+| `zoom_activated` | `bool` | `False` | **do not set by hand**: managed by `activate_zooming()`; setting it to `True` manually only skips the registration step and fails outright |
 | `**kwargs` | `Any` | — | forwarded to `MovingCameraScene.__init__` (the view frame and so on, see [MovingCameraScene](01-MovingCameraScene.md)) |
 
 > **Returns**: none (constructs an instance).

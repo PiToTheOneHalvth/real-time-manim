@@ -75,7 +75,7 @@ class Hello(Scene):
         win.scene = self              # 必须绑定
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # 必须调用：刷新并结束编码器
+        win.close()                   # 必须调用：写出剩余数据并结束编码器
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```

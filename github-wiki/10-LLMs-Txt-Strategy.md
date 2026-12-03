@@ -19,7 +19,7 @@ The blockquote is one sentence with six facts in it. Each clause is there becaus
 
 The two sentences after it are routing, not facts: which of the three documents to open next, the precedence rule (**source tree > `RTM-Wiki/zh_CN/` > translations**), and where a bug report belongs (an issue with a minimal runnable `Scene`; a wiki error is a PR, not an issue).
 
-## What the agent walks away with
+## The ten behaviours
 
 After reading the file once, these are the behaviours it has — before opening a single manual page:
 
@@ -27,7 +27,7 @@ After reading the file once, these are the behaviours it has — before opening 
 2. **No CLI** — the entry points are functions: `fast_record_scene`, `record_scene`, `FrameServer`, `FramePreview`, `MLWindow`, `Timeline`.
 3. **The scene shape** — `MLWindow(...)` → `win.scene = self` → `win.play(...)` → `win.close()`; the last two are mandatory, `atexit` is only a fallback.
 4. **Output is fixed** at 1920×1080 @ 60 fps; asking for anything else is corrected with a printed notice.
-5. **Two recorders, two contracts** — `fast_record_scene` is hidden and frame-exact; `record_scene` shows a window and samples wall-clock frames.
+5. **Two recorders with two contracts** — `fast_record_scene` is hidden and frame-exact; `record_scene` shows a window and samples wall-clock frames.
 6. **Stills are cheap** — `FrameServer.save_frame(t, path)` renders one instant in ~10 ms; `FramePreview` is for scrubbing, not exporting.
 7. **Math without LaTeX** — `MathTex` works through the bundled Typst path; `Tex` still needs a TeX install.
 8. **ffmpeg is required** for video, and is not bundled.
@@ -65,7 +65,7 @@ Each line is `- [Title](path): noun phrase`. The noun phrase is a **menu of what
 
 Two deliberate repetitions: `Quickstart`, `patterns` and `scene-camera` appear under both "Getting Started"/"Documentation" and "Building Videos". The file is read by matching a task, not by reading top to bottom, so the same destination is allowed to appear under the task it answers.
 
-## The style it is written in
+## Style rules
 
 - **Trap first, feature second.** The only clause written as a prohibition is the one that silently corrupts behaviour: *"never `import manim` first"*.
 - **Numbers instead of adjectives.** `1.9–2.8x`, `1920x1080@60`, `O(1)` — a range, not "blazing fast".
@@ -74,14 +74,14 @@ Two deliberate repetitions: `Quickstart`, `patterns` and `scene-camera` appear u
 - **Every line ends in a destination.** No entry describes something the reader cannot open in one fetch.
 - **One wording.** Agent-facing text is English only, so there is exactly one sentence to keep true.
 
-## What is deliberately not in it
+## What is not in it
 
 - **API signatures and parameter tables** — they live in `RTM-Wiki/agent/*.md`, and duplicating them here would create a second source of truth that drifts.
 - **Per-page summaries of the 144-page manual** — that is the manual's own table of contents.
 - **Changelog, benchmarks, marketing** — none of it changes the code an agent writes.
 - **Translations** — one wording to maintain.
 
-## The failure mode: drift, not breakage
+## Keeping the summary in sync
 
 There is no generator and no CI check. Every path in the file resolves (a dead link is worse than no index, because the agent falls back to guessing), but a *sentence* can go stale: when the Linux backend landed, the summary still said "Windows 10+/macOS" until it was read and corrected. That is the one maintenance rule that matters — **when the platform matrix, the entry points or the hard constraints change, the summary changes in the same commit.**
 
