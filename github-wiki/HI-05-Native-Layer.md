@@ -1,4 +1,4 @@
-> [English](05-Native-Layer) | [简体中文](ZH-05-Native-Layer) | [繁體中文](TW-05-Native-Layer) | [日本語](JA-05-Native-Layer) | [한국어](KO-05-Native-Layer) | **हिन्दी**
+> [English](05-Native-Layer) · [简体中文](ZH-05-Native-Layer) · [繁體中文](TW-05-Native-Layer) · [日本語](JA-05-Native-Layer) · [한국어](KO-05-Native-Layer) · **हिन्दी** · [Español](ES-05-Native-Layer) · [Português](PT-05-Native-Layer) · [Français](FR-05-Native-Layer) · [Deutsch](DE-05-Native-Layer) · [Русский](RU-05-Native-Layer)
 
 # 05 नेटिव Vulkan परत
 

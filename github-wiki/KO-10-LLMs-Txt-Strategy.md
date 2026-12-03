@@ -1,4 +1,4 @@
-> [English](10-LLMs-Txt-Strategy) | [简体中文](ZH-10-LLMs-Txt-Strategy) | [繁體中文](TW-10-LLMs-Txt-Strategy) | [日本語](JA-10-LLMs-Txt-Strategy) | **한국어**
+> [English](10-LLMs-Txt-Strategy) · [简体中文](ZH-10-LLMs-Txt-Strategy) · [繁體中文](TW-10-LLMs-Txt-Strategy) · [日本語](JA-10-LLMs-Txt-Strategy) · **한국어** · [हिन्दी](HI-10-LLMs-Txt-Strategy) · [Español](ES-10-LLMs-Txt-Strategy) · [Português](PT-10-LLMs-Txt-Strategy) · [Français](FR-10-LLMs-Txt-Strategy) · [Deutsch](DE-10-LLMs-Txt-Strategy) · [Русский](RU-10-LLMs-Txt-Strategy)
 
 # 10 llms.txt 전략
 

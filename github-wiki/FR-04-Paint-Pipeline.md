@@ -1,4 +1,4 @@
-> [English](04-Paint-Pipeline) | [简体中文](ZH-04-Paint-Pipeline) | [繁體中文](TW-04-Paint-Pipeline) | [日本語](JA-04-Paint-Pipeline) | [한국어](KO-04-Paint-Pipeline) | [Español](ES-04-Paint-Pipeline) | **Français**
+> [English](04-Paint-Pipeline) · [简体中文](ZH-04-Paint-Pipeline) · [繁體中文](TW-04-Paint-Pipeline) · [日本語](JA-04-Paint-Pipeline) · [한국어](KO-04-Paint-Pipeline) · [हिन्दी](HI-04-Paint-Pipeline) · [Español](ES-04-Paint-Pipeline) · [Português](PT-04-Paint-Pipeline) · **Français** · [Deutsch](DE-04-Paint-Pipeline) · [Русский](RU-04-Paint-Pipeline)
 
 # 04 File de rendu et ordonnancement
 

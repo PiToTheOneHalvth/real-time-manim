@@ -1,4 +1,4 @@
-> [English](03-Timeline) | [简体中文](ZH-03-Timeline) | [繁體中文](TW-03-Timeline) | [日本語](JA-03-Timeline) | [한국어](KO-03-Timeline) | [Español](ES-03-Timeline) | [Français](FR-03-Timeline) | [हिन्दी](HI-03-Timeline) | [Deutsch](DE-03-Timeline) | **Português**
+> [English](03-Timeline) · [简体中文](ZH-03-Timeline) · [繁體中文](TW-03-Timeline) · [日本語](JA-03-Timeline) · [한국어](KO-03-Timeline) · [हिन्दी](HI-03-Timeline) · [Español](ES-03-Timeline) · **Português** · [Français](FR-03-Timeline) · [Deutsch](DE-03-Timeline) · [Русский](RU-03-Timeline)
 
 # 03 Timeline e endereçamento de quadros
 

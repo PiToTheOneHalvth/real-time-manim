@@ -1,4 +1,4 @@
-> [English](08-Caching-and-Limits) | [简体中文](ZH-08-Caching-and-Limits) | [繁體中文](TW-08-Caching-and-Limits) | **日本語**
+> [English](08-Caching-and-Limits) · [简体中文](ZH-08-Caching-and-Limits) · [繁體中文](TW-08-Caching-and-Limits) · **日本語** · [한국어](KO-08-Caching-and-Limits) · [हिन्दी](HI-08-Caching-and-Limits) · [Español](ES-08-Caching-and-Limits) · [Português](PT-08-Caching-and-Limits) · [Français](FR-08-Caching-and-Limits) · [Deutsch](DE-08-Caching-and-Limits) · [Русский](RU-08-Caching-and-Limits)
 
 # 08 キャッシュ・性能・制限
 

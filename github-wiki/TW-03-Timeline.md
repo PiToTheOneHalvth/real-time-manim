@@ -1,4 +1,4 @@
-> [English](03-Timeline) | [简体中文](ZH-03-Timeline) | **繁體中文**
+> [English](03-Timeline) · [简体中文](ZH-03-Timeline) · **繁體中文** · [日本語](JA-03-Timeline) · [한국어](KO-03-Timeline) · [हिन्दी](HI-03-Timeline) · [Español](ES-03-Timeline) · [Português](PT-03-Timeline) · [Français](FR-03-Timeline) · [Deutsch](DE-03-Timeline) · [Русский](RU-03-Timeline)
 
 # 03 時間線與幀尋址
 

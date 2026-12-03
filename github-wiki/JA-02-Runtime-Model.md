@@ -1,4 +1,4 @@
-> [English](02-Runtime-Model) | [简体中文](ZH-02-Runtime-Model) | [繁體中文](TW-02-Runtime-Model) | **日本語**
+> [English](02-Runtime-Model) · [简体中文](ZH-02-Runtime-Model) · [繁體中文](TW-02-Runtime-Model) · **日本語** · [한국어](KO-02-Runtime-Model) · [हिन्दी](HI-02-Runtime-Model) · [Español](ES-02-Runtime-Model) · [Português](PT-02-Runtime-Model) · [Français](FR-02-Runtime-Model) · [Deutsch](DE-02-Runtime-Model) · [Русский](RU-02-Runtime-Model)
 
 # 02 実行モデル
 

@@ -1,4 +1,4 @@
-> [English](Home) | [简体中文](ZH-Home) | [繁體中文](TW-Home) | [日本語](JA-Home) | **한국어**
+> [English](Home) · [简体中文](ZH-Home) · [繁體中文](TW-Home) · [日本語](JA-Home) · **한국어** · [हिन्दी](HI-Home) · [Español](ES-Home) · [Português](PT-Home) · [Français](FR-Home) · [Deutsch](DE-Home) · [Русский](RU-Home)
 
 # RTM 동작 원리
 

@@ -12,6 +12,13 @@ The pages are copied byte for byte, which means their cross-links are *wiki-styl
 Model](02-Runtime-Model)`, without the `.md` — so they do not resolve in the repository view. Use the
 index below, or read them on the wiki.
 
+## Languages
+
+Every page exists in 11 languages behind a top-line bar: English, 简体中文, 繁體中文 (TW-*),
+日本語 (JA-*), 한국어 (KO-*), हिन्दी (HI-*), Español (ES-*), Português (PT-*),
+Français (FR-*), Deutsch (DE-*), Русский (RU-*). Translations are hand-made against the
+matching `RTM-Wiki/<lang>` trees' terminology; each language's Home lists its own chapters.
+
 ## Chapters
 
 | # | English | 中文 |

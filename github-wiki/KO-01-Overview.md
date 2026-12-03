@@ -1,4 +1,4 @@
-> [English](01-Overview) | [简体中文](ZH-01-Overview) | [繁體中文](TW-01-Overview) | [日本語](JA-01-Overview) | **한국어**
+> [English](01-Overview) · [简体中文](ZH-01-Overview) · [繁體中文](TW-01-Overview) · [日本語](JA-01-Overview) · **한국어** · [हिन्दी](HI-01-Overview) · [Español](ES-01-Overview) · [Português](PT-01-Overview) · [Français](FR-01-Overview) · [Deutsch](DE-01-Overview) · [Русский](RU-01-Overview)
 
 # 01 개요와 구조
 
