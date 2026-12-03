@@ -36,6 +36,13 @@ def _reap_windows(protected=()):
     for win in _live_windows():
         if id(win) in protected:
             continue
+        # a deferred close (FrameServer keep-alive) would return early and
+        # leave the native surface running while the registry slot frees;
+        # at a test boundary the window must actually die
+        try:
+            win._defer_close = False
+        except Exception:
+            pass
         try:
             win.close()
         except Exception:
