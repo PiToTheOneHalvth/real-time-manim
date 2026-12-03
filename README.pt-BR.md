@@ -80,7 +80,7 @@ class Hello(Scene):
         win.scene = self              # obrigatório
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # obrigatório: descarrega e finaliza o codificador
+        win.close()                   # obrigatório: grava o que ficou pendente e finaliza o codificador
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```

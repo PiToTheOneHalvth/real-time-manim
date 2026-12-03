@@ -76,7 +76,7 @@ class Hello(Scene):
         win.scene = self              # 必須綁定
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # 必須呼叫：刷新並結束編碼器
+        win.close()                   # 必須呼叫：寫出剩餘資料並完成編碼
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```
@@ -84,7 +84,7 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 `MLWindow` 也可以作為上下文管理器：`with MLWindow(...) as win:` 會在退出時自動關閉。
 
 > **不需要另外安裝 ManimCE，也不要 `import manim`。** RTM 內建 ManimCE **0.21.0** 並重新匯出
-> 完整命名空間。請匯入 `real_time_manim`——不要先匯入 `manim`，否則類別身分會分裂。
+> 完整命名空間。請先匯入 `real_time_manim`，不要先匯入 `manim`，否則類別同一性會分裂。
 
 ---
 

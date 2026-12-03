@@ -44,5 +44,5 @@ python3 scripts/check_links.py zh_HK    # (see scripts/)
 
 Each page: one API (or parameter group) per section — signature, parameter table,
 complete sample code, sample video, optional note block. Parameter tables say what
-can be filled in, what shouldn't, and why something has no effect. Code blocks are
+can be set, what shouldn't be, and why something has no effect. Code blocks are
 kept byte-identical across languages (comments are translated).

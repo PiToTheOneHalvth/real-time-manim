@@ -92,7 +92,7 @@ class FrameCenterDemo(MovingCameraScene):
         win.close()   #close the RTM window
 ```
 
-What this code does: the first segment first shows two squares 5 units apart at the default frame (`8.00 × 14.22`), then sets `frame_height` to 4.0 and `frame_width` to 7.11 at 16:9 — assigning both is what gives one clean proportional zoom, the picture instantly becomes a 2× close-up, and the reading refreshes in step.
+What this code does: the first segment shows two squares 5 units apart at the default frame (`8.00 × 14.22`), then sets `frame_height` to 4.0 and `frame_width` to 7.11 at 16:9 — assigning both is what gives one clean proportional zoom, the picture instantly becomes a 2× close-up, and the reading refreshes in step.
 
 The second segment demonstrates panning: `cam.frame_center = b` moves the whole viewfinder center onto the red square (this line also accepts a coordinate array, e.g. `cam.frame_center = [4, 0, 0]`), the picture pans right, the red square is centered and the blue square leaves the view.
 
