@@ -170,9 +170,19 @@ def test_curved_line_still_reaches_generic_renderer(renderer):
 
 
 def test_ellipse_that_became_a_circle_keeps_its_fast_path(renderer):
-    """Control: `_send_ellipse` reads the bbox, so it self-corrects (0.03 vs CE)."""
+    """Control: a become()'d Ellipse must stay on a curve fast path.
+
+    ``_send_ellipse`` reads the bbox, so it self-corrects (0.03 vs CE). Since
+    the leaf replay (03386e4), an Ellipse whose points ARE a true circle may
+    also be recognised by ``_circle_round_radius`` and go straight through
+    ``_send_circle`` -- the same picture (Ellipse subclasses Circle in manim,
+    and both senders take the radius from the bbox). What must never happen
+    is the fall to tessellation.
+    """
     el = Ellipse(width=4.0, height=1.2).become(CIRCLE.copy())
     tried = dispatch_routes(renderer, el)
-    assert "_send_ellipse" in tried, (
-        "an Ellipse that became a Circle left the ellipse path -- measured fine "
-        "before, so this is a needless slowdown (%s)" % tried)
+    assert "_send_ellipse" in tried or "_send_circle" in tried, (
+        "an Ellipse that became a Circle left both curve fast paths (%s)"
+        % tried)
+    assert "_send_vmobject" not in tried, (
+        "a become()'d Ellipse is tessellating (%s)" % tried)
