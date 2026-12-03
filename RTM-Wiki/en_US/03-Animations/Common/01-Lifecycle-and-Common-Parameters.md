@@ -45,7 +45,7 @@ def set_default(cls, **kwargs) -> None:
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `**kwargs` | `Any` | — | the defaults to override in bulk (e.g. `run_time=2, rate_func=linear`); **what can be passed**: any constructor parameter from the table above. It applies globally and is **not recommended** to change in library code; calling it with no arguments `set_default()` restores the original defaults |
+| `**kwargs` | `Any` | — | the defaults to override in bulk (e.g. `run_time=2, rate_func=linear`); **what can be passed**: any constructor parameter from the table above. It applies globally — **avoid changing it** in library code; calling it with no arguments `set_default()` restores the original defaults |
 
 > **Returns**: none (it modifies that animation class's constructor defaults in place).
 

@@ -18,7 +18,7 @@ config.frame_height: float = 8.0        # logical picture height; frame_y_radius
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `frame_height` | `float` | `8.0` | logical picture height (manim units). Readable: the margins of `to_edge` / `next_to` are computed from it. **Not recommended to write**: CE reads it when the camera is constructed, RTM reads it only during imaging conversion, so the two engines' pictures are not guaranteed to match (see the sample below; the bug where curves/straight lines scaled inconsistently was fixed on 2026-10-16) |
-| `frame_width` | `float` | `14.222...` (= 8×16/9) | logical picture width. Readable; **not recommended to write**, same as above |
+| `frame_width` | `float` | `14.222...` (= 8×16/9) | logical picture width. Readable; **leave it alone**, same as above |
 | `frame_y_radius` | `float` | `4.0` | `frame_height/2`. Writing it also changes `frame_height`, same pitfall as above |
 | `frame_x_radius` | `float` | `7.111...` | `frame_width/2`. Writing it also changes `frame_width`, same pitfall as above |
 

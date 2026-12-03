@@ -14,7 +14,7 @@ def __init__(self, camera_class: type[ThreeDCamera] = ThreeDCamera, ambient_came
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `camera_class` | `type[ThreeDCamera]` | `ThreeDCamera` | camera class. **You can pass**: `ThreeDCamera` (default); **not recommended** to swap it out — every `phi`/`theta`/`gamma`/`zoom` below works off `ThreeDCamera`'s properties |
+| `camera_class` | `type[ThreeDCamera]` | `ThreeDCamera` | camera class. **You can pass**: `ThreeDCamera` (default); **don't swap it out** — every `phi`/`theta`/`gamma`/`zoom` below works off `ThreeDCamera`'s properties |
 | `ambient_camera_rotation` | `dict \| None` | `None` | **stored but unused**: shaped like `{"theta": 0.15}`; upstream only hangs it on `self.ambient_camera_rotation`, nothing in the whole library reads it, and in testing the frame does not budge; to rotate, call `begin_ambient_camera_rotation()` in `construct` (sample 3) |
 | `default_angled_camera_orientation_kwargs` | `dict \| None` | `{"phi": 70*DEGREES, "theta": -135*DEGREES}` | **stored, only used later**: it is likewise stored first, and only read and applied when `set_to_default_angled_camera_orientation()` is called (sample 1); to set an angle directly, use `set_camera_orientation` |
 | `**kwargs` | `Any` | — | forwarded to `Scene.__init__` (`random_seed` and so on, see [Scene Basics](../Scenes/01-Scene-Basics.md)) |
@@ -141,7 +141,7 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 | --- | --- | --- | --- |
 | `phi` | `float \| None` | `None` (unchanged) | polar angle (radians): `0` = straight down from the front, `70 * DEGREES` ≈ the classic oblique view; **accepts** any radian value |
 | `theta` | `float \| None` | `None` (unchanged) | azimuth (radians): how far to rotate about the vertical axis, the classic value is `-135 * DEGREES` |
-| `gamma` | `float \| None` | `None` (unchanged) | roll angle (radians): the frame "tilts its head" about the view axis; **not recommended** to make it large, or the text turns upside down |
+| `gamma` | `float \| None` | `None` (unchanged) | roll angle (radians): the frame "tilts its head" about the view axis; **best kept small**, or the text turns upside down |
 | `zoom` | `float \| None` | `None` (unchanged, i.e. `1.0`) | zoom factor: `>1` zooms in, `<1` zooms out; **accepts** commonly `0.5` ~ `3`, too large and only black remains |
 | `focal_distance` | `float \| None` | `None` (unchanged) | focal length (perspective strength), normally leave empty, only tune it together with `zoom` |
 | `frame_center` | `Mobject \| Sequence[float] \| None` | `None` (frame centre) | move the frame centre to some object or coordinate; **accepts** a mobject or `[x, y, z]` |

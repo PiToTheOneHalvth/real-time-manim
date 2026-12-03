@@ -12,7 +12,7 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `camera_class` | `type[Camera]` | `MovingCamera` | camera class. **You can pass**: `MovingCamera` (default), `MultiCamera` (it also has a `frame`, plus one extra zoom camera), any other `Camera` subclass; **not recommended**: `Camera` — it has no `frame`, and the whole pan and zoom stops working |
+| `camera_class` | `type[Camera]` | `MovingCamera` | camera class. **You can pass**: `MovingCamera` (default), `MultiCamera` (it also has a `frame`, plus one extra zoom camera), any other `Camera` subclass; **avoid**: `Camera` — it has no `frame`, and the whole pan and zoom stops working |
 | `**kwargs` | `Any` | — | forwarded to `Scene.__init__`; **only the four keywords below** may be passed (`camera_class` is already taken by the same-named parameter on the line above), anything else raises `TypeError` |
 
 > **Returns**: none (constructs an instance).
