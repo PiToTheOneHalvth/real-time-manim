@@ -1578,7 +1578,11 @@ class PaintMixin:
                 verts = mob.get_vertices()
                 too_many = (verts is not None
                             and len(verts) > NATIVE_MAX_POLYGON_VERTS)
-                flat_poly = self._edges_are_straight(mob.points)
+                # Same open-ring guard the Square/Rectangle dispatch applies:
+                # the leaf fast path used to ship untagged partial cuts to
+                # `_send_polygon`, which closed them into the diagonal again.
+                flat_poly = (self._edges_are_straight(mob.points)
+                             and not self._ring_is_untracked_open(mob))
                 if (too_many or fill_gradient_stops(mob) is not None
                         or not flat_poly):
                     send = lambda: self._send_vmobject(
@@ -1949,6 +1953,42 @@ class PaintMixin:
         if len(d) == 0 or float(d.min()) <= 0.0 or float(d.max()) > float(d.min()) * 1.001:
             return False
         return self._points_hug_circle(pts, c[:2], float(d.min()))
+
+    @staticmethod
+    def _ring_is_untracked_open(mob):
+        """True when the path is open but nothing tags it as such.
+
+        ``pointwise_become_partial`` run OUTSIDE a tracked ShowPartial
+        (``AnimatedBoundary``'s per-frame updater being the motivating case)
+        cuts the anchors so they no longer return to the first point, yet
+        leaves neither ``_vulkan_progress`` nor ``_vulkan_points_partial``
+        behind.  The polygon-family senders close whatever ring they are
+        handed, so such a cut gains a spurious chord from the pen's free end
+        back to the start -- the diagonal that slashed across
+        AnimatedBoundary's framebox.  Only the point path may draw it.
+        A tracked cut (``Create``/``Write``) carries ``_vulkan_progress`` and
+        keeps the polygon path, which rebuilds the cut prefix open itself.
+        """
+        try:
+            p = mob.points
+            if len(p) < 2:
+                return False
+            # A multi-subpath array (`Polygram` vertex groups joined by
+            # `jump_to`) opens structurally, and Square itself IS-A Polygram
+            # in manim -- class checks cannot separate the two cases.  The
+            # sender closes EACH group, which is the wanted shape (manim's
+            # own fill closes every subpath).  Only a single-path cut -- one
+            # continuous stroke severed so its last point no longer meets
+            # its first -- is the chord bug.
+            for i in range(0, len(p) - 4, 4):
+                if (abs(p[i + 3][0] - p[i + 4][0]) > 1e-4
+                        or abs(p[i + 3][1] - p[i + 4][1]) > 1e-4):
+                    return False
+            return (getattr(mob, "_vulkan_progress", None) is None
+                    and not (abs(p[0][0] - p[-1][0]) < 1e-4
+                             and abs(p[0][1] - p[-1][1]) < 1e-4))
+        except Exception:
+            return False
 
     @staticmethod
     def _edges_are_straight(pts):
@@ -2598,20 +2638,9 @@ class PaintMixin:
                 # not use the quad senders: `_send_polygon` closes the vertex
                 # ring and `_send_square` rebuilds a full quad from
                 # `side_length`, so both draw a spurious chord back to the
-                # start.  manim's `pointwise_become_partial` run OUTSIDE a
-                # ShowPartial -- `AnimatedBoundary`'s per-frame updater -- cuts
-                # the anchors so they no longer return to the first, and the
-                # closing chord is the diagonal that slashed across it.  A
-                # tracked Create/Write cut carries `_vulkan_progress` and keeps
-                # the polygon path (which rebuilds the cut prefix OPEN via
-                # `_vulkan_points_partial`); only an untracked open path is
-                # rerouted to the point path, which strokes the points that are
-                # actually there.
-                _p = mob.points
-                if (len(_p) >= 2
-                        and getattr(mob, '_vulkan_progress', None) is None
-                        and not (abs(_p[0][0] - _p[-1][0]) < 1e-4
-                                 and abs(_p[0][1] - _p[-1][1]) < 1e-4)):
+                # start (see `_ring_is_untracked_open`).  Tracked cuts keep
+                # the polygon path, which rebuilds the cut prefix open.
+                if self._ring_is_untracked_open(mob):
                     _quad_flat = False
         if isinstance(mob, (Square, Rectangle)) and not is_text and _quad_flat:
             drawn = False
@@ -2876,7 +2905,8 @@ class PaintMixin:
             # above already uses: straight edges only.
             _flat_poly = True
             try:
-                _flat_poly = self._edges_are_straight(mob.points)
+                _flat_poly = (self._edges_are_straight(mob.points)
+                              and not self._ring_is_untracked_open(mob))
             except Exception:
                 _flat_poly = True
             if _too_many or fill_gradient_stops(mob) is not None or not _flat_poly:
