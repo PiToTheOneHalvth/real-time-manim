@@ -350,6 +350,17 @@ class RecordingMixin:
                 self.dll.Vulkan_Shutdown()
             finally:
                 self._closed = True
+            # The published camera dies with its window.  `sync` republishes
+            # it per frame, but a pure-Python probe that runs after the scene
+            # is done (or another window's first frame) would otherwise still
+            # project through a closed window's viewport -- a rotated or
+            # zoomed frame silently transposing screen mapping for everything
+            # that funnels through `manim_to_screen`.
+            try:
+                from real_time_manim.camera_state import set_viewport
+                set_viewport(None)
+            except Exception:              # pragma: no cover - bookkeeping
+                pass
         if failure is not None:
             raise failure
 
