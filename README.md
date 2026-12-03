@@ -102,8 +102,11 @@ the package ships no demo films inside `real_time_manim/`.
 ## Highlights
 
 - **Real-time window** — 1920×1080 @ 60 fps, no export step between code and picture.
-- **Fast recording** — around **1.9–2.8×** faster than ManimCE Cairo. Static roots are baked into
-  one texture per play, and a `Wait` is encoded without redrawing the scene.
+- **Fast recording** — around **1.9–2.8×** faster than ManimCE Cairo on mixed scenes. Static
+  roots are baked into one texture per play, and a `Wait` is encoded without redrawing the scene.
+  The ratio is machine- and workload-specific: GPU-bound scenes (images, meshes) gain far more,
+  while text-only scenes can be slower than Cairo on a fast CPU — see the
+  [performance page](https://github.com/Team-Axioviva/real-time-manim/wiki/09-Performance).
 - **Parallel frames** — `jobs="auto"` splits a long scene across workers; `prepare()` /
   `shared_prepare()` keep expensive setup from being repeated in each worker.
 - **Frame-accurate seeking** — any frame of a prepared scene in O(1), via `FrameServer` /

@@ -90,8 +90,10 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ## 亮点
 
 - **实时窗口** —— 1920×1080 @ 60 fps，代码和画面之间没有导出步骤。
-- **高速录制** —— 比 ManimCE Cairo 快约 **1.9–2.8×**。每次 play 的静态根节点会烘焙成一张
-  纹理，`Wait` 不需要重绘场景。
+- **高速录制** —— 混合场景下比 ManimCE Cairo 快约 **1.9–2.8×**。每次 play 的静态根节点会
+  烘焙成一张纹理，`Wait` 不需要重绘场景。这个倍率与机器和负载强相关：GPU 密集的场景
+  （图片、mesh）收益大得多，纯文字场景在 CPU 很快的机器上可能反而更慢——见
+  [性能页](https://github.com/Team-Axioviva/real-time-manim/wiki/ZH-09-Performance)。
 - **并行帧** —— `jobs="auto"` 把长场景拆分到多个 worker；`prepare()` /
   `shared_prepare()` 避免每个 worker 重复做昂贵准备。
 - **帧精确跳转** —— 已准备场景的任意一帧都是 O(1)，由 `FrameServer` / `FramePreview` 提供。

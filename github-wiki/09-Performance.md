@@ -2,7 +2,7 @@
 
 # 09 Performance by Scene Type
 
-RTM is not uniformly N× faster. A scene made of 9,800 surface faces and a scene made of 10 labels stress different parts of the stack, and the gap against ManimCE depends on which part dominates. This page measures one representative workload per scene type on the same machine.
+RTM is not uniformly N× faster. A scene made of 9,800 surface faces and a scene made of 10 labels stress different parts of the stack, and the gap against ManimCE depends on which part dominates. This page measures one representative workload per scene type on two machines — a Windows/Arc laptop (the reference table) and a fanless Apple M4 Air (below).
 
 ## RTM vs. ManimCE
 
@@ -23,8 +23,35 @@ The first six rows are complete 240-frame records (median of 3 runs). The last t
 
 - **Images are the biggest win among 2D workloads.** A texture uploads once and the GPU scales it; ManimCE's Cairo path redraws and rescales the image on the CPU every frame while it grows. The alpha scrim is free after its first upload, so adding a second full-screen layer costs almost nothing.
 - **Dense 3D depends on the route, not the engine.** RTM's painter path is only ~1.4× faster than CE on 9,800 faces, because both are filling polygons on the CPU. The step change is `MeshBatch` / `MeshMobject`, which hands the same geometry to the GPU depth buffer — that is the ~1,800× row. Use the mesh route for anything with thousands of faces.
-- **Vector, static and text scenes are CPU-bound on both sides**, so the gap is 1.2–1.5×. The static layer makes RTM's own redraw nearly free, but cairo is already fast when nothing moves; text frames are dominated by rasterisation on both engines, and the text cache helps construction, not per-frame rasterisation.
-- **A single number for "RTM is faster" is misleading.** The README's 1.9–2.8× is a range for mixed 15-second scenes; the workloads here are uniform, so simple 2D rows land at 1.2–1.5×, while the image and mesh rows sit far above.
+- **Vector work scales with the GPU; text and static scenes are encode-bound.** On the reference laptop the light rows land at 1.2–1.5×, but that is a property of the machine, not of RTM: on the M4 Air the same harness measures 1.33× (vector) and 1.47× (dense) but **0.77× (text) and 0.58× (static)**. A light scene is dominated by the recorder, not the renderer — RTM reads back and encodes every 1080p frame, while Cairo draws into the buffer PyAV encodes, so a fast CPU can beat the GPU path when there is almost nothing to draw.
+- **A single number for "RTM is faster" is misleading.** The README's 1.9–2.8× is a range for mixed 15-second scenes. Per-row numbers are machine-specific (the M4 mix below still averages ~2×, but its light rows invert), so quote the row and the machine, not one multiplier.
+
+## A second machine: macOS M4
+
+The same harness (`scripts/bench/`), the same workloads, measured 2026-12-03 on a MacBook Air M4
+(10-core CPU, 10-core GPU, 16 GB, fanless, battery), macOS 27.3, MoltenVK 1.4.2, Python 3.12:
+
+| Row | RTM | ManimCE 0.21 | CE ÷ RTM |
+| --- | ---: | ---: | ---: |
+| Vector | 12 ms/f | 16 ms/f | **1.33×** |
+| Dense vector | 47 ms/f | 69 ms/f | **1.47×** |
+| Text | 13 ms/f | 10 ms/f | **0.77×** |
+| Static backdrop | 12 ms/f | 7 ms/f | **0.58×** |
+| Image | 10 ms/f | 90 ms/f | **9.0×** |
+| Image + scrim | 10 ms/f | 165 ms/f | **16.5×** |
+| Surface — painter | 1,293 ms/f | 1,885 ms/f | **1.46×** |
+| Surface — mesh | 10.2 ms/f | — | — |
+
+What travels and what does not:
+
+- **The order of magnitude travels for GPU-bound rows.** Images stay at 9–16×, the painter at
+  ~1.5×, dense vector at ~1.5×.
+- **The sign does not travel for light rows.** Text and static backdrop are 23 % and 42 % *slower*
+  than CE on this Mac. Both are dominated by the fixed cost of reading back and encoding a 1080p
+  frame; the M4 encodes H.264 fast enough that Cairo's CPU drawing — which needs no readback at
+  all — wins.
+- **Absolute numbers travel even less.** RTM was faster on every row than on the reference laptop
+  (vector 27 → 12 ms/f), but CE gained more on the light rows (static 20 → 7 ms/f).
 
 ## Before / after the optimisation
 
@@ -43,7 +70,8 @@ The first two rows are per-frame costs and scale with clip length. `Text` and th
 
 ## Method
 
-- **Machine**: Intel Core Ultra 7 356H (16C), Intel Arc integrated GPU, 31.4 GB RAM, Windows 11 26200, Python 3.12.4.
+- **Machine**: Intel Core Ultra 7 356H (16C), Intel Arc integrated GPU, 31.4 GB RAM, Windows 11 26200, Python 3.12.4. The macOS M4 numbers above come from the same harness on a different machine, not from this one.
+- **Harness**: `scripts/bench/` in the repository — the scene-type, image and surface cases behind every row, so the table can be re-run on another machine.
 - **Versions**: `real-time-manim` 2.0.12, ManimCE 0.21.0 (Cairo), same source tree.
 - **Workloads**: 1920×1080 @ 60 fps, 240 frames (4.0 s), single process; ManimCE caching is disabled (`disable_caching`), RTM runs with its normal in-process caches. Each side runs the same shapes, fonts, colours and updaters; only the renderer differs.
 - **Recording**: RTM uses `fast_record_scene` (hidden window, per-frame readback → ffmpeg); ManimCE uses `Scene.render` (Cairo → PyAV). Both encode H.264 at the same resolution and frame rate.
