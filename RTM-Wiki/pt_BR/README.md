@@ -53,13 +53,13 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 - Executar um script precisa de `PYTHONPATH` apontando para a raiz do repositório real-time-manim (ou execute de dentro desse repositório);
 - O `<video>` de cada página fica em `../en_US/<chapter>/assets/RTM output`, nomeado `<page>-<sample>.mp4`.
 
-## Caches (três camadas, limpos de forma diferente)
+## Caches (três camadas, cada uma com sua limpeza)
 
 | cache | onde | o que ele salva | como limpar |
 | --- | --- | --- | --- |
 | Fórmulas LaTeX / Typst | `media/Tex` (+ `tex_cache/`) | recompilar matemática | `clear_tex_cache()` (`dry_run=True` para visualizar) |
 | texto → SVG (Pango) | `media/texts/<hash>.svg` | reexecutar o layout do Pango, ~2 ms por string | `clear_media()` |
-| SVG analisado → mobjects | memória do processo (`SVG_HASH_TO_MOB_MAP`) | análise de `svgelements` + um VMobject por glifo, 4–20 ms por string | saída do processo; `Text(use_svg_cache=False)` opta por não usar por objeto |
+| SVG analisado → mobjects | memória do processo (`SVG_HASH_TO_MOB_MAP`) | análise de `svgelements` + um VMobject por glifo, 4–20 ms por string | encerramento do processo; `Text(use_svg_cache=False)` desativa por objeto |
 
 ```python
 from real_time_manim import (
