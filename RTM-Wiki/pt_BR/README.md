@@ -34,8 +34,8 @@ Dentro de um capítulo:
 
 1. Comece com o `README.md` do capítulo e depois clique nas páginas de que precisar;
 2. Cada página tem um formato fixo: **uma seção por função (ou grupo de parâmetros)**, contendo uma assinatura, uma tabela de parâmetros, código de exemplo completo, um vídeo de exemplo e notas opcionais;
-3. Nas tabelas de parâmetros: `accepted` = valores utilizáveis; `not recommended` = utilizável, mas evite; `not wired / unwired` = o RTM não o lerá (a descrição dá a alternativa);
-4. O vídeo apenas demonstra o efeito do parâmetro — a tabela de parâmetros e o texto "O que este código faz" são a autoridade.
+3. Nas tabelas de parâmetros: **pode preencher** = valores utilizáveis; **não preencher** = a chave tem efeito real, deixe-a em paz; **não conectado/a** = o RTM não lê essa chave (a descrição dá a alternativa);
+4. O vídeo apenas demonstra o efeito do parâmetro — a tabela de parâmetros e o texto "O que este código faz" são a referência.
 
 ## Como produzir os exemplos
 

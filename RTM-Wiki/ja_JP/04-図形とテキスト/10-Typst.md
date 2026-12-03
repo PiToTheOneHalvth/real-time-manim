@@ -4,7 +4,7 @@ RTM には **Typst** のレンダリングパスが組み込まれています�
 
 > **RTM限定**: `Typst` / `TypstMath` は RTM の組版クラスです。ManimCE 0.21 には `TypstMath` が**ありません**。したがって、このセクションの3つのサンプルはすべて **RTM のみのレンダリング**です (ManimCE 版は存在しません)。
 >
-> **初回レンダリングはコンパイラを待ちます**: コールドキャッシュの場合、Typst (またはフォールバックの LaTeX) のコンパイルには数百ミリ秒から1〜2秒かかります。可視ウィンドウがある場合、RTM は小さな「式をコンパイル中」という通知をポップアップ表示します ([Quickstart](../00-はじめに/02-クイックスタート.md) 参照)。ハングではありません。
+> **初回レンダリングはコンパイラを待ちます**: コールドキャッシュの場合、Typst (またはフォールバックの LaTeX) のコンパイルには数百ミリ秒から1〜2秒かかります。可視ウィンドウがある場合、RTM は小さな「式をコンパイル中」という通知をポップアップ表示します ([クイックスタート](../00-はじめに/02-クイックスタート.md) 参照)。ハングではありません。
 
 ## 引数
 
@@ -158,7 +158,7 @@ MathTex(r"\frac{a}{b} + \sqrt{x}")   # RTM 内部で Typst 組版に変換され
 | 項目 | 説明 |
 | --- | --- |
 | `MathTex` | LaTeX と同様に記述します (`\frac`, `\sqrt` など)。RTM は内部で **Typst に変換** するため、ローカルに LaTeX をインストールする必要はありません。 |
-| Part interface | `MathTex` のパーツの色付け / 取得 (`set_color_by_tex`, `get_part_by_tex` など) は通常どおり動作します。[Part methods](09b-MathTex-の部分メソッド-リスト-タイトル.md) を参照してください。 |
+| Part interface | `MathTex` のパーツの色付け / 取得 (`set_color_by_tex`, `get_part_by_tex` など) は通常どおり動作します。[MathTex の部分メソッド](09b-MathTex-の部分メソッド-リスト-タイトル.md) を参照してください。 |
 | `TypstMath` counterpart | 同じ式を Typst 構文で記述したもの (`a/b + sqrt(x)`)。形と位置も同じです。 |
 
 #### サンプル: 同じ式での `MathTex` / `TypstMath` の並置 / パーツの色付け
@@ -207,4 +207,4 @@ class AutoRouteDemo(Scene):
 
 ---
 
-関連: [LaTeX](09-LaTeX.md) · [Text](08-テキスト.md) · [Part methods](09b-MathTex-の部分メソッド-リスト-タイトル.md)
+関連: [LaTeX](09-LaTeX.md) · [テキスト](08-テキスト.md) · [MathTex の部分メソッド、リスト、タイトル](09b-MathTex-の部分メソッド-リスト-タイトル.md)

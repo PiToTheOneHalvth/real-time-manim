@@ -1,6 +1,6 @@
 # Methoden von Table
 
-Die vier Instanzmethoden von [Tables](14-Tabellen.md): das Hinzufügen eines Hervorhebungsblocks zu einer Zelle, das Herausnehmen einer Zelle, das Abrufen eines „bereits hervorgehobenen“ Hintergrundblocks und die eigene arrangierte Eingangsanimation der Tabelle. Ein Beispiel pro Methode.
+Die vier Instanzmethoden von [Tabellen](14-Tabellen.md): das Hinzufügen eines Hervorhebungsblocks zu einer Zelle, das Herausnehmen einer Zelle, das Abrufen eines „bereits hervorgehobenen“ Hintergrundblocks und die eigene arrangierte Eingangsanimation der Tabelle. Ein Beispiel pro Methode.
 
 > **Die Position `pos` ist `(row, column)`, 1-basiert**: `(1, 1)` ist die obere linke Zelle – anders als bei der Python-Indizierung (die bei 0 beginnt) verwenden alle vier Methoden dasselbe Koordinatensystem.
 
@@ -270,4 +270,4 @@ Was dieser Code tut: Die erste Tabelle ist einfach `win.play(t1.create())` und z
 
 ---
 
-Siehe auch: [Tables](14-Tabellen.md) · [Matrices](13-Matrizen.md) · [Text](08-Text.md)
+Siehe auch: [Tabellen](14-Tabellen.md) · [Matrizen](13-Matrizen.md) · [Text](08-Text.md)

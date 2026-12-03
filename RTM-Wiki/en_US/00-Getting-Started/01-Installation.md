@@ -1,6 +1,6 @@
 # Installation
 
-This page walks you through installing every dependency of real-time-manim. real-time-manim supports **Windows 10/11** and **macOS** (there is no Linux build) and requires Python 3.11 or later.
+This page walks you through installing every dependency of real-time-manim. RTM runs on **Windows 10/11**, **macOS** and **Linux**; no Linux wheel is published yet, so on Linux you build the native library yourself (see below). Python 3.11 or later is required.
 
 Once everything here is installed, read [Quickstart](02-Quickstart.md) to render your first animation.
 

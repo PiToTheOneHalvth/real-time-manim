@@ -1,8 +1,8 @@
 # 02-Mobject
 
-> विशेषता सूची · 16 पृष्ठ
+> फ़ीचर सूचकांक · 16 पृष्ठ।
 
-| पृष्ठ | विशेषताएँ |
+| पृष्ठ | फ़ीचर |
 | --- | --- |
 | [01-निर्माण-और-कंटेनर](01-निर्माण-कंटेनर-और-add-remove.md) | Mobject · Group · add / remove / add_to_back / insert · इंडेक्सिंग, स्लाइसिंग और इटरेशन |
 | [01b-निर्माण-और-कंटेनर-उन्नत](01b-निर्माण-कंटेनर-और-जोड़ें-हटाएँ-उन्नत.md) | get_family / family_members_with_points / split · has_points / has_no_points / get_num_points · set · set_default · reset_points / generate_points / init_colors |

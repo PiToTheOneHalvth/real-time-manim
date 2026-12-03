@@ -1,8 +1,8 @@
 # 00-Начало-работы
 
-> Указатель возможностей · 6 страниц.
+> Индекс функций · 6 страниц.
 
-| Страница | Возможности |
+| Страница | Функции |
 | --- | --- |
 | [01-Установка](01-Установка.md) | Python 3.11+ · pip install real-time-manim · Vulkan / MoltenVK · ffmpeg · typst · LaTeX |
 | [02-Быстрый-старт](02-Быстрый-старт.md) | Первая сцена · MLWindow · win.scene · win.play · fast_record_scene · Transform |

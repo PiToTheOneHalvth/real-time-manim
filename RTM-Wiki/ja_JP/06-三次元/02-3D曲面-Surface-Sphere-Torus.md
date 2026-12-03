@@ -365,4 +365,4 @@ $env:RTM_AUTO_DEPTH = "1"
 
 ---
 
-関連：[Basic 3D Objects (1)](01-基本3Dオブジェクト-1-面の基底クラスとCube.md) · [Polyhedra](03-多面体-Polyhedron-ファミリーと凸包.md)
+関連: [基本3Dオブジェクト（1）：面の基底クラスとCube](01-基本3Dオブジェクト-1-面の基底クラスとCube.md) · [多面体: Polyhedron ファミリーと凸包](03-多面体-Polyhedron-ファミリーと凸包.md)

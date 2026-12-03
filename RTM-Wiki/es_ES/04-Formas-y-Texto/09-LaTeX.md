@@ -4,7 +4,7 @@ Esta sección cubre las tres clases de composición tipográfica `Tex` / `MathTe
 
 > **Tanto RTM como ManimCE pasan por LaTeX**: `Tex` / `MathTex` necesitan una distribución de LaTeX utilizable en la máquina; si no desea instalar LaTeX, use [Typst](10-Typst.md) (`Typst` / `TypstMath`, o simplemente escriba `MathTex` y deje que RTM lo dirija automáticamente).
 >
-> **El primer renderizado espera al compilador**: con una caché fría, una compilación de LaTeX puede tardar de 1 a 2 segundos; con una ventana visible, RTM muestra un pequeño aviso de «compilando fórmula» (véase [Quickstart](../00-Introducción/02-Inicio-rápido.md)); no se trata de un bloqueo.
+> **El primer renderizado espera al compilador**: con una caché fría, una compilación de LaTeX puede tardar de 1 a 2 segundos; con una ventana visible, RTM muestra un pequeño aviso de «compilando fórmula» (véase [Inicio rápido](../00-Introducción/02-Inicio-rápido.md)); no se trata de un bloqueo.
 
 ## Parámetros
 

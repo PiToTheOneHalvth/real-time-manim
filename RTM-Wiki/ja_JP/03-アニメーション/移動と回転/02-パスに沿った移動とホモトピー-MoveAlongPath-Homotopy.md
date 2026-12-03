@@ -2,7 +2,7 @@
 
 マニュアルの「7.2 Move along a path」と「7.3 Homotopy (pointwise function driven)」の2つの主要クラスです。一方はオブジェクトをベクトルパスに沿って比例的に進め、もう一方は形状全体を `(x, y, z, t) -> (x', y', z')` によって点ごとに再写像します。
 
-どちらのクラスもレンダリング可能であることが確認されており（RTMネイティブ実装を通ります）、2つのサンプルにはそれぞれ独自のクリップがあります。同じセクションの他の3つのクラスは[More Homotopy Classes](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md)にあります。
+どちらのクラスもレンダリング可能であることが確認されており（RTMネイティブ実装を通ります）、2つのサンプルにはそれぞれ独自のクリップがあります。同じセクションの他の3つのクラスは[残りのホモトピークラス](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md)にあります。
 
 ## 引数
 
@@ -20,7 +20,7 @@ MoveAlongPath(mobject, path, suspend_mobject_updating=False, **kwargs)
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | 移動されるオブジェクト |
 | `path` | `VMobject` | — | パス。**受け付ける**のはベクトルオブジェクトのみです: `Line`、`Arc`、`Circle`、カスタム `VMobject`… |
-| `suspend_mobject_updating` | `bool` | `False` | アップデーターを停止するかどうか（パスにアップデーターが必要な場合は `False` のままにしてください。アップデーターがないパスでは `True`/`False` は同じに見えます） |
+| `suspend_mobject_updating` | `bool` | `False` | アップデータを停止するかどうか（パスにアップデータが必要な場合は `False` のままにしてください。アップデータがないパスでは `True`/`False` は同じに見えます） |
 | `**kwargs` | `Any` | — | `Animation` 共通の引数（`run_time`、`rate_func`、`lag_ratio`…） |
 
 > **戻り値**: `Animation`（`play` に渡して再生します）。
@@ -118,8 +118,8 @@ class HomotopyDemo(Scene):
 
 <video src="../../../en_US/03-Animations/Movement-and-Rotation/assets/RTM output/02-Along-Path-and-Homotopy-homotopy.mp4" controls width="560"></video>
 
-> 注意: `Homotopy` は各フレームを**開始状態のコピー**から再計算するため、終了時に「中間状態で止まる」ことは期待しないでください。スムーズ化されたバージョン（毎フレーム `make_smooth()` を呼ぶ）については、[More Homotopy Classes](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) の `SmoothedVectorizedHomotopy` を参照してください。
+> 注意: `Homotopy` は各フレームを**開始状態のコピー**から再計算するため、終了時に「中間状態で止まる」ことは期待しないでください。スムーズ化されたバージョン（毎フレーム `make_smooth()` を呼ぶ）については、[残りのホモトピークラス](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) の `SmoothedVectorizedHomotopy` を参照してください。
 
 ---
 
-関連: [Rotation animations](01-回転アニメーション-Rotate-と-Rotating.md) · [More Homotopy Classes](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) · [Updater Animations](../Updaterアニメーション/01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md)
+関連: [回転アニメーション: Rotate と Rotating](01-回転アニメーション-Rotate-と-Rotating.md) · [残りのホモトピークラス: Smoothed / Complex / PhaseFlow](02b-残りのホモトピークラス-Smoothed-Complex-PhaseFlow.md) · [アップデータアニメーションとアップデータツール：UpdateFromFunc とその仲間たち](../Updaterアニメーション/01-アップデータアニメーションとアップデータツール-UpdateFromFunc-とその仲間たち.md)

@@ -213,4 +213,4 @@ class SpiralInDemo(Scene):
 
 ---
 
-関連: [Create and the drawing family](01-Createと描画ファミリー-Create-Write-DrawBorderThenFill-ShowPartial.md) · [Reverse Removal](02-逆方向の除去-Uncreate-Unwrite-Add.md) · [Lifecycle and Common Parameters](../共通/01-アニメーションのライフサイクルと共通コンストラクタ引数.md)
+関連: [Createと描画ファミリー: Create / Write / DrawBorderThenFill / ShowPartial](01-Createと描画ファミリー-Create-Write-DrawBorderThenFill-ShowPartial.md) · [逆方向の除去: Uncreate / Unwrite / Add](02-逆方向の除去-Uncreate-Unwrite-Add.md) · [アニメーションのライフサイクルと共通コンストラクタ引数](../共通/01-アニメーションのライフサイクルと共通コンストラクタ引数.md)

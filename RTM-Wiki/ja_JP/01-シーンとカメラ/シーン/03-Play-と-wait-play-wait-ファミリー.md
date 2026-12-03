@@ -57,7 +57,7 @@ class PlayDemo(Scene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-play.mp4" controls width="560"></video>
 
-> 注意：`run_time` / `rate_func` はこの play の共通パラメータであり、**各**アニメーション自身の設定を上書きします。2つのアニメーションに異なる時間を与えるには、2つの `win.play` 呼び出しに分割してください。利用可能な `rate_func` 曲線については [レート関数](../../08-ユーティリティ/02-レート関数.md) を参照してください。
+> 注意: `run_time` / `rate_func` はこの play の共通パラメータであり、**各**アニメーション自身の設定を上書きします。2つのアニメーションに異なる時間を与えるには、2つの `win.play` 呼び出しに分割してください。利用可能な `rate_func` 曲線については [レート関数](../../08-ユーティリティ/02-レート関数.md) を参照してください。
 
 ### 待機: `Wait` / `Scene.wait` / `Scene.pause` / `Scene.wait_until`
 
@@ -75,8 +75,8 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `duration` / `run_time` | `float` | `DEFAULT_WAIT_TIME` (=1.0) | 待機時間（秒）。0より大きい必要があり、0や負の値を書くと manim と同様に直接 `ValueError` が発生します（`validate_run_time` 参照）。`win.play(Wait(0.5))`（RTM の `Wait`）を推奨。`self.wait(0.5)` も同等です |
-| `stop_condition` | `Callable[[], bool] \| None` | `None` | 毎フレーム評価されます：条件関数は各フレームの描画後に1回呼び出され、真なら待機が早期終了します（manim と同じチェックタイミング）。注意：順方向再生（`play` / `wait`）中のみ有効で、ランダムアクセスフレーム抽出（`FrameServer`）では全時間レンダリングされます。条件関数が例外を発生させた場合、再生全体をクラッシュさせずに待機が正常終了します。`frozen_frame=True` とは排他であり、両方を渡すと `ValueError` が発生します（manim と同じエラー） |
-| `frozen_frame` | `bool \| None` | `None` | 待機中の画面が「フリーズ」か「ステップ実行」かを制御します：`True` = 待機中はアップデータが一切駆動されず画面がフリーズ（`self.pause` はまさにこれ）；`False` = シーン内のアップデータがフレームごとに駆動され続ける；`None`（デフォルト）は自動判定 — アップデータ、シーンレベルの更新関数、`stop_condition` がない場合はフリーズ、それ以外はステップ実行。manim と同じルール |
+| `stop_condition` | `Callable[[], bool] \| None` | `None` | 毎フレーム評価されます：条件関数は各フレームの描画後に1回呼び出され、真なら待機が早期終了します（manim と同じチェックタイミング）。注意: 順方向再生（`play` / `wait`）中のみ有効で、ランダムアクセスフレーム抽出（`FrameServer`）では全時間レンダリングされます。条件関数が例外を発生させた場合、再生全体をクラッシュさせずに待機が正常終了します。`frozen_frame=True` とは排他であり、両方を渡すと `ValueError` が発生します（manim と同じエラー） |
+| `frozen_frame` | `bool \| None` | `None` | 待機中の画面が「フリーズ」か「ステップ実行」かを制御します：`True` = 待機中はアップデータが一切駆動されず画面がフリーズ（`self.pause` はまさにこれ）。`False` = シーン内のアップデータがフレームごとに駆動され続ける。`None`（デフォルト）は自動判定 — アップデータ、シーンレベルの更新関数、`stop_condition` がない場合はフリーズ、それ以外はステップ実行。manim と同じルール |
 | `max_time` | `float` | `60` | `wait_until` のみ：待機時間の上限。`stop_condition` が早期に真になれば、この値より短く停止します |
 
 #### サンプル: 4つの待機方法
@@ -140,7 +140,7 @@ class WaitUntil(WaitDemo):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-wait.mp4" controls width="560"></video>
 
-> 注意：3つの落とし穴。
+> 注意: 3つの落とし穴。
 >
 > - ① `self.wait` / `self.pause` / `self.wait_until` はすべて内部で `self.play` を呼び出します。`self.play = win.play` を忘れると、それらは manim 自身のレンダリング経路を使用し、RTM ウィンドウに画面が表示されません。
 > - ② 待機ファミリーのうち `win.play(Wait(...))` だけが RTM の `Wait` を使用します。`self.wait` やその仲間は manim の `Wait` を使用し、それが空の `Mobject` を抱えて毎回 `scene.mobjects` に空オブジェクトを1つ追加します（画面には影響しませんが、`len(self.mobjects)` のカウントが増えます）。
@@ -201,7 +201,7 @@ class UpdaterDemo(Scene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 
-> 注意：mobject レベルアップデータの関数シグネチャは自由です：`func()`、`func(m)`、`func(m, dt)` すべて動作します（引数の数でディスパッチされます）。`VGroup` にネストされた子も1つずつ駆動されます。
+> 注意: mobject レベルアップデータの関数シグネチャは自由です：`func()`、`func(m)`、`func(m, dt)` すべて動作します（引数の数でディスパッチされます）。`VGroup` にネストされた子も1つずつ駆動されます。
 >
 > シーンレベルアップデータは常に1つの `dt` 引数を取り、アップデータ内で他のオブジェクトを変更しても問題ありません。
 

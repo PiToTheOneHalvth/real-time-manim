@@ -4,7 +4,7 @@
 
 ## g[k] — Indizieren eines Knotens/einer Kante
 
-### GenericGraph.__getitem__ (RTM generic vector fallback rendering)
+### GenericGraph.__getitem__ (RTM generisches Vektor-Fallback-Rendering)
 
 ```python
 GenericGraph.__getitem__(k: Hashable | tuple[Hashable, Hashable]) -> Mobject

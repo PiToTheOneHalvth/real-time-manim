@@ -29,7 +29,7 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `frame_rate` | `float \| None` | `None` → `config` से लेता है | फ़्रेम दर; **बदलना अनुशंसित नहीं**: RTM 60fps पर स्थिर है |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | बैकग्राउंड रंग; कोई भी रंग स्वीकार्य है, लेकिन कंस्ट्रक्टर पैरामीटर काम नहीं कर पाता (नीचे देखें), इसलिए प्रॉपर्टी अधिक सीधी है (उदाहरण 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | बैकग्राउंड अपारदर्शिता 0–1; पढ़ा और लिखा जा सकता है, पर आउटपुट नहीं बदलता (उदाहरण 1) |
-| `**kwargs` | `Any` | — | अतिरिक्त कीवर्ड पैरामीटर (हस्ताक्षर में सूचीबद्ध) |
+| `**kwargs` | `Any` | — | अतिरिक्त कीवर्ड पैरामीटर (सिग्नेचर में सूचीबद्ध) |
 
 **लौटाता है**: कुछ नहीं (एक इंस्टेंस बनाता है)। जो भी पैरामीटर `None` है, वह स्वतः `config` से उसी नाम का मान ले लेता है।
 

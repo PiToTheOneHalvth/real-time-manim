@@ -270,4 +270,4 @@ class CreateDemo(Scene):
 
 ---
 
-관련: [Tables](14-테이블.md) · [Matrices](13-행렬.md) · [Text](08-Text.md)
+관련: [테이블](14-테이블.md) · [행렬](13-행렬.md) · [Text](08-Text.md)

@@ -243,4 +243,4 @@ class Page_02_Circumscribe_and_Focus(Scene):
 > - `Circumscribe`의 `.mobject`는 `None`이며 **둘러싸일 텍스트를 포함하지 않으므로**, 예제에서는 `self.add(lbl, ...)`로 레이블을 수동으로 씬에 추가합니다; 2026-10-16 "그룹화된 하위 애니메이션 프레젠테이션" (여기서 `_ensure_animated_present`가 `animations`의 mobject 한 계층을 순회합니다) 이후 내부 프레임 `_frame`도 자동으로 씬에 가져와지므로 `self.add(cs1._frame)`은 **멱등 폴백**이 되었습니다 — 추가하든 안 하든 모양은 같으며, `clean_up_from_scene`은 완료 시 `_frame`을 정리합니다.
 > - `FocusOn`은 완료 시 자신을 제거합니다 (`remover=True`), 따라서 `FadeOut`할 필요가 없습니다.
 
-관련: [Indicate and Flash](01-Indicate와-Flash-Indicate-Flash-Blink.md), [Sweeps and Waves](01b-Sweeps-and-Waves-ShowPassingFlash-ApplyWave.md), [The Grow Family](../성장/01-Grow-Grow-계열-한-점-중심-모서리에서.md)
+관련: [Indicate와 Flash (Indicate, Flash, Blink)](01-Indicate와-Flash-Indicate-Flash-Blink.md), [Sweeps and Waves](01b-Sweeps-and-Waves-ShowPassingFlash-ApplyWave.md), [Grow: Grow 계열 (한 점 / 중심 / 모서리에서)](../성장/01-Grow-Grow-계열-한-점-중심-모서리에서.md)

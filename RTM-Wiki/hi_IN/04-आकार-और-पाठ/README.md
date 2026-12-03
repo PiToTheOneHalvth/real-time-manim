@@ -1,8 +1,8 @@
 # 04-आकार-और-पाठ
 
-> विशेषता सूचकांक · 23 पेज।
+> फ़ीचर सूचकांक · 23 पृष्ठ।
 
-| पेज | विशेषताएँ |
+| पृष्ठ | फ़ीचर |
 | --- | --- |
 | [01-आधारभूत-आकृतियाँ-1-चाप-वृत्त-और-बिंदु](01-आधारभूत-आकृतियाँ-1-चाप-वृत्त-और-बिंदु.md) | Arc · ArcBetweenPoints · TangentialArc · CurvedArrow · CurvedDoubleArrow · Circle · Dot |
 | [01b-मूल-आकार-2-एनोटेशन-डॉट्स-वलयाकार-सेक्टर-और-मुक्त-वक्र](01b-मूल-आकार-2-एनोटेशन-डॉट्स-वलयाकार-सेक्टर-और-मुक्त-वक्र.md) | AnnotationDot · LabeledDot · Ellipse · AnnularSector / Sector / Annulus · CubicBezier / ArcPolygon / ArcPolygonFromArcs |

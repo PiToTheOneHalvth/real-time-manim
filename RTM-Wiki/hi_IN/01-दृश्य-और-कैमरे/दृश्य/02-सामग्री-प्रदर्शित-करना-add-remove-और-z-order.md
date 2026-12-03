@@ -242,4 +242,4 @@ class ReplaceDemo(Scene):
 
 ---
 
-इन्हें भी देखें: [Scene basics](01-दृश्य-की-मूल-बातें.md) · [Play and wait](03-play-और-wait-play-wait-परिवार.md) · [Quickstart](../../00-शुरुआत/02-क्विकस्टार्ट.md) · [animate syntax](../../02-Mobject/07-animate-सिंटैक्स.md)
+इन्हें भी देखें: [दृश्य की मूल बातें](01-दृश्य-की-मूल-बातें.md) · [Play and wait](03-play-और-wait-play-wait-परिवार.md) · [क्विकस्टार्ट](../../00-शुरुआत/02-क्विकस्टार्ट.md) · [animate syntax](../../02-Mobject/07-animate-सिंटैक्स.md)

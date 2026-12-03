@@ -159,7 +159,7 @@ def get_y_axis_label(self, label, edge=UR, direction=UP * 0.5 + RIGHT, buff=0.1,
 | --- | --- | --- | --- |
 | `x_label` / `y_label` / `label` | `float \| str \| Mobject` | `"x"` / `"y"` | `str`/`float` `MathTex` से रेंडर होते हैं; आप सीधे `Tex`/`Text` भी भेज सकते हैं |
 | `edge` | `Vector3D` | `UR` | वह अक्ष-किनारा जिससे लेबल चिपका रहता है |
-| `direction` | `Vector3D` | हस्ताक्षर देखें | `edge` के सापेक्ष आगे की स्थापन दिशा |
+| `direction` | `Vector3D` | सिग्नेचर देखें | `edge` के सापेक्ष आगे की स्थापन दिशा |
 | `buff` | `float` | `0.1` | अक्ष से दूरी |
 | `**kwargs` | — | — | अग्रेषित (`ThreeDAxes` संस्करण `rotation`, `rotation_axis` भी समर्थित करता है) |
 

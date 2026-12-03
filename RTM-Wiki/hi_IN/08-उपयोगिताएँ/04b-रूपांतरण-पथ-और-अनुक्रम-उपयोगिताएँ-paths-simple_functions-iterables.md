@@ -15,7 +15,7 @@ path_along_arc(arc_angle: float, axis: Vector3DLike = OUT) -> PathFuncType
 | `arc_angle` | `float` | आवश्यक | प्रत्येक बिंदु द्वारा घूमा गया कोण (रेडियन, ऋणात्मक हो सकता है) |
 | `axis` | `Vector3DLike` | `OUT` | घूर्णन अक्ष |
 
-> **लौटाता है**: `PathFuncType`, हस्ताक्षर `(start_points, end_points, alpha) -> points` के साथ; इसे सीधे `Transform(..., path_func=...)` में दें।
+> **लौटाता है**: `PathFuncType`, सिग्नेचर `(start_points, end_points, alpha) -> points` के साथ; इसे सीधे `Transform(..., path_func=...)` में दें।
 
 #### उदाहरण: एक ही जीवा के तीन रूपांतरण प्रक्षेपपथ
 
@@ -73,7 +73,7 @@ class PathArcDemo(Scene):
 
 ## अन्य पथ फ़ंक्शन (`utils/paths.py`)
 
-| हस्ताक्षर | अर्थ |
+| सिग्नेचर | अर्थ |
 | --- | --- |
 | `straight_path() -> PathFuncType` | सीधा पथ (`Transform` का डिफ़ॉल्ट व्यवहार) |
 | `clockwise_path() -> PathFuncType` | दक्षिणावर्त अर्धवृत्त (= `path_along_arc(-π)`) |
@@ -86,7 +86,7 @@ class PathArcDemo(Scene):
 
 > ⚙ चिह्नित प्रविष्टियों के लिए `from real_time_manim.manim.utils.iterables import ...` चाहिए (गहरा पथ; RTM के उपनाम उसी बंडल किए गए मॉड्यूल पर हल होते हैं); शेष `from real_time_manim import ...` से उपलब्ध हैं।
 
-| हस्ताक्षर | आवृत्ति | अर्थ |
+| सिग्नेचर | आवृत्ति | अर्थ |
 | --- | --- | --- |
 | `listify(obj) -> list` | 🟡 | स्मार्ट सूची-रूपांतरण: स्ट्रिंग `[str]` बन जाती है, iterable `list(...)` बन जाता है, बाकी कुछ भी `[obj]` बन जाता है |
 | `tuplify(obj) -> tuple` | ⚪ | वही, ट्यूपल में |
@@ -165,7 +165,7 @@ class SequenceDemo(Scene):
 
 ## `simple_functions` — छोटे गणितीय सहायक (`utils/simple_functions.py`)
 
-| हस्ताक्षर | आवृत्ति | अर्थ |
+| सिग्नेचर | आवृत्ति | अर्थ |
 | --- | --- | --- |
 | `sigmoid(x) -> float` | 🟡 | लॉजिस्टिक `1/(1+e^-x)`; संतृप्ति के लिए `ArrowVectorField` के डिफ़ॉल्ट `length_func` द्वारा उपयोग किया जाता है; उदाहरण 2 का दायाँ भाग पहले से `sigmoid(0) = 0.500` दर्शाता है |
 | `clip(a, min_a, max_a)` | 🟡 | `a` को `[min_a, max_a]` तक क्लैंप करता है; किसी भी तुलनीय ऑब्जेक्ट पर काम करता है; उदाहरण 2 में `clip(3.7, 0, 1) = 1.0` है |

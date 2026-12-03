@@ -1,8 +1,8 @@
 # 05-Coordenadas-y-gráficas
 
-> Índice de características · 14 páginas.
+> Índice de funcionalidades · 14 páginas.
 
-| Página | Características |
+| Página | Funcionalidades |
 | --- | --- |
 | [01-Recta-numérica-NumberLine](01-Recta-numérica-NumberLine.md) | NumberLine · UnitInterval |
 | [01b-Métodos-de-la-recta-numérica-conversión-etiquetas-y-marcas](01b-Métodos-de-la-recta-numérica-conversión-etiquetas-y-marcas.md) | métodos de NumberLine, avanzados (conversión, etiquetas y marcas) |

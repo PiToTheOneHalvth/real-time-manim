@@ -153,4 +153,4 @@ class StylesDemo(Scene):
 
 ---
 
-관련: [Text](08-Text.md) · [LaTeX](09-LaTeX.md) · [Tables](14-테이블.md)
+관련: [Text](08-Text.md) · [LaTeX](09-LaTeX.md) · [테이블](14-테이블.md)

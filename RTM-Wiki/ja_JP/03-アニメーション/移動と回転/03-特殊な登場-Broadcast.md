@@ -28,7 +28,7 @@ Broadcast(mobject, focal_point=ORIGIN, n_mobs=5, initial_opacity=1, final_opacit
 | `run_time` | `float` | `3` | 合計持続時間 |
 | `**kwargs` | `Any` | — | `LaggedStart`/`AnimationGroup` に転送（例: `rate_func`） |
 
-> **戻り値**: `Animation`（`play` に渡して再生）。`LaggedStart` に依存しています — RTMもmanim自身のクラスでレンダリングします（[Composition](../合成/01-AnimationGroup-とラグ比-LaggedStart-LaggedStartMap.md) の測定を参照）。
+> **戻り値**: `Animation`（`play` に渡して再生）。`LaggedStart` に依存しています — RTMもmanim自身のクラスでレンダリングします（[AnimationGroup とラグ比](../合成/01-AnimationGroup-とラグ比-LaggedStart-LaggedStartMap.md) の測定を参照）。
 
 #### サンプル: 焦点から透明へ広がる6リングのレーダー波
 
@@ -116,4 +116,4 @@ class BroadcastTunedDemo(Scene):
 
 ---
 
-関連: [AnimationGroup and Lag Ratios](../合成/01-AnimationGroup-とラグ比-LaggedStart-LaggedStartMap.md) · [Rotation animations](01-回転アニメーション-Rotate-と-Rotating.md)
+関連: [AnimationGroup とラグ比: LaggedStart / LaggedStartMap](../合成/01-AnimationGroup-とラグ比-LaggedStart-LaggedStartMap.md) · [回転アニメーション: Rotate と Rotating](01-回転アニメーション-Rotate-と-Rotating.md)

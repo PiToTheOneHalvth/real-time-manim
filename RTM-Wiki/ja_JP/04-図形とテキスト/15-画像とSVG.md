@@ -3,7 +3,7 @@
 ビットマップ写真とSVGベクターファイルをシーンに配置するためのエントリクラス。クラスごとに1つのサンプルがあり、各サンプルはそのクラスの**変更可能なパラメータ**を1回ずつ変更します（`ImageMobjectFromCamera` と `VMobjectFromSVGPath` は以前は「個別に撮影されない」ものでしたが、今回追加されました）。
 
 > **3つの簡単な落とし穴（すべてサンプルで確認済み、両エンジンで同一）**
-> 1. クラス名は **`ImageMobject`**（小文字の `m`）であり、古いドキュメントの `ImageMObject` ではありません；`real_time_manim` はトップレベルで `ImageMobject`、`ImageMobjectFromCamera`、`SVGMobject`、`VMobjectFromSVGPath`、`Camera` をエクスポートします；`AbstractImageMobject` はトップレベルには**なく**、`manim.mobject.types.image_mobject` からインポートする必要があります（通常は直接構築しません）。
+> 1. クラス名は **`ImageMobject`**（小文字の `m`）であり、古いドキュメントの `ImageMObject` ではありません。`real_time_manim` はトップレベルで `ImageMobject`、`ImageMobjectFromCamera`、`SVGMobject`、`VMobjectFromSVGPath`、`Camera` をエクスポートします。`AbstractImageMobject` はトップレベルには**なく**、`manim.mobject.types.image_mobject` からインポートする必要があります（通常は直接構築しません）。
 > 2. `SVGMobject(..., svg_default={...})` は**全体**のデフォルトスタイルテーブルです：すべてのキーが存在する必要があります（`color` / `fill_color` / `fill_opacity` / `stroke_color` / `stroke_opacity` / `stroke_width` / `opacity`）。キーが1つでも欠けていると `KeyError: 'color'` が発生します。
 > 3. `VMobjectFromSVGPath(path_obj, ...)` は**既に解析済みの `svgelements.Path`** を要求します（`se.Path("M 0 0 L 2 0 L 2 2 Z")`）。`d` 文字列を直接渡すと `AttributeError: 'str' object has no attribute 'approximate_arcs_with_quads'` が発生します。このページの古い表に書かれていた `str` は誤りです。
 
@@ -95,7 +95,7 @@ class ImageDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/15-Images-and-SVG-image.mp4" controls width="560"></video>
 
-> 注意： `scale_to_resolution` は「読み込み時にピクセルがどれだけ削減されるか」を決定し、画面に表示される画像の大きさは `.scale()` / `.set(height=…)` で決まります。モザイクは両方が小さい場合にのみ見えるため、サンプルでは意図的に両方を下げています。
+> 注意: `scale_to_resolution` は「読み込み時にピクセルがどれだけ削減されるか」を決定し、画面に表示される画像の大きさは `.scale()` / `.set(height=…)` で決まります。モザイクは両方が小さい場合にのみ見えるため、サンプルでは意図的に両方を下げています。
 
 ### `ImageMobjectFromCamera`
 
@@ -163,7 +163,7 @@ class ImageFromCameraDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/15-Images-and-SVG-imagefromcamera.mp4" controls width="560"></video>
 
-> 注意：カメラの `pixel_array` はその**瞬間**のものを取得するため、順序は「オブジェクトを配置 → `capture_mobject` → 画像オブジェクトを構築」です。後にシーンを変更しても、この画像には反映されません（静止スナップショットです）。
+> 注意: カメラの `pixel_array` はその**瞬間**のものを取得するため、順序は「オブジェクトを配置 → `capture_mobject` → 画像オブジェクトを構築」です。後にシーンを変更しても、この画像には反映されません（静止スナップショットです）。
 
 ### `AbstractImageMobject`
 
@@ -238,7 +238,7 @@ class AbstractImageDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/15-Images-and-SVG-abstractimage.mp4" controls width="560"></video>
 
-> 注意：`set_color()` は画像全体に「色の層を重ねる」ものであり（乗算）、パレット置換ではありません。フェードイン/アウトには `set_opacity()` の方が自然です。
+> 注意: `set_color()` は画像全体に「色の層を重ねる」ものであり（乗算）、パレット置換ではありません。フェードイン/アウトには `set_opacity()` の方が自然です。
 
 ### `SVGMobject`
 
@@ -345,7 +345,7 @@ class SVGDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/15-Images-and-SVG-svg.mp4" controls width="560"></video>
 
-> 注意：`color` は塗りとストロークの両方を上書きするため、塗りとストロークを異なる色にしたい場合は `color` を使わずに `fill_color` + `stroke_color` を使用してください。`svg_default` を指定するとデフォルトスタイルの**セット全体が置き換え**られます（マージされません）。そのためサンプルでは7つのキーすべてを書いています。
+> 注意: `color` は塗りとストロークの両方を上書きするため、塗りとストロークを異なる色にしたい場合は `color` を使わずに `fill_color` + `stroke_color` を使用してください。`svg_default` を指定するとデフォルトスタイルの**セット全体が置き換え**られます（マージされません）。そのためサンプルでは7つのキーすべてを書いています。
 
 ### `VMobjectFromSVGPath`
 
@@ -424,8 +424,8 @@ class SVGPathDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/15-Images-and-SVG-svgpath.mp4" controls width="560"></video>
 
-> 注意：3つのスイッチ `long_lines` / `should_subdivide_sharp_curves` / `should_remove_null_curves` に関するコメントには「OpenGLレンダラーでのみ有効」とあります。非OpenGLパスではこれらを渡してもエラーは発生せず、形状は変化しません。サンプルでは比較しやすいようにすべて描画しています。
+> 注意: 3つのスイッチ `long_lines` / `should_subdivide_sharp_curves` / `should_remove_null_curves` に関するコメントには「OpenGLレンダラーでのみ有効」とあります。非OpenGLパスではこれらを渡してもエラーは発生せず、形状は変化しません。サンプルでは比較しやすいようにすべて描画しています。
 
 ---
 
-関連： [Text](08-テキスト.md) · [Braces](16-Brace-アノテーション.md) · [Containers and grouping](06-コンテナ-VGroup-とグループ化.md)
+関連: [テキスト](08-テキスト.md) · [Brace アノテーション](16-Brace-アノテーション.md) · [コンテナ: VGroup とグループ化](06-コンテナ-VGroup-とグループ化.md)

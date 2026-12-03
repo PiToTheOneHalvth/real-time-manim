@@ -17,7 +17,7 @@ def __init__(self, camera_class: type[ThreeDCamera] = ThreeDCamera, ambient_came
 | `camera_class` | `type[ThreeDCamera]` | `ThreeDCamera` | カメラクラス。**渡せるもの**: `ThreeDCamera`（デフォルト）。**非推奨**: これを置き換えること — 以下の `phi`/`theta`/`gamma`/`zoom` はすべて `ThreeDCamera` のプロパティに依存しているため |
 | `ambient_camera_rotation` | `dict \| None` | `None` | **保存されるが未使用**: `{"theta": 0.15}` のような形。アップストリームでは `self.ambient_camera_rotation` に格納するだけで、ライブラリ全体のどこにも読み出されず、テストでもフレームは動きません。回転させるには `construct` 内で `begin_ambient_camera_rotation()` を呼び出してください（サンプル3） |
 | `default_angled_camera_orientation_kwargs` | `dict \| None` | `{"phi": 70*DEGREES, "theta": -135*DEGREES}` | **保存されるが、後でのみ使用**: 同様にまず保存され、`set_to_default_angled_camera_orientation()` が呼び出されたときのみ読み出されて適用されます（サンプル1）。角度を直接設定するには `set_camera_orientation` を使用してください |
-| `**kwargs` | `Any` | — | `Scene.__init__` に転送されます（`random_seed` など。詳細は [Scene Basics](../シーン/01-シーンの基本.md) 参照） |
+| `**kwargs` | `Any` | — | `Scene.__init__` に転送されます（`random_seed` など。詳細は [シーンの基本](../シーン/01-シーンの基本.md) 参照） |
 
 > **戻り値**: なし（インスタンスを構築します）。
 
@@ -462,4 +462,4 @@ class SpecialDemo(SpecialThreeDScene):
 
 ---
 
-関連: [ThreeDCamera](../カメラ/03-ThreeDCamera-3Dカメラ.md), [MovingCameraScene](01-MovingCameraScene-カメラのパンとズーム.md), [Scene Basics](../シーン/01-シーンの基本.md)
+関連: [ThreeDCamera](../カメラ/03-ThreeDCamera-3Dカメラ.md), [MovingCameraScene](01-MovingCameraScene-カメラのパンとズーム.md), [シーンの基本](../シーン/01-シーンの基本.md)

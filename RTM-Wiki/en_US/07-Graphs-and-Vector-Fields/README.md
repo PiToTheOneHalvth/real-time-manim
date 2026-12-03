@@ -1,8 +1,8 @@
 # 07 Graphs and Vector Fields
 
-> Feature directory · 4 pages.
+> Feature index · 4 pages.
 
-| Page | Functions |
+| Page | Features |
 | --- | --- |
 | [01 Graph and DiGraph](01-Graph-and-DiGraph.md) | Graph · DiGraph · from_networkx |
 | [01b Graph Editing and Layout](01b-Graph-Editing-and-Layout.md) | Graph editing and layout transforms |

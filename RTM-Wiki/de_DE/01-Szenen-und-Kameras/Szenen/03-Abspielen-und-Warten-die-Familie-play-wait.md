@@ -57,7 +57,7 @@ Wenn Sie `RUN_TIME` erhöhen, werden alle vier Animationssegmente gemeinsam lang
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-play.mp4" controls width="560"></video>
 
-> Hinweis: `run_time` / `rate_func` sind gemeinsame Parameter dieses Play-Aufrufs und überschreiben die eigene Einstellung **jeder** Animation; wenn Sie zwei Animationen unterschiedliche Dauern geben möchten, teilen Sie sie in zwei `win.play`-Aufrufe auf. Die verfügbaren Kurven der rate function finden Sie unter [Rate functions](../../08-Hilfsprogramme/02-Rate-Funktionen.md).
+> Hinweis: `run_time` / `rate_func` sind gemeinsame Parameter dieses Play-Aufrufs und überschreiben die eigene Einstellung **jeder** Animation; wenn Sie zwei Animationen unterschiedliche Dauern geben möchten, teilen Sie sie in zwei `win.play`-Aufrufe auf. Die verfügbaren Kurven der rate function finden Sie unter [Rate-Funktionen](../../08-Hilfsprogramme/02-Rate-Funktionen.md).
 
 ### Warten: `Wait` / `Scene.wait` / `Scene.pause` / `Scene.wait_until`
 

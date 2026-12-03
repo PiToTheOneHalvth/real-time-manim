@@ -8,8 +8,8 @@
 
 Un **backend de rendu temps réel pour [ManimCE](https://www.manim.community/) accéléré par
 Vulkan**. RTM pilote le modèle `Mobject` / `Animation` de ManimCE à travers un pipeline Vulkan
-natif : une même scène peut donc être vue **en direct**, positionnée instantanément sur n'importe
-quelle image et enregistrée en MP4 plusieurs fois plus vite que le moteur par défaut.
+natif : une même scène se regarde donc **en direct**, se parcourt image par image instantanément
+et s'enregistre en MP4 plusieurs fois plus vite que le moteur par défaut.
 
 **PyPI :** [pypi.org/project/real-time-manim](https://pypi.org/project/real-time-manim/)
 
@@ -42,7 +42,7 @@ quelle image et enregistrée en MP4 plusieurs fois plus vite que le moteur par d
 
 ```bash
 pip install real-time-manim
-pip install "real-time-manim[typst]"   # facultatif : backend Typst en processus
+pip install "real-time-manim[typst]"   # facultatif : backend Typst dans le processus
 ```
 
 La wheel contient le binaire de la plateforme (`vulkan_core.dll` sous Windows,
@@ -59,12 +59,13 @@ chargée à côté du paquet.
 sudo apt install libvulkan1 libxcb1 ffmpeg   # exécution (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # seulement pour compiler
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # test de fumée
+python -c "import real_time_manim"            # test rapide
 ```
 
-Une machine **sans bureau** (serveur, conteneur, session SSH nue) n'a pas d'affichage et lève
+Une machine **sans bureau** (serveur, conteneur, simple session SSH) n'a pas d'affichage et lève
 `RuntimeError: no X11 display ...`. Pour exporter des images sans écran, lancez-la sous Xvfb
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## Démarrage rapide
@@ -79,7 +80,7 @@ class Hello(Scene):
         win.scene = self              # obligatoire
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # obligatoire : vide et termine l'encodeur
+        win.close()                   # obligatoire : vide les tampons et termine l'encodeur
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```
@@ -97,7 +98,7 @@ sortant du bloc.
 
 - **Fenêtre temps réel** — 1920×1080 @ 60 fps, sans étape d'export entre le code et l'image.
 - **Enregistrement rapide** — environ **1.9–2.8×** plus rapide que ManimCE Cairo. Les racines
-  statiques sont cuites dans une texture par play et un `Wait` est encodé sans redessiner la
+  statiques sont pré-rendues dans une texture par play et un `Wait` est encodé sans redessiner la
   scène.
 - **Images en parallèle** — `jobs="auto"` répartit une longue scène entre plusieurs workers ;
   `prepare()` / `shared_prepare()` évitent de répéter la préparation coûteuse dans chaque worker.
@@ -105,11 +106,11 @@ sortant du bloc.
   `FramePreview`.
 - **3D avec test de profondeur** — `MeshMobject` / `MeshBatch` / `MeshGroup` utilisent un buffer
   de profondeur GPU : les surfaces qui se croisent ou s'auto-occultent sont résolues pixel par
-  pixel. Ombrage Manim cuit en CPU ou matériau éclairé natif.
+  pixel. Ombrage Manim pré-rendu sur CPU ou matériau éclairé natif.
 - **Post-traitement** — bloom natif optionnel et tonemapping ACES/Reinhard.
 - **ManimCE complet** — les scènes existantes fonctionnent sans modification, y compris le code
   avec `from manim import ...`.
-- **Maths sans LaTeX** — `MathTex` est routé vers un backend **Typst** en processus
+- **Maths sans LaTeX** — `MathTex` est routé vers un backend **Typst** dans le processus
   (`RTM_TYPST=0` pour le désactiver).
 
 **Nouveautés 2.0.13 :** mise à jour de la documentation — page du paquet repensée, README en
@@ -120,7 +121,7 @@ est identique à 2.0.12 et `real_time_manim/` ne diffère que par la valeur de r
 
 ## 3D et post-traitement
 
-`MeshMobject` est un vrai mobject Manim : `shift`, `rotate` et `.animate` déplacent le maillage :
+`MeshMobject` est un vrai mobject Manim, donc `shift`, `rotate` et `.animate` déplacent le maillage :
 
 ```python
 import numpy as np
@@ -146,15 +147,15 @@ class Terrain(ThreeDScene):
 ```
 
 - Maillage statique : `win.set_mesh(MeshBatch.from_surface(surf))` après
-  `surf.set_shade_in_3d(False)`. C'est un instantané dans l'espace monde ; ne faites pas `add` de
-  la surface.
+  `surf.set_shade_in_3d(False)`. C'est un instantané dans l'espace monde ; n'ajoutez pas aussi la
+  surface avec `add`.
 - Matériau natif : `MeshMobject.from_surface(surf, lit=True)` plus
   `win.set_mesh_light(ambient=0.25, diffuse=0.9, specular=0.4, shininess=48)`.
   `shade=True` et `lit=True` sont mutuellement exclusifs.
 - Bloom/tonemap : `win.set_post(bloom=0.8, threshold=0.75, tonemap="aces")` ;
   `set_post(False)` désactive, `RTM_POST=1` active partout.
-- `from_surface()` ne cuit que des quads opaques ; le maillage n'a pas de tri de transparence par
-  pixel. `MeshBatch.MAX_QUADS = 131072`, un maillage natif par image.
+- `from_surface()` ne pré-rend que des quads opaques ; le maillage n'a pas de tri de transparence
+  par pixel. `MeshBatch.MAX_QUADS = 131072`, un maillage natif par image.
 
 ---
 
@@ -201,7 +202,7 @@ importables à fenêtre unique d'au moins 240 images ; déplacez la préparation
 - La sortie est **fixée à 1920×1080 @ 60 fps** ; les autres valeurs sont corrigées avec une ligne
   `[rtm] forcing ...`.
 - **Une fenêtre par processus** ; `win.scene = self` et `win.close()` sont obligatoires (`atexit`
-  n'est qu'un repli au mieux et ne peut pas signaler les erreurs d'encodeur).
+  n'est qu'un dernier recours et ne peut pas signaler les erreurs d'encodeur).
 - Il n'y a pas de CLI `manim` — RTM est une bibliothèque : `MLWindow`, les enregistreurs,
   `FrameServer`, `FramePreview`, `Timeline`.
 

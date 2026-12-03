@@ -4,7 +4,7 @@ RTM hat einen eingebauten **Typst**-Renderingpfad: Formeln und Text setzen, ohne
 
 > **Nur RTM**: `Typst` / `TypstMath` sind RTM-Typographieklassen; ManimCE 0.21 hat **kein** `TypstMath`, daher sind alle drei Beispiele in diesem Abschnitt **nur RTM-Renders** (es gibt kein ManimCE-Gegenstück).
 >
-> **Der erste Render wartet auf den Compiler**: Bei kaltem Cache dauert eine Typst-Kompilierung (oder LaTeX als Fallback) einige hundert Millisekunden bis ein bis zwei Sekunden; bei sichtbarem Fenster blendet RTM einen kleinen Hinweis „Formel wird kompiliert“ ein (siehe [Quickstart](../00-Erste-Schritte/02-Schnellstart.md)); es ist kein Hänger.
+> **Der erste Render wartet auf den Compiler**: Bei kaltem Cache dauert eine Typst-Kompilierung (oder LaTeX als Fallback) einige hundert Millisekunden bis ein bis zwei Sekunden; bei sichtbarem Fenster blendet RTM einen kleinen Hinweis „Formel wird kompiliert“ ein (siehe [Schnellstart](../00-Erste-Schritte/02-Schnellstart.md)); es ist kein Hänger.
 
 ## Parameter
 

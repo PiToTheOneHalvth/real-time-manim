@@ -34,7 +34,7 @@ RTM-Wiki/
 
 1. Commencez par le `README.md` du chapitre, puis ouvrez les pages dont vous avez besoin ;
 2. Chaque page a une structure fixe : **une section par fonction (ou groupe de paramètres)**, contenant une signature, un tableau de paramètres, un code d’exemple complet, une vidéo d’exemple et des remarques facultatives ;
-3. Dans les tableaux de paramètres : `accepted` = valeurs utilisables ; `not recommended` = utilisable mais déconseillé ; `not wired / unwired` = RTM ne le lira pas (la description donne l’alternative) ;
+3. Dans les tableaux de paramètres : **vous pouvez renseigner** = valeurs utilisables ; **ne pas renseigner** = la clé agit vraiment, ne pas y toucher ; **non câblé** = RTM ne lit pas cette clé (la description donne l'alternative) ;
 4. La vidéo démontre seulement l’effet du paramètre — le tableau de paramètres et le texte « Ce que fait ce code » font autorité.
 
 ## Comment produire les exemples

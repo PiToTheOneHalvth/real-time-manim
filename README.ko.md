@@ -8,7 +8,7 @@
 
 **Vulkan으로 가속되는 [ManimCE](https://www.manim.community/) 실시간 렌더링 백엔드**입니다.
 RTM은 ManimCE 자체의 `Mobject` / `Animation` 모델을 네이티브 Vulkan 파이프라인으로 구동하므로,
-같은 장면을 **실시간으로 보여 주고**, 임의의 프레임으로 즉시 이동하며, 기본 렌더러보다 몇 배
+같은 장면을 **실시간으로 확인**하고, 원하는 프레임으로 즉시 이동하고, 기본 렌더러보다 몇 배
 빠르게 MP4로 녹화할 수 있습니다.
 
 **PyPI:** [pypi.org/project/real-time-manim](https://pypi.org/project/real-time-manim/)
@@ -65,6 +65,7 @@ python -c "import real_time_manim"            # 스모크 테스트
 **데스크톱이 없는** 머신(서버, 컨테이너, 순수 SSH 세션)은 표시할 화면이 없어
 `RuntimeError: no X11 display ...`를 던집니다. 헤드리스로 프레임을 내보내려면 Xvfb에서 실행하세요
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## 빠른 시작
@@ -79,7 +80,7 @@ class Hello(Scene):
         win.scene = self              # 필수
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # 필수: 플러시하고 인코더를 종료
+        win.close()                   # 필수: 남은 데이터를 내보내고 인코더를 마무리
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```
@@ -89,7 +90,7 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 
 > **ManimCE를 따로 설치할 필요가 없고, `import manim`도 하지 마세요.** RTM은 ManimCE
 > **0.21.0**을 내장하고 전체 네임스페이스를 다시 내보냅니다. `manim`이 아니라
-> `real_time_manim`을 임포트하세요. 그렇지 않으면 클래스 identity가 갈라집니다.
+> `real_time_manim`을 먼저 임포트하세요. 순서가 뒤집히면 클래스 동일성이 갈라집니다.
 
 ---
 
@@ -110,7 +111,7 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 - **LaTeX 없는 수식** — `MathTex`는 프로세스 내 **Typst** 백엔드로 라우팅됩니다
   (`RTM_TYPST=0`으로 비활성화).
 
-**2.0.13의 새로운 점:** 문서 업데이트 — 패키지 페이지 재설계, 중국어 README 추가,
+**2.0.13 신규:** 문서 업데이트 — 패키지 페이지 재설계, 중국어 README 추가,
 `PR_HISTORY.md`의 PR 기록 복원. 엔진 변경은 없습니다. `native/`는 2.0.12와 동일하고,
 `real_time_manim/`은 버전 폴백 값만 다릅니다.
 
@@ -199,7 +200,7 @@ FramePreview(MyScene).run()
 - 출력은 **1920×1080 @ 60 fps로 고정**됩니다. 다른 값은 `[rtm] forcing ...`을 출력하고
   보정됩니다.
 - **프로세스당 하나의 창**만 허용됩니다. `win.scene = self`와 `win.close()`가 필수입니다
-  (`atexit`은 최선 노력 폴백일 뿐이며 인코더 오류를 보고할 수 없습니다).
+  (`atexit`는 어디까지나 보조 수단일 뿐이며 인코더 오류를 보고할 수 없습니다).
 - `manim` CLI는 없습니다. RTM은 라이브러리입니다: `MLWindow`, 레코더, `FrameServer`,
   `FramePreview`, `Timeline`.
 

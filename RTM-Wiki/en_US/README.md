@@ -34,7 +34,7 @@ Inside a chapter:
 
 1. Start with the chapter's `README.md`, then click into the pages you need;
 2. Every page has a fixed shape: **one section per function (or group of parameters)**, containing a signature, a parameter table, complete sample code, a sample video and optional notes;
-3. In the parameter tables: `accepted` = usable values; `not recommended` = usable but avoid; `not wired / unwired` = RTM will not read it (the description gives the alternative);
+3. In the parameter tables: **wired up** / **not wired up** says whether RTM reads a key (the entry then names what to use instead); **do not set** marks keys that do change behaviour and must be left alone;
 4. The video only demonstrates the parameter's effect — the parameter table and the "what this code does" text are the authority.
 
 ## How to produce the samples

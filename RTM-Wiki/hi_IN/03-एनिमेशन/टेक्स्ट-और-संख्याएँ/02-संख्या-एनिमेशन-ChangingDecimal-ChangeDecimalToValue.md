@@ -56,7 +56,7 @@ win.play(ChangeDecimalToValue(number, 10, run_time=3))
 
 > सुझाव: **दीर्घकालिक रूप से** कोई मान प्रदर्शित करने वाले `ValueTracker` **का अनुसरण** करने के लिए updater अधिक उपयुक्त है: `number.add_updater(lambda n: n.set_value(tracker.get_value()))` — यही इस पृष्ठ की क्लिप का तीसरा खंड है।
 >
-> मैनुअल का यह अनुभाग केवल ऊपर दी गई दो क्लास को कवर करता है। RTM `TextDecimalNumber` भी निर्यात करता है (पहले से समर्थित, `real_time_manim.animations.text`), लेकिन मैनुअल इसके हस्ताक्षर का दस्तावेज़ीकरण नहीं करता, इसलिए यह पृष्ठ इसका विवरण नहीं देता।
+> मैनुअल का यह अनुभाग केवल ऊपर दी गई दो क्लास को कवर करता है। RTM `TextDecimalNumber` भी निर्यात करता है (पहले से समर्थित, `real_time_manim.animations.text`), लेकिन मैनुअल इसके सिग्नेचर का दस्तावेज़ीकरण नहीं करता, इसलिए यह पृष्ठ इसका विवरण नहीं देता।
 
 #### उदाहरण: ChangingDecimal / ChangeDecimalToValue / ValueTracker अनुसरण
 

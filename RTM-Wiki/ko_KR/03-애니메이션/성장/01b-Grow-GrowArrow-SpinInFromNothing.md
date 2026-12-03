@@ -157,4 +157,4 @@ if __name__ == "__main__":
 
 ---
 
-관련: [The Grow Family (Point / Center / Edge)](01-Grow-Grow-계열-한-점-중심-모서리에서.md) · [Emphasis and Flashing](../강조와-하이라이트/01-Indicate와-Flash-Indicate-Flash-Blink.md) · [Transform Core](../변환/01-Transform-Core-Turn-A-into-B.md)
+관련: [Grow: Grow 계열 (한 점 / 중심 / 모서리에서)](01-Grow-Grow-계열-한-점-중심-모서리에서.md) · [Indicate와 Flash (Indicate, Flash, Blink)](../강조와-하이라이트/01-Indicate와-Flash-Indicate-Flash-Blink.md) · [Transform Core](../변환/01-Transform-Core-Turn-A-into-B.md)

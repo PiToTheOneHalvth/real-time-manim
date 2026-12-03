@@ -15,7 +15,7 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `scene` | `Scene` クラス / インスタンス / 引数なし呼び出し可能オブジェクト | —（必須） | 実行するシーン。**指定可能**: シーンクラス（最も一般的）、シーンインスタンス、引数を取らない任意の関数（サンプル参照） |
-| `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | 出力`.mp4`の**ファイルパス**（ディレクトリテンプレートではない）；サブディレクトリは自動的に作成される；1つのシーンが複数のウィンドウを開く場合、後続のウィンドウには`_partN`が付加される |
+| `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | 出力`.mp4`の**ファイルパス**（ディレクトリテンプレートではない）。サブディレクトリは自動的に作成される。1つのシーンが複数のウィンドウを開く場合、後続のウィンドウには`_partN`が付加される |
 | `fps` | `int` | `60` | 出力フレームレート。**60のみ指定可能**: それ以外は`[rtm] forcing 60 fps`と表示され、その後も60でレンダリングされる（サンプル参照） |
 | `hidden` | `bool` | `True` | `True`（ウィンドウは表示されず、オフラインでフルスピード） / `False`（レンダリング中にウィンドウを表示）を指定可能 |
 | `count_only` | `bool` | `False` | プローブモード：フレーム数のみカウントし、キャプチャ、GPUレンダリング、ファイル出力は行わない |
@@ -24,7 +24,7 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 | `cleanup` | `bool` | `True` | 録画後にこの実行の一時出力を削除する。共有の`media/Tex` / `media/texts`キャッシュは残る。`False`にするとこの実行の一時出力も保持する |
 | `verbose` | `bool` | `True` | 各ウィンドウの進捗行を表示するかどうか |
 
-**戻り値**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`；`files`は実際にディスク上に存在する出力（`count_only`のときは空）。
+**戻り値**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`。`files`は実際にディスク上に存在する出力（`count_only`のときは空）。
 
 **並列録画**（`jobs=N`）はシーンを複数プロセスで実行します。各ワーカーは依然としてモブジェクトを再構築する必要があります（manimシーンはpickle化できません）が、高価な純データは一度だけ準備できます：`@classmethod prepare()`に置き、`prepared()`で読み取ります。親がそれを一度計算し、各ワーカーがpickleをロードします。
 
@@ -93,7 +93,7 @@ if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-scene_forms.mp4" controls width="560"></video>
 
-> 注意：引数なし呼び出し可能オブジェクトを渡す場合、RTMは`setup()`を呼び出しません。シーンが`setup()`に依存する場合（例えば`MovingCameraScene`のフレーミングボックスは`setup()`で構築されます）、クラスかインスタンスを渡すか、関数内で自分で呼び出してください。日常的にはクラスを渡すだけで十分です。
+> 注意: 引数なし呼び出し可能オブジェクトを渡す場合、RTMは`setup()`を呼び出しません。シーンが`setup()`に依存する場合（例えば`MovingCameraScene`のフレーミングボックスは`setup()`で構築されます）、クラスかインスタンスを渡すか、関数内で自分で呼び出してください。日常的にはクラスを渡すだけで十分です。
 
 #### サンプル: `out_path`（出力パス）
 
@@ -130,7 +130,7 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-out_path.mp4" controls width="560"></video>
 
-> 注意：
+> 注意:
 >
 > - `out_path`を渡さない場合、デフォルトで`~/Downloads/output.mp4`に書き込まれ、うっかりデスクトップのダウンロードフォルダをいっぱいにしがちです。毎回明示的にパスを指定することをお勧めします。
 > - マルチウィンドウシーンでは2番目のウィンドウは`xxx_part2.mp4`と書かれます。自分で付けたファイル名と衝突しないようにしてください。
@@ -176,7 +176,7 @@ if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-fps.mp4" controls width="560"></video>
 
-> 注意：30fpsのクリップが欲しい場合は、まず60fpsでレンダリングし、その後`ffmpeg -i in.mp4 -r 30 out.mp4`で変換してください。`fps=30`を直接指定してもヒントが1行表示されるだけです。`MLWindow`の`w`/`h`も同様で、1920×1080以外の要求は強制修正されます（次のセクションに実映像があります）。
+> 注意: 30fpsのクリップが欲しい場合は、まず60fpsでレンダリングし、その後`ffmpeg -i in.mp4 -r 30 out.mp4`で変換してください。`fps=30`を直接指定してもヒントが1行表示されるだけです。`MLWindow`の`w`/`h`も同様で、1920×1080以外の要求は強制修正されます（次のセクションに実映像があります）。
 
 #### サンプル: `count_only` / `segment` / `overwrite` / `cleanup` / `verbose`（クリップなし）
 
@@ -205,7 +205,7 @@ if __name__ == "__main__" and "probes" in sys.argv[1:]:
 | `overwrite=False` | 対象が既に存在すると`FileExistsError: target already exists: ... (pass overwrite=True to replace it)`を送出 |
 | `verbose=False` | `[record] window #1 -> ...` / `[FastRecord] ...`のような進捗行を表示しない |
 
-> 注意：
+> 注意:
 >
 > - `segment`は**BMPシーケンス**（非圧縮、ディスク容量を大きく消費）を出力します。フレーム単位のツールチェーンに接続する場合に使用してください。単に「このアニメーションが何フレームか」を知りたい場合は`count_only=True`が最速です。
 > - `overwrite=False`の保護はファイルの存在のみを確認し、内容は比較しません。バッチスクリプトでの上書き防止に適しています。
@@ -263,7 +263,7 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> 注意：ライブ録画の**フレーム数はオフラインレンダリングと一致する保証はありません**。壁時計に従い（ウィンドウの起動・終了時間を含む）、キャプチャ速度もマシン性能に制限されます（このマシンでは約6.5フレーム/秒のキャプチャが計測されました。クリップは実際の長さに合わせて60fpsに再配置されるため、映像はややカクつきますがリズムは正しいです：130フレーム / 2.17秒、オフラインの114フレーム / 1.90秒と比較）。
+> 注意: ライブ録画の**フレーム数はオフラインレンダリングと一致する保証はありません**。壁時計に従い（ウィンドウの起動・終了時間を含む）、キャプチャ速度もマシン性能に制限されます（このマシンでは約6.5フレーム/秒のキャプチャが計測されました。クリップは実際の長さに合わせて60fpsに再配置されるため、映像はややカクつきますがリズムは正しいです：130フレーム / 2.17秒、オフラインの114フレーム / 1.90秒と比較）。
 >
 > フレーム単位で再現可能な出力が必要な場合は`fast_record_scene`を使用してください。
 
@@ -326,7 +326,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-mlwindow.mp4" controls width="560"></video>
 
-> 注意：
+> 注意:
 >
 > - 解像度を調整しようとするのはやめてください。RTMは単一の1920×1080@60出力のみです（ソースに`SUPPORTED_WIDTH/HEIGHT/FPS`としてハードコードされており、小さなウィンドウでは解像度関連のバグが隠れるためです）。低解像度が欲しい場合は、レンダリング後にffmpegでダウンスケールしてください。
 > - `hidden=False`ではウィンドウがフォーカスを奪い、録画後に自動的に閉じます。
@@ -361,7 +361,7 @@ class BloomDemo(Scene):
         win.close()
 ```
 
-注意：
+注意:
 
 - パスはシーン解決後、読み出し/提示前に実行されるため、`win.screenshot(...)`、`fast_record_scene`、`record_scene`すべてに含まれます。
 - `set_post(bloom=0, tonemap="none")`はポストをオフにした場合とピクセル単位で同一です。
@@ -389,7 +389,7 @@ def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only
 
 このセクションにはクリップはありません。各パラメータは`fast_record_scene`と名前と意味を共有しており、画面上の効果は上記の対応するサンプルにあります。
 
-> 注意：この層を直接使用する場合、終了処理は自分で行う必要があります。`MLWindow.close()`自体は**録画エンコードの終了処理を行いません**。**`enable_fast_record(...)` + `win.close()`を手動で呼んでも終了しません**。内部の`win._finish_fast_record()`（内部API、通常のシーンでは不要）を呼ぶ必要があります。忘れると（`fast_record_scene`経由の場合、`win.close()`を忘れることになります）ffmpegパイプが閉じられず、動画が不完全または存在しません。
+> 注意: この層を直接使用する場合、終了処理は自分で行う必要があります。`MLWindow.close()`自体は**録画エンコードの終了処理を行いません**。**`enable_fast_record(...)` + `win.close()`を手動で呼んでも終了しません**。内部の`win._finish_fast_record()`（内部API、通常のシーンでは不要）を呼ぶ必要があります。忘れると（`fast_record_scene`経由の場合、`win.close()`を忘れることになります）ffmpegパイプが閉じられず、動画が不完全または存在しません。
 >
 > また、`segment`モードで書き込まれるBMPファイル名は`frame_000000.bmp`から始まります。必要に応じてソートしてください。
 
@@ -401,4 +401,4 @@ def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only
 
 ---
 
-関連：[01-品質と出力](01-品質と出力.md) | [03-パスとウィンドウ](03-パスとウィンドウ.md) | [04-ManimCE-CLI-チートシート-RTM-では非サポート](04-ManimCE-CLI-チートシート-RTM-では非サポート.md)
+関連: [01-品質と出力](01-品質と出力.md) | [03-パスとウィンドウ](03-パスとウィンドウ.md) | [04-ManimCE-CLI-チートシート-RTM-では非サポート](04-ManimCE-CLI-チートシート-RTM-では非サポート.md)

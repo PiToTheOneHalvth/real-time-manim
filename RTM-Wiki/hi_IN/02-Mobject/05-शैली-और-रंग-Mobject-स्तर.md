@@ -14,7 +14,7 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
 | `color` | color string / `ManimColor` | `PURE_YELLOW` | **आप पास कर सकते हैं** `"red"`, `"#ff0000"`, `RED`, `ManimColor("#83c167")` |
-| `alpha` | any | `None` | केवल `Mobject` बेस-क्लास हस्ताक्षर में मौजूद है; `VMobject.set_color` **में ऐसा कोई पैरामीटर नहीं है**, इसलिए इसे किसी वेक्टर ऑब्जेक्ट में पास करने पर सीधे `TypeError` उठता है |
+| `alpha` | any | `None` | केवल `Mobject` बेस-क्लास सिग्नेचर में मौजूद है; `VMobject.set_color` **में ऐसा कोई पैरामीटर नहीं है**, इसलिए इसे किसी वेक्टर ऑब्जेक्ट में पास करने पर सीधे `TypeError` उठता है |
 | `family` | `bool` | `True` | `False` केवल इसके स्वयं के गुण बदलता है और सबमब्जेक्ट्स में **पुनरावर्तन नहीं करता** |
 
 > **लौटाता है**: self. डिफ़ॉल्ट रूप से यह सभी सबमब्जेक्ट्स में पुनरावर्तन करता है; `color=` `self.color` को भी अपडेट करता है (जिसका उपयोग बाद में `to_original_color` रीसेट करने के लिए करता है)।
@@ -47,7 +47,7 @@ class SetColorDemo(Scene):
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-set_color.mp4" controls width="560"></video>
 
-> नोट: `alpha` पैरामीटर केवल `Mobject` बेस-क्लास हस्ताक्षर में मौजूद है, `VMobject.set_color` **में कोई नहीं है** — किसी वर्ग में `set_color(RED, alpha=0.5)` पास करने पर सीधे `TypeError` उठता है (0.21 पर परीक्षण किया गया)। अपारदर्शिता बदलने के लिए, `set_fill(opacity=...)` / `fade_to` का उपयोग करें। किसी कंटेनर (`Group`) पर `family=False` का उपयोग करना मूल रूप से कोई बदलाव नहीं है — जो आपने बदला वह ड्राइंग का हिस्सा नहीं है।
+> नोट: `alpha` पैरामीटर केवल `Mobject` बेस-क्लास सिग्नेचर में मौजूद है, `VMobject.set_color` **में कोई नहीं है** — किसी वर्ग में `set_color(RED, alpha=0.5)` पास करने पर सीधे `TypeError` उठता है (0.21 पर परीक्षण किया गया)। अपारदर्शिता बदलने के लिए, `set_fill(opacity=...)` / `fade_to` का उपयोग करें। किसी कंटेनर (`Group`) पर `family=False` का उपयोग करना मूल रूप से कोई बदलाव नहीं है — जो आपने बदला वह ड्राइंग का हिस्सा नहीं है।
 
 ### set_color_by_gradient / set_submobject_colors_by_gradient / रेडियल ग्रेडिएंट
 

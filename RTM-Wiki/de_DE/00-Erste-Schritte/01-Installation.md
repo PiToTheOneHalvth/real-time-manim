@@ -2,7 +2,7 @@
 
 Diese Seite führt Sie durch die Installation aller Abhängigkeiten von real-time-manim. real-time-manim unterstützt **Windows 10/11** und **macOS** (es gibt keinen Linux-Build) und erfordert Python 3.11 oder höher.
 
-Sobald alles hier installiert ist, lesen Sie [Quickstart](02-Schnellstart.md), um Ihre erste Animation zu rendern.
+Sobald alles hier installiert ist, lesen Sie [Schnellstart](02-Schnellstart.md), um Ihre erste Animation zu rendern.
 
 ## Die Installationsliste
 
@@ -144,4 +144,4 @@ Wenn es funktioniert, erscheint `hello.mp4` im Projektverzeichnis und die Konsol
 
 ---
 
-Siehe auch: [Quickstart](02-Schnellstart.md) · [Aufnahmemethoden](03-Aufnahmemethoden.md)
+Siehe auch: [Schnellstart](02-Schnellstart.md) · [Aufnahmemethoden](03-Aufnahmemethoden.md)

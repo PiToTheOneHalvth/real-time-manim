@@ -23,7 +23,7 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `x_range` | `Sequence[float] \| None` | `None` → `[-7, 7, 1]` | `[x_min, x_max, x_step]`；2要素のタプルの場合は自動的に `step=1` が補われます。`step` は目盛り/数値ラベルの密度を設定します |
+| `x_range` | `Sequence[float] \| None` | `None` → `[-7, 7, 1]` | `[x_min, x_max, x_step]`。2要素のタプルの場合は自動的に `step=1` が補われます。`step` は目盛り/数値ラベルの密度を設定します |
 | `length` | `float \| None` | `None` | 数直線の全長（Manim単位）。指定すると `unit_size` を上書きし、逆算して設定します |
 | `unit_size` | `float` | `1` | 隣接する整数目盛りの間隔。`length` が指定されていない場合に有効です |
 | `include_ticks` | `bool` | `True` | 目盛りを描画するかどうか |

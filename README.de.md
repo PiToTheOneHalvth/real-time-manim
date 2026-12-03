@@ -8,9 +8,9 @@
 
 Ein **Vulkan-beschleunigtes Echtzeit-Rendering-Backend für
 [ManimCE](https://www.manim.community/)**. RTM treibt ManimCEs eigenes `Mobject` /
-`Animation`-Modell über eine native Vulkan-Pipeline an, sodass dieselbe Szene **live** angesehen,
-sofort auf jeden Frame gesprungen und mehrere Male schneller als der Standard-Renderer als MP4
-aufgezeichnet werden kann.
+`Animation`-Modell über eine native Vulkan-Pipeline an, sodass man dieselbe Szene **live**
+verfolgen, sofort zu jedem Frame springen und sie um ein Vielfaches schneller als mit dem
+Standard-Renderer als MP4 aufzeichnen kann.
 
 **PyPI:** [pypi.org/project/real-time-manim](https://pypi.org/project/real-time-manim/)
 
@@ -49,7 +49,7 @@ pip install "real-time-manim[typst]"   # optional: prozessinternes Typst-Backend
 
 Das Wheel enthält das Plattform-Binary (`vulkan_core.dll` unter Windows,
 `vulkan_core.dylib` auf Apple Silicon); ein nativer Build ist nicht nötig.
-Du brauchst eine Vulkan-fähige GPU/treiber und `ffmpeg` im `PATH` zum Aufzeichnen.
+Du brauchst eine Vulkan-fähige GPU mit passendem Treiber und `ffmpeg` im `PATH` zum Aufzeichnen.
 **macOS** benötigt zur Laufzeit zusätzlich MoltenVK (`brew install molten-vk`); auf Intel-Macs
 kannst du die dylib mit `bash native/build_mac.sh` selbst bauen.
 
@@ -61,12 +61,13 @@ neben dem Paket gefunden.
 sudo apt install libvulkan1 libxcb1 ffmpeg   # Laufzeit (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # nur zum Bauen
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # Rauchtest
+python -c "import real_time_manim"            # Smoke-Test
 ```
 
 Eine Maschine **ohne Desktop** (Server, Container, reine SSH-Sitzung) hat kein Display und wirft
 `RuntimeError: no X11 display ...`. Für kopflosen Frame-Export unter Xvfb starten
 (`Xvfb :99 & DISPLAY=:99 python scene.py`).
+
 ---
 
 ## Schnellstart
@@ -81,7 +82,7 @@ class Hello(Scene):
         win.scene = self              # erforderlich
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
-        win.close()                   # erforderlich: leert und beendet den Encoder
+        win.close()                   # erforderlich: Puffer rausschreiben und Encoder fertigstellen
 
 fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 ```
@@ -121,7 +122,7 @@ identisch zu 2.0.12, `real_time_manim/` unterscheidet sich nur im Versions-Fallb
 
 ## 3D und Post-Processing
 
-`MeshMobject` ist ein echtes Manim-Mobject: `shift`, `rotate` und `.animate` bewegen das Mesh:
+`MeshMobject` ist ein echtes Manim-Mobject, also bewegen `shift`, `rotate` und `.animate` das Mesh:
 
 ```python
 import numpy as np
@@ -147,8 +148,8 @@ class Terrain(ThreeDScene):
 ```
 
 - Statisches Mesh: `win.set_mesh(MeshBatch.from_surface(surf))` nach
-  `surf.set_shade_in_3d(False)`. Es ist ein Snapshot im Weltraum; die Surface nicht zusätzlich
-  `add`en.
+  `surf.set_shade_in_3d(False)`. Es ist ein Snapshot im Weltkoordinatensystem; füge die Surface
+  nicht zusätzlich hinzu.
 - Natives Material: `MeshMobject.from_surface(surf, lit=True)` plus
   `win.set_mesh_light(ambient=0.25, diffuse=0.9, specular=0.4, shininess=48)`.
   `shade=True` und `lit=True` schließen sich gegenseitig aus.
@@ -192,8 +193,8 @@ FramePreview(MyScene).run()
 
 Die Recorder akzeptieren eine `Scene`-Unterklasse / -Instanz oder ein Callable ohne Argumente und
 liefern `{out_path, windows, files, with_audio}`. `jobs="auto"` teilt nur importierbare
-Einzelfenster-Szenen mit mindestens 240 Frames; verschiebe teure reine Vorbereitung in
-`prepare()`, damit jeder Worker sie teilt.
+Einzelfenster-Szenen mit mindestens 240 Frames; lege teure reine Vorbereitungsschritte in
+`prepare()`, damit alle Worker sie gemeinsam nutzen.
 
 ---
 

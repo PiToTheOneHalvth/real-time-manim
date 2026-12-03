@@ -201,7 +201,7 @@ class UpdaterDemo(Scene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 
-> नोट: mobject-स्तरीय updater का फ़ंक्शन हस्ताक्षर आपकी इच्छा पर है: `func()`, `func(m)`, `func(m, dt)` सभी काम करते हैं (पैरामीटर की संख्या से निर्धारित); `VGroup` में निहित बच्चे भी एक-एक करके चलाए जाते हैं।
+> नोट: mobject-स्तरीय updater का फ़ंक्शन सिग्नेचर आपकी इच्छा पर है: `func()`, `func(m)`, `func(m, dt)` सभी काम करते हैं (पैरामीटर की संख्या से निर्धारित); `VGroup` में निहित बच्चे भी एक-एक करके चलाए जाते हैं।
 >
 > scene-स्तरीय updater हमेशा एक `dt` पैरामीटर लेता है, और updater के अंदर अन्य ऑब्जेक्ट बदलना भी ठीक काम करता है।
 

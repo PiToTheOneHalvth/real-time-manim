@@ -189,4 +189,4 @@ if __name__ == "__main__":
 
 ---
 
-관련: [Arrows and Spin-In Growth](01b-Grow-GrowArrow-SpinInFromNothing.md) · [Emphasis and Flashing](../강조와-하이라이트/01-Indicate와-Flash-Indicate-Flash-Blink.md) · [Transform Core](../변환/01-Transform-Core-Turn-A-into-B.md)
+관련: [Arrows and Spin-In Growth](01b-Grow-GrowArrow-SpinInFromNothing.md) · [Indicate와 Flash (Indicate, Flash, Blink)](../강조와-하이라이트/01-Indicate와-Flash-Indicate-Flash-Blink.md) · [Transform Core](../변환/01-Transform-Core-Turn-A-into-B.md)

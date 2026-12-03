@@ -1,6 +1,6 @@
 # グラフ理論: Graph と DiGraph
 
-`Graph` (無向) と `DiGraph` (有向) はどちらも「頂点 + 辺」のグラフオブジェクトです。内部的には networkx がトポロジを保持し、各辺は自身のアップデーターを持ち、頂点に追従します。つまり、描画後も頂点を動かし続けることができます。RTM には専用のグラフレンダラーはなく、汎用ベクターフォールバックを経由します。テストでは、`Create` によるストロークごとの描画、ラベル、矢印の先端、レイアウトアニメーションがすべて動作します（以下のサンプルを参照）。
+`Graph` (無向) と `DiGraph` (有向) はどちらも「頂点 + 辺」のグラフオブジェクトです。内部的には networkx がトポロジを保持し、各辺は自身のアップデータを持ち、頂点に追従します。つまり、描画後も頂点を動かし続けることができます。RTM には専用のグラフレンダラーはなく、汎用ベクターフォールバックを経由します。テストでは、`Create` によるストロークごとの描画、ラベル、矢印の先端、レイアウトアニメーションがすべて動作します（以下のサンプルを参照）。
 
 ## Graph — 無向グラフ
 
@@ -10,7 +10,7 @@
 Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], labels: bool | dict = False, label_fill_color: str = BLACK, layout: LayoutName | dict[Hashable, Point3DLike] | LayoutFunction = "spring", layout_scale: float | tuple[float, float, float] = 2, layout_config: dict | None = None, vertex_type: type[Mobject] = Dot, vertex_config: dict | None = None, vertex_mobjects: dict | None = None, edge_type: type[Mobject] = Line, partitions: Sequence[Sequence[Hashable]] | None = None, root_vertex: Hashable | None = None, edge_config: dict | None = None)
 ```
 
-頂点は任意のハッシュ可能なオブジェクトで、辺は `(u, v)` のタプルです（無向グラフでは順序は重要ではありません）。各辺はアップデーターを持ち、頂点が動くと自動的に追従します。
+頂点は任意のハッシュ可能なオブジェクトで、辺は `(u, v)` のタプルです（無向グラフでは順序は重要ではありません）。各辺はアップデータを持ち、頂点が動くと自動的に追従します。
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 | `vertex_type` | `type[Mobject]` | `Dot` | 頂点のモブジェクトクラス。ラベルが存在する場合は自動的に `LabeledDot` に切り替わります |
 | `vertex_config` | `dict \| None` | `None` | 二重用途: **共通パラメータ**の辞書（例: `{"radius": 0.16, "color": YELLOW}`）、または `{頂点: kwargs}` の頂点ごとの上書き。両者を混在させることもできます（頂点名であるキーは頂点ごとの上書きとして機能します） |
 | `vertex_mobjects` | `dict \| None` | `None` | 各頂点が使用する既存のモブジェクトを直接指定します（最優先） |
-| `edge_type` | `type[Mobject]` | `Line` | 辺のクラス。**`Line` のサブクラスでなければなりません**（そうでないとアップデーターが壊れます）。テストでは `DoubleArrow` が動作します。`CurvedArrow` は `Line` のサブクラスではないため `TypeError` になります |
+| `edge_type` | `type[Mobject]` | `Line` | 辺のクラス。**`Line` のサブクラスでなければなりません**（そうでないとアップデータが壊れます）。テストでは `DoubleArrow` が動作します。`CurvedArrow` は `Line` のサブクラスではないため `TypeError` になります |
 | `partitions` | `Sequence[Sequence] \| None` | `None` | `layout="partite"` のための列頂点。どの列にも含まれない頂点は独自の右端の列になります |
 | `root_vertex` | `Hashable \| None` | `None` | `layout="tree"` のためのルート頂点 |
 | `edge_config` | `dict \| None` | `None` | `vertex_config` と同じ二重用途: 共通の辺パラメータ / `{(u,v): kwargs}` の辺ごとの上書き（無向グラフではキーの両方向が受け付けられます） |
@@ -150,13 +150,13 @@ class GraphLayoutDemo(Scene):
 
 ## DiGraph — 有向グラフ
 
-### class DiGraph (RTM 汎用ベクターフォールバックレンダリング、矢印先端アップデーターが動作)
+### class DiGraph (RTM 汎用ベクターフォールバックレンダリング、矢印先端アップデータが動作)
 
 ```python
 DiGraph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], labels: bool | dict = False, label_fill_color: str = BLACK, layout: LayoutName | dict[Hashable, Point3DLike] | LayoutFunction = "spring", layout_scale: float | tuple[float, float, float] = 2, layout_config: dict | None = None, vertex_type: type[Mobject] = Dot, vertex_config: dict | None = None, vertex_mobjects: dict | None = None, edge_type: type[Mobject] = Line, partitions: Sequence[Sequence[Hashable]] | None = None, root_vertex: Hashable | None = None, edge_config: dict | None = None)
 ```
 
-有向グラフ: `(u, v)` は `u` から `v` への矢印を意味し、辺には構築時に自動的に `add_tip()` が付けられます。コンストラクタのパラメータは `Graph` と同一ですが、2点だけ異なります。辺が独自の先端を持ち（頂点の順序が重要）、辺のアップデーターが毎フレーム先端を再配置して変形を防ぎます。
+有向グラフ: `(u, v)` は `u` から `v` への矢印を意味し、辺には構築時に自動的に `add_tip()` が付けられます。コンストラクタのパラメータは `Graph` と同一ですが、2点だけ異なります。辺が独自の先端を持ち（頂点の順序が重要）、辺のアップデータが毎フレーム先端を再配置して変形を防ぎます。
 
 **戻り値**: `DiGraph` インスタンス。
 
@@ -199,7 +199,7 @@ class DiGraphTipDemo(Scene):
             edge_config={"color": BLUE_E, "stroke_width": 5,   # 共通の辺スタイル
                          "tip_config": self.TIP or {}},        # パラメータ "tip_config"
         )
-        win.play(Create(d), run_time=1.0)   # グラフ全体をストロークごとに描画（先端はアップデーターで再配置）
+        win.play(Create(d), run_time=1.0)   # グラフ全体をストロークごとに描画（先端はアップデータで再配置）
         win.play(Wait(0.6))   # 0.6秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
@@ -210,7 +210,7 @@ class DiGraphTipDemo(Scene):
 
 > 注意:
 >
-> - DiGraph の辺のアップデーターは毎フレーム `pop_tips()` と `add_tip()` を行って先端を再配置します。そのため、頂点を動かしたりレイアウトを変更しても先端が引き伸ばされて変形しません。また、これが Graph より1レイヤー多くコストがかかる理由です。
+> - DiGraph の辺のアップデータは毎フレーム `pop_tips()` と `add_tip()` を行って先端を再配置します。そのため、頂点を動かしたりレイアウトを変更しても先端が引き伸ばされて変形しません。また、これが Graph より1レイヤー多くコストがかかる理由です。
 > - 「二重矢印の無向グラフ」を描くには、`Graph(..., edge_type=DoubleArrow)` を使用してください（`CurvedArrow` は `Line` のサブクラスではないため `TypeError` になります）。
 
 ## from_networkx — networkx グラフから構築
@@ -271,4 +271,4 @@ class FromNetworkxDemo(Scene):
 
 ---
 
-関連: [Graph Editing and Layout](01b-グラフの編集とレイアウト変換.md) · [Vector Fields and Streamlines](02-ベクトル場-ArrowVectorField-と-VectorField.md) · [StreamLines](02b-StreamLines.md)
+関連: [グラフの編集とレイアウト変換](01b-グラフの編集とレイアウト変換.md) · [ベクトル場: ArrowVectorField と VectorField](02-ベクトル場-ArrowVectorField-と-VectorField.md) · [StreamLines](02b-StreamLines.md)

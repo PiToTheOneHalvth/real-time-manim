@@ -51,7 +51,7 @@ win = MLWindow(960, 540)
 win.scene = self
 ```
 
-Estas dos líneas crean la ventana RTM y vinculan la escena actual a ella (RTM siempre renderiza a 1920×1080, por lo que el 960×540 entre paréntesis se corrige automáticamente a 1920×1080). En `real-time-manim`, las ventanas se renderizan mediante `MLWindow`, impulsada por Vulkan: el `cairo renderer` de Python ha sido sustituido por completo por el motor Vulkan, lo que acelera el renderizado.
+Estas dos líneas crean la ventana RTM y vinculan la escena actual a ella (RTM siempre renderiza a 1920×1080, por lo que el 960×540 se corrige automáticamente a 1920×1080). En `real-time-manim`, las ventanas se renderizan mediante `MLWindow`, impulsada por Vulkan: el `cairo renderer` de Python ha sido sustituido por completo por el motor Vulkan, lo que acelera el renderizado.
 
 ```python
 circle = Circle()# crear un círculo

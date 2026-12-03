@@ -203,4 +203,4 @@ class Page_01b_Sweeps_and_Waves(Scene):
 > - `ApplyWave`의 `time_width`/`ripples`는 모두 객체의 **폭**에 상대적입니다; 더 넓은 객체에 같은 매개변수를 사용하면 파동이 더 평평해집니다.
 
 시연되지 않음: `ShowPassingFlash`가 끝난 후 "전체 획 복원" (`remover=False`) 동작 — 연결되어 있습니다 (`remover` 매개변수는 2026-10-16에 완성됨, 테스트 `tests/test_gap_indication_fade.py`): `remover=True` (기본값)면 `clean_up_from_scene`이 오각형을 씬에서 제거합니다; 예제는 스윕 자체만 시연하므로 이 페이지에는 아직 `remover=False` 비디오가 없습니다.
-관련: [Indicate and Flash](01-Indicate와-Flash-Indicate-Flash-Blink.md), [Circumscribe and Focus](02-Circumscribe와-Focus-Circumscribe-FocusOn-Wiggle.md), [Transform Core](../변환/01-Transform-Core-Turn-A-into-B.md)
+관련: [Indicate와 Flash (Indicate, Flash, Blink)](01-Indicate와-Flash-Indicate-Flash-Blink.md), [Circumscribe와 Focus (Circumscribe, FocusOn, Wiggle)](02-Circumscribe와-Focus-Circumscribe-FocusOn-Wiggle.md), [Transform Core](../변환/01-Transform-Core-Turn-A-into-B.md)

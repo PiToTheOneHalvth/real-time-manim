@@ -97,7 +97,7 @@ class GraphConfigDemo(Scene):
 | `"spiral"` | सर्पिल | - | ऊपर के समान |
 | `"tree"` | स्तरित वृक्ष | `root_vertex`, वैकल्पिक `{"vertex_spacing", "orientation": "down"}` की आवश्यकता है | ऊपर के समान |
 | `{vertex: [x,y,z]}` | हस्तलिखित निर्देशांक dict | - | ऊपर के समान |
-| `callable` | कस्टम लेआउट फ़ंक्शन, हस्ताक्षर `(nx_graph, scale=2, **kwargs) -> dict` | `layout_config` के माध्यम से कस्टम पैरामीटर पास करें | ऊपर के समान |
+| `callable` | कस्टम लेआउट फ़ंक्शन, सिग्नेचर `(nx_graph, scale=2, **kwargs) -> dict` | `layout_config` के माध्यम से कस्टम पैरामीटर पास करें | ऊपर के समान |
 
 #### उदाहरण: तीन लेआउट की तुलना
 

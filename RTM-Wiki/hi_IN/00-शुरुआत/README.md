@@ -2,7 +2,7 @@
 
 > फ़ीचर सूचकांक · 6 पृष्ठ।
 
-| पृष्ठ | विशेषताएँ |
+| पृष्ठ | फ़ीचर |
 | --- | --- |
 | [01-इंस्टॉलेशन](01-इंस्टॉलेशन.md) | Python 3.11+ · pip install real-time-manim · Vulkan / MoltenVK · ffmpeg · typst · LaTeX |
 | [02-क्विकस्टार्ट](02-क्विकस्टार्ट.md) | पहला दृश्य · MLWindow · win.scene · win.play · fast_record_scene · Transform |

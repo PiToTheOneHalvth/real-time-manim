@@ -4,7 +4,7 @@ Dieser Abschnitt behandelt die drei Satzklassen `Tex` / `MathTex` / `SingleStrin
 
 > **Sowohl RTM als auch ManimCE nutzen LaTeX**: `Tex` / `MathTex` benötigen eine funktionierende LaTeX-Distribution auf dem Rechner; wenn Sie kein LaTeX installieren möchten, verwenden Sie [Typst](10-Typst.md) (`Typst` / `TypstMath`, oder schreiben Sie einfach `MathTex` und lassen Sie RTM es automatisch weiterleiten).
 >
-> **Der erste Render wartet auf den Compiler**: bei kaltem Cache kann ein LaTeX-Compile 1–2 Sekunden stocken; bei sichtbarem Fenster blendet RTM einen kleinen Hinweis „Formel wird kompiliert“ ein (siehe [Quickstart](../00-Erste-Schritte/02-Schnellstart.md)); das ist kein Hänger.
+> **Der erste Render wartet auf den Compiler**: bei kaltem Cache kann ein LaTeX-Compile 1–2 Sekunden stocken; bei sichtbarem Fenster blendet RTM einen kleinen Hinweis „Formel wird kompiliert“ ein (siehe [Schnellstart](../00-Erste-Schritte/02-Schnellstart.md)); das ist kein Hänger.
 
 ## Parameter
 

@@ -153,4 +153,4 @@ O que este código faz: à esquerda, os 6 primeiros nomes de `get_styles_list()`
 
 ---
 
-Veja também: [Text](08-Texto.md) · [LaTeX](09-LaTeX.md) · [Tables](14-Tabelas.md)
+Veja também: [Text](08-Texto.md) · [LaTeX](09-LaTeX.md) · [Tabelas](14-Tabelas.md)

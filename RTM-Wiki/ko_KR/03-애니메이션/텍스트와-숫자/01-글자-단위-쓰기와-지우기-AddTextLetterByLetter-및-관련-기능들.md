@@ -2,7 +2,7 @@
 
 한 번에 한 글자씩 `Text`를 표시하거나 숨기는 세 가지 애니메이션 클래스입니다. `AddTextLetterByLetter`와 `RemoveTextLetterByLetter`는 렌더링 검증을 거쳤으며(두 엔진에서 프레임 단위로 정렬됨), `AddTextWordByWord`는 상위 구현이 깨져 있어 권장하지 않습니다(아래 참조).
 
-커서가 있는 타자기 효과는 [01b-커서와-함께-타이핑-TypeWithCursor-UntypeWithCursor](01b-커서와-함께-타이핑-TypeWithCursor-UntypeWithCursor.md)를 참조하세요. `Write`/`Unwrite`는 "한 획으로 쓰기/지우기"에 해당하며 생성 및 제거 챕터에 속합니다. [Create and the drawing family](../생성-및-제거/01-Create와-드로잉-계열-Create-Write-DrawBorderThenFill-ShowPartial.md)와 [Reverse removal](../생성-및-제거/02-역방향-제거-Uncreate-Unwrite-Add.md)을 참조하세요. 이 페이지에서는 다루지 않습니다.
+커서가 있는 타자기 효과는 [01b-커서와-함께-타이핑-TypeWithCursor-UntypeWithCursor](01b-커서와-함께-타이핑-TypeWithCursor-UntypeWithCursor.md)를 참조하세요. `Write`/`Unwrite`는 "한 획으로 쓰기/지우기"에 해당하며 생성 및 제거 챕터에 속합니다. [Create와 드로잉 계열](../생성-및-제거/01-Create와-드로잉-계열-Create-Write-DrawBorderThenFill-ShowPartial.md)와 [역방향 제거](../생성-및-제거/02-역방향-제거-Uncreate-Unwrite-Add.md)을 참조하세요. 이 페이지에서는 다루지 않습니다.
 
 ## 매개변수
 

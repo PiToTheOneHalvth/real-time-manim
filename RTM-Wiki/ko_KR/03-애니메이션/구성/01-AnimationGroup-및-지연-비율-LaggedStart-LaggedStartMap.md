@@ -196,4 +196,4 @@ class LaggedStartMapDemo(Scene):
 
 ---
 
-관련: [Succession](02-Succession-순차-재생.md) · [Special entrances](../이동과-회전/03-특수-등장-Broadcast.md) · [play and wait parameters](../공통/02-Scene.play-wait-pause-wait_until-매개변수.md)
+관련: [Succession](02-Succession-순차-재생.md) · [특수 등장: Broadcast](../이동과-회전/03-특수-등장-Broadcast.md) · [Scene.play / wait / pause / wait_until 매개변수](../공통/02-Scene.play-wait-pause-wait_until-매개변수.md)

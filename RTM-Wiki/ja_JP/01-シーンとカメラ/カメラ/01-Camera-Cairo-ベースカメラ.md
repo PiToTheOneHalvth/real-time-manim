@@ -228,4 +228,4 @@ def set_background_from_func(self, coords_to_colors_func: Callable[[np.ndarray],
 
 ---
 
-関連: [MovingCamera](02-MovingCamera-可動カメラ.md), [ThreeDCamera](03-ThreeDCamera-3Dカメラ.md), [MovingCameraScene](../特殊シーン/01-MovingCameraScene-カメラのパンとズーム.md), [Scene basics](../シーン/01-シーンの基本.md)
+関連: [MovingCamera](02-MovingCamera-可動カメラ.md), [ThreeDCamera](03-ThreeDCamera-3Dカメラ.md), [MovingCameraScene](../特殊シーン/01-MovingCameraScene-カメラのパンとズーム.md), [シーンの基本](../シーン/01-シーンの基本.md)

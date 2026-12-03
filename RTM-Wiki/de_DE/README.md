@@ -1,6 +1,6 @@
 # RTM-Wiki (deutsches Handbuch)
 
-Eine Momentaufnahme des deutschen Handbuchs für Real-Time-Manim (RTM): **123 Seiten**, 9 Kapitel, **351** Beispielclips.
+Ein Snapshot des deutschen Handbuchs für Real-Time-Manim (RTM): **123 Seiten**, 9 Kapitel, **351** Beispielclips.
 
 Jede API erhält ihren eigenen Abschnitt, jeweils mit einem Beispielvideo; die Parametertabellen legen dar, „was übergeben werden darf / was man vermeiden sollte / warum es keine Wirkung hat“.
 
@@ -34,7 +34,7 @@ Innerhalb eines Kapitels:
 
 1. Mit der `README.md` des Kapitels beginnen und dann in die benötigten Seiten wechseln;
 2. Jede Seite hat eine feste Struktur: **ein Abschnitt pro Funktion (oder Parametergruppe)** mit Signatur, Parametertabelle, vollständigem Beispielcode, einem Beispielvideo und optionalen Hinweisen;
-3. In den Parametertabellen: `accepted` = verwendbare Werte; `not recommended` = verwendbar, aber nicht empfohlen; `not wired / unwired` = RTM liest den Wert nicht (die Beschreibung nennt die Alternative);
+3. In den Parametertabellen bedeutet **eintragen** = zulässige Werte, **nicht ausfüllen** = der Schlüssel wirkt tatsächlich, also Finger weg, und **nicht angebunden** = RTM liest den Schlüssel nicht (die Beschreibung nennt den Ersatz);
 4. Das Video zeigt nur die Wirkung des Parameters — maßgeblich sind die Parametertabelle und der Text unter „Was dieser Code tut“.
 
 ## Wie die Beispiele erzeugt werden
@@ -49,7 +49,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
 ```
 
-- Die Ausgabe ist fest auf **1920×1080@60** (ein Skript, das `MLWindow(960, 540)` schreibt, wird korrigiert und gibt einen Hinweis aus; das ist beabsichtigt);
+- Die Ausgabe ist auf **1920×1080@60** festgelegt (ein Skript, das `MLWindow(960, 540)` schreibt, wird korrigiert und gibt einen Hinweis aus; das ist beabsichtigt);
 - Zum Ausführen eines Skripts muss `PYTHONPATH` auf das Wurzelverzeichnis des real-time-manim-Repositories zeigen (oder man führt es innerhalb dieses Repositories aus);
 - Das `<video>` jeder Seite liegt unter `../en_US/<chapter>/assets/RTM output` und heißt `<page>-<sample>.mp4`.
 

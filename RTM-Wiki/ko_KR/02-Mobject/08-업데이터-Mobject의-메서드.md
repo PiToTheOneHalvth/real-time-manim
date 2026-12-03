@@ -208,7 +208,7 @@ class AlwaysDemo(Scene):
 
 > 참고: `.always.method(...)`의 매개변수는 **부착 시 한 번만 평가됩니다** — `t.always.next_to(sq, UP)`처럼 작성하는 것은 괜찮습니다 (`sq`는 참조이므로 매 실행마다 위치를 새로 읽습니다). 하지만 매개변수 표현식을 매 프레임 다시 계산할 것이라고 기대하지 마세요. 프레임마다 동적인 매개변수에는 정직하게 `add_updater(lambda m: m.next_to(target(), UP))`를 사용하세요.
 >
-> 모듈 수준의 `always` 함수와는 다른 것입니다 ([Updater Utilities](08b-업데이터-유틸리티-모듈-레벨.md) 참조).
+> 모듈 수준의 `always` 함수와는 다른 것입니다 ([업데이터 유틸리티](08b-업데이터-유틸리티-모듈-레벨.md) 참조).
 
 ### get_updaters / get_time_based_updaters / has_time_based_updater / match_updaters
 

@@ -4,7 +4,7 @@ O RTM tem um caminho de renderização **Typst** integrado: componha fórmulas e
 
 > **Apenas RTM**: `Typst` / `TypstMath` são classes de composição do RTM; o ManimCE 0.21 **não** tem `TypstMath`, então todos os três exemplos desta seção são **apenas renderizações RTM** (não há equivalente no ManimCE).
 >
-> **A primeira renderização espera pelo compilador**: com cache frio, uma compilação Typst (ou LaTeX de fallback) leva de algumas centenas de milissegundos a um ou dois segundos; com uma janela visível, o RTM exibe um pequeno aviso de "compilando fórmula" (veja [Quickstart](../00-Introdução/02-Guia-de-início-rápido.md)); não é um travamento.
+> **A primeira renderização espera pelo compilador**: com cache frio, uma compilação Typst (ou LaTeX de fallback) leva de algumas centenas de milissegundos a um ou dois segundos; com uma janela visível, o RTM exibe um pequeno aviso de "compilando fórmula" (veja [Guia de início rápido](../00-Introdução/02-Guia-de-início-rápido.md)); não é um travamento.
 
 ## Parâmetros
 

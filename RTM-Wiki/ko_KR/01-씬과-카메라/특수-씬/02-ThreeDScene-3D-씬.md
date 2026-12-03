@@ -17,7 +17,7 @@ def __init__(self, camera_class: type[ThreeDCamera] = ThreeDCamera, ambient_came
 | `camera_class` | `type[ThreeDCamera]` | `ThreeDCamera` | 카메라 클래스예요. **전달 가능**: `ThreeDCamera`(기본값). 다른 것으로 바꾸는 것은 **권장하지 않음** — 아래의 모든 `phi`/`theta`/`gamma`/`zoom`이 `ThreeDCamera`의 속성을 기반으로 동작해요 |
 | `ambient_camera_rotation` | `dict \| None` | `None` | **저장만 되고 사용되지 않음**: `{"theta": 0.15}` 같은 형태인데, 업스트림에서는 `self.ambient_camera_rotation`에 걸어둘 뿐 라이브러리 어디에서도 읽지 않으며, 테스트에서도 프레임이 꿈쩍하지 않았어요. 회전하려면 `construct`에서 `begin_ambient_camera_rotation()`을 호출하세요(예제 3) |
 | `default_angled_camera_orientation_kwargs` | `dict \| None` | `{"phi": 70*DEGREES, "theta": -135*DEGREES}` | **저장만 되고 나중에야 사용됨**: 마찬가지로 먼저 저장만 되고, `set_to_default_angled_camera_orientation()`이 호출될 때만 읽혀 적용돼요(예제 1). 각도를 직접 설정하려면 `set_camera_orientation`을 사용하세요 |
-| `**kwargs` | `Any` | — | `Scene.__init__`으로 전달돼요(`random_seed` 등, [Scene Basics](../씬/01-씬-기초.md) 참고) |
+| `**kwargs` | `Any` | — | `Scene.__init__`으로 전달돼요(`random_seed` 등, [씬 기초](../씬/01-씬-기초.md) 참고) |
 
 > **반환**: 없음(인스턴스를 생성해요).
 
@@ -462,4 +462,4 @@ class SpecialDemo(SpecialThreeDScene):
 
 ---
 
-관련: [ThreeDCamera](../카메라/03-ThreeDCamera-3D-카메라.md), [MovingCameraScene](01-MovingCameraScene-카메라-팬과-줌.md), [Scene Basics](../씬/01-씬-기초.md)
+관련: [ThreeDCamera](../카메라/03-ThreeDCamera-3D-카메라.md), [MovingCameraScene](01-MovingCameraScene-카메라-팬과-줌.md), [씬 기초](../씬/01-씬-기초.md)

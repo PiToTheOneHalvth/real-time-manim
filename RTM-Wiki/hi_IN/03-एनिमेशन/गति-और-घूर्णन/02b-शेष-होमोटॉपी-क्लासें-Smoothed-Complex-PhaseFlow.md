@@ -2,7 +2,7 @@
 
 मैनुअल के "7.3 Homotopy" में `Homotopy` के अलावा तीन क्लासें हैं: एक स्मूद किया गया बिंदुवार रीमैप, एक कॉम्प्लेक्स-फ़ंक्शन ड्राइव, और एक सदिश क्षेत्र जो विस्थापन संचित करता है।
 
-तीनों क्लासें रेंडर करने योग्य सत्यापित हैं (हस्ताक्षर मैनुअल से लिए गए हैं, स्रोत `animation/movement.py`), और तीनों उदाहरणों की अपनी-अपनी क्लिप है। साधारण कमांड-लाइन रेंडरिंग के अंतर्गत `SmoothedVectorizedHomotopy` को अपस्ट्रीम-बग के लिए एक वर्कअराउंड चाहिए (उदाहरण और नोट देखें)।
+तीनों क्लासें रेंडर करने योग्य सत्यापित हैं (सिग्नेचर मैनुअल से लिए गए हैं, स्रोत `animation/movement.py`), और तीनों उदाहरणों की अपनी-अपनी क्लिप है। साधारण कमांड-लाइन रेंडरिंग के अंतर्गत `SmoothedVectorizedHomotopy` को अपस्ट्रीम-बग के लिए एक वर्कअराउंड चाहिए (उदाहरण और नोट देखें)।
 
 ## पैरामीटर
 
@@ -12,7 +12,7 @@
 SmoothedVectorizedHomotopy(homotopy, mobject, run_time=3, apply_function_kwargs=None, **kwargs)
 ```
 
-`SmoothedVectorizedHomotopy(Homotopy)` को इनहेरिट करता है (**इसका अपना `__init__` नहीं है**, हस्ताक्षर पूरी तरह `Homotopy` से विरासत में मिलता है), `animation/movement.py` से (कोई डॉकस्ट्रिंग नहीं; स्रोत से व्यवस्थित)। `Homotopy` की तरह उपयोग होता है, लेकिन यह वक्र को स्मूद रखने के लिए हर फ़्रेम में परिणाम पर `make_smooth()` कॉल करता है (केवल `VMobject` के लिए मान्य, अन्यथा एक `assert` विफल होता है)।
+`SmoothedVectorizedHomotopy(Homotopy)` को इनहेरिट करता है (**इसका अपना `__init__` नहीं है**, सिग्नेचर पूरी तरह `Homotopy` से विरासत में मिलता है), `animation/movement.py` से (कोई डॉकस्ट्रिंग नहीं; स्रोत से व्यवस्थित)। `Homotopy` की तरह उपयोग होता है, लेकिन यह वक्र को स्मूद रखने के लिए हर फ़्रेम में परिणाम पर `make_smooth()` कॉल करता है (केवल `VMobject` के लिए मान्य, अन्यथा एक `assert` विफल होता है)।
 
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ class SmoothedHomotopyDemo(Scene):
 
         l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=1.8,", font_size=30, color=GREY_B)
         l2 = Text("                            rate_func=linear)", font_size=30, color=GREY_B)
-        sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # हस्ताक्षर लेबल
+        sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         c = Circle(radius=1.0, color=BLUE).set_fill(BLUE, 0.4).shift(DOWN * 1.5)   # नीला वृत्त
         win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.4)   # लेबल और वृत्त को फ़ेड-इन करें
 
@@ -98,7 +98,7 @@ class ComplexHomotopyDemo(Scene):
 
         l1 = Text("ComplexHomotopy(lambda z, t: z*e^(i*t*PI/2), sq,", font_size=30, color=GREY_B)
         l2 = Text("                run_time=1.8)", font_size=30, color=GREY_B)
-        sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # हस्ताक्षर लेबल
+        sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         sq = Square(side_length=1.6, color=RED).set_fill(RED, 0.4).shift(DOWN * 1.5)   # लाल वर्ग
         win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.4)   # लेबल और वर्ग को फ़ेड-इन करें
         win.play(ComplexHomotopy(lambda z, t: z * np.exp(1j * t * np.pi / 2), sq,   # पैरामीटर "complex_homotopy" (कॉम्प्लेक्स तल में घूर्णन)
@@ -153,7 +153,7 @@ class PhaseFlowDemo(Scene):
 
         l1 = Text("PhaseFlow(lambda p: [-p[1]-1.3, p[0], 0], dot,", font_size=30, color=GREY_B)
         l2 = Text("          virtual_time=1.2, run_time=2.0, rate_func=linear)", font_size=28, color=GREY_B)
-        sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # हस्ताक्षर लेबल
+        sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         dot = Dot(radius=0.13, color=GREY_B).shift(LEFT * 1.9 + DOWN * 1.3)   # सदिश क्षेत्र द्वारा धकेला गया बिंदु
         center = Dot(radius=0.06, color=GREY_B).shift(DOWN * 1.3)   # सदिश क्षेत्र के घूर्णन का केंद्र
         win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.4)   # लेबल और बिंदुओं को फ़ेड-इन करें

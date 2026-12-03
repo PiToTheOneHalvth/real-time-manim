@@ -1,6 +1,6 @@
 # 07-Graphen-und-Vektorfelder
 
-> Funktionsverzeichnis · 4 Seiten.
+> Funktionsindex · 4 Seiten.
 
 | Seite | Funktionen |
 | --- | --- |
