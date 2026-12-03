@@ -1,0 +1,73 @@
+# Scene-type benchmark harness
+
+The scripts behind the **RTM vs. ManimCE** table in
+[09 Performance by Scene Type](https://github.com/Team-Axioviva/real-time-manim/wiki/09-Performance).
+They used to live only in the git-ignored `out/` tree, so the numbers could not be
+reproduced on another machine; this directory is the tracked copy.
+
+Run on the target machine and compare against the table, but do not expect the same
+absolute numbers: the published ones come from a Windows laptop (Intel Core Ultra 7,
+Arc iGPU, 2026-11). Ratios travel; timings do not.
+
+## Setup
+
+Two interpreters, one per engine, because RTM and ManimCE must not be imported in the
+same process:
+
+```bash
+# RTM side
+python -m venv .venv-rtm && .venv-rtm/bin/pip install -e .
+
+# ManimCE side (the table used 0.21.0 + Cairo; macOS also needs cairo/pango)
+python -m venv .venv-ce && .venv-ce/bin/pip install "manim==0.21.0"
+```
+
+`ffmpeg` must be on `PATH`.
+
+## Rows and the script that produces each
+
+| Table row | RTM | ManimCE |
+| --- | --- | --- |
+| Vector primitives — 120 rotating squares + 2 labels | `scene_types_rtm.py vector` | `scene_types_ce.py vector` |
+| Dense vector — 800 rotating circles | `scene_types_rtm.py heavy` | `scene_types_ce.py heavy` |
+| Text — 10 labels with updaters | `scene_types_rtm.py text` | `scene_types_ce.py text` |
+| Static backdrop — 1,200 squares + 8 labels, one rotor | `scene_types_rtm.py static` | `scene_types_ce.py static` |
+| Image — 1600×900 still, slow growth | `images_rtm.py` | `images_ce.py` |
+| Image + scrim — alpha scrim over the same still | `images_rtm.py scrim` | `images_ce.py scrim` |
+| Dense surface — painter | `surface_rtm.py` | `surface_ce.py` (`CESurf`, via `manim`) |
+| Dense surface — mesh | `surface_mesh_rtm.py` | — (RTM only) |
+
+## Commands
+
+```bash
+# 1-4: 240 frames each -> out/bench/scene_types/{rtm,ce}/<case>.mp4
+.venv-rtm/bin/python scripts/bench/scene_types_rtm.py all
+.venv-ce/bin/python  scripts/bench/scene_types_ce.py  all
+
+# 5-6: one still, then the same still in both engines
+.venv-rtm/bin/python scripts/bench/make_keyframe.py
+.venv-rtm/bin/python scripts/bench/images_rtm.py          # and: images_rtm.py scrim
+.venv-ce/bin/python  scripts/bench/images_ce.py           # and: images_ce.py scrim
+
+# 7-8: 60 frames, per-frame cost (no encode)
+.venv-rtm/bin/python scripts/bench/surface_rtm.py         # add --record for the mp4
+.venv-rtm/bin/python scripts/bench/surface_mesh_rtm.py
+
+# CE side of row 7 (CESurf in surface_ce.py)
+.venv-ce/bin/manim -ql --disable_caching scripts/bench/surface_ce.py CESurf
+```
+
+Every run prints its own timing; the RTM scene-type scripts print
+`[rtm] <case> <seconds> s (<ms>/frame, 240 frames)`, which is the figure to put in the
+table. Report the median of three runs, as the published numbers do.
+
+## Notes
+
+- `scene_types_*.py` record 240 frames (4 s at 60 fps); `surface_*.py` time 60 frames
+  through `FrameServer.render_frame` without encoding, matching the "per-frame" rows.
+- `make_keyframe.py` regenerates the still itself (1600×900 escape-time field), so the
+  harness has no dependency on `examples/burning_ship.py` or its cache. Image content
+  does not affect the measurement — a texture uploads once and the GPU scales it.
+- The CE scripts use `Cambria`; if macOS lacks it, change `font="Cambria"` to a font you
+  have (e.g. `"Times New Roman"`) so both engines measure the same thing.
+- Outputs land in `out/bench/` (git-ignored).
