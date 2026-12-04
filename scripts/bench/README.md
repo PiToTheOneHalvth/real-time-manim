@@ -24,6 +24,37 @@ python -m venv .venv-ce && .venv-ce/bin/pip install "manim==0.21.0"
 
 `ffmpeg` must be on `PATH`.
 
+## Compare both engines in one run
+
+`compare.py` runs every recorded row **interleaved** (`RTM -> CE`, case by case,
+repetition by repetition) and prints one ratio table. Use it instead of running the
+two `all` batches back to back: on a laptop that drifts, back-to-back batches give
+each engine a different machine state, and the ratio absorbs that error.
+
+```bash
+python scripts/bench/compare.py                    # rows 1-6, median of 3
+python scripts/bench/compare.py --reps 5           # more repetitions
+python scripts/bench/compare.py --cases text,static --reps 3
+```
+
+```text
+case            RTM  ManimCE     CE/RTM
+----------------------------------------
+vector           27       42      1.56x
+heavy           136      184      1.35x
+...
+```
+
+It prints the medians and writes the raw numbers to `out/bench/compare.json`
+(hostname, platform, Python version, per-case medians) — send that file back when
+reporting a run on another machine. `--rtm-python` / `--ce-python` point at separate
+virtualenvs; one interpreter with both packages is fine because each engine runs in
+its own subprocess.
+
+Rows 7-8 (the 9,800-face surfaces) are not included: the CE side is a multi-minute
+`manim` render rather than a 240-frame record. Run those with the `surface_*`
+scripts below.
+
 ## Rows and the script that produces each
 
 | Table row | RTM | ManimCE |
