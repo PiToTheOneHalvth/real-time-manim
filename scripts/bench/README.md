@@ -61,6 +61,28 @@ Every run prints its own timing; the RTM scene-type scripts print
 `[rtm] <case> <seconds> s (<ms>/frame, 240 frames)`, which is the figure to put in the
 table. Report the median of three runs, as the published numbers do.
 
+## Hardware encoder (experimental)
+
+The default is x264 (`-crf 18 -preset fast`), which is what every published number
+describes. `RTM_VIDEO_ENCODER` swaps in another ffmpeg encoder and
+`RTM_VIDEO_BITRATE` (default `12M`) replaces CRF:
+
+```bash
+# macOS: does the media engine beat x264 on the light rows?
+RTM_VIDEO_ENCODER=h264_videotoolbox python scripts/bench/compare.py --cases text,static
+
+# Windows with an Intel iGPU
+RTM_VIDEO_ENCODER=h264_qsv RTM_VIDEO_BITRATE=3M python scripts/bench/compare.py --cases text,static
+```
+
+Measured caveat (Windows, Core Ultra 7 + Arc, same light scene): x264 12.8 ms/frame,
+`h264_qsv` **18.3 ms/frame** at 12M and 25.4 at 3M.  Hardware encode is not free here
+because the frame is already in CPU memory after readback: ffmpeg still converts
+BGRA to NV12 and uploads it to the encoder, and that costs more than x264's own
+conversion.  The zero-copy version (encode from the GPU image, no readback) is a
+different, much larger change.  Always measure on the target machine before
+quoting a hardware-encoder number.
+
 ## Notes
 
 - `scene_types_*.py` record 240 frames (4 s at 60 fps); `surface_*.py` time 60 frames
