@@ -1015,7 +1015,10 @@ class PlayMixin:
                     # The frame cannot change during this wait: encode the one
                     # we already drew again instead of re-rendering the scene.
                     if in_segment:
-                        self._pipe_write(frozen_bytes)
+                        if getattr(self, '_vt_mode', False):
+                            self._capture_fast_frame()
+                        else:
+                            self._pipe_write(frozen_bytes)
                     self._fast_record_frame_idx += 1
                     continue
                 if frozen_repeat and frozen_bmp is not None:
@@ -1060,7 +1063,7 @@ class PlayMixin:
                     if getattr(self, '_fast_record_count_only', False):
                         pass
                     elif getattr(self, '_fast_record_pipe_mode', True):
-                        if frozen_repeat:
+                        if frozen_repeat and not getattr(self, '_vt_mode', False):
                             # First frame of the hold: flush whatever frame the
                             # previous play parked in the readback-slot ring (it
                             # belongs to that play) and capture this one
@@ -1078,7 +1081,7 @@ class PlayMixin:
                             self._pipe_write(data)
                             frozen_bytes = bytes(data)
                         else:
-                            self._capture_screenshot_to_pipe()
+                            self._capture_fast_frame()
                     else:
                         path = os.path.join(
                             self._fast_record_path,
@@ -1900,7 +1903,7 @@ class PlayMixin:
                         if not self.tick():
                             break
                         if getattr(self, '_fast_record_pipe_mode', True):
-                            self._capture_screenshot_to_pipe()
+                            self._capture_fast_frame()
                         else:
                             bmp = os.path.join(
                                 self._fast_record_path,
