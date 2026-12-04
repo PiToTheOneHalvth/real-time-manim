@@ -1046,8 +1046,9 @@ class PlayMixin:
             # The kwarg is passed only when a capture really is due: a plain
             # live play needs no readback, and a stand-in timeline in the tests
             # implements the original no-argument signature.
-            _want_readback = bool(self._fast_record or
-                                  getattr(self, '_recording', False))
+            _want_readback = bool((self._fast_record or
+                                   getattr(self, '_recording', False))
+                                  and not getattr(self, '_vt_mode', False))
             if not (tl.render_at(k * dt, readback=True) if _want_readback
                     else tl.render_at(k * dt)):
                 # tick() answered False: the window is gone, so stop instead of
