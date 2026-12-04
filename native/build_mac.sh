@@ -92,15 +92,22 @@ for src in "${SOURCES[@]}"; do
     clang "${CFLAGS[@]}" -c "$src" -o "$obj"
 done
 
-# platform_mac.m — Objective-C (Cocoa + Metal window layer).
+# platform_mac.m - Objective-C (Cocoa + Metal window layer).
 echo "[CMD] clang -c platform_mac.m"
 clang "${CFLAGS[@]}" -c platform_mac.m -o "$OBJDIR/platform_mac.o"
 OBJS+=("$OBJDIR/platform_mac.o")
+
+# vt_record.m - Objective-C (VideoToolbox probe / zero-copy recorder).
+echo "[CMD] clang -c vt_record.m"
+clang "${CFLAGS[@]}" -c vt_record.m -o "$OBJDIR/vt_record.o"
+OBJS+=("$OBJDIR/vt_record.o")
 
 echo "[INFO] Linking $OUT ..."
 clang -dynamiclib -mmacosx-version-min="$MACOS_MIN" -o "$OUT" "${OBJS[@]}" \
     -L"$MOLTENVK_DIR" -lMoltenVK \
     -framework Cocoa -framework Metal -framework QuartzCore \
+    -framework Foundation -framework AVFoundation -framework CoreMedia \
+    -framework CoreVideo -framework VideoToolbox -framework IOSurface \
     -Wl,-install_name,@rpath/vulkan_core.dylib \
     -Wl,-rpath,"$MOLTENVK_DIR"
 
