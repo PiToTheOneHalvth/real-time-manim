@@ -146,7 +146,7 @@ static int rtm_synthetic_encode(double *ms_per_frame) {
             initWithAssetWriterInput:input
             sourcePixelBufferAttributes:attrs];
     [writer addInput:input];
-    if (![writer startWriting] || ![writer startSessionAtSourceTime:kCMTimeZero]) {
+    if (![writer startWriting]) {
         fprintf(stderr, "[vt] startWriting: %s\n",
                 [[[writer error] localizedDescription] UTF8String]);
         [adaptor release];
@@ -154,6 +154,7 @@ static int rtm_synthetic_encode(double *ms_per_frame) {
         [writer release];
         return 0;
     }
+    [writer startSessionAtSourceTime:kCMTimeZero];
 
     NSDate *started = [NSDate date];
     int encoded = 0;
