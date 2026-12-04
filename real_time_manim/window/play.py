@@ -1063,7 +1063,8 @@ class PlayMixin:
                 if in_segment:
                     if getattr(self, '_fast_record_count_only', False):
                         pass
-                    elif getattr(self, '_fast_record_pipe_mode', True):
+                    elif (getattr(self, '_fast_record_pipe_mode', True)
+                          or getattr(self, '_vt_mode', False)):
                         if frozen_repeat and not getattr(self, '_vt_mode', False):
                             # First frame of the hold: flush whatever frame the
                             # previous play parked in the readback-slot ring (it
@@ -1903,7 +1904,8 @@ class PlayMixin:
                         self.request_readback()
                         if not self.tick():
                             break
-                        if getattr(self, '_fast_record_pipe_mode', True):
+                        if (getattr(self, '_fast_record_pipe_mode', True)
+                                or getattr(self, '_vt_mode', False)):
                             self._capture_fast_frame()
                         else:
                             bmp = os.path.join(

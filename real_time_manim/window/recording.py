@@ -441,6 +441,13 @@ class RecordingMixin:
         start.restype = ctypes.c_int
         start.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int,
                           ctypes.c_int, ctypes.c_int]
+        # AVAssetWriter refuses to start on an existing file ("Cannot Save",
+        # -11823) and `overwrite=True` only skips fast_record_scene's own
+        # guard -- the pipe relies on `ffmpeg -y` for this.
+        try:
+            os.unlink(self._fast_record_path)
+        except FileNotFoundError:
+            pass
         bitrate = int(os.environ.get("RTM_VT_BITRATE", "12000000"))
         if not start(os.fsencode(self._fast_record_path), w, h, fps, bitrate):
             print("[FastRecord] VideoToolbox unavailable; using the x264 pipe")
