@@ -363,6 +363,11 @@ int Vulkan_VTCapture(int frame_index) {
             return 0;
         }
         id<MTLTexture> dst = CVMetalTextureGetTexture(cv_tex);
+        if (!dst) {
+            CFRelease(cv_tex);
+            CVPixelBufferRelease(pb);
+            return 0;
+        }
         id<MTLCommandBuffer> cb = [g_vt_queue commandBuffer];
         id<MTLBlitCommandEncoder> blit = [cb blitCommandEncoder];
         [blit copyFromTexture:src sourceSlice:0 sourceLevel:0
