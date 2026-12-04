@@ -97,6 +97,12 @@ RTM_EXPORT int SaveScreenshotRawBGRA(unsigned char *out, int out_cap, int *out_s
 RTM_EXPORT int SaveScreenshotSlotBGRA(int slot, unsigned char *out,
                                                  int out_cap, int *out_size);
 
+#if defined(__APPLE__)
+// macOS only: probe whether the rendered image can go to VideoToolbox
+// without a CPU readback (vt_record.m; run scripts/probe_mac_vt.py).
+RTM_EXPORT int Vulkan_VTProbe(void);
+#endif
+
 // Rendered polyline: up to MAX_STRIP_POINTS vertices, copied verbatim.  Exposed
 // for the text/line-strip senders; silently truncates above the cap (see
 // draw_line.c).

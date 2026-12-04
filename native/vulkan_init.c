@@ -480,7 +480,36 @@ static void CreateLogicalDevice(void) {
 
     dci.ppEnabledExtensionNames = exts;
 #elif defined(__APPLE__)
-    const char *exts[] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME, "VK_KHR_portability_subset" };
+    // VK_EXT_metal_objects lets vt_record.m hand the rendered swapchain image
+    // to VideoToolbox without a CPU readback.  It is optional: enable it only
+    // when MoltenVK lists it, because an unknown extension fails device
+    // creation outright.
+    const char *exts[3] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME,
+                            "VK_KHR_portability_subset", NULL };
+
+    uint32_t enabled_ext_count = 2;
+
+    {
+        uint32_t available = 0;
+
+        if (vkEnumerateDeviceExtensionProperties(g_phys_dev, NULL, &available, NULL)
+                == VK_SUCCESS && available > 0) {
+            VkExtensionProperties *props =
+                (VkExtensionProperties *)calloc(available, sizeof(*props));
+
+            if (props && vkEnumerateDeviceExtensionProperties(
+                    g_phys_dev, NULL, &available, props) == VK_SUCCESS) {
+                for (uint32_t i = 0; i < available; i++) {
+                    if (strcmp(props[i].extensionName,
+                               "VK_EXT_metal_objects") == 0) {
+                        exts[enabled_ext_count++] = "VK_EXT_metal_objects";
+                        break;
+                    }
+                }
+            }
+            free(props);
+        }
+    }
 
     VkDeviceCreateInfo dci = {0};
 
@@ -490,7 +519,7 @@ static void CreateLogicalDevice(void) {
 
     dci.pQueueCreateInfos = &qci;
 
-    dci.enabledExtensionCount = 2;
+    dci.enabledExtensionCount = enabled_ext_count;
 
     dci.ppEnabledExtensionNames = exts;
 #else /* __linux__ */
