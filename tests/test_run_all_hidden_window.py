@@ -29,7 +29,10 @@ if REPO not in sys.path:
 
 import pytest
 
-import run_all
+# ``run_all.py`` is a local batch-render script (git-ignored), not part of the
+# package: a clean clone must skip this file, not abort collection.
+run_all = pytest.importorskip(
+    "run_all", reason="dev-only test: run_all.py is a local batch script")
 
 
 def _runner_source():
@@ -50,6 +53,10 @@ def test_runner_creates_window_hidden_before_scene_lifecycle():
         "_hidden_default must be set BEFORE scene_lifecycle constructs the window")
 
 
+@pytest.mark.skipif(
+    sys.platform != "win32",
+    reason="polls IsWindowVisible through user32, which only exists on Windows",
+)
 def test_hidden_window_is_never_visible():
     """Behavioural proof: a window built with ``_hidden_default=True`` never shows."""
     ctypes = __import__("ctypes")

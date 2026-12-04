@@ -24,6 +24,37 @@ python -m venv .venv-ce && .venv-ce/bin/pip install "manim==0.21.0"
 
 `ffmpeg` must be on `PATH`.
 
+## Compare both engines in one run
+
+`compare.py` runs every recorded row **interleaved** (`RTM -> CE`, case by case,
+repetition by repetition) and prints one ratio table. Use it instead of running the
+two `all` batches back to back: on a laptop that drifts, back-to-back batches give
+each engine a different machine state, and the ratio absorbs that error.
+
+```bash
+python scripts/bench/compare.py                    # rows 1-6, median of 3
+python scripts/bench/compare.py --reps 5           # more repetitions
+python scripts/bench/compare.py --cases text,static --reps 3
+```
+
+```text
+case            RTM  ManimCE     CE/RTM
+----------------------------------------
+vector           27       42      1.56x
+heavy           136      184      1.35x
+...
+```
+
+It prints the medians and writes the raw numbers to `out/bench/compare.json`
+(hostname, platform, Python version, per-case medians) — send that file back when
+reporting a run on another machine. `--rtm-python` / `--ce-python` point at separate
+virtualenvs; one interpreter with both packages is fine because each engine runs in
+its own subprocess.
+
+Rows 7-8 (the 9,800-face surfaces) are not included: the CE side is a multi-minute
+`manim` render rather than a 240-frame record. Run those with the `surface_*`
+scripts below.
+
 ## Rows and the script that produces each
 
 | Table row | RTM | ManimCE |
@@ -60,6 +91,28 @@ python -m venv .venv-ce && .venv-ce/bin/pip install "manim==0.21.0"
 Every run prints its own timing; the RTM scene-type scripts print
 `[rtm] <case> <seconds> s (<ms>/frame, 240 frames)`, which is the figure to put in the
 table. Report the median of three runs, as the published numbers do.
+
+## Hardware encoder (experimental)
+
+The default is x264 (`-crf 18 -preset fast`), which is what every published number
+describes. `RTM_VIDEO_ENCODER` swaps in another ffmpeg encoder and
+`RTM_VIDEO_BITRATE` (default `12M`) replaces CRF:
+
+```bash
+# macOS: does the media engine beat x264 on the light rows?
+RTM_VIDEO_ENCODER=h264_videotoolbox python scripts/bench/compare.py --cases text,static
+
+# Windows with an Intel iGPU
+RTM_VIDEO_ENCODER=h264_qsv RTM_VIDEO_BITRATE=3M python scripts/bench/compare.py --cases text,static
+```
+
+Measured caveat (Windows, Core Ultra 7 + Arc, same light scene): x264 12.8 ms/frame,
+`h264_qsv` **18.3 ms/frame** at 12M and 25.4 at 3M.  Hardware encode is not free here
+because the frame is already in CPU memory after readback: ffmpeg still converts
+BGRA to NV12 and uploads it to the encoder, and that costs more than x264's own
+conversion.  The zero-copy version (encode from the GPU image, no readback) is a
+different, much larger change.  Always measure on the target machine before
+quoting a hardware-encoder number.
 
 ## Notes
 

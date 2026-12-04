@@ -12,7 +12,7 @@
 - Package name: `real-time-manim` (hyphens). Import name: `real_time_manim` (underscores).
 - It **bundles ManimCE 0.21.0** and re-exports the whole namespace — one import gives the renderer *and* every shape/animation/colour.
 - **There is no `manim` CLI.** It is a Python library: `MLWindow`, `fast_record_scene` / `record_scene`, `FrameServer`, `FramePreview`, `Timeline`.
-- Key capabilities: live 1920×1080@60 window, 1.9–2.8× faster MP4 recording, O(1) frame seeking, `MathTex` routed to an in-process Typst backend (no LaTeX install needed).
+- Key capabilities: live 1920×1080@60 window, 1.9–2.8× faster MP4 recording on mixed scenes (per-scene ratios are machine-specific; GPU-bound rows gain more, text-only rows can lose), O(1) frame seeking, `MathTex` routed to an in-process Typst backend (no LaTeX install needed).
 - Version: read `pyproject.toml` (`project.version`); at runtime use `import real_time_manim; real_time_manim.__version__` (note: a repo-tree run can print the version of the last pip-installed copy — check `git log -1` when it matters).
 - Python >= 3.11. Windows 10+ and Linux (X11 through XCB; an XWayland desktop works) run out of the box once the native library is built or installed; macOS needs MoltenVK at runtime. Recording requires `ffmpeg` on `PATH`.
 - A machine with no display (server, container, bare SSH) cannot open a window: `RuntimeError: no X11 display ...`. Use Xvfb for headless frame export.

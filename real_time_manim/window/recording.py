@@ -118,15 +118,34 @@ def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
         "-video_size", "%dx%d" % (width, height),
         "-framerate", str(fps),
         "-i", "-",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p",
+        "-pix_fmt", "yuv420p",
         "-vf", video_filter,
         "-color_range", "pc",
-        "-crf", "18", "-preset", "fast",
-    ]
+    ] + _encoder_args()
     if threads is not None:
         args += ["-threads", str(int(threads))]
     args.append(out_path)
     return args
+
+
+def _encoder_args():
+    """The codec half of the ffmpeg argv, overridable for experiments.
+
+    Default is x264 ``-crf 18 -preset fast`` (the bitstream every published
+    number was produced with).  ``RTM_VIDEO_ENCODER`` swaps in another ffmpeg
+    encoder -- on macOS ``h264_videotoolbox`` is the hardware path, on Windows
+    ``h264_qsv`` / ``h264_nvenc`` -- and then ``RTM_VIDEO_BITRATE`` (default
+    ``12M``) sets the target, because hardware encoders have no x264 CRF.
+
+    This is an opt-in experiment, not a new default: hardware encode changes
+    the bitstream and is not bit-comparable with the x264 output, so the
+    quality claims in the docs still describe the default path.
+    """
+    encoder = (os.environ.get("RTM_VIDEO_ENCODER") or "").strip()
+    if not encoder or encoder == "libx264":
+        return ["-c:v", "libx264", "-crf", "18", "-preset", "fast"]
+    rate = (os.environ.get("RTM_VIDEO_BITRATE") or "12M").strip()
+    return ["-c:v", encoder, "-b:v", rate, "-maxrate", rate, "-bufsize", "24M"]
 
 
 def encoder_threads(jobs, cpus=None):

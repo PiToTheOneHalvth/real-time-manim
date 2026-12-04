@@ -50,9 +50,14 @@ def run(body):
 def test_bundled_manim_answers_to_the_manim_name():
     out = run(
         """
+        import os
         import real_time_manim
         import manim
-        assert "real-time-manim" in manim.__file__.replace("\\\\", "/"), manim.__file__
+        # The bundled copy lives at <package>/manim, whatever the checkout
+        # directory happens to be called (a clone may be named rtm-tests).
+        pkg = os.path.dirname(real_time_manim.__file__)
+        assert os.path.dirname(manim.__file__) == os.path.join(pkg, "manim"), \
+            manim.__file__
         assert manim.__name__ == "manim"
         print("ok")
         """
