@@ -68,10 +68,13 @@ cache from PR #105 (`perf/linux-pipe-overlap`). ManimCE is 0.21.0 from PyPI:
 | Static backdrop | 9 ms/f | 16 ms/f | **1.72×** |
 | Image | 8 ms/f | — | — |
 | Image + scrim | 7 ms/f | — | — |
+| Dense surface — painter | 1,763 ms/f | 2,270 ms/f | **1.29×** |
+| Dense surface — mesh | 1.3 ms/f | — | — |
 
 The CE image rows could not run in this environment: ManimCE's image path still calls
-`PIL.Image.fromarray(..., mode="RGBA")`, which Pillow 13 rejects. The surface rows were not
-re-run on Linux.
+`PIL.Image.fromarray(..., mode="RGBA")`, which Pillow 13 rejects. The painter row is the same
+9,800-face surface over 60 frames (RTM through `FrameServer`, CE through `manim -qh`); the mesh
+row is one `MeshBatch` at 1.3 ms/frame, about **1,750×** CE's per-frame cost.
 
 **The encode inversion does not happen here.** Without PR #105 the same machine measured
 vector 22, dense 85, text 22 and static 12 ms/f (1.27×, 1.25×, 1.09×, 1.33× against CE). The
@@ -104,7 +107,7 @@ The first two rows are per-frame costs and scale with clip length. `Text` and th
 - **Workloads**: 1920×1080 @ 60 fps, 240 frames (4.0 s), single process; ManimCE caching is disabled (`disable_caching`), RTM runs with its normal in-process caches. Each side runs the same shapes, fonts, colours and updaters; only the renderer differs.
 - **Recording**: RTM uses `fast_record_scene` (hidden window, per-frame readback → ffmpeg); ManimCE uses `Scene.render` (Cairo → PyAV). Both encode H.264 at the same resolution and frame rate.
 - **Runs**: three passes per workload; the table reports the median. Spread on this laptop can reach 2–3× for the lighter scenes when other work is running, so treat a single row as indicative rather than exact.
-- **Surface**: RTM painter and `MeshBatch` timings come from `FrameServer.render_frame` (no encode, median of 3 runs); CE's 4.5 s/frame is a single 60-frame render. This slightly disadvantages RTM (no encode in its figure) and is the conservative choice.
+- **Surface**: RTM painter and `MeshBatch` timings come from `FrameServer.render_frame` (no encode, median of 3 runs); CE's 4.5 s/frame is a single 60-frame render. This slightly disadvantages RTM (no encode in its figure) and is the conservative choice. The Linux painter row is the same `FrameServer` method; CE's `CESurf` under `manim -qh` rendered 60 frames in 136 s (2,270 ms/frame).
 
 ## Caveats
 
