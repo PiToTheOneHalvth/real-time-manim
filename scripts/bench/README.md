@@ -45,6 +45,22 @@ heavy           136      184      1.35x
 ...
 ```
 
+A second data point (X11 through XWayland, NixOS, same Intel Core Ultra 7
+356H + Arc iGPU, Python 3.14, ffmpeg 9.0.2, `--reps 2`; before/after the
+predicate cache plus the encoder-overlap change in `recording.py`, both
+measured on this row set):
+
+| case | RTM before | RTM after | ManimCE | CE/RTM after |
+| --- | ---: | ---: | ---: | ---: |
+| vector | 22 ms/f | 18 ms/f | 28 ms/f | 1.57x |
+| heavy | 85 ms/f | 76 ms/f | 106 ms/f | 1.41x |
+| text | 22 ms/f | 15 ms/f | 24 ms/f | 1.57x |
+| static | 12 ms/f | 9 ms/f | 16 ms/f | 1.72x |
+
+The Linux run is where the pipe write actually blocks (~9 ms/frame at
+1080p60 x264 `-preset fast`), so an encoder thread overlaps it with the next
+frame; macOS measured ~1.2 ms and keeps the synchronous write.
+
 It prints the medians and writes the raw numbers to `out/bench/compare.json`
 (hostname, platform, Python version, per-case medians) — send that file back when
 reporting a run on another machine. `--rtm-python` / `--ce-python` point at separate

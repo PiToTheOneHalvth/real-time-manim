@@ -17,6 +17,81 @@ import threading
 from .._ffmpeg import capture, read_capture, require as require_ffmpeg
 
 
+# A synchronous write only blocks once ffmpeg's pipe is full, and by then the
+# cost is the encoder itself (Linux, 1080p60, x264 -preset fast: ~9 ms/frame).
+# Rendering the next frame could overlap that; macOS measured ~1.2 ms of pipe
+# write, where a copy + thread would only add overhead, so the recorder enables
+# this adaptively after it has seen the pipe stall (see
+# ``RecordingMixin._note_fast_pipe_write``).
+_PIPE_ASYNC_MIN_FRAMES = 5       # ignore first frames: they fill an empty pipe
+_PIPE_ASYNC_AVG_SECONDS = 0.0025 # 2.5 ms/frame of write time means encode-bound
+
+
+class _AsyncPipeWriter:
+    """Feed ffmpeg from one background thread, preserving frame order.
+
+    The frame loop hands a private copy of each frame to this writer instead
+    of writing to ``ffmpeg.stdin`` itself, so the GPU draw, the readback and
+    the Python animation work for frame k+1 run while x264 encodes frame k.
+    The same bytes still reach the same encoder in the same order, so the
+    output is byte-identical to the synchronous path -- only the wall clock
+    changes.  A two-frame queue caps the extra memory at ~17 MB.
+    """
+
+    def __init__(self, write):
+        self._write = write
+        self._queue = queue.Queue(maxsize=2)
+        self._error = None
+        self._closed = False
+        self._thread = threading.Thread(
+            target=self._run, name="rtm-ffmpeg-writer", daemon=True)
+        self._thread.start()
+
+    def _run(self):
+        while True:
+            data = self._queue.get()
+            if data is None:
+                return
+            try:
+                self._write(data)
+            except BaseException as exc:       # noqa: BLE001 - re-raised by caller
+                self._error = exc
+                return
+
+    def write(self, data):
+        if self._error is not None:
+            raise self._error
+        # bytes(memoryview) copies; bytes objects pass through unchanged.  The
+        # readback buffer is reused by the next frame, so a borrowed view must
+        # not escape to another thread.
+        payload = bytes(data)
+        while True:
+            try:
+                self._queue.put(payload, timeout=0.5)
+                return
+            except queue.Full:
+                if self._error is not None:
+                    raise self._error
+                if not self._thread.is_alive():
+                    raise RuntimeError(
+                        "the frame writer stopped before the encoder pipe did")
+
+    def close(self):
+        if self._closed:
+            return
+        self._closed = True
+        while True:
+            try:
+                self._queue.put(None, timeout=0.5)
+                break
+            except queue.Full:
+                if not self._thread.is_alive():
+                    break
+        self._thread.join()
+        if self._error is not None:
+            raise self._error
+
+
 def check_pipe_destination(path):
     """Reject destinations ffmpeg cannot infer an output format for.
 
@@ -227,6 +302,11 @@ class RecordingMixin:
         self._fast_slot_pending = None
         self._fast_raw_buf = None
         self._readback_slot = None
+        # Pipe pacing: a frame written synchronously only costs wall-clock time
+        # once the encoder cannot keep up; then a writer thread takes over.
+        self._fast_pipe_writer = None
+        self._fast_pipe_write_avg = 0.0
+        self._fast_pipe_write_n = 0
         # A visible macOS window is screen-clamped and Retina-backed: its
         # framebuffer is 3420x1924 while this pipe tells ffmpeg 1920x1080, so
         # every raw readback failed the size check and the recording came out
@@ -428,13 +508,21 @@ class RecordingMixin:
 
         ``proc`` / ``path`` / ``log`` default to the fast-record encoder; the
         live recorder passes its own so both paths share the same diagnosis.
+        Only the fast-record pipe is ever handed to the background writer: the
+        live recorder keeps its own synchronous stream.
         """
+        own_pipe = proc is None and path is None and log is None
+        writer = getattr(self, '_fast_pipe_writer', None)
+        if own_pipe and writer is not None:
+            writer.write(data)
+            return
         if proc is None:
             proc = self._ffmpeg
         if path is None:
             path = self._fast_record_path
         if log is None:
             log = getattr(self, "_ffmpeg_log", None)
+        started = time.perf_counter() if own_pipe else 0.0
         try:
             proc.stdin.write(data)
         except (BrokenPipeError, ValueError) as exc:
@@ -446,6 +534,39 @@ class RecordingMixin:
                 % (path, exc,
                    (" ffmpeg said: " + detail) if detail else "")
             ) from exc
+        if own_pipe:
+            self._note_fast_pipe_write(time.perf_counter() - started)
+
+    def _note_fast_pipe_write(self, seconds):
+        """Switch to the threaded writer once the pipe is encode-bound.
+
+        A write that returns quickly means ffmpeg drained it while we were
+        rendering, so serializing the two costs nothing and a thread would only
+        add a copy.  A sustained multi-millisecond write means the frame loop is
+        waiting for x264; from there on the writer thread overlaps them.
+        """
+        if (getattr(self, '_fast_pipe_writer', None) is not None
+                or not getattr(self, '_fast_record_pipe_mode', False)):
+            return
+        n = getattr(self, '_fast_pipe_write_n', 0) + 1
+        self._fast_pipe_write_n = n
+        avg = getattr(self, '_fast_pipe_write_avg', 0.0)
+        self._fast_pipe_write_avg = (
+            seconds if n == 1 else avg * 0.8 + seconds * 0.2)
+        if n >= _PIPE_ASYNC_MIN_FRAMES and avg > _PIPE_ASYNC_AVG_SECONDS:
+            self._start_fast_pipe_writer()
+
+    def _start_fast_pipe_writer(self):
+        if (getattr(self, '_fast_pipe_writer', None) is not None
+                or not getattr(self, '_fast_record_pipe_mode', False)):
+            return
+        proc = getattr(self, '_ffmpeg', None)
+        if proc is None:
+            return
+        self._fast_pipe_writer = _AsyncPipeWriter(
+            lambda data: self._pipe_write(
+                data, proc=proc, path=self._fast_record_path,
+                log=getattr(self, '_ffmpeg_log', None)))
 
     def _fast_capture_via_slots(self):
         """Queue this frame and write out the previous one.
@@ -606,6 +727,10 @@ class RecordingMixin:
             elif getattr(self, '_fast_record_pipe_mode', False):
                 try:
                     self._fast_drain_slot()      # the frame nobody follows
+                    writer = getattr(self, '_fast_pipe_writer', None)
+                    self._fast_pipe_writer = None
+                    if writer is not None:
+                        writer.close()           # join before closing stdin
                     self._ffmpeg.stdin.close()
                     code = self._ffmpeg.wait()
                     if code:
@@ -645,6 +770,15 @@ class RecordingMixin:
                                   f"{self._fast_record_path}")
         finally:
             self._fast_record = False
+            # A failed play can leave the writer thread running; join it before
+            # the window (and the encoder's stdin) are torn down.
+            writer = getattr(self, '_fast_pipe_writer', None)
+            self._fast_pipe_writer = None
+            if writer is not None:
+                try:
+                    writer.close()
+                except Exception:          # noqa: BLE001 - failure reported above
+                    pass
             # Undo the recording-size pin before the window goes back to live
             # playback (a visible window returns to its Retina backing scale).
             self._restore_capture_drawable()
