@@ -1,0 +1,69 @@
+# -*- coding: utf-8 -*-
+"""Linux preview bar: geometry and frame mapping, without a display.
+
+`LinuxBar` is a pyglet window, so it cannot be opened in the test suite.  What
+decides where the widgets are, which frame a click selects and whether the bar
+is selected at all is pure and pinned here.
+"""
+import os
+import sys
+
+import pytest
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+
+from real_time_manim.preview import (  # noqa: E402
+    LinuxBar,
+    _bar_class,
+    linux_bar_buttons,
+    linux_bar_frame_at,
+    linux_bar_metrics,
+)
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"),
+                    reason="the Linux bar is Linux-only")
+def test_linux_selects_the_linux_bar():
+    assert _bar_class() is LinuxBar
+
+
+def test_track_and_buttons_stay_inside_the_window():
+    for width, height in ((320, 48), (700, 62), (1200, 108), (2400, 140)):
+        m = linux_bar_metrics(width, height)
+        assert m["pad"] <= m["track_x0"] < m["track_x1"] <= m["w"]
+        assert m["track_y"] >= 0
+        assert m["track_y"] + m["track_h"] <= m["h"]
+        assert m["track_h"] >= 6
+        buttons = linux_bar_buttons(width, height)
+        for name in ("save", "quit"):
+            left, top, right, bottom = buttons[name]
+            assert 0 <= left < right <= m["w"], (width, name, buttons[name])
+            assert 0 <= top < bottom <= m["h"], (width, name, buttons[name])
+        # Save sits left of Quit and they must not overlap.
+        assert buttons["save"][2] <= buttons["quit"][0]
+        # The track ends before the buttons start (they never cover the knob).
+        assert m["track_x1"] <= buttons["save"][0]
+
+
+def test_a_taller_bar_gets_a_taller_track_and_bigger_text():
+    small = linux_bar_metrics(1200, 62)
+    large = linux_bar_metrics(1200, 140)
+    assert large["track_h"] > small["track_h"]
+    assert large["font"] > small["font"]
+
+
+def test_click_maps_to_the_expected_frame():
+    n = 600
+    m = linux_bar_metrics(1200, 108)
+    assert linux_bar_frame_at(m["track_x0"], 1200, n) == 0
+    assert linux_bar_frame_at(m["track_x1"], 1200, n) == n - 1
+    mid = (m["track_x0"] + m["track_x1"]) / 2
+    assert abs(linux_bar_frame_at(mid, 1200, n) - (n - 1) / 2) <= 1
+
+
+def test_clicks_outside_the_track_clamp_to_the_scene():
+    assert linux_bar_frame_at(-5000, 1200, 600) == 0
+    assert linux_bar_frame_at(99999, 1200, 600) == 599
+    assert linux_bar_frame_at(600, 1200, 1) == 0

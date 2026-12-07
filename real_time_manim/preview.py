@@ -47,9 +47,12 @@ The current frame always shows in the bar window's title.  Accepted input:
 
 On Windows the bar is Win32 and lives in a bar window docked under the video.
 On macOS it is Cocoa through the same bundled dylib: a separate native window
-docked under the video as well, kept clear of an auto-hiding Dock.  Other
-platforms (or ``--no-bar``) read the same input from the terminal, so the mode
-works without a GUI toolkit.
+docked under the video as well, kept clear of an auto-hiding Dock.  On Linux it
+is a resizable X11 window built from pyglet + Pillow (both already dependencies
+of the package), so a tiling compositor can place it in the layout instead of
+covering other windows.  If pyglet/Pillow cannot open a window (headless
+session, missing GL/X11 libraries, ``--no-bar``), the same input is read from
+the terminal.
 """
 from __future__ import annotations
 
@@ -150,6 +153,57 @@ def bar_geometry(win_rect, bar_height, gap=4):
     left, _top, right, bottom = win_rect
     return (int(left), int(bottom) + int(gap),
             max(360, int(right) - int(left)), int(bar_height))
+
+
+# ---------------------------------------------------------------------------
+# Linux bar geometry (pure, so it is testable without a display)
+# ---------------------------------------------------------------------------
+
+def linux_bar_metrics(width, height):
+    """Widget rectangles for a ``width`` x ``height`` Linux control bar.
+
+    The Linux bar is a normal resizable window: a tiling compositor may give it
+    a full column, a floating one keeps the default 1200x108.  Everything is
+    derived from the window size so either layout stays readable.
+    """
+    w = max(260, int(width))
+    h = max(48, int(height))
+    pad = max(10, int(round(w * 0.018)))
+    btn_w = max(56, int(round(w * 0.084)))
+    btn_h = max(24, min(h - 12, int(round(h * 0.56))))
+    btn_y = (h - btn_h) // 2
+    track_x0 = pad
+    track_x1 = max(track_x0 + 20, w - pad - 2 * btn_w - 18)
+    return {
+        "w": w, "h": h, "pad": pad,
+        "btn_w": btn_w, "btn_h": btn_h, "btn_y": btn_y,
+        "track_x0": track_x0, "track_x1": track_x1,
+        "track_y": max(4, int(round(h * 0.24))),
+        "track_h": max(6, int(round(h * 0.18))),
+        "label_y": max(2, h - int(round(h * 0.34))),
+        "small": max(8, int(round(h * 0.15))),
+        "font": max(9, int(round(h * 0.21))),
+    }
+
+
+def linux_bar_buttons(width, height):
+    """``{"save": (l, t, r, b), "quit": (l, t, r, b)}`` in window pixels."""
+    m = linux_bar_metrics(width, height)
+    right = m["w"] - m["pad"]
+    quit_box = (right - m["btn_w"], m["btn_y"],
+                right, m["btn_y"] + m["btn_h"])
+    save_box = (quit_box[0] - 8 - m["btn_w"], m["btn_y"],
+                quit_box[0] - 8, m["btn_y"] + m["btn_h"])
+    return {"save": save_box, "quit": quit_box}
+
+
+def linux_bar_frame_at(x, width, n_frames):
+    """Frame selected by a pointer at ``x`` on the scrubber of ``width``."""
+    m = linux_bar_metrics(width, 108)
+    span = max(1, m["track_x1"] - m["track_x0"])
+    frac = (float(x) - m["track_x0"]) / span
+    return clamp_frame(_round_half_up(frac * (max(1, int(n_frames)) - 1)),
+                       n_frames)
 
 
 CONTROL_ALIASES = {
@@ -824,12 +878,341 @@ class MacBar:
         return events
 
 
+class LinuxBar:  # pragma: no cover - needs a Linux desktop
+    """The preview control bar for Linux, as one resizable X11 window.
+
+    Same look and callbacks as :class:`Win32Bar` / :class:`MacBar`, but built
+    from pyglet (already a dependency of ``moderngl-window``) plus Pillow (a
+    direct dependency): the whole bar is one RGB image uploaded as a texture,
+    so no extra GUI toolkit is needed and resizes are handled by re-rendering.
+
+    It is deliberately **not** a tiny fixed-size always-on-top window: a
+    resizable window can be tiled by the compositor (niri/sway), which is how a
+    Linux user expects a helper window to behave, while a floating WM still
+    leaves it a normal window that can be moved.  If pyglet or Pillow cannot
+    open a window (headless session, missing GL/X11 libraries), ``start``
+    returns False and ``FramePreview`` falls back to terminal input.
+
+    ``controls``:
+
+    ``"slider"`` (default)
+        track + knob + *Save* / *Quit*; drag to scrub, arrows step one frame.
+    ``"input"``
+        a text line for ``120`` / ``1.5s`` / ``+10``; Enter jumps.
+    """
+
+    DEFAULT_WIDTH = 1200
+    DEFAULT_HEIGHT = 108
+    TITLE = "RTM frame preview"
+
+    def __init__(self, submit, save, quit_, seek=None, controls="input",
+                 n_frames=1, title=None):
+        self._submit, self._save, self._quit = submit, save, quit_
+        self._seek = seek
+        self.controls = normalize_controls(controls)
+        self._n_frames = max(1, int(n_frames))
+        self._title = title or self.TITLE
+        self._win = None
+        self._sprite = None
+        self._pyglet = None
+        self._font_cache = {}
+        self._caption = ""
+        self._position = 0
+        self._edit = ""
+        self._drag = False
+        self._dirty = True
+        self._size = (0, 0)
+
+    # -- lifecycle ----------------------------------------------------------
+    def start(self, video_window=None, timeout=5.0):
+        """Open the bar on the main thread.  False -> terminal fallback."""
+        (video_window, timeout)        # parity with Win32Bar.start's signature
+        if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+            return False
+        try:
+            import pyglet
+            from PIL import Image, ImageDraw, ImageFont  # noqa: F401
+        except Exception:              # no pyglet / no Pillow -> no bar
+            return False
+        try:
+            self._win = pyglet.window.Window(
+                self.DEFAULT_WIDTH, self.DEFAULT_HEIGHT, caption=self._title,
+                resizable=True)
+        except Exception:              # no X server / no GL -> terminal
+            return False
+        self._pyglet = pyglet
+        self._win.push_handlers(
+            on_mouse_press=self._on_press, on_mouse_drag=self._on_drag,
+            on_mouse_release=self._on_release, on_key_press=self._on_key,
+            on_close=self._on_close, on_resize=self._on_resize)
+        # No activate(): opening a preview must not steal keyboard focus from
+        # the editor the user is working in.  Clicking the bar still focuses it.
+        self._upload()
+        return True
+
+    def stop(self):
+        win = self._win
+        self._win = None
+        if win is not None:
+            try:
+                win.close()
+            except Exception:
+                pass
+        self._sprite = None
+
+    # -- feedback (main thread) --------------------------------------------
+    def set_caption(self, text):
+        text = str(text)
+        if text != self._caption:
+            self._caption = text
+            self._dirty = True
+            if self._win is not None:
+                self._win.set_caption(self._title + " — " + text)
+
+    def set_position(self, frame):
+        if self.controls != "slider":
+            return
+        frame = int(frame)
+        if frame != self._position:
+            self._position = frame
+            self._dirty = True
+
+    # -- events -------------------------------------------------------------
+    def poll(self):
+        """Pump X events and repaint.  Callbacks already enqueued the input."""
+        if self._win is None:
+            return []
+        try:
+            self._win.dispatch_events()
+            self._draw()
+        except Exception:              # window went away / GL context lost
+            self._closed()
+        return []
+
+    def _closed(self):
+        if self._win is not None:
+            self._win = None
+            self._quit()
+
+    def _on_resize(self, width, height):
+        self._dirty = True
+        return True
+
+    def _on_close(self):
+        self._closed()
+
+    def _on_press(self, x, y, button, mods):
+        if self._win is None:
+            return True
+        w, h = self._win.width, self._win.height
+        content_h = h if h <= 160 else 108
+        m = linux_bar_metrics(w, content_h)
+        buttons = linux_bar_buttons(w, content_h)
+        top = h - y                          # top-down, window origin
+        if _inside(buttons["save"], x, top):
+            self._save()
+        elif _inside(buttons["quit"], x, top):
+            self._quit()
+        elif self.controls == "slider":
+            if (m["track_x0"] - 16 <= x <= m["track_x1"] + 16
+                    and m["track_y"] - 24 <= top
+                    <= m["track_y"] + m["track_h"] + 36):
+                self._drag = True
+                if self._seek is not None:
+                    self._seek(linux_bar_frame_at(x, self._win.width,
+                                                  self._n_frames))
+        return True
+
+    def _on_drag(self, x, y, dx, dy, buttons, mods):
+        if (self._drag and self._win is not None and self._seek is not None):
+            self._seek(linux_bar_frame_at(x, self._win.width, self._n_frames))
+        return True
+
+    def _on_release(self, x, y, button, mods):
+        self._drag = False
+        return True
+
+    def _on_key(self, symbol, mods):
+        key = self._pyglet.window.key
+        if symbol in (key.Q, key.ESCAPE):
+            self._quit()
+        elif self.controls == "input":
+            # In input mode "s" is the seconds suffix, not the Save shortcut;
+            # the Save button still works.
+            if symbol == key.RETURN:
+                if self._edit:
+                    self._submit(self._edit)
+                    self._edit = ""
+                    self._dirty = True
+            elif symbol == key.BACKSPACE:
+                self._edit = self._edit[:-1]
+                self._dirty = True
+            else:
+                char = _key_char(symbol)
+                if char:
+                    self._edit += char
+                    self._dirty = True
+        elif symbol == key.S:
+            self._save()
+        elif symbol == key.SPACE:
+            self._submit("p")
+        elif symbol in (key.LEFT, key.RIGHT):
+            step = -1 if symbol == key.LEFT else 1
+            self._seek(max(0, min(self._n_frames - 1,
+                                  self._position + step)))
+            self._dirty = True
+        return True
+
+    # -- painting -----------------------------------------------------------
+    def _font(self, size, bold=False):
+        key = (int(size), bool(bold))
+        cached = self._font_cache.get(key)
+        if cached is not None:
+            return cached
+        from PIL import ImageFont
+        path = _find_system_font(bold)
+        try:
+            if path:
+                font = ImageFont.truetype(path, int(size))
+            else:
+                font = ImageFont.load_default(size=int(size))
+        except Exception:
+            try:
+                font = ImageFont.load_default(size=int(size))
+            except Exception:          # Pillow < 10.1 has no size kwarg
+                font = ImageFont.load_default()
+        self._font_cache[key] = font
+        return font
+
+    def _render(self):
+        from PIL import Image, ImageDraw
+        w, h = self._win.width, self._win.height
+        # A tiling compositor may give the bar a tall column.  Keep the bar a
+        # bar: draw the controls in a 108 px strip at the top and leave the
+        # remaining height as background instead of stretching the track.
+        content_h = h if h <= 160 else 108
+        m = linux_bar_metrics(w, content_h)
+        im = Image.new("RGB", (w, h), (18, 19, 18))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, m["w"], 2], fill=(23, 182, 207))
+        ink = (250, 250, 250)
+        hint = (150, 152, 149)
+
+        if self.controls == "slider":
+            x0, x1 = m["track_x0"], m["track_x1"]
+            y, th = m["track_y"], m["track_h"]
+            d.rounded_rectangle([x0, y, x1, y + th], radius=th // 2,
+                                fill=(72, 74, 72))
+            frac = self._position / max(1, self._n_frames - 1)
+            fill_w = max(0, int(frac * (x1 - x0)))
+            if fill_w > 1:
+                d.rounded_rectangle([x0, y, x0 + fill_w, y + th],
+                                    radius=th // 2, fill=(23, 182, 207))
+            cx = x0 + frac * (x1 - x0)
+            r = max(5, int(th * 0.9))
+            d.ellipse([cx - r, y + th / 2 - r, cx + r, y + th / 2 + r],
+                      fill=(255, 240, 0))
+            d.text((m["pad"], m["label_y"]), self._caption,
+                   font=self._font(m["font"]), fill=ink)
+            d.text((m["pad"], max(1, y - m["small"] - 4)),
+                   "drag to scrub  ·  ←/→ step  ·  space plays  ·  q quits",
+                   font=self._font(m["small"]), fill=hint)
+        else:
+            box = (m["pad"], m["track_y"] - m["track_h"],
+                   m["track_x1"], m["track_y"] + 2 * m["track_h"])
+            d.rounded_rectangle(box, radius=8, fill=(34, 36, 34),
+                                outline=(72, 74, 72), width=1)
+            shown = self._edit or "type 120, 1.5s, +10 — Enter jumps"
+            d.text((m["pad"] + 10, (box[1] + box[3]) / 2), shown,
+                   font=self._font(m["font"]),
+                   anchor="lm", fill=ink if self._edit else hint)
+            d.text((m["pad"], m["label_y"]), self._caption,
+                   font=self._font(m["font"]), fill=ink)
+
+        buttons = linux_bar_buttons(w, content_h)
+        for label, box in (("Save", buttons["save"]),
+                           ("Quit", buttons["quit"])):
+            d.rounded_rectangle(box, radius=8, fill=(54, 56, 54))
+            d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label,
+                   font=self._font(max(9, int(m["font"] * 0.9)), bold=True),
+                   anchor="mm", fill=ink)
+        return im
+
+    def _upload(self):
+        im = self._render()
+        data = self._pyglet.image.ImageData(
+            im.width, im.height, "RGB", im.tobytes(), pitch=-im.width * 3)
+        if self._sprite is None:
+            self._sprite = self._pyglet.sprite.Sprite(data, x=0, y=0)
+        else:
+            self._sprite.image = data
+        self._size = (self._win.width, self._win.height)
+        self._dirty = False
+
+    def _draw(self):
+        win = self._win
+        if win is None or self._sprite is None:
+            return
+        if self._dirty or self._size != (win.width, win.height):
+            self._upload()
+        win.switch_to()
+        win.clear()
+        self._sprite.draw()
+        win.flip()
+
+
+def _inside(box, x, y):
+    return box[0] <= x <= box[2] and box[1] <= y <= box[3]
+
+
+def _find_system_font(bold=False):
+    """A real TTF for the bar labels, via fontconfig when available."""
+    import subprocess
+    try:
+        pattern = "sans:bold" if bold else "sans"
+        out = subprocess.run(["fc-match", "-f", "%{file}", pattern],
+                             capture_output=True, text=True, timeout=2)
+        path = (out.stdout or "").strip()
+        if path and os.path.exists(path):
+            return path
+    except Exception:
+        pass
+    for path in (
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/TTF/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/System/Library/Fonts/Helvetica.ttc"):
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def _key_char(symbol):
+    """Printable character for a pyglet key symbol (numbers and ``+-.fs``)."""
+    table = {
+        "MINUS": "-", "PLUS": "+", "PERIOD": ".", "COMMA": ",",
+        "F": "f", "S": "s", "SPACE": " ",
+    }
+    name = None
+    for candidate in table:
+        if getattr(__import__("pyglet").window.key, candidate, None) == symbol:
+            name = candidate
+            break
+    if name:
+        return table[name]
+    if 48 <= symbol <= 57:
+        return chr(symbol)
+    return ""
+
+
 def _bar_class():
     """The native input bar for this platform, or ``None`` (terminal only)."""
     if sys.platform == "win32":
         return Win32Bar
     if sys.platform == "darwin":
         return MacBar
+    if sys.platform.startswith("linux") or sys.platform.startswith("freebsd"):
+        return LinuxBar
     return None
 
 
