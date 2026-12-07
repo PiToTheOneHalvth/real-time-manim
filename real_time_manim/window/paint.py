@@ -101,6 +101,36 @@ class _ReplayDLL:
         return call
 
 
+def _memo_per_sync(check):
+    """Cache one leaf-kind predicate for the duration of a single ``sync``.
+
+    ``_paint_leaf_frame``, ``_try_nonoverlap_batch`` and the direct walk each
+    ask the same question about every root, so a dense frame used to pay the
+    numpy work three to six times per mobject (800 circles: ~15 ms of a 43 ms
+    frame in ``_send_circle_batch``'s eligibility checks alone).  None of
+    those passes mutates a mobject, and they all run inside one ``sync``, so
+    the answer cannot change between them; ``CoreMixin.sync`` installs a fresh
+    dict and every ``sync`` starts clean.  Outside ``sync`` the decorator is a
+    plain call -- there is no cache to go stale.
+    """
+    name = check.__name__
+
+    def _cached(self, mob):
+        cache = self.__dict__.get('_batch_ok_cache')
+        if cache is None:
+            return check(self, mob)
+        key = (name, id(mob))
+        try:
+            return cache[key]
+        except KeyError:
+            value = cache[key] = check(self, mob)
+            return value
+
+    _cached.__name__ = name
+    _cached.__doc__ = check.__doc__
+    return _cached
+
+
 class PaintMixin:
 
     def _root_paint(self, cam, roots, idx, mob, angle, fixed_ids, cam_images,
@@ -319,6 +349,7 @@ class PaintMixin:
             lambda: self._send_vmobject(mob, a, w, h, parent_offset, rot,
                                         is_text=is_text))
 
+    @_memo_per_sync
     def _batch_line_ok(self, mob):
         """True when `_send_line_batch` reproduces `_send_line` exactly."""
         if type(mob) is not Line or mob.submobjects:
@@ -391,6 +422,7 @@ class PaintMixin:
             for _w, _a in layers:
                 dll.AddLine(x1, y1, x2, y2, _w, ri, gi, bi, _a)
 
+    @_memo_per_sync
     def _batch_circle_ok(self, mob):
         """True when `_send_circle_batch` reproduces `_send_circle` exactly."""
         if type(mob) is not Circle or mob.submobjects:
@@ -530,6 +562,7 @@ class PaintMixin:
                     dll.AddLineStrip(base, None, segs + 1, _w,
                                      int(r[i]), int(g[i]), int(b[i]), _al)
 
+    @_memo_per_sync
     def _batch_quad_ok(self, mob):
         """True when `_send_quad_batch` reproduces `_send_vmobject` exactly."""
         if mob.submobjects or not isinstance(mob, VMobject):
@@ -687,6 +720,7 @@ class PaintMixin:
         except Exception:
             pass
 
+    @_memo_per_sync
     def _batch_dash_ok(self, mob):
         """True when `_send_dash_batch` reproduces a one-cubic dash sender."""
         if type(mob) is not Circle or mob.submobjects:
@@ -797,6 +831,7 @@ class PaintMixin:
                 for _wd, _al in layers:
                     dll.AddLine(x1, y1, x2, y2, _wd, ri, gi, bi, _al)
 
+    @_memo_per_sync
     def _batch_poly_ok(self, mob):
         """True when a lit `Square` face can use the flat AddPolygon batch."""
         if not isinstance(mob, (Square, Rectangle)) or mob.submobjects:
@@ -955,6 +990,7 @@ class PaintMixin:
         except Exception:
             pass
 
+    @_memo_per_sync
     def _batch_arrow_ok(self, mob):
         """True for a plain Arrow with the default filled triangle tip."""
         if type(mob) is not Arrow or len(mob.submobjects) != 1:
@@ -1066,6 +1102,7 @@ class PaintMixin:
         except Exception:
             pass
 
+    @_memo_per_sync
     def _batch_square_ok(self, mob):
         """True when a 2D Square/Rectangle can use the flat polygon batch."""
         if not isinstance(mob, (Square, Rectangle)) or mob.submobjects:
@@ -1156,6 +1193,7 @@ class PaintMixin:
         except Exception:
             pass
 
+    @_memo_per_sync
     def _batch_dot_ok(self, mob):
         """True when `_send_dot_batch` reproduces `_send_dot` exactly."""
         if not isinstance(mob, Dot) or mob.submobjects:

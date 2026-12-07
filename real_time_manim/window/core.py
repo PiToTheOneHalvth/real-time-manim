@@ -907,6 +907,11 @@ class CoreMixin:
         return found
 
     def sync(self, scene, angle=0.0, only_ids=None):
+        # Leaf-kind predicates are asked by several passes in one frame
+        # (``_paint_leaf_frame``, ``_try_nonoverlap_batch``, the direct walk);
+        # PaintMixin's memo reads this dict, so every sync starts with an
+        # empty classification cache.  See ``_memo_per_sync``.
+        self._batch_ok_cache = {}
         # Phase 5: publish this frame's camera viewport (None for a plain Camera,
         # so non-camera scenes keep the fixed default frame).
         from real_time_manim.camera_state import set_viewport_from_scene
