@@ -359,6 +359,144 @@ def _corner_normal(points, index):
     return _unit_normal(a, b)
 
 
+_SHADE_GEN = 0
+
+
+def next_shade_generation():
+    """Start a new frame's shading-cache generation."""
+    global _SHADE_GEN
+    _SHADE_GEN += 1
+    return _SHADE_GEN
+
+
+def _unit_normal_batch(v1, v2, tol=1e-6):
+    """Vectorised :func:`_unit_normal` for ``(n, 3)`` tangent vectors.
+
+    Same operations and branch order as the scalar version, so the result is
+    bit-identical; only the loop over faces moved into numpy.
+    """
+    n = len(v1)
+    div1 = np.max(np.abs(v1), axis=1)
+    div2 = np.max(np.abs(v2), axis=1)
+    zero1 = div1 == 0.0
+    zero2 = div2 == 0.0
+    out = np.empty((n, 3), dtype=float)
+    out[zero1 & zero2] = (0.0, -1.0, 0.0)              # manim: DOWN
+
+    # Non-zero scaling per row (1.0 where the vector is zero, then unused).
+    d1 = np.where(zero1, 1.0, div1)
+    d2 = np.where(zero2, 1.0, div2)
+    u1 = v1 / d1[:, None]
+    u2 = v2 / d2[:, None]
+
+    both = ~(zero1 | zero2)
+    cx = np.zeros(n)
+    cy = np.zeros(n)
+    cz = np.zeros(n)
+    cx[both] = (u1[both, 1] * u2[both, 2] - u1[both, 2] * u2[both, 1])
+    cy[both] = (u1[both, 2] * u2[both, 0] - u1[both, 0] * u2[both, 2])
+    cz[both] = (u1[both, 0] * u2[both, 1] - u1[both, 1] * u2[both, 0])
+    cp = np.sqrt(cx * cx + cy * cy + cz * cz)
+    has_cross = both & (cp > tol)
+    out[has_cross, 0] = cx[has_cross] / cp[has_cross]
+    out[has_cross, 1] = cy[has_cross] / cp[has_cross]
+    out[has_cross, 2] = cz[has_cross] / cp[has_cross]
+
+    # Aligned branch: u is u1 (or u2 when u1 is zero).  A zero-length u is
+    # manim's DOWN case; the remaining rows rotate u 90 degrees toward +Z.
+    aligned = ~has_cross & ~(zero1 & zero2)
+    u = np.where(zero1[:, None], u2, u1)
+    ax, ay, az = u[:, 0], u[:, 1], u[:, 2]
+    down = aligned & (np.abs(ax) < tol) & (np.abs(ay) < tol)
+    out[down] = (0.0, -1.0, 0.0)
+    rot = aligned & ~down
+    rx = -ax * az
+    ry = -ay * az
+    rz = ax * ax + ay * ay
+    nn = np.sqrt(rx * rx + ry * ry + rz * rz)
+    out[rot, 0] = rx[rot] / nn[rot]
+    out[rot, 1] = ry[rot] / nn[rot]
+    out[rot, 2] = rz[rot] / nn[rot]
+    return out
+
+
+def _corner_normal_batch(points, index):
+    """Vectorised :func:`_corner_normal` for ``(n, m, 3)`` face points."""
+    n = points.shape[1]
+    if n <= 4:
+        return np.tile(np.array([0.0, 1.0, 0.0]), (len(points), 1))
+    im3 = index - 3 if index > 2 else (n - 4)
+    ip3 = index + 3 if index < (n - 3) else 3
+    a = points[:, ip3, :] - points[:, index, :]
+    b = points[:, im3, :] - points[:, index, :]
+    return _unit_normal_batch(a, b)
+
+
+def _shade_batch(rgb, points, normals, light_source):
+    """Vectorised :func:`_shade_one` for ``(n, 3)`` points and normals."""
+    tx = float(light_source[0]) - points[:, 0]
+    ty = float(light_source[1]) - points[:, 1]
+    tz = float(light_source[2]) - points[:, 2]
+    norm = np.sqrt(tx * tx + ty * ty + tz * tz)
+    ok = norm > 1e-12
+    dot = np.zeros(len(points), dtype=float)
+    dot[ok] = ((normals[ok, 0] * tx[ok] + normals[ok, 1] * ty[ok]
+                + normals[ok, 2] * tz[ok]) / norm[ok])
+    light = 0.5 * dot ** 3
+    light = np.where(light < 0.0, light * 0.5, light)
+    return rgb + light[:, None]
+
+
+def precompute_face_shading(root, gen):
+    """Vectorise a root's ``shade_in_3d`` faces for one frame.
+
+    A ``Surface`` is thousands of 16-point Bezier cells; the scalar path ran
+    ``_shade_one`` twice per face (~0.25 s of a 1.8 s painter frame on Linux).
+    The maths is per-face and independent, so it is done here in two numpy
+    passes and left on each face for ``_lit_corner_colors``.
+
+    Returns the number of faces cached; 0 means "not this kind of root", and
+    the scalar path runs unchanged.
+    """
+    subs = getattr(root, "submobjects", None)
+    if not subs or len(subs) < 8:
+        return 0
+    from real_time_manim.camera_state import get_viewport
+    viewport = get_viewport()
+    if viewport is None or getattr(viewport, "rotation", None) is None:
+        return 0
+    light = getattr(viewport, "light_source", None)
+    if light is None:
+        return 0
+    faces = []
+    for mob in subs:
+        points = getattr(mob, "points", None)
+        if (points is None or len(points) < 4
+                or not getattr(mob, "shade_in_3d", False)):
+            return 0
+        faces.append(mob)
+    try:
+        pts = np.stack([np.asarray(m.points, dtype=float) for m in faces])
+        rgbas = [np.asarray(m.get_fill_rgbas(), dtype=float) for m in faces]
+    except Exception:
+        return 0
+    if not rgbas or len(rgbas[0]) == 0:
+        return 0
+    k = len(rgbas[0])
+    if any(len(r) != k for r in rgbas):
+        return 0
+    cols = np.stack(rgbas)
+    n = pts.shape[1]
+    end = ((n - 1) // 6) * 3
+    first = _shade_batch(cols[:, 0, :3], pts[:, 0, :],
+                         _corner_normal_batch(pts, 0), light)
+    last = _shade_batch(cols[:, min(1, k - 1), :3], pts[:, end, :],
+                        _corner_normal_batch(pts, end), light)
+    for i, mob in enumerate(faces):
+        mob.__dict__["_rtm_shade_pair"] = (gen, first[i], last[i])
+    return len(faces)
+
+
 def _lit_corner_colors(mob, rgbas, points, light_source):
     """The face's two lit corner colours, cached per mobject.
 
@@ -372,6 +510,9 @@ def _lit_corner_colors(mob, rgbas, points, light_source):
 
     Results are raw (unclipped) floats; callers clip as they did before.
     """
+    pair = mob.__dict__.get("_rtm_shade_pair") if mob is not None else None
+    if pair is not None and pair[0] == _SHADE_GEN:
+        return pair[1], pair[2]
     key = (points.tobytes(), rgbas.tobytes(),
            np.asarray(light_source, dtype=float).tobytes())
     try:
