@@ -59,10 +59,12 @@ RTM 的加速不是固定倍数。9,800 个曲面片和 10 行文字压的是完
 | 静态背景 | 9 ms/帧 | 16 ms/帧 | **1.72×** |
 | 图片 | 8 ms/帧 | — | — |
 | 图片 + 蒙版 | 7 ms/帧 | — | — |
-| 密集曲面 — painter | 1,763 ms/帧 | 2,270 ms/帧 | **1.29×** |
-| 密集曲面 — mesh | 1.3 ms/帧 | — | — |
+| 密集曲面 — painter | 1,825 ms/帧 | 2,277 ms/帧 | **1.25×** |
+| 密集曲面 — mesh | 1.4 ms/帧 | — | — |
 
-CE 的图片两行在这个环境里跑不了：ManimCE 的图片路径仍在调用 `PIL.Image.fromarray(..., mode="RGBA")`，Pillow 13 已拒绝该参数。painter 行是同一个 9,800 面曲面跑 60 帧（RTM 走 `FrameServer`，CE 走 `manim -qh`）；mesh 行走一个 `MeshBatch`，1.3 ms/帧，约为 CE 单帧成本的 **1,750×**。
+CE 的图片两行在这个环境里跑不了：ManimCE 的图片路径仍在调用 `PIL.Image.fromarray(..., mode="RGBA")`，Pillow 13 已拒绝该参数。painter 行是同一个 9,800 面曲面跑 60 帧（RTM 走 `FrameServer`，4 次取中位数；CE 走 `manim -qh`，两次 136–137 秒）；mesh 行走一个 `MeshBatch`，1.4 ms/帧，约为 CE 单帧成本的 **1,600×**。
+
+**绝对时间上 Linux 每一行都比 Windows 参考机快**，包括这两行：矢量 27 → 18、密集 136 → 76、文字 23 → 15、静态 14 → 9 ms/帧；painter 3.2 → 1.8 秒/帧；mesh 2.5 → 1.4 ms/帧。曲面行的 CE 相对倍率更低，是因为 **CE 在 Linux 上也变快了**（painter 4.5 → 2.28 秒/帧），不是 RTM 退步。
 
 **这里没有出现编码反转。** 不带 PR #105 时同一台机器测得矢量 22、密集 85、文字 22、静态 12 ms/帧（对 CE 分别 1.27×、1.25×、1.09×、1.33×）。差的 7–9 ms 就是同步的 `ffmpeg.stdin.write`：Linux 上 x264 `-preset fast` 在 1080p60 跟不上渲染器，帧循环在等编码器。编码器一旦落后就改用后台线程喂管道（再加上每帧只算一次 leaf 谓词），文字和静态回到 1.6×/1.7×，和 M4 Air 的结论相反——回读的地板还在，只是不再和渲染串行。
 
@@ -89,7 +91,7 @@ CE 的图片两行在这个环境里跑不了：ManimCE 的图片路径仍在调
 - **负载**：1920×1080 @ 60 fps，240 帧（4.0 秒），单进程；关闭 ManimCE 的缓存（`disable_caching`），RTM 使用正常的进程内缓存。两边使用相同的图形、字体、颜色和 updater，只有渲染器不同。
 - **录制**：RTM 用 `fast_record_scene`（隐藏窗口，逐帧读回 → ffmpeg）；ManimCE 用 `Scene.render`（Cairo → PyAV）。两边都以相同分辨率、帧率编码 H.264。
 - **运行次数**：每个负载跑 3 次，表中取中位数。其他任务在跑时，这台笔记本上较轻的场景波动可达 2–3×，单行数字应视为量级参考。
-- **曲面**：RTM painter 和 `MeshBatch` 用 `FrameServer.render_frame` 计时（不含编码，3 次取中位数）；CE 的 4.5 s/帧来自一次 60 帧完整渲染。这对 RTM 略不利（它的数字不含编码），是偏保守的取法。Linux 的 painter 行用同样的 `FrameServer` 方法；CE 的 `CESurf` 走 `manim -qh`，60 帧共 136 秒（2,270 ms/帧）。
+- **曲面**：RTM painter 和 `MeshBatch` 用 `FrameServer.render_frame` 计时（不含编码，3 次取中位数）；CE 的 4.5 s/帧来自一次 60 帧完整渲染。这对 RTM 略不利（它的数字不含编码），是偏保守的取法。Linux 的 painter 行用同样的 `FrameServer` 方法；CE 的 `CESurf` 走 `manim -qh`，60 帧共 136–137 秒（中位数 2,277 ms/帧）。
 
 ## 边界与注意
 
