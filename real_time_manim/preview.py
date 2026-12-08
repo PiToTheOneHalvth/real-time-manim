@@ -206,6 +206,15 @@ def linux_bar_buttons(width, height, count=2):
     return boxes
 
 
+def linux_bar_field_box(width, height, logo_width=0):
+    """The input-mode text field: between the logo and the Jump button."""
+    m = linux_bar_metrics(width, height, logo_width=logo_width)
+    buttons = linux_bar_buttons(width, height, 3)
+    right = buttons["jump"][0] - max(8, int(round(height * 0.06)))
+    return (m["track_x0"], m["track_y"] - m["track_h"],
+            right, m["track_y"] + 2 * m["track_h"])
+
+
 def linux_bar_frame_at(x, width, n_frames, logo_width=0):
     """Frame selected by a pointer at ``x`` on the scrubber of ``width``."""
     m = linux_bar_metrics(width, 108, logo_width=logo_width)
@@ -931,6 +940,7 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         self._position = 0
         self._edit = ""
         self._drag = False
+        self._field_focus = False
         self._dirty = True
         self._size = (0, 0)
 
@@ -955,7 +965,8 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         self._win.push_handlers(
             on_mouse_press=self._on_press, on_mouse_drag=self._on_drag,
             on_mouse_release=self._on_release, on_key_press=self._on_key,
-            on_close=self._on_close, on_resize=self._on_resize)
+            on_close=self._on_close, on_resize=self._on_resize,
+            on_deactivate=self._on_deactivate)
         # No activate(): opening a preview must not steal keyboard focus from
         # the editor the user is working in.  Clicking the bar still focuses it.
         self._load_logo()
@@ -1037,6 +1048,11 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
     def _on_close(self):
         self._closed()
 
+    def _on_deactivate(self):
+        if self._field_focus:
+            self._field_focus = False
+            self._dirty = True
+
     def _on_press(self, x, y, button, mods):
         if self._win is None:
             return True
@@ -1048,14 +1064,25 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         buttons = linux_bar_buttons(w, content_h, 3 if input_mode else 2)
         top = h - y                          # top-down, window origin
         if input_mode and _inside(buttons["jump"], x, top):
+            self._field_focus = True
             if self._edit:
                 self._submit(self._edit)
                 self._edit = ""
                 self._dirty = True
         elif _inside(buttons["save"], x, top):
+            self._field_focus = False
             self._save()
         elif _inside(buttons["quit"], x, top):
+            self._field_focus = False
             self._quit()
+        elif input_mode:
+            field = linux_bar_field_box(w, content_h, logo_w)
+            if _inside(field, x, top):
+                self._field_focus = True
+                self._dirty = True
+            else:
+                self._field_focus = False
+                self._dirty = True
         elif not input_mode:
             if (m["track_x0"] - 16 <= x <= m["track_x1"] + 16
                     and m["track_y"] - 24 <= top
@@ -1087,6 +1114,9 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         elif self.controls == "input":
             # In input mode "s" is the seconds suffix, not the Save shortcut;
             # the Save button still works.
+            if not self._field_focus:
+                self._field_focus = True
+                self._dirty = True
             if symbol == key.RETURN:
                 if self._edit:
                     self._submit(self._edit)
@@ -1183,18 +1213,25 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
                    "drag to scrub  ·  ←/→ step  ·  space plays  ·  q quits",
                    font=self._font(m["small"]), fill=hint)
         else:
-            field_right = buttons["jump"][0] - max(8, int(round(content_h * 0.06)))
-            box = (m["track_x0"], m["track_y"] - m["track_h"],
-                   field_right, m["track_y"] + 2 * m["track_h"])
-            d.rounded_rectangle(box, radius=8, fill=(0, 0, 0),
-                                outline=(255, 255, 255), width=edge)
+            box = linux_bar_field_box(w, content_h, logo_w)
+            focused = self._field_focus
+            # Selecting the field inverts it: white fill, black text and a
+            # caret.  That is the focus feedback a text box needs, and it stays
+            # pure black and white.
+            field_fill = (255, 255, 255) if focused else (0, 0, 0)
+            field_ink = (0, 0, 0) if focused else ink
+            d.rounded_rectangle(box, radius=8, fill=field_fill,
+                                outline=(255, 255, 255),
+                                width=edge * 2 if focused else edge)
             if self._edit:
-                shown = self._edit + "▌"
+                shown = self._edit + ("▌" if focused else "")
+            elif focused:
+                shown = "▌ type 120 / 1.5s / +10  ·  Enter jumps"
             else:
                 shown = "type 120 / 1.5s / +10  ·  Enter jumps"
             d.text((box[0] + 10, (box[1] + box[3]) / 2), shown,
                    font=self._font(m["font"]),
-                   anchor="lm", fill=ink)
+                   anchor="lm", fill=field_ink)
             d.text((m["track_x0"], m["label_y"]), self._caption,
                    font=self._font(m["font"]), fill=ink)
 

@@ -18,6 +18,7 @@ from real_time_manim.preview import (  # noqa: E402
     LinuxBar,
     _bar_class,
     linux_bar_buttons,
+    linux_bar_field_box,
     linux_bar_frame_at,
     linux_bar_metrics,
 )
@@ -45,6 +46,15 @@ def test_track_and_buttons_stay_inside_the_window():
         assert buttons["save"][2] <= buttons["quit"][0]
         # The track ends before the buttons start (they never cover the knob).
         assert m["track_x1"] <= buttons["save"][0]
+
+
+def test_field_box_sits_between_logo_and_jump():
+    box = linux_bar_field_box(1200, 108, logo_width=60)
+    m = linux_bar_metrics(1200, 108, logo_width=60)
+    buttons = linux_bar_buttons(1200, 108, 3)
+    assert box[0] == m["track_x0"]
+    assert box[2] < buttons["jump"][0]
+    assert box[3] > box[1]
 
 
 def test_input_mode_has_jump_save_and_quit():
