@@ -57,14 +57,14 @@ RTM 的加速不是固定倍数。9,800 个曲面片和 10 行文字压的是完
 | 密集矢量 | 76 ms/帧 | 106 ms/帧 | **1.41×** |
 | 文字 | 15 ms/帧 | 24 ms/帧 | **1.57×** |
 | 静态背景 | 9 ms/帧 | 16 ms/帧 | **1.72×** |
-| 图片 | 8 ms/帧 | — | — |
-| 图片 + 蒙版 | 7 ms/帧 | — | — |
+| 图片 | 8 ms/帧 | 136 ms/帧 | **17×** |
+| 图片 + 蒙版 | 8 ms/帧 | 254 ms/帧 | **32×** |
 | 密集曲面 — painter | 1,586 ms/帧 | 2,277 ms/帧 | **1.44×** |
 | 密集曲面 — mesh | 1.4 ms/帧 | — | — |
 
-CE 的图片两行在这个环境里跑不了：ManimCE 的图片路径仍在调用 `PIL.Image.fromarray(..., mode="RGBA")`，Pillow 13 已拒绝该参数。painter 行是同一个 9,800 面曲面跑 60 帧（RTM 走 `FrameServer`，带 #105 的向量化光照，3 次取中位数；CE 走 `manim -qh`，两次 136–137 秒）；mesh 行走一个 `MeshBatch`，1.4 ms/帧，约为 CE 单帧成本的 **1,600×**。
+ManimCE 0.21 的图片路径调用 `PIL.Image.fromarray(..., mode="RGBA")`，Pillow 13 移除了这个参数；第一次 Linux 测试装的是 Pillow 13，所以 CE 图片两行失败。把 CE 侧固定到 Pillow 11.3.0（Windows 表用的版本）后两行都能跑——这是依赖不兼容，不是 Linux 不支持图片。RTM 不受影响（Pillow 只用于关键帧和预览滑条）。painter 行是同一个 9,800 面曲面跑 60 帧（RTM 走 `FrameServer`，带 #105 的向量化光照，3 次取中位数；CE 走 `manim -qh`，两次 136–137 秒）；mesh 行走一个 `MeshBatch`，1.4 ms/帧，约为 CE 单帧成本的 **1,600×**。
 
-**绝对时间上 Linux 每一行都比 Windows 参考机快**，包括这两行：矢量 27 → 18、密集 136 → 76、文字 23 → 15、静态 14 → 9 ms/帧；painter 3.2 → 1.59 秒/帧；mesh 2.5 → 1.4 ms/帧。加上光照批量化后，painter 的倍率（1.44×）也超过了 Windows 参考的 1.4×；mesh 倍率仍低，只是因为 **CE 在 Linux 上也变快了**（painter 4.5 → 2.28 秒/帧），不是 RTM 退步。
+**绝对时间上 Linux 每一行都比 Windows 参考机快**，包括这些行：矢量 27 → 18、密集 136 → 76、文字 23 → 15、静态 14 → 9、图片 14 → 8、蒙版 11 → 8 ms/帧；painter 3.2 → 1.59 秒/帧；mesh 2.5 → 1.4 ms/帧。加上光照批量化后，painter 的倍率（1.44×）也超过了 Windows 参考的 1.4×；mesh 倍率仍低，只是因为 **CE 在 Linux 上也变快了**（painter 4.5 → 2.28 秒/帧），不是 RTM 退步。
 
 **这里没有出现编码反转。** 不带 PR #105 时同一台机器测得矢量 22、密集 85、文字 22、静态 12 ms/帧（对 CE 分别 1.27×、1.25×、1.09×、1.33×）。差的 7–9 ms 就是同步的 `ffmpeg.stdin.write`：Linux 上 x264 `-preset fast` 在 1080p60 跟不上渲染器，帧循环在等编码器。编码器一旦落后就改用后台线程喂管道（再加上每帧只算一次 leaf 谓词），文字和静态回到 1.6×/1.7×，和 M4 Air 的结论相反——回读的地板还在，只是不再和渲染串行。
 
@@ -88,7 +88,7 @@ CE 的图片两行在这个环境里跑不了：ManimCE 的图片路径仍在调
 
 - **机器**：Intel Core Ultra 7 356H（16C）、Intel Arc 核显、31.4 GB 内存、Windows 11 26200、Python 3.12.4。上面的 macOS M4 数字来自另一台机器上的同一套脚本。Linux 数字来自同一台笔记本运行 NixOS（niri 26.04，走 XWayland）、Python 3.14、ffmpeg 9.0.2、RTM `perf/linux-pipe-overlap`（PR #105）和 ManimCE 0.21.0。
 - **脚本**：仓库里的 `scripts/bench/`——表中每一行对应的场景类型、图片和曲面用例，可在别的机器上重跑。
-- **版本**：`real-time-manim` 2.0.12、ManimCE 0.21.0（Cairo），同一份源码树。
+- **版本**：`real-time-manim` 2.0.12、ManimCE 0.21.0（Cairo），同一份源码树。Linux 的 CE 侧固定 Pillow 11.3.0：ManimCE 0.21 调用 `Image.fromarray(..., mode=...)`，Pillow 13 已移除该参数，图片行在任何系统上都会失败。
 - **负载**：1920×1080 @ 60 fps，240 帧（4.0 秒），单进程；关闭 ManimCE 的缓存（`disable_caching`），RTM 使用正常的进程内缓存。两边使用相同的图形、字体、颜色和 updater，只有渲染器不同。
 - **录制**：RTM 用 `fast_record_scene`（隐藏窗口，逐帧读回 → ffmpeg）；ManimCE 用 `Scene.render`（Cairo → PyAV）。两边都以相同分辨率、帧率编码 H.264。
 - **运行次数**：每个负载跑 3 次，表中取中位数。其他任务在跑时，这台笔记本上较轻的场景波动可达 2–3×，单行数字应视为量级参考。

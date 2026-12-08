@@ -66,20 +66,22 @@ cache from PR #105 (`perf/linux-pipe-overlap`). ManimCE is 0.21.0 from PyPI:
 | Dense vector | 76 ms/f | 106 ms/f | **1.41×** |
 | Text | 15 ms/f | 24 ms/f | **1.57×** |
 | Static backdrop | 9 ms/f | 16 ms/f | **1.72×** |
-| Image | 8 ms/f | — | — |
-| Image + scrim | 7 ms/f | — | — |
+| Image | 8 ms/f | 136 ms/f | **17×** |
+| Image + scrim | 8 ms/f | 254 ms/f | **32×** |
 | Dense surface — painter | 1,586 ms/f | 2,277 ms/f | **1.44×** |
 | Dense surface — mesh | 1.4 ms/f | — | — |
 
-The CE image rows could not run in this environment: ManimCE's image path still calls
-`PIL.Image.fromarray(..., mode="RGBA")`, which Pillow 13 rejects. The painter row is the same
+ManimCE 0.21's image path calls `PIL.Image.fromarray(..., mode="RGBA")`, which Pillow 13 removed;
+the first Linux run had Pillow 13 and the CE image rows failed. Pinning Pillow 11.3.0 (the version
+the Windows table used) makes both image rows run — this is a dependency incompatibility, not a
+Linux limitation. RTM is unaffected (it uses Pillow only for keyframes and the preview bar). The painter row is the same
 9,800-face surface over 60 frames (RTM through `FrameServer`, median of three runs after the
 vectorised shading pass in #105; CE through `manim -qh`, two runs of 136–137 s); the mesh row is one `MeshBatch` at 1.4 ms/frame, about
 **1,600×** CE's per-frame cost.
 
 **In absolute terms Linux is faster than the Windows reference on every row**, including these
-two: vector 27 → 18, dense 136 → 76, text 23 → 15, static 14 → 9 ms/f; painter 3.2 → 1.59 s/f;
-mesh 2.5 → 1.4 ms/f. With the shading pass the painter ratio (1.44×) also clears the Windows
+two: vector 27 → 18, dense 136 → 76, text 23 → 15, static 14 → 9, image 14 → 8,
+scrim 11 → 8 ms/f; painter 3.2 → 1.59 s/f; mesh 2.5 → 1.4 ms/f. With the shading pass the painter ratio (1.44×) also clears the Windows
 reference's 1.4×; the remaining mesh ratio is lower only because **CE also gets faster on
 Linux** (painter 4.5 → 2.28 s/f), not because RTM regressed.
 
@@ -111,7 +113,7 @@ The first two rows are per-frame costs and scale with clip length. `Text` and th
 
 - **Machine**: Intel Core Ultra 7 356H (16C), Intel Arc integrated GPU, 31.4 GB RAM, Windows 11 26200, Python 3.12.4. The macOS M4 numbers above come from the same harness on a different machine, not from this one. The Linux numbers are the same laptop running NixOS (niri 26.04 through XWayland), Python 3.14, ffmpeg 9.0.2, RTM `perf/linux-pipe-overlap` (PR #105) and ManimCE 0.21.0.
 - **Harness**: `scripts/bench/` in the repository — the scene-type, image and surface cases behind every row, so the table can be re-run on another machine.
-- **Versions**: `real-time-manim` 2.0.12, ManimCE 0.21.0 (Cairo), same source tree.
+- **Versions**: `real-time-manim` 2.0.12, ManimCE 0.21.0 (Cairo), same source tree. The Linux CE side pins Pillow 11.3.0: ManimCE 0.21 calls `Image.fromarray(..., mode=...)`, which Pillow 13 removed, so image rows fail on 13 regardless of OS.
 - **Workloads**: 1920×1080 @ 60 fps, 240 frames (4.0 s), single process; ManimCE caching is disabled (`disable_caching`), RTM runs with its normal in-process caches. Each side runs the same shapes, fonts, colours and updaters; only the renderer differs.
 - **Recording**: RTM uses `fast_record_scene` (hidden window, per-frame readback → ffmpeg); ManimCE uses `Scene.render` (Cairo → PyAV). Both encode H.264 at the same resolution and frame rate.
 - **Runs**: three passes per workload; the table reports the median. Spread on this laptop can reach 2–3× for the lighter scenes when other work is running, so treat a single row as indicative rather than exact.
