@@ -126,5 +126,8 @@ setup(
     distclass=BinaryDistribution,
     cmdclass={"bdist_wheel": PlatformWheel, "build_py": PlatformBuildPy},
     packages=find_namespace_packages(include=["real_time_manim*"]) + stub_packages,
-    package_data={package: ["*.pyi", "py.typed"] for package in stub_packages},
+    package_data={
+        **{package: ["*.pyi", "py.typed"] for package in stub_packages},
+        "real_time_manim": ["assets/*.png"],
+    },
 )

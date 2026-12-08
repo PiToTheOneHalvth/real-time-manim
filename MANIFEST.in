@@ -1,3 +1,6 @@
+# Preview-bar logo (also package-data in setup.py).
+recursive-include real_time_manim/assets *.png
+
 # Native C/C++ sources — shipped in the sdist so users can rebuild the DLL.
 recursive-include native *.c *.h *.ps1 *.sh *.m
 
