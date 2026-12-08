@@ -20,6 +20,10 @@ from real_time_manim.window.paint_order import (
     foreground_mobjects_of,
     scan_z_index,
 )
+from real_time_manim.render.util import (
+    next_shade_generation,
+    precompute_face_shading,
+)
 from real_time_manim.window.scene import _RASTER_TOKEN, _raster_debug
 
 if TYPE_CHECKING:
@@ -907,6 +911,11 @@ class CoreMixin:
         return found
 
     def sync(self, scene, angle=0.0, only_ids=None):
+        # Leaf-kind predicates are asked by several passes in one frame
+        # (``_paint_leaf_frame``, ``_try_nonoverlap_batch``, the direct walk);
+        # PaintMixin's memo reads this dict, so every sync starts with an
+        # empty classification cache.  See ``_memo_per_sync``.
+        self._batch_ok_cache = {}
         # Phase 5: publish this frame's camera viewport (None for a plain Camera,
         # so non-camera scenes keep the fixed default frame).
         from real_time_manim.camera_state import set_viewport_from_scene
@@ -1169,6 +1178,12 @@ class CoreMixin:
                         for i, m in enumerate(roots))):
             if self._paint_leaf_frame(roots) or self._try_nonoverlap_batch(roots):
                 roots = []
+        # One vectorised shading pass for roots made of shaded faces (a
+        # Surface is thousands of 16-point cells).  The per-face scalar path
+        # remains the fallback for every other root.
+        shade_gen = next_shade_generation()
+        for root in roots:
+            precompute_face_shading(root, shade_gen)
         try:
             for idx, mob in enumerate(roots):
                 if (skip_ids and id(mob) in skip_ids) or id(mob) in auto_ids:
