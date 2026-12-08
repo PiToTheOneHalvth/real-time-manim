@@ -1092,26 +1092,35 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         # remaining height as background instead of stretching the track.
         content_h = h if h <= 160 else 108
         m = linux_bar_metrics(w, content_h)
-        im = Image.new("RGB", (w, h), (18, 19, 18))
+        # Pure black and white: no accent colour, no grey fill.  The white
+        # 2 px top rule and 2 px button/track outlines are what give the bar an
+        # edge against the black desktop.
+        im = Image.new("RGB", (w, h), (0, 0, 0))
         d = ImageDraw.Draw(im)
-        d.rectangle([0, 0, m["w"], 2], fill=(23, 182, 207))
-        ink = (250, 250, 250)
-        hint = (150, 152, 149)
+        d.rectangle([0, 0, m["w"], 2], fill=(255, 255, 255))
+        ink = (255, 255, 255)
+        hint = (255, 255, 255)
+        edge = max(1, int(round(content_h * 0.022)))
 
         if self.controls == "slider":
             x0, x1 = m["track_x0"], m["track_x1"]
             y, th = m["track_y"], m["track_h"]
             d.rounded_rectangle([x0, y, x1, y + th], radius=th // 2,
-                                fill=(72, 74, 72))
+                                fill=(0, 0, 0), outline=(255, 255, 255),
+                                width=edge)
             frac = self._position / max(1, self._n_frames - 1)
             fill_w = max(0, int(frac * (x1 - x0)))
             if fill_w > 1:
                 d.rounded_rectangle([x0, y, x0 + fill_w, y + th],
-                                    radius=th // 2, fill=(23, 182, 207))
+                                    radius=th // 2, fill=(255, 255, 255))
             cx = x0 + frac * (x1 - x0)
             r = max(5, int(th * 0.9))
+            # Black halo keeps the white knob readable over the white fill.
+            d.ellipse([cx - r - edge, y + th / 2 - r - edge,
+                       cx + r + edge, y + th / 2 + r + edge],
+                      fill=(0, 0, 0))
             d.ellipse([cx - r, y + th / 2 - r, cx + r, y + th / 2 + r],
-                      fill=(255, 240, 0))
+                      fill=(255, 255, 255))
             d.text((m["pad"], m["label_y"]), self._caption,
                    font=self._font(m["font"]), fill=ink)
             d.text((m["pad"], max(1, y - m["small"] - 4)),
@@ -1120,19 +1129,20 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         else:
             box = (m["pad"], m["track_y"] - m["track_h"],
                    m["track_x1"], m["track_y"] + 2 * m["track_h"])
-            d.rounded_rectangle(box, radius=8, fill=(34, 36, 34),
-                                outline=(72, 74, 72), width=1)
+            d.rounded_rectangle(box, radius=8, fill=(0, 0, 0),
+                                outline=(255, 255, 255), width=edge)
             shown = self._edit or "type 120, 1.5s, +10 — Enter jumps"
             d.text((m["pad"] + 10, (box[1] + box[3]) / 2), shown,
                    font=self._font(m["font"]),
-                   anchor="lm", fill=ink if self._edit else hint)
+                   anchor="lm", fill=ink)
             d.text((m["pad"], m["label_y"]), self._caption,
                    font=self._font(m["font"]), fill=ink)
 
         buttons = linux_bar_buttons(w, content_h)
         for label, box in (("Save", buttons["save"]),
                            ("Quit", buttons["quit"])):
-            d.rounded_rectangle(box, radius=8, fill=(54, 56, 54))
+            d.rounded_rectangle(box, radius=8, fill=(0, 0, 0),
+                                outline=(255, 255, 255), width=edge)
             d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label,
                    font=self._font(max(9, int(m["font"] * 0.9)), bold=True),
                    anchor="mm", fill=ink)
