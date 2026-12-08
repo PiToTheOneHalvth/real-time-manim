@@ -47,6 +47,19 @@ def test_track_and_buttons_stay_inside_the_window():
         assert m["track_x1"] <= buttons["save"][0]
 
 
+def test_input_mode_has_jump_save_and_quit():
+    boxes = linux_bar_buttons(1200, 108, 3)
+    assert set(boxes) == {"jump", "save", "quit"}
+    for name in ("jump", "save", "quit"):
+        left, top, right, bottom = boxes[name]
+        assert 0 <= left < right <= 1200 and 0 <= top < bottom <= 108
+    assert boxes["jump"][2] <= boxes["save"][0]
+    assert boxes["save"][2] <= boxes["quit"][0]
+    # The text field lives between the logo and the Jump button.
+    m = linux_bar_metrics(1200, 108, logo_width=60)
+    assert boxes["jump"][0] > m["track_x0"]
+
+
 def test_logo_reserves_room_before_the_track():
     plain = linux_bar_metrics(1200, 108)
     with_logo = linux_bar_metrics(1200, 108, logo_width=80)

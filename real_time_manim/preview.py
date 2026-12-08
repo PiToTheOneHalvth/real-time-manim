@@ -189,15 +189,21 @@ def linux_bar_metrics(width, height, logo_width=0):
     }
 
 
-def linux_bar_buttons(width, height):
-    """``{"save": (l, t, r, b), "quit": (l, t, r, b)}`` in window pixels."""
+def linux_bar_buttons(width, height, count=2):
+    """Button rectangles in window pixels.
+
+    ``count=2`` is the slider mode (Save, Quit); ``count=3`` is the input mode
+    (Jump, Save, Quit).  Quit is always flush right.
+    """
     m = linux_bar_metrics(width, height)
+    names = ("jump", "save", "quit") if int(count) == 3 else ("save", "quit")
+    boxes = {}
     right = m["w"] - m["pad"]
-    quit_box = (right - m["btn_w"], m["btn_y"],
-                right, m["btn_y"] + m["btn_h"])
-    save_box = (quit_box[0] - 8 - m["btn_w"], m["btn_y"],
-                quit_box[0] - 8, m["btn_y"] + m["btn_h"])
-    return {"save": save_box, "quit": quit_box}
+    for name in reversed(names):
+        boxes[name] = (right - m["btn_w"], m["btn_y"],
+                       right, m["btn_y"] + m["btn_h"])
+        right -= m["btn_w"] + 8
+    return boxes
 
 
 def linux_bar_frame_at(x, width, n_frames, logo_width=0):
@@ -1038,13 +1044,19 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         content_h = h if h <= 160 else 108
         logo_w = self._logo_width(content_h)
         m = linux_bar_metrics(w, content_h, logo_width=logo_w)
-        buttons = linux_bar_buttons(w, content_h)
+        input_mode = self.controls == "input"
+        buttons = linux_bar_buttons(w, content_h, 3 if input_mode else 2)
         top = h - y                          # top-down, window origin
-        if _inside(buttons["save"], x, top):
+        if input_mode and _inside(buttons["jump"], x, top):
+            if self._edit:
+                self._submit(self._edit)
+                self._edit = ""
+                self._dirty = True
+        elif _inside(buttons["save"], x, top):
             self._save()
         elif _inside(buttons["quit"], x, top):
             self._quit()
-        elif self.controls == "slider":
+        elif not input_mode:
             if (m["track_x0"] - 16 <= x <= m["track_x1"] + 16
                     and m["track_y"] - 24 <= top
                     <= m["track_y"] + m["track_h"] + 36):
@@ -1143,8 +1155,10 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         ink = (255, 255, 255)
         hint = (255, 255, 255)
         edge = max(1, int(round(content_h * 0.022)))
+        input_mode = self.controls == "input"
+        buttons = linux_bar_buttons(w, content_h, 3 if input_mode else 2)
 
-        if self.controls == "slider":
+        if not input_mode:
             x0, x1 = m["track_x0"], m["track_x1"]
             y, th = m["track_y"], m["track_h"]
             d.rounded_rectangle([x0, y, x1, y + th], radius=th // 2,
@@ -1169,20 +1183,24 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
                    "drag to scrub  ·  ←/→ step  ·  space plays  ·  q quits",
                    font=self._font(m["small"]), fill=hint)
         else:
-            box = (m["pad"], m["track_y"] - m["track_h"],
-                   m["track_x1"], m["track_y"] + 2 * m["track_h"])
+            field_right = buttons["jump"][0] - max(8, int(round(content_h * 0.06)))
+            box = (m["track_x0"], m["track_y"] - m["track_h"],
+                   field_right, m["track_y"] + 2 * m["track_h"])
             d.rounded_rectangle(box, radius=8, fill=(0, 0, 0),
                                 outline=(255, 255, 255), width=edge)
-            shown = self._edit or "type 120, 1.5s, +10 — Enter jumps"
-            d.text((m["track_x0"] + 10, (box[1] + box[3]) / 2), shown,
+            if self._edit:
+                shown = self._edit + "▌"
+            else:
+                shown = "type 120 / 1.5s / +10  ·  Enter jumps"
+            d.text((box[0] + 10, (box[1] + box[3]) / 2), shown,
                    font=self._font(m["font"]),
                    anchor="lm", fill=ink)
             d.text((m["track_x0"], m["label_y"]), self._caption,
                    font=self._font(m["font"]), fill=ink)
 
-        buttons = linux_bar_buttons(w, content_h)
-        for label, box in (("Save", buttons["save"]),
-                           ("Quit", buttons["quit"])):
+        labels = (("Jump", buttons["jump"]),) if input_mode else ()
+        labels += (("Save", buttons["save"]), ("Quit", buttons["quit"]))
+        for label, box in labels:
             d.rounded_rectangle(box, radius=8, fill=(0, 0, 0),
                                 outline=(255, 255, 255), width=edge)
             d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label,
