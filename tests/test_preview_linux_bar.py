@@ -47,6 +47,16 @@ def test_track_and_buttons_stay_inside_the_window():
         assert m["track_x1"] <= buttons["save"][0]
 
 
+def test_logo_reserves_room_before_the_track():
+    plain = linux_bar_metrics(1200, 108)
+    with_logo = linux_bar_metrics(1200, 108, logo_width=80)
+    gap = max(8, round(108 * 0.09))
+    assert with_logo["track_x0"] == plain["track_x0"] + 80 + gap
+    assert with_logo["track_x1"] >= with_logo["track_x0"] + 20
+    assert linux_bar_frame_at(with_logo["track_x0"], 1200, 600,
+                              logo_width=80) == 0
+
+
 def test_a_taller_bar_gets_a_taller_track_and_bigger_text():
     small = linux_bar_metrics(1200, 62)
     large = linux_bar_metrics(1200, 140)

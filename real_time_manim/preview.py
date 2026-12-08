@@ -159,7 +159,7 @@ def bar_geometry(win_rect, bar_height, gap=4):
 # Linux bar geometry (pure, so it is testable without a display)
 # ---------------------------------------------------------------------------
 
-def linux_bar_metrics(width, height):
+def linux_bar_metrics(width, height, logo_width=0):
     """Widget rectangles for a ``width`` x ``height`` Linux control bar.
 
     The Linux bar is a normal resizable window: a tiling compositor may give it
@@ -173,6 +173,9 @@ def linux_bar_metrics(width, height):
     btn_h = max(24, min(h - 12, int(round(h * 0.56))))
     btn_y = (h - btn_h) // 2
     track_x0 = pad
+    if logo_width:
+        # Reserve the logo's column plus a gap before the scrubber starts.
+        track_x0 += int(logo_width) + max(8, int(round(h * 0.09)))
     track_x1 = max(track_x0 + 20, w - pad - 2 * btn_w - 18)
     return {
         "w": w, "h": h, "pad": pad,
@@ -197,9 +200,9 @@ def linux_bar_buttons(width, height):
     return {"save": save_box, "quit": quit_box}
 
 
-def linux_bar_frame_at(x, width, n_frames):
+def linux_bar_frame_at(x, width, n_frames, logo_width=0):
     """Frame selected by a pointer at ``x`` on the scrubber of ``width``."""
-    m = linux_bar_metrics(width, 108)
+    m = linux_bar_metrics(width, 108, logo_width=logo_width)
     span = max(1, m["track_x1"] - m["track_x0"])
     frac = (float(x) - m["track_x0"]) / span
     return clamp_frame(_round_half_up(frac * (max(1, int(n_frames)) - 1)),
@@ -915,6 +918,8 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         self._win = None
         self._sprite = None
         self._pyglet = None
+        self._logo = None
+        self._logo_aspect = 1.0
         self._font_cache = {}
         self._caption = ""
         self._position = 0
@@ -947,6 +952,7 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             on_close=self._on_close, on_resize=self._on_resize)
         # No activate(): opening a preview must not steal keyboard focus from
         # the editor the user is working in.  Clicking the bar still focuses it.
+        self._load_logo()
         self._upload()
         return True
 
@@ -959,6 +965,30 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             except Exception:
                 pass
         self._sprite = None
+
+    def _load_logo(self):
+        """The RTM wordmark at the left of the bar, when the asset is present."""
+        try:
+            from PIL import Image
+            here = os.path.dirname(os.path.abspath(__file__))
+            for path in (
+                    os.path.join(here, "assets", "rtm-logo-white.png"),
+                    os.path.join(os.path.dirname(here), "assets",
+                                 "rtm-logo-white.png")):
+                if os.path.exists(path):
+                    self._logo = Image.open(path).convert("RGBA")
+                    self._logo_aspect = (self._logo.width
+                                         / float(self._logo.height))
+                    return
+        except Exception:
+            pass
+        self._logo = None
+
+    def _logo_width(self, content_h):
+        if self._logo is None:
+            return 0
+        logo_h = max(16, int(round(content_h * 0.52)))
+        return max(1, int(round(logo_h * self._logo_aspect)))
 
     # -- feedback (main thread) --------------------------------------------
     def set_caption(self, text):
@@ -1006,7 +1036,8 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             return True
         w, h = self._win.width, self._win.height
         content_h = h if h <= 160 else 108
-        m = linux_bar_metrics(w, content_h)
+        logo_w = self._logo_width(content_h)
+        m = linux_bar_metrics(w, content_h, logo_width=logo_w)
         buttons = linux_bar_buttons(w, content_h)
         top = h - y                          # top-down, window origin
         if _inside(buttons["save"], x, top):
@@ -1019,13 +1050,18 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
                     <= m["track_y"] + m["track_h"] + 36):
                 self._drag = True
                 if self._seek is not None:
-                    self._seek(linux_bar_frame_at(x, self._win.width,
-                                                  self._n_frames))
+                    self._seek(linux_bar_frame_at(
+                        x, self._win.width, self._n_frames,
+                        logo_width=logo_w))
         return True
 
     def _on_drag(self, x, y, dx, dy, buttons, mods):
         if (self._drag and self._win is not None and self._seek is not None):
-            self._seek(linux_bar_frame_at(x, self._win.width, self._n_frames))
+            h = self._win.height
+            content_h = h if h <= 160 else 108
+            self._seek(linux_bar_frame_at(
+                x, self._win.width, self._n_frames,
+                logo_width=self._logo_width(content_h)))
         return True
 
     def _on_release(self, x, y, button, mods):
@@ -1091,13 +1127,19 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         # bar: draw the controls in a 108 px strip at the top and leave the
         # remaining height as background instead of stretching the track.
         content_h = h if h <= 160 else 108
-        m = linux_bar_metrics(w, content_h)
+        logo_h = (max(16, int(round(content_h * 0.52)))
+                  if self._logo is not None else 0)
+        logo_w = self._logo_width(content_h)
+        m = linux_bar_metrics(w, content_h, logo_width=logo_w)
         # Pure black and white: no accent colour, no grey fill.  The white
         # 2 px top rule and 2 px button/track outlines are what give the bar an
         # edge against the black desktop.
         im = Image.new("RGB", (w, h), (0, 0, 0))
         d = ImageDraw.Draw(im)
         d.rectangle([0, 0, m["w"], 2], fill=(255, 255, 255))
+        if logo_w:
+            logo = self._logo.resize((logo_w, logo_h), Image.LANCZOS)
+            im.paste(logo, (m["pad"], (content_h - logo_h) // 2), logo)
         ink = (255, 255, 255)
         hint = (255, 255, 255)
         edge = max(1, int(round(content_h * 0.022)))
@@ -1121,9 +1163,9 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
                       fill=(0, 0, 0))
             d.ellipse([cx - r, y + th / 2 - r, cx + r, y + th / 2 + r],
                       fill=(255, 255, 255))
-            d.text((m["pad"], m["label_y"]), self._caption,
+            d.text((m["track_x0"], m["label_y"]), self._caption,
                    font=self._font(m["font"]), fill=ink)
-            d.text((m["pad"], max(1, y - m["small"] - 4)),
+            d.text((m["track_x0"], max(1, y - m["small"] - 4)),
                    "drag to scrub  ·  ←/→ step  ·  space plays  ·  q quits",
                    font=self._font(m["small"]), fill=hint)
         else:
@@ -1132,10 +1174,10 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             d.rounded_rectangle(box, radius=8, fill=(0, 0, 0),
                                 outline=(255, 255, 255), width=edge)
             shown = self._edit or "type 120, 1.5s, +10 — Enter jumps"
-            d.text((m["pad"] + 10, (box[1] + box[3]) / 2), shown,
+            d.text((m["track_x0"] + 10, (box[1] + box[3]) / 2), shown,
                    font=self._font(m["font"]),
                    anchor="lm", fill=ink)
-            d.text((m["pad"], m["label_y"]), self._caption,
+            d.text((m["track_x0"], m["label_y"]), self._caption,
                    font=self._font(m["font"]), fill=ink)
 
         buttons = linux_bar_buttons(w, content_h)
