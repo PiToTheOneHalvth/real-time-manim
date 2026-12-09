@@ -21,24 +21,35 @@ float g_clear_rgb[3] = {0.0f, 0.0f, 0.0f};
    without presenting.  The window is not on screen, so `vkQueuePresentKHR` is
    pure cost (measured 6-9 ms/frame on MoltenVK, 0.5-5 ms on X11/Windows). */
 static int g_no_present = 0;
-static uint32_t g_held_img = UINT32_MAX;
+/* Two images alternate.  VideoToolbox Method A wraps frame N's image and
+   appends it during capture N+1; with one image, draw N+1 overwrote it first
+   and the file shifted a frame.  Two images keep N-1's IOSurface intact until
+   its wrapper is appended. */
+static uint32_t g_held_img[2] = {UINT32_MAX, UINT32_MAX};
+static int g_held_count = 0;
+static int g_held_next = 0;
 
 RTM_EXPORT void Vulkan_SetNoPresent(int enabled) {
     int want = enabled ? 1 : 0;
     if (g_no_present == want) return;
-    if (!want && g_held_img != UINT32_MAX
+    if (!want && g_held_count > 0
             && g_swapchain != VK_NULL_HANDLE && g_present_queue != VK_NULL_HANDLE) {
-        /* Hand the image back once so a later visible play can acquire again. */
+        /* Hand every held image back so a later visible play can acquire. */
         Render_WaitAllInFlight();
-        VkPresentInfoKHR pi = {0};
-        pi.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
-        pi.swapchainCount = 1;
-        pi.pSwapchains = &g_swapchain;
-        pi.pImageIndices = &g_held_img;
-        vkQueuePresentKHR(g_present_queue, &pi);
+        for (int i = 0; i < g_held_count; i++) {
+            if (g_held_img[i] == UINT32_MAX) continue;
+            VkPresentInfoKHR pi = {0};
+            pi.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+            pi.swapchainCount = 1;
+            pi.pSwapchains = &g_swapchain;
+            pi.pImageIndices = &g_held_img[i];
+            vkQueuePresentKHR(g_present_queue, &pi);
+        }
     }
     g_no_present = want;
-    g_held_img = UINT32_MAX;
+    g_held_img[0] = g_held_img[1] = UINT32_MAX;
+    g_held_count = 0;
+    g_held_next = 0;
 }
 
 void Render_SetBackgroundColor(float r, float g, float b) {
@@ -307,13 +318,14 @@ int Render_DrawFrame(uint32_t vertex_count) {
     if (Post_IsEnabled()) Render_WaitAllInFlight();
 
     uint32_t img_idx;
-    int reuse_held = g_no_present && g_held_img != UINT32_MAX
-                     && g_held_img < g_swapchain_img_count;
+    int reuse_held = g_no_present && g_held_count > 0
+                     && g_held_next < g_held_count;
     if (reuse_held) {
         /* The previous frame's reader is done; wait for every in-flight
-           submission before overwriting the only image we own. */
+           submission before overwriting the image we are about to reuse. */
         Render_WaitAllInFlight();
-        img_idx = g_held_img;
+        img_idx = g_held_img[g_held_next];
+        g_held_next = (g_held_next + 1) % g_held_count;
     } else {
     // Both platforms, and BEFORE the fence dance below: OUT_OF_DATE happens on
     // resize/minimize/RDP reconnect, and on failure vkAcquireNextImageKHR does
@@ -329,7 +341,11 @@ int Render_DrawFrame(uint32_t vertex_count) {
         if (ar == VK_ERROR_OUT_OF_DATE_KHR) g_framebuffer_resized = true;
         return 0;
     }
-    if (g_no_present) g_held_img = img_idx;
+    if (g_no_present && g_held_count < 2 && g_held_count < (int)g_swapchain_img_count) {
+        g_held_img[g_held_count++] = img_idx;
+        /* After the first image, acquire the second; after that, alternate. */
+        g_held_next = (g_held_count == 1 && g_swapchain_img_count > 1) ? 1 : 0;
+    }
     }
     g_last_img_idx = img_idx;
 
