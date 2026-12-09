@@ -1034,6 +1034,14 @@ class PlayMixin:
                     # before this segment do not need a draw either.
                     self._fast_record_frame_idx += 1
                     continue
+                if (frozen_repeat and in_segment
+                        and getattr(self, '_vt_mode', False)
+                        and getattr(self, '_vt_has_frame', False)):
+                    # VideoToolbox: append the frame we already captured
+                    # instead of re-rendering a picture that cannot change.
+                    self._vt_repeat()
+                    self._fast_record_frame_idx += 1
+                    continue
             # Arm the readback BEFORE the draw: `SaveScreenshot` (fast-record's
             # frame capture, the live `start_record` capture, user screenshots)
             # only sees real pixels if the frame copied itself out while it
@@ -1082,8 +1090,10 @@ class PlayMixin:
                         if data is not None:
                             self._pipe_write(data)
                             frozen_bytes = bytes(data)
-                        else:
+                        elif getattr(self, '_vt_mode', False):
                             self._capture_fast_frame()
+                        else:
+                            self._capture_screenshot_to_pipe()
                     else:
                         path = os.path.join(
                             self._fast_record_path,
