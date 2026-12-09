@@ -460,6 +460,12 @@ int Vulkan_VTCapture(int frame_index) {
 int Vulkan_VTRepeat(int frame_index) {
     if (!g_vt_adaptor || !g_vt_last_pb) return 0;
     @autoreleasepool {
+        // The frame that started the hold is still in the capture ring.  Drain
+        // it first: appending the repeats now and the ring frame in VTFinish
+        // gives AVAssetWriter a non-monotonic PTS (index 0 arrives last) and
+        // finishWriting fails.  This is what broke every VT frozen wait after
+        // the repeat path landed.
+        if (!rtm_drain_frames()) return 0;
         CVPixelBufferRetain(g_vt_last_pb);
         VTFrame f = {0};
         f.pb = g_vt_last_pb;
