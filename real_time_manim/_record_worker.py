@@ -155,22 +155,45 @@ def main(argv=None):
             width, height = server.frame_size
             fmt = server.readback_format
             from real_time_manim.window.recording import encoder_threads
+            ff_log_path = out_path + ".ffmpeg.log"
+            ff_log = open(ff_log_path, "wb")
             try:
-                proc = subprocess.Popen(
-                    segment_ffmpeg(width, height, fps, fmt, out_path,
-                                   threads=encoder_threads(jobs)),
-                    stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
-            except FileNotFoundError as exc:
-                raise FileNotFoundError(
-                    "ffmpeg is required to encode the worker segment %r but "
-                    "was not found on PATH; install it (macOS: brew install "
-                    "ffmpeg, Windows: winget install ffmpeg) and re-run."
-                    % out_path
-                ) from exc
-            with proc.stdin as pipe:
-                for t in times[start:end]:
-                    pipe.write(server.grab_pixels(t))
-            return proc.wait()
+                try:
+                    proc = subprocess.Popen(
+                        segment_ffmpeg(width, height, fps, fmt, out_path,
+                                       threads=encoder_threads(jobs)),
+                        stdin=subprocess.PIPE, stderr=ff_log)
+                except FileNotFoundError as exc:
+                    raise FileNotFoundError(
+                        "ffmpeg is required to encode the worker segment %r but "
+                        "was not found on PATH; install it (macOS: brew install "
+                        "ffmpeg, Windows: winget install ffmpeg) and re-run."
+                        % out_path
+                    ) from exc
+                try:
+                    with proc.stdin as pipe:
+                        for t in times[start:end]:
+                            pipe.write(server.grab_pixels(t))
+                except (BrokenPipeError, ValueError):
+                    # ffmpeg refused a frame (usually a bad/unsupported encoder
+                    # name or a device the machine does not have); wait() and the
+                    # log below turn that into a message, not a bare EPIPE.
+                    pass
+                code = proc.wait()
+                if code:
+                    ff_log.close()
+                    with open(ff_log_path, "rb") as fh:
+                        tail = fh.read().decode("utf-8", "replace").strip()
+                    tail = "\n".join(tail.splitlines()[-6:])
+                    raise RuntimeError(
+                        "ffmpeg exited with status %d while encoding %r%s"
+                        % (code, out_path, ("\n" + tail) if tail else ""))
+                return 0
+            finally:
+                if not ff_log.closed:
+                    ff_log.close()
+                if os.path.exists(ff_log_path) and not os.path.getsize(ff_log_path):
+                    os.unlink(ff_log_path)
         finally:
             server.close()
     finally:

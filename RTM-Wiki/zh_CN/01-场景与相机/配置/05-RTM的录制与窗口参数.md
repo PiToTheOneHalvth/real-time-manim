@@ -9,7 +9,9 @@ RTM 没有 `manim` 命令行、也不读 `manim` 的 `config`：**录制**由 `r
 ```python
 def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
                       count_only=False, segment=None, overwrite=True,
-                      cleanup=True, verbose=True) -> dict:
+                      cleanup=True, verbose=True, jobs=None,
+                      encoder=None, crf=None, preset=None, bitrate=None,
+                      threads=None, vaapi_device=None) -> dict:
 ```
 
 | 参数 | 类型 | 默认值 | 说明 |
@@ -23,6 +25,8 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 | `overwrite` | `bool` | `True` | `False` 时目标文件已存在就抛 `FileExistsError` |
 | `cleanup` | `bool` | `True` | 录完删本次运行的临时输出；共享的 `media/Tex` / `media/texts` 缓存保留。`False` 连本次临时输出也保留 |
 | `verbose` | `bool` | `True` | 打不打每个窗口的进度行 |
+| `jobs` | `int \| "auto" \| None` | `None` | 并行的 worker 进程数，见下面的「并行录制」 |
+| `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | 见「编码器参数」 | 编码器与质量/码率；默认 x264 `-crf 18 -preset fast` |
 
 **返回**：`dict` —— `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`，`files` 是磁盘上真实存在的输出（`count_only` 时为空）。
 
@@ -214,7 +218,9 @@ if __name__ == "__main__" and "probes" in sys.argv[1:]:
 
 ```python
 def record_scene(scene, out_path=None, *, fps=60, overwrite=True,
-                 cleanup=True, verbose=True) -> dict:
+                 cleanup=True, verbose=True, encoder=None, crf=None,
+                 preset=None, bitrate=None, threads=None,
+                 vaapi_device=None) -> dict:
 ```
 
 | 参数 | 类型 | 默认值 | 说明 |
@@ -225,6 +231,7 @@ def record_scene(scene, out_path=None, *, fps=60, overwrite=True,
 | `overwrite` | `bool` | `True` | 同 `fast_record_scene` |
 | `cleanup` | `bool` | `True` | 同 `fast_record_scene` |
 | `verbose` | `bool` | `True` | 同 `fast_record_scene` |
+| `encoder` 等 | — | 见「编码器参数」 | 同 `fast_record_scene`（实时管道同样直接送 ffmpeg） |
 
 和 `fast_record_scene` 的区别只有一条：**窗口必须可见**，动画按真实时间播放，后台线程边看边抓屏（底层是 `win.start_record(...)` … `win.stop_record()`）。适合「渲染的同时给人看」的场合；批量出片用 `fast_record_scene` 快得多。
 
@@ -266,6 +273,28 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 > 提醒：实时录制的**帧数不保证和离线渲染对齐**——它按墙钟走（含窗口启动/收尾时间），抓屏速度还受机器性能限制（本机实测约 6.5 帧/秒抓屏，成片按实际时长重排到 60fps，画面略卡但节奏正确：130 帧 / 2.17s，对比离线的 114 帧 / 1.90s）。
 >
 > 要帧级可复现的输出，用 `fast_record_scene`。
+
+### 编码器参数（`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`）
+
+两个录制函数都接受同一组编码参数，默认值就是文档里所有数据、所有成片的出处：**x264 `-crf 18 -preset fast`**。一个都不传时，ffmpeg 命令与之前逐字节相同。
+
+| 参数 | 环境变量 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | 任意 ffmpeg H.264 编码器：`h264_vaapi`（Linux 核显/独显）、`h264_nvenc`（NVIDIA）、`h264_qsv`（Intel QSV）、`h264_videotoolbox`（macOS） |
+| `crf` | `RTM_VIDEO_CRF` | `18` | 质量 0–51（越小越好）：x264 的 CRF、NVENC 的 CQ、VAAPI 的 QP、QSV 的 global_quality。给硬件编码器时用它替代码率 |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | x264 / NVENC 的速度档（`ultrafast` … `veryslow`）；没有该选项的编码器忽略它 |
+| `bitrate` | `RTM_VIDEO_BITRATE` | 硬件默认 `12M` | 用码率而不是质量；`-bufsize` 取 2 倍码率 |
+| `threads` | — | 编码器自选 | 限制编码线程数；`jobs=N` 并行时按 `(cpu - jobs) / jobs` 自动算 |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | 第一个 `/dev/dri/renderD*` | `*_vaapi` 的渲染节点；机器上没有时抛 `ValueError` 并提示换回 `libx264` |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   #Linux 硬件编码
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")   #NVIDIA 实时
+```
+
+实测（Intel Arc 核显，1080p60、画面每帧都在变）：`h264_vaapi` 编码一帧 **5.3 ms**，x264 同等质量要 **14.2 ms**，CPU 时间少 6 倍（`crf=20` 时对源 PSNR 47 dB）。但 RTM 单个场景通常先受渲染限制，所以硬件编码主要省 CPU、给 `jobs=N` 腾出核心；默认仍是 x264，已有成片和基准数据都不变。
+
+> VAAPI 需要系统装 Intel 的 iHD 驱动（`intel-media-driver`），否则 ffmpeg 报 `Failed to initialise VAAPI connection`。编码器不可用时报的是 ffmpeg 自己的错误（`Unknown encoder ...`），**不会静默退回 x264**。
 
 ### `MLWindow(w, h, hidden)`（窗口与画幅）
 
@@ -372,7 +401,9 @@ class BloomDemo(Scene):
 ### `MLWindow.enable_fast_record(...)`（录制的底层入口）
 
 ```python
-def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only=False):
+def enable_fast_record(self, path, fps=60, segment=None, hidden=True,
+                       count_only=False, encoder=None, crf=None, preset=None,
+                       bitrate=None, threads=None, vaapi_device=None):
 ```
 
 | 参数 | 类型 | 默认值 | 说明 |

@@ -5,6 +5,7 @@ pipe and the live `start_record` capture); the BMP headers below are what the
 fallback path parses when a DLL has no raw readback export."""
 
 import ctypes
+import glob
 import os
 import queue
 import sys
@@ -157,8 +158,177 @@ def bmp_extent(path):
     return width, abs(height)
 
 
+# Encoders that take a CRF-like quality number instead of a bitrate.  The
+# 0-51 scale is x264's; NVENC's CQ, VAAPI's QP and QSV's global_quality are
+# close enough that one knob is honest ("lower is better, ~18 looks lossless
+# enough for animation").
+_QUALITY_FLAG = {
+    "libx264": "crf",
+    "libx264rgb": "crf",
+    "h264_nvenc": "cq",
+    "hevc_nvenc": "cq",
+    "av1_nvenc": "cq",
+    "h264_vaapi": "qp",
+    "hevc_vaapi": "qp",
+    "h264_qsv": "global_quality",
+    "hevc_qsv": "global_quality",
+}
+
+# Encoders whose frames must already live on the GPU (ffmpeg needs
+# ``-vaapi_device`` plus a ``hwupload`` filter).
+_VAAPI_ENCODERS = frozenset({"h264_vaapi", "hevc_vaapi", "vp9_vaapi",
+                             "av1_vaapi"})
+
+# Encoders that understand x264's ``-preset`` names.
+_PRESET_ENCODERS = frozenset({"libx264", "libx264rgb", "h264_nvenc",
+                              "hevc_nvenc", "av1_nvenc"})
+
+_DEFAULT_CRF = 18
+_DEFAULT_PRESET = "fast"
+_DEFAULT_BITRATE = "12M"
+
+
+def _env(name):
+    return (os.environ.get(name) or "").strip()
+
+
+def detect_vaapi_device():
+    """The first DRM render node, or ``None`` when the machine has none."""
+    try:
+        nodes = sorted(glob.glob("/dev/dri/renderD*"))
+    except OSError:                      # unreadable /dev/dri
+        nodes = []
+    return nodes[0] if nodes else None
+
+
+def resolve_encoder(encoder=None, crf=None, preset=None, bitrate=None,
+                    vaapi_device=None):
+    """Resolve the encoder settings: keyword wins, then the environment.
+
+    The defaults reproduce the published x264 ``-crf 18 -preset fast``
+    command exactly.  ``RTM_VIDEO_ENCODER`` / ``RTM_VIDEO_CRF`` /
+    ``RTM_VIDEO_PRESET`` / ``RTM_VIDEO_BITRATE`` / ``RTM_VAAPI_DEVICE`` are the
+    environment form, so a parallel worker (another process) and a script that
+    just sets an env var use the same knobs.
+
+    ``crf`` is reported as 18 when nobody asked for a number, with
+    ``crf_explicit`` recording whether it was chosen: hardware encoders keep
+    their existing default (a ``12M`` bitrate) unless a quality number was
+    actually requested.  Returns a dict with the validated values.
+    """
+    name = (encoder or _env("RTM_VIDEO_ENCODER") or "libx264").strip().lower()
+    explicit_crf = crf is not None or bool(_env("RTM_VIDEO_CRF"))
+    if crf is None:
+        raw_crf = _env("RTM_VIDEO_CRF")
+        crf = int(raw_crf) if raw_crf else _DEFAULT_CRF
+    try:
+        crf = int(crf)
+    except (TypeError, ValueError):
+        raise ValueError("crf must be an integer 0-51, got %r" % (crf,)) from None
+    if not 0 <= crf <= 51:
+        raise ValueError("crf must be between 0 and 51, got %r" % (crf,))
+    preset = (preset or _env("RTM_VIDEO_PRESET") or _DEFAULT_PRESET).strip()
+    bitrate = (bitrate or _env("RTM_VIDEO_BITRATE") or "").strip() or None
+    if explicit_crf and name not in _QUALITY_FLAG:
+        raise ValueError(
+            "%r has no CRF-style quality option; pass bitrate=... instead "
+            "(or use encoder='libx264' / 'h264_vaapi' / 'h264_nvenc')."
+            % name)
+    if name in _VAAPI_ENCODERS:
+        vaapi_device = (vaapi_device or _env("RTM_VAAPI_DEVICE")
+                        or detect_vaapi_device())
+        if not vaapi_device:
+            raise ValueError(
+                "%s needs a VAAPI render node, but none was found under "
+                "/dev/dri.  Set RTM_VAAPI_DEVICE=/dev/dri/renderD128 (or pass "
+                "vaapi_device=...) or record with encoder='libx264'." % name)
+    return {
+        "encoder": name,
+        "crf": crf,
+        "crf_explicit": explicit_crf,
+        "preset": preset,
+        "bitrate": bitrate,
+        "vaapi_device": vaapi_device,
+    }
+
+
+def _double_rate(rate):
+    """``12M`` -> ``24M`` for x264-style ``-bufsize`` (one second at 2x)."""
+    text = str(rate).strip()
+    if text and text[-1] in "kKmM":
+        try:
+            return "%g%s" % (2.0 * float(text[:-1]), text[-1])
+        except ValueError:
+            pass
+    return text
+
+
+def _rate_args(rate):
+    return ["-b:v", rate, "-maxrate", rate, "-bufsize", _double_rate(rate)]
+
+
+def encoder_pipeline(encoder=None, crf=None, preset=None, bitrate=None,
+                     vaapi_device=None):
+    """The encoder half of the ffmpeg argv.
+
+    Returns ``(before_input, filter_tail, codec_args, software_frames)``:
+
+    * ``before_input`` -- device flags that must appear *before* ``-i``
+      (``-vaapi_device``);
+    * ``filter_tail`` -- the colour/upload chain for this encoder, or ``None``
+      for the default ``scale=out_range=pc`` software path;
+    * ``codec_args`` -- ``-c:v`` plus quality/rate flags;
+    * ``software_frames`` -- whether ffmpeg should be told ``-pix_fmt yuv420p``
+      (hardware encoders take VAAPI surfaces instead).
+
+    Defaults are unchanged on purpose: an argument-free call is
+    ``libx264 -crf 18 -preset fast``; a non-x264 encoder without an explicit
+    ``crf`` keeps the old ``-b:v 12M`` rate control.
+    """
+    s = resolve_encoder(encoder, crf, preset, bitrate, vaapi_device)
+    name = s["encoder"]
+    crf = s["crf"]
+    explicit_quality = s["crf_explicit"] and not s["bitrate"]
+    before_input = []
+    filter_tail = None
+    software_frames = True
+    codec_args = ["-c:v", name]
+
+    if name in _VAAPI_ENCODERS:
+        # The colour conversion stays in swscale (VAAPI cannot upload BGRA);
+        # the encode itself runs on the GPU.  ``scale=out_range=pc`` keeps the
+        # full-range frames the colour checks are measured against.
+        before_input = ["-vaapi_device", s["vaapi_device"]]
+        filter_tail = "scale=out_range=pc,format=nv12,hwupload"
+        software_frames = False
+        if explicit_quality:
+            codec_args += ["-qp", str(crf)]
+        else:
+            codec_args += _rate_args(s["bitrate"] or _DEFAULT_BITRATE)
+        return before_input, filter_tail, codec_args, software_frames
+
+    if name in ("libx264", "libx264rgb"):
+        if s["bitrate"]:
+            codec_args += _rate_args(s["bitrate"]) + ["-preset", s["preset"]]
+        else:
+            codec_args += ["-crf", str(crf), "-preset", s["preset"]]
+        return before_input, filter_tail, codec_args, software_frames
+
+    if name in _QUALITY_FLAG and explicit_quality:
+        # NVENC/QSV: ``-cq`` / ``-global_quality`` is the CRF-shaped knob.
+        codec_args += ["-" + _QUALITY_FLAG[name], str(crf)]
+        if name in _PRESET_ENCODERS:
+            codec_args += ["-preset", s["preset"]]
+        return before_input, filter_tail, codec_args, software_frames
+
+    rate = s["bitrate"] or _DEFAULT_BITRATE
+    codec_args += _rate_args(rate)
+    return before_input, filter_tail, codec_args, software_frames
+
+
 def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
-                          video_filter=None):
+                          video_filter=None, encoder=None, crf=None,
+                          preset=None, bitrate=None, vaapi_device=None):
     """The ffmpeg argv that encodes a raw frame pipe (fast record, single piped).
 
     Shared by the live ``enable_fast_record`` pipe and the frame-parallel
@@ -182,45 +352,32 @@ def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
     the output size.  The live recorder passes a ``scale=1920:1080`` prefix
     (a visible macOS window is Retina-backed, so its framebuffer is larger than
     RTM's one output format); the range fix is still appended after it.
+
+    ``encoder`` / ``crf`` / ``preset`` / ``bitrate`` / ``vaapi_device`` select
+    the codec; see :func:`resolve_encoder`.  Every one of them defaults to the
+    environment, then to x264 ``-crf 18 -preset fast``, so an argument-free call
+    is byte-for-byte the command the published numbers were recorded with.
     """
-    if video_filter is None:
-        video_filter = "scale=out_range=pc"
-    else:
-        video_filter = video_filter.rstrip(",") + ",scale=out_range=pc"
-    args = [
-        "ffmpeg", "-y",
+    before_input, filter_tail, codec_args, software_frames = encoder_pipeline(
+        encoder, crf, preset, bitrate, vaapi_device)
+    filters = []
+    if video_filter:
+        filters.append(video_filter.rstrip(","))
+    filters.append(filter_tail or "scale=out_range=pc")
+    args = ["ffmpeg", "-y"] + before_input + [
         "-f", "rawvideo", "-pixel_format", pix_fmt,
         "-video_size", "%dx%d" % (width, height),
         "-framerate", str(fps),
         "-i", "-",
-        "-pix_fmt", "yuv420p",
-        "-vf", video_filter,
-        "-color_range", "pc",
-    ] + _encoder_args()
+    ]
+    if software_frames:
+        args += ["-pix_fmt", "yuv420p"]
+    args += ["-vf", ",".join(filters), "-color_range", "pc"]
+    args += codec_args
     if threads is not None:
         args += ["-threads", str(int(threads))]
     args.append(out_path)
     return args
-
-
-def _encoder_args():
-    """The codec half of the ffmpeg argv, overridable for experiments.
-
-    Default is x264 ``-crf 18 -preset fast`` (the bitstream every published
-    number was produced with).  ``RTM_VIDEO_ENCODER`` swaps in another ffmpeg
-    encoder -- on macOS ``h264_videotoolbox`` is the hardware path, on Windows
-    ``h264_qsv`` / ``h264_nvenc`` -- and then ``RTM_VIDEO_BITRATE`` (default
-    ``12M``) sets the target, because hardware encoders have no x264 CRF.
-
-    This is an opt-in experiment, not a new default: hardware encode changes
-    the bitstream and is not bit-comparable with the x264 output, so the
-    quality claims in the docs still describe the default path.
-    """
-    encoder = (os.environ.get("RTM_VIDEO_ENCODER") or "").strip()
-    if not encoder or encoder == "libx264":
-        return ["-c:v", "libx264", "-crf", "18", "-preset", "fast"]
-    rate = (os.environ.get("RTM_VIDEO_BITRATE") or "12M").strip()
-    return ["-c:v", encoder, "-b:v", rate, "-maxrate", rate, "-bufsize", "24M"]
 
 
 def encoder_threads(jobs, cpus=None):
@@ -276,7 +433,9 @@ class RecordingMixin:
             self._readback_slot = int(fn())
 
 
-    def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only=False):
+    def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only=False,
+                           encoder=None, crf=None, preset=None, bitrate=None,
+                           threads=None, vaapi_device=None):
         """Enable fast offline recording.
 
         Args:
@@ -286,7 +445,16 @@ class RecordingMixin:
                      None for single-process pipe mode
             hidden: Hide the Vulkan window
             count_only: Only count frames — no capture, no GPU rendering
+            encoder / crf / preset / bitrate / threads / vaapi_device:
+                Codec settings for the ffmpeg pipe (see
+                :func:`resolve_encoder`).  All default to the environment and
+                then to x264 ``-crf 18 -preset fast``.
         """
+        self._encoder_options = {
+            "encoder": encoder, "crf": crf, "preset": preset,
+            "bitrate": bitrate, "threads": threads,
+            "vaapi_device": vaapi_device,
+        }
         self._fast_record = True
         self._fast_record_path = os.path.abspath(path) if path else ""
         if int(fps) != self.SUPPORTED_FPS:
@@ -368,7 +536,8 @@ class RecordingMixin:
             self._fast_slot_bgra = slot_bgra
             pix_fmt = "bgra" if self._fast_raw_bgra else "bgr24"
             ffmpeg_cmd = fast_pipe_ffmpeg_args(w, h, fps, pix_fmt,
-                                               self._fast_record_path)
+                                               self._fast_record_path,
+                                               **self._encoder_kwargs())
             self._ffmpeg_log = capture()
             try:
                 self._ffmpeg = subprocess.Popen(
@@ -843,9 +1012,20 @@ class RecordingMixin:
             fn.argtypes = [ctypes.c_int, ctypes.c_int]
             fn(0, 0)
 
-    def start_record(self, path="output.mp4", fps=60):
+    def _encoder_kwargs(self):
+        """The codec settings stored by ``enable_fast_record``/``start_record``."""
+        return dict(getattr(self, "_encoder_options", None) or {})
+
+    def start_record(self, path="output.mp4", fps=60, *,
+                     encoder=None, crf=None, preset=None, bitrate=None,
+                     threads=None, vaapi_device=None):
         if self._recording:
             return
+        self._encoder_options = {
+            "encoder": encoder, "crf": crf, "preset": preset,
+            "bitrate": bitrate, "threads": threads,
+            "vaapi_device": vaapi_device,
+        }
         self._record_path = os.path.abspath(path)
         check_pipe_destination(self._record_path)
         require_ffmpeg("ffmpeg", "record %r" % self._record_path)
@@ -918,7 +1098,8 @@ class RecordingMixin:
                             f"setsar=1")
         cmd = fast_pipe_ffmpeg_args(w, h, self._record_fps, "bgra",
                                     self._record_path,
-                                    video_filter=video_filter)
+                                    video_filter=video_filter,
+                                    **self._encoder_kwargs())
         self._record_ffmpeg_log = capture()
         try:
             self._record_ffmpeg = subprocess.Popen(
@@ -1039,18 +1220,28 @@ class RecordingMixin:
                             f"setsar=1")
 
         pattern = os.path.join(frame_dir, "frame_%06d.bmp")
-        cmd = [
-            "ffmpeg", "-y",
+        # Same codec settings as the piped paths (see `encoder_pipeline`), so
+        # `fast_record_scene(..., encoder=...)` / `record_scene(...,
+        # encoder=...)` behave the same on a DLL that only has BMP readback.
+        options = {k: v for k, v in self._encoder_kwargs().items()
+                   if k != "threads"}
+        before_input, filter_tail, codec_args, software_frames = (
+            encoder_pipeline(**options))
+        if filter_tail:
+            video_filter = video_filter.rstrip(",") + "," + filter_tail
+        cmd = ["ffmpeg", "-y"] + before_input + [
             "-framerate", str(fps),
             "-i", pattern,
             "-r", "60",
-            "-c:v", "libx264",
-            "-pix_fmt", "yuv420p",
-            "-vf", video_filter,
-            "-crf", "18",
-            "-preset", "fast",
-            output,
         ]
+        if software_frames:
+            cmd += ["-pix_fmt", "yuv420p"]
+        cmd += ["-vf", video_filter]
+        cmd += codec_args
+        threads = self._encoder_kwargs().get("threads")
+        if threads is not None:
+            cmd += ["-threads", str(int(threads))]
+        cmd.append(output)
         try:
             subprocess.run(cmd, check=True, capture_output=True)
             print(f"[Record] Saved: {output}")

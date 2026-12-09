@@ -9,7 +9,9 @@ RTM has no `manim` command line and does not read manim's `config`: **recording*
 ```python
 def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
                       count_only=False, segment=None, overwrite=True,
-                      cleanup=True, verbose=True) -> dict:
+                      cleanup=True, verbose=True, jobs=None,
+                      encoder=None, crf=None, preset=None, bitrate=None,
+                      threads=None, vaapi_device=None) -> dict:
 ```
 
 | Parameter | Type | Default | Description |
@@ -23,6 +25,8 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 | `overwrite` | `bool` | `True` | when `False`, a target file that already exists raises `FileExistsError` |
 | `cleanup` | `bool` | `True` | remove this run's transient output after recording; shared `media/Tex` / `media/texts` caches survive. `False` keeps this run's transient output too |
 | `verbose` | `bool` | `True` | whether to print the progress line for each window |
+| `jobs` | `int \| "auto" \| None` | `None` | worker processes, see "Parallel recording" below |
+| `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | see "Encoder options" | codec and quality/rate; default x264 `-crf 18 -preset fast` |
 
 **Returns**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files` is the output that really exists on disk (empty when `count_only`).
 
@@ -214,7 +218,9 @@ Measured output (in order):
 
 ```python
 def record_scene(scene, out_path=None, *, fps=60, overwrite=True,
-                 cleanup=True, verbose=True) -> dict:
+                 cleanup=True, verbose=True, encoder=None, crf=None,
+                 preset=None, bitrate=None, threads=None,
+                 vaapi_device=None) -> dict:
 ```
 
 | Parameter | Type | Default | Description |
@@ -266,6 +272,36 @@ The output video's timing matches real playback.
 > Note: live recording's **frame count is not guaranteed to align with offline rendering** — it goes by wall clock (including window startup/finish-up time), and the capture speed is also limited by machine performance (on this machine, measured at about 6.5 frames/second capture; the clip is rearranged to 60fps by actual duration, so the picture is a bit choppy but the rhythm is correct: 130 frames / 2.17s, compared with the offline 114 frames / 1.90s).
 >
 > For frame-level reproducible output, use `fast_record_scene`.
+
+### Encoder options (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
+
+Both recorders take the same codec knobs. Their defaults are the command every clip and
+benchmark in this manual was produced with: **x264 `-crf 18 -preset fast`**. Passing none of
+them keeps the ffmpeg argv byte-for-byte identical.
+
+| Parameter | Environment | Default | Description |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | any ffmpeg H.264 encoder: `h264_vaapi` (Linux iGPU/dGPU), `h264_nvenc` (NVIDIA), `h264_qsv` (Intel QSV), `h264_videotoolbox` (macOS) |
+| `crf` | `RTM_VIDEO_CRF` | `18` | quality 0-51 (lower is better): x264 CRF, NVENC CQ, VAAPI QP, QSV global_quality. On a hardware encoder it replaces the bitrate |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | x264 / NVENC speed preset (`ultrafast` ... `veryslow`); encoders without it ignore the value |
+| `bitrate` | `RTM_VIDEO_BITRATE` | `12M` on hardware | rate control instead of a quality number; `-bufsize` is 2x the rate |
+| `threads` | -- | encoder default | cap the encoder's thread pool; `jobs=N` computes `(cpu - jobs) / jobs` |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | first `/dev/dri/renderD*` | render node for `*_vaapi`; raises `ValueError` when the machine has none |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   #Linux hardware encode
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")   #NVIDIA live
+```
+
+Measured on an Intel Arc iGPU at 1080p60 with every frame changing: `h264_vaapi` encodes a
+frame in **5.3 ms** against x264's **14.2 ms** at the same quality, with 6x less CPU (PSNR 47 dB
+against the source at `crf=20`). A single RTM scene is usually render-bound, though, so the
+hardware path mainly buys CPU headroom (and cores for `jobs=N`); the default stays x264 and the
+existing files and benchmark numbers are unchanged.
+
+> VAAPI needs Intel's iHD driver (`intel-media-driver`) installed, otherwise ffmpeg reports
+> `Failed to initialise VAAPI connection`. An unavailable encoder surfaces ffmpeg's own error
+> (`Unknown encoder ...`) -- it never silently falls back to x264.
 
 ### `MLWindow(w, h, hidden)` (window and frame)
 
@@ -373,7 +409,9 @@ Notes:
 ### `MLWindow.enable_fast_record(...)` (the low-level recording entry point)
 
 ```python
-def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only=False):
+def enable_fast_record(self, path, fps=60, segment=None, hidden=True,
+                       count_only=False, encoder=None, crf=None, preset=None,
+                       bitrate=None, threads=None, vaapi_device=None):
 ```
 
 | Parameter | Type | Default | Description |
