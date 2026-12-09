@@ -6,7 +6,6 @@ __all__ = ["Mobject", "Group", "override_animate"]
 
 
 import copy
-import inspect
 import itertools as it
 import math
 import operator as op
@@ -67,6 +66,32 @@ if TYPE_CHECKING:
 _TimeBasedUpdater: TypeAlias = Callable[["Mobject", float], object]
 _NonTimeBasedUpdater: TypeAlias = Callable[["Mobject"], object]
 _Updater: TypeAlias = _NonTimeBasedUpdater | _TimeBasedUpdater
+
+
+def _rotate_mobject_points(mob, rot_matrix, about_point=None, about_edge=None):
+    """Rotate ``mob``'s points, the body of :meth:`Mobject.rotate`.
+
+    A leaf with no explicit pivot rotates about its bounding-box centre.
+    ``apply_points_function_about_point`` would call ``get_critical_point``,
+    which walks the boundary three times (min/max per axis) for every rotate,
+    and then walk the family to find the one mobject it already has.  For a
+    leaf those boundary points *are* ``mob.points``, so the three numpy ops
+    below produce the identical array without either walk -- 800 rotating
+    circles paid for both once per frame.  Groups keep the general path.
+    """
+    if about_point is None and about_edge is None and not mob.submobjects:
+        points = mob.points
+        if len(points):
+            lo = points.min(axis=0)
+            hi = points.max(axis=0)
+            centre = (lo + hi) / 2.0
+            points -= centre
+            mob.points = np.dot(points, rot_matrix.T)
+            mob.points += centre
+        return
+    mob.apply_points_function_about_point(
+        lambda points: np.dot(points, rot_matrix.T), about_point, about_edge
+    )
 
 
 class Mobject:
@@ -943,8 +968,9 @@ class Mobject:
         """
         if self.updating_suspended:
             return self
+        from real_time_manim.utils.updaters import updater_flags
         for updater in self.updaters:
-            if "dt" in inspect.signature(updater).parameters:
+            if updater_flags(updater)[1]:
                 time_based_updater = cast(_TimeBasedUpdater, updater)
                 time_based_updater(self, dt)
             else:
@@ -971,9 +997,10 @@ class Mobject:
         :meth:`has_time_based_updater`
 
         """
+        from real_time_manim.utils.updaters import updater_flags
         rv: list[_TimeBasedUpdater] = []
         for updater in self.updaters:
-            if "dt" in inspect.signature(updater).parameters:
+            if updater_flags(updater)[1]:
                 time_based_updater = cast(_TimeBasedUpdater, updater)
                 rv.append(time_based_updater)
         return rv
@@ -992,9 +1019,8 @@ class Mobject:
         :meth:`get_time_based_updaters`
 
         """
-        return any(
-            "dt" in inspect.signature(updater).parameters for updater in self.updaters
-        )
+        from real_time_manim.utils.updaters import updater_flags
+        return any(updater_flags(updater)[1] for updater in self.updaters)
 
     def get_updaters(self) -> list[_Updater]:
         """Return all updaters.
@@ -1089,8 +1115,9 @@ class Mobject:
         else:
             self.updaters.insert(index, update_function)
         if call_updater:
-            parameters = inspect.signature(update_function).parameters
-            if "dt" in parameters:
+            from real_time_manim.utils.updaters import updater_flags
+            _nparams, has_dt = updater_flags(update_function)
+            if has_dt:
                 time_based_updater = cast(_TimeBasedUpdater, update_function)
                 time_based_updater(self, 0)
             else:
@@ -1408,9 +1435,7 @@ class Mobject:
 
         """
         rot_matrix = rotation_matrix(angle, axis)
-        self.apply_points_function_about_point(
-            lambda points: np.dot(points, rot_matrix.T), about_point, about_edge
-        )
+        _rotate_mobject_points(self, rot_matrix, about_point, about_edge)
         return self
 
     def flip(
