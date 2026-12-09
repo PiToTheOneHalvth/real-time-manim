@@ -130,6 +130,28 @@ conversion.  The zero-copy version (encode from the GPU image, no readback) is a
 different, much larger change.  Always measure on the target machine before
 quoting a hardware-encoder number.
 
+## macOS VideoToolbox checks
+
+`mac_vt_verify.py` guards the two VT recorder defects that a single successful
+recording cannot show: a frozen hold that AVAssetWriter refuses to finish, and a
+no-present capture that is one frame ahead (which only appears as a *different*
+file across runs). It records in child processes, so each run starts from a clean
+native state:
+
+```bash
+.venv-rtm/bin/python scripts/bench/mac_vt_verify.py              # all three checks
+.venv-rtm/bin/python scripts/bench/mac_vt_verify.py vt --runs 5  # more no-present reps
+.venv-rtm/bin/python scripts/bench/mac_vt_verify.py pipe --keep out/mac_vt
+```
+
+- **hold** — `Wait(4.0)` with no updaters: 240/240 frames and no `finish` error.
+- **vt** — VT present vs no-present decoded framemd5: every aggregate identical.
+- **pipe** — x264 pipe present vs no-present: byte-identical mp4.
+
+Exit code 0 = pass, 1 = fail, 2 = not macOS / ffmpeg missing. It needs the
+`native/build_mac.sh` build (`RTM_MAC_VT` is a runtime switch, `RTM_NO_PRESENT` is
+set per run by the script).
+
 ## Notes
 
 - `scene_types_*.py` record 240 frames (4 s at 60 fps); `surface_*.py` time 60 frames
