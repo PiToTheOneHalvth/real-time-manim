@@ -456,6 +456,7 @@ class RecordingMixin:
             "vaapi_device": vaapi_device,
         }
         self._fast_record = True
+        self._vt_mode = False
         self._fast_record_path = os.path.abspath(path) if path else ""
         if int(fps) != self.SUPPORTED_FPS:
             print(f"[rtm] forcing {self.SUPPORTED_FPS} fps: RTM supports high "
@@ -502,6 +503,10 @@ class RecordingMixin:
             os.makedirs(self._fast_record_path, exist_ok=True)
             self._fast_record_pipe_mode = False
             print(f"[FastRecord] BMP mode {segment} -> {path}/")
+        elif self._start_vt_record(w, h, fps):
+            # macOS media engine: the frame never reaches the CPU.  Opt-in
+            # only (RTM_MAC_VT); the x264 pipe below stays the default.
+            pass
         else:
             # Pipe mode: SaveScreenshot → parse BMP → pipe BGR to ffmpeg
             check_pipe_destination(self._fast_record_path)
@@ -550,7 +555,40 @@ class RecordingMixin:
                 f"manim_fast_{os.getpid()}_{id(self)}.bmp")
             # A record must not be paced by the display (see _set_unpaced).
             self._set_unpaced(True)
+            if self._no_present_enabled(hidden):
+                self._set_no_present(True)
             print(f"[FastRecord] Pipe: {w}x{h} @ {fps} fps ({pix_fmt}) -> {path}")
+
+    @staticmethod
+    def _no_present_enabled(hidden):
+        """Hidden recording skips present by default on macOS only.
+
+        The M4 report measured 6-9 ms/frame in the hidden-window present; X11
+        and Windows measured near-zero, where holding one image and waiting
+        for its fence is not a win.  ``RTM_NO_PRESENT=1``/``0`` overrides.
+        """
+        if not hidden:
+            return False
+        value = os.environ.get("RTM_NO_PRESENT")
+        if value is None:
+            return sys.platform == "darwin"
+        return value != "0"
+
+    def _set_no_present(self, enabled):
+        """Skip the swapchain present while the window is hidden.
+
+        A hidden fast record never shows its frames; presenting them is pure
+        cost (MoltenVK measured 6-9 ms/frame on the M4, 0.5-5 ms on X11).  The
+        native side acquires one swapchain image and reuses it, so readback and
+        VT capture still see every frame.  ``RTM_NO_PRESENT=0`` opts out.
+        """
+        fn = getattr(self.dll, "Vulkan_SetNoPresent", None)
+        if fn is None:
+            return False
+        fn.restype = None
+        fn.argtypes = [ctypes.c_int]
+        fn(1 if enabled else 0)
+        return True
 
     def _set_unpaced(self, unpaced):
         """Let (or stop) the window present without waiting for the display.
@@ -666,6 +704,99 @@ class RecordingMixin:
         if self._fast_raw_bgra is not None:
             return self._capture_raw_bgra_to_pipe()
         return self._capture_bmp_to_pipe()
+
+    def _start_vt_record(self, w, h, fps):
+        """Try the macOS zero-copy recorder; return False to use the pipe.
+
+        Opt-in (``RTM_MAC_VT``) and macOS-only: the frame is blitted on the GPU
+        into an AVAssetWriter pixel buffer and encoded by the media engine, so
+        no 1080p readback and no ffmpeg pipe.  Every failure path returns False
+        and the caller falls through to the default x264 pipe.
+        """
+        if sys.platform != "darwin" or not os.environ.get("RTM_MAC_VT"):
+            return False
+        start = getattr(self.dll, "Vulkan_VTStart", None)
+        if start is None:
+            print("[FastRecord] RTM_MAC_VT is set but this build has no "
+                  "Vulkan_VTStart; using the x264 pipe")
+            return False
+        start.restype = ctypes.c_int
+        start.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int,
+                          ctypes.c_int, ctypes.c_int]
+        # AVAssetWriter refuses to start on an existing file ("Cannot Save",
+        # -11823) and `overwrite=True` only skips fast_record_scene's own
+        # guard -- the pipe relies on `ffmpeg -y` for this.
+        try:
+            os.unlink(self._fast_record_path)
+        except FileNotFoundError:
+            pass
+        bitrate = int(os.environ.get("RTM_VT_BITRATE", "12000000"))
+        if not start(os.fsencode(self._fast_record_path), w, h, fps, bitrate):
+            print("[FastRecord] VideoToolbox unavailable; using the x264 pipe")
+            return False
+        self._vt_mode = True
+        self._vt_has_frame = False
+        self._fast_record_pipe_mode = False
+        self._set_unpaced(True)
+        if self._no_present_enabled(True):
+            self._set_no_present(True)
+        print(f"[FastRecord] VideoToolbox: {w}x{h} @ {fps} fps -> "
+              f"{self._fast_record_path}")
+        return True
+
+    def _capture_fast_frame(self):
+        """Capture one frame through whichever fast-record path is active."""
+        if getattr(self, "_vt_mode", False):
+            capture = getattr(self.dll, "Vulkan_VTCapture", None)
+            if capture is None:
+                raise RuntimeError("Vulkan_VTCapture is missing from this build")
+            capture.restype = ctypes.c_int
+            capture.argtypes = [ctypes.c_int]
+            if not capture(int(self._fast_record_frame_idx)):
+                raise RuntimeError(
+                    "VideoToolbox capture failed at frame %d"
+                    % self._fast_record_frame_idx)
+            self._vt_has_frame = True
+            return None
+        return self._capture_screenshot_to_pipe()
+
+    def _vt_repeat(self):
+        """Append the last captured frame again (a frozen wait cannot change).
+
+        The pipe path repeats `frozen_bytes`; VT used to re-render and capture
+        every frame of a frozen hold (measured 10.2 vs 3.9 ms/frame).
+        """
+        repeat = getattr(self.dll, "Vulkan_VTRepeat", None)
+        if repeat is None:
+            raise RuntimeError("Vulkan_VTRepeat is missing from this build")
+        repeat.restype = ctypes.c_int
+        repeat.argtypes = [ctypes.c_int]
+        if not repeat(int(self._fast_record_frame_idx)):
+            raise RuntimeError(
+                "VideoToolbox repeat failed at frame %d"
+                % self._fast_record_frame_idx)
+
+    def _finish_vt_record(self):
+        """Close the AVAssetWriter file and restore the live window state."""
+        self._vt_mode = False
+        self._vt_has_frame = False
+        failure = None
+        try:
+            finish = getattr(self.dll, "Vulkan_VTFinish", None)
+            if finish is None or not finish():
+                failure = "VideoToolbox did not finish the file"
+        except Exception as exc:                 # noqa: BLE001 - reported below
+            failure = str(exc) or type(exc).__name__
+        self._fast_record = False
+        self._restore_capture_drawable()
+        self._set_no_present(False)
+        self._set_unpaced(bool(getattr(self, "hidden", True)))
+        if failure:
+            raise RuntimeError("fast record failed for %r: %s"
+                               % (self._fast_record_path, failure))
+        sz = os.path.getsize(self._fast_record_path) / 1024
+        print(f"[FastRecord] Saved: {self._fast_record_path} "
+              f"({self._fast_record_frame_idx} frames, {sz:.0f} KB)")
 
     def _pipe_write(self, data, proc=None, path=None, log=None):
         """Write raw pixels to ffmpeg, translating a dead encoder pipe.
@@ -889,6 +1020,9 @@ class RecordingMixin:
         """
         if not self._fast_record:
             return
+        if getattr(self, "_vt_mode", False):
+            self._finish_vt_record()
+            return
         failure = None
         try:
             if getattr(self, '_fast_record_count_only', False):
@@ -953,6 +1087,7 @@ class RecordingMixin:
             self._restore_capture_drawable()
             # Back to what the window's visibility wants: hidden stays unpaced,
             # a window someone is watching goes back to vsync.
+            self._set_no_present(False)
             self._set_unpaced(bool(getattr(self, 'hidden', True)))
             log = getattr(self, "_ffmpeg_log", None)
             detail = read_capture(log)
