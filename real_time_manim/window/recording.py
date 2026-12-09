@@ -533,6 +533,7 @@ class RecordingMixin:
             print("[FastRecord] VideoToolbox unavailable; using the x264 pipe")
             return False
         self._vt_mode = True
+        self._vt_has_frame = False
         self._fast_record_pipe_mode = False
         self._set_unpaced(True)
         print(f"[FastRecord] VideoToolbox: {w}x{h} @ {fps} fps -> "
@@ -551,12 +552,30 @@ class RecordingMixin:
                 raise RuntimeError(
                     "VideoToolbox capture failed at frame %d"
                     % self._fast_record_frame_idx)
+            self._vt_has_frame = True
             return None
         return self._capture_screenshot_to_pipe()
+
+    def _vt_repeat(self):
+        """Append the last captured frame again (a frozen wait cannot change).
+
+        The pipe path repeats `frozen_bytes`; VT used to re-render and capture
+        every frame of a frozen hold (measured 10.2 vs 3.9 ms/frame).
+        """
+        repeat = getattr(self.dll, "Vulkan_VTRepeat", None)
+        if repeat is None:
+            raise RuntimeError("Vulkan_VTRepeat is missing from this build")
+        repeat.restype = ctypes.c_int
+        repeat.argtypes = [ctypes.c_int]
+        if not repeat(int(self._fast_record_frame_idx)):
+            raise RuntimeError(
+                "VideoToolbox repeat failed at frame %d"
+                % self._fast_record_frame_idx)
 
     def _finish_vt_record(self):
         """Close the AVAssetWriter file and restore the live window state."""
         self._vt_mode = False
+        self._vt_has_frame = False
         failure = None
         try:
             finish = getattr(self.dll, "Vulkan_VTFinish", None)

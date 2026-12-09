@@ -255,9 +255,17 @@ static CVMetalTextureCacheRef g_vt_cache = NULL;
 static id<MTLCommandQueue> g_vt_queue = nil;
 static int g_vt_w = 0, g_vt_h = 0, g_vt_fps = 60;
 
+// A retained copy of the last captured pixel buffer, used by the frozen-wait
+// repeat.  Declared here because VTStart resets it.
+static CVPixelBufferRef g_vt_last_pb = NULL;
+
 int Vulkan_VTStart(const char *path, int width, int height, int fps, int bitrate) {
     if (g_vt_writer) return 0;
     if (!path || width <= 0 || height <= 0) return 0;
+    if (g_vt_last_pb) {
+        CVPixelBufferRelease(g_vt_last_pb);
+        g_vt_last_pb = NULL;
+    }
     if (!rtm_export_swapchain_texture()) return 0;   // no Metal interop here
 
     @autoreleasepool {
@@ -351,11 +359,12 @@ typedef struct {
 #define VT_SLOTS 3
 static VTFrame g_vt_frames[VT_SLOTS];
 static int g_vt_frame_count = 0;
-
 static int rtm_append_frame(VTFrame *f) {
-    if (!f->cb) return 0;
-    [f->cb waitUntilCompleted];          // submitted one frame ago: ~free
-    [f->cb release];                     // balanced by the retain in VTCapture
+    if (!f->pb) return 0;
+    if (f->cb) {                         // NULL for a repeated frame
+        [f->cb waitUntilCompleted];      // submitted one frame ago: ~free
+        [f->cb release];                 // balanced by the retain in VTCapture
+    }
     int waited = 0;
     while (!g_vt_input.readyForMoreMediaData && waited < 10000) {
         usleep(200);
@@ -363,7 +372,7 @@ static int rtm_append_frame(VTFrame *f) {
     }
     BOOL ok = [g_vt_adaptor appendPixelBuffer:f->pb
                            withPresentationTime:CMTimeMake(f->index, g_vt_fps)];
-    CFRelease(f->cv);
+    if (f->cv) CFRelease(f->cv);
     CVPixelBufferRelease(f->pb);
     memset(f, 0, sizeof(*f));
     return ok ? 1 : 0;
@@ -431,6 +440,10 @@ int Vulkan_VTCapture(int frame_index) {
         [blit endEncoding];
         [cb commit];                     // not waited: drained next capture
 
+        if (g_vt_last_pb) CVPixelBufferRelease(g_vt_last_pb);
+        CVPixelBufferRetain(pb);
+        g_vt_last_pb = pb;
+
         VTFrame *f = &g_vt_frames[g_vt_frame_count++];
         f->pb = pb;
         f->cv = cv;
@@ -444,12 +457,27 @@ int Vulkan_VTCapture(int frame_index) {
     }
 }
 
+int Vulkan_VTRepeat(int frame_index) {
+    if (!g_vt_adaptor || !g_vt_last_pb) return 0;
+    @autoreleasepool {
+        CVPixelBufferRetain(g_vt_last_pb);
+        VTFrame f = {0};
+        f.pb = g_vt_last_pb;
+        f.index = frame_index;
+        return rtm_append_frame(&f);
+    }
+}
+
 int Vulkan_VTFinish(void) {
     if (!g_vt_writer) return 0;
 
     int ok = 0;
     @autoreleasepool {
         rtm_drain_frames();              // the frames still in flight
+        if (g_vt_last_pb) {
+            CVPixelBufferRelease(g_vt_last_pb);
+            g_vt_last_pb = NULL;
+        }
         [g_vt_input markAsFinished];
         dispatch_semaphore_t done = dispatch_semaphore_create(0);
         [g_vt_writer finishWritingWithCompletionHandler:^{
