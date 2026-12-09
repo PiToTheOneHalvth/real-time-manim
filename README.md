@@ -199,6 +199,31 @@ The recorders accept a `Scene` subclass / instance / no-arg callable and return
 `{out_path, windows, files, with_audio}`. `jobs="auto"` splits only for an importable single-window
 scene of at least 240 frames; move expensive pure setup into `prepare()` so every worker shares it.
 
+### Encoder options
+
+Both recorders take the same codec knobs; the defaults are the command every published clip was
+recorded with (x264 `-crf 18 -preset fast`), so an argument-free call is byte-identical to before.
+
+| kwarg | env | default | |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | any ffmpeg H.264 encoder: `h264_vaapi`, `h264_nvenc`, `h264_qsv`, `h264_videotoolbox` |
+| `crf` | `RTM_VIDEO_CRF` | `18` | quality 0–51 (x264 CRF / NVENC CQ / VAAPI QP); on hardware it replaces the bitrate |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | x264 / NVENC speed preset |
+| `bitrate` | `RTM_VIDEO_BITRATE` | `12M` on hardware | rate control instead of a quality number |
+| `threads` | — | encoder default | cap the encoder's thread pool |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | first `/dev/dri/renderD*` | render node for `*_vaapi` |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   # Linux hardware encode
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")
+```
+
+On an Intel Arc iGPU at 1080p60 with every frame changing, `h264_vaapi` encodes a frame in
+**5.3 ms** against x264's **14.2 ms** at comparable quality, with 6× less CPU. A single scene is
+usually render-bound, so the hardware path mainly buys CPU headroom (and cores for `jobs=N`); the
+default stays x264. VAAPI needs Intel's iHD driver (`intel-media-driver`); an unavailable encoder
+surfaces ffmpeg's own error instead of silently falling back.
+
 ---
 
 ## Constraints

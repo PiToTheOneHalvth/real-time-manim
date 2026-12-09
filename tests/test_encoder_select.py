@@ -56,7 +56,9 @@ def test_bitrate_override(monkeypatch):
     args = argv()
     assert value_after(args, "-b:v") == "20M"
     assert value_after(args, "-maxrate") == "20M"
-    assert value_after(args, "-bufsize") == "24M"
+    # The buffer follows the rate (2x maxrate is x264's own rule) instead of
+    # the old fixed 24M, which was only 1.2x at 20M.
+    assert value_after(args, "-bufsize") == "40M"
 
 
 @pytest.mark.parametrize("encoder", ["", "  ", "libx264"])
@@ -72,3 +74,97 @@ def test_capture_filter_is_kept_for_a_visible_window(monkeypatch):
     args = argv(video_filter="scale=1920:1080")
     # The range fix is appended to the caller's scale chain.
     assert value_after(args, "-vf") == "scale=1920:1080,scale=out_range=pc"
+
+
+# --------------------------------------------------------------------------
+# encoder options (kwargs + environment)
+# --------------------------------------------------------------------------
+
+def _clear_encoder_env(monkeypatch):
+    for name in ("RTM_VIDEO_ENCODER", "RTM_VIDEO_CRF", "RTM_VIDEO_PRESET",
+                 "RTM_VIDEO_BITRATE", "RTM_VAAPI_DEVICE"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_kwargs_override_x264_quality_and_preset(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    args = argv(crf=22, preset="veryfast")
+    assert value_after(args, "-crf") == "22"
+    assert value_after(args, "-preset") == "veryfast"
+
+
+def test_env_supplies_the_quality_number(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    monkeypatch.setenv("RTM_VIDEO_CRF", "24")
+    monkeypatch.setenv("RTM_VIDEO_PRESET", "medium")
+    args = argv()
+    assert value_after(args, "-crf") == "24"
+    assert value_after(args, "-preset") == "medium"
+
+
+def test_a_hardware_encoder_keeps_its_bitrate_unless_crf_is_asked_for(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    args = argv(encoder="h264_nvenc")
+    assert value_after(args, "-b:v") == "12M"
+    assert "-cq" not in args
+
+    args = argv(encoder="h264_nvenc", crf=21)
+    assert "-b:v" not in args
+    assert value_after(args, "-cq") == "21"
+
+
+def test_vaapi_gets_a_device_before_the_input_and_hwupload(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    args = argv(encoder="h264_vaapi", vaapi_device="/dev/dri/renderD999")
+    assert args.index("-vaapi_device") < args.index("-i")
+    assert value_after(args, "-vaapi_device") == "/dev/dri/renderD999"
+    assert value_after(args, "-c:v") == "h264_vaapi"
+    assert "hwupload" in value_after(args, "-vf")
+    assert "format=nv12" in value_after(args, "-vf")
+    # Hardware frames: no software pixel format for ffmpeg to convert to.
+    assert "-pix_fmt" not in args
+    assert value_after(args, "-b:v") == "12M"
+
+
+def test_vaapi_qp_mode(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    args = argv(encoder="h264_vaapi", vaapi_device="/dev/dri/renderD999",
+                crf=20)
+    assert value_after(args, "-qp") == "20"
+    assert "-b:v" not in args
+
+
+def test_vaapi_without_a_device_explains_itself(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    monkeypatch.setattr("real_time_manim.window.recording.detect_vaapi_device",
+                        lambda: None)
+    with pytest.raises(ValueError, match="VAAPI"):
+        argv(encoder="h264_vaapi")
+
+
+def test_vaapi_device_from_the_environment(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    monkeypatch.setenv("RTM_VIDEO_ENCODER", "h264_vaapi")
+    monkeypatch.setenv("RTM_VAAPI_DEVICE", "/dev/dri/renderD7")
+    args = argv()
+    assert value_after(args, "-vaapi_device") == "/dev/dri/renderD7"
+
+
+def test_x264_bitrate_switches_off_crf(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    args = argv(bitrate="8M")
+    assert value_after(args, "-b:v") == "8M"
+    assert "-crf" not in args
+    assert value_after(args, "-preset") == "fast"
+
+
+def test_crf_out_of_range_is_rejected(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    with pytest.raises(ValueError, match="0 and 51"):
+        argv(crf=90)
+
+
+def test_crf_on_an_encoder_without_a_quality_knob_says_so(monkeypatch):
+    _clear_encoder_env(monkeypatch)
+    with pytest.raises(ValueError, match="no CRF-style"):
+        argv(encoder="h264_videotoolbox", crf=20)

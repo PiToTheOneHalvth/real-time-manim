@@ -386,7 +386,9 @@ def _worker_subcaptions(segments: List[str]):
 def _fast_record_parallel(scene, out_path: str, *, fps: int, jobs: int,
                           scene_ref: Dict[str, str], n_frames: int,
                           overwrite: bool, cleanup: bool,
-                          verbose: bool) -> Dict[str, Any]:
+                          verbose: bool,
+                          encoder_settings: Optional[Dict[str, Any]] = None,
+                          ) -> Dict[str, Any]:
     """Record by splitting the frame range across ``jobs`` processes.
 
     Frames of a time-addressable scene are independent, so worker *i* renders
@@ -422,6 +424,24 @@ def _fast_record_parallel(scene, out_path: str, *, fps: int, jobs: int,
         env["PYTHONPATH"] = os.pathsep.join(
             import_path + ([inherited] if inherited else []))
         env["PYTHONIOENCODING"] = "utf-8"
+        # Workers resolve their own ffmpeg command from the environment, so the
+        # parent's encoder kwargs have to travel with the process (and must win
+        # over whatever the parent shell exported).
+        if encoder_settings:
+            env["RTM_VIDEO_ENCODER"] = encoder_settings["encoder"]
+            if encoder_settings["crf_explicit"]:
+                env["RTM_VIDEO_CRF"] = str(encoder_settings["crf"])
+            else:
+                env.pop("RTM_VIDEO_CRF", None)
+            env["RTM_VIDEO_PRESET"] = encoder_settings["preset"]
+            if encoder_settings["bitrate"]:
+                env["RTM_VIDEO_BITRATE"] = encoder_settings["bitrate"]
+            else:
+                env.pop("RTM_VIDEO_BITRATE", None)
+            if encoder_settings["vaapi_device"]:
+                env["RTM_VAAPI_DEVICE"] = encoder_settings["vaapi_device"]
+            else:
+                env.pop("RTM_VAAPI_DEVICE", None)
         procs = []
         errs = []
         for i, seg in enumerate(segments):
@@ -743,7 +763,13 @@ def record_scene(scene: Union[type, Any, Callable[[], None]],
                  fps: int = 60,
                  overwrite: bool = True,
                  cleanup: bool = True,
-                 verbose: bool = True) -> Dict[str, Any]:
+                 verbose: bool = True,
+                 encoder: Optional[str] = None,
+                 crf: Optional[int] = None,
+                 preset: Optional[str] = None,
+                 bitrate: Optional[str] = None,
+                 threads: Optional[int] = None,
+                 vaapi_device: Optional[str] = None) -> Dict[str, Any]:
     """Record a scene to video in **real time** against a visible window.
 
     This maps onto ``MLWindow.start_record`` / ``stop_record`` (the interactive
@@ -771,14 +797,40 @@ def record_scene(scene: Union[type, Any, Callable[[], None]],
         survive.  Default True; set False to keep this run's transient output.
     verbose:
         Print per-window progress lines.
+    encoder:
+        ffmpeg video encoder for the live pipe.  Default ``libx264``
+        (``-crf 18 -preset fast``); ``h264_vaapi`` / ``h264_nvenc`` /
+        ``h264_videotoolbox`` switch to hardware encoding.  The same names can
+        be set with ``RTM_VIDEO_ENCODER``.
+    crf:
+        Quality number (0-51, lower is better) for encoders that have one:
+        x264's CRF, NVENC's CQ, VAAPI's QP, QSV's global_quality.  Default 18.
+        For a hardware encoder this replaces the default ``bitrate`` pacing.
+    preset:
+        x264/NVENC speed preset (default ``fast``).  Hardware encoders that
+        have no ``-preset`` ignore it.
+    bitrate:
+        Target bitrate (``12M``) instead of a quality number.  Default is
+        x264's CRF; non-x264 encoders keep their ``12M`` default unless
+        ``crf`` is passed.
+    threads:
+        Cap the encoder's thread pool (``None`` lets the encoder choose).
+    vaapi_device:
+        DRM render node for a ``*_vaapi`` encoder.  Defaults to
+        ``RTM_VAAPI_DEVICE``, then the first ``/dev/dri/renderD*``.
 
     Returns
     -------
     dict with ``out_path``, ``windows`` (paths handed to each recorder) and
     ``files`` (those actually present on disk after the run).
     """
+    from real_time_manim.window.recording import resolve_encoder
+    resolve_encoder(encoder, crf, preset, bitrate, vaapi_device)  # fail early
+
     def on_init(win: Any, out: str) -> None:
-        win.start_record(out, fps=fps)
+        win.start_record(out, fps=fps, encoder=encoder, crf=crf, preset=preset,
+                         bitrate=bitrate, threads=threads,
+                         vaapi_device=vaapi_device)
 
     def on_close(win: Any) -> None:
         win.stop_record()
@@ -800,7 +852,13 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
                       overwrite: bool = True,
                       cleanup: bool = True,
                       verbose: bool = True,
-                      jobs: Union[int, str, None] = None) -> Dict[str, Any]:
+                      jobs: Union[int, str, None] = None,
+                      encoder: Optional[str] = None,
+                      crf: Optional[int] = None,
+                      preset: Optional[str] = None,
+                      bitrate: Optional[str] = None,
+                      threads: Optional[int] = None,
+                      vaapi_device: Optional[str] = None) -> Dict[str, Any]:
     """Record a scene **offline** via fast framebuffer readback.
 
     Maps onto ``MLWindow.enable_fast_record`` / ``_finish_fast_record`` (the
@@ -850,11 +908,22 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
         move expensive pure setup into a ``@classmethod prepare()`` (read with
         ``prepared()``) or ``shared_prepare()`` so it is computed once.
         Ignored for ``count_only``, ``segment`` and ``hidden=False``.
+    encoder / crf / preset / bitrate / threads / vaapi_device:
+        ffmpeg codec settings; see :func:`record_scene` for the meaning of
+        each.  The defaults are byte-for-byte the x264
+        ``-crf 18 -preset fast`` command, so an argument-free call records the
+        same file as before.  A frame-parallel record hands the same settings
+        to every worker.
 
     Returns
     -------
     dict with ``out_path``, ``windows`` and ``files`` (see :func:`record_scene`).
     """
+    from real_time_manim.window.recording import resolve_encoder
+    settings = None
+    if not count_only:
+        settings = resolve_encoder(encoder, crf, preset, bitrate, vaapi_device)
+
     with scene_prepared(scene):
         plan = _parallel_plan(scene, jobs, fps, hidden, count_only, segment,
                                verbose)
@@ -862,11 +931,14 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
             return _fast_record_parallel(
                 scene, out_path if out_path is not None else _default_out_path(),
                 fps=fps, overwrite=overwrite, cleanup=cleanup, verbose=verbose,
-                **plan)
+                encoder_settings=settings, **plan)
 
         def on_init(win: Any, out: str) -> None:
             win.enable_fast_record(out, fps=fps, hidden=hidden,
-                                   segment=segment, count_only=count_only)
+                                   segment=segment, count_only=count_only,
+                                   encoder=encoder, crf=crf, preset=preset,
+                                   bitrate=bitrate, threads=threads,
+                                   vaapi_device=vaapi_device)
 
         def on_close(win: Any) -> None:
             win._finish_fast_record()
