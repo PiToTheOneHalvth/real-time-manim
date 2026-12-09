@@ -258,9 +258,18 @@ def rotation_matrix(
     homogeneous: bool = False,
 ) -> np.ndarray:
     """Rotation in R^3 about a specified axis of rotation."""
-    inhomogeneous_rotation_matrix = Rotation.from_rotvec(
-        angle * normalize(axis)
-    ).as_matrix()
+    axis_arr = np.asarray(axis)
+    if axis_arr.shape == (3,) and axis_arr[0] == 0 and axis_arr[1] == 0:
+        # A z-axis rotation is the common case (2D scenes, `rotate()`'s
+        # default OUT).  `rotation_matrix_transpose` already takes this path;
+        # scipy's quaternion round trip costs ~25 us per rotate and 800
+        # updaters called it 800 times a frame.
+        inhomogeneous_rotation_matrix = rotation_about_z(
+            angle * np.sign(axis_arr[2]))
+    else:
+        inhomogeneous_rotation_matrix = Rotation.from_rotvec(
+            angle * normalize(axis)
+        ).as_matrix()
     if not homogeneous:
         return inhomogeneous_rotation_matrix
     else:

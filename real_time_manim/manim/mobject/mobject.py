@@ -1408,6 +1408,18 @@ class Mobject:
 
         """
         rot_matrix = rotation_matrix(angle, axis)
+        # A leaf with no explicit pivot rotates about its bounding-box centre.
+        # `apply_points_function_about_point` would call `get_critical_point`,
+        # which walks the boundary three times (min/max per axis) for every
+        # rotate -- 800 rotating circles paid ~2.4k of those per frame.  For a
+        # leaf those points are exactly `self.points`, so one vectorised
+        # min/max pair gives the identical centre.
+        if about_point is None and about_edge is None and not self.submobjects:
+            points = self.points
+            if len(points):
+                lo = points.min(axis=0)
+                hi = points.max(axis=0)
+                about_point = (lo + hi) / 2.0
         self.apply_points_function_about_point(
             lambda points: np.dot(points, rot_matrix.T), about_point, about_edge
         )
