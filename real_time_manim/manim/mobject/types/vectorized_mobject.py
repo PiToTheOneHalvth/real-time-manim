@@ -22,7 +22,7 @@ from PIL.Image import Image
 
 from manim import config
 from manim.constants import *
-from manim.mobject.mobject import Mobject
+from manim.mobject.mobject import Mobject, _rotate_mobject_points
 from manim.mobject.opengl.opengl_compatibility import ConvertToOpenGL
 from manim.mobject.opengl.opengl_mobject import OpenGLMobject
 from manim.mobject.opengl.opengl_vectorized_mobject import OpenGLVMobject
@@ -45,7 +45,7 @@ from manim.utils.iterables import (
     stretch_array_to_length,
     tuplify,
 )
-from manim.utils.space_ops import rotate_vector, shoelace_direction
+from manim.utils.space_ops import rotate_vector, rotation_matrix, shoelace_direction
 
 if TYPE_CHECKING:
     from typing import Self
@@ -1244,8 +1244,17 @@ class VMobject(Mobject):
         about_point: Point3DLike | None = None,
         about_edge: Vector3DLike | None = None,
     ) -> Self:
-        self.rotate_sheen_direction(angle, axis)
-        super().rotate(angle, axis, about_point=about_point, about_edge=about_edge)
+        # The sheen direction follows the mobject, so the same matrix serves
+        # both it and the points; building it twice per rotate was ~2 us on
+        # every rotate in a dense scene.  A leaf skips `get_family()`.
+        rot_matrix = rotation_matrix(angle, axis)
+        for submob in (self.get_family() if self.submobjects else (self,)):
+            direction = submob.sheen_direction
+            if np.shape(direction) == (3,):
+                submob.sheen_direction = rot_matrix @ np.asarray(direction)
+            else:
+                submob.sheen_direction = rotate_vector(direction, angle, axis)
+        _rotate_mobject_points(self, rot_matrix, about_point, about_edge)
         return self
 
     def scale_handle_to_anchor_distances(self, factor: float) -> Self:

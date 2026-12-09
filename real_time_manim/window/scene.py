@@ -4,10 +4,11 @@
 drivers mirror `Scene.update_mobjects`, and `_raster_debug` traces the
 phase-5.4 camera fallback."""
 
-import inspect
 from manim import (
     VGroup, Group
 )
+
+from real_time_manim.utils.updaters import updater_flags
 
 
 def _setup_anim_scene(anim, scene):
@@ -68,7 +69,7 @@ def _run_mobject_updaters(mob, dt):
         except Exception:                    # a hook must never break a frame
             pass
         for updater in updaters:
-            nparams = len(inspect.signature(updater).parameters)
+            nparams, _has_dt = updater_flags(updater)
             if nparams == 0:
                 updater()
             elif nparams == 1:

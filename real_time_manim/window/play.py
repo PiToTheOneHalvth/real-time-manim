@@ -24,6 +24,7 @@ from real_time_manim.window.paint_order import (
     release_split,
 )
 from real_time_manim.window.scene import _drive_mobject_updaters, _setup_anim_scene
+from real_time_manim.utils.updaters import updater_flags
 
 
 # ---------------------------------------------------------------------------
@@ -1658,10 +1659,9 @@ class PlayMixin:
                     # dt).  The bare `upd(tm)` this used to be raised
                     # TypeError for the two-argument form the moment a
                     # Transform's target copy carried one.
-                    import inspect as _inspect
                     for upd in tm.get_updaters():
                         try:
-                            nparams = len(_inspect.signature(upd).parameters)
+                            nparams, _has_dt = updater_flags(upd)
                         except (TypeError, ValueError):
                             nparams = 1
                         if nparams == 0:
