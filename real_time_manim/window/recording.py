@@ -386,7 +386,40 @@ class RecordingMixin:
                 f"manim_fast_{os.getpid()}_{id(self)}.bmp")
             # A record must not be paced by the display (see _set_unpaced).
             self._set_unpaced(True)
+            if self._no_present_enabled(hidden):
+                self._set_no_present(True)
             print(f"[FastRecord] Pipe: {w}x{h} @ {fps} fps ({pix_fmt}) -> {path}")
+
+    @staticmethod
+    def _no_present_enabled(hidden):
+        """Hidden recording skips present by default on macOS only.
+
+        The M4 report measured 6-9 ms/frame in the hidden-window present; X11
+        and Windows measured near-zero, where holding one image and waiting
+        for its fence is not a win.  ``RTM_NO_PRESENT=1``/``0`` overrides.
+        """
+        if not hidden:
+            return False
+        value = os.environ.get("RTM_NO_PRESENT")
+        if value is None:
+            return sys.platform == "darwin"
+        return value != "0"
+
+    def _set_no_present(self, enabled):
+        """Skip the swapchain present while the window is hidden.
+
+        A hidden fast record never shows its frames; presenting them is pure
+        cost (MoltenVK measured 6-9 ms/frame on the M4, 0.5-5 ms on X11).  The
+        native side acquires one swapchain image and reuses it, so readback and
+        VT capture still see every frame.  ``RTM_NO_PRESENT=0`` opts out.
+        """
+        fn = getattr(self.dll, "Vulkan_SetNoPresent", None)
+        if fn is None:
+            return False
+        fn.restype = None
+        fn.argtypes = [ctypes.c_int]
+        fn(1 if enabled else 0)
+        return True
 
     def _set_unpaced(self, unpaced):
         """Let (or stop) the window present without waiting for the display.
@@ -536,6 +569,8 @@ class RecordingMixin:
         self._vt_has_frame = False
         self._fast_record_pipe_mode = False
         self._set_unpaced(True)
+        if self._no_present_enabled(True):
+            self._set_no_present(True)
         print(f"[FastRecord] VideoToolbox: {w}x{h} @ {fps} fps -> "
               f"{self._fast_record_path}")
         return True
@@ -585,6 +620,7 @@ class RecordingMixin:
             failure = str(exc) or type(exc).__name__
         self._fast_record = False
         self._restore_capture_drawable()
+        self._set_no_present(False)
         self._set_unpaced(bool(getattr(self, "hidden", True)))
         if failure:
             raise RuntimeError("fast record failed for %r: %s"
@@ -882,6 +918,7 @@ class RecordingMixin:
             self._restore_capture_drawable()
             # Back to what the window's visibility wants: hidden stays unpaced,
             # a window someone is watching goes back to vsync.
+            self._set_no_present(False)
             self._set_unpaced(bool(getattr(self, 'hidden', True)))
             log = getattr(self, "_ffmpeg_log", None)
             detail = read_capture(log)

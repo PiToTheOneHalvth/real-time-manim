@@ -1,4 +1,5 @@
 #include "vulkan_core.h"
+#include "rtm_export.h"
 #include "vulkan_render.h"
 #include "vulkan_texture.h"
 #include "vulkan_post.h"
@@ -15,6 +16,30 @@ static int g_readback_copied = 0;
 // instead of being hard-coded -- measured: the gallery logo scene's light grey
 // background came out black (CE luma 220 vs RTM 9.5).
 float g_clear_rgb[3] = {0.0f, 0.0f, 0.0f};
+
+/* Hidden fast-record: acquire one swapchain image and keep rendering into it
+   without presenting.  The window is not on screen, so `vkQueuePresentKHR` is
+   pure cost (measured 6-9 ms/frame on MoltenVK, 0.5-5 ms on X11/Windows). */
+static int g_no_present = 0;
+static uint32_t g_held_img = UINT32_MAX;
+
+RTM_EXPORT void Vulkan_SetNoPresent(int enabled) {
+    int want = enabled ? 1 : 0;
+    if (g_no_present == want) return;
+    if (!want && g_held_img != UINT32_MAX
+            && g_swapchain != VK_NULL_HANDLE && g_present_queue != VK_NULL_HANDLE) {
+        /* Hand the image back once so a later visible play can acquire again. */
+        Render_WaitAllInFlight();
+        VkPresentInfoKHR pi = {0};
+        pi.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+        pi.swapchainCount = 1;
+        pi.pSwapchains = &g_swapchain;
+        pi.pImageIndices = &g_held_img;
+        vkQueuePresentKHR(g_present_queue, &pi);
+    }
+    g_no_present = want;
+    g_held_img = UINT32_MAX;
+}
 
 void Render_SetBackgroundColor(float r, float g, float b) {
     g_clear_rgb[0] = r < 0.0f ? 0.0f : (r > 1.0f ? 1.0f : r);
@@ -282,6 +307,14 @@ int Render_DrawFrame(uint32_t vertex_count) {
     if (Post_IsEnabled()) Render_WaitAllInFlight();
 
     uint32_t img_idx;
+    int reuse_held = g_no_present && g_held_img != UINT32_MAX
+                     && g_held_img < g_swapchain_img_count;
+    if (reuse_held) {
+        /* The previous frame's reader is done; wait for every in-flight
+           submission before overwriting the only image we own. */
+        Render_WaitAllInFlight();
+        img_idx = g_held_img;
+    } else {
     // Both platforms, and BEFORE the fence dance below: OUT_OF_DATE happens on
     // resize/minimize/RDP reconnect, and on failure vkAcquireNextImageKHR does
     // NOT write img_idx (nor signal the semaphore), so indexing
@@ -295,6 +328,8 @@ int Render_DrawFrame(uint32_t vertex_count) {
     if (ar != VK_SUCCESS && ar != VK_SUBOPTIMAL_KHR) {
         if (ar == VK_ERROR_OUT_OF_DATE_KHR) g_framebuffer_resized = true;
         return 0;
+    }
+    if (g_no_present) g_held_img = img_idx;
     }
     g_last_img_idx = img_idx;
 
@@ -318,27 +353,32 @@ int Render_DrawFrame(uint32_t vertex_count) {
 
     VkSemaphore wait_sems[] = { g_img_avail_sems[g_current_frame] };
     VkPipelineStageFlags wait_stages[] = { VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT };
-    submit_info.waitSemaphoreCount = 1;
+    /* A reused held image is already ours: no acquire semaphore, and with no
+       present there is no binary semaphore to signal either (it would stay
+       signalled and the next submit would be invalid). */
+    submit_info.waitSemaphoreCount = reuse_held ? 0 : 1;
     submit_info.pWaitSemaphores = wait_sems;
     submit_info.pWaitDstStageMask = wait_stages;
     submit_info.commandBufferCount = 1;
     submit_info.pCommandBuffers = &g_cmd_bufs[g_current_frame];
 
     VkSemaphore signal_sems[] = { g_render_done_sems[g_current_frame] };
-    submit_info.signalSemaphoreCount = 1;
+    submit_info.signalSemaphoreCount = g_no_present ? 0 : 1;
     submit_info.pSignalSemaphores = signal_sems;
 
     vkQueueSubmit(g_gfx_queue, 1, &submit_info, g_in_flight_fences[g_current_frame]);
 
-    VkPresentInfoKHR present_info = {0};
-    present_info.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
-    present_info.waitSemaphoreCount = 1;
-    present_info.pWaitSemaphores = signal_sems;
-    present_info.swapchainCount = 1;
-    present_info.pSwapchains = &g_swapchain;
-    present_info.pImageIndices = &img_idx;
+    if (!g_no_present) {
+        VkPresentInfoKHR present_info = {0};
+        present_info.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+        present_info.waitSemaphoreCount = 1;
+        present_info.pWaitSemaphores = signal_sems;
+        present_info.swapchainCount = 1;
+        present_info.pSwapchains = &g_swapchain;
+        present_info.pImageIndices = &img_idx;
 
-    vkQueuePresentKHR(g_present_queue, &present_info);
+        vkQueuePresentKHR(g_present_queue, &present_info);
+    }
 
     g_current_frame = (g_current_frame + 1) % g_swapchain_img_count;
 
