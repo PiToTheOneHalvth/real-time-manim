@@ -17,6 +17,7 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from functools import partialmethod, reduce
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
+from real_time_manim.utils.rotate import rotate_points_z
 
 import numpy as np
 
@@ -68,7 +69,8 @@ _NonTimeBasedUpdater: TypeAlias = Callable[["Mobject"], object]
 _Updater: TypeAlias = _NonTimeBasedUpdater | _TimeBasedUpdater
 
 
-def _rotate_mobject_points(mob, rot_matrix, about_point=None, about_edge=None):
+def _rotate_mobject_points(mob, rot_matrix, about_point=None, about_edge=None,
+                           z2=None):
     """Rotate ``mob``'s points, the body of :meth:`Mobject.rotate`.
 
     A leaf with no explicit pivot rotates about its bounding-box centre.
@@ -82,6 +84,8 @@ def _rotate_mobject_points(mob, rot_matrix, about_point=None, about_edge=None):
     if about_point is None and about_edge is None and not mob.submobjects:
         points = mob.points
         if len(points):
+            if z2 is not None and rotate_points_z(points, *z2):
+                return
             lo = points.min(axis=0)
             hi = points.max(axis=0)
             centre = (lo + hi) / 2.0
@@ -1435,7 +1439,12 @@ class Mobject:
 
         """
         rot_matrix = rotation_matrix(angle, axis)
-        _rotate_mobject_points(self, rot_matrix, about_point, about_edge)
+        z2 = None
+        if (axis is OUT and about_point is None and about_edge is None
+                and not self.submobjects):
+            z2 = (float(rot_matrix[0][0]), float(rot_matrix[0][1]),
+                  float(rot_matrix[1][0]), float(rot_matrix[1][1]))
+        _rotate_mobject_points(self, rot_matrix, about_point, about_edge, z2)
         return self
 
     def flip(

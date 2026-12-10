@@ -138,6 +138,14 @@ RTM_EXPORT void AddLineStrips(int count, const float *points, int num_points,
 // Fill-only circle batch (the stroke goes through AddLineStrips).  `xy` is
 // count*2 floats; the rest are per-circle arrays.  One crossing instead of one
 // per circle (~2 ms on an 800-circle frame).
+// In-place 2D rotation of `count` xyz points about their bounding-box centre
+// (the leaf fast path of Mobject.rotate).  `m00..m11` are the upper-left 2x2
+// of a Z-axis rotation, so z is untouched.  Doing the min/max/dot/add in one
+// C loop removes ~10 us of numpy call overhead per mobject.
+RTM_EXPORT void RotatePointsAboutCenter(double *pts, int count,
+                                        double m00, double m01,
+                                        double m10, double m11);
+
 RTM_EXPORT void AddCircles(int count, const float *xy, const float *radius,
                            const int *rgbs, const float *alphas);
 

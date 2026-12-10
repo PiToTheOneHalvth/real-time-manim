@@ -1254,7 +1254,12 @@ class VMobject(Mobject):
                 submob.sheen_direction = rot_matrix @ np.asarray(direction)
             else:
                 submob.sheen_direction = rotate_vector(direction, angle, axis)
-        _rotate_mobject_points(self, rot_matrix, about_point, about_edge)
+        z2 = None
+        if (axis is OUT and about_point is None and about_edge is None
+                and not self.submobjects):
+            z2 = (float(rot_matrix[0][0]), float(rot_matrix[0][1]),
+                  float(rot_matrix[1][0]), float(rot_matrix[1][1]))
+        _rotate_mobject_points(self, rot_matrix, about_point, about_edge, z2)
         return self
 
     def scale_handle_to_anchor_distances(self, factor: float) -> Self:

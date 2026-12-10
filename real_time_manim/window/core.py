@@ -346,6 +346,20 @@ class CoreMixin:
             ]
         self._add_line_strips = _strips
 
+        _rotate_pts = getattr(self.dll, "RotatePointsAboutCenter", None)
+        if _rotate_pts is not None:
+            _rotate_pts.restype = None
+            _rotate_pts.argtypes = [
+                ctypes.POINTER(ctypes.c_double),
+                ctypes.c_int,
+                ctypes.c_double, ctypes.c_double,
+                ctypes.c_double, ctypes.c_double,
+            ]
+            from real_time_manim.utils.rotate import set_rotate_z
+            if not set_rotate_z(_rotate_pts):
+                print("[rtm] native rotate does not match numpy's rounding "
+                      "on this build; using the numpy path")
+
         self.dll.AddEllipse.restype = None
         self.dll.AddEllipse.argtypes = [
             ctypes.c_float, ctypes.c_float,
