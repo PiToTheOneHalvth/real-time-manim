@@ -614,6 +614,40 @@ class PaintMixin:
             flat = np.ascontiguousarray(xy.reshape(-1))
             coords = (ctypes.c_float * flat.size).from_buffer_copy(flat)
             stride = (segs + 1) * 2 * 4
+            # One native call for the whole group when the DLL has the batched
+            # entry: same AddLineStripImpl per layer entry, minus 800 ctypes
+            # crossings (~4 ms on an 800-circle frame).
+            batch = getattr(self, "_add_line_strips", None)
+            if batch is not None:
+                strip_idx = []
+                widths = []
+                layer_alphas = []
+                rgbs = []
+                for k, i in enumerate(idxs):
+                    key = (round(float(px[i]), 9), round(float(alphas[i]), 9))
+                    layers = layer_cache.get(key)
+                    if layers is None:
+                        layers = tuple(self._stroke_layers(float(px[i]),
+                                                           float(alphas[i])))
+                        layer_cache[key] = layers
+                    ri, gi, bi = int(r[i]), int(g[i]), int(b[i])
+                    for _w, _al in layers:
+                        strip_idx.append(k)
+                        widths.append(int(_w))
+                        layer_alphas.append(float(_al))
+                        rgbs.extend((ri, gi, bi))
+                if strip_idx:
+                    batch(
+                        len(strip_idx), coords, segs + 1,
+                        np.asarray(strip_idx, dtype=np.int32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_int)),
+                        np.asarray(widths, dtype=np.int32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_int)),
+                        np.asarray(rgbs, dtype=np.int32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_int)),
+                        np.asarray(layer_alphas, dtype=np.float32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_float)))
+                continue
             for k, i in enumerate(idxs):
                 base = ctypes.cast(ctypes.byref(coords, k * stride), ptr_type)
                 key = (round(float(px[i]), 9), round(float(alphas[i]), 9))

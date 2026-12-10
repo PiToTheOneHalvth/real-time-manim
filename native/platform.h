@@ -124,6 +124,23 @@ RTM_EXPORT void AddLineStripF(const float *points, const float *alphas,
                                          int num_points, float width,
                                          int r, int g, int b, float alpha);
 
+// One call for a whole batch of strips that share a point count (a run of
+// circles, a row of glyphs).  `points` is strip_count * num_points * 2 floats;
+// entry `i` draws strip `strip_indices[i]` at `widths[i]` / rgba
+// `rgbs[3i..3i+2]` / `alphas[i]` -- the same strips may be drawn several
+// times, which is how the fractional-width core+edge layers are emitted.
+// Equivalent to looping AddLineStrip over the same arguments, minus one
+// Python/ctypes crossing per strip (~4 ms on an 800-circle frame).
+RTM_EXPORT void AddLineStrips(int count, const float *points, int num_points,
+                              const int *strip_indices, const int *widths,
+                              const int *rgbs, const float *alphas);
+
+// Fill-only circle batch (the stroke goes through AddLineStrips).  `xy` is
+// count*2 floats; the rest are per-circle arrays.  One crossing instead of one
+// per circle (~2 ms on an 800-circle frame).
+RTM_EXPORT void AddCircles(int count, const float *xy, const float *radius,
+                           const int *rgbs, const float *alphas);
+
 #ifdef __cplusplus
 }
 #endif

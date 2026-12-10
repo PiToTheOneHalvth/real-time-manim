@@ -317,6 +317,23 @@ class CoreMixin:
                 ctypes.c_int,
                 ctypes.c_float,
             ]
+        # Batched strips (draw_line.c AddLineStrips): one call per segment
+        # count instead of one per circle/glyph.  Optional -- an older library
+        # keeps the per-strip loop.
+        _strips = getattr(self.dll, "AddLineStrips", None)
+        if _strips is not None:
+            _strips.restype = None
+            _strips.argtypes = [
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_float),
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_float),
+            ]
+        self._add_line_strips = _strips
+
         self.dll.AddEllipse.restype = None
         self.dll.AddEllipse.argtypes = [
             ctypes.c_float, ctypes.c_float,
