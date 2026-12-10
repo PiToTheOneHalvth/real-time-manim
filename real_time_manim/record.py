@@ -36,6 +36,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 import sys
 import tempfile
 from typing import Any, Callable, Dict, List, Optional, Union
@@ -333,10 +334,33 @@ def _parallel_plan(scene, jobs, fps: int, hidden: bool, count_only: bool,
         # keeps a stand-in server (tests, older wrappers) working.
         frame_times = getattr(server, "frame_times", None)
         if callable(frame_times):
-            n_frames = len(frame_times(fps))
+            times = frame_times(fps)
+            n_frames = len(times)
         else:
+            times = []
             n_frames = max(1, int(round(server.duration * fps)))
         n_windows = len(_LAST_WINDOWS)
+        # Cost split (see `_record_worker.frame_block`): every worker pays for
+        # the frames before its window by evaluating them without drawing them.
+        # Time a few frames both ways on the probe's own window to learn what
+        # share of a frame that is, so a scene with heavy updaters gets its
+        # bigger blocks early instead of at the end.
+        ratio = 0.0
+        try:
+            sample = times[:4] if times else []
+            if len(sample) >= 2:
+                t0 = time.perf_counter()
+                for t in sample:
+                    server.timeline.render_at(t, draw=False)
+                eval_cost = (time.perf_counter() - t0) / len(sample)
+                t0 = time.perf_counter()
+                for t in sample:
+                    server.timeline.render_at(t)
+                draw_cost = (time.perf_counter() - t0) / len(sample) - eval_cost
+                if eval_cost > 0.0 and draw_cost > 0.0:
+                    ratio = min(0.85, eval_cost / (eval_cost + draw_cost))
+        except Exception:
+            ratio = 0.0
     finally:
         server.close()
     if n_windows != 1:
@@ -346,7 +370,8 @@ def _parallel_plan(scene, jobs, fps: int, hidden: bool, count_only: bool,
     if auto and n_frames < _AUTO_MIN_FRAMES:
         return None                                # not long enough to pay off
     # Never spawn a worker whose block would be empty.
-    return {"jobs": min(want, n_frames), "scene_ref": token, "n_frames": n_frames}
+    return {"jobs": min(want, n_frames), "scene_ref": token,
+            "n_frames": n_frames, "ratio": ratio}
 
 
 def _concat_segments(segments: List[str], out_path: str) -> None:
@@ -408,6 +433,7 @@ def _worker_subcaptions(segments: List[str]):
 
 def _fast_record_parallel(scene, out_path: str, *, fps: int, jobs: int,
                           scene_ref: Dict[str, str], n_frames: int,
+                          ratio: float = 0.0,
                           overwrite: bool, cleanup: bool,
                           verbose: bool,
                           encoder_settings: Optional[Dict[str, Any]] = None,
@@ -470,7 +496,8 @@ def _fast_record_parallel(scene, out_path: str, *, fps: int, jobs: int,
         for i, seg in enumerate(segments):
             cmd = [sys.executable, "-m", "real_time_manim._record_worker",
                    scene_ref["kind"], scene_ref["target"], scene_ref["qual"],
-                   str(i), str(jobs), str(n_frames), seg, str(fps)]
+                   str(i), str(jobs), str(n_frames), seg, str(fps),
+                   "%.4f" % float(ratio)]
             err_path = os.path.join(tmp_dir, "err_%03d.log" % i)
             errs.append(err_path)
             procs.append(subprocess.Popen(

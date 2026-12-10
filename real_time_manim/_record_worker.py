@@ -23,18 +23,55 @@ import subprocess
 import sys
 
 
-def frame_block(n_frames, jobs, index):
+def frame_block(n_frames, jobs, index, ratio=0.0):
     """Contiguous ``[start, end)`` for worker ``index`` (pure, order-preserving).
 
-    The blocks partition ``range(n_frames)`` exactly, in worker order, with the
-    first ``n_frames % jobs`` blocks one frame longer -- so concatenating the
-    segments in index order reproduces the whole sequence.
+    The blocks partition ``range(n_frames)`` exactly, in worker order, so
+    concatenating the segments in index order reproduces the whole sequence.
+
+    ``ratio`` is the share of a frame's cost that *every* worker pays for the
+    frames before its window (they are evaluated without being drawn, see
+    ``Timeline.render_at(draw=False)``).  With ``ratio == 0`` the split is even
+    (the first ``n_frames % jobs`` blocks one frame longer).  With a positive
+    ratio the early workers get bigger blocks and the later ones smaller ones,
+    because a later worker replays more frames before it starts drawing:
+    worker ``i`` costs ``ratio * start_i + length_i``, and equalising that gives
+    a geometric decay ``l_i = l_0 * (1 - ratio) ** i``.
     """
+    n_frames = int(n_frames)
     jobs = max(1, int(jobs))
     index = min(max(0, int(index)), jobs - 1)
-    base, extra = divmod(int(n_frames), jobs)
-    start = index * base + min(index, extra)
-    return start, start + base + (1 if index < extra else 0)
+    if ratio <= 1e-9:
+        base, extra = divmod(n_frames, jobs)
+        start = index * base + min(index, extra)
+        return start, start + base + (1 if index < extra else 0)
+    decay = 1.0 - min(max(float(ratio), 0.0), 0.9)
+    weights = [decay ** i for i in range(jobs)]
+    total = sum(weights)
+    # Round the cumulative share to whole frames; the last block ends exactly
+    # at n_frames so the partition stays exact.
+    bounds = [0]
+    acc = 0.0
+    for w in weights:
+        acc += w
+        bounds.append(int(round(n_frames * acc / total)))
+    bounds[0] = 0
+    bounds[-1] = n_frames
+    # Geometric decay can round a late block down to zero frames; a worker with
+    # no frames writes no segment (harmless) but the split should still use
+    # every worker it was given, so guarantee one frame each.
+    if n_frames >= jobs:
+        for i in range(1, jobs):
+            bounds[i] = max(bounds[i], i)
+            bounds[i] = min(bounds[i], n_frames - (jobs - i))
+        for i in range(1, len(bounds)):
+            if bounds[i] < bounds[i - 1]:
+                bounds[i] = bounds[i - 1]
+    else:
+        for i in range(1, len(bounds)):
+            if bounds[i] < bounds[i - 1]:
+                bounds[i] = bounds[i - 1]
+    return bounds[index], bounds[index + 1]
 
 
 def resolve_scene(kind, target, qual):
@@ -119,6 +156,7 @@ def main(argv=None):
     kind, target, qual, index, jobs, n_frames, out_path, fps = (
         argv[0], argv[1], argv[2], int(argv[3]), int(argv[4]), int(argv[5]),
         argv[6], int(argv[7]))
+    ratio = float(argv[8]) if len(argv) > 8 else 0.0
     os.environ["RTM_IN_WORKER"] = "1"              # belt and braces: no re-split
     extra = os.environ.get("RTM_RECORD_SYSPATH")
     if extra:
@@ -135,7 +173,7 @@ def main(argv=None):
         if count <= 0:
             raise RuntimeError(
                 "worker %d was started without a frame count" % index)
-        start, end = frame_block(count, jobs, index)
+        start, end = frame_block(count, jobs, index, ratio)
         if end <= start:                        # more workers than frames
             return 0
         # Render THIS WORKER's frames with the single-pass recorder instead of
