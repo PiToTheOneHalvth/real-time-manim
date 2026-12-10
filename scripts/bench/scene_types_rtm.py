@@ -18,6 +18,8 @@ from real_time_manim.record import fast_record_scene  # noqa: E402
 from real_time_manim.vulkan_bind import MLWindow  # noqa: E402
 
 OUT = os.path.join(ROOT, "out", "bench", "scene_types", "rtm")
+# Clip length: `BENCH_SECONDS` (default 4 s = 240 frames at 60 fps).
+SECONDS = float(os.environ.get("BENCH_SECONDS", "4"))
 
 
 class Vector(Scene):
@@ -35,7 +37,7 @@ class Vector(Scene):
         cap = Text("120 squares, 20 labels", font="Cambria", font_size=22, color=GREY)
         cap.to_corner([-1, -1, 0], buff=0.5)
         self.add(title, cap)
-        win.play(Wait(4.0))
+        win.play(Wait(SECONDS))
         win.close()
 
 
@@ -54,7 +56,7 @@ class Heavy(Scene):
         cap = Text("800 circles", font="Cambria", font_size=22, color=GREY)
         cap.to_corner([-1, -1, 0], buff=0.5)
         self.add(cap)
-        win.play(Wait(4.0))
+        win.play(Wait(SECONDS))
         win.close()
 
 
@@ -73,7 +75,7 @@ class TextLoad(Scene):
             t.move_to([-5.2 + (i % 2) * 5.2, 3.2 - (i // 2) * 1.4, 0])
             t.add_updater(lambda m, dt: m.shift([0, 0.004 * dt * 60, 0]))
             self.add(t)
-        win.play(Wait(4.0))
+        win.play(Wait(SECONDS))
         win.close()
 
 
@@ -93,17 +95,29 @@ class StaticHeavy(Scene):
             self.add(t)
         big = Square(side_length=2.4, color=RED).set_fill(RED, 0.5)
         self.add(big)
-        win.play(Rotate(big, angle=2 * np.pi, run_time=4.0))
+        win.play(Rotate(big, angle=2 * np.pi, run_time=SECONDS))
         win.close()
 
 
 def render_rtm(cls, name):
+    """Render one workload with RTM's best settings.
+
+    ``RTM_JOBS`` picks the worker processes (``auto``/1/4/8) -- the only knob
+    that uses more than one core.  ``RTM_CRF`` should match CE's fixed 23 for a
+    like-for-like encode; omit it to keep RTM's default (18).
+    """
     os.makedirs(OUT, exist_ok=True)
+    jobs_env = os.environ.get("RTM_JOBS")
+    jobs = None
+    if jobs_env:
+        jobs = jobs_env if jobs_env == "auto" else int(jobs_env)
+    crf = os.environ.get("RTM_CRF")
+    crf = int(crf) if crf else None
     t0 = time.time()
     fast_record_scene(cls, os.path.join(OUT, name + ".mp4"), overwrite=True,
-                      cleanup=False, verbose=False)
+                      cleanup=False, verbose=False, jobs=jobs, crf=crf)
     dt = time.time() - t0
-    print("[rtm] %-8s %.2f s  (%.0f ms/frame, 240 frames)" % (name, dt, dt / 240 * 1000))
+    print("[rtm] %-8s %.2f s  (%.0f ms/frame, %.0f frames)" % (name, dt, dt / (SECONDS * 60) * 1000, SECONDS * 60))
     return dt
 
 
