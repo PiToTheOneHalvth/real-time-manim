@@ -36,9 +36,9 @@ import json
 import os
 import shutil
 import subprocess
-import time
 import sys
 import tempfile
+import time
 from typing import Any, Callable, Dict, List, Optional, Union
 
 from real_time_manim.prepare import scene_prepared
@@ -991,16 +991,38 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
     from real_time_manim.window.recording import resolve_encoder
     settings = None
     if not count_only:
-        settings = resolve_encoder(encoder, crf, preset, bitrate, vaapi_device)
+        _t0 = time.perf_counter()
+
+    def _stamp(result: Dict[str, Any]) -> Dict[str, Any]:
+        """Add wall time and frame count to a record's result dict.
+
+        Callers used to time the call themselves and re-read the file to know
+        how many frames landed; both are free here.
+        """
+        try:
+            files = result.get("files") or []
+            frames = 0
+            for path in files:
+                try:
+                    frames += _frame_count(path)
+                except Exception:
+                    pass
+            result["elapsed"] = time.perf_counter() - _t0
+            result["frames"] = frames
+        except Exception:
+            pass
+        return result
+
+    settings = resolve_encoder(encoder, crf, preset, bitrate, vaapi_device)
 
     with _device_selection(device), scene_prepared(scene):
         plan = _parallel_plan(scene, jobs, fps, hidden, count_only, segment,
                                verbose)
         if plan is not None:
-            return _fast_record_parallel(
+            return _stamp(_fast_record_parallel(
                 scene, out_path if out_path is not None else _default_out_path(),
                 fps=fps, overwrite=overwrite, cleanup=cleanup, verbose=verbose,
-                encoder_settings=settings, **plan)
+                encoder_settings=settings, **plan))
 
         def on_init(win: Any, out: str) -> None:
             win.enable_fast_record(out, fps=fps, hidden=hidden,
@@ -1013,10 +1035,11 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
         def on_close(win: Any) -> None:
             win._finish_fast_record()
 
-        return _run(scene,
-                    out_path if out_path is not None else _default_out_path(),
-                    on_init, on_close, verbose, overwrite,
-                    count_only=count_only, cleanup=cleanup, hidden=hidden,
-                    segment=segment, pipe_segment=pipe_segment,
-                    expect_files=((not count_only)
-                                  and (segment is None or pipe_segment)))
+        return _stamp(_run(
+            scene,
+            out_path if out_path is not None else _default_out_path(),
+            on_init, on_close, verbose, overwrite,
+            count_only=count_only, cleanup=cleanup, hidden=hidden,
+            segment=segment, pipe_segment=pipe_segment,
+            expect_files=((not count_only)
+                          and (segment is None or pipe_segment))))
