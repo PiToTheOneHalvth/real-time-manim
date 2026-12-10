@@ -503,9 +503,9 @@ class RecordingMixin:
             os.makedirs(self._fast_record_path, exist_ok=True)
             self._fast_record_pipe_mode = False
             print(f"[FastRecord] BMP mode {segment} -> {path}/")
-        elif self._start_vt_record(w, h, fps):
-            # macOS media engine: the frame never reaches the CPU.  Opt-in
-            # only (RTM_MAC_VT); the x264 pipe below stays the default.
+        elif self._start_vt_record(w, h, fps, hidden):
+            # macOS media engine: the frame never reaches the CPU.  This is the
+            # macOS default; `RTM_MAC_VT=0` falls back to the x264 pipe below.
             pass
         else:
             # Pipe mode: SaveScreenshot → parse BMP → pipe BGR to ffmpeg
@@ -705,20 +705,39 @@ class RecordingMixin:
             return self._capture_raw_bgra_to_pipe()
         return self._capture_bmp_to_pipe()
 
-    def _start_vt_record(self, w, h, fps):
+    @staticmethod
+    def _vt_enabled():
+        """VideoToolbox is the macOS default; ``RTM_MAC_VT=0`` opts out.
+
+        It was opt-in while the recorder was being verified.  Round 3 on an M4
+        (tag ``mac-vt-r3-verified``) measured text 10 / static 8 ms/frame
+        against CE's 10 / 8, the decoded framemd5 is deterministic, and every
+        failure path (a build without ``Vulkan_VTStart``, no hardware encoder)
+        returns False and falls back to the x264 pipe -- so the media engine is
+        the better default.  ``RTM_MAC_VT=0`` forces the pipe; any other value
+        (or none) leaves it on.
+        """
+        if sys.platform != "darwin":
+            return False
+        return (os.environ.get("RTM_MAC_VT") or "").strip() != "0"
+
+    def _start_vt_record(self, w, h, fps, hidden=True):
         """Try the macOS zero-copy recorder; return False to use the pipe.
 
-        Opt-in (``RTM_MAC_VT``) and macOS-only: the frame is blitted on the GPU
-        into an AVAssetWriter pixel buffer and encoded by the media engine, so
-        no 1080p readback and no ffmpeg pipe.  Every failure path returns False
-        and the caller falls through to the default x264 pipe.
+        The macOS default (``RTM_MAC_VT=0`` opts out): the frame is blitted on
+        the GPU into an AVAssetWriter pixel buffer and encoded by the media
+        engine, so no 1080p readback and no ffmpeg pipe.  Every failure path
+        returns False and the caller falls through to the x264 pipe.
+
+        ``hidden`` gates the no-present shortcut exactly like the pipe path: a
+        window the user is watching must keep presenting every frame.
         """
-        if sys.platform != "darwin" or not os.environ.get("RTM_MAC_VT"):
+        if not self._vt_enabled():
             return False
         start = getattr(self.dll, "Vulkan_VTStart", None)
         if start is None:
-            print("[FastRecord] RTM_MAC_VT is set but this build has no "
-                  "Vulkan_VTStart; using the x264 pipe")
+            print("[FastRecord] this build has no Vulkan_VTStart; using the "
+                  "x264 pipe (set RTM_MAC_VT=0 to silence this)")
             return False
         start.restype = ctypes.c_int
         start.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int,
@@ -738,7 +757,7 @@ class RecordingMixin:
         self._vt_has_frame = False
         self._fast_record_pipe_mode = False
         self._set_unpaced(True)
-        if self._no_present_enabled(True):
+        if self._no_present_enabled(hidden):
             self._set_no_present(True)
         print(f"[FastRecord] VideoToolbox: {w}x{h} @ {fps} fps -> "
               f"{self._fast_record_path}")

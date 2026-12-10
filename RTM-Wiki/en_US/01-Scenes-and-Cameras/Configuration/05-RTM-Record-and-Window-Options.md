@@ -303,6 +303,26 @@ existing files and benchmark numbers are unchanged.
 > `Failed to initialise VAAPI connection`. An unavailable encoder surfaces ffmpeg's own error
 > (`Unknown encoder ...`) -- it never silently falls back to x264.
 
+### macOS: VideoToolbox (default)
+
+Offline recording on macOS **no longer goes through the ffmpeg pipe by default**: the frame is
+handed to VideoToolbox (AVAssetWriter) on the GPU, with no 1080p readback and no pipe; hidden
+records also skip the window present (`RTM_NO_PRESENT`, on by default on macOS). Measured on an M4
+(1080p60, 240 frames, 5 reps):
+
+| row | CE 0.21 | RTM default (VT) | forced pipe (`RTM_MAC_VT=0`) |
+| --- | ---: | ---: | ---: |
+| text | 10 ms/f | **10** | 12 |
+| static | 8 | **8** | 8 |
+
+- **`RTM_MAC_VT=0`** returns to the x264 pipe; the encoder options above configure the pipe and do
+  not apply to VideoToolbox.
+- **`RTM_VT_BITRATE`** (default `12000000`) sets the media engine's target bitrate.
+- A build without `Vulkan_VTStart` (an old dylib) or a machine without a hardware encoder
+  **falls back** to the pipe automatically.
+- Regression check: `python scripts/bench/mac_vt_verify.py` (frozen hold 240 frames, present vs
+  no-present framemd5, byte-identical pipe).
+
 ### `MLWindow(w, h, hidden)` (window and frame)
 
 ```python

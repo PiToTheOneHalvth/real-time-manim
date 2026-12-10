@@ -296,6 +296,20 @@ record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")   #NV
 
 > VAAPI 需要系统装 Intel 的 iHD 驱动（`intel-media-driver`），否则 ffmpeg 报 `Failed to initialise VAAPI connection`。编码器不可用时报的是 ffmpeg 自己的错误（`Unknown encoder ...`），**不会静默退回 x264**。
 
+### macOS：VideoToolbox（默认）
+
+macOS 上的离线录制**默认不再走 ffmpeg 管道**：帧在 GPU 上直接交给 VideoToolbox（AVAssetWriter），没有 1080p 回读、没有管道；隐藏录制同时跳过窗口 present（`RTM_NO_PRESENT`，macOS 默认开）。M4 实测（1080p60，240 帧，5 次）：
+
+| 场景 | CE 0.21 | RTM 默认（VT） | 强制 pipe（`RTM_MAC_VT=0`） |
+| --- | ---: | ---: | ---: |
+| text | 10 ms/帧 | **10** | 12 |
+| static | 8 | **8** | 8 |
+
+- **`RTM_MAC_VT=0`** 回到 x264 管道；上面的「编码器参数」只作用于管道，对 VT 无效。
+- **`RTM_VT_BITRATE`**（默认 `12000000`）设置媒体引擎的目标码率。
+- 构建里没有 `Vulkan_VTStart`（旧 dylib）或机器没有硬件编码器时，**自动回退**到管道，不会报错。
+- 回归检查：`python scripts/bench/mac_vt_verify.py`（frozen hold 240 帧、present/no-present 的 framemd5 一致、pipe 逐字节一致）。
+
 ### `MLWindow(w, h, hidden)`（窗口与画幅）
 
 ```python

@@ -64,6 +64,7 @@ fast_record_scene(Hello)                # -> ~/Downloads/output.mp4
 - `notes`:
   - Order inside `construct()`: open window → `win.scene = self` → `self.add(...)` mobjects (or animate introducers) → `win.play(...)` → `win.close()`.
   - RTM runs `Scene.setup()` → `construct()` → `tear_down()` itself (`record.scene_lifecycle`); it does **not** drive ManimCE's `Scene.render()`/file-writer.
+  - **macOS**: `fast_record_scene` defaults to the VideoToolbox path (media engine, no ffmpeg pipe; hidden records also skip the window present). `RTM_MAC_VT=0` forces the x264 pipe, `RTM_VT_BITRATE` (default `12M`) sets its target; a dylib without `Vulkan_VTStart` falls back automatically. The encoder kwargs (`encoder=`, `crf=`, …) configure the pipe, not VideoToolbox.
 - `see`: ../zh_CN/00-快速开始/02-第一个场景.md
 
 ## `MLWindow`
