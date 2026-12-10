@@ -20,6 +20,27 @@ python -m pytest tests -q -k "transform and not slow"
 - Tests that need a real window skip themselves on machines without Vulkan (`window_available()` in
   `tools/rtm_verify.py`).
 
+## TeX: what the LaTeX suites need
+
+Nine modules build `Tex` / `MathTex` (or `LabeledDot`, which wraps a `Tex`), and manim's TeX
+pipeline shells out to `latex` and `dvisvgm`.  Without a TeX install they skip with
+"LaTeX is not installed" instead of failing.
+
+The packages manim's default template needs (`standalone`, `physics`, `doublestroke` for
+`dsfont.sty`, `preview` for the dvisvgm round trip, plus the usual `amsmath`/`xcolor`/`microtype`
+set) are all in a medium TeX Live.  On NixOS:
+
+```bash
+nix-shell -p 'with import <nixpkgs> {}; texlive.combine {
+  inherit (texlive) scheme-medium standalone physics doublestroke calligra
+                   wasysym ragged2e contour microtype preview; }'
+```
+
+On Debian/Ubuntu: `apt install texlive-latex-extra texlive-science dvisvgm` (the full set is
+`texlive-full`).  With TeX and `ffmpeg` on `PATH` the suite is fully green here:
+**1080 passed, 76 skipped, 0 failed** (the remaining skips are the dev-only `tools/` files, the
+typst layer and the Windows-only prototypes).
+
 ## Dev-only tests
 
 Seven files (`test_check_bindings`, `test_open_path_chord`, `test_phase1a_animations`,
