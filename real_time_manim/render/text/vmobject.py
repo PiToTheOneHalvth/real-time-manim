@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 from real_time_manim.camera_state import get_viewport
-from real_time_manim.render.util import (affine_frame_map, get_opacity,
+from real_time_manim.render.util import (alpha_max, affine_frame_map, get_opacity,
                                          path_center, point_path_bounds,
                                          shaded_fill_rgb,
                                          shaded_fill_gradient,
@@ -898,7 +898,7 @@ class VMobjectMixin:
                 # `stroke_alpha = min(1, so * a)`; do the same here, and skip
                 # the stroke when none of it is visible.
                 try:
-                    so = float(mob.stroke_rgbas[:, 3].max())
+                    so = alpha_max(mob.stroke_rgbas)
                 except Exception:
                     so = get_opacity(mob, 'stroke', 1.0)
                 stroke_alpha = min(1.0, so * a)
@@ -1012,13 +1012,13 @@ class VMobjectMixin:
             sa = 1.0
 
         try:
-            so = float(mob.stroke_rgbas[:, 3].max())
+            so = alpha_max(mob.stroke_rgbas)
         except Exception:
             so = get_opacity(mob, 'stroke', 1.0)
         if so <= 0:
             try:
                 for fm in mob.family_members_with_points():
-                    s = float(fm.stroke_rgbas[:, 3].max())
+                    s = alpha_max(fm.stroke_rgbas)
                     if s > so:
                         so = s
             except Exception:

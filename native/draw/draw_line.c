@@ -134,6 +134,24 @@ RTM_EXPORT void AddLineStripF(
     AddLineStripImpl(points, alphas, num_points, width, 1, r, g, b, alpha);
 }
 
+RTM_EXPORT void AddLineStrips(
+    int count, const float *points, int num_points,
+    const int *strip_indices, const int *widths,
+    const int *rgbs, const float *alphas)
+{
+    if (points == NULL || num_points < 2) return;
+    for (int i = 0; i < count; i++) {
+        int strip = strip_indices ? strip_indices[i] : i;
+        const float *base = points + (size_t)strip * (size_t)num_points * 2;
+        int r = rgbs ? rgbs[i * 3] : 255;
+        int g = rgbs ? rgbs[i * 3 + 1] : 255;
+        int b = rgbs ? rgbs[i * 3 + 2] : 255;
+        float width = widths ? (float)widths[i] : 1.0f;
+        float alpha = alphas ? alphas[i] : 1.0f;
+        AddLineStripImpl(base, NULL, num_points, width, 0, r, g, b, alpha);
+    }
+}
+
 void ResetLineStrips(void) {
     g_strip_count = 0;
     g_strip_pool_used = 0;

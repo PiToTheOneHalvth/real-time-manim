@@ -277,6 +277,18 @@ class CoreMixin:
             ctypes.c_float, ctypes.c_float,
             ctypes.c_float,
         ]
+        _circles = getattr(self.dll, "AddCircles", None)
+        if _circles is not None:
+            _circles.restype = None
+            _circles.argtypes = [
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_float),
+                ctypes.POINTER(ctypes.c_float),
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_float),
+            ]
+        self._add_circles = _circles
+
         self.dll.AddCircle.restype = None
         self.dll.AddCircle.argtypes = [
             ctypes.c_float, ctypes.c_float, ctypes.c_float,
@@ -317,6 +329,37 @@ class CoreMixin:
                 ctypes.c_int,
                 ctypes.c_float,
             ]
+        # Batched strips (draw_line.c AddLineStrips): one call per segment
+        # count instead of one per circle/glyph.  Optional -- an older library
+        # keeps the per-strip loop.
+        _strips = getattr(self.dll, "AddLineStrips", None)
+        if _strips is not None:
+            _strips.restype = None
+            _strips.argtypes = [
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_float),
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_float),
+            ]
+        self._add_line_strips = _strips
+
+        _rotate_pts = getattr(self.dll, "RotatePointsAboutCenter", None)
+        if _rotate_pts is not None:
+            _rotate_pts.restype = None
+            _rotate_pts.argtypes = [
+                ctypes.POINTER(ctypes.c_double),
+                ctypes.c_int,
+                ctypes.c_double, ctypes.c_double,
+                ctypes.c_double, ctypes.c_double,
+            ]
+            from real_time_manim.utils.rotate import set_rotate_z
+            if not set_rotate_z(_rotate_pts):
+                print("[rtm] native rotate does not match numpy's rounding "
+                      "on this build; using the numpy path")
+
         self.dll.AddEllipse.restype = None
         self.dll.AddEllipse.argtypes = [
             ctypes.c_float, ctypes.c_float,
@@ -1216,33 +1259,26 @@ class CoreMixin:
                 # This occurrence lost to a later one; do not paint it here.
                 if last_owner.get(id(mob), idx) != idx:
                     continue
-                skip_family = {
-                    nid for nid in _family_ids(mob)
-                    if last_owner.get(nid, idx) != idx
-                }
+                # A leaf root owns only itself; the family walk (and the set
+                # built from it) is pure overhead for the 800 circles a dense
+                # frame paints.  `_send`/`_root_paint` treat None like an empty
+                # set.
+                if mob.submobjects:
+                    skip_family = {
+                        nid for nid in _family_ids(mob)
+                        if last_owner.get(nid, idx) != idx
+                    }
+                else:
+                    skip_family = None
                 if direct:
                     if idx < batch_until:
                         continue
-                    kind = self._batch_line_ok
-                    send = self._send_line_batch
-                    if not kind(mob):
-                        kind = self._batch_circle_ok
-                        send = self._send_circle_batch
-                        if not kind(mob):
-                            kind = self._batch_quad_ok
-                            send = self._send_quad_batch
-                            if not kind(mob):
-                                kind = self._batch_arrow_ok
-                                send = self._send_arrow_batch
-                                if not kind(mob):
-                                    kind = self._batch_square_ok
-                                    send = self._send_square_batch
-                                    if not kind(mob):
-                                        kind = self._batch_dot_ok
-                                        send = self._send_dot_batch
-                                        if not kind(mob):
-                                            kind = None
-                    if kind is not None:
+                    leaf_kind = self._leaf_kind(mob)
+                    send = (self._send_line_batch, self._send_circle_batch,
+                            self._send_quad_batch, self._send_dot_batch,
+                            self._send_square_batch,
+                            self._send_arrow_batch)[leaf_kind]                         if leaf_kind >= 0 else None
+                    if send is not None:
                         j = idx
                         run = []
                         while j < len(roots):
@@ -1252,7 +1288,7 @@ class CoreMixin:
                                     or last_owner.get(id(cand), j) != j
                                     or j in cam_images
                                     or id(cand) in fixed_ids
-                                    or not kind(cand)):
+                                    or self._leaf_kind(cand) != leaf_kind):
                                 break
                             run.append(cand)
                             j += 1

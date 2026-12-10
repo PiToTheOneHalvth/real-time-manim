@@ -4,10 +4,12 @@
 #include "draw_common.h"
 #include "mesh_shaders.h"
 #include "mesh_lit_shaders.h"
+#include "rtm_export.h"
 
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include <string.h>
 #ifndef _WIN32
 #include <strings.h>          /* strcasecmp */
@@ -509,6 +511,36 @@ static uint64_t DeviceLocalBytes(VkPhysicalDevice dev) {
         }
     }
     return largest;
+}
+
+RTM_EXPORT void RotatePointsAboutCenter(double *pts, int count,
+                                        double m00, double m01,
+                                        double m10, double m11) {
+    if (pts == NULL || count <= 0) return;
+
+    double minx = pts[0], maxx = pts[0];
+    double miny = pts[1], maxy = pts[1];
+    for (int i = 1; i < count; i++) {
+        double x = pts[i * 3], y = pts[i * 3 + 1];
+        if (x < minx) minx = x;
+        if (x > maxx) maxx = x;
+        if (y < miny) miny = y;
+        if (y > maxy) maxy = y;
+    }
+    double cx = (minx + maxx) * 0.5;
+    double cy = (miny + maxy) * 0.5;
+
+    /* Same rounding as numpy's `points @ rot.T` on this build: BLAS seeds
+       the dot with the first product and fuses the rest, i.e. one rounding
+       less than `a * b + c * d`.  The Python side probes the result against
+       numpy at startup and drops the helper if a platform's BLAS orders the
+       sum differently, so pixels can never move. */
+    for (int i = 0; i < count; i++) {
+        double dx = pts[i * 3] - cx;
+        double dy = pts[i * 3 + 1] - cy;
+        pts[i * 3] = fma(dy, m01, dx * m00) + cx;
+        pts[i * 3 + 1] = fma(dy, m11, dx * m10) + cy;
+    }
 }
 
 static int PickPhysicalDevice(void) {

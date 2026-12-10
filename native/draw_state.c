@@ -71,6 +71,23 @@ RTM_EXPORT void AddCircle(float x, float y, float radius, int r, int g, int b, i
     }
 }
 
+RTM_EXPORT void AddCircles(int count, const float *xy, const float *radius,
+                           const int *rgbs, const float *alphas) {
+    if (xy == NULL || radius == NULL) return;
+    for (int i = 0; i < count; i++) {
+        if (g_circle_count >= MAX_SHAPES || g_draw_cmd_count >= MAX_DRAW_CMDS) return;
+        g_circles[g_circle_count] = (Circle){
+            xy[i * 2], xy[i * 2 + 1], radius[i],
+            rgbs ? rgbs[i * 3] : 255,
+            rgbs ? rgbs[i * 3 + 1] : 255,
+            rgbs ? rgbs[i * 3 + 2] : 255,
+            0, 0, 0, 0.0f, 1.0f, alphas ? alphas[i] : 1.0f,
+        };
+        g_draw_cmds[g_draw_cmd_count++] = (DrawCmd){ CMD_CIRCLE, g_circle_count, g_paint_z };
+        g_circle_count++;
+    }
+}
+
 RTM_EXPORT void AddLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float alpha) {
     if (g_line_count < MAX_SHAPES && g_draw_cmd_count < MAX_DRAW_CMDS) {
         g_lines[g_line_count] = (LineObj){ x1, y1, x2, y2, width, r, g, b, alpha };

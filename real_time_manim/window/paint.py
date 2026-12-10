@@ -27,9 +27,9 @@ from real_time_manim.camera_state import (
 from manim.mobject.text.tex_mobject import MathTexPart
 
 from real_time_manim.render.shapes.stroke import add_line_strip
-from real_time_manim.render.util import (affine_frame_map, fill_gradient_stops,
-                                         get_stroke_w, path_center,
-                                         path_extent)
+from real_time_manim.render.util import (alpha_max, affine_frame_map, fill_gradient_stops,
+                                         get_fill_rgb_raw, get_stroke_w,
+                                         path_center, path_extent)
 from real_time_manim.window.paint_order import (
     NATIVE_MAX_POLYGON_VERTS,
     container_subs,
@@ -101,6 +101,31 @@ class _ReplayDLL:
         return call
 
 
+def _fill_rgb_i(mob):
+    """``get_fill_rgb_raw`` without the compatibility-method round trip.
+
+    The batch senders colour every mobject every frame; ``get_fill_rgb_raw``
+    goes through manim's ``get_fill_rgbas()`` (which just returns the array)
+    before falling back to the stroke.  Reading the array straight from
+    ``__dict__`` is ~7x cheaper (measured: 1.3 ms -> 0.2 ms for 800 circles)
+    and is the same value for every shape the batch accepts.
+    """
+    frgbas = mob.__dict__.get('fill_rgbas')
+    if frgbas is not None and len(frgbas):
+        rgba = frgbas[0]
+        return (int(float(rgba[0]) * 255), int(float(rgba[1]) * 255),
+                int(float(rgba[2]) * 255))
+    return get_fill_rgb_raw(mob)
+
+
+def _stroke_w_fast(mob):
+    """``get_stroke_w`` for a plain numeric width (the common case)."""
+    sw = mob.__dict__.get('stroke_width')
+    if isinstance(sw, (int, float)):
+        return float(sw)
+    return get_stroke_w(mob)
+
+
 def _memo_per_sync(check):
     """Cache one leaf-kind predicate for the duration of a single ``sync``.
 
@@ -132,6 +157,22 @@ def _memo_per_sync(check):
 
 
 class PaintMixin:
+
+    # Leaf kinds, in the order `_try_nonoverlap_batch` / the core run batcher
+    # probe them.  One memoised `_leaf_kind` call replaces the six predicate
+    # calls each leaf used to pay per frame (800 leaves x 6 = 4800 `_cached`
+    # lookups, ~4 ms of a dense frame).
+    _LEAF_CHECKS = ("_batch_line_ok", "_batch_circle_ok", "_batch_quad_ok",
+                    "_batch_dot_ok", "_batch_square_ok", "_batch_arrow_ok")
+
+    @_memo_per_sync
+    def _leaf_kind(self, mob):
+        """0 line / 1 circle / 2 quad / 3 dot / 4 square / 5 arrow, -1 none."""
+        for kind, name in enumerate(self._LEAF_CHECKS):
+            if getattr(self, name)(mob):
+                return kind
+        return -1
+
 
     def _root_paint(self, cam, roots, idx, mob, angle, fixed_ids, cam_images,
                     skip_family=None):
@@ -397,7 +438,7 @@ class PaintMixin:
             sx2, sy2 = vp.project_points(e[:, 0], e[:, 1], e[:, 2], w, h)
         rgba = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                          for m in mobs])
-        so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+        so = np.array([alpha_max(m.stroke_rgbas)
                        for m in mobs])
         px_scale = 0.01 * (h / self._unit_frame_height())
         px = np.array([get_stroke_w(m) * px_scale for m in mobs])
@@ -445,15 +486,15 @@ class PaintMixin:
         frgbas = d.get('fill_rgbas')
         try:
             fill_opacity = (0.0 if frgbas is None or not len(frgbas)
-                            else float(np.asarray(frgbas)[:, 3].max()))
+                            else alpha_max(frgbas))
         except Exception:
             return False
         try:
-            stroke_opacity = float(np.asarray(mob.stroke_rgbas)[:, 3].max())
+            stroke_opacity = alpha_max(mob.stroke_rgbas)
         except Exception:
             stroke_opacity = 0.0
         if fill_opacity <= 0.001 and (stroke_opacity <= 0.0
-                                      or get_stroke_w(mob) <= 0.0):
+                                      or _stroke_w_fast(mob) <= 0.0):
             return False
         if fill_opacity > 0.001 and len(frgbas) > 1:
             return False
@@ -513,32 +554,55 @@ class PaintMixin:
         scale_y = h / self._visible_frame_height()
         sr = radii * scale_y
         px_scale = 0.01 * (h / self._unit_frame_height())
-        px = np.array([get_stroke_w(m) * px_scale for m in mobs])
+        px = np.array([_stroke_w_fast(m) * px_scale for m in mobs])
         srgbas = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                            for m in mobs])
-        so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+        so = np.array([alpha_max(m.stroke_rgbas)
                        for m in mobs])
         anim = np.array([get_anim_opacity(m) for m in mobs])
         alphas = anim * so
         r = (srgbas[:, 0] * 255).astype(np.int64)
         g = (srgbas[:, 1] * 255).astype(np.int64)
         b = (srgbas[:, 2] * 255).astype(np.int64)
-        fill_rgb = np.array([self._fill_color(m) for m in mobs],
-                            dtype=np.int64)
-        fo = np.array([float(np.asarray(m.fill_rgbas)[:, 3].max())
+        fill_rgb = np.array([_fill_rgb_i(m) for m in mobs], dtype=np.int64)
+        fo = np.array([alpha_max(m.fill_rgbas)
                        if len(m.fill_rgbas) else 0.0 for m in mobs])
         dll = self.dll
         from real_time_manim.render.shapes.primitives import curve_segments
-        for i in range(n):
-            fr, fg, fb = int(fill_rgb[i, 0]), int(fill_rgb[i, 1]), int(fill_rgb[i, 2])
-            dll.AddCircle(float(sx[i]), float(sy[i]), float(sr[i]),
-                          fr, fg, fb, 0, 0, 0, 0.0, 1.0,
-                          float(anim[i] * fo[i]))
+        batch_circles = getattr(self, "_add_circles", None)
+        if batch_circles is not None:
+            # One crossing for the whole run instead of 800 (draw_state.c
+            # AddCircles pushes the same CMD_CIRCLE entries in order).
+            _xy = np.empty((n, 2), dtype=np.float32)
+            _xy[:, 0] = sx
+            _xy[:, 1] = sy
+            _rad = np.ascontiguousarray(sr, dtype=np.float32)
+            _rgbs = np.ascontiguousarray(fill_rgb, dtype=np.int32)
+            _fa = np.ascontiguousarray(anim * fo, dtype=np.float32)
+            batch_circles(n, _xy.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
+                          _rad.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
+                          _rgbs.ctypes.data_as(ctypes.POINTER(ctypes.c_int)),
+                          _fa.ctypes.data_as(ctypes.POINTER(ctypes.c_float)))
+        else:
+            for i in range(n):
+                fr, fg, fb = int(fill_rgb[i, 0]), int(fill_rgb[i, 1]), int(fill_rgb[i, 2])
+                dll.AddCircle(float(sx[i]), float(sy[i]), float(sr[i]),
+                              fr, fg, fb, 0, 0, 0, 0.0, 1.0,
+                              float(anim[i] * fo[i]))
         # Group outlines by segment count so each group needs one numpy pass
         # and one ctypes copy; the per-circle call only gets a pointer offset.
+        # `curve_segments` is inlined for the whole run: it is sqrt+ceil per
+        # circle and almost every circle lands on the same count (48 below
+        # 135 px), so the dict ends up with one entry anyway.
+        _big = sr > 135.0
+        segs_all = np.full(n, 48, dtype=np.int64)
+        if _big.any():
+            segs_all[_big] = np.ceil(
+                48.0 * np.sqrt(sr[_big] / 135.0)).astype(np.int64)
+        np.clip(segs_all, 3, 2048, out=segs_all)
         groups = {}
         for i in range(n):
-            groups.setdefault(curve_segments(sr[i]), []).append(i)
+            groups.setdefault(int(segs_all[i]), []).append(i)
         ptr_type = ctypes.POINTER(ctypes.c_float)
         layer_cache = {}
         for segs, idxs in groups.items():
@@ -550,6 +614,40 @@ class PaintMixin:
             flat = np.ascontiguousarray(xy.reshape(-1))
             coords = (ctypes.c_float * flat.size).from_buffer_copy(flat)
             stride = (segs + 1) * 2 * 4
+            # One native call for the whole group when the DLL has the batched
+            # entry: same AddLineStripImpl per layer entry, minus 800 ctypes
+            # crossings (~4 ms on an 800-circle frame).
+            batch = getattr(self, "_add_line_strips", None)
+            if batch is not None:
+                strip_idx = []
+                widths = []
+                layer_alphas = []
+                rgbs = []
+                for k, i in enumerate(idxs):
+                    key = (round(float(px[i]), 9), round(float(alphas[i]), 9))
+                    layers = layer_cache.get(key)
+                    if layers is None:
+                        layers = tuple(self._stroke_layers(float(px[i]),
+                                                           float(alphas[i])))
+                        layer_cache[key] = layers
+                    ri, gi, bi = int(r[i]), int(g[i]), int(b[i])
+                    for _w, _al in layers:
+                        strip_idx.append(k)
+                        widths.append(int(_w))
+                        layer_alphas.append(float(_al))
+                        rgbs.extend((ri, gi, bi))
+                if strip_idx:
+                    batch(
+                        len(strip_idx), coords, segs + 1,
+                        np.asarray(strip_idx, dtype=np.int32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_int)),
+                        np.asarray(widths, dtype=np.int32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_int)),
+                        np.asarray(rgbs, dtype=np.int32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_int)),
+                        np.asarray(layer_alphas, dtype=np.float32).ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_float)))
+                continue
             for k, i in enumerate(idxs):
                 base = ctypes.cast(ctypes.byref(coords, k * stride), ptr_type)
                 key = (round(float(px[i]), 9), round(float(alphas[i]), 9))
@@ -599,7 +697,7 @@ class PaintMixin:
             return False
         if srgbas is None or len(srgbas) != 1:
             return False
-        fa_max = float(np.asarray(frgbas)[:, 3].max())
+        fa_max = alpha_max(frgbas)
         sw_manim = get_stroke_w(mob)
         if fa_max > 0.001 and not np.any(np.asarray(frgbas[0][:3], dtype=float)):
             return False
@@ -668,7 +766,7 @@ class PaintMixin:
                            for m in mobs])
         srgbas = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                            for m in mobs])
-        so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+        so = np.array([alpha_max(m.stroke_rgbas)
                        for m in mobs])
         anim = np.array([get_anim_opacity(m) for m in mobs]) * a
         fa = frgbas[:, 3]
@@ -745,12 +843,12 @@ class PaintMixin:
         frgbas = d.get('fill_rgbas')
         if frgbas is not None and len(frgbas):
             try:
-                if float(np.asarray(frgbas)[:, 3].max()) > 0.001:
+                if alpha_max(frgbas) > 0.001:
                     return False
             except Exception:
                 return False
         try:
-            if float(np.asarray(mob.stroke_rgbas)[:, 3].max()) <= 0.0:
+            if alpha_max(mob.stroke_rgbas) <= 0.0:
                 return False
         except Exception:
             return False
@@ -794,7 +892,7 @@ class PaintMixin:
         segs = np.where(straight, 1, segs)
         srgbas = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                            for m in mobs])
-        so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+        so = np.array([alpha_max(m.stroke_rgbas)
                        for m in mobs])
         anim = np.array([get_anim_opacity(m) for m in mobs]) * a
         px = np.array([self._stroke_width(m) for m in mobs])
@@ -857,7 +955,7 @@ class PaintMixin:
         frgbas = d.get('fill_rgbas')
         if frgbas is None or len(frgbas) != 1:
             return False
-        if float(np.asarray(frgbas)[:, 3].max()) <= 0.001:
+        if alpha_max(frgbas) <= 0.001:
             return False
         verts = mob.get_vertices()
         return verts is not None and len(verts) == 4
@@ -968,7 +1066,7 @@ class PaintMixin:
         xy = np.stack([sx, sy], axis=1).astype(np.float32)
         coords = (ctypes.c_float * xy.size).from_buffer_copy(
             np.ascontiguousarray(xy.reshape(-1)))
-        fo = np.array([float(np.asarray(m.fill_rgbas)[:, 3].max())
+        fo = np.array([alpha_max(m.fill_rgbas)
                        for m in mobs])
         anim = np.array([get_anim_opacity(m) for m in mobs]) * a
         cols = self._lit_colors_batch(mobs)
@@ -1020,7 +1118,7 @@ class PaintMixin:
         if getattr(mob, 'background_stroke_width', 0):
             return False
         try:
-            if float(np.asarray(tip.fill_rgbas)[:, 3].max()) <= 0.0:
+            if alpha_max(tip.fill_rgbas) <= 0.0:
                 return False
         except Exception:
             return False
@@ -1058,7 +1156,7 @@ class PaintMixin:
             tip_flat.reshape(-1))
         stroke = np.array([self._stroke_color(m) for m in mobs],
                           dtype=np.int64)
-        so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+        so = np.array([alpha_max(m.stroke_rgbas)
                        for m in mobs])
         anim = np.array([get_anim_opacity(m) for m in mobs]) * a
         px = np.array([self._stroke_width(m) for m in mobs])
@@ -1066,7 +1164,7 @@ class PaintMixin:
                             for m in mobs], dtype=np.int64)
         tip_stroke = np.array([self._stroke_color(m.submobjects[0])
                                for m in mobs], dtype=np.int64)
-        tip_fa = np.array([float(np.asarray(m.submobjects[0].fill_rgbas)[:, 3].max())
+        tip_fa = np.array([alpha_max(m.submobjects[0].fill_rgbas)
                            for m in mobs])
         ptr_t = ctypes.POINTER(ctypes.c_float)
         stride = 12 * 3 * 4
@@ -1164,9 +1262,9 @@ class PaintMixin:
         fill = np.array([self._fill_color(m) for m in mobs], dtype=np.int64)
         stroke = np.array([self._stroke_color(m) for m in mobs],
                           dtype=np.int64)
-        fo = np.array([float(np.asarray(m.fill_rgbas)[:, 3].max())
+        fo = np.array([alpha_max(m.fill_rgbas)
                        if len(m.fill_rgbas) else 0.0 for m in mobs])
-        so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+        so = np.array([alpha_max(m.stroke_rgbas)
                        if len(m.stroke_rgbas) else 0.0 for m in mobs])
         anim = np.array([get_anim_opacity(m) for m in mobs]) * a
         px = np.array([self._stroke_width(m) for m in mobs])
@@ -1214,7 +1312,7 @@ class PaintMixin:
         if vp is not None and vp.rotation is not None:
             return False
         try:
-            fo = float(np.asarray(mob.fill_rgbas)[:, 3].max())
+            fo = alpha_max(mob.fill_rgbas)
         except Exception:
             return False
         return fo > 0.0 and len(mob.points) > 0
@@ -1243,7 +1341,7 @@ class PaintMixin:
                                        np.zeros(n), w, h)
         scale_y = h / self._visible_frame_height()
         sr = radii * scale_y
-        fo = np.array([min(float(np.asarray(m.fill_rgbas)[:, 3].max()),
+        fo = np.array([min(alpha_max(m.fill_rgbas),
                            float(getattr(m, '_dot_max_opacity', 1.0)))
                        for m in mobs])
         anim = np.array([get_anim_opacity(m) for m in mobs]) * a
@@ -1305,7 +1403,7 @@ class PaintMixin:
             sx2, sy2 = project(e[:, 0], e[:, 1], e[:, 2])
             rgba = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                              for m in line_mobs])
-            so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+            so = np.array([alpha_max(m.stroke_rgbas)
                            for m in line_mobs])
             anim = np.array([get_anim_opacity(m) for m in line_mobs])
             px = np.array([get_stroke_w(m) * 0.01
@@ -1371,12 +1469,12 @@ class PaintMixin:
                            for m in circle_mobs])
             srgbas = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                                for m in circle_mobs])
-            so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+            so = np.array([alpha_max(m.stroke_rgbas)
                            for m in circle_mobs])
             anim = np.array([get_anim_opacity(m) for m in circle_mobs])
             fill_rgb = np.array([self._fill_color(m) for m in circle_mobs],
                                 dtype=np.int64)
-            fo = np.array([float(np.asarray(m.fill_rgbas)[:, 3].max())
+            fo = np.array([alpha_max(m.fill_rgbas)
                            if len(m.fill_rgbas) else 0.0
                            for m in circle_mobs])
             ptr_t = ctypes.POINTER(ctypes.c_float)
@@ -1432,7 +1530,7 @@ class PaintMixin:
                                for m in quad_mobs])
             srgbas = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                                for m in quad_mobs])
-            so = np.array([float(np.asarray(m.stroke_rgbas)[:, 3].max())
+            so = np.array([alpha_max(m.stroke_rgbas)
                            for m in quad_mobs])
             anim = np.array([get_anim_opacity(m) for m in quad_mobs])
             fa = frgbas[:, 3]
@@ -1517,20 +1615,10 @@ class PaintMixin:
         for i, mob in enumerate(roots):
             if mob.submobjects:
                 return False
-            if self._batch_line_ok(mob):
-                kinds.append(0)
-            elif self._batch_circle_ok(mob):
-                kinds.append(1)
-            elif self._batch_dot_ok(mob):
-                kinds.append(3)
-            elif self._batch_arrow_ok(mob):
-                kinds.append(5)
-            elif self._batch_square_ok(mob):
-                kinds.append(4)
-            elif self._batch_quad_ok(mob):
-                kinds.append(2)
-            else:
+            kind = self._leaf_kind(mob)
+            if kind < 0:
                 return False
+            kinds.append(kind)
             pts = mob.points
             mins[i] = pts[:, :2].min(axis=0)
             maxs[i] = pts[:, :2].max(axis=0)
@@ -1594,7 +1682,7 @@ class PaintMixin:
                 return True
             if isinstance(mob, Arc) and not isinstance(mob, Circle):
                 try:
-                    arc_fill = float(mob.fill_rgbas[:, 3].max())
+                    arc_fill = alpha_max(mob.fill_rgbas)
                 except Exception:
                     arc_fill = 0.0
                 if arc_fill > 0.0:
@@ -1754,7 +1842,7 @@ class PaintMixin:
                 ao = "<n/a>"
             fo = getattr(mob, "fill_opacity", "<n/a>")
             try:
-                fra = float(mob.fill_rgbas[:, 3].max())
+                fra = alpha_max(mob.fill_rgbas)
             except Exception:
                 fra = "<n/a>"
             hb = hasattr(mob, "_vulkan_progress_upper")
@@ -2897,7 +2985,7 @@ class PaintMixin:
             # stroke-only Arc emitted zero shape calls for the whole animation.
             _arc_window = hasattr(mob, "_vulkan_progress_upper")
             try:
-                _arc_fill = float(mob.fill_rgbas[:, 3].max())
+                _arc_fill = alpha_max(mob.fill_rgbas)
             except Exception:
                 _arc_fill = 0.0
             if (_arc_window or 0.0 < _arc_progress < 1.0 or _arc_fill > 0.0
