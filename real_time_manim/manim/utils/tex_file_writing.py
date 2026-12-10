@@ -25,6 +25,23 @@ from .. import config, logger
 __all__ = ["tex_to_svg_file"]
 
 
+def _missing_tex_hint(exc):
+    """A dead-end TeX error explained, for scenes built without a TeX install."""
+    missing = getattr(exc, "filename", None) or "latex"
+    return (
+        "%s was not found, so this formula cannot be compiled.\n"
+        "Tex/MathTex need a TeX install (latex + dvisvgm):\n"
+        "  macOS:  brew install --cask mactex-no-gui\n"
+        "  Debian: sudo apt install texlive-latex-extra texlive-science "
+        "dvisvgm\n"
+        "  NixOS:  nix-shell -p 'with import <nixpkgs> {}; texlive.combine "
+        "{ inherit (texlive) scheme-medium standalone physics doublestroke "
+        "calligra wasysym ragged2e contour microtype preview; }'\n"
+        "Or render the Typst-convertible subset in-process, no LaTeX: "
+        "pip install \"real-time-manim[typst]\" (RTM_TYPST=0 opts out)."
+        % missing)
+
+
 def _run_tex_tool(command):
     """Run LaTeX/dvisvgm, pumping the macOS slow-compile popup while it runs.
 
@@ -33,19 +50,22 @@ def _run_tex_tool(command):
     advance the AppKit run loop.  Windows keeps its own popup thread, so it
     (and any other platform) uses the original blocking call.
     """
-    if sys.platform != "darwin":
-        return subprocess.run(command, stdout=subprocess.DEVNULL)
-    from real_time_manim.render_wait import pump_compile_wait
+    try:
+        if sys.platform != "darwin":
+            return subprocess.run(command, stdout=subprocess.DEVNULL)
+        from real_time_manim.render_wait import pump_compile_wait
 
-    proc = subprocess.Popen(command, stdout=subprocess.DEVNULL)
-    while True:
-        try:
-            proc.wait(timeout=0.03)
-        except subprocess.TimeoutExpired:
-            pump_compile_wait()
-            continue
-        break
-    return subprocess.CompletedProcess(command, proc.returncode)
+        proc = subprocess.Popen(command, stdout=subprocess.DEVNULL)
+        while True:
+            try:
+                proc.wait(timeout=0.03)
+            except subprocess.TimeoutExpired:
+                pump_compile_wait()
+                continue
+            break
+        return subprocess.CompletedProcess(command, proc.returncode)
+    except FileNotFoundError as exc:
+        raise RuntimeError(_missing_tex_hint(exc)) from exc
 
 
 def tex_hash(expression: Any) -> str:
