@@ -32,6 +32,8 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 
 **并行录制**（`jobs=N`）会把场景分到多个进程。每个 worker 仍然要重建 mobject（manim 场景不能 pickle），但昂贵的纯数据可以只准备一次：放到 `@classmethod prepare()` 里，用 `prepared()` 读取。父进程算一次，各 worker 直接加载 pickle。
 
+> `jobs=N` 的成片和单进程（`jobs=None`）**不是逐帧一致**：帧数和分段边界是精确的，但个别帧会落在略有差异的动画时刻（探针场景 144 帧里有 2 帧不同，差几个色阶；见 issue #126）。要和某次单进程渲染做逐帧对比，或依赖每个动画的 `finish()` 副作用时，用 `jobs=None`。
+
 ```python
 from real_time_manim import Scene, prepared, shared_prepare
 
@@ -309,6 +311,46 @@ macOS 上的离线录制**默认不再走 ffmpeg 管道**：帧在 GPU 上直接
 - **`RTM_VT_BITRATE`**（默认 `12000000`）设置媒体引擎的目标码率。
 - 构建里没有 `Vulkan_VTStart`（旧 dylib）或机器没有硬件编码器时，**自动回退**到管道，不会报错。
 - 回归检查：`python scripts/bench/mac_vt_verify.py`（frozen hold 240 帧、present/no-present 的 framemd5 一致、pipe 逐字节一致）。
+
+### 运行开关（诊断 / 静帧层 / 编译提示）
+
+这几个开关不进函数签名，直接设环境变量，设成非空即生效：
+
+| 环境变量 | 默认 | 作用 |
+| --- | --- | --- |
+| `RTM_DIAGNOSTICS` | 未设置 | 非空：每次 `play` 结束打印一行统计（见下） |
+| `RTM_NO_STATIC_LAYER` | 未设置（静帧层开着） | 非空：关掉静帧层，逐帧全绘 |
+| `RTM_NO_PRESENT` | 隐藏录制 + macOS 时自动开 | `1` / `0` 强制开或关（X11、Windows 默认不强开） |
+| `RTM_WAIT_POPUP` | `1` | `0`：关掉公式编译的等待提示窗 |
+| `RTM_WAIT_POPUP_DELAY` | `0.35` | 提示窗出现前等多久（秒） |
+| `RTM_WAIT_ICON` | 内置 `wait.ico` | 自定义提示窗图标 |
+| `RTM_LANG` | 跟随系统 | 提示窗语言：`zh` / `en` / `ja` / `ko` |
+
+#### `RTM_DIAGNOSTICS=1`：每次 `play` 一行
+
+```text
+[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `240f` / `1.79s` | 这段 `play` 的帧数与墙钟时间 |
+| `static=on` / `off` | 静帧层有没有在这段生效 |
+| `mesh=0v` | 这段里最大的一次三维网格批的顶点数 |
+| `tex_uploads` | 这段新上传的纹理张数 |
+| `post=off` | 辉光 / 色调映射（`set_post`）是否开着 |
+
+定位「哪一段慢」用它最直接：渲染慢看 `static`，贴图换得勤看 `tex_uploads`，三维场景看 `mesh`。
+
+#### 静帧层（默认开，`RTM_NO_STATIC_LAYER` 关）
+
+离线隐藏录制（`fast_record_scene`，默认 `hidden=True`）里，只要这段 `play` 能证明某部分**不会变**（没有 updater、没有三维网格、没有自定义相机 / 相机图像），RTM 就把它烘焙成一张图，后面每帧只重画会动的 mobject。`RTM_DIAGNOSTICS` 里的 `static=on` 表示它在工作。
+
+**烘焙的永远是「第一个会动的根之前」那段**：静帧层是当作背景一次画上去的，所以排在会动物体后面的静态物体（比如盖在动画上的标题板）不会进烘焙，仍然按原顺序后画——这和 ManimCE 的 `static_mobjects` 后缀规则一致。`static=off` 也可能只是因为没有这样一段静态前缀。
+
+本机 static 基准（1200 个方块 + 8 个标签 + 一个旋转方块，240 帧）：**15 ms/帧**，用 `RTM_NO_STATIC_LAYER=1` 关掉后 **70 ms/帧**。
+
+> 开与关**不是逐字节相同**：用无损编码（`encoder="ffv1"`）逐帧比，本机这个场景约 **0.15%** 的像素不同（最多的差 20 级左右），全部落在「会动物体的抗锯齿边压在静态物的抗锯齿边上」的位置——静帧层是先把静态内容解析（resolve）成一张图再合成，这两层 AA 的先后顺序没法复现。ManimCE 的 `static_image` 也是同样的做法，所以这不是 RTM 独有的偏差。`mp4` 的 md5 会因为编码器把这点残差传下去而整体不同，别拿它当渲染差异的度量。要严格复现某个已有文件时，用 `RTM_NO_STATIC_LAYER=1` 重录。
 
 ### `MLWindow(w, h, hidden, device)`（窗口与画幅）
 

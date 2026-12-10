@@ -79,10 +79,10 @@ Take the file from section 1, replace the last line `fast_record_scene(Demo, "de
 ```python
 from real_time_manim import FramePreview   # add at the top of the file
 
-FramePreview(Demo).run()   # open the frame preview window (default: text box mode)
+FramePreview(Demo).run()   # open the frame preview window (default: slider)
 ```
 
-**What you'll see**: a video window with a control bar tucked right beneath it (a text box plus three buttons: Jump / Save PNG / Quit), and the title bar shows `frame 0/150   t=0.000s` live. In the text box you can type:
+**What you'll see**: a video window with a control bar tucked right beneath it (a draggable progress bar plus Save PNG / Quit), and the title bar shows `frame 0/150   t=0.000s` live. Drag the bar to sample any frame; in text-box mode (`controls="input"`, a text box plus Jump / Save PNG / Quit) you can type:
 
 | Input | Meaning |
 | --- | --- |
@@ -93,7 +93,23 @@ FramePreview(Demo).run()   # open the frame preview window (default: text box mo
 | `p` | play from the current frame (any input interrupts) |
 | `q` | quit |
 
-For slider mode, drag the slider to sample frames directly: `FramePreview(Demo, controls="slider").run()`.
+Text-box mode: `FramePreview(Demo, controls="input").run()`.
+
+The bar is a native window on Windows / macOS, and **now on Linux too**: one resizable X11 window
+drawn with pyglet + Pillow (both already dependencies), so a tiling compositor can place it in the
+layout instead of covering other windows; with no GL/X11 session, or with `--no-bar`, it falls back
+to typing in the terminal.
+
+You can also open it without writing a script (`Hello` lives in `my_scene.py`):
+
+```bash
+python -m real_time_manim.preview my_scene:Hello            # start at frame 0
+python -m real_time_manim.preview my_scene:Hello --at 300   # open on frame 300
+python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
+```
+
+`--out DIR` is where `s` writes PNGs (default `frames/`), `--fps` decides how frames map to
+seconds, `--quiet` prints less.
 
 To grab and save a specific frame directly from a script (no control bar), hook the `FrameServer` behind it onto the `Demo` scene from section 1 (again, add the import at the top of the file):
 

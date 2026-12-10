@@ -37,4 +37,4 @@
 | [02-Frame-and-Coordinates](Configuration/02-Frame-and-Coordinates.md) | frame_width · top |
 | [03-Paths-and-Windows](Configuration/03-Paths-and-Windows.md) | config · out_path |
 | [04-ManimCE-CLI-Cheat-Sheet](Configuration/04-ManimCE-CLI-Cheat-Sheet.md) | main render parameters · global / output / usability flags and subcommands · manim commands ↔ RTM calls |
-| [05-RTM-Record-and-Window-Options](Configuration/05-RTM-Record-and-Window-Options.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · MLWindow.enable_fast_record(...) |
+| [05-RTM-Record-and-Window-Options](Configuration/05-RTM-Record-and-Window-Options.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · runtime switches (diagnostics / static layer / compile popup) · MLWindow.enable_fast_record(...) |
