@@ -158,6 +158,22 @@ def _memo_per_sync(check):
 
 class PaintMixin:
 
+    # Leaf kinds, in the order `_try_nonoverlap_batch` / the core run batcher
+    # probe them.  One memoised `_leaf_kind` call replaces the six predicate
+    # calls each leaf used to pay per frame (800 leaves x 6 = 4800 `_cached`
+    # lookups, ~4 ms of a dense frame).
+    _LEAF_CHECKS = ("_batch_line_ok", "_batch_circle_ok", "_batch_quad_ok",
+                    "_batch_dot_ok", "_batch_square_ok", "_batch_arrow_ok")
+
+    @_memo_per_sync
+    def _leaf_kind(self, mob):
+        """0 line / 1 circle / 2 quad / 3 dot / 4 square / 5 arrow, -1 none."""
+        for kind, name in enumerate(self._LEAF_CHECKS):
+            if getattr(self, name)(mob):
+                return kind
+        return -1
+
+
     def _root_paint(self, cam, roots, idx, mob, angle, fixed_ids, cam_images,
                     skip_family=None):
         """The whole-root paint as one deferred unit (see ``_PaintQueue``)."""
@@ -1565,20 +1581,10 @@ class PaintMixin:
         for i, mob in enumerate(roots):
             if mob.submobjects:
                 return False
-            if self._batch_line_ok(mob):
-                kinds.append(0)
-            elif self._batch_circle_ok(mob):
-                kinds.append(1)
-            elif self._batch_dot_ok(mob):
-                kinds.append(3)
-            elif self._batch_arrow_ok(mob):
-                kinds.append(5)
-            elif self._batch_square_ok(mob):
-                kinds.append(4)
-            elif self._batch_quad_ok(mob):
-                kinds.append(2)
-            else:
+            kind = self._leaf_kind(mob)
+            if kind < 0:
                 return False
+            kinds.append(kind)
             pts = mob.points
             mins[i] = pts[:, :2].min(axis=0)
             maxs[i] = pts[:, :2].max(axis=0)
