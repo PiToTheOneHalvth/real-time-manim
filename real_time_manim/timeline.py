@@ -595,7 +595,8 @@ class Timeline:
                     self._finished.discard(id(entry["anim"]))
                 if drive:
                     drive_animation_updaters(entry["anim"], dt)
-                evaluate_animation(entry["anim"], t - entry["start"])
+                evaluate_animation(
+                        entry["anim"], self._local_time(t, entry["start"]))
         # Plays run ``finish()`` after their last frame; a Timeline that walks
         # forward must do the same at each entry's end, or finish-only side
         # effects (Blink restoring visibility, TypeWithCursor hiding the
@@ -619,7 +620,8 @@ class Timeline:
             for entry in sorted(self._entries, key=lambda e: e["start"]):
                 if (entry["start"] <= t
                         and entry["start"] + entry["run_time"] > t + 1e-9):
-                    evaluate_animation(entry["anim"], t - entry["start"])
+                    evaluate_animation(
+                        entry["anim"], self._local_time(t, entry["start"]))
         self._last_eval_t = t
 
     def _finish_one(self, anim):
@@ -665,6 +667,30 @@ class Timeline:
             fps = getattr(win, "_fast_record_fps", None)
         from real_time_manim.state import TARGET_FPS
         return 1.0 / float(fps or TARGET_FPS)
+
+    def _local_time(self, t, start):
+        """``t - start``, snapped back onto the frame grid when it is one.
+
+        The live recorder samples each play on its own local grid (``k/fps``);
+        a timeline walk samples global times (``start + k/fps``) and subtracts
+        the start.  That subtraction is not bit-identical to ``k/fps``, and the
+        last-bit difference survives into a premultiplied colour: the paint
+        truncates ``rgb * alpha * 255`` to 8 bits, so a 1e-16 alpha difference
+        flips that truncation at a few frames per clip (issue #126's
+        two-frame difference, and the same reason `jobs=N` and `jobs=None`
+        disagreed).  Snapping a value already within 1e-9 s of a frame
+        boundary restores the local grid exactly; true sub-frame seeks (the
+        scrub bar) are untouched.
+        """
+        local = t - start
+        try:
+            step = self._frame_duration()
+        except Exception:
+            return local
+        if not step or step <= 0.0:
+            return local
+        k = round(local / step)
+        return k * step if abs(local - k * step) <= 1e-9 else local
 
     def _advance_scene_time(self, amount):
         """Advance the renderer clock ``Scene.time`` reads (manim semantics).
