@@ -323,6 +323,60 @@ records also skip the window present (`RTM_NO_PRESENT`, on by default on macOS).
 - Regression check: `python scripts/bench/mac_vt_verify.py` (frozen hold 240 frames, present vs
   no-present framemd5, byte-identical pipe).
 
+### Runtime switches (diagnostics / static layer / compile popup)
+
+These are environment variables, not arguments; any non-empty value turns them on.
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `RTM_DIAGNOSTICS` | unset | non-empty: print one summary line per `play` (below) |
+| `RTM_NO_STATIC_LAYER` | unset (layer on) | non-empty: disable the static layer, full paint every frame |
+| `RTM_NO_PRESENT` | on for hidden records on macOS | `1` / `0` force it on or off (X11 and Windows do not default to it) |
+| `RTM_WAIT_POPUP` | `1` | `0` removes the formula-compile wait popup |
+| `RTM_WAIT_POPUP_DELAY` | `0.35` | seconds before the popup appears |
+| `RTM_WAIT_ICON` | bundled `wait.ico` | custom popup icon |
+| `RTM_LANG` | follows the system | popup language: `zh` / `en` / `ja` / `ko` |
+
+#### `RTM_DIAGNOSTICS=1`: one line per `play`
+
+```text
+[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+```
+
+| Field | Meaning |
+| --- | --- |
+| `240f` / `1.79s` | frames and wall time of this `play` |
+| `static=on` / `off` | whether the static layer was active |
+| `mesh=0v` | vertex count of the largest 3D mesh batch in this `play` |
+| `tex_uploads` | textures uploaded during this `play` |
+| `post=off` | whether bloom / tonemap (`set_post`) is on |
+
+It is the quickest way to find the slow `play`: watch `static` when rendering is slow,
+`tex_uploads` when textures churn, `mesh` in 3D scenes.
+
+#### Static layer (on by default, `RTM_NO_STATIC_LAYER` opts out)
+
+In an offline hidden record (`fast_record_scene`, `hidden=True` by default), when a `play` can
+prove that part of the scene **cannot change** (no updater, no 3D mesh, no custom camera /
+camera image), RTM bakes it into one image and each later frame redraws only the moving
+mobjects. `static=on` in `RTM_DIAGNOSTICS` means it is working.
+
+**Only the run before the first moving root is baked**: the layer is drawn once as a background,
+so a static object that paints *after* a moving one (a plate over an animation) stays out of the
+bake and keeps its place in the draw order -- the same rule ManimCE's `static_mobjects` suffix
+implements. `static=off` may simply mean there is no such prefix.
+
+On this laptop's `static` bench (1200 squares + 8 labels + one rotating square, 240 frames):
+**15 ms/frame**, versus **70 ms/frame** with `RTM_NO_STATIC_LAYER=1`.
+
+> On and off are **not** byte-identical: comparing lossless frames (`encoder="ffv1"`) on that bench,
+> about **0.15%** of the pixels differ (by up to ~20 levels), all of them where a moving object's
+> anti-aliased edge crosses a static one -- the layer resolves the static content to one image first
+> and that order cannot be reproduced. ManimCE's `static_image` composites the same way, so this is
+> not an RTM-only difference. The mp4 md5 differs as a whole because the encoder carries those
+> residuals; do not use it to measure render differences. To reproduce an existing file exactly,
+> re-record with `RTM_NO_STATIC_LAYER=1`.
+
 ### `MLWindow(w, h, hidden, device)` (window and frame)
 
 ```python

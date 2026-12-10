@@ -314,9 +314,18 @@ before the frame loop (`_prepare_static_layer` → `bake_static_layer`):
   animated family, a `foreground_mobjects` entry, or a family updater is
   moving; everything else is static only when its whole family is disjoint
   from every moving family;
+- **only the prefix before the first unbaked root is baked**: the image is
+  drawn first, so a static root that paints after any leftover root would be
+  reordered (a plate added over an animated dot must stay on top). Roots after
+  that point keep their normal draw, which reproduces CE's `static_mobjects`
+  suffix rule;
 - the bake is a static-only `sync` + framebuffer readback (BGRA → RGBA) drawn
   once per play as `AddImageQuad`; each frame then submits only the moving
   roots;
+- the composite is not bit-exact where a moving anti-aliased edge crosses a
+  static one (~0.15% of pixels on the `static` bench, up to ~20 levels): the
+  static content is resolved to one sample per pixel first, exactly like CE's
+  `static_image`; everything else is byte-identical;
 - the layer is dropped (and every root painted again) as soon as the camera
   viewport or the clear colour differs from the bake, and at the end of the
   play, because the next play may move anything it captured;
