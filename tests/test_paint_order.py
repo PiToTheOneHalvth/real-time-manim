@@ -34,16 +34,25 @@ import os
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
-if os.path.join(REPO, "tools") not in sys.path:
-    sys.path.insert(0, os.path.join(REPO, "tools"))
+# The probe used to live in the git-ignored tools/ directory, which is why this
+# whole module silently skipped ("No module named paint_order_probe") once that
+# directory was cleaned: it is tracked next to the tests now.
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import shutil
 
 import pytest
 
+_needs_latex = pytest.mark.skipif(
+    shutil.which("latex") is None, reason="LaTeX is not installed")
+
 try:
     import real_time_manim.vulkan_bind as vb
-    from paint_order_probe import (
+    from paint_order_probe import (  # noqa: E402
         _Recorder,
         ce_index,
         ce_order,
@@ -157,6 +166,7 @@ def test_graph_edges_painted_before_vertices(window):
     assert_same_as_ce(window, scene, what="Graph")
 
 
+@_needs_latex
 def test_digraph_tip_paints_at_its_own_z(window):
     """A ``DiGraph`` edge's arrow tip must land in the z=0 block, not z=-1.
 
@@ -228,6 +238,7 @@ def test_use_z_index_false_is_honoured(window):
     assert [id(m) for m in order] == [id(m) for m in (a, b)]
 
 
+@_needs_latex
 def test_set_z_index_doc_example(window):
     """manim's own ``SetZIndex`` example (mobject.py:3346), order for order."""
     from manim import DOWN, UP, MathTex
