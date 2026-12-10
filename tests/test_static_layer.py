@@ -69,11 +69,34 @@ def test_static_prefix_is_selected_and_moving_root_is_not():
     assert id(moving) not in ids
 
 
+def test_a_static_root_painted_after_a_moving_one_stays_out_of_the_bake():
+    """The bake is one image drawn first, so later roots must keep their draw.
+
+    A static plate added on top of an animated dot has to stay on top; baking
+    it would flatten it into the background and slide it under the dot.
+    """
+    statics, moving = _roots()
+    plate = Square(side_length=1.0)
+    scene = _Scene(statics + [moving, plate])
+    ids = _static_root_ids(scene, [_Anim(moving)])
+    assert ids is not None
+    assert id(plate) not in ids
+    assert all(id(m) in ids for m in statics)
+
+
+def test_no_layer_when_the_moving_root_paints_first():
+    statics, moving = _roots()
+    scene = _Scene([moving, *statics])       # nothing precedes the moving root
+    assert _static_root_ids(scene, [_Anim(moving)]) is None
+
+
 def test_updater_on_a_submobject_keeps_the_whole_root_out():
     statics, moving = _roots()
     root = VGroup(*statics[:4])
     root.submobjects[0].add_updater(lambda m, dt: None)
-    scene = _Scene([root, *statics[4:], moving])
+    # The updater root paints after the static prefix (CE's suffix rule: only
+    # the part before the first possibly-moving mobject is baked).
+    scene = _Scene(statics[4:] + [root, moving])
     ids = _static_root_ids(scene, [_Anim(moving)])
     assert ids is not None
     assert id(root) not in ids
@@ -84,7 +107,7 @@ def test_updater_on_a_submobject_keeps_the_whole_root_out():
 def test_root_containing_a_moving_child_is_moving():
     statics, moving = _roots()
     parent = VGroup(*statics[:3], moving)
-    scene = _Scene([parent, *statics[3:]])
+    scene = _Scene(statics[3:] + [parent])
     ids = _static_root_ids(scene, [_Anim(moving)])
     assert ids is not None
     assert id(parent) not in ids
