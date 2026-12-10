@@ -757,7 +757,7 @@ class Timeline:
             times.extend(start + k * step for k in range(n))
         return times or [0.0]
 
-    def render_at(self, t, readback=False, frame_dt=None):
+    def render_at(self, t, readback=False, frame_dt=None, draw=True):
         """Evaluate at ``t``, draw that state, and present it.  O(1) in ``t``.
 
         Order matters: the renderer draws whatever is queued, so the state at
@@ -798,6 +798,15 @@ class Timeline:
             from real_time_manim.window.scene import _drive_mobject_updaters
             _drive_mobject_updaters(self.scene, dt)
         self._last_t = t
+        if not draw:
+            # ``draw=False`` advances the scene to ``t`` (evaluation, updaters,
+            # Scene.time) without submitting or presenting the frame.  A
+            # frame-parallel worker uses it to replay the frames before its
+            # window: only the window's frames pay for sync/tick/readback.
+            self._advance_scene_time(
+                (float(frame_dt) if frame_dt else self._frame_duration())
+                if first else dt)
+            return True
         self.window.sync(self.scene)
         if readback:
             self.window.request_readback()

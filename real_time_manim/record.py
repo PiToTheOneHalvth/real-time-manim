@@ -672,10 +672,12 @@ def _private_output_dirs(cleanup: bool):
 def _run(scene, out_path: str, on_init, on_close,
          verbose: bool, overwrite: bool, count_only: bool,
          cleanup: bool = True, hidden: Optional[bool] = None,
-         expect_files: bool = True, segment=None) -> Dict[str, Any]:
+         expect_files: bool = True, segment=None,
+         pipe_segment: bool = False) -> Dict[str, Any]:
     runner = _as_runner(scene)
     out_path = os.path.abspath(out_path)
-    _validate_out_path(out_path, segment=segment, count_only=count_only)
+    _validate_out_path(out_path, count_only=count_only,
+                       segment=None if pipe_segment else segment)
     if expect_files:
         _require_ffmpeg("record %r" % out_path)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
@@ -733,7 +735,7 @@ def _run(scene, out_path: str, on_init, on_close,
     # cache dirs (media/Tex, media/texts) deliberately survive.
     files = [f for f in (rec.windows if rec.windows else _produced_files(out_path))
              if os.path.exists(f)]
-    if segment is not None:
+    if segment is not None and not pipe_segment:
         # In BMP mode each ``rec.windows`` entry is a directory, so the generic
         # branch above returns the directories themselves -- not the frames
         # that were written.  Callers use ``files`` to know what is on disk.
@@ -882,6 +884,7 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
                       cleanup: bool = True,
                       verbose: bool = True,
                       jobs: Union[int, str, None] = None,
+                      pipe_segment: bool = False,
                       encoder: Optional[str] = None,
                       crf: Optional[int] = None,
                       preset: Optional[str] = None,
@@ -922,6 +925,10 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
         survive.  Default True; set False to keep this run's transient output.
     verbose:
         Print per-window progress lines.
+    pipe_segment:
+        Internal: keep pipe output even when ``segment`` is set, so the
+        frame-parallel worker can stream its own window to its own mp4 instead
+        of writing a BMP directory.  Not part of the public API.
     jobs:
         Worker processes for the pipe mode.  ``None`` (default) records in one
         pass -- no probe, nothing to pay for short clips.  ``"auto"`` first
@@ -971,6 +978,7 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
         def on_init(win: Any, out: str) -> None:
             win.enable_fast_record(out, fps=fps, hidden=hidden,
                                    segment=segment, count_only=count_only,
+                                   pipe_segment=pipe_segment,
                                    encoder=encoder, crf=crf, preset=preset,
                                    bitrate=bitrate, threads=threads,
                                    vaapi_device=vaapi_device)
@@ -982,5 +990,6 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
                     out_path if out_path is not None else _default_out_path(),
                     on_init, on_close, verbose, overwrite,
                     count_only=count_only, cleanup=cleanup, hidden=hidden,
-                    segment=segment,
-                    expect_files=(not count_only) and segment is None)
+                    segment=segment, pipe_segment=pipe_segment,
+                    expect_files=((not count_only)
+                                  and (segment is None or pipe_segment)))

@@ -126,76 +126,42 @@ def main(argv=None):
             if path and path not in sys.path:
                 sys.path.insert(0, path)
 
-    from real_time_manim import frames
+    from real_time_manim.record import fast_record_scene
 
     media_dir = _private_media_dir(out_path)
     try:
         scene_cls = resolve_scene(kind, target, qual)
-        # The parent already ran this construct on screen: keep the workers quiet
-        # so a split record prints the scene as often as a single pass does.
-        with open(os.devnull, "w") as devnull, contextlib.redirect_stdout(devnull):
-            server = frames.FrameServer(scene_cls)
-        try:
+        count = int(n_frames)
+        if count <= 0:
+            raise RuntimeError(
+                "worker %d was started without a frame count" % index)
+        start, end = frame_block(count, jobs, index)
+        if end <= start:                        # more workers than frames
+            return 0
+        # Render THIS WORKER's frames with the single-pass recorder instead of
+        # a cold-seek FrameServer: `fast_record_scene(segment=...,
+        # pipe_segment=True)` walks the schedule live and streams only the
+        # requested window, so a split record produces the *same pixels* as one
+        # process by construction (issue #126: the seek path disagreed on a
+        # couple of frames per clip).  Frames outside the window are evaluated
+        # without being drawn (see `Timeline.render_at(draw=False)`), so a
+        # worker pays for its own slice of GPU work only.
+        #
+        # The parent already ran this construct on screen: keep the workers
+        # quiet so a split record prints the scene as often as a single pass
+        # does.
+        with open(os.devnull, "w") as devnull, \
+                contextlib.redirect_stdout(devnull):
+            fast_record_scene(
+                scene_cls, out_path, segment=(start, end), pipe_segment=True,
+                hidden=True, overwrite=True, verbose=False, cleanup=False)
             if index == 0:
                 # The parent muxes the concatenated file once all workers are
                 # done; every worker hears the same cues, so one report is
                 # enough.
                 _dump_sounds(out_path)
                 _dump_subcaptions(out_path)
-            # Same play-by-play grid the single-pass recorder uses (see
-            # `Timeline.frame_times`); slicing it keeps the workers' frames
-            # aligned with that recording.
-            times = server.timeline.frame_times(fps)
-            # The parent's n_frames came from the same function; use it so a
-            # non-deterministic scene can never shift the block boundaries.
-            count = len(times) if int(n_frames) <= 0 else min(int(n_frames), len(times))
-            start, end = frame_block(count, jobs, index)
-            if end <= start:                    # more workers than frames
-                return 0
-            width, height = server.frame_size
-            fmt = server.readback_format
-            from real_time_manim.window.recording import encoder_threads
-            ff_log_path = out_path + ".ffmpeg.log"
-            ff_log = open(ff_log_path, "wb")
-            try:
-                try:
-                    proc = subprocess.Popen(
-                        segment_ffmpeg(width, height, fps, fmt, out_path,
-                                       threads=encoder_threads(jobs)),
-                        stdin=subprocess.PIPE, stderr=ff_log)
-                except FileNotFoundError as exc:
-                    raise FileNotFoundError(
-                        "ffmpeg is required to encode the worker segment %r but "
-                        "was not found on PATH; install it (macOS: brew install "
-                        "ffmpeg, Windows: winget install ffmpeg) and re-run."
-                        % out_path
-                    ) from exc
-                try:
-                    with proc.stdin as pipe:
-                        for t in times[start:end]:
-                            pipe.write(server.grab_pixels(t))
-                except (BrokenPipeError, ValueError):
-                    # ffmpeg refused a frame (usually a bad/unsupported encoder
-                    # name or a device the machine does not have); wait() and the
-                    # log below turn that into a message, not a bare EPIPE.
-                    pass
-                code = proc.wait()
-                if code:
-                    ff_log.close()
-                    with open(ff_log_path, "rb") as fh:
-                        tail = fh.read().decode("utf-8", "replace").strip()
-                    tail = "\n".join(tail.splitlines()[-6:])
-                    raise RuntimeError(
-                        "ffmpeg exited with status %d while encoding %r%s"
-                        % (code, out_path, ("\n" + tail) if tail else ""))
-                return 0
-            finally:
-                if not ff_log.closed:
-                    ff_log.close()
-                if os.path.exists(ff_log_path) and not os.path.getsize(ff_log_path):
-                    os.unlink(ff_log_path)
-        finally:
-            server.close()
+        return 0
     finally:
         shutil.rmtree(media_dir, ignore_errors=True)
 

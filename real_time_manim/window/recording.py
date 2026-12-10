@@ -434,6 +434,7 @@ class RecordingMixin:
 
 
     def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only=False,
+                           pipe_segment=False,
                            encoder=None, crf=None, preset=None, bitrate=None,
                            threads=None, vaapi_device=None):
         """Enable fast offline recording.
@@ -498,7 +499,10 @@ class RecordingMixin:
 
         if count_only:
             self._fast_record_pipe_mode = False
-        elif segment is not None:
+        elif segment is not None and not pipe_segment:
+            # BMP mode is the public shape of `segment=`; the frame-parallel
+            # recorder asks for a PIPE segment instead, so a worker streams its
+            # own window straight to its mp4 (no BMP round trip).
             # BMP mode: each frame saved via SaveScreenshot (no pipe overhead)
             os.makedirs(self._fast_record_path, exist_ok=True)
             self._fast_record_pipe_mode = False
