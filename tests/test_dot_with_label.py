@@ -32,7 +32,15 @@ ffmpeg, no video comparison.
 import sys
 from pathlib import Path
 
+import shutil
 import pytest
+
+# Every test here builds a Tex/MathTex (directly or through LabeledDot): the
+# TeX pipeline shells out to `latex`, so without a TeX install they would fail
+# rather than say what is wrong.  Skip with a reason instead (the same rule
+# `test_tex_part_grouping.py` already uses).
+pytestmark = pytest.mark.skipif(
+    shutil.which("latex") is None, reason="LaTeX is not installed")
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:

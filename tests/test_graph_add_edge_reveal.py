@@ -62,6 +62,7 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 import numpy as np
+import shutil
 import pytest
 
 import real_time_manim  # noqa: F401  -- the bundled manim must win
@@ -72,6 +73,13 @@ from real_time_manim import camera_state
 from real_time_manim.render.hooks import clear_hooks, install_hooks
 from real_time_manim.render.shapes import ShapeMixin
 from real_time_manim.render.util import point_path_bounds
+
+# Every test here builds a Tex/MathTex (directly or through LabeledDot): the
+# TeX pipeline shells out to `latex`, so without a TeX install they would fail
+# rather than say what is wrong.  Skip with a reason instead (the same rule
+# `test_tex_part_grouping.py` already uses).
+pytestmark = pytest.mark.skipif(
+    shutil.which("latex") is None, reason="LaTeX is not installed")
 
 V4 = np.array([3.2, 1.2, 0.0])
 ALPHAS = (0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0)
