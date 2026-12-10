@@ -115,8 +115,10 @@ describes. `RTM_VIDEO_ENCODER` swaps in another ffmpeg encoder and
 `RTM_VIDEO_BITRATE` (default `12M`) replaces CRF:
 
 ```bash
-# macOS: does the media engine beat x264 on the light rows?
-RTM_VIDEO_ENCODER=h264_videotoolbox python scripts/bench/compare.py --cases text,static
+# macOS: the ffmpeg VideoToolbox encoder is only the *pipe* path here -- the
+# recorder itself defaults to the native VT path, so opt out first.
+RTM_MAC_VT=0 RTM_VIDEO_ENCODER=h264_videotoolbox \
+    python scripts/bench/compare.py --cases text,static
 
 # Windows with an Intel iGPU
 RTM_VIDEO_ENCODER=h264_qsv RTM_VIDEO_BITRATE=3M python scripts/bench/compare.py --cases text,static
@@ -149,8 +151,9 @@ native state:
 - **pipe** — x264 pipe present vs no-present: byte-identical mp4.
 
 Exit code 0 = pass, 1 = fail, 2 = not macOS / ffmpeg missing. It needs the
-`native/build_mac.sh` build (`RTM_MAC_VT` is a runtime switch, `RTM_NO_PRESENT` is
-set per run by the script).
+`native/build_mac.sh` build; the script sets `RTM_MAC_VT` and `RTM_NO_PRESENT`
+explicitly per run (VideoToolbox is the macOS default now, so `compare.py` is
+already measuring the VT path there).
 
 ## Notes
 

@@ -224,6 +224,13 @@ usually render-bound, so the hardware path mainly buys CPU headroom (and cores f
 default stays x264. VAAPI needs Intel's iHD driver (`intel-media-driver`); an unavailable encoder
 surfaces ffmpeg's own error instead of silently falling back.
 
+On **macOS** the fast-record path defaults to VideoToolbox instead of the ffmpeg pipe: the frame is
+encoded by the media engine (no 1080p readback, no pipe) and hidden records also skip the window
+present (`RTM_NO_PRESENT`). M4 measurements: text 10 / static 8 ms/frame against CE's 10 / 8, with
+deterministic output. `RTM_MAC_VT=0` forces the x264 pipe (where the options above apply);
+`RTM_VT_BITRATE` (default `12M`) sets the media engine's target. A build without
+`Vulkan_VTStart` falls back to the pipe automatically.
+
 ---
 
 ## Constraints

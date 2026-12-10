@@ -141,9 +141,9 @@ def _require_macos():
 
 def _record(kind, out_path, no_present, vt, timeout=300):
     env = dict(os.environ)
-    env.pop("RTM_MAC_VT", None)
-    if vt:
-        env["RTM_MAC_VT"] = "1"
+    # Explicitly both ways: VideoToolbox is the macOS default now, so popping
+    # the variable would still record through VT for the pipe check.
+    env["RTM_MAC_VT"] = "1" if vt else "0"
     env["RTM_NO_PRESENT"] = "1" if no_present else "0"
     started = time.time()
     proc = subprocess.run(
