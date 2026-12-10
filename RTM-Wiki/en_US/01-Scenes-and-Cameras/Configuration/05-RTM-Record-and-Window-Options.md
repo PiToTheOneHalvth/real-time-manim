@@ -32,6 +32,8 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 
 **Parallel records** (`jobs=N`) run the scene in several processes. Every worker still has to rebuild the mobjects (manim scenes are not picklable), but expensive pure data can be prepared once: put it in a `@classmethod prepare()` and read it with `prepared()`. The parent computes it once and each worker loads the pickle.
 
+> A `jobs=N` clip is **not frame-identical** to a single pass (`jobs=None`): the frame count and segment boundaries are exact, but a few frames land on a slightly different animation time (2 of 144 on the probe scene, by a few levels; issue #126). Use `jobs=None` when comparing frame by frame against a single-pass render, or when the scene relies on each animation's `finish()` side effects.
+
 ```python
 from real_time_manim import Scene, prepared, shared_prepare
 

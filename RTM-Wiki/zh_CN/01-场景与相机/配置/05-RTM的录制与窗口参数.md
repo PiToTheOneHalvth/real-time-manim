@@ -32,6 +32,8 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 
 **并行录制**（`jobs=N`）会把场景分到多个进程。每个 worker 仍然要重建 mobject（manim 场景不能 pickle），但昂贵的纯数据可以只准备一次：放到 `@classmethod prepare()` 里，用 `prepared()` 读取。父进程算一次，各 worker 直接加载 pickle。
 
+> `jobs=N` 的成片和单进程（`jobs=None`）**不是逐帧一致**：帧数和分段边界是精确的，但个别帧会落在略有差异的动画时刻（探针场景 144 帧里有 2 帧不同，差几个色阶；见 issue #126）。要和某次单进程渲染做逐帧对比，或依赖每个动画的 `finish()` 副作用时，用 `jobs=None`。
+
 ```python
 from real_time_manim import Scene, prepared, shared_prepare
 
