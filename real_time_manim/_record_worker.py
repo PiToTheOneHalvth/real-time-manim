@@ -23,18 +23,55 @@ import subprocess
 import sys
 
 
-def frame_block(n_frames, jobs, index):
+def frame_block(n_frames, jobs, index, ratio=0.0):
     """Contiguous ``[start, end)`` for worker ``index`` (pure, order-preserving).
 
-    The blocks partition ``range(n_frames)`` exactly, in worker order, with the
-    first ``n_frames % jobs`` blocks one frame longer -- so concatenating the
-    segments in index order reproduces the whole sequence.
+    The blocks partition ``range(n_frames)`` exactly, in worker order, so
+    concatenating the segments in index order reproduces the whole sequence.
+
+    ``ratio`` is the share of a frame's cost that *every* worker pays for the
+    frames before its window (they are evaluated without being drawn, see
+    ``Timeline.render_at(draw=False)``).  With ``ratio == 0`` the split is even
+    (the first ``n_frames % jobs`` blocks one frame longer).  With a positive
+    ratio the early workers get bigger blocks and the later ones smaller ones,
+    because a later worker replays more frames before it starts drawing:
+    worker ``i`` costs ``ratio * start_i + length_i``, and equalising that gives
+    a geometric decay ``l_i = l_0 * (1 - ratio) ** i``.
     """
+    n_frames = int(n_frames)
     jobs = max(1, int(jobs))
     index = min(max(0, int(index)), jobs - 1)
-    base, extra = divmod(int(n_frames), jobs)
-    start = index * base + min(index, extra)
-    return start, start + base + (1 if index < extra else 0)
+    if ratio <= 1e-9:
+        base, extra = divmod(n_frames, jobs)
+        start = index * base + min(index, extra)
+        return start, start + base + (1 if index < extra else 0)
+    decay = 1.0 - min(max(float(ratio), 0.0), 0.9)
+    weights = [decay ** i for i in range(jobs)]
+    total = sum(weights)
+    # Round the cumulative share to whole frames; the last block ends exactly
+    # at n_frames so the partition stays exact.
+    bounds = [0]
+    acc = 0.0
+    for w in weights:
+        acc += w
+        bounds.append(int(round(n_frames * acc / total)))
+    bounds[0] = 0
+    bounds[-1] = n_frames
+    # Geometric decay can round a late block down to zero frames; a worker with
+    # no frames writes no segment (harmless) but the split should still use
+    # every worker it was given, so guarantee one frame each.
+    if n_frames >= jobs:
+        for i in range(1, jobs):
+            bounds[i] = max(bounds[i], i)
+            bounds[i] = min(bounds[i], n_frames - (jobs - i))
+        for i in range(1, len(bounds)):
+            if bounds[i] < bounds[i - 1]:
+                bounds[i] = bounds[i - 1]
+    else:
+        for i in range(1, len(bounds)):
+            if bounds[i] < bounds[i - 1]:
+                bounds[i] = bounds[i - 1]
+    return bounds[index], bounds[index + 1]
 
 
 def resolve_scene(kind, target, qual):
@@ -119,6 +156,7 @@ def main(argv=None):
     kind, target, qual, index, jobs, n_frames, out_path, fps = (
         argv[0], argv[1], argv[2], int(argv[3]), int(argv[4]), int(argv[5]),
         argv[6], int(argv[7]))
+    ratio = float(argv[8]) if len(argv) > 8 else 0.0
     os.environ["RTM_IN_WORKER"] = "1"              # belt and braces: no re-split
     extra = os.environ.get("RTM_RECORD_SYSPATH")
     if extra:
@@ -126,76 +164,42 @@ def main(argv=None):
             if path and path not in sys.path:
                 sys.path.insert(0, path)
 
-    from real_time_manim import frames
+    from real_time_manim.record import fast_record_scene
 
     media_dir = _private_media_dir(out_path)
     try:
         scene_cls = resolve_scene(kind, target, qual)
-        # The parent already ran this construct on screen: keep the workers quiet
-        # so a split record prints the scene as often as a single pass does.
-        with open(os.devnull, "w") as devnull, contextlib.redirect_stdout(devnull):
-            server = frames.FrameServer(scene_cls)
-        try:
+        count = int(n_frames)
+        if count <= 0:
+            raise RuntimeError(
+                "worker %d was started without a frame count" % index)
+        start, end = frame_block(count, jobs, index, ratio)
+        if end <= start:                        # more workers than frames
+            return 0
+        # Render THIS WORKER's frames with the single-pass recorder instead of
+        # a cold-seek FrameServer: `fast_record_scene(segment=...,
+        # pipe_segment=True)` walks the schedule live and streams only the
+        # requested window, so a split record produces the *same pixels* as one
+        # process by construction (issue #126: the seek path disagreed on a
+        # couple of frames per clip).  Frames outside the window are evaluated
+        # without being drawn (see `Timeline.render_at(draw=False)`), so a
+        # worker pays for its own slice of GPU work only.
+        #
+        # The parent already ran this construct on screen: keep the workers
+        # quiet so a split record prints the scene as often as a single pass
+        # does.
+        with open(os.devnull, "w") as devnull, \
+                contextlib.redirect_stdout(devnull):
+            fast_record_scene(
+                scene_cls, out_path, segment=(start, end), pipe_segment=True,
+                hidden=True, overwrite=True, verbose=False, cleanup=False)
             if index == 0:
                 # The parent muxes the concatenated file once all workers are
                 # done; every worker hears the same cues, so one report is
                 # enough.
                 _dump_sounds(out_path)
                 _dump_subcaptions(out_path)
-            # Same play-by-play grid the single-pass recorder uses (see
-            # `Timeline.frame_times`); slicing it keeps the workers' frames
-            # aligned with that recording.
-            times = server.timeline.frame_times(fps)
-            # The parent's n_frames came from the same function; use it so a
-            # non-deterministic scene can never shift the block boundaries.
-            count = len(times) if int(n_frames) <= 0 else min(int(n_frames), len(times))
-            start, end = frame_block(count, jobs, index)
-            if end <= start:                    # more workers than frames
-                return 0
-            width, height = server.frame_size
-            fmt = server.readback_format
-            from real_time_manim.window.recording import encoder_threads
-            ff_log_path = out_path + ".ffmpeg.log"
-            ff_log = open(ff_log_path, "wb")
-            try:
-                try:
-                    proc = subprocess.Popen(
-                        segment_ffmpeg(width, height, fps, fmt, out_path,
-                                       threads=encoder_threads(jobs)),
-                        stdin=subprocess.PIPE, stderr=ff_log)
-                except FileNotFoundError as exc:
-                    raise FileNotFoundError(
-                        "ffmpeg is required to encode the worker segment %r but "
-                        "was not found on PATH; install it (macOS: brew install "
-                        "ffmpeg, Windows: winget install ffmpeg) and re-run."
-                        % out_path
-                    ) from exc
-                try:
-                    with proc.stdin as pipe:
-                        for t in times[start:end]:
-                            pipe.write(server.grab_pixels(t))
-                except (BrokenPipeError, ValueError):
-                    # ffmpeg refused a frame (usually a bad/unsupported encoder
-                    # name or a device the machine does not have); wait() and the
-                    # log below turn that into a message, not a bare EPIPE.
-                    pass
-                code = proc.wait()
-                if code:
-                    ff_log.close()
-                    with open(ff_log_path, "rb") as fh:
-                        tail = fh.read().decode("utf-8", "replace").strip()
-                    tail = "\n".join(tail.splitlines()[-6:])
-                    raise RuntimeError(
-                        "ffmpeg exited with status %d while encoding %r%s"
-                        % (code, out_path, ("\n" + tail) if tail else ""))
-                return 0
-            finally:
-                if not ff_log.closed:
-                    ff_log.close()
-                if os.path.exists(ff_log_path) and not os.path.getsize(ff_log_path):
-                    os.unlink(ff_log_path)
-        finally:
-            server.close()
+        return 0
     finally:
         shutil.rmtree(media_dir, ignore_errors=True)
 

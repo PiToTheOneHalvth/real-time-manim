@@ -66,6 +66,47 @@ def test_blocks_clamp_out_of_range_indexes_and_never_go_backwards():
                                                        (2, 2), (2, 2)]
 
 
+def test_a_zero_ratio_keeps_the_even_split():
+    for n in (7, 40, 150, 151):
+        for jobs in (1, 2, 3, 4):
+            assert ([frame_block(n, jobs, i) for i in range(jobs)]
+                    == [frame_block(n, jobs, i, 0.0) for i in range(jobs)])
+
+
+def test_ratio_blocks_still_partition_the_range():
+    for n in (7, 40, 150, 151, 720):
+        for jobs in (2, 3, 4, 8):
+            for ratio in (0.1, 0.3, 0.5, 0.85):
+                blocks = [frame_block(n, jobs, i, ratio) for i in range(jobs)]
+                assert blocks[0][0] == 0
+                for (s0, e0), (s1, e1) in zip(blocks, blocks[1:]):
+                    assert e0 == s1, (n, jobs, ratio, blocks)
+                assert blocks[-1][1] == n
+                assert sum(e - s for s, e in blocks) == n
+
+
+def test_a_positive_ratio_gives_the_later_workers_smaller_blocks():
+    blocks = [frame_block(720, 4, i, 0.5) for i in range(4)]
+    lengths = [e - s for s, e in blocks]
+    assert lengths == sorted(lengths, reverse=True), lengths
+    assert lengths[0] > lengths[-1]
+    # equal cost when the model holds: ratio*start + length is flat
+    costs = [0.5 * s + (e - s) for s, e in blocks]
+    assert max(costs) - min(costs) <= 2
+
+
+def test_ratio_blocks_are_never_empty_when_there_are_enough_frames():
+    for jobs in (2, 3, 4, 8):
+        blocks = [frame_block(64, jobs, i, 0.85) for i in range(jobs)]
+        assert all(e > s for s, e in blocks), blocks
+
+
+def test_an_out_of_range_ratio_is_clamped():
+    assert frame_block(100, 4, 0, 5.0) == frame_block(100, 4, 0, 0.9)
+    assert frame_block(100, 4, 3, 5.0) == frame_block(100, 4, 3, 0.9)
+    assert frame_block(100, 4, 0, -1.0) == frame_block(100, 4, 0, 0.0)
+
+
 # ---------------------------------------------------------------------------
 # how many workers, and whether the scene may be split at all
 # ---------------------------------------------------------------------------

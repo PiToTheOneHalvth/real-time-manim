@@ -1068,8 +1068,20 @@ class PlayMixin:
             _want_readback = bool((self._fast_record or
                                    getattr(self, '_recording', False))
                                   and not getattr(self, '_vt_mode', False))
-            if not (tl.render_at(k * dt, readback=True) if _want_readback
-                    else tl.render_at(k * dt)):
+            # A segmented fast record replays the whole schedule but only
+            # draws its own window; the skipped frames still advance the
+            # animation and updater state (only sync/tick are skipped).
+            _draw = in_segment or not self._fast_record
+            if not _draw:
+                try:
+                    drew = tl.render_at(k * dt, draw=False)
+                except TypeError:               # stand-in timeline
+                    drew = tl.render_at(k * dt)
+            elif _want_readback and in_segment:
+                drew = tl.render_at(k * dt, readback=True)
+            else:
+                drew = tl.render_at(k * dt)
+            if not drew:
                 # tick() answered False: the window is gone, so stop instead of
                 # capturing nothing.  Only a live native loader can mean that --
                 # a stand-in DLL answers 0 to everything (see

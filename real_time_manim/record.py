@@ -36,6 +36,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 import sys
 import tempfile
 from typing import Any, Callable, Dict, List, Optional, Union
@@ -333,10 +334,33 @@ def _parallel_plan(scene, jobs, fps: int, hidden: bool, count_only: bool,
         # keeps a stand-in server (tests, older wrappers) working.
         frame_times = getattr(server, "frame_times", None)
         if callable(frame_times):
-            n_frames = len(frame_times(fps))
+            times = frame_times(fps)
+            n_frames = len(times)
         else:
+            times = []
             n_frames = max(1, int(round(server.duration * fps)))
         n_windows = len(_LAST_WINDOWS)
+        # Cost split (see `_record_worker.frame_block`): every worker pays for
+        # the frames before its window by evaluating them without drawing them.
+        # Time a few frames both ways on the probe's own window to learn what
+        # share of a frame that is, so a scene with heavy updaters gets its
+        # bigger blocks early instead of at the end.
+        ratio = 0.0
+        try:
+            sample = times[:4] if times else []
+            if len(sample) >= 2:
+                t0 = time.perf_counter()
+                for t in sample:
+                    server.timeline.render_at(t, draw=False)
+                eval_cost = (time.perf_counter() - t0) / len(sample)
+                t0 = time.perf_counter()
+                for t in sample:
+                    server.timeline.render_at(t)
+                draw_cost = (time.perf_counter() - t0) / len(sample) - eval_cost
+                if eval_cost > 0.0 and draw_cost > 0.0:
+                    ratio = min(0.85, eval_cost / (eval_cost + draw_cost))
+        except Exception:
+            ratio = 0.0
     finally:
         server.close()
     if n_windows != 1:
@@ -346,7 +370,8 @@ def _parallel_plan(scene, jobs, fps: int, hidden: bool, count_only: bool,
     if auto and n_frames < _AUTO_MIN_FRAMES:
         return None                                # not long enough to pay off
     # Never spawn a worker whose block would be empty.
-    return {"jobs": min(want, n_frames), "scene_ref": token, "n_frames": n_frames}
+    return {"jobs": min(want, n_frames), "scene_ref": token,
+            "n_frames": n_frames, "ratio": ratio}
 
 
 def _concat_segments(segments: List[str], out_path: str) -> None:
@@ -408,6 +433,7 @@ def _worker_subcaptions(segments: List[str]):
 
 def _fast_record_parallel(scene, out_path: str, *, fps: int, jobs: int,
                           scene_ref: Dict[str, str], n_frames: int,
+                          ratio: float = 0.0,
                           overwrite: bool, cleanup: bool,
                           verbose: bool,
                           encoder_settings: Optional[Dict[str, Any]] = None,
@@ -470,7 +496,8 @@ def _fast_record_parallel(scene, out_path: str, *, fps: int, jobs: int,
         for i, seg in enumerate(segments):
             cmd = [sys.executable, "-m", "real_time_manim._record_worker",
                    scene_ref["kind"], scene_ref["target"], scene_ref["qual"],
-                   str(i), str(jobs), str(n_frames), seg, str(fps)]
+                   str(i), str(jobs), str(n_frames), seg, str(fps),
+                   "%.4f" % float(ratio)]
             err_path = os.path.join(tmp_dir, "err_%03d.log" % i)
             errs.append(err_path)
             procs.append(subprocess.Popen(
@@ -672,10 +699,12 @@ def _private_output_dirs(cleanup: bool):
 def _run(scene, out_path: str, on_init, on_close,
          verbose: bool, overwrite: bool, count_only: bool,
          cleanup: bool = True, hidden: Optional[bool] = None,
-         expect_files: bool = True, segment=None) -> Dict[str, Any]:
+         expect_files: bool = True, segment=None,
+         pipe_segment: bool = False) -> Dict[str, Any]:
     runner = _as_runner(scene)
     out_path = os.path.abspath(out_path)
-    _validate_out_path(out_path, segment=segment, count_only=count_only)
+    _validate_out_path(out_path, count_only=count_only,
+                       segment=None if pipe_segment else segment)
     if expect_files:
         _require_ffmpeg("record %r" % out_path)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
@@ -733,7 +762,7 @@ def _run(scene, out_path: str, on_init, on_close,
     # cache dirs (media/Tex, media/texts) deliberately survive.
     files = [f for f in (rec.windows if rec.windows else _produced_files(out_path))
              if os.path.exists(f)]
-    if segment is not None:
+    if segment is not None and not pipe_segment:
         # In BMP mode each ``rec.windows`` entry is a directory, so the generic
         # branch above returns the directories themselves -- not the frames
         # that were written.  Callers use ``files`` to know what is on disk.
@@ -882,6 +911,7 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
                       cleanup: bool = True,
                       verbose: bool = True,
                       jobs: Union[int, str, None] = None,
+                      pipe_segment: bool = False,
                       encoder: Optional[str] = None,
                       crf: Optional[int] = None,
                       preset: Optional[str] = None,
@@ -922,6 +952,10 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
         survive.  Default True; set False to keep this run's transient output.
     verbose:
         Print per-window progress lines.
+    pipe_segment:
+        Internal: keep pipe output even when ``segment`` is set, so the
+        frame-parallel worker can stream its own window to its own mp4 instead
+        of writing a BMP directory.  Not part of the public API.
     jobs:
         Worker processes for the pipe mode.  ``None`` (default) records in one
         pass -- no probe, nothing to pay for short clips.  ``"auto"`` first
@@ -971,6 +1005,7 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
         def on_init(win: Any, out: str) -> None:
             win.enable_fast_record(out, fps=fps, hidden=hidden,
                                    segment=segment, count_only=count_only,
+                                   pipe_segment=pipe_segment,
                                    encoder=encoder, crf=crf, preset=preset,
                                    bitrate=bitrate, threads=threads,
                                    vaapi_device=vaapi_device)
@@ -982,5 +1017,6 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
                     out_path if out_path is not None else _default_out_path(),
                     on_init, on_close, verbose, overwrite,
                     count_only=count_only, cleanup=cleanup, hidden=hidden,
-                    segment=segment,
-                    expect_files=(not count_only) and segment is None)
+                    segment=segment, pipe_segment=pipe_segment,
+                    expect_files=((not count_only)
+                                  and (segment is None or pipe_segment)))
