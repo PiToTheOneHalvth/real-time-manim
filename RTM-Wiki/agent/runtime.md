@@ -64,6 +64,7 @@ fast_record_scene(Hello)                # -> ~/Downloads/output.mp4
 - `notes`:
   - Order inside `construct()`: open window → `win.scene = self` → `self.add(...)` mobjects (or animate introducers) → `win.play(...)` → `win.close()`.
   - RTM runs `Scene.setup()` → `construct()` → `tear_down()` itself (`record.scene_lifecycle`); it does **not** drive ManimCE's `Scene.render()`/file-writer.
+  - GPU: `RTM_VULKAN_DEVICE` (or `device=` on `MLWindow`/the recorders/`FrameServer`) picks the physical device; unset prefers a **discrete** GPU and logs `[rtm] Vulkan device N/M: <name>`. A spec that matches nothing is an error, not a fallback.
   - **macOS**: `fast_record_scene` defaults to the VideoToolbox path (media engine, no ffmpeg pipe; hidden records also skip the window present). `RTM_MAC_VT=0` forces the x264 pipe, `RTM_VT_BITRATE` (default `12M`) sets its target; a dylib without `Vulkan_VTStart` falls back automatically. The encoder kwargs (`encoder=`, `crf=`, …) configure the pipe, not VideoToolbox.
 - `see`: ../zh_CN/00-快速开始/02-第一个场景.md
 
@@ -82,6 +83,7 @@ def __init__(self, w=SUPPORTED_WIDTH, h=SUPPORTED_HEIGHT, hidden=None)   # SUPPO
 | `w` | `int` | `1920` (forced) | width px; anything else is forced to 1920 |
 | `h` | `int` | `1080` (forced) | height px; anything else is forced to 1080 |
 | `hidden` | `bool \| None` | `None` → class `_hidden_default` | `True` builds hidden and never shows (offline record) |
+| `device` | `int \| str \| None` | `None` → auto (discrete first) | GPU spec: index, `"discrete"`/`"integrated"`, or a name substring; also `RTM_VULKAN_DEVICE` |
 
 - `notes`:
   - Class constants: `SUPPORTED_WIDTH = 1920`, `SUPPORTED_HEIGHT = 1080`, `SUPPORTED_FPS = 60`; class flags `_schedule_mode = False`, `_hidden_default = False`, registry `_registry = []`.

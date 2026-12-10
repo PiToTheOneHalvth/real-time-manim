@@ -1351,7 +1351,7 @@ class FramePreview:
 
     def __init__(self, scene_cls, fps=60, out_dir="frames", use_bar=True,
                  width=None, height=None, verbose=True, controls="slider",
-                 position=None):
+                 position=None, device=None):
         self.fps = int(fps)
         self.out_dir = out_dir
         self.verbose = verbose
@@ -1367,6 +1367,8 @@ class FramePreview:
             kwargs["width"] = int(width)
         if height:
             kwargs["height"] = int(height)
+        if device is not None:
+            kwargs["device"] = device
         t0 = time.perf_counter()
         self.server = FrameServer(scene_cls, hidden=True, **kwargs)
         self.prepare_seconds = time.perf_counter() - t0

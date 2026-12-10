@@ -93,6 +93,17 @@ def _raise_init_failed():
     raise RuntimeError("Vulkan window initialization failed")
 
 
+def _set_device_env(device):
+    """Point the native GPU picker at ``device`` (``RTM_VULKAN_DEVICE``).
+
+    ``device`` is an index, a type (``discrete`` / ``integrated``), or part of
+    a device name; see ``PickPhysicalDevice`` in native/vulkan_init.c.  ``None``
+    leaves the process default alone (which already prefers a discrete GPU).
+    """
+    if device is not None:
+        os.environ["RTM_VULKAN_DEVICE"] = str(device)
+
+
 class CoreMixin:
     # This renderer supports exactly ONE output format: 1920x1080 at 60 fps.
     # Anything smaller is refused rather than silently accepted, because a small
@@ -113,9 +124,11 @@ class CoreMixin:
     _registry = []
 
 
-    def __init__(self, w=SUPPORTED_WIDTH, h=SUPPORTED_HEIGHT, hidden=None):
+    def __init__(self, w=SUPPORTED_WIDTH, h=SUPPORTED_HEIGHT, hidden=None,
+                 device=None):
         # NB: a bare class-level name is NOT in scope inside a method body
         # (class namespaces are not enclosing scopes) -- these must be `self.`.
+        _set_device_env(device)
         if (int(w), int(h)) != (self.SUPPORTED_WIDTH, self.SUPPORTED_HEIGHT):
             print(f"[rtm] forcing {self.SUPPORTED_WIDTH}x{self.SUPPORTED_HEIGHT}: "
                   f"RTM supports high quality only (asked for {int(w)}x{int(h)})")

@@ -231,6 +231,21 @@ deterministic output. `RTM_MAC_VT=0` forces the x264 pipe (where the options abo
 `RTM_VT_BITRATE` (default `12M`) sets the media engine's target. A build without
 `Vulkan_VTStart` falls back to the pipe automatically.
 
+### GPU selection
+
+RTM prefers a **discrete GPU** and prints the card it took
+(`[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]`), so a hybrid
+machine no longer records on the integrated GPU by accident. Pick another one with `device=` on
+`MLWindow`, `fast_record_scene`, `record_scene` or `FrameServer`, or with `RTM_VULKAN_DEVICE`:
+an index (`0`), a type (`"discrete"` / `"integrated"`), or part of the name (`"5080"`). A spec
+that matches nothing lists the devices and fails instead of silently using another card.
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   # by name
+MLWindow(1920, 1080, device=0)                          # by index
+record_scene(MyScene, "live.mp4", device="discrete")    # by type
+```
+
 ---
 
 ## Constraints

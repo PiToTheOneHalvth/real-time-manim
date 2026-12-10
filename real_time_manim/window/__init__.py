@@ -39,6 +39,13 @@ class MLWindow(ShapeMixin, TextMixin, CoreMixin, PaintMixin, PlayMixin, Recordin
     by the ``atexit`` hook below, so a forgotten ``close()`` no longer means
     "no output" -- but explicit is still better: ``close()`` finishes a manual
     fast record and reports encoder errors.
+
+    ``device=`` chooses the Vulkan physical device: an index (``0``), a type
+    (``"discrete"`` / ``"integrated"``), or part of its name (``"5080"``).
+    The same spec can be set process-wide with ``RTM_VULKAN_DEVICE``.  With no
+    choice at all RTM takes a discrete GPU when there is one, so a hybrid
+    desktop no longer records on the iGPU by accident; the picked device is
+    printed as ``[rtm] Vulkan device N/M: <name> (...)``.
     """
 
 

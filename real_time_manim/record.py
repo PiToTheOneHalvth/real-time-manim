@@ -61,6 +61,29 @@ def _default_out_path() -> str:
 # scene normalisation
 # --------------------------------------------------------------------------
 
+@contextlib.contextmanager
+def _device_selection(device):
+    """Point this run at one GPU (``RTM_VULKAN_DEVICE``).
+
+    The native picker reads the variable when the window is created, so a
+    scene that opens its own ``MLWindow`` (the normal case) still honours
+    ``fast_record_scene(..., device=...)``.  The previous value is restored
+    afterwards, so a library call does not leak a process-wide choice.
+    """
+    if device is None:
+        yield
+        return
+    previous = os.environ.get("RTM_VULKAN_DEVICE")
+    os.environ["RTM_VULKAN_DEVICE"] = str(device)
+    try:
+        yield
+    finally:
+        if previous is None:
+            os.environ.pop("RTM_VULKAN_DEVICE", None)
+        else:
+            os.environ["RTM_VULKAN_DEVICE"] = previous
+
+
 def scene_lifecycle(scene) -> None:
     """Run a scene the way Manim does: ``setup()``, ``construct()``, ``tear_down()``.
 
@@ -769,7 +792,8 @@ def record_scene(scene: Union[type, Any, Callable[[], None]],
                  preset: Optional[str] = None,
                  bitrate: Optional[str] = None,
                  threads: Optional[int] = None,
-                 vaapi_device: Optional[str] = None) -> Dict[str, Any]:
+                 vaapi_device: Optional[str] = None,
+                 device: Optional[str] = None) -> Dict[str, Any]:
     """Record a scene to video in **real time** against a visible window.
 
     This maps onto ``MLWindow.start_record`` / ``stop_record`` (the interactive
@@ -818,6 +842,11 @@ def record_scene(scene: Union[type, Any, Callable[[], None]],
     vaapi_device:
         DRM render node for a ``*_vaapi`` encoder.  Defaults to
         ``RTM_VAAPI_DEVICE``, then the first ``/dev/dri/renderD*``.
+    device:
+        Vulkan physical device for the window: an index (``0``), a type
+        (``"discrete"`` / ``"integrated"``), or part of its name (``"5080"``).
+        Same as ``RTM_VULKAN_DEVICE``.  None takes the default choice, which
+        already prefers a discrete GPU over an integrated one.
 
     Returns
     -------
@@ -835,7 +864,7 @@ def record_scene(scene: Union[type, Any, Callable[[], None]],
     def on_close(win: Any) -> None:
         win.stop_record()
 
-    with scene_prepared(scene):
+    with _device_selection(device), scene_prepared(scene):
         return _run(scene,
                     out_path if out_path is not None else _default_out_path(),
                     on_init, on_close, verbose, overwrite, count_only=False,
@@ -858,7 +887,8 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
                       preset: Optional[str] = None,
                       bitrate: Optional[str] = None,
                       threads: Optional[int] = None,
-                      vaapi_device: Optional[str] = None) -> Dict[str, Any]:
+                      vaapi_device: Optional[str] = None,
+                      device: Optional[str] = None) -> Dict[str, Any]:
     """Record a scene **offline** via fast framebuffer readback.
 
     Maps onto ``MLWindow.enable_fast_record`` / ``_finish_fast_record`` (the
@@ -908,6 +938,11 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
         move expensive pure setup into a ``@classmethod prepare()`` (read with
         ``prepared()``) or ``shared_prepare()`` so it is computed once.
         Ignored for ``count_only``, ``segment`` and ``hidden=False``.
+    device:
+        Vulkan physical device for the window: an index (``0``), a type
+        (``"discrete"`` / ``"integrated"``), or part of its name (``"5080"``).
+        Same as ``RTM_VULKAN_DEVICE``; a frame-parallel record passes it to
+        every worker.  None takes the default choice (discrete GPU first).
     encoder / crf / preset / bitrate / threads / vaapi_device:
         ffmpeg codec settings; see :func:`record_scene` for the meaning of
         each.  The defaults are byte-for-byte the x264
@@ -924,7 +959,7 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
     if not count_only:
         settings = resolve_encoder(encoder, crf, preset, bitrate, vaapi_device)
 
-    with scene_prepared(scene):
+    with _device_selection(device), scene_prepared(scene):
         plan = _parallel_plan(scene, jobs, fps, hidden, count_only, segment,
                                verbose)
         if plan is not None:

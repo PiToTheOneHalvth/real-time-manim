@@ -5,6 +5,14 @@
 #include "mesh_shaders.h"
 #include "mesh_lit_shaders.h"
 
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#ifndef _WIN32
+#include <strings.h>          /* strcasecmp */
+#endif
+
 #define VK_CHECK(call) do { \
     VkResult _result = (call); \
     if (_result != VK_SUCCESS) { \
@@ -427,6 +435,82 @@ static int CreateSurface(void) {
     return 1;
 }
 
+/* ------------------------------------------------------------------------
+   GPU selection
+   ------------------------------------------------------------------------
+   `RTM_VULKAN_DEVICE` picks the physical device.  `MLWindow(device=...)`,
+   `fast_record_scene(device=...)` and `FrameServer(device=...)` set the same
+   variable, so the spec is one thing everywhere:
+
+     unset / "" / "auto"    a discrete GPU when there is one, otherwise the
+                            device with the most device-local memory.  Taking
+                            `devs[0]` used to be fine on single-GPU machines,
+                            but a hybrid desktop enumerates the integrated GPU
+                            first and every offline record silently ran on it.
+     "0", "1", ...          index in `vkEnumeratePhysicalDevices` order
+     "discrete" / "integrated" / "virtual" / "cpu"
+                            the biggest device of that type
+     anything else          case-insensitive substring of `deviceName`
+                            ("5080", "nvidia", "radeon", ...)
+
+   A spec that matches nothing is an error: the available devices are listed
+   on stderr and init fails, because a benchmark that silently ran on the
+   wrong GPU is worse than one that did not run. */
+static int SpecCaseCmp(const char *a, const char *b) {
+#ifdef _WIN32
+    return _stricmp(a, b);
+#else
+    return strcasecmp(a, b);
+#endif
+}
+
+static int SpecContains(const char *haystack, const char *needle) {
+    size_t n = strlen(needle);
+    if (n == 0) return 1;
+    for (const char *p = haystack; *p; p++) {
+        size_t i = 0;
+        while (i < n && p[i]
+               && tolower((unsigned char)p[i]) == tolower((unsigned char)needle[i])) {
+            i++;
+        }
+        if (i == n) return 1;
+    }
+    return 0;
+}
+
+static const char *DeviceTypeName(VkPhysicalDeviceType type) {
+    switch (type) {
+        case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU: return "discrete";
+        case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU: return "integrated";
+        case VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU: return "virtual";
+        case VK_PHYSICAL_DEVICE_TYPE_CPU: return "cpu";
+        default: return "other";
+    }
+}
+
+static int DeviceTypeRank(VkPhysicalDeviceType type) {
+    switch (type) {
+        case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU: return 4;
+        case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU: return 3;
+        case VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU: return 2;
+        case VK_PHYSICAL_DEVICE_TYPE_CPU: return 1;
+        default: return 0;
+    }
+}
+
+static uint64_t DeviceLocalBytes(VkPhysicalDevice dev) {
+    VkPhysicalDeviceMemoryProperties mem;
+    vkGetPhysicalDeviceMemoryProperties(dev, &mem);
+    uint64_t largest = 0;
+    for (uint32_t i = 0; i < mem.memoryHeapCount; i++) {
+        if ((mem.memoryHeaps[i].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT)
+                && mem.memoryHeaps[i].size > largest) {
+            largest = mem.memoryHeaps[i].size;
+        }
+    }
+    return largest;
+}
+
 static int PickPhysicalDevice(void) {
 
     uint32_t count = 0;
@@ -444,7 +528,94 @@ static int PickPhysicalDevice(void) {
 
     vkEnumeratePhysicalDevices(g_inst, &count, devs);
 
-    g_phys_dev = devs[0];
+    const char *env_spec = getenv("RTM_VULKAN_DEVICE");
+    if (env_spec == NULL) env_spec = "";
+    while (*env_spec == ' ' || *env_spec == '\t') env_spec++;
+    size_t spec_len = strlen(env_spec);
+    while (spec_len > 0 && (env_spec[spec_len - 1] == ' '
+                            || env_spec[spec_len - 1] == '\t')) {
+        spec_len--;
+    }
+    char spec[128];
+    size_t copy = spec_len < sizeof(spec) - 1 ? spec_len : sizeof(spec) - 1;
+    memcpy(spec, env_spec, copy);
+    spec[copy] = '\0';
+
+    int chosen = -1;
+
+    if (spec[0] == '\0' || SpecCaseCmp(spec, "auto") == 0) {
+        int best_rank = -1;
+        uint64_t best_mem = 0;
+        for (uint32_t i = 0; i < count; i++) {
+            VkPhysicalDeviceProperties props;
+            vkGetPhysicalDeviceProperties(devs[i], &props);
+            int rank = DeviceTypeRank(props.deviceType);
+            uint64_t mem = DeviceLocalBytes(devs[i]);
+            if (rank > best_rank || (rank == best_rank && mem > best_mem)) {
+                best_rank = rank;
+                best_mem = mem;
+                chosen = (int)i;
+            }
+        }
+    } else {
+        char *end = NULL;
+        long index = strtol(spec, &end, 10);
+        int is_type = 0;
+        VkPhysicalDeviceType wanted = VK_PHYSICAL_DEVICE_TYPE_OTHER;
+        if (end != spec && end != NULL && *end == '\0') {
+            if (index >= 0 && index < (long)count) chosen = (int)index;
+        } else if (SpecCaseCmp(spec, "discrete") == 0) {
+            wanted = VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU;
+            is_type = 1;
+        } else if (SpecCaseCmp(spec, "integrated") == 0) {
+            wanted = VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU;
+            is_type = 1;
+        } else if (SpecCaseCmp(spec, "virtual") == 0) {
+            wanted = VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU;
+            is_type = 1;
+        } else if (SpecCaseCmp(spec, "cpu") == 0) {
+            wanted = VK_PHYSICAL_DEVICE_TYPE_CPU;
+            is_type = 1;
+        }
+
+        if (chosen < 0) {
+            uint64_t best_mem = 0;
+            for (uint32_t i = 0; i < count; i++) {
+                VkPhysicalDeviceProperties props;
+                vkGetPhysicalDeviceProperties(devs[i], &props);
+                int match = is_type ? (props.deviceType == wanted)
+                                    : SpecContains(props.deviceName, spec);
+                if (!match) continue;
+                uint64_t mem = DeviceLocalBytes(devs[i]);
+                if (chosen < 0 || mem > best_mem) {
+                    chosen = (int)i;
+                    best_mem = mem;
+                }
+            }
+        }
+    }
+
+    if (chosen < 0) {
+        fprintf(stderr, "[rtm] RTM_VULKAN_DEVICE='%s' matched no GPU. Available:\n",
+                spec);
+        for (uint32_t i = 0; i < count; i++) {
+            VkPhysicalDeviceProperties props;
+            vkGetPhysicalDeviceProperties(devs[i], &props);
+            fprintf(stderr, "[rtm]   %u: %s (%s)\n", i, props.deviceName,
+                    DeviceTypeName(props.deviceType));
+        }
+        free(devs);
+        return 0;
+    }
+
+    VkPhysicalDeviceProperties chosen_props;
+    vkGetPhysicalDeviceProperties(devs[chosen], &chosen_props);
+    g_phys_dev = devs[chosen];
+    fprintf(stderr, "[rtm] Vulkan device %d/%u: %s (%s, %llu MB)%s\n",
+            chosen, count, chosen_props.deviceName,
+            DeviceTypeName(chosen_props.deviceType),
+            (unsigned long long)(DeviceLocalBytes(devs[chosen]) / (1024 * 1024)),
+            spec[0] == '\0' ? " [auto]" : "");
 
     free(devs);
 

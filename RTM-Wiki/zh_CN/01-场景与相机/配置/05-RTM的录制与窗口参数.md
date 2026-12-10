@@ -310,10 +310,10 @@ macOS 上的离线录制**默认不再走 ffmpeg 管道**：帧在 GPU 上直接
 - 构建里没有 `Vulkan_VTStart`（旧 dylib）或机器没有硬件编码器时，**自动回退**到管道，不会报错。
 - 回归检查：`python scripts/bench/mac_vt_verify.py`（frozen hold 240 帧、present/no-present 的 framemd5 一致、pipe 逐字节一致）。
 
-### `MLWindow(w, h, hidden)`（窗口与画幅）
+### `MLWindow(w, h, hidden, device)`（窗口与画幅）
 
 ```python
-def __init__(self, w=1920, h=1080, hidden=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | 参数 | 类型 | 默认值 | 说明 |
@@ -321,6 +321,30 @@ def __init__(self, w=1920, h=1080, hidden=None):
 | `w` | `int` | `1920` | 窗口/帧缓冲宽度 = RTM 的「分辨率」。**只能填 1920**：传别的打印 `[rtm] forcing 1920x1080` 后强制纠正 |
 | `h` | `int` | `1080` | 窗口/帧缓冲高度，同上 |
 | `hidden` | `bool \| None` | `None` → 跟随类属性 `_hidden_default` | **能填** `True`（构建为隐藏窗口）/ `False` / `None`（跟随默认）。一般不直接传：`fast_record_scene(hidden=...)` 已经替你设好 |
+| `device` | `int \| str \| None` | `None` → 自动 | 用哪张显卡，见下面的「选择显卡」 |
+
+#### 选择显卡（`device` / `RTM_VULKAN_DEVICE`）
+
+默认**优先独显**：混合显卡机器上不会再默默拿枚举到的第一张（通常是核显）。窗口初始化时会打印实际用的卡：
+
+```text
+[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]
+```
+
+| 写法 | 含义 |
+| --- | --- |
+| 不传 / `None` / `"auto"` | 优先 `discrete`，没有就选显存最大的设备 |
+| `0`、`1` … | `vkEnumeratePhysicalDevices` 的序号 |
+| `"discrete"` / `"integrated"` / `"virtual"` / `"cpu"` | 该类型里显存最大的设备 |
+| `"5080"`、`"nvidia"`、`"radeon"` | 设备名的**不分大小写子串** |
+
+`MLWindow`、`fast_record_scene`、`record_scene`、`FrameServer` 都接受 `device=`，也可以直接设环境变量 `RTM_VULKAN_DEVICE`。**匹配不到会列出所有设备并报错**，不会悄悄换一张卡：
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   #按名字
+MLWindow(1920, 1080, device=0)                          #按序号
+record_scene(MyScene, "live.mp4", device="discrete")    #按类型
+```
 
 **强制规格**：画幅只支持 `1920×1080`（`MLWindow.SUPPORTED_WIDTH/HEIGHT`），帧率只支持 `60`（`SUPPORTED_FPS`）。传别的值不报错，而是强制纠正并打印提示——所以 `MLWindow(960, 540)` 打印 `[rtm] forcing 1920x1080` 是**正常现象**，不用改。
 
