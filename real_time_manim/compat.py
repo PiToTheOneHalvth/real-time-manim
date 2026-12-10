@@ -317,6 +317,51 @@ def _shim_mobject_deepcopy_rtm_caches() -> bool:
     return True
 
 
+def _shim_scene_restructure_leaves():
+    """Skip ``get_family()`` for leaves in ``Scene.get_restructured_mobject_list``.
+
+    ``Scene.add`` calls ``restructure_mobjects(to_remove=[*mobjects, ...])``,
+    which walks the whole existing list and asks every mobject for its family to
+    find the ones being re-added.  For a leaf the family is ``[mob]`` and the
+    loop already skips ``mob``, so the intersection is always empty -- yet
+    building that one-element family runs ``remove_list_redundancies``.  That
+    makes ``construct()`` quadratic: 800 ``self.add(circle)`` cost 321 201
+    ``get_family`` calls (0.6 s of a 1.1 s construct on the heavy benchmark).
+
+    Patched here rather than at import of ``window.patches`` because this runs
+    after the bundled ManimCE is installed under ``sys.modules["manim"]``; an
+    earlier hook landed on a different ``Scene`` class object.
+    """
+    from manim.scene.scene import Scene
+
+    if getattr(Scene.get_restructured_mobject_list, "_rtm_patched", False):
+        return "already present"
+
+    def get_restructured_mobject_list(self, mobjects, to_remove):
+        new_mobjects = []
+
+        def add_safe_mobjects_from_list(list_to_examine, set_to_remove):
+            for mob in list_to_examine:
+                if mob in set_to_remove:
+                    continue
+                if not mob.submobjects:
+                    # leaf: its family is itself, already excluded above
+                    new_mobjects.append(mob)
+                    continue
+                intersect = set_to_remove.intersection(mob.get_family())
+                if intersect:
+                    add_safe_mobjects_from_list(mob.submobjects, intersect)
+                else:
+                    new_mobjects.append(mob)
+
+        add_safe_mobjects_from_list(mobjects, set(to_remove))
+        return new_mobjects
+
+    get_restructured_mobject_list._rtm_patched = True
+    Scene.get_restructured_mobject_list = get_restructured_mobject_list
+    return "patched"
+
+
 def apply_manim_shims(force: bool = False) -> dict:
     """Apply every shim once.  Returns {name: applied_or_already_present}.
 
@@ -340,6 +385,7 @@ def apply_manim_shims(force: bool = False) -> dict:
         _shim_transform_align_nested_families,
         _shim_transform_strict_zip,
         _shim_mobject_deepcopy_rtm_caches,
+        _shim_scene_restructure_leaves,
     ):
         name = fn.__name__.removeprefix("_shim_")
         try:
