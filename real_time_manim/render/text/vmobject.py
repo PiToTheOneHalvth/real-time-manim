@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 from real_time_manim.camera_state import get_viewport
-from real_time_manim.render.util import (affine_frame_map, get_opacity,
+from real_time_manim.render.util import (alpha_max, affine_frame_map, get_opacity,
                                          path_center, point_path_bounds,
                                          shaded_fill_rgb,
                                          shaded_fill_gradient,
