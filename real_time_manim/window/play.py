@@ -207,6 +207,16 @@ def _static_root_ids(scene, anims, min_roots=16):
 
     static = {rid for rid, fam in families.items()
               if rid not in moving_roots and not (fam & moving_families)}
+    if not static:
+        return None
+    # The bake becomes ONE image submitted before every other root, so a baked
+    # root must paint before every root that stays in the frame.  Roots after
+    # the first unbaked one keep their normal draw, which also keeps CE's
+    # last-occurrence order: a static plate added *on top of* an animated dot
+    # stays on top instead of sliding under it.
+    first_unbaked = next((i for i, r in enumerate(roots) if id(r) not in static),
+                         len(roots))
+    static = {id(r) for r in roots[:first_unbaked]}
     if (not static
             or sum(len(families[rid]) for rid in static) < min_roots
             or not (len(families) - len(static))):
