@@ -108,6 +108,45 @@ Every run prints its own timing; the RTM scene-type scripts print
 `[rtm] <case> <seconds> s (<ms>/frame, 240 frames)`, which is the figure to put in the
 table. Report the median of three runs, as the published numbers do.
 
+## Best of each: sweeping both engines' tunables
+
+"RTM vs CE" on defaults is not the whole story, because the two engines have
+different knobs and only one of them uses more than one core:
+
+| Engine | Tunable | Default | What it buys |
+| --- | --- | --- | --- |
+| ManimCE | `config.max_inflight_encoders` (`CE_INFLIGHT`) | `1` | overlaps partial-movie encoding with the next play |
+| RTM | `jobs` (`RTM_JOBS`) | `None` | frame-parallel **processes** — the only multi-core path |
+
+CE pins its rate factor at 23 (`scene_file_writer` hardcodes `crf=23`), so the
+sweep runs RTM at `RTM_CRF=23` too; RTM's own default is 18, i.e. higher quality,
+and comparing that against CE's 23 flatters CE.
+
+`best_of.py` runs every combination, repeat-major and engine-interleaved (one CE
+configuration, then the RTM ones, per repetition), and keeps the **minimum**
+wall time per configuration:
+
+```bash
+RTM_CRF=23 python scripts/bench/best_of.py --seconds 4 --repeats 2
+RTM_CRF=23 python scripts/bench/best_of.py --seconds 12 --scenes heavy --repeats 1
+```
+
+```text
+| scene | CE best | RTM best | CE / RTM |
+| --- | ---: | ---: | ---: |
+| vector | 7.14 s (inflight=4) | 2.50 s (jobs=none) | **2.86x** |
+```
+
+`BENCH_SECONDS` changes the clip length for single-scene runs (the `ms/frame`
+figure follows it). Two things to keep in mind when reading the sweep:
+
+- **`jobs` only wins on long or CPU-heavy clips.** A 240-frame clip pays N
+  process start-ups; on `static` every `jobs` value was slower than a single
+  pass, while `heavy` went 7.94 s → 4.74 s and a 12 s `heavy` went 23.1 s → 10.6 s.
+- **CE's OpenGL renderer is not a usable "best" path on 0.21** (it needs
+  `libGL` and is marked experimental); Cairo plus `max_inflight_encoders` is
+  its ceiling.
+
 ## Hardware encoder (experimental)
 
 The default is x264 (`-crf 18 -preset fast`), which is what every published number

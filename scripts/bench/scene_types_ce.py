@@ -13,6 +13,8 @@ from manim import (
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "out", "bench", "scene_types", "ce")
+# Clip length: `BENCH_SECONDS` (default 4 s = 240 frames at 60 fps).
+SECONDS = float(os.environ.get("BENCH_SECONDS", "4"))
 
 
 def make_vector():
@@ -29,7 +31,7 @@ def make_vector():
             cap = Text("120 squares, 20 labels", font="Cambria", font_size=22, color=GREY)
             cap.to_corner([-1, -1, 0], buff=0.5)
             self.add(title, cap)
-            self.wait(4.0)
+            self.wait(SECONDS)
     return Vector
 
 
@@ -47,7 +49,7 @@ def make_heavy():
             cap = Text("800 circles", font="Cambria", font_size=22, color=GREY)
             cap.to_corner([-1, -1, 0], buff=0.5)
             self.add(cap)
-            self.wait(4.0)
+            self.wait(SECONDS)
     return Heavy
 
 
@@ -65,13 +67,22 @@ def make_text():
                 t.move_to([-5.2 + (i % 2) * 5.2, 3.2 - (i // 2) * 1.4, 0])
                 t.add_updater(lambda m, dt: m.shift([0, 0.004 * dt * 60, 0]))
                 self.add(t)
-            self.wait(4.0)
+            self.wait(SECONDS)
     return TextLoad
 
 
 def render_ce(cls, name):
+    """Render one workload with CE's best settings.
+
+    ``CE_INFLIGHT`` (default 1) is ``config.max_inflight_encoders``: how many
+    partial movies may encode concurrently while the scene keeps drawing --
+    CE's only tunable that buys wall-clock time.  CE pins its rate factor at 23
+    (``scene_file_writer`` hardcodes ``crf=23``), so RTM is measured at
+    ``RTM_CRF=23`` to keep the two encodes comparable.
+    """
     media = os.path.join(OUT, name)
     os.makedirs(media, exist_ok=True)
+    inflight = int(os.environ.get("CE_INFLIGHT", "1"))
     t0 = time.time()
     with tempconfig({
         "pixel_width": 1920,
@@ -85,10 +96,11 @@ def render_ce(cls, name):
         "preview": False,
         "progress_bar": "none",
         "verbosity": "ERROR",
+        "max_inflight_encoders": inflight,
     }):
         cls().render()
     dt = time.time() - t0
-    print("[ce] %-8s %.2f s  (%.0f ms/frame, 240 frames)" % (name, dt, dt / 240 * 1000))
+    print("[ce] %-8s %.2f s  (%.0f ms/frame, %.0f frames)" % (name, dt, dt / (SECONDS * 60) * 1000, SECONDS * 60))
     return dt
 
 
@@ -108,7 +120,7 @@ def make_static():
                 self.add(t)
             big = Square(side_length=2.4, color=RED).set_fill(RED, 0.5)
             self.add(big)
-            self.play(Rotate(big, angle=2 * np.pi, run_time=4.0))
+            self.play(Rotate(big, angle=2 * np.pi, run_time=SECONDS))
     return StaticHeavy
 
 
