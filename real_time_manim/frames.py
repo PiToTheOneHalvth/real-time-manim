@@ -50,7 +50,7 @@ class FrameServer:
     """A prepared scene whose every frame can be produced on demand."""
 
     def __init__(self, scene_cls, width=1920, height=1080,
-                 max_workers=4, max_pending=32, hidden=True):
+                 max_workers=4, max_pending=32, hidden=True, device=None):
         from real_time_manim.window import MLWindow
 
         prev_mode = MLWindow._schedule_mode
@@ -62,9 +62,13 @@ class FrameServer:
         MLWindow._hidden_default = bool(hidden)
         _LAST_WINDOWS.clear()
         try:
-            from real_time_manim.record import scene_lifecycle
-            self.scene = scene_cls()
-            scene_lifecycle(self.scene)
+            from real_time_manim.record import scene_lifecycle, _device_selection
+            # Same GPU spec as MLWindow(device=...)/RTM_VULKAN_DEVICE; the
+            # scene builds its own window, so the choice has to be in the
+            # environment while construct() runs.
+            with _device_selection(device):
+                self.scene = scene_cls()
+                scene_lifecycle(self.scene)
         finally:
             MLWindow._schedule_mode = prev_mode
             MLWindow._hidden_default = prev_hidden

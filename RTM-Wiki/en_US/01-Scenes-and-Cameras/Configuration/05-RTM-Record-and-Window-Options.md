@@ -323,17 +323,45 @@ records also skip the window present (`RTM_NO_PRESENT`, on by default on macOS).
 - Regression check: `python scripts/bench/mac_vt_verify.py` (frozen hold 240 frames, present vs
   no-present framemd5, byte-identical pipe).
 
-### `MLWindow(w, h, hidden)` (window and frame)
+### `MLWindow(w, h, hidden, device)` (window and frame)
 
 ```python
-def __init__(self, w=1920, h=1080, hidden=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `w` | `int` | `1920` | window/framebuffer width = RTM's "resolution". **Only 1920 is accepted**: passing anything else prints `[rtm] forcing 1920x1080` and then force-corrects |
 | `h` | `int` | `1080` | window/framebuffer height, same as above |
-| `hidden` | `bool \| None` | `None` → follows the class attribute `_hidden_default` | **Accepts** `True` (build as a hidden window) / `False` / `None` (follow the default). Usually not passed directly: `fast_record_scene(hidden=...)` has already set it for you |
+| `hidden` | `bool \| None` | `None` -> follows the class attribute `_hidden_default` | **Accepts** `True` (build as a hidden window) / `False` / `None` (follow the default). Usually not passed directly: `fast_record_scene(hidden=...)` has already set it for you |
+| `device` | `int \| str \| None` | `None` -> automatic | which GPU to use; see "GPU selection" below |
+
+#### GPU selection (`device` / `RTM_VULKAN_DEVICE`)
+
+A **discrete GPU is preferred** by default, so a hybrid machine no longer
+silently records on the integrated one. The window prints the device it took:
+
+```text
+[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]
+```
+
+| Value | Meaning |
+| --- | --- |
+| unset / `None` / `"auto"` | prefer `discrete`, otherwise the largest device |
+| `0`, `1`, ... | index in `vkEnumeratePhysicalDevices` order |
+| `"discrete"` / `"integrated"` / `"virtual"` / `"cpu"` | the largest device of that type |
+| `"5080"`, `"nvidia"`, `"radeon"` | case-insensitive substring of the device name |
+
+`MLWindow`, `fast_record_scene`, `record_scene` and `FrameServer` all take
+`device=`; the same spec can be set with `RTM_VULKAN_DEVICE`. **A spec that
+matches nothing lists the devices and fails** instead of silently using
+another card:
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   # by name
+MLWindow(1920, 1080, device=0)                          # by index
+record_scene(MyScene, "live.mp4", device="discrete")    # by type
+```
 
 **Enforced specs**: the frame only supports `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), and the frame rate only supports `60` (`SUPPORTED_FPS`). Passing other values does not raise an error; instead they are force-corrected and a hint is printed — so `MLWindow(960, 540)` printing `[rtm] forcing 1920x1080` is **normal** and needs no change.
 
