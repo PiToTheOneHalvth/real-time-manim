@@ -66,6 +66,18 @@ property underneath in pure Python: a frame-parallel worker replays the frames
 before its window with `render_at(draw=False)`, which must leave exactly the
 state the drawn walk leaves.
 
+## What lives here
+
+| path | what it is |
+| --- | --- |
+| `tests/test_*.py` | the regression suite (~1200 cases): timeline/animation, shapes/paint/3D, text/Typst/TeX, recording/encoding/parallel, scene/camera, compatibility |
+| `tests/studio/` | **Test Studio**: a GUI that builds a *case pack* (JSON) and a headless runner that executes it (`run.py`); the user picks the scenes and the checks |
+| `tests/parity/` | **RTM vs ManimCE frame metrics**: `missing` / `extra` / `ink` / `psnr` buckets with tolerances, unit-tested on synthetic frames |
+| `tests/test_perf_budget.py` | **speed guards**, opt-in with `RTM_PERF=1` (they need a GPU): a per-scene frame-cost budget that catches catastrophic regressions |
+| `scripts/bench/` | the **speed benchmark harness** behind the wiki table (`compare.py`, `best_of.py`, `scene_types_*`, `surface_*`); not part of pytest |
+
+`tests/paint_order_probe.py` is a helper the paint-order tests share, not a suite.
+
 ## Dev-only tests
 
 Seven files (`test_check_bindings`, `test_open_path_chord`, `test_phase1a_animations`,
