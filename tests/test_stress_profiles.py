@@ -15,6 +15,21 @@ if STRESS not in sys.path:
 
 import profiles as P  # noqa: E402
 
+def _load_runner(name, path):
+    """Import a runner script under a unique module name.
+
+    Three suites carry a ``run.py`` (studio / stress / leak); a plain
+    ``import run`` returns whichever was imported first, so the studio's test
+    picked up the stress runner and lost ``resolve_scene``.  Loading by path
+    under a suite-specific name keeps them apart.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 
 def test_every_profile_has_a_plan_and_a_builder():
     for name in P.PROFILES:
@@ -57,7 +72,7 @@ def test_the_plans_scale_with_their_parameters():
 
 
 def test_the_runner_judges_against_the_ceilings():
-    import run as R
+    R = _load_runner("stress_run", os.path.join(STRESS, "run.py"))
 
     good = {"profile": "p", "params": {}, "frames_rendered": 10,
             "frames_expected": 10, "grab_ms_per_frame": 1.0,

@@ -16,6 +16,21 @@ for path in (REPO, STUDIO):
 
 import manifest as M  # noqa: E402
 
+def _load_runner(name, path):
+    """Import a runner script under a unique module name.
+
+    Three suites carry a ``run.py`` (studio / stress / leak); a plain
+    ``import run`` returns whichever was imported first, so the studio's test
+    picked up the stress runner and lost ``resolve_scene``.  Loading by path
+    under a suite-specific name keeps them apart.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 
 def test_a_blank_case_passes_validation():
     pack = M.blank_pack()
@@ -93,7 +108,7 @@ def test_the_built_in_scenes_are_discoverable():
 
 
 def test_the_runner_resolves_a_discovered_scene():
-    import run as R
+    R = _load_runner("studio_run", os.path.join(STUDIO, "run.py"))
 
     cls = R.resolve_scene("cases.scenes:BasicSquare")
     assert isinstance(cls, type)

@@ -47,7 +47,6 @@ def _encode_ms(frames, width, height, fps, encoder, crf, preset, threads):
         resolve_encoder,
     )
 
-    settings = resolve_encoder(encoder, crf, preset, None, None)
     if not frames:
         return 0.0
     fd, tmp = tempfile.mkstemp(suffix=".mp4")
