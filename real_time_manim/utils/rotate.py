@@ -75,8 +75,11 @@ def rotate_points_z(points, m00, m01, m10, m11):
     fn = _rotate_z
     if fn is None:
         return False
-    if points.dtype != np.float64 or not points.flags.c_contiguous:
+    flags = points.flags
+    if points.dtype != np.float64 or not flags.c_contiguous:
         return False
-    fn(points.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
-       len(points), m00, m01, m10, m11)
+    # `points.ctypes.data` (an int) beats `data_as(POINTER(...))` by ~1 us per
+    # call; this runs once per mobject per frame, so on an 800-circle scene the
+    # difference is measurable.  The binding declares the argument as c_void_p.
+    fn(points.ctypes.data, len(points), m00, m01, m10, m11)
     return True
