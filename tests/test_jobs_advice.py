@@ -36,3 +36,17 @@ def test_a_sensible_choice_says_nothing():
     assert _worker_advice(2, 0.1) is None
     assert _worker_advice(4, 0.59) is None
     assert _worker_advice(1, 0.9) is None
+
+
+def test_auto_picks_fewer_workers_when_evaluation_dominates():
+    from real_time_manim.record import _suggest_workers
+
+    # drawing/encoding bound: use the ceiling
+    assert _suggest_workers(0.10, 4) == 4
+    # mixed
+    assert _suggest_workers(0.40, 4) == 3
+    # evaluation bound: extra workers repeat the same work
+    assert _suggest_workers(0.70, 4) == 2
+    # never above the caller's ceiling
+    assert _suggest_workers(0.10, 2) == 2
+    assert _suggest_workers(0.70, 1) == 1

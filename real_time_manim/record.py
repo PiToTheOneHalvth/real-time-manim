@@ -302,6 +302,23 @@ _MAX_USEFUL_WORKERS = 4
 _EVAL_BOUND_RATIO = 0.6
 
 
+def _suggest_workers(ratio: float, ceiling: int) -> int:
+    """How many workers are worth starting for an evaluation share of ``ratio``.
+
+    Measured on the dense-vector scene (720 frames): jobs=2 15.4 s, jobs=3
+    14.0 s, jobs=4 14.1 s, jobs=8 15.8 s.  A frame whose evaluation dominates
+    does not gain from more processes, because every worker repeats the
+    evaluation of the frames before its window; a drawing/encoding-bound frame
+    scales until the GPU saturates (4 here).
+    """
+    ceiling = max(1, int(ceiling))
+    if ratio >= _EVAL_BOUND_RATIO:
+        return min(2, ceiling)
+    if ratio >= 0.35:
+        return min(3, ceiling)
+    return ceiling
+
+
 def _worker_advice(want: int, ratio: float) -> Optional[str]:
     """One line of advice about a ``jobs`` choice, or ``None`` when it is fine."""
     if want > _MAX_USEFUL_WORKERS:
@@ -393,6 +410,11 @@ def _parallel_plan(scene, jobs, fps: int, hidden: bool, count_only: bool,
         return None
     if auto and n_frames < _AUTO_MIN_FRAMES:
         return None                                # not long enough to pay off
+    if auto:
+        # `auto` may pick the worker count: the probe just measured how much of
+        # a frame is evaluation (repeated by every worker) versus drawing
+        # (split between them).
+        want = min(want, _suggest_workers(ratio, want))
     if verbose:
         advice = _worker_advice(want, ratio)
         if advice:
