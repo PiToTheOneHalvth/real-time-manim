@@ -52,6 +52,8 @@ def main(argv=None):
     started = time.perf_counter()
     for cycle in range(args.cycles):
         one_cycle()
+        import gc
+        gc.collect()          # see probe.cycles(): cycles, not retention
         rss = L.current_rss_mb()
         samples.append(rss if rss is not None else L.peak_rss_mb())
         print("[leak] cycle %2d  rss %.0f MB" % (cycle + 1, samples[-1]), flush=True)

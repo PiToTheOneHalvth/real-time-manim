@@ -6,6 +6,7 @@ back to the peak and say so.
 """
 from __future__ import annotations
 
+import gc
 import os
 import resource
 import sys
@@ -74,6 +75,12 @@ def cycles(build, repeat, close=None):
                 handle.close()
         finally:
             del handle
+        # manim's scene graph is full of reference cycles (mobject <-> parent
+        # <-> animation), so RSS climbs between generational collections even
+        # when nothing is retained.  Measuring before the collector has run
+        # reads GC *timing*, not a leak: 8 MB a cycle in the first version of
+        # this probe, and +0.1 MB once the cycle was collected.
+        gc.collect()
         rss = current_rss_mb()
         samples.append(rss if rss is not None else peak_rss_mb())
     return samples
