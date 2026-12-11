@@ -277,6 +277,20 @@ class CoreMixin:
             ctypes.c_float, ctypes.c_float,
             ctypes.c_float,
         ]
+        _classify = getattr(self.dll, "ClassifyCircleRun", None)
+        if _classify is not None:
+            _classify.restype = ctypes.c_int
+            _classify.argtypes = [
+                ctypes.POINTER(ctypes.c_double),
+                ctypes.c_int,
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_ubyte),
+                ctypes.POINTER(ctypes.c_double),
+                ctypes.POINTER(ctypes.c_double),
+                ctypes.POINTER(ctypes.c_double),
+            ]
+        self._classify_circles = _classify
+
         _circles = getattr(self.dll, "AddCircles", None)
         if _circles is not None:
             _circles.restype = None

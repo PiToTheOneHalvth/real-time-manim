@@ -146,6 +146,14 @@ RTM_EXPORT void RotatePointsAboutCenter(double *pts, int count,
                                         double m00, double m01,
                                         double m10, double m11);
 
+// Classify a (n, pts_per, 3) double run as circles in one call; fills
+// out_valid/out_cx/out_cy/out_r (all n long) and returns how many are
+// circles.  See window/paint.py::_send_circle_batch.
+RTM_EXPORT int ClassifyCircleRun(const double *pts, int n, int pts_per,
+                                 unsigned char *out_valid,
+                                 double *out_cx, double *out_cy,
+                                 double *out_r);
+
 RTM_EXPORT void AddCircles(int count, const float *xy, const float *radius,
                            const int *rgbs, const float *alphas);
 

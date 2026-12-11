@@ -71,6 +71,84 @@ RTM_EXPORT void AddCircle(float x, float y, float radius, int r, int g, int b, i
     }
 }
 
+
+/* Classify a run of points as circles, in one call.
+ *
+ * `_send_circle_batch` (window/paint.py) decides per frame whether a run of
+ * mobjects is stroke-only Circles: closed, equal-radius anchors, and the cubic
+ * control points on the same circle.  That test sampled every Bezier's
+ * midpoint in numpy -- ~2-3 ms per 800-circle frame -- for a property that only
+ * depends on the *shape*.  Doing the same arithmetic in C removes the numpy
+ * temporaries (the run is 800 x 192 x 3 doubles).
+ *
+ * Mirrors the numpy formulation exactly (min/max over the anchor points, the
+ * same tolerances) and returns, per mobject, 1 when it is a circle plus the
+ * centre and radius the caller needs.  `pts` is (n, pts_per, 3) double.
+ */
+RTM_EXPORT int ClassifyCircleRun(const double *pts, int n, int pts_per,
+                                 unsigned char *out_valid,
+                                 double *out_cx, double *out_cy,
+                                 double *out_r) {
+    if (pts == NULL || n <= 0 || pts_per < 8) return 0;
+    int valid_count = 0;
+    for (int i = 0; i < n; i++) {
+        const double *base = pts + (size_t)i * (size_t)pts_per * 3;
+        double fx = base[0], fy = base[1];
+        double lx = base[(pts_per - 1) * 3], ly = base[(pts_per - 1) * 3 + 1];
+        int valid = (fabs(fx - lx) < 1e-3) && (fabs(fy - ly) < 1e-3);
+
+        /* anchors: every 4th point (one per cubic), as numpy's [0::4] */
+        double minx = base[0], maxx = base[0], miny = base[1], maxy = base[1];
+        for (int k = 0; k < pts_per; k += 4) {
+            double x = base[k * 3], y = base[k * 3 + 1];
+            if (x < minx) minx = x;
+            if (x > maxx) maxx = x;
+            if (y < miny) miny = y;
+            if (y > maxy) maxy = y;
+        }
+        double cx = (minx + maxx) * 0.5;
+        double cy = (miny + maxy) * 0.5;
+
+        double rmin = 1e30, rmax = 0.0;
+        for (int k = 0; k < pts_per; k += 4) {
+            double dx = base[k * 3] - cx;
+            double dy = base[k * 3 + 1] - cy;
+            double d = sqrt(dx * dx + dy * dy);
+            if (d < rmin) rmin = d;
+            if (d > rmax) rmax = d;
+        }
+        valid = valid && (rmin > 0.0) && (rmax <= rmin * 1.001);
+
+        /* cubic midpoints at t = 0.25, 0.5, 0.75 must sit on that circle */
+        if (valid) {
+            static const double ts[3] = {0.25, 0.5, 0.75};
+            for (int k = 0; valid && k + 3 < pts_per; k += 4) {
+                const double *p0 = base + k * 3;
+                const double *p1 = base + (k + 1) * 3;
+                const double *p2 = base + (k + 2) * 3;
+                const double *p3 = base + (k + 3) * 3;
+                for (int j = 0; j < 3; j++) {
+                    double t = ts[j], u = 1.0 - t;
+                    double x = u * u * u * p0[0] + 3.0 * u * u * t * p1[0]
+                             + 3.0 * u * t * t * p2[0] + t * t * t * p3[0];
+                    double y = u * u * u * p0[1] + 3.0 * u * u * t * p1[1]
+                             + 3.0 * u * t * t * p2[1] + t * t * t * p3[1];
+                    double dx = x - cx, dy = y - cy;
+                    double d = sqrt(dx * dx + dy * dy);
+                    if (fabs(d - rmin) > rmin * 0.01) { valid = 0; break; }
+                }
+            }
+        }
+
+        out_valid[i] = (unsigned char)(valid ? 1 : 0);
+        if (out_cx) out_cx[i] = cx;
+        if (out_cy) out_cy[i] = cy;
+        if (out_r) out_r[i] = rmin;
+        valid_count += valid;
+    }
+    return valid_count;
+}
+
 RTM_EXPORT void AddCircles(int count, const float *xy, const float *radius,
                            const int *rgbs, const float *alphas) {
     if (xy == NULL || radius == NULL) return;
