@@ -350,7 +350,7 @@ class CoreMixin:
         if _rotate_pts is not None:
             _rotate_pts.restype = None
             _rotate_pts.argtypes = [
-                ctypes.POINTER(ctypes.c_double),
+                ctypes.c_void_p,
                 ctypes.c_int,
                 ctypes.c_double, ctypes.c_double,
                 ctypes.c_double, ctypes.c_double,
