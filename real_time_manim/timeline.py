@@ -242,7 +242,6 @@ def ce_frame_count(anims, duration, fps):
     The epsilon keeps an exact multiple of dt (e.g. run_time 0.6666.. = 10/15) at
     ``n`` rather than ``n + 1``, matching ``arange``'s exclusive end.
     """
-    import math
     try:
         fps = float(fps) or 30.0
         duration = float(duration)
