@@ -104,6 +104,33 @@ def _set_device_env(device):
         os.environ["RTM_VULKAN_DEVICE"] = str(device)
 
 
+def _paint_depth_for(key):
+    """The native paint depth a unit's camera-space ``key`` maps to.
+
+    Module level (not a method) because `_set_paint_depth` is copied onto
+    stand-in windows in the tests and has to keep working without the rest of
+    the mixin.
+    """
+    depth = 0.0
+    try:
+        finite = math.isfinite(float(key))
+    except (TypeError, ValueError):
+        finite = False
+    if finite:
+        try:
+            from real_time_manim.camera_state import get_viewport
+            viewport = get_viewport()
+        except Exception:
+            viewport = None
+        if viewport is not None:
+            focal = getattr(viewport, "focal_distance", None)
+            scale = (abs(focal) if focal and abs(focal) > 1e-6
+                     else max(float(getattr(viewport, "height", 8.0)), 1.0))
+            depth = 0.5 - 0.5 * float(key) / scale
+            depth = min(max(depth, 0.0), 1.0)
+    return depth
+
+
 class CoreMixin:
     # This renderer supports exactly ONE output format: 1920x1080 at 60 fps.
     # Anything smaller is refused rather than silently accepted, because a small
@@ -332,6 +359,28 @@ class CoreMixin:
                 ctypes.POINTER(ctypes.c_double),
             ]
         self._add_circle_run = _circle_run
+
+        _face_run = getattr(self.dll, "AddFaceRun", None)
+        if _face_run is not None:
+            _face_run.restype = None
+            _face_run.argtypes = [
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_float),    # 16 screen points per face
+                ctypes.POINTER(ctypes.c_float),    # per-face paint depth
+                ctypes.POINTER(ctypes.c_float),    # outline points per face
+                ctypes.c_int,                      # outline point stride
+                ctypes.POINTER(ctypes.c_int),      # outline point counts
+                ctypes.POINTER(ctypes.c_float),    # per-face outline alpha
+                ctypes.POINTER(ctypes.c_int),      # outline rgb
+                ctypes.POINTER(ctypes.c_int),      # outline width
+                ctypes.POINTER(ctypes.c_int),      # fill rgb
+                ctypes.POINTER(ctypes.c_int),      # fill rgb, second stop
+                ctypes.POINTER(ctypes.c_float),    # gradient axis gx1,gy1,gx2,gy2
+                ctypes.POINTER(ctypes.c_float),    # fill alpha
+                ctypes.POINTER(ctypes.c_ubyte),    # show_fill
+                ctypes.POINTER(ctypes.c_float),    # animation alpha
+            ]
+        self._add_face_run = _face_run
 
         _circles = getattr(self.dll, "AddCircles", None)
         if _circles is not None:
@@ -724,6 +773,14 @@ class CoreMixin:
         """Detach the ``MeshBatch`` attached with :meth:`set_mesh`."""
         self._mesh = None
 
+    def _set_face_depth(self, key):
+        """Record a face-run unit's depth for the run sender, publish later.
+
+        `AddFaceRun` sets `g_paint_z` per face, so the 9,800 units of a
+        Surface do not each need their own `SetPaintDepth` crossing.
+        """
+        self._paint_depth_value = _paint_depth_for(key)
+
     def _set_paint_depth(self, key):
         """Publish one paint unit's depth (camera-space z) to native.
 
@@ -735,24 +792,10 @@ class CoreMixin:
         setter = getattr(self.dll, "SetPaintDepth", None)
         if setter is None:
             return
-        depth = 0.0
-        try:
-            finite = math.isfinite(float(key))
-        except (TypeError, ValueError):
-            finite = False
-        if finite:
-            try:
-                from real_time_manim.camera_state import get_viewport
-                viewport = get_viewport()
-            except Exception:
-                viewport = None
-            if viewport is not None:
-                focal = getattr(viewport, "focal_distance", None)
-                scale = (abs(focal) if focal and abs(focal) > 1e-6
-                         else max(float(getattr(viewport, "height", 8.0)),
-                                  1.0))
-                depth = 0.5 - 0.5 * float(key) / scale
-                depth = min(max(depth, 0.0), 1.0)
+        depth = _paint_depth_for(key)
+        # The face-run sender replays many units inside one native call, so it
+        # records the depth each unit would have published and sets it there.
+        self._paint_depth_value = depth
         setter.argtypes = [ctypes.c_float]
         setter.restype = None
         setter(float(depth))
@@ -1049,6 +1092,11 @@ class CoreMixin:
         from real_time_manim.camera_state import set_viewport_from_scene
         set_viewport_from_scene(scene)
         self.dll.ClearShapes()
+        drop_run = getattr(self, '_face_run_drop', None)
+        if drop_run is not None:
+            # A run left behind by an aborted sync belongs to the previous
+            # frame; never let it leak into the cleared command list.
+            drop_run()
         self._publish_background_color(scene)
         # #85: the bake is the bottom layer -- before the mesh and every
         # moving root, exactly like CE's static_image blit.
@@ -1310,7 +1358,14 @@ class CoreMixin:
         # Surface is thousands of 16-point cells).  The per-face scalar path
         # remains the fallback for every other root.
         shade_gen = next_shade_generation()
+        face_ok = getattr(self, '_batch_face_ok', None)
         for root in roots:
+            subs = getattr(root, 'submobjects', None)
+            if (face_ok is not None and subs and len(subs) >= 8
+                    and face_ok(subs[0])):
+                # The face run resolves every stop in one batch itself; the
+                # per-root precompute here would only be thrown away.
+                continue
             precompute_face_shading(root, shade_gen)
         try:
             for idx, mob in enumerate(roots):
@@ -1383,4 +1438,7 @@ class CoreMixin:
             self._paint_queue = saved_queue
         if queue is not None:
             queue.flush()
+        flush_run = getattr(self, '_face_run_flush', None)
+        if flush_run is not None:
+            flush_run()
 

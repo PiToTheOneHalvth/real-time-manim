@@ -43,6 +43,24 @@ RTM_EXPORT int AddCircleRun(int count,
                             const double *stroke_alpha,
                             const int *fill_rgb, const double *fill_alpha);
 
+// Emit a whole run of flat, shaded quad faces (a Surface's cells) in one
+// crossing: for each face the same AddBezierPath fill + AddLineStrip outline
+// the Python sender would issue, in the same order, so the per-frame vertex
+// stream is unchanged.  `paths` is count*16 screen points (stride 3);
+// `depths` is the per-unit paint depth the queue would have published;
+// `stroke_xy` is count*stroke_stride points (stride 2) and `stroke_n` its
+// used prefix.  The outline alpha is per-face (`stroke_alpha`) because all
+// its vertices share it.  See window/paint.py::_face_run_flush.
+RTM_EXPORT void AddFaceRun(
+    int count, const float *paths,
+    const float *depths,
+    const float *stroke_xy, int stroke_stride, const int *stroke_n,
+    const float *stroke_alpha, const int *stroke_rgb,
+    const int *stroke_width,
+    const int *fill_rgb, const int *fill_rgb2,
+    const float *grad, const float *fill_alpha,
+    const unsigned char *show_fill, const float *alpha);
+
 RTM_EXPORT void AddCircle(float x, float y, float radius, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, float stroke_progress, float alpha);
 RTM_EXPORT void AddLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float alpha);
 RTM_EXPORT void AddEllipse(float x, float y, float rx, float ry, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, float stroke_progress, float alpha);
