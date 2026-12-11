@@ -29,7 +29,8 @@ from manim.mobject.text.tex_mobject import MathTexPart
 from real_time_manim.render.shapes.stroke import add_line_strip
 from real_time_manim.render.util import (alpha_max, affine_frame_map, fill_gradient_stops,
                                          get_fill_rgb_raw, get_stroke_w,
-                                         path_center, path_extent)
+                                         path_center, path_extent,
+                                         shade_face_corners)
 from real_time_manim.window.paint_order import (
     NATIVE_MAX_POLYGON_VERTS,
     container_subs,
@@ -40,6 +41,13 @@ from real_time_manim.window.paint_order import (
     split_mixed_depth,
     split_mixed_z,
 )
+
+#: numpy dtype -> ctypes element, for the batched senders' pointer arguments.
+_CTYPES = {
+    np.float32: ctypes.c_float,
+    np.int32: ctypes.c_int,
+    np.uint8: ctypes.c_ubyte,
+}
 
 
 def _gradient_flat_shape(mob):
@@ -950,6 +958,409 @@ class PaintMixin:
                 coords_fill, coords_stroke, alphas_ct)
         except Exception:
             pass
+
+    @_memo_per_sync
+    def _batch_face_ok(self, mob):
+        """True when the face run reproduces `_send_vmobject` exactly.
+
+        A ``Surface`` is thousands of 16-point cells, and each used to pay the
+        generic sender's compatibility ``getattr``s, its own numpy projection,
+        the stroke walk and the mitre repair for geometry that is a straight
+        four-corner quad with one fill row and one stroke row.  The run sender
+        replays exactly the ``AddBezierPath`` + ``AddLineStrip`` pair the
+        generic path emits, so this predicate only has to prove that every
+        branch of that path (flat/gradient fill, progress cut, silhouette,
+        write stroke, background stroke, grow/baseline transforms) is the one
+        the run reproduces.  Anything else declines and takes the old path.
+        """
+        d = mob.__dict__
+        # Cheap structural discriminator first: a shaded 16-point cell is the
+        # only shape this sender speaks.
+        if not d.get('shade_in_3d', False):
+            return False
+        pts = d.get('points')
+        if not isinstance(pts, np.ndarray) or pts.shape != (16, 3):
+            return False
+        if d.get('submobjects'):
+            return False
+        if ('_transforming' in d or '_rotation_about_point' in d
+                or '_vulkan_progress_upper' in d or '_write_active' in d):
+            return False
+        if float(d.get('_vulkan_progress', 1.0)) < 1.0:
+            return False
+        if d.get('_grow_scale', 1.0) != 1.0 or d.get('_grow_point') is not None:
+            return False
+        if float(d.get('_baseline_dy', 0.0) or 0.0) != 0.0:
+            return False
+        if get_anim_rotation(mob) != 0.0:
+            return False
+        if d.get('background_image') is not None:
+            return False
+        if d.get('background_stroke_width', 0):
+            return False
+        frgbas = d.get('fill_rgbas')
+        srgbas = d.get('stroke_rgbas')
+        if frgbas is None or len(frgbas) != 1:
+            return False
+        if srgbas is None or len(srgbas) != 1:
+            return False
+        if not isinstance(d.get('stroke_width'), (int, float)):
+            return False
+        # A zero stroke colour makes the generic path fall back to the lit fill
+        # colour; the run sender always uses the stroke rgba.
+        s0 = srgbas[0]
+        if not (s0[0] or s0[1] or s0[2]):
+            return False
+        if not isinstance(mob, VMobject):
+            return False
+        if isinstance(mob, (Circle, Line, Square, Rectangle, Ellipse, Dot,
+                            Arc, Polygon, Polygram, Arrow, DashedLine, Point,
+                            MathTexPart)):
+            return False
+        # The fill branch below is the `shaded_fill_gradient` one; without a 3D
+        # viewport and its light the generic path paints a flat colour instead.
+        vp = get_viewport()
+        if (vp is None or vp.rotation is None or vp.light_source is None
+                or not hasattr(vp, 'project_points')):
+            return False
+        # A derived fixed-orientation viewport belongs to a different send.
+        if getattr(vp, 'active_func', None) is not None:
+            return False
+        table = getattr(vp, 'fixed_orientation', None)
+        if table and id(mob) in table:
+            return False
+        # The fill is the same AddBezierPath either way, and the stroke walk's
+        # flatness test is done in screen space at flush time (`_prepare_face_run`),
+        # so a control point that drifts off its chord in world units is not a
+        # reason to decline here.
+        return True
+
+    def _face_depth_key_map(self, subs, viewport):
+        """Vectorised `depth_key` for a container of shaded 16-point cells.
+
+        Returns ``{id(mob): key}`` or None when the children are not the shape
+        `depth_key`'s leaf branch handles, so the scalar path stays the
+        fallback.  The bbox centre is `path_extent`'s anchor slice
+        (``points[0::4]`` plus ``points[3::4]``) and the projection is the very
+        same left-to-right dot, so the keys are bit-identical.
+        """
+        rot = getattr(viewport, 'rotation', None)
+        if rot is None:
+            return None
+        # Cheap shape pass first: a Text root under a 3D camera has thousands
+        # of glyph children, and stacking them only to reject the container is
+        # pure cost.
+        for s in subs:
+            d = s.__dict__
+            if not d.get('shade_in_3d', False):
+                return None
+            pts = d.get('points')
+            if not isinstance(pts, np.ndarray) or pts.shape != (16, 3):
+                return None
+            group = d.get('z_index_group')
+            if group is not None and group is not s:
+                return None
+            if d.get('n_points_per_cubic_curve', 4) != 4:
+                # `path_extent` slices `points[0::k]` / `points[k-1::k]`.
+                return None
+        try:
+            pts = np.stack([s.__dict__['points'] for s in subs])
+        except Exception:
+            return None
+        anchors = pts[:, (0, 4, 8, 12, 3, 7, 11, 15), :]
+        lo = anchors.min(axis=1)
+        hi = anchors.max(axis=1)
+        centre = (lo + hi) / 2.0
+        r = np.asarray(rot, dtype=float)
+        keys = (r[2, 0] * centre[:, 0] + r[2, 1] * centre[:, 1]
+                + r[2, 2] * centre[:, 2])
+        return {id(s): float(k) for s, k in zip(subs, keys)}
+
+    def _face_run_append(self, mob, a):
+        """Park one face for the next `_face_run_flush` (paint order kept)."""
+        run = self.__dict__.get('_face_run')
+        if run is None:
+            run = self._face_run = []
+        depth = float(self.__dict__.get('_paint_depth_value', 0.5))
+        run.append((mob, float(a), depth))
+
+    def _face_run_drop(self):
+        """Throw away a run left over by an aborted sync."""
+        self.__dict__.pop('_face_run', None)
+
+    def _face_run_flush(self):
+        """Emit the pending face run in one native call, or per face.
+
+        Flushed before any other paint (and at the end of a sync) so the
+        command list keeps the exact order the per-face senders produced --
+        which is also what keeps the native bezier/strip caps selecting the
+        same shapes as before.
+        """
+        run = self.__dict__.pop('_face_run', None)
+        if not run:
+            return
+        add = getattr(self, '_add_face_run', None)
+        if add is None or self.dll is not getattr(self, '_native_dll', None):
+            # Older library (or a recorder/replay DLL): keep the old calls.
+            self._send_face_run_fallback(run)
+            return
+        try:
+            payload = self._prepare_face_run(run)
+        except Exception:
+            payload = None
+        if payload is None:
+            self._send_face_run_fallback(run)
+            return
+        args, keep = payload
+        add(*args)
+        # `keep` holds the packed arrays alive across the crossing; the native
+        # calls copy everything out, so it can go as soon as this returns.
+        del keep
+
+    def _send_face_run_fallback(self, run):
+        """One face at a time, keeping each unit's published paint depth.
+
+        The run units carried their depth for `AddFaceRun`, but the per-face
+        sender reads the native `g_paint_z` that the queue would have set --
+        so publish it here before each face (a mesh behind the Surface would
+        otherwise be depth-tested against the previous frame's last unit).
+        """
+        setter = getattr(self.dll, "SetPaintDepth", None)
+        for mob, a, depth in run:
+            if setter is not None:
+                setter.argtypes = [ctypes.c_float]
+                setter.restype = None
+                setter(float(depth))
+            self._send_vmobject(mob, a, self.win_w, self.win_h, None, 0.0)
+
+    def _face_stroke_walk(self, row, half_w):
+        """The `_send_vmobject` stroke walk for one 16-point face.
+
+        Every cubic is sampled with its own length-aware count (a flat edge is
+        its two endpoints), consecutive duplicates below 1e-3 collapse, and
+        the mitre-room repair runs on the finished contour.  None means the
+        walk split the contour (the batched sender cannot express that).
+        """
+        from real_time_manim.render.text.vmobject import _mitre_room_filter
+        run_pts = []
+        prev = None
+        for si in range(4):
+            idx = si * 4
+            p0x, p0y = row[idx, 0], row[idx, 1]
+            p1x, p1y = row[idx + 1, 0], row[idx + 1, 1]
+            p2x, p2y = row[idx + 2, 0], row[idx + 2, 1]
+            p3x, p3y = row[idx + 3, 0], row[idx + 3, 1]
+            if (prev is not None
+                    and (p0x - prev[0]) ** 2 + (p0y - prev[1]) ** 2 > 40.0):
+                return None                          # a split contour
+            cpoly = (math.hypot(p1x - p0x, p1y - p0y)
+                     + math.hypot(p2x - p1x, p2y - p1y)
+                     + math.hypot(p3x - p2x, p3y - p2y))
+            chord = math.hypot(p3x - p0x, p3y - p0y)
+            if cpoly - chord <= 0.5:
+                seg_samples = 1
+            else:
+                est = (cpoly + chord) * 0.5
+                seg_samples = int(max(8.0, min(256.0,
+                                               math.ceil(est / 3.0))))
+            for s in range(seg_samples + 1):
+                t = s / seg_samples
+                u = 1.0 - t
+                bx = (u * u * u * p0x + 3 * u * u * t * p1x
+                      + 3 * u * t * t * p2x + t * t * t * p3x)
+                by = (u * u * u * p0y + 3 * u * u * t * p1y
+                      + 3 * u * t * t * p2y + t * t * t * p3y)
+                if (run_pts and abs(bx - run_pts[-1][0]) < 1e-3
+                        and abs(by - run_pts[-1][1]) < 1e-3):
+                    continue
+                run_pts.append((bx, by))
+            prev = (p3x, p3y)
+        return _mitre_room_filter(run_pts, half_w)
+
+    def _prepare_face_run(self, run):
+        """Pack one batch of quad faces; None means "send them one by one".
+
+        Mirrors `_send_vmobject`'s gradient branch for this exact shape: one
+        numpy projection of every control point, one vectorised shading pass,
+        then the per-face stroke walk and mitre repair (which is what the
+        scalar code did, so a merged run still lays down the same polylines).
+        """
+        from real_time_manim.render.shapes.stroke import StrokeMixin
+        w, h = self.win_w, self.win_h
+        vp = get_viewport()
+        n = len(run)
+        mobs = [entry[0] for entry in run]
+        anim = np.array([entry[1] for entry in run], dtype=np.float64)
+        depths = np.array([entry[2] for entry in run], dtype=np.float32)
+        pts = np.stack([m.__dict__['points'] for m in mobs])
+        if pts.dtype != np.float64:
+            pts = pts.astype(np.float64)
+
+        flat = pts.reshape(-1, 3)
+        sx, sy = vp.project_points(flat[:, 0], flat[:, 1], flat[:, 2], w, h)
+        paths = np.empty((n, 16, 3), dtype=np.float32)
+        paths[:, :, 0] = sx.reshape(n, 16)
+        paths[:, :, 1] = sy.reshape(n, 16)
+        paths[:, :, 2] = 0.0
+
+        frgbas = np.stack([np.asarray(m.__dict__['fill_rgbas'], dtype=float)
+                           for m in mobs])
+        srgbas = np.stack([np.asarray(m.__dict__['stroke_rgbas'], dtype=float)
+                           for m in mobs])
+        first, last = shade_face_corners(pts, frgbas, vp.light_source)
+        fill_rgb = (np.clip(first, 0.0, 1.0) * 255.0).astype(np.int32)
+        fill_rgb2 = (np.clip(last, 0.0, 1.0) * 255.0).astype(np.int32)
+
+        # The gradient axis is `manim_to_screen(points[0])` .. `(points[end])`
+        # in the scalar path; the vectorised projector does the same arithmetic
+        # in one pass (a per-face scalar loop cost ~26 ms on 9,800 cells).
+        p0 = pts[:, 0, :]
+        pe = pts[:, ((pts.shape[1] - 1) // 6) * 3, :]
+        gx1, gy1 = vp.project_points(p0[:, 0], p0[:, 1], p0[:, 2], w, h)
+        gx2, gy2 = vp.project_points(pe[:, 0], pe[:, 1], pe[:, 2], w, h)
+        grad = np.empty((n, 4), dtype=np.float32)
+        grad[:, 0] = gx1
+        grad[:, 1] = gy1
+        grad[:, 2] = gx2
+        grad[:, 3] = gy2
+
+        fa = frgbas[:, 0, 3]
+        fill_alpha = np.minimum(1.0, fa)
+        vis_fill = np.minimum(1.0, fa * anim)
+        show_fill = np.ascontiguousarray((vis_fill > 0.01).astype(np.uint8))
+
+        so = srgbas[:, 0, 3]
+        stroke_alpha = np.minimum(1.0, so)
+        vis_stroke = np.minimum(1.0, so * anim)
+        px = (np.asarray([m.__dict__['stroke_width'] for m in mobs],
+                         dtype=np.float64) * 0.01
+              * (h / StrokeMixin._unit_frame_height()))
+        has_stroke = (vis_stroke > 0.01) & (px > 0.0)
+        # The `shade_in_3d` branch of `_send_vmobject`: the outline is a
+        # sub-pixel band, so the integer native width drops to 0 and the
+        # remaining fraction rides the per-vertex alpha.
+        stroke_w = np.zeros(n)
+        stroke_width_alpha = np.ones(n)
+        pos = px > 0.0
+        if pos.any():
+            stroke_w[pos] = np.maximum(
+                0.0, np.ceil(px[pos] - 1e-6) - 1.0)
+            stroke_width_alpha[pos] = np.minimum(
+                1.0, px[pos] / (stroke_w[pos] + 1.0))
+        vertex_alpha = np.minimum(1.0, stroke_alpha * anim * stroke_width_alpha)
+        stroke_rgb = np.rint(srgbas[:, 0, :3] * 255.0).astype(np.int32)
+        stroke_width = np.floor(stroke_w).astype(np.int32)
+
+        # One stroke polyline per face, exactly the cubic walk of
+        # `_send_vmobject`.  The overwhelming majority of cells are flat on
+        # screen (every cubic within 0.5 px of its chord), so their run is just
+        # the five cubic anchors; only the curved/ambiguous ones take the
+        # scalar sampling walk.  Both go through the same mitre-room repair --
+        # vectorised first for the anchor runs, and the scalar filter for the
+        # few corners that sit within the 1e-6 band around its cut-offs.
+        p = paths.astype(np.float64)
+        anchors = p[:, (0, 3, 7, 11, 15), :2]
+        segs = p.reshape(n, 4, 4, 3)[:, :, :, :2]
+        a0, a1 = segs[:, :, 0], segs[:, :, 1]
+        a2, a3 = segs[:, :, 2], segs[:, :, 3]
+        cpoly = (np.linalg.norm(a1 - a0, axis=2)
+                 + np.linalg.norm(a2 - a1, axis=2)
+                 + np.linalg.norm(a3 - a2, axis=2))
+        chord = np.linalg.norm(a3 - a0, axis=2)
+        flat_metric = cpoly - chord
+        # 0.5 is the walk's cutoff; keep a band around it on the exact scalar
+        # path so a rounding difference cannot pick a different sample count.
+        curved = np.any(flat_metric >= 0.55, axis=1)
+        ambiguous = np.any((flat_metric > 0.45) & (flat_metric < 0.55), axis=1)
+        dups = np.any((np.abs(np.diff(anchors, axis=1)) < 1e-3).all(axis=2),
+                      axis=1)
+        closed = ((np.abs(anchors[:, 0, 0] - anchors[:, 4, 0]) < 1e-3)
+                  & (np.abs(anchors[:, 0, 1] - anchors[:, 4, 1]) < 1e-3))
+        gap = np.any(((a0[:, 1:] - a3[:, :-1]) ** 2).sum(axis=2) > 39.0,
+                     axis=1)
+        simple = ~(curved | ambiguous | dups | ~closed | gap)
+        simple_idx = np.flatnonzero(simple)
+
+        runs_other = {}
+        if simple_idx.size:
+            q = anchors[simple_idx][:, :4]
+            hw = np.floor(stroke_w[simple_idx]) * 0.5 + 0.5
+            ip = np.roll(q, 1, axis=1)
+            iN = np.roll(q, -1, axis=1)
+            ax = q[:, :, 0] - ip[:, :, 0]
+            ay = q[:, :, 1] - ip[:, :, 1]
+            bx = iN[:, :, 0] - q[:, :, 0]
+            by = iN[:, :, 1] - q[:, :, 1]
+            la = np.hypot(ax, ay)
+            lb = np.hypot(bx, by)
+            # A corner near the scalar filter's degeneracy/cut-off boundaries
+            # is handed to it instead of guessed (np.hypot rounds differently).
+            near_deg = np.any((la < 1e-8) | (lb < 1e-8), axis=1)
+            valid = (la >= 1e-8) & (lb >= 1e-8)
+            c = np.zeros_like(la)
+            np.divide(ax * bx + ay * by, la * lb, out=c, where=valid)
+            near_cut = (np.any(valid & (np.abs(c + 0.875) < 1e-6), axis=1)
+                        | near_deg)
+            room = np.zeros_like(c)
+            big = valid & (c >= -0.875)
+            fac = np.sqrt(np.maximum(
+                0.0, (1.0 - c) / np.where(big, 1.0 + c, 1.0)))
+            room = np.where(big, hw[:, None] * fac, 0.0)
+            need = room + np.roll(room, -1, axis=1)
+            run_len = np.hypot(iN[:, :, 0] - q[:, :, 0],
+                               iN[:, :, 1] - q[:, :, 1])
+            # The scalar filter keeps every vertex when each corner has its
+            # axial room; the 1e-6 margin routes borderline corners through it.
+            bad = (np.any((need > 0.0) & (run_len < need + 1e-6), axis=1)
+                   | near_cut)
+            for i in simple_idx[bad]:
+                runs_other[int(i)] = self._face_stroke_walk(
+                    p[i], int(stroke_w[i]) * 0.5 + 0.5)
+
+        for i in np.flatnonzero(~simple):
+            out = self._face_stroke_walk(
+                p[i], int(stroke_w[i]) * 0.5 + 0.5)
+            if out is None:
+                return None
+            runs_other[int(i)] = out
+        for out in runs_other.values():
+            if len(out) > 1024:
+                return None
+
+        max_pts = 5 if simple_idx.size else 0
+        for out in runs_other.values():
+            max_pts = max(max_pts, len(out))
+        stroke_xy = np.zeros((n, max(2, max_pts), 2), dtype=np.float32)
+        stroke_n = np.zeros(n, dtype=np.int32)
+        if simple_idx.size:
+            stroke_xy[simple_idx, :5, :] = anchors[simple_idx]
+            stroke_n[simple_idx] = 5
+        for i, out in runs_other.items():
+            stroke_n[i] = len(out)
+            for k, (qx, qy) in enumerate(out):
+                stroke_xy[i, k, 0] = qx
+                stroke_xy[i, k, 1] = qy
+        stroke_n[~has_stroke] = 0
+        stroke_stride = stroke_xy.shape[1]
+
+        arrays = [
+            paths, depths, stroke_xy, stroke_n, vertex_alpha, stroke_rgb,
+            stroke_width, fill_rgb, fill_rgb2, grad, fill_alpha,
+            show_fill, anim,
+        ]
+        dtypes = [np.float32, np.float32, np.float32, np.int32, np.float32,
+                  np.int32, np.int32, np.int32, np.int32, np.float32,
+                  np.float32, np.uint8, np.float32]
+        keep = []
+        args = [n]
+        for arr, dtype in zip(arrays, dtypes):
+            arr = np.ascontiguousarray(arr, dtype=dtype)
+            keep.append(arr)
+            args.append(arr.ctypes.data_as(
+                ctypes.POINTER(_CTYPES[dtype])))
+        # count, paths, depths, stroke_xy, stroke_stride, stroke_n, ...
+        args.insert(4, int(stroke_stride))
+        return args, keep
 
     @_memo_per_sync
     def _batch_dash_ok(self, mob):
@@ -1887,10 +2298,12 @@ class PaintMixin:
         While a queue is open every leaf is re-sorted against every other leaf
         of the frame anyway, so sorting the siblings here would only repeat
         that work -- and the collection index (what the queue tie-breaks on)
-        must stay the original one either way.
+        must stay the original one either way.  A live ``enumerate`` is enough
+        (every caller only iterates), and on a 9,800-cell Surface it saves
+        9,800 two-tuples per frame.
         """
         if getattr(self, "_paint_queue", None) is not None:
-            return list(enumerate(items))
+            return enumerate(items)
         return depth_order(items)
 
     def _send_arrow_children(self, mob, a, rot, parent_offset, is_text,
@@ -2337,6 +2750,12 @@ class PaintMixin:
         rule is the identity) and a mobject the camera registered.
         """
         mob = args[0] if args else None
+        run = self.__dict__.get('_face_run')
+        if run and (mob is None or not self._batch_face_ok(mob)):
+            # The run's packed points belong to the frame viewport; a different
+            # mobject (or a fixed-orientation swap below) must not paint in
+            # front of it.
+            self._face_run_flush()
         if mob is None:
             return self._send_impl(*args, **kwargs)
         vp = get_viewport()
@@ -2523,6 +2942,16 @@ class PaintMixin:
 
         is_text = isinstance(mob, Text) or getattr(mob, '_is_text', False) or parent_is_text
 
+        # A Surface's shaded cells (a plain 16-point quad each): park the face
+        # and let the next flush pack the whole run in one native crossing.
+        # Only when painting directly (`collect is None`): a collection pass
+        # has to enqueue each cell at its own depth, like every other leaf.
+        if (collect is None and not is_text and not mob.submobjects
+                and parent_offset is None and rot == 0.0
+                and self._batch_face_ok(mob)):
+            self._face_run_append(mob, a)
+            return
+
         # Common 2D leaves: skip the long subclass chain and style probes
         # below.  Only when the frame is painting directly (no depth/z queue)
         # and nothing routes the mobject through a special branch.
@@ -2665,6 +3094,19 @@ class PaintMixin:
                             # Collection pass: this cell has to reach the
                             # queue like every other leaf, or a mobject being
                             # rotated in 3D would paint ahead of its depth.
+                            _q = self._paint_queue
+                            if (offset is None and not is_text
+                                    and self._batch_face_ok(sub)):
+                                # A shaded cell goes straight into the face
+                                # run at flush time: its own `_send` walk can
+                                # only land in `_send_vmobject`, which the run
+                                # reproduces (see `_batch_face_ok`).
+                                _fa = effective_alpha * get_anim_opacity(sub)
+                                if _fa > 0.0:
+                                    _q.add(depth_key(sub, _q.viewport),
+                                           None, sub, batch=('face', _fa))
+                                    release_grow(_q, sub, need_gs, need_gp)
+                                    continue
                             self._send(sub, 0.0, parent_alpha=effective_alpha,
                                        parent_offset=offset,
                                        parent_transforming=getattr(mob, '_transforming', False) or parent_transforming,
@@ -2718,6 +3160,12 @@ class PaintMixin:
                 else:
                     self._send_vmobject(mob, effective_alpha, w, h, own_offset,
                                         rot, is_text=is_text)
+            # One vectorised depth pass for a container of shaded cells: the
+            # per-face bbox-centre projection (`depth_key`) cost ~57 ms/frame
+            # on a 9,800-cell Surface.
+            _face_keys = None
+            if collect is not None and len(subs) >= 8:
+                _face_keys = self._face_depth_key_map(subs, collect.viewport)
             for i, sub in self._paint_order(subs):
                 sub_offset = offset
                 if about is not None and rot != 0.0:
@@ -2753,6 +3201,26 @@ class PaintMixin:
                 # so animations like Indicate that set these on the VGroup correctly
                 # scale individual characters/text pieces.
                 need_gs, need_gp = lend_grow(mob, sub)
+                # A shaded 16-point cell (a Surface's face) goes straight into
+                # the frame's face run at flush time: its own `_send` walk can
+                # only land in `_send_vmobject`, whose output the run
+                # reproduces bit for bit (see `_batch_face_ok`).  The depth key
+                # and family slot are the same ones `_send` would queue.
+                _skip_ids = getattr(self, '_skip_family_ids', None)
+                if (collect is not None and effective_sub_offset is None
+                        and sub_rot == 0.0 and not sub_is_text
+                        and self._batch_face_ok(sub)
+                        and not (_skip_ids and id(sub) in _skip_ids)):
+                    _face_alpha = effective_alpha * get_anim_opacity(sub)
+                    if _face_alpha > 0.0:
+                        if _face_keys is not None and id(sub) in _face_keys:
+                            _key = _face_keys[id(sub)]
+                        else:
+                            _key = depth_key(sub, collect.viewport)
+                        collect.add(_key, None, sub,
+                                    batch=('face', _face_alpha))
+                        release_grow(collect, sub, need_gs, need_gp)
+                        continue
                 _b = None
                 if (collect is not None and effective_sub_offset is None
                         and sub_rot == 0.0 and not sub_is_text

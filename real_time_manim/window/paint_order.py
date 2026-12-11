@@ -139,6 +139,16 @@ class _PaintQueue:
             n_units = len(units)
             while i < n_units:
                 batch = units[i][5]
+                if (batch is not None and self.owner is not None
+                        and isinstance(batch, tuple) and batch[0] == 'face'):
+                    # A shaded Surface cell: publish its depth, then park it in
+                    # the frame's face run (one native crossing at the end).
+                    setter = getattr(self.owner, "_set_face_depth", None)
+                    if self.depth and setter is not None:
+                        setter(units[i][0])
+                    self.owner._face_run_append(units[i][6], batch[1])
+                    i += 1
+                    continue
                 if batch is not None and self.owner is not None:
                     j = i + 1
                     while j < n_units and units[j][5] == batch:

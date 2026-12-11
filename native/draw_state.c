@@ -307,6 +307,72 @@ RTM_EXPORT int AddCircleRun(
     return count;
 }
 
+/* A Surface is thousands of 16-point cells and each used to cost one Python
+   walk through `_send_vmobject` (colour resolution, per-face projection,
+   stroke decode, mitre repair) before two ctypes calls.  The per-face work is
+   identical in shape, so the Python sender now prepares the whole run with
+   numpy and this loop replays it: one AddBezierPath and one AddLineStrip per
+   face, in submission order, so the caps (MAX_BEZIER_PATHS, MAX_LINE_STRIPS)
+   and every earlier/later shape keep exactly the layering the per-face calls
+   produced.  The fill must stay on AddBezierPath: its scanline rasteriser and
+   two-stop gradient are what the pixels were measured against (an AddPolygon
+   fan is a different rasteriser and a flat colour).
+
+   `paths` is count*16 screen points, stride 3; `stroke_xy` is
+   count*stroke_stride points, stride 2, of which `stroke_n` are used.  Every
+   outline vertex of a face carries the same alpha, which is what the per-face
+   ctypes alphas array held.  `depths` is the per-unit paint depth the queue
+   would have published. */
+RTM_EXPORT void AddFaceRun(
+    int count, const float *paths,
+    const float *depths,
+    const float *stroke_xy, int stroke_stride, const int *stroke_n,
+    const float *stroke_alpha, const int *stroke_rgb,
+    const int *stroke_width,
+    const int *fill_rgb, const int *fill_rgb2,
+    const float *grad, const float *fill_alpha,
+    const unsigned char *show_fill, const float *alpha)
+{
+    if (count <= 0 || paths == NULL) return;
+    if (stroke_stride <= 0) stroke_stride = 5;
+    for (int i = 0; i < count; i++) {
+        /* Each cell carries the paint depth its queue unit would have set
+           before painting, so a mesh behind it depth-tests exactly as the
+           per-face calls did. */
+        if (depths) g_paint_z = depths[i];
+        int sr = stroke_rgb ? stroke_rgb[i * 3] : 255;
+        int sg = stroke_rgb ? stroke_rgb[i * 3 + 1] : 255;
+        int sb = stroke_rgb ? stroke_rgb[i * 3 + 2] : 255;
+        int fr = fill_rgb ? fill_rgb[i * 3] : 255;
+        int fg = fill_rgb ? fill_rgb[i * 3 + 1] : 255;
+        int fb = fill_rgb ? fill_rgb[i * 3 + 2] : 255;
+        int fr2 = fill_rgb2 ? fill_rgb2[i * 3] : fr;
+        int fg2 = fill_rgb2 ? fill_rgb2[i * 3 + 1] : fg;
+        int fb2 = fill_rgb2 ? fill_rgb2[i * 3 + 2] : fb;
+        const float *g = grad ? grad + (size_t)i * 4 : NULL;
+        AddBezierPath(paths + (size_t)i * 16 * 3, 16,
+                      sr, sg, sb, 0.0f,
+                      fr, fg, fb,
+                      fill_alpha ? fill_alpha[i] : 1.0f,
+                      1.0f, 0, show_fill ? (int)show_fill[i] : 1,
+                      alpha ? alpha[i] : 1.0f,
+                      fr2, fg2, fb2,
+                      g ? g[0] : 0.0f, g ? g[1] : 0.0f,
+                      g ? g[2] : 0.0f, g ? g[3] : 0.0f);
+        int ns = stroke_n ? stroke_n[i] : 5;
+        if (ns < 2 || stroke_xy == NULL) continue;
+        if (ns > 1024) ns = 1024;
+        float per_vertex[1024];
+        float sa = stroke_alpha ? stroke_alpha[i] : 1.0f;
+        for (int k = 0; k < ns; k++) per_vertex[k] = sa;
+        AddLineStripImpl(
+            stroke_xy + (size_t)i * (size_t)stroke_stride * 2,
+            per_vertex, ns,
+            stroke_width ? (float)stroke_width[i] : 0.0f,
+            0, sr, sg, sb, 1.0f);
+    }
+}
+
 RTM_EXPORT void AddLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float alpha) {
     if (g_line_count < MAX_SHAPES && g_draw_cmd_count < MAX_DRAW_CMDS) {
         g_lines[g_line_count] = (LineObj){ x1, y1, x2, y2, width, r, g, b, alpha };

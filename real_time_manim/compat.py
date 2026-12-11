@@ -234,7 +234,9 @@ def _shim_transform_align_nested_families() -> bool:
 
     def _interpolate(self, starting_mobject, target_mobject, alpha, *args, **kwargs):
         try:
-            if starting_mobject.get_num_points() != target_mobject.get_num_points():
+            # `len(points)` is `get_num_points()`; the two method calls were
+            # ~78k per frame on a 9,800-cell Surface's interpolation pass.
+            if len(starting_mobject.points) != len(target_mobject.points):
                 target_mobject.align_points(starting_mobject)
         except Exception:
             pass                                  # never break a render over this

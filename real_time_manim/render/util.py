@@ -447,6 +447,28 @@ def _shade_batch(rgb, points, normals, light_source):
     return rgb + light[:, None]
 
 
+def shade_face_corners(face_points, face_rgbas, light_source):
+    """The two lit corner colours of a stack of ``shade_in_3d`` faces.
+
+    ``face_points`` is ``(n, m, 3)`` and ``face_rgbas`` ``(n, k, 4)``.  This is
+    the same pair ``precompute_face_shading`` writes for each face and
+    ``_lit_corner_colors`` would compute, done in two array passes over the
+    whole run: the Surface face-run sender resolves every stop at once instead
+    of once per face (the per-face `shaded_fill_rgb` + gradient calls were a
+    measurable slice of a 9,800-cell frame).
+    The arithmetic is ``_shade_batch`` feeding exactly the same corner indices,
+    so the values are bit-identical to the scalar/cache path.
+    """
+    n = face_points.shape[1]
+    end = ((n - 1) // 6) * 3
+    row = min(1, face_rgbas.shape[1] - 1)
+    first = _shade_batch(face_rgbas[:, 0, :3], face_points[:, 0, :],
+                         _corner_normal_batch(face_points, 0), light_source)
+    last = _shade_batch(face_rgbas[:, row, :3], face_points[:, end, :],
+                        _corner_normal_batch(face_points, end), light_source)
+    return first, last
+
+
 def precompute_face_shading(root, gen):
     """Vectorise a root's ``shade_in_3d`` faces for one frame.
 
@@ -486,12 +508,7 @@ def precompute_face_shading(root, gen):
     if any(len(r) != k for r in rgbas):
         return 0
     cols = np.stack(rgbas)
-    n = pts.shape[1]
-    end = ((n - 1) // 6) * 3
-    first = _shade_batch(cols[:, 0, :3], pts[:, 0, :],
-                         _corner_normal_batch(pts, 0), light)
-    last = _shade_batch(cols[:, min(1, k - 1), :3], pts[:, end, :],
-                        _corner_normal_batch(pts, end), light)
+    first, last = shade_face_corners(pts, cols, light)
     for i, mob in enumerate(faces):
         mob.__dict__["_rtm_shade_pair"] = (gen, first[i], last[i])
     return len(faces)

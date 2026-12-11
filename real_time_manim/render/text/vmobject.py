@@ -136,6 +136,12 @@ def _mitre_room_filter_small(pts, half_w):
     numpy setup below costs more than the scan itself.  Used by
     :func:`_mitre_room_filter` below the ``_MITRE_SMALL`` cutoff; the result is
     exactly the same as the vectorised version.
+
+    The scan is incremental: the repair drops one vertex per turn, and after a
+    removal only the corners around it (and, on a closed ring, the two next to
+    the seam) can change, so it resumes there instead of from index 0.  A
+    Surface's sampled strokes hit this hundreds of times per frame (46 ms/frame
+    at 9,800 cells); the rescan made it quadratic in the contour length.
     """
     if len(pts) < 3:
         return pts
@@ -148,10 +154,7 @@ def _mitre_room_filter_small(pts, half_w):
     if m < 3:
         return pts + ([pts[0]] if closed else [])
 
-    def run_len(i, j):
-        return math.hypot(pts[j][0] - pts[i][0], pts[j][1] - pts[i][1])
-
-    def room(i):
+    def room_at(i):
         if not closed and (i == 0 or i == m - 1):
             return 0.0
         ip = (i - 1) % m
@@ -169,23 +172,46 @@ def _mitre_room_filter_small(pts, half_w):
             return 0.0
         return half_w * math.sqrt(max(0.0, (1.0 - c) / (1.0 + c)))
 
+    rooms = [room_at(i) for i in range(m)]
     turns = 0
+    start = 0
     while turns < 64 and m > 3:
         turns += 1
         did = False
-        for i in range(m if closed else m - 1):
+        last = m if closed else m - 1
+        i = start
+        while i < last:
             j = (i + 1) % m
-            need = room(i) + room(j)
-            if need <= 0.0 or run_len(i, j) >= need:
+            need = rooms[i] + rooms[j]
+            if need <= 0.0:
+                i += 1
+                continue
+            dx = pts[j][0] - pts[i][0]
+            dy = pts[j][1] - pts[i][1]
+            if math.hypot(dx, dy) >= need:
+                i += 1
                 continue
             if not (closed or i > 0):
                 drop = j
             elif not (closed or j < m - 1):
                 drop = i
             else:
-                drop = j if room(j) < room(i) else i
+                drop = j if rooms[j] < rooms[i] else i
             pts.pop(drop)
+            rooms.pop(drop)
             m -= 1
+            if m >= 3:
+                for k in (drop - 1, drop, drop + 1):
+                    if closed:
+                        rooms[k % m] = room_at(k % m)
+                    elif 0 <= k < m:
+                        rooms[k] = room_at(k)
+            # Corners before the pop are still fine; only the repaired ring
+            # seam forces a restart from the top.
+            if closed and (drop <= 1 or drop >= m - 1):
+                start = 0
+            else:
+                start = max(0, drop - 2)
             did = True
             break
         if not did:
@@ -613,6 +639,12 @@ class VMobjectMixin:
         return chords
 
     def _send_vmobject(self, mob, a, w, h, parent_offset=None, rot=0.0, is_text=False, exact_width=False):
+        # A pending Surface face run must go out before this (different)
+        # mobject, or it would paint on top of it.  The run sender itself never
+        # calls back in here, so this cannot recurse into the flush.
+        run = getattr(self, '_face_run_flush', None)
+        if run is not None and self.__dict__.get('_face_run'):
+            run()
         try:
             # `points` directly: `get_points` is synthesised by Mobject's
             # compatibility __getattr__ (with a deprecation warning) and this
