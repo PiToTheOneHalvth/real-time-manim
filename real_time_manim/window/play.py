@@ -940,6 +940,10 @@ class PlayMixin:
         self._diag_play_no = getattr(self, "_diag_play_no", 0) + 1
         self._diag_play_static = False
         self._diag_play_mesh = 0
+        # Where the play's wall time went (RTM_DIAGNOSTICS): render_at() is the
+        # evaluation + paint + tick, the capture block is readback + pipe.
+        _diag_render = 0.0
+        _diag_write = 0.0
         _diag_tex0 = getattr(self, "_diag_tex_uploads", 0)
         _diag_t0 = time.time()
 
@@ -999,6 +1003,13 @@ class PlayMixin:
         frozen_bytes = None            # pipe mode: the encoded frame bytes
         frozen_bmp = None              # BMP mode: the first complete file
         stop_elapsed = None
+        # One progress line every couple of seconds on a long record; a short
+        # clip finishes before the first tick, so nothing is printed for it.
+        _prog_last = time.perf_counter()
+        _prog_start = _prog_last
+        _prog_on = bool(self._fast_record
+                        and not getattr(self, '_fast_record_count_only', False)
+                        and getattr(self, '_fast_record_segment', None) is None)
         for k in range(n_frames):
             frame_start = time.time()
             # `idx` is only meaningful while fast-recording (a stand-in window
@@ -1072,6 +1083,7 @@ class PlayMixin:
             # draws its own window; the skipped frames still advance the
             # animation and updater state (only sync/tick are skipped).
             _draw = in_segment or not self._fast_record
+            _t_render0 = time.perf_counter()
             if not _draw:
                 try:
                     drew = tl.render_at(k * dt, draw=False)
@@ -1081,6 +1093,8 @@ class PlayMixin:
                 drew = tl.render_at(k * dt, readback=True)
             else:
                 drew = tl.render_at(k * dt)
+            _diag_render += time.perf_counter() - _t_render0
+            _t_after_render = time.perf_counter()
             if not drew:
                 # tick() answered False: the window is gone, so stop instead of
                 # capturing nothing.  Only a live native loader can mean that --
@@ -1126,6 +1140,14 @@ class PlayMixin:
                             with open(path, 'rb') as bmp_in:
                                 frozen_bmp = bmp_in.read()
                 self._fast_record_frame_idx += 1
+                _diag_write += time.perf_counter() - _t_after_render
+                if (_prog_on
+                        and time.perf_counter() - _prog_last >= 2.0):
+                    _prog_last = time.perf_counter()
+                    _done = self._fast_record_frame_idx
+                    print("[FastRecord] %d frames, %.1f fps"
+                          % (_done, _done / max(1e-6, _prog_last - _prog_start)),
+                          flush=True)
             else:
                 self._capture_frame()
                 elapsed = time.time() - frame_start
@@ -1156,9 +1178,11 @@ class PlayMixin:
         # The bake belongs to this play: the next play may move anything it
         # captured, so never let it leak into another play's frames.
         if os.environ.get("RTM_DIAGNOSTICS"):
-            print("[rtm] play %d: %df %.2fs | static=%s mesh=%dv "
-                  "tex_uploads=%d post=%s"
+            print("[rtm] play %d: %df %.2fs | render=%.1fms write=%.1fms "
+                  "static=%s mesh=%dv tex_uploads=%d post=%s"
                   % (self._diag_play_no, n_frames, time.time() - _diag_t0,
+                     _diag_render / max(1, n_frames) * 1000.0,
+                     _diag_write / max(1, n_frames) * 1000.0,
                      "on" if self._diag_play_static else "off",
                      self._diag_play_mesh,
                      getattr(self, "_diag_tex_uploads", 0) - _diag_tex0,
@@ -1358,6 +1382,15 @@ class PlayMixin:
             method="win._play_legacy")
 
         self._skip_mob_ids = set()
+        # Same per-frame bookkeeping as _run_timeline (RTM_DIAGNOSTICS and the
+        # progress line); this path draws through sync/tick directly.
+        _diag_write = 0.0
+        _t_after_render = time.perf_counter()
+        _prog_last = time.perf_counter()
+        _prog_start = _prog_last
+        _prog_on = bool(self._fast_record
+                        and not getattr(self, '_fast_record_count_only', False)
+                        and getattr(self, '_fast_record_segment', None) is None)
 
         screenshot_at = kwargs.get('screenshot_at', None)
 
@@ -1946,6 +1979,14 @@ class PlayMixin:
                             self.screenshot(bmp)
                 
                 self._fast_record_frame_idx += 1
+                _diag_write += time.perf_counter() - _t_after_render
+                if (_prog_on
+                        and time.perf_counter() - _prog_last >= 2.0):
+                    _prog_last = time.perf_counter()
+                    _done = self._fast_record_frame_idx
+                    print("[FastRecord] %d frames, %.1f fps"
+                          % (_done, _done / max(1e-6, _prog_last - _prog_start)),
+                          flush=True)
             else:
                 self.sync(self.scene)
                 self.request_readback()

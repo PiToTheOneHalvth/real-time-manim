@@ -234,6 +234,7 @@ _LAZY_EXPORTS = {
     "FrameServer": ("real_time_manim.frames", "FrameServer"),
     "FramePreview": ("real_time_manim.preview", "FramePreview"),
     "contact_sheet": ("real_time_manim.storyboard", "contact_sheet"),
+    "estimate_record": ("real_time_manim.estimate", "estimate_record"),
     "MeshBatch": ("real_time_manim.mesh", "MeshBatch"),
     "MeshGroup": ("real_time_manim.mesh", "MeshGroup"),
     "prepared": ("real_time_manim.prepare", "prepared"),
