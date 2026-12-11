@@ -118,3 +118,48 @@ def test_fast_forward_advances_scene_time_by_the_skipped_frames():
     assert abs(tl.scene.time - walked_time) < 1e-9, (
         "scene.time %r after a jump, %r after the walk"
         % (tl.scene.time, walked_time))
+
+
+def _waitscene_with_updater():
+    """``win.play(Wait(...))`` on a mobject that accumulates every frame."""
+    from manim import Wait
+
+    scene = Scene()
+    dot = Square(side_length=1.0)
+    dot.move_to([0.0, 0.0, 0.0])
+    dot.add_updater(lambda m, dt: m.rotate(0.7 * dt))
+    scene.add(dot)
+    tl = Timeline(_StubWindow(), scene)
+    tl.add(Wait(1.5), 0.0)
+    tl.finalize()
+    return scene, dot, tl
+
+
+def test_a_draw_false_replay_matches_the_drawn_walk():
+    """A segment worker's replay must leave the state a drawn walk leaves.
+
+    This is the exactness argument for ``jobs=N``: the worker evaluates the
+    frames before its window with ``render_at(draw=False)``.  Drawing must not
+    be part of the state, so switching to drawn frames mid-walk has to be
+    invisible -- for an *updater* scene, where the per-frame ``dt`` really does
+    accumulate, not just for a pure one.
+    """
+    _scene, dot, tl = _waitscene_with_updater()
+    drawn = []
+    for k in range(90):
+        tl.render_at(k * DT)
+        drawn.append(dot.points.copy())
+
+    _scene, dot, tl = _waitscene_with_updater()
+    replayed = []
+    for k in range(90):
+        if k < 30:
+            tl.render_at(k * DT, draw=False)
+        else:
+            tl.render_at(k * DT)
+            replayed.append(dot.points.copy())
+
+    assert replayed, "the test walk produced no frames"
+    for i, (a, b) in enumerate(zip(replayed, drawn[30:]), start=30):
+        assert np.array_equal(a, b), (
+            "frame %d differs after a draw=False replay" % i)
