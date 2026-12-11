@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "rtm-starter-pack",
+  "created": "2026-12-12T00:57:34",
+  "fps": 60,
+  "cases": [
+    {
+      "id": "square",
+      "scene": "cases.scenes:BasicSquare",
+      "enabled": true,
+      "checks": [
+        "renders",
+        "not_blank",
+        "deterministic",
+        "time_budget"
+      ],
+      "frames": [
+        30,
+        45
+      ],
+      "time_budget_ms": 60.0,
+      "baseline": {},
+      "notes": ""
+    },
+    {
+      "id": "grid",
+      "scene": "cases.scenes:ShapeGrid",
+      "enabled": true,
+      "checks": [
+        "renders",
+        "not_blank",
+        "deterministic",
+        "time_budget"
+      ],
+      "frames": [
+        30,
+        45
+      ],
+      "time_budget_ms": 60.0,
+      "baseline": {},
+      "notes": ""
+    },
+    {
+      "id": "caption",
+      "scene": "cases.scenes:CaptionScene",
+      "enabled": true,
+      "checks": [
+        "renders",
+        "not_blank",
+        "deterministic",
+        "time_budget"
+      ],
+      "frames": [
+        30,
+        45
+      ],
+      "time_budget_ms": 60.0,
+      "baseline": {},
+      "notes": ""
+    },
+    {
+      "id": "transform",
+      "scene": "cases.scenes:TransformScene",
+      "enabled": true,
+      "checks": [
+        "renders",
+        "not_blank",
+        "deterministic",
+        "time_budget"
+      ],
+      "frames": [
+        30,
+        45
+      ],
+      "time_budget_ms": 60.0,
+      "baseline": {},
+      "notes": ""
+    },
+    {
+      "id": "updater",
+      "scene": "cases.scenes:UpdaterScene",
+      "enabled": true,
+      "checks": [
+        "renders",
+        "not_blank",
+        "deterministic",
+        "time_budget"
+      ],
+      "frames": [
+        30,
+        45
+      ],
+      "time_budget_ms": 60.0,
+      "baseline": {},
+      "notes": ""
+    }
+  ]
+}
