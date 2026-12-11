@@ -586,6 +586,29 @@ class PaintMixin:
         fill_rgb = np.array([_fill_rgb_i(m) for m in mobs], dtype=np.int64)
         fo = np.array([alpha_max(m.fill_rgbas)
                        if len(m.fill_rgbas) else 0.0 for m in mobs])
+        run = getattr(self, "_add_circle_run", None)
+        if run is not None:
+            # One native call for the whole run: the fill discs, the ring
+            # vertices and the stroke-layer split (draw_state.c:AddCircleRun).
+            # The Python loop below stays as the fallback for a library
+            # without that entry.
+            _dptr = ctypes.POINTER(ctypes.c_double)
+            _iptr = ctypes.POINTER(ctypes.c_int)
+            _asf = np.ascontiguousarray
+            _stroke = np.empty((n, 3), dtype=np.int32)
+            _stroke[:, 0] = r
+            _stroke[:, 1] = g
+            _stroke[:, 2] = b
+            run(n,
+                _asf(sx, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(sy, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(sr, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(px, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(_stroke, dtype=np.int32).ctypes.data_as(_iptr),
+                _asf(alphas, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(fill_rgb, dtype=np.int32).ctypes.data_as(_iptr),
+                _asf(anim * fo, dtype=np.float64).ctypes.data_as(_dptr))
+            return
         dll = self.dll
         from real_time_manim.render.shapes.primitives import curve_segments
         batch_circles = getattr(self, "_add_circles", None)
@@ -1628,19 +1651,27 @@ class PaintMixin:
         if affine is None:
             return False
         n = len(roots)
-        kinds = []
-        mins = np.empty((n, 2), dtype=float)
-        maxs = np.empty((n, 2), dtype=float)
-        for i, mob in enumerate(roots):
-            if mob.submobjects:
-                return False
-            kind = self._leaf_kind(mob)
-            if kind < 0:
-                return False
-            kinds.append(kind)
-            pts = mob.points
-            mins[i] = pts[:, :2].min(axis=0)
-            maxs[i] = pts[:, :2].max(axis=0)
+        # Eligibility first, boxes second.  One root that cannot take the
+        # ordered path (a Text, a group, an unsupported leaf) rejects the whole
+        # frame, and then every box below is thrown away -- a dense scene that
+        # ends in a caption used to pay 2 boxes per circle for a batch it never
+        # took (~4 ms on an 800-circle frame).  The two membership tests are
+        # pure Python and far cheaper than the numpy they guard.
+        kinds = [self._leaf_kind(mob) for mob in roots]
+        if min(kinds) < 0 or any(mob.submobjects for mob in roots):
+            return False
+        # One stack + two reductions instead of 2 numpy calls per root: the
+        # per-root `pts[:, :2].min(axis=0)` was ~5 us of interpreter overhead
+        # for a 32x3 array.  Mixed kinds have different point counts, so the
+        # stack only applies when they agree.
+        counts = {len(mob.points) for mob in roots}
+        if len(counts) == 1:
+            boxes = np.stack([mob.points for mob in roots])[:, :, :2]
+            mins = boxes.min(axis=1)
+            maxs = boxes.max(axis=1)
+        else:
+            mins = np.array([mob.points[:, :2].min(axis=0) for mob in roots])
+            maxs = np.array([mob.points[:, :2].max(axis=0) for mob in roots])
         scale, ax, ay = affine
         x0 = ax + mins[:, 0] * scale
         x1 = ax + maxs[:, 0] * scale
