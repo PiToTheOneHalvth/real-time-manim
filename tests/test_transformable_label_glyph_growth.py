@@ -29,6 +29,8 @@ Pure Python: no window, no GPU, no images.
 """
 import inspect
 import os
+import shutil
+import pytest
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +41,13 @@ from manim import LinearTransformationScene, MathTex, YELLOW  # noqa: E402
 
 from real_time_manim.animations import Transform as RtmTransform  # noqa: E402
 from real_time_manim.record import scene_lifecycle  # noqa: E402
+
+# Every test here builds a Tex/MathTex (directly or through LabeledDot): the
+# TeX pipeline shells out to `latex`, so without a TeX install they would fail
+# rather than say what is wrong.  Skip with a reason instead (the same rule
+# `test_tex_part_grouping.py` already uses).
+pytestmark = pytest.mark.skipif(
+    shutil.which("latex") is None, reason="LaTeX is not installed")
 
 
 def _points(mob):

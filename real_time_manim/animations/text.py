@@ -39,6 +39,10 @@ class TextDecimalNumber(Text):
             cache[s] = cached
         clone = cached.copy()
         self.submobjects = clone.submobjects
+        # Keep ``Text.text`` in sync with the new glyphs: the cursor / play
+        # machinery reads ``mob.text`` (e.g. when a Transform follows a
+        # TextDecimalNumber), and a stale value there types the old string.
+        self.text = s
         self.move_to(center)
         return self
 

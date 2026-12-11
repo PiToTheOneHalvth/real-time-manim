@@ -16,6 +16,7 @@ These tests assert the animation state transitions (pure Python, no GPU/DLL):
 import sys
 from pathlib import Path
 
+import shutil
 import pytest
 
 # Ensure project root is importable so `core.animations.*` resolves.
@@ -26,6 +27,13 @@ if str(ROOT) not in sys.path:
 import real_time_manim.vulkan_bind  # noqa: F401  (registers the MathTex monkeypatch)
 from manim import Circle, MathTex, Text, VGroup
 from real_time_manim.animations.write import Write
+
+# Every test here builds a Tex/MathTex (directly or through LabeledDot): the
+# TeX pipeline shells out to `latex`, so without a TeX install they would fail
+# rather than say what is wrong.  Skip with a reason instead (the same rule
+# `test_tex_part_grouping.py` already uses).
+pytestmark = pytest.mark.skipif(
+    shutil.which("latex") is None, reason="LaTeX is not installed")
 
 
 def glyph_fills(mathtex):

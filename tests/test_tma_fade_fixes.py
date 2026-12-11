@@ -25,6 +25,7 @@ while re-recording the wiki's matching-transform demo) four related failures:
 These tests assert the state the paint walk consumes: parked opacities on
 tree-visited nodes, ghost geometry over time, and scene membership.
 """
+import shutil
 import pytest
 from manim import MathTex, Circle, RIGHT, Scene, Square, Text, VGroup
 
@@ -37,6 +38,13 @@ from real_time_manim.animations.transform_matching_tex import (
     TransformMatchingTex,
 )
 from real_time_manim.vulkan_bind import MLWindow
+
+# Every test here builds a Tex/MathTex (directly or through LabeledDot): the
+# TeX pipeline shells out to `latex`, so without a TeX install they would fail
+# rather than say what is wrong.  Skip with a reason instead (the same rule
+# `test_tex_part_grouping.py` already uses).
+pytestmark = pytest.mark.skipif(
+    shutil.which("latex") is None, reason="LaTeX is not installed")
 
 
 @pytest.fixture(scope="module")
