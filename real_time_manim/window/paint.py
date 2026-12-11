@@ -586,6 +586,29 @@ class PaintMixin:
         fill_rgb = np.array([_fill_rgb_i(m) for m in mobs], dtype=np.int64)
         fo = np.array([alpha_max(m.fill_rgbas)
                        if len(m.fill_rgbas) else 0.0 for m in mobs])
+        run = getattr(self, "_add_circle_run", None)
+        if run is not None:
+            # One native call for the whole run: the fill discs, the ring
+            # vertices and the stroke-layer split (draw_state.c:AddCircleRun).
+            # The Python loop below stays as the fallback for a library
+            # without that entry.
+            _dptr = ctypes.POINTER(ctypes.c_double)
+            _iptr = ctypes.POINTER(ctypes.c_int)
+            _asf = np.ascontiguousarray
+            _stroke = np.empty((n, 3), dtype=np.int32)
+            _stroke[:, 0] = r
+            _stroke[:, 1] = g
+            _stroke[:, 2] = b
+            run(n,
+                _asf(sx, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(sy, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(sr, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(px, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(_stroke, dtype=np.int32).ctypes.data_as(_iptr),
+                _asf(alphas, dtype=np.float64).ctypes.data_as(_dptr),
+                _asf(fill_rgb, dtype=np.int32).ctypes.data_as(_iptr),
+                _asf(anim * fo, dtype=np.float64).ctypes.data_as(_dptr))
+            return
         dll = self.dll
         from real_time_manim.render.shapes.primitives import curve_segments
         batch_circles = getattr(self, "_add_circles", None)
@@ -1631,9 +1654,9 @@ class PaintMixin:
         # Eligibility first, boxes second.  One root that cannot take the
         # ordered path (a Text, a group, an unsupported leaf) rejects the whole
         # frame, and then every box below is thrown away -- a dense scene that
-        # ends in a caption used to pay two boxes per circle for a batch it
-        # never took (~4 ms on an 800-circle frame).  The two membership tests
-        # are pure Python and far cheaper than the numpy they guard.
+        # ends in a caption used to pay 2 boxes per circle for a batch it never
+        # took (~4 ms on an 800-circle frame).  The two membership tests are
+        # pure Python and far cheaper than the numpy they guard.
         kinds = [self._leaf_kind(mob) for mob in roots]
         if min(kinds) < 0 or any(mob.submobjects for mob in roots):
             return False

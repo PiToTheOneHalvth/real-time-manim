@@ -31,6 +31,18 @@ RTM_EXPORT int Vulkan_GetReadbackSize(int *w, int *h);
 RTM_EXPORT void Vulkan_Shutdown(void);
 
 RTM_EXPORT void AddRect(float x, float y, float hw, float hh, float rot, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, float stroke_progress, float alpha);
+// Emit a whole run of stroke-only circles: the fill discs, then the outline
+// strips (with the stroke-layer split) grouped by segment count.  `sx`/`sy`
+// are screen pixels, `radii_px` the on-screen radius, `width_px` the stroke
+// band in pixels and {stroke,fill}_rgb/al* the per-circle colour.  Mirrors
+// window/paint.py::_send_circle_batch exactly; returns how many were sent.
+RTM_EXPORT int AddCircleRun(int count,
+                            const double *sx, const double *sy,
+                            const double *radii_px, const double *width_px,
+                            const int *stroke_rgb,
+                            const double *stroke_alpha,
+                            const int *fill_rgb, const double *fill_alpha);
+
 RTM_EXPORT void AddCircle(float x, float y, float radius, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, float stroke_progress, float alpha);
 RTM_EXPORT void AddLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float alpha);
 RTM_EXPORT void AddEllipse(float x, float y, float rx, float ry, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, float stroke_progress, float alpha);

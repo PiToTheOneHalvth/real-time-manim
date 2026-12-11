@@ -10,6 +10,7 @@
 #include "draw_state.h"
 
 #include "draw_common.h"
+#include "draw_internal.h"
 #include "platform.h"
 #include "rtm_export.h"
 #include "shared_types.h"
@@ -18,6 +19,7 @@
 #include "vulkan_texture.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static Rect g_rects[MAX_SHAPES];
@@ -164,6 +166,140 @@ RTM_EXPORT void AddCircles(int count, const float *xy, const float *radius,
         g_draw_cmds[g_draw_cmd_count++] = (DrawCmd){ CMD_CIRCLE, g_circle_count, g_paint_z };
         g_circle_count++;
     }
+}
+
+/* ── A whole run of stroke-only Circles in one call ────────────────────────
+ *
+ * `_send_circle_batch` (window/paint.py) used to build, per frame and per
+ * circle, the ring's vertices in numpy, look the stroke layers up in a dict
+ * keyed on two rounded floats, collect four parallel Python lists and then
+ * cross into native once per strip.  For 800 circles that is ~40k vertex
+ * computations and ~2000 dict/round/append steps per frame -- all of it pure
+ * arithmetic on (centre, radius, width, alpha).
+ *
+ * This entry does the whole run: the fill discs (exactly like AddCircles) and
+ * the outline strips (exactly like a stream of AddLineStrip calls), including
+ * `_stroke_layers`.  The Python side keeps what cannot be moved: reading the
+ * per-mobject colour/width/opacity and projecting the centres.
+ */
+
+#define RUN_MAX_SEGS 2048
+#define RUN_MAX_LAYERS 2
+
+/* _stroke_layers (render/shapes/stroke.py) ported verbatim: native draws a
+   `width + 1` px quad, so an exact sub-pixel width is an integer core plus a
+   fractional band whose alpha makes the composite land on `alpha` again. */
+static int RunStrokeLayers(double px, double alpha, int *widths,
+                           float *alphas) {
+    if (!(px > 0.0)) return 0;
+    double core_d = floor(px + 1e-6);
+    int core = (int)core_d;
+    double frac = px - core_d;
+    if (core < 1) {
+        widths[0] = 0;
+        alphas[0] = (float)(alpha * (px < 1.0 ? px : 1.0));
+        return 1;
+    }
+    if (frac > 0.01) {
+        double band = alpha * (frac < 1.0 ? frac : 1.0);
+        double rest = 1.0 - band;
+        double inner = 1.0 - (1.0 - alpha) / (rest > 1e-6 ? rest : 1e-6);
+        widths[0] = core;
+        alphas[0] = (float)band;
+        widths[1] = core - 1;
+        alphas[1] = (float)(inner < 0.0 ? 0.0 : (inner > 1.0 ? 1.0 : inner));
+        return 2;
+    }
+    widths[0] = core - 1;
+    alphas[0] = (float)alpha;
+    return 1;
+}
+
+/* curve_segments (render/util.py) for a full ring: 48 segments up to the
+   default frame's radius, then sqrt growth so the sagitta stays constant. */
+static int RunSegments(double radius_px) {
+    int segs = 48;
+    if (radius_px > 135.0) {
+        segs = (int)ceil(48.0 * sqrt(radius_px / 135.0));
+    }
+    if (segs < 3) segs = 3;
+    if (segs > RUN_MAX_SEGS) segs = RUN_MAX_SEGS;
+    return segs;
+}
+
+static double g_run_c[RUN_MAX_SEGS + 1];
+static double g_run_s[RUN_MAX_SEGS + 1];
+static float g_run_xy[(RUN_MAX_SEGS + 1) * 2];
+
+RTM_EXPORT int AddCircleRun(
+    int count,
+    const double *sx, const double *sy, const double *radii_px,
+    const double *width_px,
+    const int *stroke_rgb, const double *stroke_alpha,
+    const int *fill_rgb, const double *fill_alpha)
+{
+    if (count <= 0 || sx == NULL || sy == NULL || radii_px == NULL) return 0;
+
+    /* Fills first, in submission order: the Python sender pushes the whole
+       run of discs before any outline (AddCircles then the strip groups). */
+    for (int i = 0; i < count; i++) {
+        if (g_circle_count >= MAX_SHAPES || g_draw_cmd_count >= MAX_DRAW_CMDS)
+            return i;
+        g_circles[g_circle_count] = (Circle){
+            (float)sx[i], (float)sy[i], (float)radii_px[i],
+            fill_rgb ? fill_rgb[i * 3] : 255,
+            fill_rgb ? fill_rgb[i * 3 + 1] : 255,
+            fill_rgb ? fill_rgb[i * 3 + 2] : 255,
+            0, 0, 0, 0.0f, 1.0f, fill_alpha ? (float)fill_alpha[i] : 1.0f,
+        };
+        g_draw_cmds[g_draw_cmd_count++] =
+            (DrawCmd){ CMD_CIRCLE, g_circle_count, g_paint_z };
+        g_circle_count++;
+    }
+
+    int *segs = (int *)malloc(sizeof(int) * (size_t)count);
+    if (segs == NULL) return count;
+    for (int i = 0; i < count; i++) segs[i] = RunSegments(radii_px[i]);
+
+    /* Outlines grouped by segment count, groups in first-appearance order:
+       that is the dict the Python sender built, which is also the order the
+       strips were submitted in (so overlapping rings keep their layering). */
+    for (int i = 0; i < count; i++) {
+        int want = segs[i];
+        int first = 1;
+        for (int k = 0; k < i; k++) {
+            if (segs[k] == want) { first = 0; break; }
+        }
+        if (!first) continue;
+        for (int j = 0; j <= want; j++) {
+            double a = 2.0 * M_PI * (double)j / (double)want;
+            g_run_c[j] = cos(a);
+            g_run_s[j] = sin(a);
+        }
+        int n_pts = want + 1;
+        for (int k = i; k < count; k++) {
+            if (segs[k] != want) continue;
+            double x = sx[k], y = sy[k], r = radii_px[k];
+            for (int j = 0; j < n_pts; j++) {
+                g_run_xy[j * 2] = (float)(x + g_run_c[j] * r);
+                g_run_xy[j * 2 + 1] = (float)(y - g_run_s[j] * r);
+            }
+            int widths[RUN_MAX_LAYERS];
+            float alphas[RUN_MAX_LAYERS];
+            int n_layers = RunStrokeLayers(
+                width_px ? width_px[k] : 1.0,
+                stroke_alpha ? stroke_alpha[k] : 1.0, widths, alphas);
+            int cr = stroke_rgb ? stroke_rgb[k * 3] : 255;
+            int cg = stroke_rgb ? stroke_rgb[k * 3 + 1] : 255;
+            int cb = stroke_rgb ? stroke_rgb[k * 3 + 2] : 255;
+            for (int l = 0; l < n_layers; l++) {
+                AddLineStripImpl(g_run_xy, NULL, n_pts, (float)widths[l], 0,
+                                 cr, cg, cb, alphas[l]);
+            }
+        }
+    }
+    free(segs);
+    return count;
 }
 
 RTM_EXPORT void AddLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float alpha) {

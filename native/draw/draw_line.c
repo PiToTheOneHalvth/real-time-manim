@@ -1,6 +1,7 @@
 #include "../draw_common.h"
 #include "../rtm_export.h"
 #include "../shared_types.h"
+#include "../draw_internal.h"
 
 void BuildVerticesFromLines(const LineObj *lines, int count) {
     for (int i = 0; i < count; i++) {
@@ -64,7 +65,7 @@ static float g_strip_pool_a[MAX_STRIP_POOL_POINTS];
 static int g_strip_count = 0;
 static int g_strip_pool_used = 0;
 
-static void AddLineStripImpl(
+void AddLineStripImpl(
     const float *points, const float *alphas, int num_points,
     float width, int exact_width,
     int r, int g, int b, float alpha)
