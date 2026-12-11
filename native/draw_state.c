@@ -186,6 +186,11 @@ RTM_EXPORT void AddCircles(int count, const float *xy, const float *radius,
 #define RUN_MAX_SEGS 2048
 #define RUN_MAX_LAYERS 2
 
+/* math.pi's exact value: the ring's vertices have to match
+   `_unit_circle` (render/shapes/primitives.py) bit for bit, and MSVC
+   only defines M_PI when _USE_MATH_DEFINES is set. */
+static const double RUN_PI = 3.14159265358979323846;
+
 /* _stroke_layers (render/shapes/stroke.py) ported verbatim: native draws a
    `width + 1` px quad, so an exact sub-pixel width is an integer core plus a
    fractional band whose alpha makes the composite land on `alpha` again. */
@@ -272,7 +277,7 @@ RTM_EXPORT int AddCircleRun(
         }
         if (!first) continue;
         for (int j = 0; j <= want; j++) {
-            double a = 2.0 * M_PI * (double)j / (double)want;
+            double a = 2.0 * RUN_PI * (double)j / (double)want;
             g_run_c[j] = cos(a);
             g_run_s[j] = sin(a);
         }
