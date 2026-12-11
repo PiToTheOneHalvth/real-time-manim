@@ -248,13 +248,20 @@ def _planned_jobs(jobs) -> int:
 
 # ``jobs="auto"`` splits only from this many frames on.  Every worker pays its
 # own interpreter + Vulkan device + construct() startup (~0.5-1 s each,
-# measured) while the frame cost only divides by the worker count, so a naive
-# model crosses over at roughly 245 frames of 1080p60 (4 s of video) on this
-# 16-core machine.  Measured end to end the crossing moves around a lot with
-# machine state -- splitting a 15 s scene has been as good as 2x and as bad as
-# nothing -- so the threshold is deliberately conservative: below it one pass is
-# faster *and* starts sooner, and above it splitting at least cannot lose.
-_AUTO_MIN_FRAMES = 240
+# measured) while the frame cost only divides by the worker count, and on one
+# GPU the workers also contend for the same readback bandwidth: 4 of them
+# measured ~4x slower per frame than a single pass, i.e. the GPU work is shared
+# rather than multiplied.  The split therefore only pays when the clip is long
+# against that fixed cost.  Measured on a 16-core laptop, best of 3:
+#
+#   * 4 s clip, 120 squares:  single 3.06 s -> jobs=4 3.88 s   (-27 %)
+#   * 4 s clip, 800 circles:  single 4.88 s -> jobs=4 4.39 s   (+11 %)
+#   * 18 s clip, 40 shapes:   single 14.3 s -> jobs=4 11.7 s   (+22 %)
+#
+# A 4 s clip is a coin flip, and its loss is bigger than its win, so the
+# threshold sits at 8 s: below it one pass is faster *and* starts sooner, above
+# it splitting at least cannot lose.
+_AUTO_MIN_FRAMES = 480
 
 
 def _has_main_guard(path: str) -> bool:

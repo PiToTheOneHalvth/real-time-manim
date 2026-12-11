@@ -395,7 +395,7 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True, count_only=F
 - `notes`:
   - Offline, fastest route: Vulkan framebuffer readback → ffmpeg; maps to `enable_fast_record` / internal `_finish_fast_record`.
   - `jobs=None` — single pass, no probe (default).
-  - `jobs="auto"` — probe once, split only if a win: importable single-window Scene with ≥ `_AUTO_MIN_FRAMES = 240` frames (4 s @60fps), split across `min(4, cpus-1)`.
+  - `jobs="auto"` — probe once, split only if a win: importable single-window Scene with ≥ `_AUTO_MIN_FRAMES = 480` frames (8 s @60fps), split across `min(4, cpus-1)`.
   - `jobs=N` — that many workers; still probes frame count / window count and falls back to single pass otherwise.
   - `RTM_JOBS=auto` (or a number) sets that default for the whole shell, the way `RTM_VIDEO_ENCODER` picks the codec. An explicit argument wins, including `jobs=1` to force one pass while the variable is set; an unparseable value is ignored.
   - A split is the only way RTM uses more than one core: a single pass is one Python core plus the encoder, so 16-core boxes sit at ~3 cores. Measured on a 1080-frame scene: 14.0 s / 3.4 cores in one pass vs 8.9 s / 8.5 cores with `RTM_JOBS=auto`.
