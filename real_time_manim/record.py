@@ -292,6 +292,30 @@ def _scene_token(scene) -> Dict[str, str]:
     return {"kind": "module", "target": module, "qual": qual}
 
 
+#: Above this many workers the measured clips get slower, not faster: the
+#: workers contend for one GPU and each still rebuilds the scene.
+_MAX_USEFUL_WORKERS = 4
+
+#: Evaluation share above which a split is usually a loss: every worker repeats
+#: the evaluation of the frames before its window, and that half does not
+#: parallelise.
+_EVAL_BOUND_RATIO = 0.6
+
+
+def _worker_advice(want: int, ratio: float) -> Optional[str]:
+    """One line of advice about a ``jobs`` choice, or ``None`` when it is fine."""
+    if want > _MAX_USEFUL_WORKERS:
+        return ("jobs=%d: more than %d workers measured slower on this class of "
+                "scene (they contend for the GPU and each rebuilds it); "
+                "jobs=%d is the ceiling worth trying"
+                % (want, _MAX_USEFUL_WORKERS, _MAX_USEFUL_WORKERS))
+    if ratio >= _EVAL_BOUND_RATIO and want > 2:
+        return ("this scene is evaluation-bound (%.0f%% of a frame is "
+                "animation/updater work that every worker repeats); jobs=2 is "
+                "usually as fast as jobs=%d here" % (ratio * 100.0, want))
+    return None
+
+
 def _parallel_plan(scene, jobs, fps: int, hidden: bool, count_only: bool,
                    segment, verbose: bool) -> Optional[Dict[str, Any]]:
     """``{jobs, scene_ref, n_frames}`` when this record should be split, else None.
@@ -369,6 +393,10 @@ def _parallel_plan(scene, jobs, fps: int, hidden: bool, count_only: bool,
         return None
     if auto and n_frames < _AUTO_MIN_FRAMES:
         return None                                # not long enough to pay off
+    if verbose:
+        advice = _worker_advice(want, ratio)
+        if advice:
+            print("[rtm] %s" % advice)
     # Never spawn a worker whose block would be empty.
     return {"jobs": min(want, n_frames), "scene_ref": token,
             "n_frames": n_frames, "ratio": ratio}
