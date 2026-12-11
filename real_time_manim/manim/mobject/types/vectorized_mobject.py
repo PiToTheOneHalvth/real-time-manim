@@ -78,6 +78,31 @@ if TYPE_CHECKING:
 #   That's kind of weird.
 
 
+#: One-entry memo for `_shared_rotation_matrix`: (angle, axis, matrix).
+_LAST_ROTATION: list = [None, None, None]
+
+
+def _shared_rotation_matrix(angle, axis):
+    """``rotation_matrix(angle, axis)`` shared across one repeated angle.
+
+    A dense scene turns every mobject by the same ``dt * rate`` each frame --
+    ``Heavy`` calls this 800 times with one angle and gets 800 identical 3x3
+    arrays, ~1.7 us each.  The matrix is only ever read here (the points get
+    ``np.dot(points, rot.T)``, the sheen gets ``rot @ direction``), so one
+    instance can serve all of them; a different angle or axis builds a fresh
+    one.  Non-float angles (an array) and non-identical axes fall through, so
+    nothing that used to get its own array can observe a change.
+    """
+    last = _LAST_ROTATION
+    if (isinstance(angle, float) and axis is last[1]
+            and angle == last[0]):
+        return last[2]
+    matrix = rotation_matrix(angle, axis)
+    if isinstance(angle, float):
+        last[0], last[1], last[2] = angle, axis, matrix
+    return matrix
+
+
 class VMobject(Mobject):
     """A vectorized mobject.
 
@@ -1247,7 +1272,7 @@ class VMobject(Mobject):
         # The sheen direction follows the mobject, so the same matrix serves
         # both it and the points; building it twice per rotate was ~2 us on
         # every rotate in a dense scene.  A leaf skips `get_family()`.
-        rot_matrix = rotation_matrix(angle, axis)
+        rot_matrix = _shared_rotation_matrix(angle, axis)
         for submob in (self.get_family() if self.submobjects else (self,)):
             direction = submob.sheen_direction
             if np.shape(direction) == (3,):
