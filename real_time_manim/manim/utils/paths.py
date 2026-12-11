@@ -138,14 +138,25 @@ def path_along_circles(
 
     """
     unit_axis = normalize(axis, fall_back=OUT)
+    # Both matrices depend only on the arc and the frame's alpha, never on the
+    # mobject.  A Surface walked this closure 9,800 times per frame and built
+    # two scipy rotations per cell (~330 ms/frame on Linux) for the same two
+    # 3x3 arrays; one-entry memo, read-only use (`np.dot(..., R.T)`).
+    back_rot_t = rotation_matrix(-arc_angle, unit_axis).T
+    cached_angle = [None, None]
 
     def path(
         start_points: Point3D_Array, end_points: Point3D_Array, alpha: float
     ) -> Point3D_Array:
         detransformed_end_points = circles_centers + np.dot(
-            end_points - circles_centers, rotation_matrix(-arc_angle, unit_axis).T
+            end_points - circles_centers, back_rot_t
         )
-        rot_matrix = rotation_matrix(alpha * arc_angle, unit_axis)
+        angle = alpha * arc_angle
+        if cached_angle[0] is not None and angle == cached_angle[0]:
+            rot_matrix = cached_angle[1]
+        else:
+            rot_matrix = rotation_matrix(angle, unit_axis)
+            cached_angle[0], cached_angle[1] = angle, rot_matrix
         return circles_centers + np.dot(
             interpolate(start_points, detransformed_end_points, alpha)
             - circles_centers,
@@ -208,15 +219,27 @@ def path_along_arc(arc_angle: float, axis: Vector3DLike = OUT) -> PathFuncType:
     if abs(arc_angle) < STRAIGHT_PATH_THRESHOLD:
         return straight_path()
     unit_axis = normalize(axis, fall_back=OUT)
+    # Every member of a family walks the SAME arc at the SAME alpha, so the
+    # rotation matrix depends only on the frame, not on the mobject.  A
+    # Surface made this `rotation_matrix` call 19,600 times per frame (two
+    # scipy quaternion builds per cell, ~330 ms on Linux) for one identical
+    # 3x3 array.  One-entry memo: the shape only ever reads it (`np.dot(..., R.T)`).
+    cached_angle = [None, None]
+    tan_half = None if arc_angle == np.pi else np.tan(arc_angle / 2)
 
     def path(
         start_points: Point3D_Array, end_points: Point3D_Array, alpha: float
     ) -> Point3D_Array:
         vects = end_points - start_points
         centers = start_points + 0.5 * vects
-        if arc_angle != np.pi:
-            centers += np.cross(unit_axis, vects / 2.0) / np.tan(arc_angle / 2)
-        rot_matrix = rotation_matrix(alpha * arc_angle, unit_axis)
+        if tan_half is not None:
+            centers += np.cross(unit_axis, vects / 2.0) / tan_half
+        angle = alpha * arc_angle
+        if cached_angle[0] is not None and angle == cached_angle[0]:
+            rot_matrix = cached_angle[1]
+        else:
+            rot_matrix = rotation_matrix(angle, unit_axis)
+            cached_angle[0], cached_angle[1] = angle, rot_matrix
         return centers + np.dot(start_points - centers, rot_matrix.T)
 
     return path
