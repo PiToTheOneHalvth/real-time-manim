@@ -764,7 +764,14 @@ def alpha_max(rgbas):
     except TypeError:
         return 1.0
     if n == 1:
-        return float(rgbas[0][3])
+        row = rgbas[0]
+        try:
+            return float(row[3])
+        except (IndexError, TypeError):
+            # A malformed colour array (three channels, a scalar) has no alpha
+            # to read; treat it as fully opaque rather than raising inside a
+            # frame.
+            return 1.0
     if n == 0:
         return 0.0
     return float(np.asarray(rgbas)[:, 3].max())
