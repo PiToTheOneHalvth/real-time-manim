@@ -142,33 +142,76 @@ RTM_EXPORT void AddBezierPath(
  * `pointers[i]` points at `counts[i]` screen-space points (stride 3, float),
  * so the caller's per-glyph arrays are read in place -- nothing is copied.
  */
+#define GLYPH_MAX_POINTS 4096
+static float g_glyph_xy[GLYPH_MAX_POINTS * 3];
+
 RTM_EXPORT void AddBezierRun(
-    int count, const void *const *pointers, const int *counts,
-    const int *stroke_rgb, const int *fill_rgb,
-    const float *stroke_width, const float *fill_opacity,
-    const float *progress, const float *alpha)
+    int count, const void *const *world_points, const int *counts,
+    const float *scale, const float *ax, const float *ay,
+    const float *offx, const float *offy, const float *bdy,
+    const double *const *fill_rows, const int *fill_n,
+    const double *const *stroke_rows, const int *stroke_n,
+    const float *alpha)
 {
-    if (count <= 0 || pointers == NULL || counts == NULL) return;
+    if (count <= 0 || world_points == NULL || counts == NULL) return;
     for (int i = 0; i < count; i++) {
-        if (pointers[i] == NULL) continue;
-        int sr = stroke_rgb ? stroke_rgb[i * 3] : 255;
-        int sg = stroke_rgb ? stroke_rgb[i * 3 + 1] : 255;
-        int sb = stroke_rgb ? stroke_rgb[i * 3 + 2] : 255;
-        int fr = fill_rgb ? fill_rgb[i * 3] : 255;
-        int fg = fill_rgb ? fill_rgb[i * 3 + 1] : 255;
-        int fb = fill_rgb ? fill_rgb[i * 3 + 2] : 255;
-        /* The exact arguments the direct call site passes: show_stroke = 0
-           (an outline would be its own strip walk), show_fill = 1, and the
-           second gradient stop equal to the first.  Stroke colour, stroke
-           width, fill opacity, progress and animation alpha are forwarded
-           unchanged -- native uses several of them even for a fill-only path,
-           and substituting constants moved pixels. */
-        AddBezierPath((const float *)pointers[i], counts[i],
-                      sr, sg, sb, stroke_width ? stroke_width[i] : 0.0f,
-                      fr, fg, fb, fill_opacity ? fill_opacity[i] : 1.0f,
-                      progress ? progress[i] : 1.0f, 0, 1,
-                      alpha ? alpha[i] : 1.0f,
-                      fr, fg, fb, 0.0f, 0.0f, 0.0f, 0.0f);
+        if (world_points[i] == NULL || fill_rows == NULL
+                || fill_rows[i] == NULL)
+            continue;
+        int n = counts[i];
+        if (n < 8) continue;
+        if (n > GLYPH_MAX_POINTS) n = GLYPH_MAX_POINTS;
+        /* The projection the Python side used to do with numpy, in the same
+           order and precision: parent offset first, then one multiply/add per
+           axis in double, cast to the float the vertex array holds. */
+        const double *wp = (const double *)world_points[i];
+        const float sc = scale ? scale[i] : 1.0f;
+        const float ox = ax ? ax[i] : 0.0f;
+        const float oy = ay ? ay[i] : 0.0f;
+        const float dx = offx ? offx[i] : 0.0f;
+        const float dy = offy ? offy[i] : 0.0f;
+        const float by = bdy ? bdy[i] : 0.0f;
+        for (int j = 0; j < n; j++) {
+            g_glyph_xy[j * 3] = (float)(ox + (wp[j * 3] + dx) * sc);
+            g_glyph_xy[j * 3 + 1] = (float)(oy - (wp[j * 3 + 1] + dy + by) * sc);
+            g_glyph_xy[j * 3 + 2] = 0.0f;
+        }
+        int nf = fill_n ? fill_n[i] : 1;
+        if (nf <= 0) continue;
+        /* Fill colour as Python resolves it: one stop is the colour, several
+           are averaged, alpha is the largest stop. */
+        const double *f0 = fill_rows[i];
+        double fr = 0.0, fg = 0.0, fb = 0.0, fa = 0.0;
+        if (nf == 1) {
+            fr = f0[0]; fg = f0[1]; fb = f0[2]; fa = f0[3];
+        } else {
+            for (int k = 0; k < nf; k++) {
+                const double *row = f0 + k * 4;
+                fr += row[0]; fg += row[1]; fb += row[2];
+                if (row[3] > fa) fa = row[3];
+            }
+            fr /= (double)nf; fg /= (double)nf; fb /= (double)nf;
+        }
+        int ns = stroke_n ? stroke_n[i] : 0;
+        double sr = fr, sg = fg, sb = fb;
+        if (ns > 0 && stroke_rows != NULL && stroke_rows[i] != NULL) {
+            sr = stroke_rows[i][0];
+            sg = stroke_rows[i][1];
+            sb = stroke_rows[i][2];
+        }
+        if (fa > 1.0) fa = 1.0;
+        if (fa < 0.0) fa = 0.0;
+        int fri = (int)nearbyint(fr * 255.0);
+        int fgi = (int)nearbyint(fg * 255.0);
+        int fbi = (int)nearbyint(fb * 255.0);
+        int sri = (int)nearbyint(sr * 255.0);
+        int sgi = (int)nearbyint(sg * 255.0);
+        int sbi = (int)nearbyint(sb * 255.0);
+        AddBezierPath(g_glyph_xy, n,
+                      sri, sgi, sbi, 0.0f,
+                      fri, fgi, fbi, (float)fa,
+                      1.0f, 0, 1, alpha ? alpha[i] : 1.0f,
+                      fri, fgi, fbi, 0.0f, 0.0f, 0.0f, 0.0f);
     }
 }
 

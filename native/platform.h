@@ -52,10 +52,12 @@ RTM_EXPORT void AddPoint(float x, float y, int r, int g, int b, float alpha, flo
 // Emit a run of fill-only bezier paths (one AddBezierPath each, same
 // order).  pointers[i] -> counts[i] screen-space points, stride 3.
 RTM_EXPORT void AddBezierRun(
-    int count, const void *const *pointers, const int *counts,
-    const int *stroke_rgb, const int *fill_rgb,
-    const float *stroke_width, const float *fill_opacity,
-    const float *progress, const float *alpha);
+    int count, const void *const *world_points, const int *counts,
+    const float *scale, const float *ax, const float *ay,
+    const float *offx, const float *offy, const float *bdy,
+    const double *const *fill_rows, const int *fill_n,
+    const double *const *stroke_rows, const int *stroke_n,
+    const float *alpha);
 
 RTM_EXPORT void AddBezierPath(const float *points, int num_points, int sr, int sg, int sb, float stroke_width, int fr, int fg, int fb, float fill_opacity, float progress, int show_stroke, int show_fill, float alpha, int fr2, int fg2, int fb2, float gx1, float gy1, float gx2, float gy2);
 // Textured quad: ``rgba`` (w*h*4 bytes) is uploaded once under ``token`` and
