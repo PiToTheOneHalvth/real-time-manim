@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 from mapbox_earcut import triangulate_float32 as earcut
-from scipy.spatial.transform import Rotation
 
 from manim.constants import DOWN, OUT, PI, RIGHT, TAU, UP
 from manim.utils.iterables import adjacent_pairs
@@ -267,6 +266,11 @@ def rotation_matrix(
         inhomogeneous_rotation_matrix = rotation_about_z(
             angle * np.sign(axis_arr[2]))
     else:
+        # Imported here, not at module scope: `scipy.spatial.transform` costs
+        # ~112 ms of the 398 ms `import real_time_manim` (measured with
+        # `python -X importtime`), and every 2D scene -- i.e. almost all of
+        # them -- never leaves the z-axis branch above.
+        from scipy.spatial.transform import Rotation
         inhomogeneous_rotation_matrix = Rotation.from_rotvec(
             angle * normalize(axis)
         ).as_matrix()
