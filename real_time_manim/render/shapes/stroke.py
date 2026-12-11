@@ -165,8 +165,16 @@ class StrokeMixin:
         0.054 -> 0.192, all of it within 2 px of CE's strokes).
         """
         px = float(px)
-        if px <= 0:
+        # A width that is NaN/inf cannot be turned into an integer core; a
+        # degenerate animation (a division by zero in a user's scale function)
+        # reaches here, and `int(math.floor(nan))` raises instead of drawing
+        # nothing.  A non-finite alpha would reach native as a NaN colour
+        # multiplier, which poisons the whole quad.
+        if not math.isfinite(px) or px <= 0:
             return []
+        alpha = float(alpha)
+        if not math.isfinite(alpha):
+            alpha = 0.0
         core = int(math.floor(px + 1e-6))
         frac = px - core
         if core < 1:

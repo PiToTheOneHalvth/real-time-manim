@@ -38,7 +38,7 @@ def frame_block(n_frames, jobs, index, ratio=0.0):
     worker ``i`` costs ``ratio * start_i + length_i``, and equalising that gives
     a geometric decay ``l_i = l_0 * (1 - ratio) ** i``.
     """
-    n_frames = int(n_frames)
+    n_frames = max(0, int(n_frames))
     jobs = max(1, int(jobs))
     index = min(max(0, int(index)), jobs - 1)
     if ratio <= 1e-9:
