@@ -98,7 +98,7 @@ Ensuite, il écrit `background_opacity = 0.6` et affiche la valeur courante à l
 >
 > - la couleur d’arrière-plan peut être changée à tout moment et prend effet immédiatement, donc une « transition par changement de couleur » ne nécessite aucune animation supplémentaire.
 > - `background_opacity` n’est qu’un nombre enregistré sur la caméra et il est ignoré à l’export de la vidéo — pour un effet translucide, réglez `fill_opacity` sur le mobject lui-même, et n’attendez pas que l’arrière-plan s’estompe.
-> - `MLWindow(1920, 1080)` est corrigé de force en 1920×1080 et affiche une ligne d’indication ; ce n’est pas une erreur.
+> - `MLWindow(w, h)` produit exactement la taille demandée ; une combinaison valide mais non testée imprime seulement une ligne d’indication, et une taille hors limites lève `OutputFormatError`.
 
 ### Camera.is_in_frame(mobject)
 

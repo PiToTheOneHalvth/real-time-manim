@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | voir la source | les paramètres de `get_axes()` ; le défaut en amont contient le `tick_frequency` défunt, donc l'exemple substitue son propre `AXIS_CFG` |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | les paramètres par défaut de `get_sphere()`, que `get_sphere(**kwargs)` peut surcharger sur place |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | la vue oblique par défaut propre à la sous-classe (notez que c'est `-110°`, et non le `-135°` stocké par `ThreeDScene`) |
-| `low_quality_config` | `dict` | voir la source | **pas la peine de s'en occuper** : RTM est toujours en 1080p60, donc cette surcharge basse qualité ne se déclenche jamais |
+| `low_quality_config` | `dict` | voir la source | **pas la peine de s'en occuper** : c'est la configuration de surcharge que ManimCE prévoit pour le palier `-ql` ; RTM n'a pas de palier, donc ce champ n'est pas lu |
 | `**kwargs` | `Any` | — | transmis à `ThreeDScene.__init__` |
 
 > **Retour** : aucun (construit une instance).
@@ -458,7 +458,7 @@ Ce que fait ce code : il masque d'abord les bugs en amont avec trois contourneme
 >
 > La vue par défaut de `SpecialThreeDScene` est `phi=70° theta=-110°`, ce qui n'est pas la même chose que le `-135°` stocké dans le constructeur de `ThreeDScene`, donc ne les mélangez pas.
 >
-> `low_quality_config` est destiné au rendu basse qualité `-ql` ; RTM est toujours en 1080p60, donc il n'est jamais atteint.
+> `low_quality_config` est prévu pour le palier basse qualité `-ql` de ManimCE ; RTM n'a pas de palier, donc ce champ n'est jamais lu.
 
 ---
 

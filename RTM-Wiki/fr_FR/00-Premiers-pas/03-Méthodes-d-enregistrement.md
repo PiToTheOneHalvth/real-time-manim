@@ -33,15 +33,16 @@ fast_record_scene(Demo, "demo.mp4")# exporte vers demo.mp4 dans le répertoire d
 **Ce que vous verrez** : rien à l'écran ; la console affiche, dans l'ordre :
 
 ```
-[rtm] forcing 1920x1080: RTM supports high quality only (asked for 960x540)
 [FastRecord] Pipe: 1920x1080 @ 60 fps (bgra) -> .../demo.mp4
 [record] window #1 -> .../demo.mp4
 [FastRecord] Saved: .../demo.mp4 (150 frames, ... KB)
 ```
 
-La première ligne est l'avertissement habituel « taille corrigée de force en 1920×1080 ». `150 frames` = une animation de 2,5 secondes × 60 fps — **chaque image est écrite sur le disque exactement**, en correspondance avec les durées des appels `win.play`.
+La première ligne est le pipeline d’enregistrement : 1920×1080 est la taille demandée par `MLWindow` dans la scène (et aussi la valeur par défaut). **Sous macOS, ce chemin passe par VideoToolbox par défaut** (le journal affiche `[FastRecord] VideoToolbox: ...`, sans passer par ffmpeg) ; `RTM_MAC_VT=0` fait revenir au pipeline x264 ci-dessus (le journal redevient `[FastRecord] Pipe: ...`).
 
-Paramètres courants : `out_path` (par défaut `~/Downloads/output.mp4` s'il est omis), `hidden=False` (**ouvre la fenêtre pendant le rendu tout en restant exact à l'image près** — utilisez-le lorsque vous voulez regarder tout en ayant besoin d'une vidéo exacte), `fps` (60 uniquement). Tous les paramètres : [Options d'enregistrement et de fenêtre RTM](../01-Scènes-et-caméras/Configuration/05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md).
+`150 frames` = une animation de 2,5 secondes × 60 fps — **chaque image est écrite sur le disque exactement**, en correspondance avec les durées des appels `win.play`.
+
+Paramètres courants : `out_path` (par défaut `~/Downloads/output.mp4` s'il est omis), `hidden=False` (**ouvre la fenêtre pendant le rendu tout en restant exact à l'image près** — utilisez-le lorsque vous voulez regarder tout en ayant besoin d'une vidéo exacte), `fps=` (n'importe quel entier de 1 à 240). Tous les paramètres : [Options d'enregistrement et de fenêtre RTM](../01-Scènes-et-caméras/Configuration/05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md).
 
 ## 2. `record_scene` — enregistrement en direct et visible (vous voyez la fenêtre)
 
@@ -70,17 +71,17 @@ record_scene(Demo, "demo_live.mp4")# ouvre la fenêtre et joue en direct, en enr
 
 ## 3. `FramePreview` — aperçu image par image (navigation, sans vidéo)
 
-Ouvre une **fenêtre statique + une barre de contrôle** qui ne joue rien par défaut. Saisissez un numéro d'image ou un temps quelconque dans la barre de contrôle et cette image apparaît **immédiatement** dans la fenêtre — pas de relecture depuis l'image 0, pas de pré-rendu de toute la vidéo.
+Ouvre une **fenêtre statique + une barre de contrôle** qui, par défaut, ne joue rien. Saisissez un numéro d'image ou un temps quelconque dans la barre de contrôle et cette image apparaît **immédiatement** dans la fenêtre — pas de relecture depuis l'image 0, pas de pré-rendu de toute la vidéo.
 
 Reprenez le fichier de la section 1, remplacez la dernière ligne `fast_record_scene(Demo, "demo.mp4")` par l'extrait ci-dessous (laissez la scène `Demo` telle quelle), et ajoutez un import en haut du fichier :
 
 ```python
 from real_time_manim import FramePreview   # à ajouter en haut du fichier
 
-FramePreview(Demo).run()   # ouvre la fenêtre d'aperçu image par image (par défaut : mode zone de texte)
+FramePreview(Demo).run()   # ouvre la fenêtre d'aperçu image par image (curseur par défaut)
 ```
 
-**Ce que vous verrez** : une fenêtre vidéo avec une barre de contrôle juste en dessous (une zone de texte plus trois boutons : Jump / Save PNG / Quit), et la barre de titre affiche `frame 0/150   t=0.000s` en direct. Dans la zone de texte, vous pouvez saisir :
+**Ce que vous verrez** : une fenêtre vidéo avec une barre de contrôle juste en dessous (une barre de progression déplaçable + deux boutons Save PNG / Quit), et la barre de titre affiche `frame 0/150   t=0.000s` en direct. Faites glisser la barre de progression pour échantillonner n'importe quelle image ; passez en mode zone de texte (`controls="input"`, une zone de texte + Jump / Save PNG / Quit) pour saisir :
 
 | Saisie | Signification |
 | --- | --- |
@@ -91,7 +92,19 @@ FramePreview(Demo).run()   # ouvre la fenêtre d'aperçu image par image (par d�
 | `p` | jouer depuis l'image courante (toute saisie interrompt) |
 | `q` | quitter |
 
-Pour le mode curseur, faites glisser le curseur pour échantillonner directement les images : `FramePreview(Demo, controls="slider").run()`.
+Mode zone de texte : `FramePreview(Demo, controls="input").run()`.
+
+La barre de contrôle est une fenêtre native sous Windows / macOS, et **elle existe aussi sous Linux** : une fenêtre X11 redimensionnable (dessinée avec pyglet + Pillow, déjà présents dans le paquet), qu'un gestionnaire de fenêtres en mosaïque peut intégrer à la disposition au lieu de recouvrir les autres fenêtres ; sans session GL/X11, ou avec `--no-bar`, elle retombe automatiquement sur l'entrée terminal.
+
+Sans écrire de script, vous pouvez aussi l'ouvrir directement (`Hello` est une classe de scène dans `my_scene.py`) :
+
+```bash
+python -m real_time_manim.preview my_scene:Hello            # à partir de l'image 0
+python -m real_time_manim.preview my_scene:Hello --at 300   # s'arrêter directement à l'image 300
+python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
+```
+
+`--out DIR` est le répertoire où `s` enregistre les PNG (par défaut `frames/`), `--fps` détermine la conversion entre numéros d'image et secondes, et `--quiet` réduit les impressions.
 
 Pour récupérer et enregistrer une image précise directement depuis un script (sans barre de contrôle), branchez le `FrameServer` qui se trouve derrière sur la scène `Demo` de la section 1 (là encore, ajoutez l'import en haut du fichier) :
 

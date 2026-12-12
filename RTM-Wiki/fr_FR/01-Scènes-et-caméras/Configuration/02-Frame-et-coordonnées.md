@@ -128,7 +128,7 @@ Le changement se situe entièrement dans le rendu d'image : ManimCE lit le nouve
 | --- | --- | --- | --- |
 | `top` / `bottom` | `Vector3D` | `[0, ±4, 0]` | lecture seule : les coordonnées du milieu du bord supérieur/inférieur ; pour placer des étiquettes, utilisez simplement `move_to(config.top)` |
 | `left_side` / `right_side` | `Vector3D` | `[±7.111..., 0, 0]` | lecture seule : les coordonnées du milieu du bord gauche/droit, idem ci-dessus |
-| `aspect_ratio` | `float` | `1.777...` | lecture seule : rapport d'aspect en pixels = 16/9. Non modifiable : la sortie de RTM est verrouillée sur 1920×1080, le frame est toujours en 16:9 |
+| `aspect_ratio` | `float` | `1.777...` | lecture seule : rapport d'aspect en pixels. Il suit `MLWindow(w, h)` (16/9 lorsque c'est du 16:9), ce n'est pas une valeur fixe ; pour changer le frame, modifiez la taille de la fenêtre |
 | `frame_size` | `tuple[int, int]` | `(1920, 1080)` | lecture seule : `(pixel_width, pixel_height)`, idem ci-dessus |
 
 #### Exemple : milieux des bords
@@ -182,7 +182,7 @@ Dans la vidéo, on voit clairement ces quatre ancrages toucher exactement les ce
 > Remarque :
 >
 > - `top` / `bottom` / `left_side` / `right_side` sont des propriétés calculées en lecture seule ; n'essayez pas de leur assigner une valeur. Pour placer quelque chose au bord, `move_to(config.top)` ou `to_edge(UP, buff=...)` fonctionnent tous les deux.
-> - `aspect_ratio` / `frame_size` sont également en lecture seule — « changer le frame » n'est pas possible ; la sortie pixel de RTM est toujours 1920×1080 (pour une démonstration de la correction forcée, voir l'exemple `MLWindow` dans [05-Options-d-enregistrement-et-de-fenêtre-de-RTM](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md)).
+> - `aspect_ratio` / `frame_size` sont également en lecture seule — pour « changer le frame », modifiez `MLWindow(w, h)` : le rapport d'aspect en pixels détermine `frame_width = frame_height * w / h` (démonstration dans l'exemple `MLWindow` de [05-Options-d-enregistrement-et-de-fenêtre-de-RTM](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md)).
 
 Parmi les trois exemples, `frame_layout` et `edge_points` sont identiques pixel pour pixel (114 images / 1,90 s, 156 images / 2,60 s) ; `frame_override` a le même nombre d'images (114 images), et les deux côtés finissent par être cohérents (le bogue d'incohérence de conversion courbes/lignes droites a été corrigé le 2026-10-16, clip re-rendu le 2026-10-17) ; pour la comparaison, voir `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
 

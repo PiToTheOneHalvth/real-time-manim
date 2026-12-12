@@ -119,7 +119,7 @@ Que le carré puisse être dessiné prouve que `setup()` s'exécute avant `const
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 
-> Remarque : `MLWindow(1920, 1080)` est corrigé de force en 1920×1080 et affiche une ligne d'indication ; ce n'est pas une erreur, et vous n'avez pas besoin de changer la taille.
+> Remarque : `MLWindow(w, h)` produit exactement la taille demandée (nombres pairs de 320 à 7680) ; une combinaison valide mais non testée imprime une ligne d'indication, et une taille hors limites lève `OutputFormatError`.
 >
 > Placez dans `setup()` toute préparation partagée par plusieurs scènes — RTM a ajouté un appel de cycle de vie dédié pour cela, et le viseur `self.camera.frame` de `MovingCameraScene` est créé dans `setup()`.
 

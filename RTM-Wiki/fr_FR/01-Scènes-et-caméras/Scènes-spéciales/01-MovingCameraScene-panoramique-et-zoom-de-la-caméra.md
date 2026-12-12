@@ -66,7 +66,7 @@ Pendant la lecture, il fait apparaître le carré gauche en fondu, puis vérifie
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> **Remarque** : `MLWindow(1920, 1080)` est corrigé de force en 1920×1080 et affiche une ligne ; ce n’est pas une erreur, donc ne changez pas la taille.
+> **Remarque** : `MLWindow(w, h)` produit exactement la taille demandée (nombres pairs de 320 à 7680) ; une combinaison valide mais non testée imprime une ligne d’indication, et une taille hors limites lève `OutputFormatError`.
 >
 > Les deux étiquettes se trouvent **à l’intérieur** du carré (coordonnées monde), donc elles grossissent avec lui lorsque la caméra zoome — ce qui est exactement la preuve que « la caméra se déplace vraiment ».
 >

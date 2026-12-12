@@ -86,18 +86,35 @@ sudo apt install libvulkan1 libxcb1
 
 # Fedora
 sudo dnf install vulkan-loader libxcb
+
+# Arch
+sudo pacman -S vulkan-icd-loader libxcb
 ```
 
-Le wheel Linux x86-64 embarque déjà `vulkan_core.so` : aucune compilation. Sur une autre architecture seulement, lancez `bash native/build_linux.sh --install`.
+Le wheel Linux x86-64 embarque déjà `vulkan_core.so` : aucune compilation. Sur une autre architecture seulement, ou pour modifier le moteur de rendu lui-même, il faut compiler une fois :
 
-Une session de bureau est nécessaire. Sur une machine sans écran (serveur, conteneur, SSH seul), utilisez Xvfb :
+```bash
+sudo apt install build-essential libvulkan-dev libxcb1-dev   # compilateur + en-têtes
+bash native/build_linux.sh --install                          # -> real_time_manim/vulkan_core.so
+```
+
+`native/build_linux.sh` est équivalent à `build.ps1` / `build_mac.sh` : il compile les mêmes sources avec `cc -fPIC -shared`, en liant `-lvulkan -lxcb`, et le produit se trouve dans `dist/release/vulkan_core.so` (avec `--install`, il est copié dans le répertoire du paquet). Les shaders SPIR-V sont fournis avec le dépôt ; aucun compilateur de shaders n’est nécessaire.
+
+**Une session de bureau est indispensable.** Sur une machine sans écran — serveur, conteneur, session SSH seule — la fenêtre n’a nulle part où s’accrocher et RTM signale directement l’erreur :
+
+```
+RuntimeError: no X11 display: DISPLAY is unset, so the renderer cannot open a window.
+real-time-manim needs a desktop session; on a headless machine run it under Xvfb ...
+```
+
+Pour exporter des images sans tête, utilisez Xvfb :
 
 ```bash
 Xvfb :99 -screen 0 1920x1080x24 &
 DISPLAY=:99 python scene.py
 ```
 
-Le pilote Vulkan vient de votre pilote graphique (Mesa ou celui du constructeur). Un pilote logiciel (Mesa `lavapipe`) fonctionne aussi.
+Remarque sur le GPU : le pilote Vulkan vient de votre pilote graphique (Mesa ou le paquet du constructeur) ; un pilote logiciel (Mesa `lavapipe`) fonctionne aussi — c’est ainsi que la CI du projet rend des images sur des machines sans GPU.
 
 ## 4. Installer ffmpeg (nécessaire pour l’enregistrement vidéo)
 
@@ -111,6 +128,11 @@ brew install ffmpeg
 ```bash
 # Windows : winget, ou téléchargez depuis le site officiel et ajoutez-le au PATH
 winget install ffmpeg
+```
+
+```bash
+# Linux
+sudo apt install ffmpeg
 ```
 
 Vérifiez :
