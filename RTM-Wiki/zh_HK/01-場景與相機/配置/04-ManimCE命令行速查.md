@@ -101,10 +101,10 @@ class QualityTiersDemo(Scene):
             Text("-qk    3840x2160 @ 60", font_size=32, color=GREY_B),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #五檔畫質從上到下排好
         note = Text("RTM: no tiers - size and fps are explicit", font_size=34,
-                    color=ORANGE).to_edge(DOWN, buff=0.7)   #RTM 只有這一檔
+                    color=ORANGE).to_edge(DOWN, buff=0.7)   ##RTM 沒有檔位：尺寸和幀率直接給
         self.add(rows)   #把五檔畫質放進場景
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   #五檔畫質淡入
-        win.play(Write(note), run_time=0.7)   #寫出 RTM 的固定檔位
+        win.play(Write(note), run_time=0.7)   ##寫出 RTM 的預設輸出
         win.play(Wait(0.5))   #進行 0.5s 的等待
         win.close()   #關閉 RTM 窗口
 ```

@@ -101,10 +101,10 @@ class QualityTiersDemo(Scene):
             Text("-qk    3840x2160 @ 60", font_size=32, color=GREY_B),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # 5つの品質 tier を上から下へ配置
         note = Text("RTM: no tiers - size and fps are explicit", font_size=34,
-                    color=ORANGE).to_edge(DOWN, buff=0.7)   # RTM にはこの tier しかない
+                    color=ORANGE).to_edge(DOWN, buff=0.7)   ##RTM にはプリセットがない（サイズと fps を直接指定）
         self.add(rows)   # 5つの品質 tier をシーンに追加
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   # 5つの品質 tier をフェードイン
-        win.play(Write(note), run_time=0.7)   # RTM の固定 tier を書き出す
+        win.play(Write(note), run_time=0.7)   ##RTM の既定出力を書き出す
         win.play(Wait(0.5))   # 0.5秒待つ
         win.close()   # RTM ウィンドウを閉じる
 ```

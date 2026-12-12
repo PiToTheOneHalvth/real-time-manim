@@ -101,10 +101,10 @@ class QualityTiersDemo(Scene):
             Text("-qk    3840x2160 @ 60", font_size=32, color=GREY_B),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # разложить пять уровней качества сверху вниз
         note = Text("RTM: no tiers - size and fps are explicit", font_size=34,
-                    color=ORANGE).to_edge(DOWN, buff=0.7)   # в RTM есть только этот один уровень
+                    color=ORANGE).to_edge(DOWN, buff=0.7)   ##у RTM нет уровней: размер и fps задаются явно
         self.add(rows)   # поместить пять уровней качества в сцену
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   # плавно проявить пять уровней качества
-        win.play(Write(note), run_time=0.7)   # написать фиксированный уровень RTM
+        win.play(Write(note), run_time=0.7)   ##вывести вывод RTM по умолчанию
         win.play(Wait(0.5))   # подождать 0.5 с
         win.close()   # закрыть окно RTM
 ```
