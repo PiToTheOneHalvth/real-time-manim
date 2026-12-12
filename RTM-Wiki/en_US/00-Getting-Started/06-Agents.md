@@ -32,14 +32,18 @@ Hard facts (do not contradict these):
     win.scene = self           # REQUIRED binding
     win.play(...)              # playback goes through the window, not self.play
     win.close()                # REQUIRED, or nothing is flushed
-- Output is fixed at 1920x1080 @ 60 fps: no -ql/-qm quality flags, no --fps,
-  no transparent output, manim.cfg is mostly not read.
+- Output defaults to 1920x1080 @ 60 fps and is set in Python: the scene's
+  MLWindow(w, h, fps=...) owns the format (any even 320-7680 px side, integer
+  1-240 fps, area <= 33.2 Mpx); a recorder only overrides it when you pass
+  width=/height=/fps=. There are still no -ql/-qm quality flags, no --fps and
+  no transparent output; manim.cfg is mostly not read.
 - MathTex compiles via Typst when the typst extra is installed (no LaTeX needed);
   Tex always needs LaTeX.
 - Reference (read before coding, in this order): RTM-Wiki/agent/README.md first,
-  then the domain file (runtime, scene-camera, mobject, animation-transform,
-  animation-motion, geometry, text, coords-charts, three-d, graph-vector, utils),
-  then gotchas.md for errors, patterns.md for recipes.
+  setup.md when the machine is new, perf.md before adding jobs= or optimising,
+  debug.md when a frame looks wrong, then the domain file (runtime, scene-camera,
+  mobject, animation-transform, animation-motion, geometry, text, coords-charts,
+  three-d, graph-vector, utils), then gotchas.md for errors, patterns.md for recipes.
 ```
 
 ### Explanation
@@ -50,21 +54,31 @@ Hard facts (do not contradict these):
 
 ## 3. Point it at the agent wiki
 
-The repo contains a whole **agent-facing condensed reference**: `RTM-Wiki/agent/`, 14 files covering all of chapters 00–08 plus an error catalog and recipes:
+The repo contains a whole **agent-facing condensed reference**: `RTM-Wiki/agent/`, 20 English pages.
+They are a reformat of this manual plus three pages the manual does not have:
 
 | File | Covers |
 | --- | --- |
-| `README.md` | Overview: facts, hard constraints, entry points, execution modes, read order (**read it first**) |
-| `runtime.md` | Install, run, MLWindow, recording, arbitrary frames, Timeline |
-| `scene-camera.md` | Scene lifecycle, play/wait, adding to screen, special scenes, cameras, config |
-| `mobject.md` / `animation-transform.md` / `animation-motion.md` / `geometry.md` / `text.md` / `coords-charts.md` / `three-d.md` / `graph-vector.md` / `utils.md` | Domain references (matching chapters 01–08 of this manual) |
-| `gotchas.md` | Error catalog: error → cause → fix (read before debugging) |
-| `patterns.md` | Copy-pasteable recipes: scene skeletons, updaters, cameras, 3D, charts… |
+| `README.md` | the model, the ManimCE differences, rules, entry points, execution modes, caches, file map, manual map (**read it first**) |
+| `setup.md` | the machine: install per platform, display/Xvfb, GPU pick, ffmpeg, fonts, env vars, CI recipe, and a one-second probe that proves all of it |
+| `debug.md` | looking at what you produced: stills, contact sheet, the slider for motion, `count_only`/`segment`, the env-gated traces, visual symptom catalogue |
+| `perf.md` | what is fast: why the default beats `jobs` below 8 s, mesh vs painter, the image/text cost model, `RTM_DIAGNOSTICS` |
+| `runtime.md` | install, run, `MLWindow`, recording, arbitrary frames, `Timeline` |
+| `scene-camera.md` | scene lifecycle, play/wait, adding to screen, special scenes, cameras, config |
+| `mobject.md` / `animation-transform.md` / `animation-motion.md` / `geometry.md` / `text.md` / `coords-charts.md` / `three-d.md` / `graph-vector.md` / `utils.md` | domain references, matching chapters 01–08 of this manual |
+| `gotchas.md` | error catalogue: error → cause → fix |
+| `patterns.md` | copy-pasteable recipes |
+| `runbook.md` / `filmcraft.md` / `style.md` | making a film a person will watch: pipeline, craft, measured style values |
 
-Two ways to feed it:
+Three ways to feed it:
 
-1. **The agent runs inside the repo** (Claude Code / Codex / Hermes): do nothing — the repo-root `AGENTS.md` routes them to `RTM-Wiki/agent/README.md` automatically;
-2. **Web chat**: it can't read the repo; the block from section 2 is enough. For more, paste the whole `agent/README.md` after it.
+1. **The agent runs inside the repo** (Claude Code / Codex / Hermes): do nothing — the repo-root
+   `AGENTS.md` routes it to `RTM-Wiki/agent/README.md`;
+2. **The agent has the package installed but no clone**: `python -m real_time_manim` prints the index,
+   `--full` prints every page concatenated, `--path` the folder; `real_time_manim.llms()` does the
+   same from Python;
+3. **A web chat that can only take one paste**: give it `llms-full.txt` (the whole agent wiki in one
+   file, ~750 KB) or the block from section 2.
 
 ## 4. The minimal scene skeleton
 
@@ -100,7 +114,7 @@ fast_record_scene(MyScene, "out.mp4")# export to out.mp4 in the project director
 | Forgot `win.scene = self` | `RuntimeError: win.play() called before the scene was bound...` | Bind it inside `construct` |
 | Forgot `win.close()` | Empty/incomplete output file | Call `win.close()` at the end |
 | Bare Mobject passed to `win.play` | `TypeError: Unexpected argument ... passed to MLWindow.play()` | Wrap it in `FadeIn`/`Create`/`Write` |
-| `-ql` / `--fps 30` / `-t` flags | They don't exist | Output is fixed at 1920×1080@60, one quality only |
+| `-ql` / `--fps 30` / `-t` flags | They don't exist | Set the format in Python: `MLWindow(1280, 720, fps=30)` or `fast_record_scene(..., width=1280, height=720, fps=30)` |
 | Invented an RTM API that doesn't exist | `AttributeError` | Have it read the matching `RTM-Wiki/agent/` file first, or grep the source |
 
 ## 6. Workflow: let it run the code itself

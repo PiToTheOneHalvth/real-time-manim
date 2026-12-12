@@ -1,6 +1,6 @@
 # Quality and Output
 
-The group of manim `config` keys covering "quality and output" — resolution, frame rate, format, output file name, ... — is **mostly not wired up** in RTM: RTM does not go through the manim renderer, quality is fixed at 1920×1080@60, and the frame rate and output file name are given by the recording function's `fps` / `out_path`.
+The group of manim `config` keys covering "quality and output" — resolution, frame rate, format, output file name, ... — is **mostly not wired up** in RTM: RTM does not go through the manim renderer, and the output format is set in Python — the scene's `MLWindow(w, h, fps=)` (default 1920×1080@60) owns it, a recorder's `width=`/`height=`/`fps=` overrides it, and `RTM_RESOLUTION`/`RTM_FPS` set the default for a shell — while the output file name is given by the recording function's `out_path`.
 
 Only one key on this whole page is actually wired up: `background_color` (background colour); change it and the effect is immediate — there is a clip below. There are two other exceptions: `seed` takes effect indirectly, and `renderer` is one key you should never set.
 
@@ -88,7 +88,7 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # label colour: a light background needs a dark colour to stay legible
 
     def construct(self):
-        win = MLWindow(1920, 1080)   # create an RTM window
+        win = MLWindow(960, 540)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         self.camera.background_color = self.BG   # hand "background_color" to the camera: that is the clear colour
         label = Text("background_color = %s" % self.BG, font_size=38,

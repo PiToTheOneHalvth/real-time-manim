@@ -33,7 +33,7 @@ fast_record_scene(Demo, "demo.mp4")# export to demo.mp4 in the project directory
 **What you'll see**: nothing on screen; the console prints, in order:
 
 ```
-[FastRecord] Pipe: 960x540 @ 60 fps (bgra) -> .../demo.mp4
+[FastRecord] Pipe: 1920x1080 @ 60 fps (bgra) -> .../demo.mp4
 [record] window #1 -> .../demo.mp4
 [FastRecord] Saved: .../demo.mp4 (150 frames, ... KB)
 ```

@@ -10,11 +10,11 @@ This page is the only place in the whole wiki that contains ManimCE content; it 
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `-ql` | tier | — | low quality 854×480 @ 15 FPS. RTM equivalent: none — fixed at 1920×1080@60 |
-| `-qm` | tier | — | medium quality 1280×720 @ 30 FPS. RTM equivalent: same as above |
-| `-qh` | tier | default | high quality 1920×1080 @ 60 FPS. This is RTM's default output |
-| `-qp` | tier | — | production quality 2560×1440 @ 60 FPS. RTM equivalent: same as above |
-| `-qk` | tier | — | 4K 3840×2160 @ 60 FPS. RTM equivalent: same as above |
+| `-ql` | tier | — | low quality 854×480 @ 15 FPS. RTM equivalent: `MLWindow(856, 480, fps=15)` — 854 is odd, and every side must be even |
+| `-qm` | tier | — | medium quality 1280×720 @ 30 FPS. RTM equivalent: `MLWindow(1280, 720, fps=30)` |
+| `-qh` | tier | default | high quality 1920×1080 @ 60 FPS. This is RTM's default output (`MLWindow()` with no size, or `fast_record_scene` with no `width=`/`height=`/`fps=`) |
+| `-qp` | tier | — | production quality 2560×1440 @ 60 FPS. RTM equivalent: `MLWindow(2560, 1440)` |
+| `-qk` | tier | — | 4K 3840×2160 @ 60 FPS. RTM equivalent: `MLWindow(3840, 2160)` (honoured; only 1080p60 is byte-checked) |
 | `-r, --resolution W,H` | `W,H` | from `manim.cfg` | custom resolution (`W;H`, `W,H`, `W-H` all work). RTM equivalent: `MLWindow(w, h)` or `fast_record_scene(width=, height=)` |
 | `--fps, --frame_rate F` | `float` | `60` | custom frame rate. RTM equivalent: `fast_record_scene(fps=...)` (integer 1–240) |
 | `--format [png\|gif\|mp4\|webm\|mov]` | enum | `mp4` | output format (`png` = images only). RTM: mp4 only; for frame-by-frame images use `segment=(...)` |
@@ -154,7 +154,7 @@ Memory aid: `-o name` on the command line corresponds to `out_path`, `--fps` cor
 
 > Note: `fast_record_scene`'s second argument is directly a **file path** (with `.mp4`), not the command line's "name without extension"; the scene argument can be a class, an instance, or a no-arg callable (see the `scene` sample in [05-RTM-Record-and-Window-Options](05-RTM-Record-and-Window-Options.md)).
 
-**Summary**: ManimCE's command-line flags do not exist at all in RTM; quality is fixed at 1080p60, the output is given by the two arguments `out_path`/`fps`, and to see the effect use `hidden=False` or `record_scene`.
+**Summary**: ManimCE's command-line flags do not exist at all in RTM; the format comes from the scene's `MLWindow(w, h, fps=)` (default 1080p60) or the recorder's `width=`/`height=`/`fps=`, the output path and rate from `out_path`/`fps`, and to see the effect use `hidden=False` or `record_scene`.
 
 If you really want to run ManimCE's command line (say, just to get a low-resolution draft), install ManimCE separately first (`pip install "real-time-manim[test]"` or `pip install manim`); after that the `manim` command works as usual — except that is not RTM's picture.
 

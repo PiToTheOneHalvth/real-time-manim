@@ -49,7 +49,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
 ```
 
-- Output is fixed at **1920×1080@60** (a script that writes `MLWindow(1920, 1080)` is corrected and prints a notice; that is expected);
+- Output defaults to **1920×1080@60** (`MLWindow(w, h, fps=)` chooses another: any even 320–7680 px side, integer 1–240 fps; a legal but untested pair prints one notice, an absurd value raises `OutputFormatError`);
 - Running a script needs `PYTHONPATH` pointing at the real-time-manim repository root (or run from inside that repository);
 - Every page's `<video>` lives under `assets/RTM output/`, named `<page>-<sample>.mp4`.
 
