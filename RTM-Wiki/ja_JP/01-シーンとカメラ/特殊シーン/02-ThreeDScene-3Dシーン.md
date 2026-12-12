@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | ソース参照 | `get_axes()` のパラメータ。アップストリームのデフォルトには廃止された `tick_frequency` が含まれるため、サンプルでは独自の `AXIS_CFG` に置き換えています |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | `get_sphere()` のデフォルトパラメータ。`get_sphere(**kwargs)` でその場で上書きできます |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | サブクラス独自のデフォルト斜めビュー（`ThreeDScene` が保存する `-135°` ではなく `-110°` であることに注意） |
-| `low_quality_config` | `dict` | ソース参照 | **気にする価値なし**: RTMは常に1080p60なので、この低品質オーバーライドは決して発動しません |
+| `low_quality_config` | `dict` | ソース参照 | **気にする必要なし**: これは ManimCE が `-ql` ティアに与える上書き設定です。RTM にはティアがないため、このフィールドは読み取られません |
 | `**kwargs` | `Any` | — | `ThreeDScene.__init__` に転送されます |
 
 > **戻り値**: なし（インスタンスを構築します）。
@@ -458,7 +458,7 @@ class SpecialDemo(SpecialThreeDScene):
 >
 > `SpecialThreeDScene` のデフォルトビューは `phi=70° theta=-110°` であり、`ThreeDScene` のコンストラクタに保存されている `-135°` とは異なります。混同しないでください。
 >
-> `low_quality_config` は `-ql` 低品質レンダリング向けです。RTMは常に1080p60なので、到達しません。
+> `low_quality_config` は ManimCE の `-ql` 低画質ティア向けに用意されています。RTM にはティアがないため、このフィールドが読み取られることはありません。
 
 ---
 

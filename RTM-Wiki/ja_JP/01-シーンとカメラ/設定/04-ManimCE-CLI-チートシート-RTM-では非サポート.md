@@ -10,13 +10,13 @@ RTM **にはコマンドラインがありません**。`manim` CLI のフラグ
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `-ql` | tier | — | 低品質 854×480 @ 15 FPS。RTM では同等機能なし — 1920×1080@60 に固定 |
-| `-qm` | tier | — | 中品質 1280×720 @ 30 FPS。RTM では同上 |
-| `-qh` | tier | default | 高品質 1920×1080 @ 60 FPS。RTM の固定出力はまさにこの tier です |
-| `-qp` | tier | — | プロダクション品質 2560×1440 @ 60 FPS。RTM では同上 |
-| `-qk` | tier | — | 4K 3840×2160 @ 60 FPS。RTM では同上 |
-| `-r, --resolution W,H` | `W,H` | `manim.cfg` から | カスタム解像度（`W;H`, `W,H`, `W-H` すべて可）。RTM では同等機能 `MLWindow(w, h)`、ただし 1920×1080 のみ |
-| `--fps, --frame_rate F` | `float` | `60` | カスタムフレームレート。RTM では同等機能 `fast_record_scene(fps=...)`、ただし 60 のみ |
+| `-ql` | ティア | — | 低画質 854×480 @ 15 FPS。RTM の等価物: `MLWindow(856, 480, fps=15)` — 854 は奇数で、辺長は偶数でなければならない |
+| `-qm` | ティア | — | 中画質 1280×720 @ 30 FPS。RTM の等価物: `MLWindow(1280, 720, fps=30)` |
+| `-qh` | ティア | デフォルト | 高画質 1920×1080 @ 60 FPS。これが RTM のデフォルト出力です（`MLWindow()` にサイズを書かない、または `fast_record_scene` に `width=`/`height=`/`fps=` を渡さない場合） |
+| `-qp` | ティア | — | プロダクション画質 2560×1440 @ 60 FPS。RTM の等価物: `MLWindow(2560, 1440)` |
+| `-qk` | ティア | — | 4K 3840×2160 @ 60 FPS。RTM の等価物: `MLWindow(3840, 2160)`（受け付けられる。バイト単位で検証されているのは 1080p60 のみ） |
+| `-r, --resolution W,H` | `W,H` | `manim.cfg` から | カスタム解像度（`W;H`, `W,H`, `W-H` すべて可）。RTM の等価物: `MLWindow(w, h)` または `fast_record_scene(width=, height=)` |
+| `--fps, --frame_rate F` | `float` | `60` | カスタムフレームレート。RTM の等価物: `fast_record_scene(fps=...)`（整数 1〜240） |
 | `--format [png\|gif\|mp4\|webm\|mov]` | enum | `mp4` | 出力形式（`png` = 画像のみ）。RTM では mp4 のみ。フレームごとの画像は `segment=(...)` を使用 |
 | `-o, --output_file name` | `str` | 自動命名 | 出力ファイル名を指定。RTM では同等機能 `out_path="my_video.mp4"` |
 | `--media_dir path` | path | `./media` | 動画/LaTeX などすべての成果物のルートディレクトリ。RTM では同等機能 `out_path` が直接ファイルパスを与える |
@@ -77,9 +77,9 @@ from real_time_manim.record import fast_record_scene
 fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 ```
 
-#### サンプル：品質 tier `-q`
+#### サンプル：画質ティア `-q`
 
-5つの tier と RTM の固定 tier を画面上に並べます：ManimCE は 854×480@15 から 4K@60 まで選べますが、RTM は唯一の 1920×1080@60 のみです。
+5つのプリセットと RTM の既定出力を並べて比較します。ManimCE は 854×480@15 から 4K@60 まで選べますが、RTM にプリセットはなく、サイズとフレームレートは `MLWindow(w, h, fps=)` で直接指定します（既定 1920×1080@60）。
 
 ```python
 from manim import (
@@ -109,13 +109,13 @@ class QualityTiersDemo(Scene):
         win.close()   # RTM ウィンドウを閉じる
 ```
 
-このコードの動作：5つの品質 tier（`-ql` から `-qk`、解像度 @ フレームレート）を縦に並べてフェードインし、`-qh` を黄色でハイライトします。これが RTM の固定出力 tier です。最後に画面下部に「RTM = 1920x1080 @ 60 only」と書き出します。
+このコードの動作：`-ql` から `-qk` までの5つの画質ティア（解像度 @ フレームレート）を1列に並べてフェードインし、`-qh` を黄色でハイライトします——これは ManimCE のデフォルトティアに対応します。最後に画面下部へ「RTM: no tiers - size and fps are explicit」と書き出します。
 
-この動画から覚えるべきことはひとつだけです：**RTM には tier がありません**。渡したサイズ/フレームレートはすべて 1080p60 に強制されます（強制ヒントの実際の映像は [05-RTMの録画とウィンドウオプション](05-RTMの録画とウィンドウオプション.md) の `MLWindow` サンプルを参照）。
+この動画から覚えるべきことはひとつだけです：**RTM はティアを分けません**。サイズ/フレームレートは `MLWindow(w, h, fps=)` または `fast_record_scene(width=, height=, fps=)` で直接指定します（実際の映像は [05-RTMの録画とウィンドウオプション](05-RTMの録画とウィンドウオプション.md) の `MLWindow` サンプルを参照）。
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-quality_tiers.mp4" controls width="560"></video>
 
-> 注意: `-q` tier と `--fps` は RTM には一切の入口がありません。`MLWindow(w, h)` や `fast_record_scene(fps=...)` に値を入れるのは「強制ヒントを1行出す」ためだけです。より速くレンダリングされる低解像度プレビューが欲しい場合の唯一の選択肢は、レンダリング後に ffmpeg でダウンスケールすることです。
+> 注意: `-q` ティアと `--fps` に対応する RTM のパラメータはありません——サイズとフレームレートは**明示的**です：`MLWindow(w, h, fps=...)` または `fast_record_scene(width=, height=, fps=)` に渡したとおりに出力されます（320〜7680 px の任意の偶数、1〜240 の整数 fps）。素早い低解像度プレビューが欲しい場合は、より小さな `width=`/`height=` でそのまま録画してください。
 
 #### サンプル：コマンドライン <-> RTM 呼び出し
 
@@ -154,7 +154,7 @@ class CliEquivDemo(Scene):
 
 > 注意: `fast_record_scene` の第2引数は直接的に **ファイルパス**（`.mp4` 付き）であり、コマンドラインの「拡張子なしの名前」ではありません。シーン引数にはクラス、インスタンス、または引数なしの callable を渡せます（`scene` サンプルは [05-RTMの録画とウィンドウオプション](05-RTMの録画とウィンドウオプション.md) を参照）。
 
-**まとめ**：ManimCE のコマンドラインフラグは RTM には一切存在しません。品質は 1080p60 に固定され、出力は `out_path`/`fps` の2つの引数で与えられ、効果を確認するには `hidden=False` または `record_scene` を使います。
+**まとめ**：ManimCE のコマンドラインフラグは RTM には一切存在しません。フォーマットはシーンの `MLWindow(w, h, fps=)`（デフォルト 1080p60）または録画関数の `width=`/`height=`/`fps=` で与えられ、出力パスとフレームレートは `out_path`/`fps` で与えられ、効果を確認するには `hidden=False` または `record_scene` を使います。
 
 本当に ManimCE のコマンドラインを実行したい場合（たとえば低解像度のドラフトを得るため）、先に ManimCE を別途インストールしてください（`pip install "real-time-manim[test]"` または `pip install manim`）。その後は `manim` コマンドが通常どおり動作しますが、それは RTM の映像ではありません。
 
