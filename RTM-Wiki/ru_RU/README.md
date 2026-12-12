@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
 ```
 
-- Вывод фиксирован на **1920×1080@60** (скрипт, который задаёт `MLWindow(1920, 1080)`, исправляется и выводит уведомление; это ожидаемо);
+- Вывод по умолчанию — **1920×1080@60** (`MLWindow(w, h, fps=)` может задать другой: чётная сторона 320–7680 px, целое 1–240 fps; допустимая, но непроверенная комбинация печатает одну строку-подсказку, а значение за пределами вызывает `OutputFormatError`);
 - Для запуска скрипта требуется `PYTHONPATH`, указывающий на корень репозитория real-time-manim (или запуск изнутри этого репозитория);
 - Каждый `<video>` страницы находится в `../en_US/<chapter>/assets/RTM output` и называется `<page>-<sample>.mp4`.
 

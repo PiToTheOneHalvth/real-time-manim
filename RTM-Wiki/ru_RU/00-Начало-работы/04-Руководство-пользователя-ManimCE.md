@@ -16,8 +16,8 @@
 | `from manim import *` | `from real_time_manim import *` | То же пространство имён (RTM поставляется с ManimCE) |
 | `self.play(...)` | `win.play(...)` | В RTM воспроизведение идёт через окно; `self.play` тоже работает после привязки окна, но методы сцены, которые внутри вызывают `self.play` (например, `move_camera`), требуют сначала `self.play = win.play` |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait` импортируется из `real_time_manim.vulkan_bind` (также доступен в верхнеуровневом `from real_time_manim import *`) |
-| `-ql / -qm / -qh / -qp / -qk` | нет | Единственное качество — 1920×1080@60; всё остальное принудительно исправляется и выводит `[rtm] forcing ...` |
-| `--fps 30` | нет | Частота кадров только 60 |
+| `-ql / -qm / -qh / -qp / -qk` | нет | RTM не делит вывод на уровни качества: размер задаётся через `MLWindow(w, h)`, частота кадров — через `fps=` |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | Целое число 1–240, так и делайте |
 | `-o name` | `out_path="xxx.mp4"` | Передайте путь к файлу, оканчивающийся на `.mp4`, напрямую |
 | `--format png` / `-s` (сохранить последний кадр) | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | Сохранить любой кадр как PNG за O(1); экспортировать сегмент как каталог BMP |
 | `--save_sections` / `next_section` | нет (файлы не создаются) | Разбейте на несколько сцен и запишите каждую, или нарежьте с помощью ffmpeg |
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   # создаёт окно RTM (размер принудительно исправляется до 1920×1080)
+        win = MLWindow(1920, 1080)   # создаёт окно RTM (по умолчанию 1920×1080@60; через w, h, fps= можно выбрать другие)
         win.scene = self   # привязывает сцену к окну (обязательно)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # рисует квадрат за 1 секунду
