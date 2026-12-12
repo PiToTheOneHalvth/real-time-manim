@@ -37,4 +37,4 @@
 | [02-프레임과-좌표계](구성/02-프레임과-좌표계.md) | frame_width · top |
 | [03-경로와-창](구성/03-경로와-창.md) | config · out_path |
 | [04-ManimCE-CLI-치트-시트-RTM에서는-지원하지-않음](구성/04-ManimCE-CLI-치트-시트-RTM에서는-지원하지-않음.md) | 주요 렌더링 매개변수 · 전역 / 출력 / 사용성 플래그 및 하위 명령 · manim 명령 ↔ RTM 호출 |
-| [05-RTM의-녹화-및-창-옵션](구성/05-RTM의-녹화-및-창-옵션.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · MLWindow.enable_fast_record(...) |
+| [05-RTM의-녹화-및-창-옵션](구성/05-RTM의-녹화-및-창-옵션.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · 실행 스위치(진단 / 정적 프레임 레이어 / 컴파일 힌트) · MLWindow.enable_fast_record(...) |

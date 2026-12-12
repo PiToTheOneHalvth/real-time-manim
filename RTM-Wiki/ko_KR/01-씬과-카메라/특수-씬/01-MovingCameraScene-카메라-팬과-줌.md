@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 참고: `MLWindow(1920, 1080)`은 1920×1080으로 강제 보정되고 한 줄을 출력해요; 오류가 아니니 크기를 바꾸지 마세요.
+> 참고: `MLWindow(w, h)`는 요청한 크기 그대로 출력해요(짝수 변 320–7680); 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
 >
 > 두 레이블은 사각형 **안에**(월드 좌표) 있으므로, 카메라가 줌인하면 사각형과 함께 커져요 — 이것이 바로 "카메라가 정말 움직이고 있다"는 증거예요.
 >

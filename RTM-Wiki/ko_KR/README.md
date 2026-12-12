@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
 ```
 
-- 출력은 **1920×1080@60**으로 고정되어 있습니다 (`MLWindow(1920, 1080)`을 작성하는 스크립트는 수정되고 알림이 인쇄됩니다. 이는 예상된 동작입니다);
+- 출력 기본값은 **1920×1080@60**이에요(`MLWindow(w, h, fps=)`로 다른 값 선택: 짝수 변 320–7680 px, 정수 1–240 fps; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 값은 `OutputFormatError`를 발생시켜요);
 - 스크립트를 실행하려면 `PYTHONPATH`가 real-time-manim 저장소 루트를 가리켜야 합니다 (또는 해당 저장소 내부에서 실행해야 합니다);
 - 모든 페이지의 `<video>`는 `../en_US/<chapter>/assets/RTM output` 아래에 있으며, 이름은 `<page>-<sample>.mp4`입니다.
 

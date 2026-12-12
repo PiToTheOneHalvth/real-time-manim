@@ -22,7 +22,7 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo 선 너비 배수; **연결되지 않음**: RTM은 획을 자체적으로 래스터화하며 이 계수를 사용하지 않아요 |
 | `use_z_index` | `bool` | `True` | `z_index` 기준으로 정렬해 그릴지 여부; `True`/`False`를 **받아들임**, 두 엔진 모두에서 유효 (런타임에 속성을 바꿔도 동작, 예제 3 참고) |
 | `background` | `PixelArray \| None` | `None` | 초기 배경 픽셀 배열; **연결되지 않음**, 픽셀 배열 전용 |
-| `pixel_height` | `int \| None` | `None` → `config`에서 가져옴 | 출력 픽셀 높이; **변경 권장하지 않음**: RTM은 1920×1080만 출력하므로 무엇을 넘겨도 화면이 바뀌지 않아요 |
+| `pixel_height` | `int \| None` | `None` → `config`에서 가져옴 | 출력 픽셀 높이; **변경 권장하지 않음**: RTM의 출력 크기는 `MLWindow(w, h)`가 정하며, 이 매개변수를 채워도 화면이 바뀌지 않아요 |
 | `pixel_width` | `int \| None` | `None` → `config`에서 가져옴 | 출력 픽셀 너비; 위와 같음 |
 | `frame_height` | `float \| None` | `None` → `config`에서 가져옴 | 논리 프레임 높이 (기본값 8.0); **변경 권장하지 않음**: 좌표 변환은 항상 `config` 프레임을 따르므로 바꿔도 효과가 없어요 |
 | `frame_width` | `float \| None` | `None` → `config`에서 가져옴 | 논리 프레임 너비 (기본값 14.222); 위와 같음 |
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - 배경색은 언제든 바꿀 수 있고 즉시 적용되므로 "색 전환"에는 별도 애니메이션이 필요 없어요.
 > - `background_opacity`는 카메라에 기록된 숫자일 뿐이며 영상 내보낼 때 버려져요 — 반투명 효과를 원하면 mobject 자체에 `fill_opacity`를 설정하고, 배경이 흐려지기를 기대하지 마세요.
-> - `MLWindow(1920, 1080)`은 강제로 1920×1080으로 보정되고 안내 문구 한 줄을 출력해요; 오류가 아니에요.
+> - `MLWindow(1920, 1080)`은 요청한 크기 그대로 출력해요; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄만 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
 
 ### Camera.is_in_frame(mobject)
 

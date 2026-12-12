@@ -10,13 +10,13 @@ RTM에는 **명령줄이 없습니다**: `manim` CLI의 플래그를 설치하�
 
 | 매개변수 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `-ql` | tier | — | 저화질 854×480 @ 15 FPS. RTM 대응: 없음 — 1920×1080@60으로 고정 |
-| `-qm` | tier | — | 중간 화질 1280×720 @ 30 FPS. RTM 대응: 위와 동일 |
-| `-qh` | tier | default | 고화질 1920×1080 @ 60 FPS. RTM의 고정 출력이 정확히 이 등급 |
-| `-qp` | tier | — | 프로덕션 화질 2560×1440 @ 60 FPS. RTM 대응: 위와 동일 |
-| `-qk` | tier | — | 4K 3840×2160 @ 60 FPS. RTM 대응: 위와 동일 |
-| `-r, --resolution W,H` | `W,H` | `manim.cfg`에서 가져옴 | 사용자 지정 해상도 (`W;H`, `W,H`, `W-H` 모두 동작). RTM 대응: `MLWindow(w, h)`, 1920×1080만 가능 |
-| `--fps, --frame_rate F` | `float` | `60` | 사용자 지정 프레임 레이트. RTM 대응: `fast_record_scene(fps=...)`, 60만 가능 |
+| `-ql` | tier | — | 저화질 854×480 @ 15 FPS. RTM 대응: `MLWindow(856, 480, fps=15)` — 854는 홀수이고 변 길이는 짝수여야 해요 |
+| `-qm` | tier | — | 중간 화질 1280×720 @ 30 FPS. RTM 대응: `MLWindow(1280, 720, fps=30)` |
+| `-qh` | tier | default | 고화질 1920×1080 @ 60 FPS. 이것이 RTM의 기본 출력이에요(`MLWindow()`에 크기를 쓰지 않거나, `fast_record_scene`에 `width=`/`height=`/`fps=`를 주지 않을 때) |
+| `-qp` | tier | — | 프로덕션 화질 2560×1440 @ 60 FPS. RTM 대응: `MLWindow(2560, 1440)` |
+| `-qk` | tier | — | 4K 3840×2160 @ 60 FPS. RTM 대응: `MLWindow(3840, 2160)`(허용돼요; 1080p60만 바이트 단위로 검증되어 있어요) |
+| `-r, --resolution W,H` | `W,H` | `manim.cfg`에서 가져옴 | 사용자 지정 해상도 (`W;H`, `W,H`, `W-H` 모두 동작). RTM 대응: `MLWindow(w, h)` 또는 `fast_record_scene(width=, height=)` |
+| `--fps, --frame_rate F` | `float` | `60` | 사용자 지정 프레임 레이트. RTM 대응: `fast_record_scene(fps=...)` (정수 1–240) |
 | `--format [png\|gif\|mp4\|webm\|mov]` | enum | `mp4` | 출력 형식 (`png` = 이미지만). RTM: mp4만 가능하며, 프레임별 이미지는 `segment=(...)` 사용 |
 | `-o, --output_file name` | `str` | 자동 명명 | 출력 파일 이름 지정. RTM 대응: `out_path="my_video.mp4"` |
 | `--media_dir path` | path | `./media` | 비디오/LaTeX 등 모든 산출물의 루트 디렉터리. RTM 대응: `out_path`가 파일 경로를 직접 지정 |
@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### 예제: 화질 등급 `-q`
 
-다섯 개 등급과 RTM의 고정 등급을 나란히 화면에 표시합니다: ManimCE는 854×480@15부터 4K@60까지 선택할 수 있지만, RTM은 단일 1920×1080@60 등급만 있습니다.
+다섯 프리셋과 RTM의 기본 출력을 나란히 비교해요. ManimCE는 854×480@15부터 4K@60까지 고를 수 있지만, RTM에는 프리셋이 없고 크기와 프레임레이트를 `MLWindow(w, h, fps=)`로 직접 지정해요(기본 1920×1080@60).
 
 ```python
 from manim import (
@@ -109,13 +109,13 @@ class QualityTiersDemo(Scene):
         win.close()   # RTM 창 닫기
 ```
 
-이 코드가 하는 일: 다섯 개 화질 등급 `-ql`부터 `-qk`(해상도 @ 프레임 레이트)까지를 한 열로 배치하고 화면에 페이드 인하며, `-qh`는 노란색으로 강조됩니다 — 이것이 RTM의 고정 출력 등급입니다. 마지막으로 화면 하단에 "RTM = 1920x1080 @ 60 only"를 작성합니다.
+이 코드가 하는 일: 다섯 개 화질 등급 `-ql`부터 `-qk`(해상도 @ 프레임 레이트)까지를 한 열로 배치하고 화면에 페이드 인하며, `-qh`는 노란색으로 강조됩니다 — 이것이 ManimCE의 기본 등급입니다. 마지막으로 화면 하단에 "RTM: no tiers - size and fps are explicit"를 작성합니다.
 
-이 비디오에서 기억할 것은 하나면 충분합니다: **RTM에는 등급이 없습니다**; 어떤 크기/프레임 레이트를 전달하든 1080p60으로 강제 보정됩니다 (강제 안내의 실제 화면은 [05-RTM의-녹화-및-창-옵션](05-RTM의-녹화-및-창-옵션.md)의 `MLWindow` 예제를 참조하세요).
+이 비디오에서 기억할 것은 하나면 충분합니다: **RTM에는 등급이 없습니다**; 크기/프레임 레이트는 `MLWindow(w, h, fps=)` 또는 `fast_record_scene(width=, height=, fps=)`로 직접 지정해요 (실제 화면은 [05-RTM의-녹화-및-창-옵션](05-RTM의-녹화-및-창-옵션.md)의 `MLWindow` 예제를 참조하세요).
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-quality_tiers.mp4" controls width="560"></video>
 
-> 참고: `-q` 등급과 `--fps`는 RTM에서 진입점이 전혀 없습니다. `MLWindow(w, h)`나 `fast_record_scene(fps=...)`에 채우는 값은 "강제 안내 한 줄을 띄우는" 역할만 합니다. 더 빠르게 렌더링되는 저해상도 미리보기를 원한다면 유일한 방법은 렌더링 후 ffmpeg로 축소하는 것입니다.
+> 참고: `-q` 등급과 `--fps`는 RTM에서 대응 매개변수가 없습니다 — 크기와 프레임 레이트는 **명시적**이에요: `MLWindow(w, h, fps=...)` 또는 `fast_record_scene(width=, height=, fps=)`에 준 값 그대로 출력됩니다 (임의의 짝수 320–7680 px, 정수 1–240 fps). 빠른 저해상도 미리보기를 원한다면 더 작은 `width=`/`height=`로 바로 녹화하세요.
 
 #### 예제: 명령줄 <-> RTM 호출
 

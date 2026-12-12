@@ -31,7 +31,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다 (크기는 1920×1080으로 강제 보정됩니다)
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다 (기본 1920×1080@60; w, h, fps=로 다른 값 선택)
         win.scene = self   # 씬을 창에 바인딩합니다 (필수)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # 1초 동안 원을 페이드 인합니다

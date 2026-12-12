@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | 소스 참고 | `get_axes()`의 매개변수예요. 업스트림 기본값에 이미 사라진 `tick_frequency`가 들어 있어서 예제에서는 자체 `AXIS_CFG`로 바꿔 넣어요 |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | `get_sphere()`의 기본 매개변수로, `get_sphere(**kwargs)`가 그 자리에서 덮어쓸 수 있어요 |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | 서브클래스 자체의 기본 사선 뷰예요(`ThreeDScene`이 저장하는 `-135°`가 아니라 `-110°`라는 점에 주의하세요) |
-| `low_quality_config` | `dict` | 소스 참고 | **신경 쓸 필요 없음**: RTM은 항상 1080p60이라 이 저품질 오버라이드는 절대 발동하지 않아요 |
+| `low_quality_config` | `dict` | 소스 참고 | **신경 쓸 필요 없음**: ManimCE가 `-ql` 등급에 주는 오버라이드 설정이며, RTM에는 등급이 없어서 이 필드를 읽지 않아요 |
 | `**kwargs` | `Any` | — | `ThreeDScene.__init__`으로 전달돼요 |
 
 > **반환**: 없음(인스턴스를 생성해요).
@@ -458,7 +458,7 @@ class SpecialDemo(SpecialThreeDScene):
 >
 > `SpecialThreeDScene`의 기본 뷰는 `phi=70° theta=-110°`로, `ThreeDScene` 생성자에 저장되는 `-135°`와 같지 않으니 섞어 쓰지 마세요.
 >
-> `low_quality_config`는 `-ql` 저품질 렌더링용이라, RTM은 항상 1080p60이라 절대 쓰이지 않아요.
+> `low_quality_config`는 ManimCE의 `-ql` 저화질 등급을 위한 설정이에요; RTM에는 등급이 없어서 이 필드는 영원히 읽히지 않아요.
 
 ---
 
