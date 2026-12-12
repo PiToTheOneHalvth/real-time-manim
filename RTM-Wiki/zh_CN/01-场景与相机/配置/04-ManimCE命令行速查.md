@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### 样例：画质档位 `-q`
 
-五个档位和 RTM 的固定档位上屏对照：ManimCE 可以在 854×480@15 到 4K@60 之间挑，RTM 只有 1920×1080@60 一档。
+五个档位和 RTM 的默认输出并排对照：ManimCE 可以在 854×480@15 到 4K@60 之间挑；RTM 没有档位，尺寸和帧率由 `MLWindow(w, h, fps=)` 直接给（默认 1920×1080@60）。
 
 ```python
 from manim import (

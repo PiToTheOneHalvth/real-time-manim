@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### Sample: quality tiers `-q`
 
-Five tiers and RTM's fixed tier side by side on screen: ManimCE can pick from 854×480@15 up to 4K@60, while RTM has only the single 1920×1080@60 tier.
+Five tiers beside RTM's default output: ManimCE picks anywhere from 854×480@15 to 4K@60; RTM has no tiers — size and rate come straight from `MLWindow(w, h, fps=)` (1920×1080@60 by default).
 
 ```python
 from manim import (
