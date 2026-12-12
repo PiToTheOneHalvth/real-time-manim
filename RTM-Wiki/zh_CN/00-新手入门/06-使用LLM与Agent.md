@@ -54,21 +54,26 @@ Hard facts (do not contradict these):
 
 ## 3. 让它读 agent wiki
 
-仓库里有一整套**写给 agent 的压缩参考**：`RTM-Wiki/agent/`，20 个文件，覆盖 00–08 全部章节 + 环境配置 + 调试 + 性能 + 报错目录 + 配方：
+仓库里有一整套**写给 agent 的英文压缩参考**：`RTM-Wiki/agent/`，20 页。它基本是本手册的重排，另外多了三页手册里没有的内容：
 
 | 文件 | 内容 |
 | --- | --- |
-| `README.md` | 总览：事实、硬约束、入口、执行模式、阅读顺序（**先读它**） |
-| `runtime.md` | 安装、运行、MLWindow、录制、任意帧、Timeline |
+| `README.md` | 心智模型、与 ManimCE 的差异、规则、入口、执行模式、缓存、文件地图、手册地图（**先读它**） |
+| `setup.md` | 机器本身：各平台安装、显示/Xvfb、GPU 选择、ffmpeg、字体、环境变量、CI 配方，以及一个一秒钟就能证明这些的探针 |
+| `debug.md` | 怎么看产物：静帧、contact sheet、运动用滑条、`count_only`/`segment`、环境变量轨迹、视觉问题病历表 |
+| `perf.md` | 什么快：为什么 8 秒以下默认就比 `jobs` 快、mesh vs painter、图片/文字的成本模型、`RTM_DIAGNOSTICS` |
+| `runtime.md` | 安装、运行、`MLWindow`、录制、任意帧、`Timeline` |
 | `scene-camera.md` | 场景生命周期、play/wait、上屏、专用场景、相机、config |
 | `mobject.md` / `animation-transform.md` / `animation-motion.md` / `geometry.md` / `text.md` / `coords-charts.md` / `three-d.md` / `graph-vector.md` / `utils.md` | 各领域速查（和本手册 01–08 章一一对应） |
-| `gotchas.md` | 报错目录：错误 → 原因 → 修法（调试前必读） |
-| `patterns.md` | 可复制的配方：场景骨架、更新器、相机、3D、图表…… |
+| `gotchas.md` | 报错目录：错误 → 原因 → 修法 |
+| `patterns.md` | 可复制的配方 |
+| `runbook.md` / `filmcraft.md` / `style.md` | 拍给人看的片子：流水线、手艺、量化风格值 |
 
-两种喂法：
+三种喂法：
 
-1. **agent 在仓库里跑**（Claude Code / Codex / Hermes）：什么都不用做——仓库根目录的 `AGENTS.md` 会把它们自动导向 `RTM-Wiki/agent/README.md`；
-2. **网页聊天**：读不了仓库，把第 2 节的块粘过去就够用；想要更全，再把 `agent/README.md` 的内容整个贴一遍。
+1. **agent 在仓库里跑**（Claude Code / Codex / Hermes）：什么都不用做——仓库根的 `AGENTS.md` 会把它导向 `RTM-Wiki/agent/README.md`；
+2. **agent 只装了包、没有仓库**：`python -m real_time_manim` 打印索引，`--full` 打印拼接后的全文，`--path` 打印目录；Python 里用 `real_time_manim.llms()`；
+3. **只能粘一段的网页聊天**：给它 `llms-full.txt`（整份 agent wiki 一个文件，约 750 KB），或者第 2 节那段上下文。
 
 ## 4. 最小场景骨架
 
