@@ -33,15 +33,16 @@ fast_record_scene(Demo, "demo.mp4")# nach demo.mp4 im Projektverzeichnis exporti
 **Was Sie sehen werden**: nichts auf dem Bildschirm; die Konsole gibt der Reihe nach aus:
 
 ```
-[rtm] forcing 1920x1080: RTM supports high quality only (asked for 960x540)
 [FastRecord] Pipe: 1920x1080 @ 60 fps (bgra) -> .../demo.mp4
 [record] window #1 -> .../demo.mp4
 [FastRecord] Saved: .../demo.mp4 (150 frames, ... KB)
 ```
 
-Die erste Zeile ist der normale Hinweis „Größe zwangsweise auf 1920×1080 korrigiert“. `150 frames` = eine 2,5-Sekunden-Animation × 60 fps — **jeder Frame landet exakt auf der Festplatte**, passend zu den Dauern in den `win.play`-Aufrufen.
+Die erste Zeile ist die Aufnahme-Pipeline: 1920×1080 ist die Größe, die das `MLWindow` in der Szene anfordert (und zugleich der Standardwert). **Unter macOS läuft dieser Weg standardmäßig über VideoToolbox** (die Logzeile lautet `[FastRecord] VideoToolbox: ...`, ffmpeg wird nicht durchlaufen); erst mit `RTM_MAC_VT=0` geht es zurück auf die obige x264-Pipeline (die Logzeile lautet dann wieder `[FastRecord] Pipe: ...`).
 
-Häufige Parameter: `out_path` (standardmäßig `~/Downloads/output.mp4`, wenn weggelassen), `hidden=False` (**lässt das Fenster während des Renderns erscheinen und bleibt trotzdem frame-genau** — verwenden Sie dies, wenn Sie zusehen und trotzdem ein exaktes Video benötigen), `fps` (nur 60). Alle Parameter: [RTM record and window options](../01-Szenen-und-Kameras/Konfiguration/05-RTMs-Aufzeichnungs-und-Fensteroptionen.md).
+`150 frames` = eine 2,5-Sekunden-Animation × 60 fps — **jeder Frame landet exakt auf der Festplatte**, passend zu den Dauern in den `win.play`-Aufrufen.
+
+Häufige Parameter: `out_path` (standardmäßig `~/Downloads/output.mp4`, wenn weggelassen), `hidden=False` (**lässt das Fenster während des Renderns erscheinen und bleibt trotzdem frame-genau** — verwenden Sie dies, wenn Sie zusehen und trotzdem ein exaktes Video benötigen), `fps=` (jede ganze Zahl von 1–240). Alle Parameter: [RTM record and window options](../01-Szenen-und-Kameras/Konfiguration/05-RTMs-Aufzeichnungs-und-Fensteroptionen.md).
 
 ## 2. `record_scene` — Live-Aufnahme mit sichtbarem Fenster (Sie sehen das Fenster)
 
@@ -77,10 +78,10 @@ Nehmen Sie die Datei aus Abschnitt 1, ersetzen Sie die letzte Zeile `fast_record
 ```python
 from real_time_manim import FramePreview   # oben in der Datei hinzufügen
 
-FramePreview(Demo).run()   # das Frame-Vorschaufenster öffnen (Standard: Textfeld-Modus)
+FramePreview(Demo).run()   # das Frame-Vorschaufenster öffnen (Standard: Schieberegler)
 ```
 
-**Was Sie sehen werden**: ein Videofenster mit einer direkt darunter angebrachten Steuerleiste (ein Textfeld plus drei Schaltflächen: Jump / Save PNG / Quit), und die Titelleiste zeigt live `frame 0/150   t=0.000s`. In das Textfeld können Sie eingeben:
+**Was Sie sehen werden**: ein Videofenster, direkt darunter eine Steuerleiste (ein ziehbarer Fortschrittsbalken plus die beiden Schaltflächen Save PNG / Quit), und die Titelleiste zeigt live `frame 0/150   t=0.000s`. Ziehen Sie den Fortschrittsbalken, um einen beliebigen Frame abzutasten; im Eingabefeld-Modus (`controls="input"`, Textfeld + Jump / Save PNG / Quit) können Sie eingeben:
 
 | Eingabe | Bedeutung |
 | --- | --- |
@@ -91,7 +92,19 @@ FramePreview(Demo).run()   # das Frame-Vorschaufenster öffnen (Standard: Textfe
 | `p` | ab dem aktuellen Frame abspielen (jede Eingabe unterbricht) |
 | `q` | beenden |
 
-Im Slider-Modus ziehen Sie den Schieberegler, um Frames direkt abzutasten: `FramePreview(Demo, controls="slider").run()`.
+Eingabefeld-Modus: `FramePreview(Demo, controls="input").run()`.
+
+Die Steuerleiste ist unter Windows / macOS ein natives Fenster und **unter Linux ebenfalls vorhanden**: ein in der Größe veränderbares X11-Fenster (gezeichnet mit dem bereits im Paket enthaltenen pyglet + Pillow), das ein Kachel-Fenstermanager in das Layout einordnen kann, statt andere Fenster zu verdecken; ohne GL/X11-Sitzung oder mit `--no-bar` fällt sie automatisch auf Terminal-Eingabe zurück.
+
+Sie lässt sich auch ohne Skript öffnen (`Hello` ist eine Szenenklasse in `my_scene.py`):
+
+```bash
+python -m real_time_manim.preview my_scene:Hello            # ab Frame 0
+python -m real_time_manim.preview my_scene:Hello --at 300   # direkt bei Frame 300 stehen bleiben
+python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
+```
+
+`--out DIR` ist das Verzeichnis, in das `s` die PNGs speichert (Standard `frames/`), `--fps` legt fest, wie Frame-Nummern und Sekunden umgerechnet werden, `--quiet` druckt weniger.
 
 Um einen bestimmten Frame direkt aus einem Skript abzugreifen und zu speichern (ohne Steuerleiste), hängen Sie den dahinterliegenden `FrameServer` an die `Demo`-Szene aus Abschnitt 1 an (fügen Sie ebenfalls den Import oben in der Datei hinzu):
 

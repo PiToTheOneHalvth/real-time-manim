@@ -119,7 +119,7 @@ Dass das Quadrat gezeichnet werden kann, beweist, dass `setup()` vor `construct(
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 
-> Hinweis: `MLWindow(1920, 1080)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Hinweiszeile aus; das ist kein Fehler, und Sie müssen die Größe nicht ändern.
+> Hinweis: `MLWindow(w, h)` gibt aus, was angefordert wird (gerade Kantenlänge 320–7680); gültige, aber ungetestete Kombinationen geben eine Hinweiszeile aus, Größen außerhalb der Grenzen lösen `OutputFormatError` aus.
 >
 > Legen Sie jede Vorbereitung, die mehrere Szenen gemeinsam nutzen, in `setup()` — RTM hat dafür einen eigenen Lebenszyklus-Aufruf hinzugefügt, und der Sucher `self.camera.frame` von `MovingCameraScene` wird in `setup()` erstellt.
 

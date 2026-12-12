@@ -120,7 +120,7 @@ Was dieser Code tut: drei gegenübergestellte Segmente.
 > - eine durch Frame-Extraktion verifizierte Schlussfolgerung: Die eigenen Konstruktorparameter `phi`/`theta`/`gamma`/`zoom` von `ThreeDCamera` **wirken beide** unter RTM und ManimCE (Segment 1); was wirklich „gespeichert, aber ungenutzt“ ist, sind `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` auf der `ThreeDScene`-Seite.
 > - trotzdem ist es im Alltag immer noch am besten, `self.set_camera_orientation(...)` explizit in `construct` aufzurufen — es hängt nicht von der Konstruktorkette ab und ist am direktesten und am einfachsten zu ändern.
 > - `shading_factor`/`default_distance` sind tote Parameter in 0.21, also nicht versuchen, sie abzustimmen.
-> - dass `MLWindow(1920, 1080)` zwangsweise auf 1920×1080 korrigiert wird, ist ein normaler Hinweis.
+> - `MLWindow(w, h)` gibt aus, was angefordert wird; gültige, aber ungetestete Kombinationen geben eine Hinweiszeile aus.
 
 ### ThreeDCamera-Ansichtsparameter (get_* / set_* / get_value_trackers)
 

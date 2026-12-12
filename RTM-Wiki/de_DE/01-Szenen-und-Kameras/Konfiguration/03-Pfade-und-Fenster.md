@@ -44,7 +44,7 @@ Aber manims eigene LaTeX-/Text-/Bild-Pipeline läuft weiterhin, und die Verzeich
 
 ### `config`-Fensterschlüssel (Spickzettel D, alle nicht angebunden)
 
-**Was dieser Code tut**: In ManimCE konfiguriert diese Schlüsselgruppe das OpenGL-Vorschaufenster (Position, Größe, Vollbild, Debug-Schalter); das Fenster von RTM wird durch `MLWindow(w, h)` erstellt, und die Größe kann nur 1920×1080 betragen.
+**Was dieser Code tut**: In ManimCE konfiguriert diese Schlüsselgruppe das OpenGL-Vorschaufenster (Position, Größe, Vollbild, Debug-Schalter); das Fenster von RTM wird durch `MLWindow(w, h, hidden, fps=)` erstellt, Größe/Bildrate werden genau hier angegeben (Standard 1920×1080@60, jede gerade Kantenlänge 320–7680 px, ganze Zahl 1–240 fps), diese Schlüssel selbst sind nicht angebunden.
 
 | Parameter | Typ | Standardwert | Beschreibung |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Aber manims eigene LaTeX-/Text-/Bild-Pipeline läuft weiterhin, und die Verzeich
 | `gui_location` | `tuple[int,...]` | `(0,0)` | nicht angebunden |
 | `fullscreen` | `bool` | `False` | nicht angebunden: Die aufgezeichnete Ausgabe ist immer ein 1920×1080-Frame, unabhängig davon, ob das Fenster im Vollbild ist |
 | `window_position` | `str` | `UR` | nicht angebunden: RTM verwaltet die Fensterposition nicht (die Popup-Position folgt dem System) |
-| `window_size` | `str \| tuple` | `default` | nicht angebunden: Die Fenstergröße = die beiden Parameter von `MLWindow(w, h)`, und nur 1920×1080 |
+| `window_size` | `str \| tuple` | `default` | nicht angebunden: Die Fenstergröße = die beiden Parameter von `MLWindow(w, h)` (Standard 1920×1080, jede gerade Kantenlänge 320–7680) |
 | `window_monitor` | `int` | `0` | nicht angebunden (auf welchem Monitor gerendert wird) |
 | `force_window` | `bool` | `False` | nicht angebunden: Um ein Fenster zu öffnen, verwenden Sie `fast_record_scene(hidden=False)` oder `record_scene` |
 | `enable_wireframe` | `bool` | `False` | nicht angebunden (Wireframe-Debug) |
@@ -69,7 +69,7 @@ Aber manims eigene LaTeX-/Text-/Bild-Pipeline läuft weiterhin, und die Verzeich
 | --- | --- | --- |
 | Ausgabedatei angeben | `fast_record_scene(..., out_path="my.mp4")` | das `out_path`-Beispiel in [05](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md) |
 | Ausgabe in ein Unterverzeichnis | `out_path="clips/my.mp4"` (Verzeichnis wird automatisch erstellt) | wie oben |
-| Fenstergröße | `MLWindow(w, h)` (nur 1920×1080) | das `MLWindow`-Beispiel in [05](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md) |
+| Fenstergröße | `MLWindow(w, h)` (Standard 1920×1080, jede gerade Kantenlänge 320–7680) | das `MLWindow`-Beispiel in [05](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md) |
 | Fenstersichtbarkeit | `fast_record_scene(..., hidden=...)` | wie oben |
 | Während des Renderns ansehen / Live-Aufzeichnung | `record_scene(...)` | das `record_scene`-Beispiel in [05](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md) |
 | Das temporäre manim-Verzeichnis behalten | `fast_record_scene(..., cleanup=False)` | [05](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md) |

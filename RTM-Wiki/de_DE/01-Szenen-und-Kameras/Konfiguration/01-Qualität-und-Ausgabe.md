@@ -1,6 +1,6 @@
 # Qualität und Ausgabe
 
-Die Menge der Schlüssel in manims `config`, die „Qualität und Ausgabe“ steuern — Auflösung, Bildrate, Format, Ausgabedateiname, ... —, ist in RTM **größtenteils nicht angebunden**: RTM geht nicht durch den manim-Renderer, die Qualität ist fest auf 1920×1080@60 gesetzt, und Bildrate sowie Ausgabedateiname werden durch die `fps` / `out_path` der Aufnahmefunktion vorgegeben.
+Die Menge der Schlüssel in manims `config`, die „Qualität und Ausgabe“ steuern — Auflösung, Bildrate, Format, Ausgabedateiname, ... —, ist in RTM **größtenteils nicht angebunden**: RTM geht nicht durch den manim-Renderer, das Ausgabeformat wird in Python angegeben — das `MLWindow(w, h, fps=)` der Szene (Standard 1920×1080@60) entscheidet, `width=`/`height=`/`fps=` des Recorders können es überschreiben, `RTM_RESOLUTION`/`RTM_FPS` setzen einen Vorgabewert für eine Shell; den Ausgabedateinamen gibt `out_path` der Aufnahmefunktion an.
 
 Nur ein einziger Schlüssel auf dieser ganzen Seite ist tatsächlich angebunden: `background_color` (Hintergrundfarbe); ändere ihn, und die Wirkung ist sofort sichtbar — unten gibt es einen Clip. Es gibt zwei weitere Ausnahmen: `seed` wirkt indirekt, und `renderer` ist etwas, das du stattdessen nicht ausfüllen solltest.
 
@@ -14,10 +14,10 @@ Die folgende Tabelle markiert Punkt für Punkt den Anbindungsstatus von RTM und 
 
 | Parameter | Typ | Standardwert | Beschreibung |
 | --- | --- | --- | --- |
-| `pixel_width` | `int` | `1920` | nicht angebunden: die Ausgabebreite ist immer 1920, bestimmt durch die Größe von `MLWindow(w, h)` (und du kannst nur 1920×1080 übergeben) |
-| `pixel_height` | `int` | `1080` | nicht angebunden: die Ausgabehöhe ist immer 1080, wie oben |
-| `quality` | `str \| None` | `high_quality` | nicht angebunden: du **kannst** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality` **eintragen**, aber RTM hat nur die einzige Stufe 1920×1080@60, sodass sich das Bild unabhängig davon nicht ändert, was du einträgst |
-| `frame_rate` | `float` | `60` | nicht angebunden: die Bildrate wird durch `fast_record_scene(fps=...)` vorgegeben, und nur 60 wird unterstützt; alles andere wird zwangsweise korrigiert |
+| `pixel_width` | `int` | `1920` | nicht angebunden: die Ausgabebreite wird durch `MLWindow(w, h)` bestimmt (jede gerade Zahl 320–7680 px) |
+| `pixel_height` | `int` | `1080` | nicht angebunden: die Ausgabehöhe, wie oben |
+| `quality` | `str \| None` | `high_quality` | nicht angebunden: du **kannst** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality` **eintragen**, aber RTM ändert die Parameter nicht nach Stufe, das Bild bleibt unabhängig davon gleich (Größe/Bildrate über `MLWindow(w, h, fps=)`) |
+| `frame_rate` | `float` | `60` | nicht angebunden: die Bildrate wird durch `fast_record_scene(fps=...)` oder `MLWindow(..., fps=)` vorgegeben (ganze Zahl 1–240) |
 | `format` | `str \| None` | `mp4` | nicht angebunden: du **kannst** `png` / `gif` / `mp4` / `webm` / `mov` **eintragen**, aber RTM gibt nur `mp4` aus; um ein Bild pro Frame zu erhalten, nutze `segment=(...)`, um BMP zu exportieren |
 | `output_file` | `str` | `""` | nicht angebunden: der Ausgabedateiname wird durch `fast_record_scene(out_path=...)` vorgegeben |
 | `background_color` | `ManimColor` | `BLACK` | **angebunden**: der einzige Schlüssel, der funktioniert, siehe den Abschnitt unten |
@@ -49,8 +49,8 @@ Um Qualität/Ausgabe zu ändern, sind die entsprechenden Einstiegspunkte in RTM 
 
 | Was du ändern möchtest | In RTM verwenden | Beschreibung |
 | --- | --- | --- |
-| Auflösung | `MLWindow(w, h)` | nur 1920×1080; alles andere wird zwangsweise korrigiert und ein Hinweis ausgegeben |
-| Bildrate | `fast_record_scene(fps=...)` | nur 60, wie oben |
+| Auflösung | `MLWindow(w, h)` | jede gerade Zahl 320–7680 px (Fläche ≤ 33,2 Mpx); außerhalb der Matrix wird eine Hinweiszeile ausgegeben |
+| Bildrate | `fast_record_scene(fps=...)` / `MLWindow(..., fps=)` | jede ganze Zahl 1–240, wie oben |
 | Ausgabedateiname | `fast_record_scene(out_path=...)` | gib den Dateipfad direkt an; er geht nicht durch die `media_dir`-Verzeichnisvorlage |
 | Hintergrundfarbe | `self.camera.background_color` | das Beispiel weiter unten auf dieser Seite |
 | Log-Menge | `fast_record_scene(verbose=...)` | `True` gibt eine Fortschrittszeile pro Fenster aus, `False` ist der stille Modus |

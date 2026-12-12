@@ -66,7 +66,7 @@ Während der Wiedergabe blendet er das linke Quadrat ein und prüft dann, ob `se
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> Hinweis: `MLWindow(1920, 1080)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Zeile aus; das ist kein Fehler, also die Größe nicht ändern.
+> Hinweis: `MLWindow(w, h)` gibt aus, was angefordert wird (gerade Kantenlänge 320–7680); gültige, aber ungetestete Kombinationen geben eine Hinweiszeile aus, Größen außerhalb der Grenzen lösen `OutputFormatError` aus.
 >
 > Die beiden Beschriftungen liegen **innerhalb** des Quadrats (Weltkoordinaten), skalieren beim Hineinzoomen der Kamera also mit — was genau der Beweis dafür ist, dass „die Kamera sich wirklich bewegt“.
 >

@@ -78,7 +78,8 @@ Das Bauen der nativen Bibliothek aus dem Quellcode erfolgt mit `bash native/buil
 
 ### Vulkan unter Linux (X11/XCB)
 
-Der Linux-Renderer öffnet ein X11-Fenster über XCB (ein Wayland-Desktop funktioniert über XWayland). Installieren Sie den Vulkan-Loader und die X-Client-Bibliothek:
+Der Linux-Renderer öffnet sein X11-Fenster über XCB, daher funktioniert jede Desktop-Umgebung — ein Wayland-Desktop ebenso, über XWayland.
+Installieren Sie zuerst den Vulkan-Loader und die X-Client-Bibliothek:
 
 ```bash
 # Debian / Ubuntu
@@ -86,18 +87,39 @@ sudo apt install libvulkan1 libxcb1
 
 # Fedora
 sudo dnf install vulkan-loader libxcb
+
+# Arch
+sudo pacman -S vulkan-icd-loader libxcb
 ```
 
-Das Linux-x86-64-Wheel enthält `vulkan_core.so` bereits — kein Build nötig. Nur auf einer anderen Architektur `bash native/build_linux.sh --install` ausführen.
+Das Linux-x86-64-Wheel enthält `vulkan_core.so` bereits — kein Build nötig. Nur auf einer anderen Architektur oder wenn Sie den Renderer selbst ändern, müssen Sie einmal bauen:
 
-Eine Desktop-Sitzung ist erforderlich. Auf einem Rechner ohne Bildschirm (Server, Container, nur SSH) Xvfb verwenden:
+```bash
+sudo apt install build-essential libvulkan-dev libxcb1-dev   # Compiler + Header
+bash native/build_linux.sh --install                          # -> real_time_manim/vulkan_core.so
+```
+
+`native/build_linux.sh` ist zu `build.ps1` / `build_mac.sh` gleichwertig: Es kompiliert dieselben Quelldateien
+mit `cc -fPIC -shared`, linkt gegen `-lvulkan -lxcb`, das Ergebnis liegt in `dist/release/vulkan_core.so`
+(mit `--install` wird es in das Paketverzeichnis kopiert). Die SPIR-V-Shader liegen bereits im Repository bei,
+ein Shader-Compiler ist nicht nötig.
+
+**Eine Desktop-Sitzung ist Voraussetzung.** Auf einem Rechner ohne Bildschirm — Server, Container, reine SSH-Sitzung — hat das Fenster keinen Platz und RTM bricht direkt ab:
+
+```
+RuntimeError: no X11 display: DISPLAY is unset, so the renderer cannot open a window.
+real-time-manim needs a desktop session; on a headless machine run it under Xvfb ...
+```
+
+Für den kopflosen Export von Frames verwenden Sie Xvfb:
 
 ```bash
 Xvfb :99 -screen 0 1920x1080x24 &
 DISPLAY=:99 python scene.py
 ```
 
-Der Vulkan-Treiber kommt von Ihrem Grafiktreiber (Mesa oder Hersteller). Ein Software-Treiber (Mesa `lavapipe`) funktioniert ebenfalls.
+Hinweis zur Grafikkarte: Der Vulkan-Treiber kommt von Ihrem Grafiktreiber (Mesa oder Hersteller); ein Software-Treiber (Mesa `lavapipe`) funktioniert ebenfalls,
+die CI des Projekts rendert ihre Frames genau so auf einem Rechner ohne GPU.
 
 ## 4. ffmpeg installieren (für Videoaufnahmen erforderlich)
 
@@ -111,6 +133,11 @@ brew install ffmpeg
 ```bash
 # Windows: winget oder von der offiziellen Website herunterladen und zu PATH hinzufügen
 winget install ffmpeg
+```
+
+```bash
+# Linux
+sudo apt install ffmpeg
 ```
 
 Überprüfen Sie:

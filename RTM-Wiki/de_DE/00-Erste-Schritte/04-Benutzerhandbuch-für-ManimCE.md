@@ -1,7 +1,6 @@
 # Benutzerhandbuch für ManimCE
 
 Wenn du zuvor Animationen mit **ManimCE** (dem `manim`-Kommandozeilenwerkzeug) geschrieben hast, ordnet diese Seite jede Funktion ihrem Gegenstück in Real-Time-Manim zu. **RTM hat kein `manim`-Kommando, keine Kommandozeilen-Flags und liest keine `manim.cfg`.**
-
 ## Schnellste Migration (drei Schritte)
 
 1. Ändere den Import von `from manim import ...` zu `from real_time_manim import ...` (RTM liefert ein vollständiges ManimCE 0.21.0 mit — Formen, Farben und Animationen werden **exakt genauso verwendet**);
@@ -16,8 +15,8 @@ Wenn du zuvor Animationen mit **ManimCE** (dem `manim`-Kommandozeilenwerkzeug) g
 | `from manim import *` | `from real_time_manim import *` | Derselbe Namensraum (RTM liefert ManimCE mit) |
 | `self.play(...)` | `win.play(...)` | In RTM läuft die Wiedergabe über das Fenster; `self.play` funktioniert ebenfalls, nachdem das Fenster gebunden wurde, aber Szenenmethoden, die intern `self.play` aufrufen (wie `move_camera`), benötigen zuvor `self.play = win.play` |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait` wird aus `real_time_manim.vulkan_bind` importiert (ebenfalls im Top-Level-`from real_time_manim import *` enthalten) |
-| `-ql / -qm / -qh / -qp / -qk` | keine | Die einzige Qualität ist 1920×1080@60; alles andere wird zwangsweise korrigiert und gibt `[rtm] forcing ...` aus |
-| `--fps 30` | keine | Die Bildrate ist ausschließlich 60 |
+| `-ql / -qm / -qh / -qp / -qk` | keine | RTM kennt keine Qualitätsstufen: Die Größe legst du mit `MLWindow(w, h)` fest, die Bildrate mit `fps=` |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | Ganze Zahl 1–240, einfach so übergeben |
 | `-o name` | `out_path="xxx.mp4"` | Übergib direkt einen Dateipfad, der auf `.mp4` endet |
 | `--format png` / `-s` (letzten Frame speichern) | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | Speichere jeden beliebigen Frame als PNG in O(1); exportiere ein Segment als Verzeichnis von BMPs |
 | `--save_sections` / `next_section` | keine (erzeugt keine Dateien) | Teile in mehrere Szenen auf und rendere jede einzeln, oder schneide mit ffmpeg |
