@@ -1,6 +1,6 @@
 # Quality and Output
 
-The group of manim `config` keys covering "quality and output" — resolution, frame rate, format, output file name, ... — is **mostly not wired up** in RTM: RTM does not go through the manim renderer: the output format is set in Python — the scene's `MLWindow(w, h, fps=)` (default 1920×1080@60) owns it, a recorder's `width=`/`height=`/`fps=` overrides it, and `RTM_RESOLUTION`/`RTM_FPS` set the default for a shell — while the output file name is given by the recording function's `out_path`.
+The group of manim `config` keys covering "quality and output" — resolution, frame rate, format, output file name, ... — is **mostly not wired up** in RTM: RTM does not go through the manim renderer, and the output format is set in Python — the scene's `MLWindow(w, h, fps=)` (default 1920×1080@60) owns it, a recorder's `width=`/`height=`/`fps=` overrides it, and `RTM_RESOLUTION`/`RTM_FPS` set the default for a shell — while the output file name is given by the recording function's `out_path`.
 
 Only one key on this whole page is actually wired up: `background_color` (background colour); change it and the effect is immediate — there is a clip below. There are two other exceptions: `seed` takes effect indirectly, and `renderer` is one key you should never set.
 
