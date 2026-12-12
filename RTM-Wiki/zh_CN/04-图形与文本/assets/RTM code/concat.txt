@@ -1,1 +1,1 @@
-file 'C:\Users\begin\Desktop\RTM-Wiki\04-图形与文本\assets\RTM code\final\14b-表格方法\create.mp4'
+file '/tmp/opencode/rtm-main/RTM-Wiki/zh_CN/04-图形与文本/assets/RTM code/final/08-文本Text/registerfont.mp4'

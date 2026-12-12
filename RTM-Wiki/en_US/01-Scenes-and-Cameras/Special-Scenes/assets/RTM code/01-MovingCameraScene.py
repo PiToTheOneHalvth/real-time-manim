@@ -167,6 +167,7 @@ if __name__ == "__main__":
 
     if not only:
         for out_name, names in PAIRS:
-            dst = os.path.join(ASSETS, "RTM output", out_name + ".mp4")
+            PAGE = os.path.splitext(os.path.basename(__file__))[0]
+            dst = os.path.join(ASSETS, "RTM output", PAGE + "-" + out_name + ".mp4")
             concat(names, dst)
             print("concat ->", dst, os.path.getsize(dst), "bytes")

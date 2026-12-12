@@ -222,5 +222,5 @@ if __name__ == "__main__":
             continue
         src = os.path.join(OUT, name + ".mp4")
         if os.path.exists(src):
-            shutil.copy(src, os.path.join(HERE, "..", PAGE + "-" + name + ".mp4"))
+            shutil.copy(src, os.path.join(ASSETS, "RTM output", PAGE + "-" + name + ".mp4"))
             print("publish ->", PAGE + "-" + name + ".mp4")
