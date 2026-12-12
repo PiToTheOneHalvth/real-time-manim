@@ -2,7 +2,7 @@
 
 > scope: create/erase (`Create`/`Uncreate`/`Write`/`Unwrite`/`DrawBorderThenFill`/`ShowPartial`/`Add`/`ShowIncreasingSubsets`/`ShowSubmobjectsOneByOne`/`SpiralIn`), matching transforms, core transforms, method/function-driven transforms, state/style transforms, positional/copy transforms, fade transforms, emphasis, grow, fade.
 > src: `../zh_CN/03-动画/` (`创建与擦除`, `匹配变换`, `变换`, `强调与提示`, `生长出现`, `淡入淡出`) + `real_time_manim/animations/`.
-> Import rule (all entries): RTM-own classes come from `real_time_manim.vulkan_bind` (or `real_time_manim.animations`); classes **not** in RTM's own export list resolve from top-level `real_time_manim` = bundled ManimCE 0.21. See `README.md` §2/§3.
+> Import rule (all entries): RTM-own classes come from `real_time_manim.vulkan_bind` (or `real_time_manim.animations`); classes **not** in RTM's own export list resolve from top-level `real_time_manim` = bundled ManimCE 0.21. See `README.md` §2/§5.
 
 ## create / erase
 

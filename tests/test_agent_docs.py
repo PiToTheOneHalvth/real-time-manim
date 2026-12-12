@@ -231,3 +231,20 @@ def test_debug_page_names_the_public_api():
         assert hasattr(rtm.FrameServer, method), "FrameServer.%s" % method
     for method in ("run", "close", "time_of", "frame_of"):
         assert hasattr(rtm.FramePreview, method), "FramePreview.%s" % method
+
+def test_manual_map_points_at_real_folders():
+    """The human-manual map in the agent README names folders that exist.
+
+    The section is located by its heading text, not by a number, so renumbering
+    the README cannot silently switch this test off.
+    """
+    text = _read(os.path.join(AGENT, "README.md"))
+    heading = re.search(r"^## \d+\. Human manual map.*$", text, re.M)
+    assert heading, "the agent README lost its human-manual map"
+    nxt = re.search(r"^## ", text[heading.end():], re.M)
+    end = heading.end() + (nxt.start() if nxt else len(text))
+    folders = set(re.findall(r"`([0-9]{2}-[^`]+/)`", text[heading.end():end]))
+    assert folders, "the manual map lost its folder names"
+    for folder in sorted(folders):
+        assert any(os.path.isdir(os.path.join(REPO, "RTM-Wiki", tree, folder))
+                   for tree in ("en_US", "zh_CN")), folder

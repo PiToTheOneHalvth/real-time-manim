@@ -10,11 +10,11 @@ RTM **没有命令行**：不装 `manim` CLI 那套旗标，画幅由 `MLWindow(
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `-ql` | 档位 | — | 低画质 854×480 @ 15 FPS。RTM 等价：没有——固定 1920×1080@60 |
-| `-qm` | 档位 | — | 中画质 1280×720 @ 30 FPS。RTM 等价：同上 |
-| `-qh` | 档位 | 默认 | 高画质 1920×1080 @ 60 FPS。RTM 的固定输出就是这一档 |
-| `-qp` | 档位 | — | 生产画质 2560×1440 @ 60 FPS。RTM 等价：同上 |
-| `-qk` | 档位 | — | 4K 3840×2160 @ 60 FPS。RTM 等价：同上 |
+| `-ql` | 档位 | — | 低画质 854×480 @ 15 FPS。RTM 等价：`MLWindow(856, 480, fps=15)`——854 是奇数，边长必须是偶数 |
+| `-qm` | 档位 | — | 中画质 1280×720 @ 30 FPS。RTM 等价：`MLWindow(1280, 720, fps=30)` |
+| `-qh` | 档位 | 默认 | 高画质 1920×1080 @ 60 FPS。这就是 RTM 的默认输出（`MLWindow()` 不写尺寸，或 `fast_record_scene` 不给 `width=`/`height=`/`fps=`） |
+| `-qp` | 档位 | — | 生产画质 2560×1440 @ 60 FPS。RTM 等价：`MLWindow(2560, 1440)` |
+| `-qk` | 档位 | — | 4K 3840×2160 @ 60 FPS。RTM 等价：`MLWindow(3840, 2160)`（会被接受；只有 1080p60 是逐字节校验的） |
 | `-r, --resolution W,H` | `W,H` | 取自 `manim.cfg` | 自定义分辨率（`W;H`、`W,H`、`W-H` 均可）。RTM 等价：`MLWindow(w, h)`，只能 1920×1080 |
 | `--fps, --frame_rate F` | `float` | `60` | 自定义帧率。RTM 等价：`fast_record_scene(fps=...)`，只能 60 |
 | `--format [png\|gif\|mp4\|webm\|mov]` | 枚举 | `mp4` | 输出格式（`png`=只出图）。RTM：只出 mp4；逐帧出图用 `segment=(...)` |
@@ -154,7 +154,7 @@ class CliEquivDemo(Scene):
 
 > 提醒：`fast_record_scene` 的第二参数直接就是**文件路径**（带 `.mp4`），不是命令行那种「不带扩展名的名字」；场景参数可以是类、实例或无参可调用（见 [05-RTM的录制与窗口参数](05-RTM的录制与窗口参数.md) 的 `scene` 样例）。
 
-**总结**：ManimCE 的命令行旗标在 RTM 里全部不存在；画质固定 1080p60、输出由 `out_path`/`fps` 两个参数给、想看效果用 `hidden=False` 或 `record_scene`。
+**总结**：ManimCE 的命令行旗标在 RTM 里全部不存在；格式由场景的 `MLWindow(w, h, fps=)`（默认 1080p60）或录制器的 `width=`/`height=`/`fps=` 给，输出路径与帧率由 `out_path`/`fps` 给，想看效果用 `hidden=False` 或 `record_scene`。
 
 真要跑 ManimCE 的命令行（比如只为出低清草稿），先另装 ManimCE（`pip install "real-time-manim[test]"` 或 `pip install manim`），之后 `manim` 命令照常用——只是那不是 RTM 的画面。
 

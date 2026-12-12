@@ -123,24 +123,13 @@ All of these append to a file you name; delete the file before the run, because 
 
 Read them with the frame already in hand: a trace without the still that prompted it is noise.
 
-## 7. When it is slow: the diagnostics line
+## 7. When it is slow
 
-```
-[rtm] play 3: 300f 8.42s | render=24.1ms write=3.8ms static=on mesh=1204v tex_uploads=0 post=on
-```
+That is a performance question, not a rendering one: [`perf.md`](perf.md) §3 has the
+`RTM_DIAGNOSTICS=1` line and what each field means, §4 the "slower than the table" checklist.
 
-| Field | Meaning |
-| --- | --- |
-| `300f 8.42s` | frames in this play, wall time |
-| `render` | per-frame evaluate + paint + tick |
-| `write` | per-frame readback + pipe into the encoder |
-| `static=on` | the play's unchanging roots were baked once (`RTM_NO_STATIC_LAYER=1` to compare) |
-| `mesh` | mesh vertices submitted |
-| `tex_uploads` | new image/text textures this play (0 is the healthy steady state) |
-| `post` | the post-processing chain is on (`RTM_POST=…`) |
-
-Compare runs **back to back** on one machine: ±15 % drift is normal on a desktop, so an absolute
-number from another session proves nothing.
+One rule while measuring: compare runs **back to back** on one machine. ±15 % drift is normal on a
+desktop, so an absolute number from another session proves nothing.
 
 ## 8. Comparing against ManimCE (when "is this a bug" is the question)
 

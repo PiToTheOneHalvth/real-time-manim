@@ -5,42 +5,25 @@
 
 ## Install
 
-| Item | Value |
-| --- | --- |
-| Package | `real-time-manim` (import `real_time_manim`), version `2.0.13` (`pyproject.toml`) |
-| Python | `>=3.11` |
-| Windows 10/11 | wheel ships `vulkan_core.dll` + window icon; no build |
-| macOS | build native lib first (below) |
-| Vulkan | required at runtime: a Vulkan-capable GPU + driver |
-| `ffmpeg` | required only for video recording; must be on `PATH` |
-
 ```bash
 pip install real-time-manim
-pip install "real-time-manim[typst]"   # = pip install "typst>=0.14"; optional Typst backend
+pip install "real-time-manim[typst]"   # optional: MathTex/Typst without LaTeX
 ```
 
-macOS (build native lib, then install):
-
-```bash
-brew install molten-vk           # MoltenVK provides the Vulkan layer on macOS
-bash native/build_mac.sh         # -> dist/release/vulkan_core.dylib
-pip install real-time-manim
-```
-
-Verify (import succeeds = OK):
-
-```python
-from real_time_manim.vulkan_bind import MLWindow, Create, Wait
-from real_time_manim.record import fast_record_scene
-```
+The machine itself — per-platform builds, display/Xvfb, the GPU picker, `ffmpeg` and encoders, fonts,
+and the one-second probe that proves all of it — is [`setup.md`](setup.md). The short version:
+Python >= 3.11; the Windows wheel is self-contained; macOS needs `brew install molten-vk` and
+`native/build_mac.sh`; Linux needs X11/XWayland, a Vulkan driver and `libvulkan1`; `ffmpeg` only for
+recording.
 
 - `notes`:
-  - Do **not** install ManimCE separately and do **not** `import manim` first. `import real_time_manim` installs its bundled ManimCE `0.21.0` (`MANIM_BUNDLE_VERSION`) as `sys.modules["manim"]` and re-exports the whole namespace. `from manim import ...` still works and gets the same classes.
-  - If the process imports `manim` **before** `real_time_manim`, RTM uses that external copy and may emit `RuntimeWarning` (different class identity).
+  - Do **not** install ManimCE separately and do **not** `import manim` first: `import real_time_manim`
+    installs the bundled 0.21.0 (`MANIM_BUNDLE_VERSION`) as `sys.modules["manim"]` and re-exports the
+    namespace. A `manim` imported first makes RTM use that copy instead (`RuntimeWarning`).
   - There is no `manim` CLI. Library + Python API only.
 - `errs`:
-  - `FileNotFoundError: "vulkan_core.dll not found. If running from source, build it with native/build.ps1 (requires Vulkan SDK + MinGW-w64)."` — native lib missing → on Windows reinstall the wheel; on macOS run `bash native/build_mac.sh`.
-- `see`: ../zh_CN/00-快速开始/01-安装.md
+  - `FileNotFoundError: "vulkan_core.dll not found. If running from source, build it with native/build.ps1 (requires Vulkan SDK + MinGW-w64)."` — native lib missing → reinstall the wheel; on macOS run `bash native/build_mac.sh`.
+- `see`: ../zh_CN/00-快速开始/01-安装.md (and `setup.md` for anything the install leaves out)
 
 ## Minimal scene pattern
 
@@ -51,7 +34,7 @@ from real_time_manim.record import fast_record_scene
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(960, 540)        # size forced to 1920x1080 (prints a notice)
+        win = MLWindow(960, 540)        # the window owns the output format; default 1920x1080@60
         win.scene = self                # REQUIRED: bind the Scene to the window
         sq = Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)
         win.play(Create(sq), run_time=1.0)
@@ -75,13 +58,13 @@ class MLWindow(ShapeMixin, TextMixin, CoreMixin, PaintMixin, PlayMixin, Recordin
 def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None)   # defaults 1920x1080@60; see output_format.py
 ```
 
-- `ret`: one native Vulkan window (single output format: 1920×1080 @ 60 fps).
+- `ret`: one native Vulkan window. Its format is whatever `w`, `h`, `fps=` ask for (default 1920×1080 @ 60).
 - `args`:
 
 | name | type | default | meaning |
 | --- | --- | --- | --- |
-| `w` | `int` | `1920` (forced) | width px; anything else is forced to 1920 |
-| `h` | `int` | `1080` (forced) | height px; anything else is forced to 1080 |
+| `w` | `int` | `1920` | width px; any even side 320–7680 (`OutputFormatError` otherwise) |
+| `h` | `int` | `1080` | height px; same rule |
 | `hidden` | `bool \| None` | `None` → class `_hidden_default` | `True` builds hidden and never shows (offline record) |
 | `device` | `int \| str \| None` | `None` → auto (discrete first) | GPU spec: index, `"discrete"`/`"integrated"`, or a name substring; also `RTM_VULKAN_DEVICE` |
 
@@ -467,8 +450,8 @@ def __init__(self, scene_cls, width=1920, height=1080, max_workers=4, max_pendin
 | name | type | default | meaning |
 | --- | --- | --- | --- |
 | `scene_cls` | `type` | — | Scene class to prepare (schedule mode, no draw) |
-| `width` | `int` | `1920` | window width (forced to 1920) |
-| `height` | `int` | `1080` | window height (forced to 1080) |
+| `width` | `int` | `1920` | window width (any even 320–7680) |
+| `height` | `int` | `1080` | window height (same rule) |
 | `max_workers` | `int` | `4` | PNG-encode / write thread-pool size |
 | `max_pending` | `int` | `32` | max queued async writes (backpressure) |
 | `hidden` | `bool` | `True` | build the window hidden; only `show_frame` reveals it |
@@ -549,7 +532,7 @@ def __init__(self, scene_cls, fps=None, out_dir="frames", use_bar=True, width=No
 | `fps` | `int` | `60` | frame-number rate (`120` = frame 120 = `t = 120/fps`) |
 | `out_dir` | `str` | `"frames"` | directory `s` / `Save PNG` writes into |
 | `use_bar` | `bool` | `True` | `False` → terminal input (no GUI toolkit); auto-`False` where no native bar exists (Windows/macOS have one) |
-| `width` / `height` | `int \| None` | `None` | window size (forced to 1920×1080) |
+| `width` / `height` | `int \| None` | `None` | window size (default 1920×1080; any even 320–7680) |
 | `verbose` | `bool` | `True` | print prepare time and status lines |
 | `controls` | `str` | `"input"` | `"input"` (text field) or `"slider"` (scrubber); aliases `box`/`text`/`edit`, `bar`/`progress`/`progressbar`/`scrub` |
 | `position` | `tuple \| None` | `None` | video-window top-left `(x, y)`; `"100,80"` accepted |
