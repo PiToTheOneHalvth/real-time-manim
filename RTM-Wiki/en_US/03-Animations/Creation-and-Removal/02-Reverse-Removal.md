@@ -22,7 +22,7 @@ Inherits `Uncreate(Create)`. It is `Create` played backwards: it **erases along 
 | `mobject` | `VMobject` | —(required) | the vector object to erase |
 | `reverse_rate_function` | `bool` | `True` | play backwards. Since 2026-10-16 it defaults to CE's `smooth(1-t)` curve (this parameter can be passed explicitly); it is no longer a linear reverse |
 | `remover` | `bool` | `True` | remove from the scene when finished; **not advisable** to change it to `False` (after erasing, staying in the scene is usually not what you want) |
-| `introducer` | `bool` | `False` | the RTM version **accepts** it (it goes through `Animation`'s default `False`; passing `True` explicitly takes effect)
+| `introducer` | `bool` | `False` | the RTM version **accepts** it (it goes through `Animation`'s default `False`; passing `True` explicitly takes effect) |
 | `run_time` / `lag_ratio` | `float` | `1.0` / `1.0` | same defaults as `Create` |
 | rest | — | — | `Create`/`Animation` common parameters (`rate_func=smooth`, etc.) |
 

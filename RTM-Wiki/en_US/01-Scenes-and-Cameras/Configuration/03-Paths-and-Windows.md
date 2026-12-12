@@ -44,7 +44,7 @@ But manim's own LaTeX / Text / image pipeline is still running, and the director
 
 ### `config` window keys (cheat-sheet D, all not wired up)
 
-**What it does**: in ManimCE these keys configure the OpenGL preview window (position, size, fullscreen, debug switches); RTM's window is created by `MLWindow(w, h, hidden)`, and the size can only be 1920×1080.
+**What it does**: in ManimCE these keys configure the OpenGL preview window (position, size, fullscreen, debug switches); RTM's window is created by `MLWindow(w, h, hidden, fps=)` and the size/rate are whatever you pass there (default 1920×1080@60; any even 320–7680 px side, integer 1–240 fps). These keys themselves are not wired up.
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -26,7 +26,7 @@ FadeIn(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 | `shift` | `np.ndarray \| None` | `None` | 淡入时的位移向量（从 `-shift` 处进入）。**能填** `UP`/`DOWN`/`LEFT`/`RIGHT`/任意向量；`None` 且未给 `target_position` 时为 `ORIGIN`（纯透明度变化） |
 | `target_position` | `np.ndarray \| Mobject \| None` | `None` | 淡入的起点位置。**能填**坐标或 mobject（取其**中心**，并自动算出 `shift = target_position - mobject.get_center()`） |
 | `scale` | `float` | `1` | 起始缩放倍数：从 `scale` 倍缩放回原大小的同时淡入。**能填**任意正数。2026-10-16 起对**叶子 VMobject**（`Circle`/`Square`/`Dot`）也生效（此前只对有子对象的容器生效、叶子被静默忽略） |
-| `introducer` | `bool` | `False` | RTM 侧**未固定**、可传（默认 `False`）
+| `introducer` | `bool` | `False` | RTM 侧**未固定**、可传（默认 `False`） |
 | 其余 | — | — | `Animation` 通用参数（`run_time=1.0`、`rate_func=smooth`、`lag_ratio=0`、`name`、`suspend_mobject_updating`、`reverse_rate_function`、`use_override`）。RTM 自有 `FadeIn` **不是 `Transform` 子类**，没有 `path_arc` / `path_func` 这些形参（传了会被 `**kwargs` 吞掉、无效） |
 
 > **返回**：`FadeIn` 实例。
