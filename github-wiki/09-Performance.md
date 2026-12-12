@@ -2,7 +2,7 @@
 
 # 09 Performance by Scene Type
 
-RTM is not uniformly N× faster. A scene made of 9,800 surface faces and a scene made of 10 labels stress different parts of the stack, and the gap against ManimCE depends on which part dominates. This page measures one representative workload per scene type on three machines — four runs, because the Linux laptop appears twice (an earlier XWayland session and today's X11 one). The **main table** is the latest full run: four configurations (each engine's defaults and its best tuning) interleaved on that laptop. It is followed by the Windows/Arc reference table (RTM 2.0.12), a fanless Apple M4 Air, and the earlier Linux/XWayland run. Every table states which number is divided by which.
+RTM is not uniformly N× faster. A scene made of 9,800 surface faces and a scene made of 10 labels stress different parts of the stack, and the gap against ManimCE depends on which part dominates. This page measures one representative workload per scene type on three machines — four runs, because the Linux laptop appears twice (an earlier XWayland session and today's X11 one). The **main table** is the latest full run: four configurations (each engine's defaults and its best tuning) interleaved on that laptop. It is followed by the earlier XWayland session on the same laptop, a fanless Apple M4 Air, and the Windows/Arc reference table (RTM 2.0.12). Every table states which number is divided by which.
 
 ## RTM vs. ManimCE
 
@@ -48,32 +48,27 @@ run back to back, so both engines see the same machine state; 4 s rows are the m
   RTM measures render-only through `FrameServer` (10 samples); CE is a full 60-frame `manim -qh`
   render including startup, so CE's per-frame cost is if anything overstated.
 
-## The Windows reference table (RTM 2.0.12)
-
-The published baseline, kept for continuity: the same harness on a Windows 11 laptop (Intel Core
-Ultra 7 356H, Arc iGPU, Python 3.12.4, 2026-11). Both columns are **defaults**; the ratio is
-**ManimCE ÷ RTM**, median of 3 runs.
-
-| Scene type | Workload (4 s @ 1080p60) | ManimCE 0.21 | RTM 2.0.12 | CE ÷ RTM |
-| --- | --- | ---: | ---: | ---: |
-| Vector primitives | 120 rotating squares + 2 labels | 10.1 s · 42 ms/f | 6.6 s · 27 ms/f | **1.5×** |
-| Dense vector | 800 rotating circles | 44.3 s · 184 ms/f | 32.7 s · 136 ms/f | **1.4×** |
-| Text | 10 labels with updaters | 6.9 s · 29 ms/f | 5.6 s · 23 ms/f | **1.2×** |
-| Static backdrop | 1,200 squares + 8 labels, one rotor | 4.8 s · 20 ms/f | 3.4 s · 14 ms/f | **1.4×** |
-| Image | 1600×900 still, slow growth | 44.9 s · 187 ms/f | 3.3 s · 14 ms/f | **14×** |
-| Image + scrim | image + 480×270 alpha scrim | 83.4 s · 347 ms/f | 2.6 s · 11 ms/f | **32×** |
-| Dense surface — painter | 9,800 faces, 60 frames | 4.5 s/frame | 3.2 s/frame | **1.4×** |
-| Dense surface — mesh | same faces via `MeshBatch` | 4.5 s/frame | 2.5 ms/frame | **~1,800×** |
-
-The first six rows are complete 240-frame records (median of 3 runs). The last two rows are
-per-frame render cost over a 60-frame clip: CE at 1080p60, RTM through `FrameServer`.
-
 ## Reading the table
 
 - **Images are the biggest win among 2D workloads: 14×, and 25× with the scrim** (33.6 s → 2.4 s and 60.5 s → 2.4 s). A texture uploads once and the GPU scales it; ManimCE's Cairo path redraws and rescales the image on the CPU every frame while it grows. The alpha scrim is free after its first upload, so adding a second full-screen layer costs almost nothing.
 - **Dense 3D depends on the route, not the engine.** The painter is **6.3×** faster here (376 ms/f vs 2.35 s/f), and the Windows reference measured 1.4× on 2.0.12 — same order, different build and machine. The step change is `MeshBatch` / `MeshMobject`, which hands the same geometry to the GPU depth buffer: 1.4 ms/f, ~**1,680×** CE's per-frame cost. Use the mesh route for anything with thousands of faces.
-- **Vector work scales with the GPU; text and static scenes are encode-bound.** The light rows land at **1.8–2.0×** here, and at 1.2–1.5× on the Windows reference — but that is a property of the machine, not of RTM: on the M4 Air the same harness measures 1.33× (vector) and 1.47× (dense) but **0.77× (text) and 0.58× (static)**. A light scene is dominated by the recorder, not the renderer — RTM reads back and encodes every 1080p frame, while Cairo draws into the buffer PyAV encodes, so a fast CPU can beat the GPU path when there is almost nothing to draw. On Linux the same floor exists, but overlapping the encoder with the next frame removes the serialization, so text and static land at 1.57× and 1.72× (third machine below).
+- **Vector work scales with the GPU; text and static scenes are encode-bound.** The light rows land at **1.8–2.0×** here, and at 1.2–1.5× on the Windows reference — but that is a property of the machine, not of RTM: on the M4 Air the same harness measures 1.33× (vector) and 1.47× (dense) but **0.77× (text) and 0.58× (static)**. A light scene is dominated by the recorder, not the renderer — RTM reads back and encodes every 1080p frame, while Cairo draws into the buffer PyAV encodes, so a fast CPU can beat the GPU path when there is almost nothing to draw. On Linux the same floor exists, but overlapping the encoder with the next frame removes the serialization, so text and static land at 1.57× and 1.72× (see the XWayland section below).
 - **A single number for "RTM is faster" is misleading.** The README's 1.9–2.8× is a range for mixed 15-second scenes. Per-row numbers are machine-specific (the M4 mix below still averages ~2×, but its light rows invert), so quote the row and the machine, not one multiplier.
+
+## The earlier Linux/XWayland run (2026-12-08, same laptop)
+
+The first Linux measurement is why the main table has no encoder caveat. With the encoder still
+synchronous, a 4 s clip spent 7–9 ms of every frame waiting on `ffmpeg.stdin.write`, and the light rows
+measured 1.09× (text) and 1.33× (static) instead of the ~1.8–2.0× above. Overlapping the encoder with
+the next frame (`perf/linux-pipe-overlap`, #105) removed that floor; the same run also set the painter
+baseline (1,586 ms/frame before the vectorised shading pass, against 2,277 ms/frame for CE at `-qh` —
+136–137 s for its 60 frames). Its raw numbers (vector 18, dense 76, text 15, static 9, image 8, scrim 8
+ms/frame; painter 1,586 ms/frame; mesh 1.4 ms/frame) are the same order as the table above.
+
+One dependency note from that run: ManimCE 0.21's image path calls
+`PIL.Image.fromarray(..., mode=...)`, which Pillow 13 removed, so the CE image rows fail on Pillow 13
+regardless of OS. The harness pins Pillow 11.3.0 for CE. RTM is unaffected — it uses Pillow only for
+keyframes and the preview bar.
 
 ## A second machine: macOS M4 (default settings)
 
@@ -102,45 +97,25 @@ What travels and what does not:
 - **Absolute numbers travel even less.** RTM was faster on every row than on the reference laptop
   (vector 27 → 12 ms/f), but CE gained more on the light rows (static 20 → 7 ms/f).
 
-## A third machine: Linux (NixOS, XWayland, default settings)
+## The Windows reference table (RTM 2.0.12)
 
-The same harness (`scripts/bench/`) and workloads, measured 2026-12-08 on the same Intel Core
-Ultra 7 356H + Arc iGPU as the reference laptop, but running NixOS (niri 26.04 through
-XWayland), Python 3.14, ffmpeg 9.0.2, and RTM with the encoder-overlap + per-frame predicate
-cache from PR #105 (`perf/linux-pipe-overlap`). ManimCE is 0.21.0 from PyPI:
+The published baseline, kept for continuity: the same harness on a Windows 11 laptop (Intel Core
+Ultra 7 356H, Arc iGPU, Python 3.12.4, 2026-11). Both columns are **defaults**; the ratio is
+**ManimCE ÷ RTM**, median of 3 runs.
 
-| Row | RTM default | ManimCE 0.21 default | CE default ÷ RTM default |
-| --- | ---: | ---: | ---: |
-| Vector | 18 ms/f | 28 ms/f | **1.57×** |
-| Dense vector | 76 ms/f | 106 ms/f | **1.41×** |
-| Text | 15 ms/f | 24 ms/f | **1.57×** |
-| Static backdrop | 9 ms/f | 16 ms/f | **1.72×** |
-| Image | 8 ms/f | 136 ms/f | **17×** |
-| Image + scrim | 8 ms/f | 254 ms/f | **32×** |
-| Dense surface — painter | 1,586 ms/f | 2,277 ms/f | **1.44×** |
-| Dense surface — mesh | 1.4 ms/f | — | — |
+| Scene type | Workload (4 s @ 1080p60) | ManimCE 0.21 | RTM 2.0.12 | CE ÷ RTM |
+| --- | --- | ---: | ---: | ---: |
+| Vector primitives | 120 rotating squares + 2 labels | 10.1 s · 42 ms/f | 6.6 s · 27 ms/f | **1.5×** |
+| Dense vector | 800 rotating circles | 44.3 s · 184 ms/f | 32.7 s · 136 ms/f | **1.4×** |
+| Text | 10 labels with updaters | 6.9 s · 29 ms/f | 5.6 s · 23 ms/f | **1.2×** |
+| Static backdrop | 1,200 squares + 8 labels, one rotor | 4.8 s · 20 ms/f | 3.4 s · 14 ms/f | **1.4×** |
+| Image | 1600×900 still, slow growth | 44.9 s · 187 ms/f | 3.3 s · 14 ms/f | **14×** |
+| Image + scrim | image + 480×270 alpha scrim | 83.4 s · 347 ms/f | 2.6 s · 11 ms/f | **32×** |
+| Dense surface — painter | 9,800 faces, 60 frames | 4.5 s/frame | 3.2 s/frame | **1.4×** |
+| Dense surface — mesh | same faces via `MeshBatch` | 4.5 s/frame | 2.5 ms/frame | **~1,800×** |
 
-ManimCE 0.21's image path calls `PIL.Image.fromarray(..., mode="RGBA")`, which Pillow 13 removed;
-the first Linux run had Pillow 13 and the CE image rows failed. Pinning Pillow 11.3.0 (the version
-the Windows table used) makes both image rows run — this is a dependency incompatibility, not a
-Linux limitation. RTM is unaffected (it uses Pillow only for keyframes and the preview bar). The painter row is the same
-9,800-face surface over 60 frames (RTM through `FrameServer`, median of three runs after the
-vectorised shading pass in #105; CE through `manim -qh`, two runs of 136–137 s); the mesh row is one `MeshBatch` at 1.4 ms/frame, about
-**1,600×** CE's per-frame cost.
-
-**In absolute terms Linux is faster than the Windows reference on every row**, including these
-two: vector 27 → 18, dense 136 → 76, text 23 → 15, static 14 → 9, image 14 → 8,
-scrim 11 → 8 ms/f; painter 3.2 → 1.59 s/f; mesh 2.5 → 1.4 ms/f. With the shading pass the painter ratio (1.44×) also clears the Windows
-reference's 1.4×; the remaining mesh ratio is lower only because **CE also gets faster on
-Linux** (painter 4.5 → 2.28 s/f), not because RTM regressed.
-
-**The encode inversion does not happen here.** Without PR #105 the same machine measured
-vector 22, dense 85, text 22 and static 12 ms/f (1.27×, 1.25×, 1.09×, 1.33× against CE). The
-missing 7–9 ms was the synchronous `ffmpeg.stdin.write`: Linux x264 `-preset fast` falls behind
-the renderer at 1080p60, so the frame loop waited for the encoder. Feeding the pipe from a
-background thread once it stalls — and answering the leaf-kind predicates once per frame —
-brings text and static to 1.6×/1.7×, the opposite of the M4 Air result. The readback floor is
-still there; it is just no longer serialized with rendering.
+The first six rows are complete 240-frame records (median of 3 runs). The last two rows are
+per-frame render cost over a 60-frame clip: CE at 1080p60, RTM through `FrameServer`.
 
 ## Before / after the optimisation
 
@@ -160,7 +135,7 @@ The first two rows are per-frame costs and scale with clip length. `Text` and th
 
 ## Method
 
-- **Machine**: all runs are on the same laptop — Intel Core Ultra 7 356H (16C), Intel Arc iGPU. The main table is NixOS with an **X11** session (not the XWayland one below), Python 3.14.10, ffmpeg 9.0.2, `real-time-manim` 2.0.13; the Windows reference table is Windows 11 26200, Python 3.12.4, RTM 2.0.12. The M4 numbers come from an Apple MacBook Air. The macOS M4 numbers above come from the same harness on a different machine, not from this one. The Linux numbers are the same laptop running NixOS (niri 26.04 through XWayland), Python 3.14, ffmpeg 9.0.2, RTM `perf/linux-pipe-overlap` (PR #105) and ManimCE 0.21.0.
+- **Machine**: the Linux and Windows runs are the same laptop — Intel Core Ultra 7 356H (16C), Intel Arc iGPU. The main table is that laptop under NixOS with an **X11** session (not the XWayland one), Python 3.14.10, ffmpeg 9.0.2, `real-time-manim` 2.0.13; the Windows reference table is Windows 11 26200, Python 3.12.4, RTM 2.0.12. The M4 numbers are a separate MacBook Air. The macOS M4 numbers above come from the same harness on a different machine, not from this one. The Linux numbers are the same laptop running NixOS (niri 26.04 through XWayland), Python 3.14, ffmpeg 9.0.2, RTM `perf/linux-pipe-overlap` (PR #105) and ManimCE 0.21.0.
 - **Harness**: `scripts/bench/` in the repository — the scene-type, image and surface cases behind every row, so the table can be re-run on another machine.
 - **Versions**: the main table is `real-time-manim` 2.0.13; the Windows reference table is 2.0.12. ManimCE 0.21.0 (Cairo) on both, from the same source tree. The Linux CE side pins Pillow 11.3.0: ManimCE 0.21 calls `Image.fromarray(..., mode=...)`, which Pillow 13 removed, so image rows fail on 13 regardless of OS.
 - **Workloads**: 1920×1080 @ 60 fps, 240 frames (4.0 s), single process; ManimCE caching is disabled (`disable_caching`), RTM runs with its normal in-process caches. Each side runs the same shapes, fonts, colours and updaters; only the renderer differs.
