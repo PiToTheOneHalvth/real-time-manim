@@ -1,7 +1,6 @@
 # Guia de usuários do ManimCE
 
 Se você já escreveu animações com **ManimCE** (o comando de linha `manim`) antes, esta página mapeia cada função para sua contraparte do real-time-manim. **O RTM não tem comando `manim`, nem flags de linha de comando, e não lê `manim.cfg`.**
-
 ## Migração mais rápida (três passos)
 
 1. Troque o import de `from manim import ...` por `from real_time_manim import ...` (o RTM traz um ManimCE 0.21.0 completo — formas, cores e animações são usadas **exatamente da mesma maneira**);
@@ -16,8 +15,8 @@ Se você já escreveu animações com **ManimCE** (o comando de linha `manim`) a
 | `from manim import *` | `from real_time_manim import *` | O mesmo namespace (o RTM traz o ManimCE) |
 | `self.play(...)` | `win.play(...)` | No RTM, a reprodução passa pela janela; `self.play` também funciona depois que a janela é vinculada, mas métodos de cena que chamam `self.play` internamente (como `move_camera`) precisam de `self.play = win.play` antes |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait` é importado de `real_time_manim.vulkan_bind` (também está no `from real_time_manim import *` de nível superior) |
-| `-ql / -qm / -qh / -qp / -qk` | nenhum | A única qualidade é 1920×1080@60; qualquer outra é corrigida à força e imprime `[rtm] forcing ...` |
-| `--fps 30` | nenhum | A taxa de quadros é somente 60 |
+| `-ql / -qm / -qh / -qp / -qk` | nenhum | O RTM não separa por faixas de qualidade: o tamanho vem de `MLWindow(w, h)` e a taxa de quadros de `fps=` |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | Inteiro de 1 a 240, respeitado como pedido |
 | `-o name` | `out_path="xxx.mp4"` | Passe um caminho de arquivo terminando em `.mp4` diretamente |
 | `--format png` / `-s` (salvar último quadro) | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | Salve qualquer quadro como PNG em O(1); exporte um segmento como um diretório de BMPs |
 | `--save_sections` / `next_section` | nenhum (não produz arquivos) | Divida em várias cenas e grave cada uma, ou corte com ffmpeg |
@@ -43,7 +42,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   # cria uma janela do RTM (o tamanho é corrigido à força para 1920×1080)
+        win = MLWindow(1920, 1080)   # cria uma janela do RTM (padrão 1920×1080@60; w, h, fps= aceitam outros valores)
         win.scene = self   # vincula a cena à janela (obrigatório)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # desenha o quadrado ao longo de 1 segundo

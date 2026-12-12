@@ -1,6 +1,6 @@
 # Qualidade e Saída
 
-O conjunto de chaves no `config` do manim que governam "qualidade e saída" — resolução, taxa de quadros, formato, nome do arquivo de saída, ... — está **em grande parte não conectado** no RTM: o RTM não passa pelo renderizador do manim, a qualidade é fixada em 1920×1080@60, e a taxa de quadros e o nome do arquivo de saída são dados pelo `fps` / `out_path` da função de gravação.
+O conjunto de chaves no `config` do manim que governam "qualidade e saída" — resolução, taxa de quadros, formato, nome do arquivo de saída, ... — está **em grande parte não conectado** no RTM: o RTM não passa pelo renderizador do manim, e o formato de saída é dado em Python — quem manda é o `MLWindow(w, h, fps=)` da cena (padrão 1920×1080@60), os `width=`/`height=`/`fps=` do gravador podem sobrescrevê-lo, e `RTM_RESOLUTION`/`RTM_FPS` definem um padrão para o shell; o nome do arquivo de saída vem do `out_path` da função de gravação.
 
 Apenas uma chave em toda esta página está de fato conectada: `background_color` (cor de fundo); mude-a e o efeito é imediato — há um clipe abaixo. Há duas outras exceções: `seed` tem efeito indireto, e `renderer` é, na verdade, algo que você não deve preencher.
 
@@ -14,10 +14,10 @@ A tabela abaixo marca, item por item, o status de conexão do RTM e "quem está 
 
 | Parâmetro | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
-| `pixel_width` | `int` | `1920` | não conectada: a largura de saída é sempre 1920, determinada pelo tamanho de `MLWindow(w, h)` (e você só pode passar 1920×1080) |
-| `pixel_height` | `int` | `1080` | não conectada: a altura de saída é sempre 1080, o mesmo que acima |
-| `quality` | `str \| None` | `high_quality` | não conectada: você **pode preencher** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality`, mas o RTM tem apenas o único nível 1920×1080@60, então o que você preencher não muda a imagem |
-| `frame_rate` | `float` | `60` | não conectada: a taxa de quadros é dada por `fast_record_scene(fps=...)`, e apenas 60 é suportado; qualquer outro valor é forçadamente corrigido |
+| `pixel_width` | `int` | `1920` | não conectada: a largura de saída é decidida por `MLWindow(w, h)` (qualquer par de 320–7680 px) |
+| `pixel_height` | `int` | `1080` | não conectada: a altura de saída, idem acima |
+| `quality` | `str \| None` | `high_quality` | não conectada: você **pode preencher** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality`, mas o RTM não muda parâmetros por faixa, então o que você preencher não altera a imagem (tamanho e taxa vêm de `MLWindow(w, h, fps=)`) |
+| `frame_rate` | `float` | `60` | não conectada: a taxa de quadros vem de `fast_record_scene(fps=...)` ou de `MLWindow(..., fps=)` (inteiro de 1 a 240) |
 | `format` | `str \| None` | `mp4` | não conectada: você **pode preencher** `png` / `gif` / `mp4` / `webm` / `mov`, mas o RTM só produz `mp4`; para obter uma imagem por quadro use `segment=(...)` para exportar BMP |
 | `output_file` | `str` | `""` | não conectada: o nome do arquivo de saída é dado por `fast_record_scene(out_path=...)` |
 | `background_color` | `ManimColor` | `BLACK` | **conectada**: a única chave que funciona, veja a seção abaixo |
@@ -49,8 +49,8 @@ Para mudar qualidade/saída, os pontos de entrada correspondentes no RTM são es
 
 | O que você quer mudar | Use no RTM | Descrição |
 | --- | --- | --- |
-| Resolução | `MLWindow(w, h)` | apenas 1920×1080; passar qualquer outro valor é forçadamente corrigido e uma dica é impressa |
-| Taxa de quadros | `fast_record_scene(fps=...)` | apenas 60, o mesmo que acima |
+| Resolução | `MLWindow(w, h)` | qualquer par de 320–7680 px (área ≤ 33,2 Mpx); um valor fora da matriz imprime uma linha de aviso |
+| Taxa de quadros | `fast_record_scene(fps=...)` / `MLWindow(..., fps=)` | qualquer inteiro de 1 a 240, idem acima |
 | Nome do arquivo de saída | `fast_record_scene(out_path=...)` | dê o caminho do arquivo diretamente; não passa pelo template de diretório `media_dir` |
 | Cor de fundo | `self.camera.background_color` | o exemplo mais abaixo nesta página |
 | Quantidade de log | `fast_record_scene(verbose=...)` | `True` imprime uma linha de progresso por janela, `False` é modo silencioso |
@@ -88,7 +88,7 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # cor do rótulo: um fundo claro precisa de uma cor escura para continuar legível
 
     def construct(self):
-        win = MLWindow(1920, 1080)   # cria uma janela RTM
+        win = MLWindow(960, 540)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         self.camera.background_color = self.BG   # entrega "background_color" à câmera: essa é a cor de limpeza
         label = Text("background_color = %s" % self.BG, font_size=38,

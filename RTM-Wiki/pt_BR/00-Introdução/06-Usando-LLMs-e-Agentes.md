@@ -8,7 +8,7 @@ O real-time-manim é um projeto jovem: LLMs de uso geral (ChatGPT, Claude etc.) 
 | --- | --- |
 | Todas as classes, animações e cores do ManimCE (o RTM inclui o ManimCE 0.21.0 — o namespace é idêntico) | A camada de janela: `MLWindow`, `win.play`, `win.scene`, `win.close` |
 | Escrever Python, ler tracebacks | O RTM **não tem CLI do manim** — você renderiza via `fast_record_scene` |
-| Tudo dos tutoriais genéricos de Manim | Regras do RTM: 1920×1080@60 fixo, Vulkan, roteamento typst |
+| Tudo dos tutoriais genéricos de Manim | Regras do RTM: saída padrão 1920×1080@60 (configurável), Vulkan, roteamento typst |
 
 Resumindo: **não faça ele reaprender o ManimCE — apenas preencha a camada RTM**. Aqui está ela.
 
@@ -28,18 +28,22 @@ Hard facts (do not contradict these):
     fast_record_scene(SceneClass, "out.mp4")   # offline, no window, frame-exact
     record_scene(SceneClass, "out.mp4")        # visible window, wall-clock
 - Every scene must create an MLWindow inside construct():
-    win = MLWindow(1920, 1080)   # size is force-corrected to 1920x1080
+    win = MLWindow(1920, 1080)   # 1920x1080@60 é o padrão; w, h, fps= aceitam outros valores
     win.scene = self           # REQUIRED binding
     win.play(...)              # playback goes through the window, not self.play
     win.close()                # REQUIRED, or nothing is flushed
-- Output is fixed at 1920x1080 @ 60 fps: no -ql/-qm quality flags, no --fps,
-  no transparent output, manim.cfg is mostly not read.
+- Output defaults to 1920x1080 @ 60 fps and is set in Python: the scene's
+  MLWindow(w, h, fps=...) owns the format (any even 320-7680 px side, integer
+  1-240 fps, area <= 33.2 Mpx); a recorder only overrides it when you pass
+  width=/height=/fps=. There are still no -ql/-qm quality flags, no --fps and
+  no transparent output; manim.cfg is mostly not read.
 - MathTex compiles via Typst when the typst extra is installed (no LaTeX needed);
   Tex always needs LaTeX.
 - Reference (read before coding, in this order): RTM-Wiki/agent/README.md first,
-  then the domain file (runtime, scene-camera, mobject, animation-transform,
-  animation-motion, geometry, text, coords-charts, three-d, graph-vector, utils),
-  then gotchas.md for errors, patterns.md for recipes.
+  setup.md when the machine is new, perf.md before adding jobs= or optimising,
+  debug.md when a frame looks wrong, then the domain file (runtime, scene-camera,
+  mobject, animation-transform, animation-motion, geometry, text, coords-charts,
+  three-d, graph-vector, utils), then gotchas.md for errors, patterns.md for recipes.
 ```
 
 ### Explicação
@@ -50,21 +54,26 @@ Hard facts (do not contradict these):
 
 ## 3. Aponte-o para o wiki do agente
 
-O repositório contém uma **referência condensada voltada a agentes**: `RTM-Wiki/agent/`, 14 arquivos cobrindo todos os capítulos 00–08, além de um catálogo de erros e receitas:
+O repositório contém uma **referência condensada em inglês, voltada a agentes**: `RTM-Wiki/agent/`, 20 páginas. Ela é basicamente este manual reorganizado, mais três páginas que o manual não tem:
 
 | Arquivo | Cobre |
 | --- | --- |
-| `README.md` | Visão geral: fatos, restrições rígidas, pontos de entrada, modos de execução, ordem de leitura (**leia primeiro**) |
-| `runtime.md` | Instalação, execução, MLWindow, gravação, quadros arbitrários, Timeline |
+| `README.md` | Modelo mental, diferenças em relação ao ManimCE, regras, pontos de entrada, modos de execução, caches, mapa de arquivos, mapa do manual (**leia primeiro**) |
+| `setup.md` | A máquina em si: instalação por plataforma, display/Xvfb, escolha de GPU, ffmpeg, fontes, variáveis de ambiente, receita de CI e um teste que prova tudo isso em um segundo |
+| `debug.md` | Como ler a saída: quadro parado, contact sheet, slider para movimento, `count_only`/`segment`, rastro de variáveis de ambiente, tabela de sintoma → causa para problemas visuais |
+| `perf.md` | O que é rápido: por que abaixo de 8 s o padrão já é mais rápido que `jobs`, mesh vs painter, modelo de custo de imagem/texto, `RTM_DIAGNOSTICS` |
+| `runtime.md` | Instalação, execução, `MLWindow`, gravação, quadros arbitrários, `Timeline` |
 | `scene-camera.md` | Ciclo de vida da cena, play/wait, adicionar à tela, cenas especiais, câmeras, config |
 | `mobject.md` / `animation-transform.md` / `animation-motion.md` / `geometry.md` / `text.md` / `coords-charts.md` / `three-d.md` / `graph-vector.md` / `utils.md` | Referências por domínio (correspondem aos capítulos 01–08 deste manual) |
-| `gotchas.md` | Catálogo de erros: erro → causa → correção (leia antes de depurar) |
-| `patterns.md` | Receitas prontas para copiar e colar: esqueletos de cena, updaters, câmeras, 3D, gráficos… |
+| `gotchas.md` | Catálogo de erros: erro → causa → correção |
+| `patterns.md` | Receitas prontas para copiar |
+| `runbook.md` / `filmcraft.md` / `style.md` | Fazer um filme para alguém assistir: o pipeline, o ofício, os valores de estilo quantificados |
 
-Duas formas de alimentá-lo:
+Três formas de alimentá-lo:
 
-1. **O agente roda dentro do repositório** (Claude Code / Codex / Hermes): não faça nada — o `AGENTS.md` na raiz do repositório os direciona automaticamente para `RTM-Wiki/agent/README.md`;
-2. **Chat na web**: ele não consegue ler o repositório; o bloco da seção 2 é suficiente. Para mais, cole o `agent/README.md` inteiro depois dele.
+1. **O agente roda dentro do repositório** (Claude Code / Codex / Hermes): não faça nada — o `AGENTS.md` na raiz do repositório o direciona para `RTM-Wiki/agent/README.md`;
+2. **O agente só tem o pacote instalado, sem o repositório**: `python -m real_time_manim` imprime o índice, `--full` imprime o texto completo concatenado, `--path` imprime o diretório; em Python use `real_time_manim.llms()`;
+3. **Chat na web, que só aceita um trecho colado**: passe o `llms-full.txt` (todo o agent wiki em um único arquivo, ~750 KB), ou o bloco da seção 2.
 
 ## 4. O esqueleto mínimo de cena
 
@@ -75,7 +84,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   # cria uma janela RTM (o tamanho é corrigido à força para 1920x1080)
+        win = MLWindow(1920, 1080)   # cria uma janela RTM (padrão 1920×1080@60; w, h, fps= aceitam outros valores)
         win.scene = self   # vincula a cena à janela (obrigatório)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # desenha o quadrado em 1 segundo
@@ -100,7 +109,7 @@ fast_record_scene(MyScene, "out.mp4")# exporta para out.mp4 no diretório do pro
 | Esqueceu `win.scene = self` | `RuntimeError: win.play() called before the scene was bound...` | Vincule dentro de `construct` |
 | Esqueceu `win.close()` | Arquivo de saída vazio/incompleto | Chame `win.close()` no final |
 | Mobject puro passado para `win.play` | `TypeError: Unexpected argument ... passed to MLWindow.play()` | Envolva em `FadeIn`/`Create`/`Write` |
-| Flags `-ql` / `--fps 30` / `-t` | Elas não existem | A saída é fixa em 1920×1080@60, uma única qualidade |
+| Flags `-ql` / `--fps 30` / `-t` | Elas não existem | O formato é dado em Python: `MLWindow(1280, 720, fps=30)` ou `fast_record_scene(..., width=1280, height=720, fps=30)` |
 | Inventou uma API RTM que não existe | `AttributeError` | Peça para ele ler primeiro o arquivo correspondente em `RTM-Wiki/agent/`, ou faça um grep no código-fonte |
 
 ## 6. Fluxo de trabalho: deixe-o executar o código sozinho

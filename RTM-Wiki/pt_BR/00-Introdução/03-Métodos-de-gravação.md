@@ -33,15 +33,16 @@ fast_record_scene(Demo, "demo.mp4")# exporta para demo.mp4 no diretório do proj
 **O que você vai ver**: nada na tela; o console imprime, em ordem:
 
 ```
-[rtm] forcing 1920x1080: RTM supports high quality only (asked for 960x540)
 [FastRecord] Pipe: 1920x1080 @ 60 fps (bgra) -> .../demo.mp4
 [record] window #1 -> .../demo.mp4
 [FastRecord] Saved: .../demo.mp4 (150 frames, ... KB)
 ```
 
-A primeira linha é o aviso normal de "tamanho forçado para 1920×1080". `150 frames` = uma animação de 2,5 segundos × 60 fps — **cada quadro é gravado no disco exatamente**, correspondendo às durações das chamadas `win.play`.
+A primeira linha é o pipeline de gravação: 1920×1080 é o tamanho pedido pelo `MLWindow` da cena (e também o padrão). **No macOS este caminho usa VideoToolbox por padrão** (o log é `[FastRecord] VideoToolbox: ...`, sem passar pelo ffmpeg); só com `RTM_MAC_VT=0` ele volta ao pipeline x264 acima (o log volta a ser `[FastRecord] Pipe: ...`).
 
-Parâmetros comuns: `out_path` (o padrão é `~/Downloads/output.mp4` se omitido), `hidden=False` (**faz a janela aparecer durante a renderização e ainda assim mantém a exatidão por quadro** — use quando quiser assistir e ainda precisar de um vídeo exato), `fps` (somente 60). Todos os parâmetros: [Opções de gravação e janela do RTM](../01-Cenas-e-Câmeras/Configuração/05-Opções-de-Gravação-e-Janela-do-RTM.md).
+`150 frames` = uma animação de 2,5 segundos × 60 fps — **cada quadro é gravado no disco exatamente**, correspondendo estritamente às durações das chamadas `win.play`.
+
+Parâmetros comuns: `out_path` (o padrão é `~/Downloads/output.mp4` se omitido), `hidden=False` (**faz a janela aparecer durante a renderização e ainda assim mantém a exatidão por quadro** — use quando quiser assistir e ainda precisar de um vídeo exato), `fps=` (qualquer inteiro de 1 a 240). Todos os parâmetros: [Opções de gravação e janela do RTM](../01-Cenas-e-Câmeras/Configuração/05-Opções-de-Gravação-e-Janela-do-RTM.md).
 
 ## 2. `record_scene` — gravação ao vivo e visível (você vê a janela)
 
@@ -77,10 +78,10 @@ Pegue o arquivo da seção 1, substitua a última linha `fast_record_scene(Demo,
 ```python
 from real_time_manim import FramePreview   # adicione no topo do arquivo
 
-FramePreview(Demo).run()   # abre a janela de pré-visualização de quadros (padrão: modo caixa de texto)
+FramePreview(Demo).run()   # abre a janela de pré-visualização de quadros (padrão: slider)
 ```
 
-**O que você vai ver**: uma janela de vídeo com uma barra de controle logo abaixo dela (uma caixa de texto mais três botões: Jump / Save PNG / Quit), e a barra de título mostra `frame 0/150   t=0.000s` ao vivo. Na caixa de texto você pode digitar:
+**O que você vai ver**: uma janela de vídeo com uma barra de controle logo abaixo dela (um slider arrastável + dois botões, Save PNG / Quit), e a barra de título mostra `frame 0/150   t=0.000s` ao vivo. Arraste o slider para amostrar qualquer quadro; se você trocar para o modo de caixa de entrada (`controls="input"`, uma caixa de texto + Jump / Save PNG / Quit), dá para digitar:
 
 | Entrada | Significado |
 | --- | --- |
@@ -91,7 +92,19 @@ FramePreview(Demo).run()   # abre a janela de pré-visualização de quadros (pa
 | `p` | reproduz a partir do quadro atual (qualquer entrada interrompe) |
 | `q` | sai |
 
-Para o modo slider, arraste o slider para amostrar quadros diretamente: `FramePreview(Demo, controls="slider").run()`.
+Modo de caixa de entrada: `FramePreview(Demo, controls="input").run()`.
+
+A barra de controle é uma janela nativa no Windows / macOS e **também existe no Linux**: uma janela X11 redimensionável (desenhada com o pyglet + Pillow que já vêm no pacote), e um gerenciador de janelas com mosaico consegue encaixá-la no layout em vez de cobrir outras janelas; sem sessão GL/X11, ou com `--no-bar`, ela cai automaticamente na entrada pelo terminal.
+
+Também dá para abrir sem escrever script (`Hello` é a classe de cena em `my_scene.py`):
+
+```bash
+python -m real_time_manim.preview my_scene:Hello            #começa no quadro 0
+python -m real_time_manim.preview my_scene:Hello --at 300   #para direto no quadro 300
+python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
+```
+
+`--out DIR` é o diretório onde o `s` salva PNGs (padrão `frames/`), `--fps` decide como número de quadro e segundos se convertem, `--quiet` imprime menos.
 
 Para capturar e salvar um quadro específico diretamente de um script (sem barra de controle), conecte o `FrameServer` por trás dele à cena `Demo` da seção 1 (novamente, adicione o import no topo do arquivo):
 

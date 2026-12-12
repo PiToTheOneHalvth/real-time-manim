@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | veja o código-fonte | os parâmetros de `get_axes()`; o padrão upstream contém o defunto `tick_frequency`, então o exemplo substitui por seu próprio `AXIS_CFG` |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | os parâmetros padrão de `get_sphere()`, que `get_sphere(**kwargs)` pode sobrescrever na hora |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | a visão oblíqua padrão própria da subclasse (observe que é `-110°`, não o `-135°` armazenado por `ThreeDScene`) |
-| `low_quality_config` | `dict` | veja o código-fonte | **não vale a pena se preocupar**: o RTM é sempre 1080p60, então esta substituição de baixa qualidade nunca é acionada |
+| `low_quality_config` | `dict` | veja o código-fonte | **não vale a pena se preocupar**: é a configuração de substituição que o ManimCE usa para a faixa `-ql`, e o RTM não tem faixas, então o campo não é lido |
 | `**kwargs` | `Any` | — | repassado para `ThreeDScene.__init__` |
 
 > **Retorna**: nada (constrói uma instância).
@@ -458,7 +458,7 @@ O que este código faz: primeiro contorna os bugs upstream com três soluções 
 >
 > A visão padrão de `SpecialThreeDScene` é `phi=70° theta=-110°`, que não é a mesma que o `-135°` armazenado no construtor de `ThreeDScene`, então não as misture.
 >
-> `low_quality_config` é destinado à renderização de baixa qualidade `-ql`; o RTM é sempre 1080p60, então ele nunca é alcançado.
+> `low_quality_config` existe para a faixa de baixa qualidade `-ql` do ManimCE; o RTM não tem faixas, então este campo nunca é lido.
 
 ---
 

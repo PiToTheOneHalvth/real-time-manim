@@ -259,8 +259,23 @@ win.set_mesh(mesh)
 | `len(mesh)` / `mesh.quad_count` | número de quads |
 
 `from_surface` aceita faces opacas com preenchimento plano e 3–4 cantos. Uma face sombreada (`shade_in_3d=True`), um preenchimento translúcido ou um contorno visível levantam `ValueError` com o índice da face problemática; passe `ignore_strokes=True` para descartar contornos deliberadamente (um aviso). O pré-processamento é um snapshot: ele não acompanha transformações ou mudanças de cor posteriores da `Surface` — reconstrua-o, ou edite os arrays e chame `mark_geometry_dirty()`.
+Anexe-a à janela:
 
-A malha substitui o pintor para essa superfície, então não faça `self.add(surf)` também. Para mover ou animar a geometria, use `MeshMobject` abaixo: ele é um mobject de cena, então `shift`/`rotate`/`.animate` editam a malha. Uma `Surface` sombreada padrão usa `MeshMobject.from_surface(surf, shade=True)`.
+| Método | Significado |
+| --- | --- |
+| `win.set_mesh(mesh)` | envia a malha deste quadro (um `MeshBatch`, um `MeshGroup` ou uma lista de lotes); `None` é o mesmo que `clear_mesh()` |
+| `win.clear_mesh()` | desanexa a malha e retorna ao pintor |
+| `MeshGroup(*batches)` | vários lotes desenhados como uma única malha, na ordem da lista |
+
+Um `MeshGroup` permite que partes independentes tenham sua própria geometria sem acrescentar nos arrays umas das outras:
+
+```python
+terrain, markers = MeshBatch(), MeshBatch()
+win.set_mesh(MeshGroup(terrain, markers))       # ou win.set_mesh([terrain, markers])
+```
+
+A ordem da lista é a ordem de desenho, o que importa para quads translúcidos; quads opacos são resolvidos por pixel pelo buffer de profundidade.
+
 
 ### Animando a malha: `MeshMobject`
 
@@ -290,23 +305,6 @@ self.play(mesh.animate.shift(RIGHT * 2))
 - A malha é gravada antes das primitivas do pintor, então sobreposições 2D permanecem por cima; outros mobjects 3D são pintados depois da malha independentemente da profundidade (veja Limitações).
 - Um `Transform` entre dois `MeshMobject`s que altera as cores por canto as interpola; uma transformação apenas de geometria mantém o cache de projeção.
 - `shade=True` aceita as faces padrão com `shade_in_3d=True` e pré-processa a iluminação de face em dois estágios do manim: a luz do mundo é lida no primeiro quadro com uma câmera 3D, os dois tons sombreados são distribuídos pelos quatro cantos do quad, e a grade então os interpola como o gradiente por face do pintor. Transformações aplicadas antes desse quadro (`shift`/`rotate`/`scale`) são incluídas — as tangentes de sombreamento são reconstruídas a partir dos cantos atuais, então isso corresponde a pré-processar a superfície transformada. A iluminação é atualizada quando os vértices da malha ou a luz do mundo mudam, então transformações e movimentos de luz posteriores também são acompanhados; uma transformação apenas de cor mantém suas cores interpoladas, e um movimento de câmera sozinho não refaz o sombreamento (o sombreamento é independente da câmera). Sem uma câmera 3D, a face mantém sua cor de preenchimento plana.
-
-Anexe-a à janela:
-
-| Método | Significado |
-| --- | --- |
-| `win.set_mesh(mesh)` | envia a malha deste quadro (um `MeshBatch`, um `MeshGroup` ou uma lista de lotes); `None` é o mesmo que `clear_mesh()` |
-| `win.clear_mesh()` | desanexa a malha e retorna ao pintor |
-| `MeshGroup(*batches)` | vários lotes desenhados como uma única malha, na ordem da lista |
-
-Um `MeshGroup` permite que partes independentes tenham sua própria geometria sem acrescentar nos arrays umas das outras:
-
-```python
-terrain, markers = MeshBatch(), MeshBatch()
-win.set_mesh(MeshGroup(terrain, markers))       # ou win.set_mesh([terrain, markers])
-```
-
-A ordem da lista é a ordem de desenho, o que importa para quads translúcidos; quads opacos são resolvidos por pixel pelo buffer de profundidade.
 
 ### Malhas iluminadas (`lit=True`)
 
@@ -341,15 +339,14 @@ Sua profundidade de unidade de pintura (a mesma chave no espaço da câmera que 
 
 ### Limitações
 
-- Apenas quads; divida triângulos você mesmo, ou use `MeshBatch.from_surface` / `MeshMobject.from_surface` / o caminho automático de `Surface`.
+- Apenas quads; divida os triângulos em quads degenerados você mesmo, ou use `MeshBatch.from_surface` / `MeshMobject.from_surface` / o caminho automático de `Surface`.
 - Por quadro: `MAX_MESH_VERTS = 524288` vértices — até 131072 quads pelo caminho de envio indexado (`MeshBatch.MAX_QUADS`). Adicionar além disso levanta `ValueError` em vez de recortar a malha nativa; apenas arrays aumentados diretamente são truncados, com um `RuntimeWarning`.
 - Builds nativos mais antigos sem `AddMeshIndexed` usam o fallback expandido de seis vértices: 87381 quads.
 - Vários lotes compartilham esse único orçamento de quadro; `MeshGroup` muda a propriedade e a ordem, não a capacidade.
 - `append` acrescenta; `win.set_mesh` envia o lote atual a cada quadro e não empilha chamadas.
-- A malha é desenhada primeiro e o 2D depois, então texto, fórmulas e imagens sempre ficam por cima. Um `MeshMobject` não pinta nada por si só: o pintor o ignora e a janela contribui com seu lote.
+- A malha é desenhada primeiro e o 2D depois, então texto, fórmulas e imagens sempre ficam por cima.
 - Quads translúcidos sobrepostos continuam sendo uma aproximação; não há ordenação por pixel.
-- Um lote indexado projeta cada vértice único uma vez e depois reúne quatro vértices de canto por quad (seis índices) para o caminho nativo; a projeção e o buffer de índices são reutilizados até a vista ou a geometria mudar (18k quads: ~4,5 ms por reconstrução, ~0,04 ms em cache). Um lote de `append` ainda é reprojetado a cada quadro. Em um build nativo sem `AddMeshIndexed`, o fallback expandido de seis vértices é usado.
-- Uma `Surface` com milhares de faces que permanece no pintor emite um `RuntimeWarning` apontando para `MeshBatch.from_surface` (`RTM_AUTO_DEPTH=1` é a alternativa automática).
+- Ao girar a câmera, tudo é reprojetado na CPU a cada quadro; com muitas faces isso tem custo.
 
 ### Profundidade automática (experimental)
 

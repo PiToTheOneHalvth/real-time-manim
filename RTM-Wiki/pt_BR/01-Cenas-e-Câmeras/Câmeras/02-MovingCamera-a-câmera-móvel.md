@@ -23,7 +23,6 @@ def __init__(self, frame: Mobject | None = None, fixed_dimension: int = 0, defau
 Por que esta seção não tem vídeo: `frame` é puxado de volta ao padrão por `Camera.__init__` e `fixed_dimension` é armazenado mas não usado (ambos os motores igualmente); os dois parâmetros de contorno só desenham o visor se você adicionar explicitamente `self.camera.frame` à cena com `add`, e um quadro com a largura de contorno padrão 0 e preenchimento 0 não produz saída de pixel em nenhum dos motores, então renderizar um trecho com os valores padrão não mostra diferença.
 
 Incidentalmente, o `camera_class` da `Scene` aceita apenas uma **classe**, e o renderizador constrói a câmera com uma chamada `camera_class()` sem argumentos. Para realmente passar parâmetros do construtor, você precisa usar `functools.partial(MovingCamera, ...)` ou uma subclasse que sobrescreva os padrões — não vale o esforço para esses parâmetros.
-
 ### MovingCamera.frame_height / frame_width / frame_center (propriedades)
 
 ```python
