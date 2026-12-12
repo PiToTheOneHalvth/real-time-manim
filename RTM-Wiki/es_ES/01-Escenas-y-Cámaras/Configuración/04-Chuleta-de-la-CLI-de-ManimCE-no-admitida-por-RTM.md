@@ -10,13 +10,13 @@ Esta página es el único lugar de toda la wiki que contiene contenido de ManimC
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
-| `-ql` | nivel | — | calidad baja 854×480 @ 15 FPS. Equivalente en RTM: ninguno — fijo a 1920×1080@60 |
-| `-qm` | nivel | — | calidad media 1280×720 @ 30 FPS. Equivalente en RTM: igual que arriba |
-| `-qh` | nivel | predeterminado | calidad alta 1920×1080 @ 60 FPS. La salida fija de RTM es exactamente este nivel |
-| `-qp` | nivel | — | calidad de producción 2560×1440 @ 60 FPS. Equivalente en RTM: igual que arriba |
-| `-qk` | nivel | — | 4K 3840×2160 @ 60 FPS. Equivalente en RTM: igual que arriba |
-| `-r, --resolution W,H` | `W,H` | desde `manim.cfg` | resolución personalizada (`W;H`, `W,H`, `W-H` funcionan todas). Equivalente en RTM: `MLWindow(w, h)`, solo 1920×1080 |
-| `--fps, --frame_rate F` | `float` | `60` | tasa de fotogramas personalizada. Equivalente en RTM: `fast_record_scene(fps=...)`, solo 60 |
+| `-ql` | nivel | — | calidad baja 854×480 @ 15 FPS. Equivalente en RTM: `MLWindow(856, 480, fps=15)` — 854 es impar, y los lados deben ser pares |
+| `-qm` | nivel | — | calidad media 1280×720 @ 30 FPS. Equivalente en RTM: `MLWindow(1280, 720, fps=30)` |
+| `-qh` | nivel | predeterminado | calidad alta 1920×1080 @ 60 FPS. Esta es la salida predeterminada de RTM (`MLWindow()` sin tamaño, o `fast_record_scene` sin `width=`/`height=`/`fps=`) |
+| `-qp` | nivel | — | calidad de producción 2560×1440 @ 60 FPS. Equivalente en RTM: `MLWindow(2560, 1440)` |
+| `-qk` | nivel | — | 4K 3840×2160 @ 60 FPS. Equivalente en RTM: `MLWindow(3840, 2160)` (se acepta; solo 1080p60 está verificado byte a byte) |
+| `-r, --resolution W,H` | `W,H` | desde `manim.cfg` | resolución personalizada (`W;H`, `W,H`, `W-H` funcionan todas). Equivalente en RTM: `MLWindow(w, h)` o `fast_record_scene(width=, height=)` |
+| `--fps, --frame_rate F` | `float` | `60` | tasa de fotogramas personalizada. Equivalente en RTM: `fast_record_scene(fps=...)`, un entero de 1–240 |
 | `--format [png\|gif\|mp4\|webm\|mov]` | enum | `mp4` | formato de salida (`png` = solo imágenes). RTM: solo mp4; para imágenes fotograma a fotograma use `segment=(...)` |
 | `-o, --output_file name` | `str` | nombre automático | especifique el nombre del archivo de salida. Equivalente en RTM: `out_path="my_video.mp4"` |
 | `--media_dir path` | ruta | `./media` | directorio raíz para todos los productos, como vídeo/LaTeX. Equivalente en RTM: `out_path` da directamente la ruta del archivo |
@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### Ejemplo: niveles de calidad `-q`
 
-Cinco niveles y el nivel fijo de RTM uno al lado del otro en pantalla: ManimCE puede elegir desde 854×480@15 hasta 4K@60, mientras que RTM solo tiene el único nivel 1920×1080@60.
+Cinco niveles de ManimCE uno al lado del otro en pantalla: ManimCE puede elegir desde 854×480@15 hasta 4K@60, mientras que RTM no tiene niveles y recibe el tamaño y la tasa de forma explícita.
 
 ```python
 from manim import (
@@ -109,13 +109,13 @@ class QualityTiersDemo(Scene):
         win.close()   # cierra la ventana de RTM
 ```
 
-Qué hace este código: coloca los cinco niveles de calidad de `-ql` a `-qk` (resolución @ tasa de fotogramas) en una columna y los hace aparecer con fundido en pantalla, con `-qh` resaltado en amarillo — es el nivel de salida fijo de RTM; por último, escribe "RTM = 1920x1080 @ 60 only" en la parte inferior de la imagen.
+Qué hace este código: coloca los cinco niveles de calidad de `-ql` a `-qk` (resolución @ tasa de fotogramas) en una columna y los hace aparecer con fundido en pantalla, con `-qh` resaltado en amarillo — corresponde al nivel por defecto de ManimCE; por último, escribe «RTM: no tiers - size and fps are explicit» en la parte inferior de la imagen.
 
-Basta con recordar una cosa de este vídeo: **RTM no tiene niveles**; cualquier tamaño/tasa de fotogramas que pase se corrige a la fuerza a 1080p60 (para ver metraje real del aviso forzado, véase el ejemplo de `MLWindow` en [05-Opciones-de-grabación-y-ventana-de-RTM](05-Opciones-de-grabación-y-ventana-de-RTM.md)).
+Basta con recordar una cosa de este vídeo: **RTM no tiene niveles**: el tamaño y la tasa se dan directamente con `MLWindow(w, h, fps=)` o `fast_record_scene(width=, height=, fps=)` (caso real en el ejemplo de `MLWindow` de [05-Opciones-de-grabación-y-ventana-de-RTM](05-Opciones-de-grabación-y-ventana-de-RTM.md)).
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-quality_tiers.mp4" controls width="560"></video>
 
-> Nota: los niveles `-q` y `--fps` no tienen ningún punto de entrada en RTM; los valores que introduzca en `MLWindow(w, h)` o `fast_record_scene(fps=...)` solo sirven para "activar una línea de aviso forzado". Si quiere una vista previa de baja resolución que se renderice más rápido, su única opción es reducir la escala con ffmpeg después del renderizado.
+> Nota: los niveles `-q` y `--fps` no tienen parámetro equivalente en RTM — el tamaño y la tasa son **explícitos**: `MLWindow(w, h, fps=...)` o `fast_record_scene(width=, height=, fps=)` producen exactamente lo que se les da (cualquier lado par de 320–7680 px, una tasa entera de 1–240 fps). Si quiere una vista previa rápida en baja resolución, grabe directamente con `width=`/`height=` más pequeños.
 
 #### Ejemplo: línea de comandos <-> llamada a RTM
 

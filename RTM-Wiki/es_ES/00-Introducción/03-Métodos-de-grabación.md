@@ -33,15 +33,16 @@ fast_record_scene(Demo, "demo.mp4")# exportar a demo.mp4 en el directorio del pr
 **Qué verá**: nada en pantalla; la consola imprime, en orden:
 
 ```
-[rtm] forcing 1920x1080: RTM supports high quality only (asked for 960x540)
 [FastRecord] Pipe: 1920x1080 @ 60 fps (bgra) -> .../demo.mp4
 [record] window #1 -> .../demo.mp4
 [FastRecord] Saved: .../demo.mp4 (150 frames, ... KB)
 ```
 
-La primera línea es el aviso habitual de "tamaño corregido a la fuerza a 1920×1080". `150 frames` = una animación de 2.5 segundos × 60 fps: **cada fotograma se escribe en disco exactamente**, coincidiendo con las duraciones de las llamadas a `win.play`.
+La primera línea es la tubería de grabación: 1920×1080 es el tamaño que `MLWindow` solicita en la escena (y también el valor predeterminado). **En macOS esta ruta usa VideoToolbox por defecto** (el registro es `[FastRecord] VideoToolbox: ...`, sin pasar por ffmpeg); solo con `RTM_MAC_VT=0` vuelve a la tubería x264 anterior (el registro vuelve a `[FastRecord] Pipe: ...`).
 
-Parámetros comunes: `out_path` (por defecto `~/Downloads/output.mp4` si se omite), `hidden=False` (**hace aparecer la ventana mientras renderiza y aun así sigue siendo exacto por fotograma**; úselo cuando quiera verlo y seguir necesitando un vídeo exacto), `fps` (solo 60). Todos los parámetros: [RTM record and window options](../01-Escenas-y-Cámaras/Configuración/05-Opciones-de-grabación-y-ventana-de-RTM.md).
+`150 frames` = una animación de 2.5 segundos × 60 fps: **cada fotograma se escribe en disco exactamente**, en correspondencia estricta con las duraciones de las llamadas a `win.play`.
+
+Parámetros comunes: `out_path` (si se omite, por defecto `~/Downloads/output.mp4`), `hidden=False` (**hace aparecer la ventana mientras renderiza y aun así sigue siendo exacto por fotograma**: úselo cuando quiera verlo y seguir necesitando un vídeo exacto), `fps=` (cualquier entero de 1 a 240). Todos los parámetros: [Opciones de grabación y ventana de RTM](../01-Escenas-y-Cámaras/Configuración/05-Opciones-de-grabación-y-ventana-de-RTM.md).
 
 ## 2. `record_scene` — grabación en vivo y visible (se ve la ventana)
 
@@ -77,10 +78,10 @@ Tome el archivo de la sección 1, reemplace la última línea `fast_record_scene
 ```python
 from real_time_manim import FramePreview   # añadir al principio del archivo
 
-FramePreview(Demo).run()   # abrir la ventana de vista previa por fotograma (por defecto: modo caja de texto)
+FramePreview(Demo).run()   # abrir la ventana de vista previa por fotograma (deslizador por defecto)
 ```
 
-**Qué verá**: una ventana de vídeo con una barra de control justo debajo (una caja de texto y tres botones: Jump / Save PNG / Quit), y la barra de título muestra en vivo `frame 0/150   t=0.000s`. En la caja de texto puede escribir:
+**Qué verá**: una ventana de vídeo con una barra de control justo debajo (una barra de progreso arrastrable + dos botones Save PNG / Quit), y la barra de título muestra en vivo `frame 0/150   t=0.000s`. Arrastre la barra de progreso para muestrear cualquier fotograma; si cambia al modo caja de texto (`controls="input"`: caja de texto + Jump / Save PNG / Quit), puede escribir:
 
 | Entrada | Significado |
 | --- | --- |
@@ -91,7 +92,19 @@ FramePreview(Demo).run()   # abrir la ventana de vista previa por fotograma (por
 | `p` | reproducir desde el fotograma actual (cualquier entrada lo interrumpe) |
 | `q` | salir |
 
-Para el modo deslizador, arrastre el deslizador para muestrear fotogramas directamente: `FramePreview(Demo, controls="slider").run()`.
+Modo caja de texto: `FramePreview(Demo, controls="input").run()`.
+
+La barra de control es una ventana nativa en Windows / macOS y **en Linux también existe**: una ventana X11 redimensionable (dibujada con el pyglet + Pillow que ya trae el paquete), y un gestor de ventanas de mosaico puede integrarla en la disposición en lugar de tapar otras ventanas; sin sesión GL/X11, o con `--no-bar`, vuelve automáticamente a la entrada por terminal.
+
+También puede abrirla sin escribir un script (`Hello` es una clase de escena en `my_scene.py`):
+
+```bash
+python -m real_time_manim.preview my_scene:Hello            # empezar en el fotograma 0
+python -m real_time_manim.preview my_scene:Hello --at 300   # detenerse directamente en el fotograma 300
+python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
+```
+
+`--out DIR` es el directorio donde `s` guarda los PNG (por defecto `frames/`); `--fps` decide cómo se convierten los números de fotograma y los segundos; `--quiet` imprime menos.
 
 Para capturar y guardar un fotograma concreto directamente desde un script (sin barra de control), enganche el `FrameServer` que hay detrás a la escena `Demo` de la sección 1 (de nuevo, añada el import al principio del archivo):
 

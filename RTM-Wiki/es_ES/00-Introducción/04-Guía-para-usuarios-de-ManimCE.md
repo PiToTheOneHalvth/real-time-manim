@@ -16,8 +16,8 @@ Si ya ha escrito animaciones con **ManimCE** (la línea de comandos `manim`), es
 | `from manim import *` | `from real_time_manim import *` | El mismo espacio de nombres (RTM incluye ManimCE) |
 | `self.play(...)` | `win.play(...)` | En RTM la reproducción pasa por la ventana; `self.play` también funciona una vez vinculada la ventana, pero los métodos de la escena que llaman a `self.play` internamente (como `move_camera`) necesitan `self.play = win.play` primero |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait` se importa desde `real_time_manim.vulkan_bind` (también en el `from real_time_manim import *` de nivel superior) |
-| `-ql / -qm / -qh / -qp / -qk` | ninguno | La única calidad es 1920×1080@60; cualquier otra se corrige a la fuerza e imprime `[rtm] forcing ...` |
-| `--fps 30` | ninguno | La tasa de fotogramas es solo 60 |
+| `-ql / -qm / -qh / -qp / -qk` | ninguno | RTM no tiene niveles de calidad: el tamaño se elige con `MLWindow(w, h)` y la tasa con `fps=` |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | Un entero de 1 a 240; se respeta tal cual |
 | `-o name` | `out_path="xxx.mp4"` | Pase directamente una ruta de archivo terminada en `.mp4` |
 | `--format png` / `-s` (guardar el último fotograma) | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | Guarde cualquier fotograma como PNG en O(1); exporte un segmento como un directorio de BMP |
 | `--save_sections` / `next_section` | ninguno (no produce archivos) | Divida en varias escenas y grabe cada una, o corte con ffmpeg |
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   # crea una ventana de RTM (el tamaño se corrige a la fuerza a 1920×1080)
+        win = MLWindow(1920, 1080)   # crea una ventana de RTM (por defecto 1920×1080@60; elija otro con w, h, fps=)
         win.scene = self   # vincula la escena a la ventana (obligatorio)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # dibuja el cuadrado durante 1 segundo

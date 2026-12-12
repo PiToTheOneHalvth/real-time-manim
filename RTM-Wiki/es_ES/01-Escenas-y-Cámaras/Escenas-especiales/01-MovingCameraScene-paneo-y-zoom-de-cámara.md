@@ -66,7 +66,7 @@ Durante la reproducción, hace aparecer el cuadrado izquierdo con un fundido y l
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> Nota: `MLWindow(1920, 1080)` se corrige forzosamente a 1920×1080 e imprime una línea; no es un error, así que no cambie el tamaño.
+> Nota: `MLWindow(w, h)` produce exactamente lo que se pide (lados pares de 320–7680); una combinación legal pero no probada imprime una línea de aviso, y un tamaño fuera de rango lanza `OutputFormatError`.
 >
 > Las dos etiquetas están **dentro** del cuadrado (coordenadas del mundo), así que se escalan junto con él cuando la cámara hace zoom; esto es justamente la prueba de que "la cámara realmente se está moviendo".
 >

@@ -1,24 +1,24 @@
 # Opciones de grabación y ventana de RTM
 
-RTM no tiene línea de comandos de `manim` y no lee el `config` de manim: **la grabación** se realiza mediante las dos funciones de `real_time_manim.record` (`fast_record_scene` sin ventana y a toda velocidad / `record_scene` en vivo y visible), **la ventana y el fotograma** se determinan con `MLWindow(w, h, hidden)`, y **la frecuencia de fotogramas** solo admite 60. Esta página cubre los parámetros propios y principales de RTM, con un clip para cada uno.
+RTM no tiene línea de comandos de `manim` y no lee el `config` de manim: **la grabación** la realizan las dos funciones de `real_time_manim.record` (`fast_record_scene` sin ventana y a velocidad máxima / `record_scene` en vivo y visible), y **la ventana, el fotograma y la tasa de fotogramas** los determina `MLWindow(w, h, fps=...)`: por defecto 1920×1080@60, y se aceptan cualquier lado par de 320–7680 px (área ≤ 33,2 Mpx) y cualquier entero de 1–240 fps. Esta página recoge los parámetros propios y centrales de RTM, con un clip para cada uno.
 
 ## Parámetros
 
 ### `fast_record_scene(...)` (grabación rápida sin ventana)
 
 ```python
-def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
-                      count_only=False, segment=None, overwrite=True,
-                      cleanup=True, verbose=True, jobs=None,
-                      encoder=None, crf=None, preset=None, bitrate=None,
-                      threads=None, vaapi_device=None) -> dict:
+def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
+                      hidden=True, count_only=False, segment=None, overwrite=True,
+                      cleanup=True, verbose=True, jobs=None, encoder=None,
+                      crf=None, preset=None, bitrate=None, threads=None,
+                      vaapi_device=None, device=None) -> dict:
 ```
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
 | `scene` | clase `Scene` / instancia / invocable sin argumentos | —(requerido) | la escena a ejecutar. **Se puede indicar**: una clase de escena (lo más común), una instancia de escena, cualquier función que no reciba argumentos (véase el ejemplo) |
 | `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | la **ruta del archivo** del `.mp4` de salida (no una plantilla de directorio); los subdirectorios se crean automáticamente; cuando una escena abre varias ventanas, las ventanas posteriores reciben `_partN` añadido |
-| `fps` | `int` | `60` | frecuencia de fotogramas de salida. **Solo se puede indicar 60**: cualquier otro valor imprime `[rtm] forcing 60 fps` y luego renderiza a 60 de todos modos (véase el ejemplo) |
+| `fps` | `int \| None` | `None` → 60 | tasa de fotogramas de salida, cualquier entero de 1–240. Determina a la vez el `-framerate` del codificador y la rejilla de fotogramas de play; un valor fuera de la matriz probada imprime una línea de aviso, y un valor no entero / <1 / >240 lanza `OutputFormatError` (véase el ejemplo) |
 | `hidden` | `bool` | `True` | **Se puede indicar** `True` (la ventana nunca aparece, sin ventana y a toda velocidad) / `False` (mostrar una ventana mientras se renderiza) |
 | `count_only` | `bool` | `False` | modo de sondeo: solo cuenta fotogramas, sin captura, sin renderizado por GPU y sin escribir archivos |
 | `segment` | `tuple \| None` | `None` | `(start_frame, end_frame)` exporta un **directorio BMP** por rango de fotogramas (`out_path` pasa a ser un directorio), en lugar de un único MP4 |
@@ -26,6 +26,7 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 | `cleanup` | `bool` | `True` | elimina la salida transitoria de esta ejecución después de grabar; las cachés compartidas `media/Tex` / `media/texts` se conservan. `False` también conserva la salida transitoria de esta ejecución |
 | `verbose` | `bool` | `True` | si se imprime la línea de progreso de cada ventana |
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS` cambia el valor por defecto) | procesos worker, ver «Grabaciones en paralelo» |
+| `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | véase «Parámetros del codificador» | codificador y calidad/tasa; por defecto x264 `-crf 18 -preset fast` |
 
 **Devuelve**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files` es la salida que existe realmente en disco (vacía cuando `count_only`).
 
@@ -34,6 +35,20 @@ def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
 Para no pasar `jobs=` en cada llamada, define la variable de entorno: `export RTM_JOBS=auto` (o `RTM_JOBS=4`), y todos los `fast_record_scene` de ese shell la seguirán. Un argumento explícito tiene prioridad, incluido `jobs=1` para forzar una sola pasada aunque la variable esté definida; un valor ilegible se ignora en lugar de hacer fallar el render.
 
 Una sola pasada usa un núcleo de Python más el codificador (~3 núcleos en una máquina de 16), así que **repartir es el único interruptor que usa más núcleos**. Medido en una escena de 1080 fotogramas: 14,0 s / 3,4 núcleos en una pasada, 8,9 s / 8,5 núcleos con `RTM_JOBS=auto`.
+
+**Pero no active `jobs` en clips cortos (medido)**: cada worker tiene que volver a importar y reconstruir la escena (~2–4 s), y `jobs="auto"` ya paga el coste del sondeo aunque acabe decidiendo «no dividir» (construye un `FrameServer` y cronometra unos fotogramas). Por eso un clip de 4 s / 240 fotogramas resulta más lento:
+
+| Configuración | vector | heavy | static |
+| --- | --- | --- | --- |
+| `jobs=None` (por defecto) | 13 ms/fotograma | 18 ms/fotograma | 9 ms/fotograma |
+| `jobs="auto"` | 14 | 20 | 12 |
+| `jobs=4` | 16 | 19 | 15 |
+
+El clip de 20 s es el que hace cambiar la balanza: heavy pasa de 20,9 s en una pasada a 17,2 s con `jobs=4` (1,21×). Regla práctica: **< 8 s use `jobs=None`; por encima de 8 s use `auto`; para clips largos, o si va a re-renderizar la misma escena varias veces, use `jobs=4` fijo.**
+
+**Los parámetros del codificador casi no afectan a la velocidad**: la diferencia entre `crf` 18 (por defecto) y 23 está dentro del ruido (clip de 4 s: text 3,24 vs 3,07 s, heavy 4,25 vs 4,41 s), y `preset` es `fast` por defecto. Al comparar la velocidad con ManimCE use `RTM_CRF=23` para igualar el 23 que CE fija, y no compare el 18 de RTM con el 23 de CE.
+
+**Comparar la velocidad con ManimCE**: use `scripts/bench/compare.py` (cada caso alterna RTM→CE y toma la mediana de 3 ejecuciones); no ejecute dos tandas separadas, porque el mismo portátil deriva ±15 % de una a otra. El `max_inflight_encoders` de CE (variable de entorno `CE_INFLIGHT`) no es una palanca aquí: medido de 1 a 4 no cambia nada (vector 29→30, heavy 105→107, imágenes 133→145 ms/fotograma), porque CE está limitado por la rasterización en CPU, no por la codificación. Medido a 1080p60, clip de 4 s, RTM `crf=23`: vector 13 vs 29 (2,2×), heavy 18 vs 105 (5,8×), text 13 vs 25 (1,9×), static 9 vs 19 (2,1×), imágenes 10 vs 133 (13×), imágenes+máscara 9 vs 236 (26×).
 
 > Un clip con `jobs=N` renderiza **los mismos fotogramas** que una sola pasada (`jobs=None`) —verificado fotograma a fotograma con 240 y 1080, incluidas escenas con updater—, pero los dos `.mp4` no son idénticos byte a byte: cada worker codifica su segmento y las piezas se unen con `-c copy`, así que cada segmento empieza en un IDR y x264 reconstruye esos fotogramas de forma ligeramente distinta. Para juzgar si coincide el *renderizador*, codifica sin pérdidas (`crf=0`, donde la reconstrucción es la entrada) y compara fotogramas; los comandos están en `tests/README.md`. Las escenas que dependen de los efectos de `finish()` de cada animación deberían seguir usando `jobs=None`.
 
@@ -144,9 +159,9 @@ El video incrustado en la página es este mismo archivo (finalmente publicado, s
 > - Cuando no se pasa `out_path`, se escribe por defecto en `~/Downloads/output.mp4`, y es fácil llenar por accidente el directorio de descargas del escritorio — es mejor indicar una ruta explícita cada vez.
 > - En una escena con varias ventanas, la segunda ventana escribe `xxx_part2.mp4`; no deje que choque con un nombre de archivo que haya puesto usted.
 
-#### Ejemplo: `fps` (frecuencia de fotogramas, solo 60)
+#### Ejemplo: `fps` (tasa de fotogramas configurable)
 
-La misma escena solicita `fps=30` y `fps=60` y graba un clip con cada una: una solicitud de 30 se corrige forzosamente a 60 y se imprime un aviso, y los recuentos de fotogramas y las duraciones de ambos clips son exactamente iguales.
+La misma escena solicita `fps=30` y `fps=60` y graba un clip con cada una: **las dos salen con la tasa pedida** — 30 fps da 57 fotogramas y 60 fps da 114, y ambas duran 1,90 s. La rejilla de fotogramas (`ce_frame_count`) también se ordena según esa tasa, así que el avance de `scene.time` y el ritmo de la animación siguen a la tasa; no se acelera ni se ralentiza un clip de 60 fps.
 
 ```python
 import sys
@@ -156,12 +171,12 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
-    FPS = 30   # frecuencia de fotogramas solicitada: cámbiela a 60 y no se activa la corrección forzada
+    FPS = 30   # tasa de fotogramas solicitada: con 30 salen de verdad 30 fps (la mitad de fotogramas que 60 fps)
 
     def construct(self):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
-        label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # mostrar la frecuencia de fotogramas solicitada en pantalla
+        label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # mostrar la tasa solicitada en pantalla
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # cuadrado azul
         self.add(label)   # añadir la etiqueta a la escena
         win.play(Create(sq), run_time=0.8)   # dibujar el cuadrado
@@ -175,17 +190,21 @@ class FpsDemo60(FpsDemo):
 
 
 if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   # fps=30: imprime "[rtm] forcing 60 fps" y luego renderiza igualmente
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   # fps=60: no activa el aviso
+    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   # fps=30: sale a 30 fps (la rejilla de fotogramas también pasa a 30)
+    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   # fps=60: la misma escena, 114 fotogramas
 ```
 
-Qué hace este código: la única diferencia entre los dos clips es `fps=30` / `fps=60` en la llamada (la escena solo imprime el número en la etiqueta).
+Qué hace este código: los dos clips solo se diferencian en `fps=30` / `fps=60` dentro de la llamada (la escena únicamente escribe el número en la etiqueta). La diferencia está toda en la línea de tiempo: el de 30 fps tiene 57 fotogramas en 1,90 s y el de 60 fps tiene 114, con la misma velocidad del movimiento en pantalla.
 
-La ejecución con `fps=30` imprime `[rtm] forcing 60 fps: RTM supports high quality only (asked for 30)` en la consola y luego produce igualmente el clip a 60 fps — así que en el video los dos clips son de 114 fotogramas / 1,90 s cada uno, alineados fotograma a fotograma, con solo el texto de la etiqueta diferente.
+30 fps (1920×1080, 57 fotogramas):
+
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-fps-30.mp4" controls width="560"></video>
+
+60 fps (1920×1080, 114 fotogramas):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-fps-60.mp4" controls width="560"></video>
 
-> Nota: si quiere un clip a 30 fps, renderice primero a 60 fps y luego convierta con `ffmpeg -i in.mp4 -r 30 out.mp4` — indicar `fps=30` directamente solo le da una línea de aviso. Lo mismo se aplica a `w`/`h` de `MLWindow`: cualquier solicitud distinta de 1920×1080 se corrige forzosamente (la siguiente sección incluye metraje real).
+> Nota: los enteros fuera de la matriz probada (por ejemplo 75) se renderizan igualmente y solo imprimen una línea `[rtm] 75 fps is outside the tested rates ...`; un valor no entero, <1 o >240 lanza `OutputFormatError` y no se convierte en 60 a escondidas.
 
 #### Ejemplo: `count_only` / `segment` / `overwrite` / `cleanup` / `verbose` (sin clip)
 
@@ -222,20 +241,21 @@ Salida medida (en orden):
 ### `record_scene(...)` (grabación en vivo con ventana visible)
 
 ```python
-def record_scene(scene, out_path=None, *, fps=60, overwrite=True,
-                 cleanup=True, verbose=True, encoder=None, crf=None,
-                 preset=None, bitrate=None, threads=None,
-                 vaapi_device=None) -> dict:
+def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
+                 overwrite=True, cleanup=True, verbose=True, encoder=None,
+                 crf=None, preset=None, bitrate=None, threads=None,
+                 vaapi_device=None, device=None) -> dict:
 ```
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
 | `scene` | clase `Scene` / instancia / invocable sin argumentos | —(requerido) | la escena a ejecutar; las tres formas son las mismas que en `fast_record_scene` |
 | `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | la ruta del archivo `.mp4` de salida, igual que antes |
-| `fps` | `int` | `60` | frecuencia de fotogramas de captura (un hilo en segundo plano captura la ventana a esta frecuencia); asimismo, solo se admite 60 |
+| `fps` | `int \| None` | `None` → la tasa de la propia ventana (60 por defecto) | tasa de fotogramas de captura, cualquier entero de 1–240; una tasa no probada solo avisa una vez |
 | `overwrite` | `bool` | `True` | igual que `fast_record_scene` |
 | `cleanup` | `bool` | `True` | igual que `fast_record_scene` |
 | `verbose` | `bool` | `True` | igual que `fast_record_scene` |
+| `encoder` y el resto | — | véase «Parámetros del codificador» | igual que `fast_record_scene` (la tubería en vivo también envía directamente a ffmpeg) |
 
 La única diferencia con `fast_record_scene` es una cosa: **la ventana debe ser visible**; la animación se reproduce en tiempo real y un hilo en segundo plano captura la pantalla mientras se observa (internamente es `win.start_record(...)` ... `win.stop_record()`). Se adapta a situaciones en las que renderiza mientras se lo muestra a alguien; para producir clips por lotes, `fast_record_scene` es mucho más rápido.
 
@@ -278,7 +298,83 @@ La sincronización del video de salida coincide con la reproducción real.
 >
 > Para una salida reproducible a nivel de fotograma, use `fast_record_scene`.
 
-### `MLWindow(w, h, hidden)` (ventana y fotograma)
+### Parámetros del codificador (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
+
+Las dos funciones de grabación aceptan el mismo grupo de parámetros de codificador, y los valores por defecto son el origen de todos los datos y todos los clips de esta documentación: **x264 `-crf 18 -preset fast`**. Si no se pasa ninguno, la orden de ffmpeg es idéntica byte a byte a la anterior.
+
+| Parámetro | Variable de entorno | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | cualquier codificador H.264 de ffmpeg: `h264_vaapi` (gráfica integrada/dedicada en Linux), `h264_nvenc` (NVIDIA), `h264_qsv` (Intel QSV), `h264_videotoolbox` (macOS) |
+| `crf` | `RTM_VIDEO_CRF` | `18` | calidad 0–51 (menor es mejor): el CRF de x264, el CQ de NVENC, el QP de VAAPI, el global_quality de QSV. Con un codificador por hardware sustituye a la tasa de bits |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | perfil de velocidad de x264 / NVENC (`ultrafast` … `veryslow`); los codificadores que no tienen esa opción lo ignoran |
+| `bitrate` | `RTM_VIDEO_BITRATE` | valor por hardware `12M` | usa tasa de bits en lugar de calidad; `-bufsize` toma el doble de la tasa |
+| `threads` | — | el codificador decide | limita los hilos de codificación; con `jobs=N` en paralelo se calcula como `(cpu - jobs) / jobs` |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | el primer `/dev/dri/renderD*` | nodo de render para `*_vaapi`; si la máquina no tiene ninguno lanza `ValueError` y sugiere volver a `libx264` |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   # codificación por hardware en Linux
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")   # NVIDIA en vivo
+```
+
+Medido (gráfica integrada Intel Arc, 1080p60, con la imagen cambiando en cada fotograma): `h264_vaapi` codifica un fotograma en **5,3 ms**, mientras que x264 con la misma calidad necesita **14,2 ms**, con 6 veces menos tiempo de CPU (a `crf=20`, PSNR 47 dB respecto al origen). Pero una escena de RTM suele estar limitada antes por el renderizado, así que la codificación por hardware sobre todo ahorra CPU y deja núcleos libres para `jobs=N`; el valor por defecto sigue siendo x264 y ni los clips existentes ni los datos de referencia cambian.
+
+> VAAPI necesita el driver iHD de Intel instalado en el sistema (`intel-media-driver`); si no está, ffmpeg informa `Failed to initialise VAAPI connection`. Cuando un codificador no está disponible se ve el error propio de ffmpeg (`Unknown encoder ...`) y **nunca se vuelve a x264 en silencio**.
+
+### macOS: VideoToolbox (por defecto)
+
+En macOS la grabación sin ventana **ya no pasa por la tubería de ffmpeg por defecto**: los fotogramas van directamente en la GPU a VideoToolbox (AVAssetWriter), sin lectura de vuelta a 1080p y sin tubería; la grabación oculta también se salta el present de la ventana (`RTM_NO_PRESENT`, activo por defecto en macOS). Medido en un M4 (1080p60, 240 fotogramas, 5 ejecuciones):
+
+| Escena | CE 0.21 | RTM por defecto (VT) | Tubería forzada (`RTM_MAC_VT=0`) |
+| --- | ---: | ---: | ---: |
+| text | 10 ms/fotograma | **10** | 12 |
+| static | 8 | **8** | 8 |
+
+- **`RTM_MAC_VT=0`** vuelve a la tubería x264; los «Parámetros del codificador» de arriba solo afectan a la tubería y no a VT.
+- **`RTM_VT_BITRATE`** (por defecto `12000000`) fija la tasa de bits objetivo del motor multimedia.
+- Si la compilación no tiene `Vulkan_VTStart` (dylib antigua) o la máquina no tiene codificador por hardware, **se vuelve a la tubería automáticamente**, sin error.
+- Comprobación de regresión: `python scripts/bench/mac_vt_verify.py` (hold congelado de 240 fotogramas, framemd5 idéntico con y sin present, tubería idéntica byte a byte).
+
+### Interruptores de ejecución (diagnóstico / capa estática / avisos de compilación)
+
+Estos interruptores no están en la firma de ninguna función: se activan definiendo la variable de entorno con un valor no vacío.
+
+| Variable de entorno | Por defecto | Efecto |
+| --- | --- | --- |
+| `RTM_DIAGNOSTICS` | sin definir | no vacía: imprime una línea de estadísticas al terminar cada `play` (véase abajo) |
+| `RTM_NO_STATIC_LAYER` | sin definir (la capa estática está activa) | no vacía: desactiva la capa estática y redibuja todo en cada fotograma |
+| `RTM_NO_PRESENT` | se activa sola con grabación oculta + macOS | `1` / `0` la fuerza activada o desactivada (en X11 y Windows no se fuerza por defecto) |
+| `RTM_WAIT_POPUP` | `1` | `0`: desactiva la ventana de espera de la compilación de fórmulas |
+| `RTM_WAIT_POPUP_DELAY` | `0.35` | cuánto esperar antes de que aparezca la ventana de aviso (segundos) |
+| `RTM_WAIT_ICON` | `wait.ico` incluido | icono personalizado de la ventana de aviso |
+| `RTM_LANG` | según el sistema | idioma de la ventana de aviso: `zh` / `en` / `ja` / `ko` |
+
+#### `RTM_DIAGNOSTICS=1`: una línea por cada `play`
+
+```text
+[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+```
+
+| Campo | Significado |
+| --- | --- |
+| `240f` / `1.79s` | fotogramas y tiempo de reloj real de ese `play` |
+| `static=on` / `off` | si la capa estática estuvo activa en ese tramo |
+| `mesh=0v` | número de vértices del mayor lote de malla 3D de ese tramo |
+| `tex_uploads` | texturas nuevas subidas en ese tramo |
+| `post=off` | si el brillo / mapeo tonal (`set_post`) estaba activo |
+
+Es la forma más directa de localizar «qué tramo va lento»: si el renderizado va lento mire `static`, si las texturas cambian mucho mire `tex_uploads`, y en escenas 3D mire `mesh`.
+
+#### Capa estática (activa por defecto, se desactiva con `RTM_NO_STATIC_LAYER`)
+
+En la grabación oculta sin ventana (`fast_record_scene`, con `hidden=True` por defecto), cuando un `play` puede demostrar que una parte **no va a cambiar** (sin updater, sin malla 3D, sin cámara personalizada ni imagen de cámara), RTM la hornea en una sola imagen y a partir de ahí solo redibuja cada fotograma los mobjects que se mueven. En `RTM_DIAGNOSTICS`, `static=on` indica que está funcionando.
+
+**Lo que se hornea es siempre el tramo «anterior al primer objeto que se mueve»**: la capa estática se dibuja de una vez como fondo, así que los objetos estáticos colocados detrás de un objeto que se mueve (por ejemplo, un rótulo que tapa parte de la animación) no entran en el horneado y se siguen dibujando después en el orden original, lo cual coincide con la regla de sufijo `static_mobjects` de ManimCE. Que aparezca `static=off` también puede deberse simplemente a que no existe ese prefijo estático.
+
+Referencia de static en esta máquina (1200 cuadrados + 8 etiquetas + un cuadrado giratorio, 240 fotogramas): **15 ms/fotograma**, y **70 ms/fotograma** al desactivarla con `RTM_NO_STATIC_LAYER=1`.
+
+> Activarla o desactivarla **no da resultados idénticos byte a byte**: comparando fotograma a fotograma con codificación sin pérdidas (`encoder="ffv1"`), en esta máquina y con esta escena difieren alrededor del **0,15 %** de los píxeles (la mayor diferencia ronda 20 niveles), y todas las diferencias caen donde «el borde con antialiasing de un objeto que se mueve se apoya sobre el borde con antialiasing de un objeto estático» — la capa estática resuelve primero el contenido estático en una imagen y luego lo compone, y el orden de esos dos AA no se puede reproducir. El `static_image` de ManimCE hace lo mismo, así que no es una desviación exclusiva de RTM. El md5 del `mp4` será distinto en general porque el codificador propaga ese residuo; no lo use como medida de la diferencia de renderizado. Para reproducir estrictamente un archivo ya existente, regrábelo con `RTM_NO_STATIC_LAYER=1`.
+
+### `MLWindow(w, h, hidden, device)` (ventana y fotograma)
 
 ```python
 def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
@@ -286,17 +382,42 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
-| `w` | `int` | `1920` | ancho de ventana/framebuffer = la «resolución» de RTM. **Solo se puede indicar 1920**: pasar cualquier otro valor imprime `[rtm] forcing 1920x1080` y luego corrige forzosamente |
-| `h` | `int` | `1080` | alto de ventana/framebuffer, igual que antes |
+| `w` | `int \| None` | `None` → 1920 | ancho de salida (píxeles). Se acepta cualquier valor par de 320–7680; un valor impar, <320, >7680 o un área >33,2 Mpx lanza `OutputFormatError` |
+| `h` | `int \| None` | `None` → 1080 | alto de salida, igual que antes; `w*h` determina `config.frame_width = frame_height * w / h` |
+| `fps` | `int \| None` | `None` → 60 | tasa de fotogramas de salida, entero de 1–240 (argumento de palabra clave) |
 | `hidden` | `bool \| None` | `None` → sigue el atributo de clase `_hidden_default` | **Se puede indicar** `True` (construir como ventana oculta) / `False` / `None` (seguir el valor por defecto). Normalmente no se pasa directamente: `fast_record_scene(hidden=...)` ya lo ha establecido por usted |
+| `device` | `int \| str \| None` | `None` → automático | qué tarjeta gráfica usar, véase «Elegir la tarjeta gráfica» abajo |
 
-**Especificaciones impuestas**: el fotograma solo admite `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), y la frecuencia de fotogramas solo admite `60` (`SUPPORTED_FPS`). Pasar otros valores no lanza un error; en su lugar se corrigen forzosamente y se imprime un aviso — así que `MLWindow(1920, 1080)` imprimiendo `[rtm] forcing 1920x1080` es **normal** y no necesita cambios.
+#### Elegir la tarjeta gráfica (`device` / `RTM_VULKAN_DEVICE`)
+
+Por defecto **se prefiere la gráfica dedicada**: en máquinas con gráficas híbridas ya no se toma en silencio la primera que se enumera (normalmente la integrada). Al inicializar la ventana se imprime la tarjeta que se usa realmente:
+
+```text
+[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]
+```
+
+| Forma de indicarlo | Significado |
+| --- | --- |
+| sin pasar / `None` / `"auto"` | prefiere `discrete`; si no hay, el dispositivo con más memoria |
+| `0`, `1` … | índice de `vkEnumeratePhysicalDevices` |
+| `"discrete"` / `"integrated"` / `"virtual"` / `"cpu"` | el dispositivo con más memoria de ese tipo |
+| `"5080"`, `"nvidia"`, `"radeon"` | **subcadena del nombre** del dispositivo, sin distinguir mayúsculas |
+
+`MLWindow`, `fast_record_scene`, `record_scene` y `FrameServer` aceptan `device=`, y también se puede definir directamente la variable de entorno `RTM_VULKAN_DEVICE`. **Si no hay coincidencia se listan todos los dispositivos y se lanza un error**, nunca se cambia de tarjeta en silencio:
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   # por nombre
+MLWindow(1920, 1080, device=0)                          # por índice
+record_scene(MyScene, "live.mp4", device="discrete")    # por tipo
+```
+
+**Especificaciones de salida**: por defecto `1920×1080@60` (`SUPPORTED_WIDTH/HEIGHT/FPS` son solo valores por defecto, no límites). El tamaño y la tasa solicitados se respetan, y la validación está centralizada en `real_time_manim/output_format.py`: lados pares de 320–7680 px, área ≤ 33,2 Mpx y tasa entera de 1–240; una combinación legal fuera de la matriz probada imprime una línea de aviso, y un valor absurdo lanza `OutputFormatError` nombrando la regla. Fuera de 16:9, `config.frame_width` sigue la relación de aspecto en píxeles (`8 * w / h`), así que los puntos de anclaje de `to_edge`/`to_corner` coinciden con ManimCE.
 
 Después de crear la ventana, `win.scene = self` vincula la escena de manim a ella, `win.play(...)` impulsa la reproducción y `win.close()` finaliza (cuando está **envuelto por el helper de grabación**, también termina la codificación por el camino: `record._AutoRecord` ejecuta `_finish_fast_record()` / `stop_record()` antes del `MLWindow.close()` real; véase la sección `enable_fast_record` de esta página).
 
 #### Ejemplo: `w` / `h` / `hidden` (un grupo de parámetros fuertemente relacionados)
 
-Los dos clips solicitan cada uno un conjunto diferente de parámetros de ventana (960×540 oculta / 3840×2160 visible), y la imagen de salida es idéntica fotograma a fotograma — la solicitud de tamaño se corrige forzosamente, y la visibilidad solo afecta a si aparece una ventana en el escritorio.
+Los dos clips solicitan cada uno un tamaño (960×540 / 1080×1080) y la salida tiene exactamente esos tamaños — la ventana deja de participar en la decisión del tamaño de salida, y mostrarla u ocultarla solo afecta a si aparece en el escritorio. El clip 1:1 demuestra además la nueva regla de relación de aspecto: `frame_width` pasa a 8, y el centrado y la posición de `to_edge(UP)` coinciden con ManimCE.
 
 ```python
 import sys
@@ -306,8 +427,8 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)"   # parámetros de ventana: tamaño + si está oculta
-    W, H = 960, 540   # tamaño de ventana: cualquier otro valor se corrige forzosamente a 1920x1080
+    SIZE = "MLWindow(1920, 1080)  hidden=True"   # parámetros de ventana: tamaño + si está oculta
+    W, H = 960, 540   # tamaño de ventana: sale exactamente lo que se pide (lado par, 320–7680)
 
     def construct(self):
         win = MLWindow(self.W, self.H)   # crear una ventana RTM: "w" / "h" son exactamente estos dos parámetros
@@ -322,24 +443,28 @@ class MLWindowDemo(Scene):
 
 
 class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   # solicitar 4K + ventana visible: aun así se corrige forzosamente a 1920x1080
-    W, H = 1080, 1080   # tamaño 4K: solo se usa para activar el aviso de corrección forzada
+    SIZE = "MLWindow(1080, 1080)"   # pasar a 1:1: el ancho de la escena pasa a 8 según la relación de aspecto en píxeles (frame_width = 8 * w / h)
+    W, H = 1080, 1080   # salida cuadrada: to_edge(UP) / centrado siguen coincidiendo con ManimCE
 
 
 if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   # hidden=True: la ventana nunca aparece
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # hidden=False: mostrar una ventana mientras se renderiza
+    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   # hidden=True: la ventana nunca aparece (úselo siempre con tamaños que no caben en pantalla)
+    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # salida 1:1: la posición de los elementos centrados la decide frame_width
 ```
 
-Qué hace este código: `MLWindowDemo` imprime la solicitud `MLWindow(1920, 1080)` en la etiqueta, y `MLWindowBig` solicita `MLWindow(3840, 2160)`; las dos grabaciones usan `hidden=True` (sin ventana) una vez y `hidden=False` (con ventana) otra.
+Qué hace este código: `MLWindowDemo` solicita `MLWindow(1920, 1080)` y `MLWindowBig` solicita `MLWindow(1080, 1080)`; las dos grabaciones usan `hidden=True` (a toda velocidad, sin ventana), y la etiqueta escribe en pantalla el tamaño solicitado.
 
-La consola imprime un aviso de corrección forzada en cada caso; en el video los dos clips son completamente iguales salvo por el texto de la etiqueta: una solicitud de 540p obtiene 1080p, una solicitud de 4K sigue obteniendo 1080p, y que aparezca o no una ventana no afecta a la imagen.
+960×540 (16:9):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-mlwindow-540.mp4" controls width="560"></video>
 
+1080×1080 (1:1, `frame_width` = 8):
+
+<video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-mlwindow-1080.mp4" controls width="560"></video>
+
 > Nota:
 >
-> - Deje de intentar ajustar la resolución — RTM solo tiene la única salida 1920×1080@60 (codificada de forma fija en el código fuente como `SUPPORTED_WIDTH/HEIGHT/FPS`, la razón es que las ventanas pequeñas ocultan errores relacionados con la resolución). Si quiere baja resolución, reduzca la escala con ffmpeg después de renderizar.
+> - El tamaño de una ventana visible (`hidden=False`) lo decide el gestor de ventanas: un tamaño que no cabe en la pantalla se reescribe, y la grabación lo escala de vuelta al tamaño solicitado según el drawable real; para tamaños grandes exactos use `hidden=True`.
 > - Con `hidden=False` la ventana roba el foco y se cierra automáticamente después de grabar.
 
 ### `MLWindow.set_post(...)` (bloom / tonemap)
@@ -384,13 +509,15 @@ Notas:
 ### `MLWindow.enable_fast_record(...)` (punto de entrada de grabación de bajo nivel)
 
 ```python
-def enable_fast_record(self, path, fps=60, segment=None, hidden=True, count_only=False):
+def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
+                       count_only=False, encoder=None, crf=None, preset=None,
+                       bitrate=None, threads=None, vaapi_device=None):
 ```
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
 | `path` | `str` | —(requerido) | la ruta de salida MP4 (modo tubería), o el directorio de fotogramas BMP en modo `segment` |
-| `fps` | `int` | `60` | frecuencia de fotogramas; cualquier cosa distinta de 60 se fuerza a `SUPPORTED_FPS` y se imprime un aviso |
+| `fps` | `int \| None` | `None` → 60 | tasa de fotogramas; entero de 1–240, fuera de la matriz probada imprime una línea de aviso |
 | `segment` | `tuple \| None` | `None` | `(start_frame, end_frame)` → modo directorio BMP |
 | `hidden` | `bool` | `True` | oculta la ventana (en win32 `ShowWindow(SW_HIDE)`) |
 | `count_only` | `bool` | `False` | solo cuenta fotogramas: sin captura, sin renderizado por GPU |
@@ -405,11 +532,11 @@ Esta sección no tiene clip: cada uno de sus parámetros comparte el nombre y el
 >
 > Además, los nombres de archivo BMP escritos en modo `segment` empiezan en `frame_000000.bmp`; ordénelos según sea necesario.
 
-**Resumen**: tres cosas producen un clip — pase la escena a `fast_record_scene` (o a `record_scene` si quiere una ventana visible), dé el archivo a `out_path` y reconozca el fotograma como el 1920×1080 de `MLWindow`; la frecuencia de fotogramas solo es 60, y todo otro hábito de `config`/línea de comandos debe abandonarse.
+**Resumen**: tres cosas producen un clip — pase la escena a `fast_record_scene` (o a `record_scene` si quiere una ventana visible), dé el archivo a `out_path`, y el formato (ancho, alto, tasa) lo deciden `MLWindow(w, h, fps=...)` o los `width=`/`height=`/`fps=` de la función de grabación; todo otro hábito de `config`/línea de comandos debe abandonarse.
 
 El color de fondo es la única clave de config conectada; véase [01-Calidad-y-salida](01-Calidad-y-salida.md).
 
-Estado de los clips: `scene_forms` 342 fotogramas / 5,70 s, `out_path` 114 fotogramas / 1,90 s, `fps` 228 fotogramas / 3,80 s, `mlwindow` 228 fotogramas / 3,80 s alineados fotograma a fotograma; `record_scene` 130 fotogramas / 2,17 s.
+Estado de los clips: `scene_forms` 342 fotogramas / 5,70 s, `out_path` 114 fotogramas / 1,90 s, `fps-30` 57 fotogramas / 1,90 s (30 fps), `fps-60` 114 fotogramas / 1,90 s, `mlwindow-540` y `mlwindow-1080` con 114 fotogramas / 1,90 s cada uno; `record_scene` 130 fotogramas / 2,17 s. Las imágenes de los dos clips de fps coinciden fotograma a fotograma y solo cambia el número de fotogramas, que es justamente la prueba de que la tasa se aplica de verdad.
 
 ---
 

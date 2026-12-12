@@ -78,7 +78,8 @@ Compilar la biblioteca nativa desde el código fuente se hace con `bash native/b
 
 ### Vulkan en Linux (X11/XCB)
 
-El renderizador de Linux abre una ventana X11 mediante XCB (un escritorio Wayland funciona a través de XWayland). Instale el cargador de Vulkan y la librería cliente de X:
+El renderizador de Linux abre una ventana X11 mediante XCB, por lo que funciona en cualquier entorno de escritorio; un escritorio Wayland también, a través de XWayland.
+Instale primero el cargador de Vulkan y la librería cliente de X:
 
 ```bash
 # Debian / Ubuntu
@@ -86,18 +87,38 @@ sudo apt install libvulkan1 libxcb1
 
 # Fedora
 sudo dnf install vulkan-loader libxcb
+
+# Arch
+sudo pacman -S vulkan-icd-loader libxcb
 ```
 
-El wheel de Linux x86-64 ya incluye `vulkan_core.so`, así que no hay que compilar. Solo en otra arquitectura use `bash native/build_linux.sh --install`.
+El wheel de Linux x86-64 ya incluye `vulkan_core.so`, así que no hay que compilar. Solo en otra arquitectura, o si modifica el propio renderizador, hay que compilar una vez:
 
-Se necesita una sesión de escritorio. En una máquina sin pantalla (servidor, contenedor, solo SSH) use Xvfb:
+```bash
+sudo apt install build-essential libvulkan-dev libxcb1-dev   # compilador + cabeceras
+bash native/build_linux.sh --install                          # -> real_time_manim/vulkan_core.so
+```
+
+`native/build_linux.sh` es equivalente a `build.ps1` / `build_mac.sh`: compila los mismos archivos fuente con `cc -fPIC -shared`
+y enlaza `-lvulkan -lxcb`; el resultado queda en `dist/release/vulkan_core.so` (con `--install` se copia al directorio del paquete).
+Los shaders SPIR-V ya vienen con el repositorio, así que no hace falta un compilador de shaders.
+
+**Se requiere una sesión de escritorio.** En una máquina sin pantalla —servidor, contenedor, sesión SSH pura— la ventana no tiene dónde abrirse y RTM falla de inmediato:
+
+```
+RuntimeError: no X11 display: DISPLAY is unset, so the renderer cannot open a window.
+real-time-manim needs a desktop session; on a headless machine run it under Xvfb ...
+```
+
+Para exportar fotogramas sin cabecera, use Xvfb:
 
 ```bash
 Xvfb :99 -screen 0 1920x1080x24 &
 DISPLAY=:99 python scene.py
 ```
 
-El driver de Vulkan lo aporta su driver gráfico (Mesa o el del fabricante). También funciona con un driver por software (Mesa `lavapipe`).
+Nota sobre la GPU: el driver de Vulkan lo aporta su driver gráfico (Mesa o el paquete del fabricante); un driver por software (Mesa `lavapipe`) también funciona,
+y es así como la CI del proyecto renderiza fotogramas en máquinas sin GPU.
 
 ## 4. Instalar ffmpeg (necesario para grabar vídeo)
 
@@ -111,6 +132,11 @@ brew install ffmpeg
 ```bash
 # Windows: winget, o descargue desde el sitio oficial y añádalo a PATH
 winget install ffmpeg
+```
+
+```bash
+# Linux
+sudo apt install ffmpeg
 ```
 
 Verifique:

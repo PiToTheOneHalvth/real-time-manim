@@ -119,7 +119,7 @@ Que el cuadrado se pueda dibujar demuestra que `setup()` se ejecuta antes que `c
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 
-> Nota: `MLWindow(1920, 1080)` se corrige forzosamente a 1920×1080 e imprime una línea de aviso; esto no es un error y no necesita cambiar el tamaño.
+> Nota: `MLWindow(w, h)` produce exactamente lo que se pide (lados pares de 320–7680); una combinación legal pero no probada imprime una línea de aviso y un tamaño fuera de rango lanza `OutputFormatError`.
 >
 > Coloque en `setup()` cualquier preparación compartida por varias escenas — RTM añadió una llamada de ciclo de vida dedicada para ello, y el visor `self.camera.frame` de `MovingCameraScene` se crea en `setup()`.
 
