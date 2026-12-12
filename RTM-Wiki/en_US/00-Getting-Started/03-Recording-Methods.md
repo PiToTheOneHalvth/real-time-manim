@@ -19,7 +19,7 @@ from real_time_manim import *
 
 class Demo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the scene to the window
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # fade in a circle over 1 second
@@ -38,7 +38,7 @@ fast_record_scene(Demo, "demo.mp4")# export to demo.mp4 in the project directory
 [FastRecord] Saved: .../demo.mp4 (150 frames, ... KB)
 ```
 
-The first line is the recording pipe: 960×540 is exactly the size the scene's `MLWindow` asked for (1920×1080 by default). **On macOS this path defaults to
+The first line is the recording pipe: 1920×1080 is exactly the size the scene's `MLWindow` asked for (and the default). **On macOS this path defaults to
 VideoToolbox** (`[FastRecord] VideoToolbox: ...`, no ffmpeg); `RTM_MAC_VT=0` goes back to the x264
 pipe (the log returns to `[FastRecord] Pipe: ...`). `150 frames` = a 2.5-second animation × 60 fps — **every frame lands on disk exactly**, matching the durations in the `win.play` calls.
 
@@ -54,7 +54,7 @@ from real_time_manim.record import record_scene
 
 class Demo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the scene to the window
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # fade in a circle over 1 second

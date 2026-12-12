@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         back = Square(color=BLUE, side_length=2.5)   #the first square added
         mid = Circle(color=RED, radius=1.6)   #the second circle added
@@ -72,7 +72,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         back = Square(color=BLUE, side_length=2.5)   #the covered square
         front = Circle(color=RED, radius=1.6)   #the circle on top
@@ -111,7 +111,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #put up a square
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #put up a circle
@@ -155,7 +155,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZorderDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   #the on-top rule re-sorts objects inside win.play, so wire it up first
         blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #the blue square added first
@@ -219,7 +219,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ReplaceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         tri = Triangle(color=GREEN).scale(1.3).shift(LEFT * 2.5)   #the triangle to be replaced
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #the red dot beside it, as a control

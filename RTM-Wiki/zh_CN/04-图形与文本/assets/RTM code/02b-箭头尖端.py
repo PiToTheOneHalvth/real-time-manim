@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：尖端基类方法 add_tip / get_tip / tip_length ================
 class TipsBaseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02b-add_tip / get_tip / tip_length", font_size=30, color=YELLOW)
         title.to_edge(UP)   #页面标题
@@ -75,7 +75,7 @@ class TipsBaseDemo(Scene):
 # ===== 样例 2：七种尖端外形 tip_shape=... =================================
 class TipShapesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02b-7 tip shapes (tip_shape=...)", font_size=30, color=YELLOW)
         title.to_edge(UP)   #页面标题

@@ -32,7 +32,7 @@ def cap(text, mob, buff=0.35, color=GREY_B, size=18):
 # ===== 样例 1：Text —— 普通文本（字体 / 字号 / 粗细 / 斜体 / 行距 / 分色）==
 class TextDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("08-Text", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -62,7 +62,7 @@ class TextDemo(Scene):
 # ===== 样例 2：MarkupText —— Pango 标记文本 ===============================
 class MarkupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("08-MarkupText", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -88,7 +88,7 @@ class MarkupDemo(Scene):
 # ===== 样例 3：Paragraph —— 多段文本，逐行对齐 ============================
 class ParagraphDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("08-Paragraph", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -114,7 +114,7 @@ class ParagraphDemo(Scene):
 # ===== 样例 4：register_font —— 临时注册字体文件 ==========================
 class RegisterFontDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("08-register_font", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题

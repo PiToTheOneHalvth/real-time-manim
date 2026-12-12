@@ -26,7 +26,7 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # label colour: a light background needs a dark colour to stay legible
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         self.camera.background_color = self.BG   # hand "background_color" to the camera: that is the clear colour
         label = Text("background_color = %s" % self.BG, font_size=38,

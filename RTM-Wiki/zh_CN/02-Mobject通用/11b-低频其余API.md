@@ -58,7 +58,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SortShuffleInvertDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   #五个颜色
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   #五个互不相同的散乱位置
@@ -114,7 +114,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyFamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         v = VGroup(*[Square(color=BLUE, side_length=0.9) for _ in range(3)])   #三个方块
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
@@ -165,7 +165,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         line = Line(LEFT * 3.5, RIGHT * 0.5, color=YELLOW).shift(UP * 1.5)   #一段线
         self.add(line)   #进场景

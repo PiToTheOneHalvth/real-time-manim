@@ -35,7 +35,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   #把 “camera_class” 传给 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #创建一个蓝色方块，放在画面左侧
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #创建一个红色方块，放在画面右侧
@@ -65,7 +65,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   #把 “random_seed” 透传给 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   #在屏幕顶端显示当前种子
         order = [0, 1, 2, 3, 4]   #准备一个 0~4 的下标列表
@@ -89,7 +89,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   #取景框宽度：改成 2.0 看更近的一档，改成 14.0 就是全景
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   #左边的目标
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   #右边的目标

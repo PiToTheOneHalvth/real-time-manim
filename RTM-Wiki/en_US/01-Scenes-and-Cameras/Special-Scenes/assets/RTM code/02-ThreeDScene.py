@@ -32,7 +32,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
 # ===== Sample 1: ThreeDScene constructor parameters, set_to_default_angled_camera_orientation =
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # scene methods call self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
@@ -58,7 +58,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # scene methods call self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
@@ -82,7 +82,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # scene methods call self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
@@ -106,7 +106,7 @@ class CtorAmbient(ThreeDScene):
 # ===== Sample 2: set_camera_orientation / move_camera ======================
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
@@ -146,7 +146,7 @@ class OrientationDemo(ThreeDScene):
 # ===== Sample 3: begin/stop_ambient_camera_rotation, 3dillusion ============
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # scene methods call self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
@@ -178,7 +178,7 @@ class RotationDemo(ThreeDScene):
 # ===== Sample 4: fixed_in_frame / fixed_orientation ========================
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
@@ -244,7 +244,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         axes = self.get_axes()   # built from three_d_axes_config; the axes are cut off at the sphere's radius

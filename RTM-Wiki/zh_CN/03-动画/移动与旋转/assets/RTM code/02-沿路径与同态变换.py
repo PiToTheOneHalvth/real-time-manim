@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：MoveAlongPath 沿可见轨迹走一圈 ===============================
 class MoveAlongPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02-MoveAlongPath", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -48,7 +48,7 @@ class MoveAlongPathDemo(Scene):
 # ===== 样例 2：Homotopy 逐点重映射变波浪 ====================================
 class HomotopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02-Homotopy", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

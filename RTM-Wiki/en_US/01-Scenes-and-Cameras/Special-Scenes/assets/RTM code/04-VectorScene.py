@@ -35,7 +35,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   # pass "basis_vector_stroke_width" to VectorScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # add_plane / add_axes call self.play internally, so wire it to the window first
         cap = Text("", font_size=28, color=YELLOW)   # top caption text (content swapped later)
@@ -71,7 +71,7 @@ class PlaneAxesThin(PlaneAxesBase):
 # ===== Sample 2: add_vector / get_vector ===================================
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # add_vector calls self.play internally, so wire it to the window first
         cap = Text("", font_size=28, color=YELLOW)   # top caption text (content swapped later)
@@ -94,7 +94,7 @@ class VectorAddDemo(VectorScene):
 # ===== Sample 3: write_vector_coordinates / label_vector / get_vector_label
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # several methods below call self.play internally, so wire it to the window first
         cap = Text("", font_size=28, color=YELLOW)   # top caption text (content swapped later)
@@ -124,7 +124,7 @@ class VectorLabelDemo(VectorScene):
 # ===== Sample 4: get_basis_vectors / get_basis_vector_labels ===============
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         cap = Text("", font_size=28, color=YELLOW)   # top caption text (content swapped later)
         cap.to_edge(UP)   # move the title to the top of the frame
@@ -150,7 +150,7 @@ class BasisDemo(VectorScene):
 # ===== Sample 5: vector_to_coords ==========================================
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # vector_to_coords calls self.play internally, so wire it to the window first
         cap = Text("", font_size=28, color=YELLOW)   # top caption text (content swapped later)

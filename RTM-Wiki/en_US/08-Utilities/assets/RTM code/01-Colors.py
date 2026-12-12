@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: the various ManimColor value forms + to_hex =================
 class ColorParseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -53,7 +53,7 @@ class ColorParseDemo(Scene):
 # ===== Sample 2: darker / lighter ===========================================
 class ColorDepthDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -77,7 +77,7 @@ class ColorDepthDemo(Scene):
 # ===== Sample 3: color_gradient multi-color ramp ============================
 class ColorGradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title

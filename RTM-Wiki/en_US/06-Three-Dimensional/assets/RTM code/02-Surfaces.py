@@ -30,7 +30,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Surface's parametric equation / resolution / checkerboard colors
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("02-surface", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -51,7 +51,7 @@ class SurfaceDemo(ThreeDScene):
 # ===== Sample 2: Sphere's v_range cuts out a spherical cap =================
 class SphereDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("02-sphere", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -74,7 +74,7 @@ class SphereDemo(ThreeDScene):
 # ===== Sample 3: Torus's radii and v_range cutting half the tube ===========
 class TorusDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("02-torus", font_size=34, color=YELLOW).to_edge(UP)   # sample title

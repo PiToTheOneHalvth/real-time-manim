@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：PolarPlane 极坐标平面 ======================================
 class PolarDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07-PolarPlane", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -49,7 +49,7 @@ class PolarDemo(Scene):
 # ===== 样例 2：ThreeDAxes 三维坐标系 ======================================
 class ThreeDAxesDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，必须先接上
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
@@ -72,7 +72,7 @@ class ThreeDAxesDemo(ThreeDScene):
 # ===== 样例 3：Axes.plot_surface 曲面 ======================================
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，必须先接上
         title = Text("07-plot_surface", font_size=34, color=YELLOW).to_edge(UP)   #页面标题

@@ -45,7 +45,7 @@ class CtorDemo(Scene):
         super().__init__(random_seed=self.SEED, **kwargs)   #把 “random_seed” 传给 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         info = VGroup(
             Text("random_seed=%d" % self.SEED, font_size=36, color=YELLOW),
@@ -104,7 +104,7 @@ class LifeDemo(Scene):
         print("tear_down ran")   #（2026-10-16 起 RTM 也会调用：record 生命周期 try/finally 里保证跑一次）
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #屏幕标题
         self.add(title)   #把标题放进场景
@@ -119,7 +119,7 @@ class LifeDemo(Scene):
 
 <video src="assets/RTM output/01-Scene基础-life.mp4" controls width="560"></video>
 
-> 提醒：`MLWindow(960, 540)` 就真的出 960×540；矩阵外的尺寸会打印一行提示，不是报错。
+> 提醒：`MLWindow(w, h)` 请求多大就出多大（偶数边长 320–7680）；合法但未测试的组合打印一行提示，越界尺寸抛 `OutputFormatError`。
 >
 > 多个场景共用的准备工作一律放 `setup()`——RTM 专门为它补了生命周期调用，`MovingCameraScene` 的取景框 `self.camera.frame` 就是在 `setup()` 里创建的。
 
@@ -161,7 +161,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TimeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=GREEN).shift(DOWN)   #一个会动的方块，证明时间确实在流逝
         label = Text("scene.time = 0.00", font_size=40, color=YELLOW).to_edge(UP)   #显示 self.time 的标签

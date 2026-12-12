@@ -30,7 +30,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：set_opacity —— 整体透明化 + family 开关 ======================
 class OpacityDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-set_opacity", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -64,7 +64,7 @@ class OpacityDemo(Scene):
 # ===== 样例 2：set_sheen / set_sheen_direction —— 光泽渐变 ==================
 class SheenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-set_sheen", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -96,7 +96,7 @@ class SheenDemo(Scene):
 # ===== 样例 3：make_smooth —— 折线变平滑曲线 ==============================
 class MakeSmoothDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-make_smooth", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -118,7 +118,7 @@ class MakeSmoothDemo(Scene):
 # ===== 样例 4：make_jagged —— 平滑曲线改回折线 ============================
 class MakeJaggedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-make_jagged", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -139,7 +139,7 @@ class MakeJaggedDemo(Scene):
 # ===== 样例 5：pointwise_become_partial —— 沿路径截取一段 ==================
 class PartialDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-pointwise_become_partial", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -169,7 +169,7 @@ class PartialDemo(Scene):
 # ===== 样例 6：get_stroke_width —— 读出当前线宽 ============================
 class GetWidthDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-get_stroke_width", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -196,7 +196,7 @@ class GetWidthDemo(Scene):
 # ===== 样例 7：set_cap_style —— 三种线端点样式 ============================
 class CapStyleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-set_cap_style", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -217,7 +217,7 @@ class CapStyleDemo(Scene):
 # ===== 样例 8：change_anchor_mode —— smooth / jagged 两档 =================
 class AnchorModeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-change_anchor_mode", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -240,7 +240,7 @@ class AnchorModeDemo(Scene):
 # ===== 样例 9：apply_function —— 自定义形变与参考点 ========================
 class ApplyFunctionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("07b-apply_function", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

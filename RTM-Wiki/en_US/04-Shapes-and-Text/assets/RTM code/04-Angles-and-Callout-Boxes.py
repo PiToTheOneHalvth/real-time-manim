@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Angle —— radius / quadrant / reflex angle / dot / elbow =====
 class AngleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-Angle", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -78,7 +78,7 @@ class AngleDemo(Scene):
 # ===== Sample 2: Angle.from_three_points —— an angle from three points ======
 class AngleThreePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-Angle.from_three_points", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -99,7 +99,7 @@ class AngleThreePointsDemo(Scene):
 # ===== Sample 3: RightAngle —— length and colour of the right-angle mark =====
 class RightAngleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-RightAngle", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -133,7 +133,7 @@ class RightAngleDemo(Scene):
 # ===== Sample 4: SurroundingRectangle —— colour / buff / corner radius ======
 class SurroundingDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-SurroundingRectangle", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -166,7 +166,7 @@ class SurroundingDemo(Scene):
 # ===== Sample 5: BackgroundRectangle —— backdrop / stroke / opacity / buff ===
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-BackgroundRectangle", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -197,7 +197,7 @@ class BackgroundDemo(Scene):
 # ===== Sample 6: Cross / Underline —— two ways to negate ====================
 class CrossUnderlineDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-Cross / Underline", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title

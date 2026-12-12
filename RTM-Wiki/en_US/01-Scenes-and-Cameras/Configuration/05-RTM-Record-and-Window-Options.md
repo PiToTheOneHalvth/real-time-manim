@@ -1,24 +1,25 @@
 # RTM's Record and Window Options
 
-RTM has no `manim` command line and does not read manim's `config`: **recording** is done by the two functions in `real_time_manim.record` (`fast_record_scene` offline at full speed / `record_scene` live and visible), **window and frame** are determined by `MLWindow(w, h, hidden)`, and **frame rate** only supports 60. This page covers RTM's own core parameters, with a clip for each.
+RTM has no `manim` command line and does not read manim's `config`: **recording** is done by the two functions in `real_time_manim.record` (`fast_record_scene` offline at full speed / `record_scene` live and visible), and **window, frame and frame rate** are set together by `MLWindow(w, h, hidden, fps=)` — default 1920×1080@60, any even 320–7680 px side and integer 1–240 fps. The recorders take the same `width=` / `height=` / `fps=` only to override the scene. This page covers RTM's own core parameters, with a clip for each.
 
 ## Parameters
 
 ### `fast_record_scene(...)` (offline fast recording)
 
 ```python
-def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
-                      count_only=False, segment=None, overwrite=True,
-                      cleanup=True, verbose=True, jobs=None,
-                      encoder=None, crf=None, preset=None, bitrate=None,
-                      threads=None, vaapi_device=None) -> dict:
+def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
+                      hidden=True, count_only=False, segment=None, overwrite=True,
+                      cleanup=True, verbose=True, jobs=None, encoder=None,
+                      crf=None, preset=None, bitrate=None, threads=None,
+                      vaapi_device=None, device=None) -> dict:
 ```
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `scene` | `Scene` class / instance / no-arg callable | —(required) | the scene to run. **Accepts**: a scene class (most common), a scene instance, any function that takes no arguments (see sample) |
 | `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | the **file path** of the output `.mp4` (not a directory template); subdirectories are created automatically; when one scene opens several windows, later windows get `_partN` appended |
-| `fps` | `int \| None` | `None` → 60 | output frame rate, any integer 1–240. It drives both the encoder's `-framerate` and the per-play frame grid; a rate outside the tested set prints one warning, a non-integer / <1 / >240 raises `OutputFormatError` (see sample) |
+| `fps` | `int \| None` | `None` → the scene window's rate (60 unless it asked for another) | output frame rate, any integer 1–240. It drives both the encoder's `-framerate` and the per-play frame grid; a rate outside the tested set prints one warning, a non-integer / <1 / >240 raises `OutputFormatError` (see sample) |
+| `width` / `height` | `int \| None` | `None` → the scene's | output size; only needed to override the scene's `MLWindow(w, h)` (any even 320–7680 px) |
 | `hidden` | `bool` | `True` | **Accepts** `True` (the window never pops up, offline at full speed) / `False` (pop up a window while rendering) |
 | `count_only` | `bool` | `False` | probe mode: count frames only, no capture, no GPU rendering, no files written |
 | `segment` | `tuple \| None` | `None` | `(start_frame, end_frame)` exports a **BMP directory** by frame range (`out_path` becomes a directory), instead of a single MP4 |
@@ -82,7 +83,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # passing style: class / instance / no-arg callable
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # show the current passing style on screen
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # blue square
@@ -132,7 +133,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # show the output path on screen
@@ -174,7 +175,7 @@ class FpsDemo(Scene):
     FPS = 30   # requested frame rate: 30 really renders 30 fps (half the frames of 60)
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # show the requested frame rate on screen
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # blue square
@@ -241,10 +242,10 @@ Measured output (in order):
 ### `record_scene(...)` (live visible-window recording)
 
 ```python
-def record_scene(scene, out_path=None, *, fps=60, overwrite=True,
-                 cleanup=True, verbose=True, encoder=None, crf=None,
-                 preset=None, bitrate=None, threads=None,
-                 vaapi_device=None) -> dict:
+def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
+                 overwrite=True, cleanup=True, verbose=True, encoder=None,
+                 crf=None, preset=None, bitrate=None, threads=None,
+                 vaapi_device=None, device=None) -> dict:
 ```
 
 | Parameter | Type | Default | Description |
@@ -271,7 +272,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # live recording: the window is visible
@@ -457,7 +458,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # the window size IS the output size (even side, 320-7680)
+    SIZE = "MLWindow(1920, 1080)"   # the window size IS the output size (even side, 320-7680)
     W, H = 960, 540   # ask for 960x540: really renders 960x540
 
     def construct(self):
@@ -482,7 +483,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # 1:1 output: centring is decided by frame_width
 ```
 
-What this code does: `MLWindowDemo` asks for `MLWindow(960, 540)`, `MLWindowBig` for `MLWindow(1080, 1080)`; both record with `hidden=True` (full speed, no window) and the label shows the requested size.
+What this code does: `MLWindowDemo` asks for `MLWindow(1920, 1080)`, `MLWindowBig` for `MLWindow(1080, 1080)`; both record with `hidden=True` (full speed, no window) and the label shows the requested size.
 
 960×540 (16:9):
 
@@ -539,7 +540,7 @@ Notes:
 ### `MLWindow.enable_fast_record(...)` (the low-level recording entry point)
 
 ```python
-def enable_fast_record(self, path, fps=60, segment=None, hidden=True,
+def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
                        count_only=False, encoder=None, crf=None, preset=None,
                        bitrate=None, threads=None, vaapi_device=None):
 ```
@@ -554,7 +555,7 @@ def enable_fast_record(self, path, fps=60, segment=None, hidden=True,
 
 Inside `fast_record_scene` this is exactly what is called after creating an `MLWindow`; **the encoding finish-up is done by the `close` wrapped by the `record._AutoRecord` installed by `fast_record_scene` / `record_scene`, which first calls `_finish_fast_record()` (or `stop_record()`), and then executes the real `MLWindow.close()`** (`record.py:181-186`, `window/recording.py:217-221`).
 
-For everyday use `fast_record_scene` is enough; use this layer only when you need to control the window directly. The low-level counterpart of live recording is `win.start_record(path, fps=60)` ... `win.stop_record()` (this pair is what `record_scene` uses).
+For everyday use `fast_record_scene` is enough; use this layer only when you need to control the window directly. The low-level counterpart of live recording is `win.start_record(path)` ... `win.stop_record()` (this pair is what `record_scene` uses).
 
 This section has no clip: each of its parameters shares the name and meaning of `fast_record_scene`, and the on-screen effect is in the corresponding samples above.
 

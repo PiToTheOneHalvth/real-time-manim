@@ -33,7 +33,7 @@ def cap(text, mob, buff=0.35, color=GREY_B, size=18):
 # ===== 样例 1：Table —— 纯文本表格 =========================================
 class TableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("14-Table", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -122,7 +122,7 @@ class TableDemo(Scene):
 # ===== 样例 2：MathTable —— 公式表格 =======================================
 class MathTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("14-MathTable", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -161,7 +161,7 @@ class MathTableDemo(Scene):
 # ===== 样例 3：MobjectTable —— 格子里放图形 ================================
 class MobjectTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("14-MobjectTable", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -197,7 +197,7 @@ class MobjectTableDemo(Scene):
 # ===== 样例 4：IntegerTable —— 整数表格 ====================================
 class IntegerTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("14-IntegerTable", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -231,7 +231,7 @@ class IntegerTableDemo(Scene):
 # ===== 样例 5：DecimalTable —— 小数表格 ====================================
 class DecimalTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("14-DecimalTable", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题

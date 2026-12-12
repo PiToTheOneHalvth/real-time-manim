@@ -26,7 +26,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：ScreenRectangle ===========================================
 class ScreenRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         s1 = ScreenRectangle(height=2.6, color=BLUE)   #按 16:9 生成的示意屏幕
         s1.shift(LEFT * 3.4)   #放左边
@@ -43,7 +43,7 @@ class ScreenRectDemo(Scene):
 # ===== 样例 2：FullScreenRectangle =======================================
 class FullScreenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         txt = Text("SCENE", font_size=48, color=WHITE)   #白字
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   #蓝方块
@@ -61,7 +61,7 @@ class FullScreenDemo(Scene):
 # ===== 样例 3：ManimBanner ===============================================
 class BannerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         banner = ManimBanner(dark_theme=True)   #深色主题横幅
         banner.scale(0.8)   #必须用覆写的 scale：会同步缩放尚未挂载的字母组

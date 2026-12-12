@@ -28,7 +28,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   # a 4×2 rectangle
         self.add(rect)   # add it to the scene
@@ -71,7 +71,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=2.4, fill_opacity=0.4)   # a 2.4-by-2.4 square
         self.add(sq)   # add it to the scene
@@ -125,7 +125,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsGetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=GREEN, side_length=2.0).shift(RIGHT * 1.5)   # a square moved right by 1.5
         self.add(sq)   # add it to the scene
@@ -176,7 +176,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeasurePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         circ = Circle(radius=1.2, color=YELLOW)   # a circle of radius 1.2
         self.add(circ)   # add it to the scene
@@ -232,7 +232,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StatsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         c = Circle(radius=1.4, color=BLUE)   # a circle of radius 1.4
         self.add(c)   # add it to the scene

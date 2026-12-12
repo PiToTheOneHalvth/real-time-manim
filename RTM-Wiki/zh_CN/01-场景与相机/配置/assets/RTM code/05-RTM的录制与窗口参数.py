@@ -31,7 +31,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   #传法标签：类 / 实例 / 无参可调用
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   #上屏显示当前的传法
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   #蓝色方块
@@ -63,7 +63,7 @@ if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]
 # ===== 样例：out_path ======================================================
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   #上屏显示输出路径
@@ -84,7 +84,7 @@ class FpsDemo(Scene):
     FPS = 30   #请求的帧率：30 就真的出 30 fps（帧数是 60 fps 的一半）
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   #上屏显示请求的帧率
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   #蓝色方块
@@ -106,7 +106,7 @@ if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
 
 # ===== 样例：MLWindow 的 w / h / hidden ===================================
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）
+    SIZE = "MLWindow(1920, 1080)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）
     W, H = 960, 540   #请求 960x540：真的出 960x540
 
     def construct(self):
@@ -134,7 +134,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
 # ===== 样例：record_scene ==================================================
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   #实时录制：窗口可见

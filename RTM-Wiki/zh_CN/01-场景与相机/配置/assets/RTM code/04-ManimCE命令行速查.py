@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：画质档位 ====================================================
 class QualityTiersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         rows = VGroup(
             Text("-ql    854x480 @ 15", font_size=32, color=GREY_B),
@@ -50,7 +50,7 @@ class QualityTiersDemo(Scene):
 # ===== 样例 2：命令行 ↔ RTM 调用 ==========================================
 class CliEquivDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         cli = Text("manim -qh -o my_video --fps 60 scene.py Hello",
                    font_size=30, color=ORANGE).shift(UP * 1.2)   #ManimCE 的命令行

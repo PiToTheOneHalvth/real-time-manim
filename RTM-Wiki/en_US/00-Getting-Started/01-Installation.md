@@ -1,6 +1,6 @@
 # Installation
 
-This page walks you through installing every dependency of real-time-manim. RTM runs on **Windows 10/11**, **macOS** and **Linux**; no Linux wheel is published yet, so on Linux you build the native library yourself (see below). Python 3.11 or later is required.
+This page walks you through installing every dependency of real-time-manim. RTM runs on **Windows 10/11**, **macOS** and **Linux** (X11, or a Wayland desktop through XWayland). The wheel is platform-specific and ships the native library on Windows and on Linux x86-64; on macOS — and on any platform without a wheel — you build it once, as shown below. Python 3.11 or later is required.
 
 Once everything here is installed, read [Quickstart](02-Quickstart.md) to render your first animation.
 
@@ -92,8 +92,8 @@ sudo dnf install vulkan-loader libxcb
 sudo pacman -S vulkan-icd-loader libxcb
 ```
 
-There is **no Linux wheel on PyPI yet**, so build the shared object once and install it next to the
-package:
+The Linux x86-64 wheel already carries `vulkan_core.so` — there is no build step. Build the shared
+object only on another architecture, or when working on the renderer itself:
 
 ```bash
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # compiler + headers
@@ -168,7 +168,7 @@ from real_time_manim import *
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the scene to the window
         text = Text("Hello, real-time-manim!")
         win.play(FadeIn(text), run_time=1.0)   # fade in the text over 1 second

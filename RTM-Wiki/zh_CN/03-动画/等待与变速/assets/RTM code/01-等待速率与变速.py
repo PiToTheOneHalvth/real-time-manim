@@ -32,7 +32,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：Wait 的纯等待 ================================================
 class WaitDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -51,7 +51,7 @@ class WaitDemo(Scene):
 # ===== 样例 2：ChangeSpeed 按百分比配速 =====================================
 class ChangeSpeedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -79,7 +79,7 @@ class ChangeSpeedDemo(Scene):
 # ===== 样例 3：add_updater 挂的 updater 跟着变速 ===========================
 class ChangeSpeedUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -104,7 +104,7 @@ class ChangeSpeedUpdaterDemo(Scene):
 # ===== 样例 4：Animation 基类占位 ===========================================
 class AnimationDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -121,7 +121,7 @@ class AnimationDemo(Scene):
 # ===== 样例 5：8 种速率函数同场对比 =========================================
 class RateFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

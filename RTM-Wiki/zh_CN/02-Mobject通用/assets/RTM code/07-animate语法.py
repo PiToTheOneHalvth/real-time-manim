@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：.animate 基础 ==============================================
 class AnimateBasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #红色方块
         self.add(s)   #进场景
@@ -57,7 +57,7 @@ class PulseSquare(Square):   #自定义子类：给普通方法配专用动画
 
 class OverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #左边：直接调用
         ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #右边：animate 调用
@@ -76,7 +76,7 @@ class FlashSquare(Square):   #只是挂注册表的载体类
 
 class AddOverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   #注册：FadeIn 换成 FadeOut
         print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   #查表：拿到注册的函数

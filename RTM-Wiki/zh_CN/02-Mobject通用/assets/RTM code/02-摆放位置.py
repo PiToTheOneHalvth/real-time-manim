@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：shift ======================================================
 class ShiftDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6)   #蓝色方块
         self.add(sq)   #进场景
@@ -43,7 +43,7 @@ class ShiftDemo(Scene):
 # ===== 样例 2：move_to ====================================================
 class MoveToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         dot = Dot(color=YELLOW, radius=0.12)   #目标点
         dot.move_to(LEFT * 3.0 + UP * 1.6)   #把目标点放到画面左上
@@ -59,7 +59,7 @@ class MoveToDemo(Scene):
 # ===== 样例 3：next_to ====================================================
 class NextToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         box = Square(color=BLUE, side_length=1.6, fill_opacity=0.6)   #参照物
         self.add(box)   #进场景
@@ -87,7 +87,7 @@ class NextToDemo(Scene):
 # ===== 样例 4：to_edge / to_corner ========================================
 class EdgeCornerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         frame = ScreenRectangle(height=6.8, color=GREY)   #示意画面边界
         self.add(frame)   #进场景
@@ -109,7 +109,7 @@ class EdgeCornerDemo(Scene):
 # ===== 样例 5：center / align_to ==========================================
 class CenterAlignDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   #蓝色方块
         sq.shift(LEFT * 3.2 + UP * 1.4)   #先挪到左上

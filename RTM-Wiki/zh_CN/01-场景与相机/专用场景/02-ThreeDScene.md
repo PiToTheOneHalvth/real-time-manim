@@ -43,7 +43,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -164,7 +164,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -247,7 +247,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = self.get_axes()   #按 three_d_axes_config 生成，坐标轴在球面半径处截断

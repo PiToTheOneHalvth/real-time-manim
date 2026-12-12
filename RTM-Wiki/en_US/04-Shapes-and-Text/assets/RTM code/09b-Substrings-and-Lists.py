@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: set_color_by_tex —— colouring one part ===================
 class ColorByTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09b-set_color_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -56,7 +56,7 @@ class ColorByTexDemo(Scene):
 # ===== Sample 2: set_color_by_tex_to_color_map —— colour many parts at once
 class ColorMapDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09b-set_color_by_tex_to_color_map", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -81,7 +81,7 @@ class ColorMapDemo(Scene):
 # ===== Sample 3: get_part_by_tex —— fetching one part =====================
 class GetPartDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09b-get_part_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -106,7 +106,7 @@ class GetPartDemo(Scene):
 # ===== Sample 4: set_opacity_by_tex —— highlight one, dim the rest =========
 class OpacityByTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09b-set_opacity_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -138,7 +138,7 @@ class OpacityByTexDemo(Scene):
 # ===== Sample 5: MathTexPart —— iterating parts and reading tex_string =====
 class PartsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09b-MathTexPart", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -161,7 +161,7 @@ class PartsDemo(Scene):
 # ===== Sample 6: BulletedList —— a bulleted list =========================
 class BulletedListDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09b-BulletedList", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -198,7 +198,7 @@ class BulletedListDemo(Scene):
 # ===== Sample 7: Title —— the page-header title and its underline ==========
 class TitleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
 
         # —— default: comes with an underline as wide as the screen ——

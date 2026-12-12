@@ -36,7 +36,7 @@ class CtorDemo(Scene):
         super().__init__(random_seed=self.SEED, **kwargs)   #把 “random_seed” 传给 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         info = VGroup(
             Text("random_seed=%d" % self.SEED, font_size=36, color=YELLOW),
@@ -68,7 +68,7 @@ class LifeDemo(Scene):
         print("tear_down ran")   #（2026-10-16 起 RTM 也会调用：record 生命周期 try/finally 里保证跑一次）
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #屏幕标题
         self.add(title)   #把标题放进场景
@@ -80,7 +80,7 @@ class LifeDemo(Scene):
 # ===== 样例 3：Scene.camera / Scene.time ==================================
 class TimeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=GREEN).shift(DOWN)   #一个会动的方块，证明时间确实在流逝
         label = Text("scene.time = 0.00", font_size=40, color=YELLOW).to_edge(UP)   #显示 self.time 的标签

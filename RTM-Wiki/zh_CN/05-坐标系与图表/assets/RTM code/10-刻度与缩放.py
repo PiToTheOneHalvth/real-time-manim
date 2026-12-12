@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene  # noqa: E402
 # ===== 样例 1：Axes 的 y 轴用 LogBase（对数刻度 + 10^k 标签）==============
 class LogBaseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("10-LogBase", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -49,7 +49,7 @@ class LogBaseDemo(Scene):
 # ===== 样例 2：LinearBase 给刻度整体乘一个系数 ============================
 class LinearBaseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("10-LinearBase", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

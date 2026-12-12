@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Line3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first (this sample's Create goes through win.play and needs no wiring)
         title = Text("01b-line3d", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -92,7 +92,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Arrow3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01b-arrow3d", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -153,7 +153,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01b-cone", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -219,7 +219,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CylinderDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01b-cylinder", font_size=34, color=YELLOW).to_edge(UP)   # sample title

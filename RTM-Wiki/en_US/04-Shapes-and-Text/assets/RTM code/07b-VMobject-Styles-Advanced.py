@@ -30,7 +30,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: set_opacity —— whole-object transparency + the family switch ==
 class OpacityDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-set_opacity", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -64,7 +64,7 @@ class OpacityDemo(Scene):
 # ===== Sample 2: set_sheen / set_sheen_direction —— the sheen gradient =======
 class SheenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-set_sheen", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -96,7 +96,7 @@ class SheenDemo(Scene):
 # ===== Sample 3: make_smooth —— turning a polyline into a smooth curve ======
 class MakeSmoothDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-make_smooth", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -118,7 +118,7 @@ class MakeSmoothDemo(Scene):
 # ===== Sample 4: make_jagged —— turning a smooth curve back into a polyline ===
 class MakeJaggedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-make_jagged", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -139,7 +139,7 @@ class MakeJaggedDemo(Scene):
 # ===== Sample 5: pointwise_become_partial —— trimming a stretch along a path ===
 class PartialDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-pointwise_become_partial", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -169,7 +169,7 @@ class PartialDemo(Scene):
 # ===== Sample 6: get_stroke_width —— reading the current stroke width =======
 class GetWidthDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-get_stroke_width", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -196,7 +196,7 @@ class GetWidthDemo(Scene):
 # ===== Sample 7: set_cap_style —— the three line end-cap styles ============
 class CapStyleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-set_cap_style", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -217,7 +217,7 @@ class CapStyleDemo(Scene):
 # ===== Sample 8: change_anchor_mode —— the two modes, smooth / jagged ======
 class AnchorModeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-change_anchor_mode", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -240,7 +240,7 @@ class AnchorModeDemo(Scene):
 # ===== Sample 9: apply_function —— custom deformation and the about point ===
 class ApplyFunctionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("07b-apply_function", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title

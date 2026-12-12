@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: the tip base-class methods add_tip / get_tip / tip_length =
 class TipsBaseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02b-add_tip / get_tip / tip_length", font_size=30, color=YELLOW)
         title.to_edge(UP)   # page title
@@ -75,7 +75,7 @@ class TipsBaseDemo(Scene):
 # ===== Sample 2: the seven tip shapes tip_shape=... ========================
 class TipShapesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02b-7 tip shapes (tip_shape=...)", font_size=30, color=YELLOW)
         title.to_edge(UP)   # page title

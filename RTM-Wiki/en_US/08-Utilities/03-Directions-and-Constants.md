@@ -37,7 +37,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DirectionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("03-direction constants", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -97,7 +97,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CompassMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("03-compass_directions", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title

@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: the Line family Line / DashedLine / TangentLine / Elbow ===
 class LinesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Line / DashedLine / TangentLine / Elbow", font_size=28, color=YELLOW)
         title.to_edge(UP)   # page title
@@ -69,7 +69,7 @@ class LinesDemo(Scene):
 # ===== Sample 2: the arrow family Arrow / Vector / DoubleArrow =============
 class ArrowsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Arrow / Vector / DoubleArrow", font_size=30, color=YELLOW)
         title.to_edge(UP)   # page title

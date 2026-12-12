@@ -28,7 +28,7 @@ from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositio
 # ===== 样例 1：UpdateFromFunc ============================================
 class UpdateFromFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         dot = Dot(color=YELLOW, radius=0.12).shift(LEFT * 4.0)   #黄点
         lab = DecimalNumber(0, num_decimal_places=2, color=WHITE).scale(0.7)   #读数标签
@@ -48,7 +48,7 @@ class UpdateFromFuncDemo(Scene):
 # ===== 样例 2：UpdateFromAlphaFunc =======================================
 class UpdateAlphaDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.7)   #蓝色方块
         self.add(sq)   #进场景
@@ -66,7 +66,7 @@ class UpdateAlphaDemo(Scene):
 # ===== 样例 3：MaintainPositionRelativeTo ================================
 class MaintainDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         ref = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #参照方块
         sat = Circle(color=PURPLE, radius=0.35)   #卫星

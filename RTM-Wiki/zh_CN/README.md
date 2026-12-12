@@ -49,7 +49,7 @@ python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量
 python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py" decimal
 ```
 
-- 输出固定 **1920×1080@60**（脚本里写 `MLWindow(960, 540)` 会被纠正并打印一行提示，属正常）；
+- 输出固定 **1920×1080@60**（脚本里写 `MLWindow(1920, 1080)` 会被纠正并打印一行提示，属正常）；
 - 跑脚本需要 `PYTHONPATH` 指向 real-time-manim 仓库根目录（或直接在该仓库里运行）；
 - 每页的 `<video>` 都在 `assets/RTM output/` 下，文件名形如 `<页名>-<样例名>.mp4`。
 

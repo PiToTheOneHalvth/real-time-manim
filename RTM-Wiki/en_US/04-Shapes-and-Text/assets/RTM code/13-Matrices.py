@@ -32,7 +32,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Matrix —— cycling through every constructor parameter ====
 class MatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("13-Matrix", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -111,7 +111,7 @@ class MatrixDemo(Scene):
 # ===== Sample 2: DecimalMatrix —— a decimal matrix ========================
 class DecimalMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("13-DecimalMatrix", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -148,7 +148,7 @@ class DecimalMatrixDemo(Scene):
 # ===== Sample 3: IntegerMatrix —— an integer matrix =======================
 class IntegerMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("13-IntegerMatrix", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -179,7 +179,7 @@ class IntegerMatrixDemo(Scene):
 # ===== Sample 4: MobjectMatrix —— the elements are arbitrary Mobjects =====
 class MobjectMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("13-MobjectMatrix", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -207,7 +207,7 @@ class MobjectMatrixDemo(Scene):
 # ===== Sample 5: get_det_text —— a determinant title ======================
 class DetTextDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("13-get_det_text", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -234,7 +234,7 @@ class DetTextDemo(Scene):
 # ===== Sample 6: matrix_to_tex_string —— converting to a LaTeX string =====
 class TexStringDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("13-matrix_to_tex_string", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -254,7 +254,7 @@ class TexStringDemo(Scene):
 # ===== Sample 7: matrix_to_mobject —— converting to a MathTex object ======
 class TexMobjectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("13-matrix_to_mobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title

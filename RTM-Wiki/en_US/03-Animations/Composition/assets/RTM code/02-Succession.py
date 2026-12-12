@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: four serial segments scheduled in one play =================
 class SuccessionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("02-Succession", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -54,7 +54,7 @@ class SuccessionDemo(Scene):
 # ===== Sample 2: rate_func applied to the whole serial axis =================
 class SuccessionRateFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("02-SuccessionRateFunc", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title

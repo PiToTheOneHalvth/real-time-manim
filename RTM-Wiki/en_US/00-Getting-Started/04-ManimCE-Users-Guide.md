@@ -5,7 +5,7 @@ If you've written animations with **ManimCE** (the `manim` command line) before,
 ## Fastest migration (three steps)
 
 1. Change the import from `from manim import ...` to `from real_time_manim import ...` (RTM ships a full ManimCE 0.21.0 — shapes, colors and animations are used **exactly the same way**);
-2. Add two lines at the start of every `construct`: `win = MLWindow(960, 540)` and `win.scene = self`, plus `win.close()` at the end;
+2. Add two lines at the start of every `construct`: `win = MLWindow(1920, 1080)` and `win.scene = self`, plus `win.close()` at the end;
 3. Replace the command-line render with `fast_record_scene(SceneName, out_path="xxx.mp4")`.
 
 ## Function mapping table
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window (1920x1080@60 is the default; w, h, fps= choose another)
+        win = MLWindow(1920, 1080)   # create an RTM window (1920x1080@60 is the default; w, h, fps= choose another)
         win.scene = self   # bind the scene to the window (required)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # draw the square over 1 second

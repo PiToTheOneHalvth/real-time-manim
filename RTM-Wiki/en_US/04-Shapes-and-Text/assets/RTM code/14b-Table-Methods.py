@@ -32,7 +32,7 @@ def cap(text, mob, buff=0.4, color=GREY_B, size=18):
 # ===== Sample 1: add_highlighted_cell —— adding a highlight block to a cell =
 class HighlightDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14b-add_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -62,7 +62,7 @@ class HighlightDemo(Scene):
 # ===== Sample 2: get_cell / get_highlighted_cell —— taking a cell out =====
 class GetCellDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -92,7 +92,7 @@ class GetCellDemo(Scene):
 # ===== Sample 3: create —— the table's arranged entrance animation ========
 class CreateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14b-Table.create", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

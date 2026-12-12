@@ -32,7 +32,7 @@ class GraphLayoutDemo(Scene):
     CONFIG = {}           # "layout_config": layout algorithm kwargs (e.g. spring's random seed)
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -66,7 +66,7 @@ class GraphLayoutPartiteDemo(GraphLayoutDemo):
 # ===== Sample 2: vertex_config / edge_config ===============================
 class GraphConfigDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -99,7 +99,7 @@ class DiGraphTipDemo(Scene):
     TIP = None   # tip config: None uses the default size, {...} enlarges the tip one notch
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -130,7 +130,7 @@ class DiGraphTipBig(DiGraphTipDemo):
 # ===== Sample 4: from_networkx =============================================
 class FromNetworkxDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title

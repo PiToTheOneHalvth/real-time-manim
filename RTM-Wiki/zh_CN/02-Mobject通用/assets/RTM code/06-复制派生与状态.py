@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：copy =======================================================
 class CopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6).shift(LEFT * 3.5)   #原件
         self.add(sq)   #进场景
@@ -43,7 +43,7 @@ class CopyDemo(Scene):
 # ===== 样例 2：become =====================================================
 class BecomeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         circ = Circle(radius=0.9, color=ORANGE, fill_opacity=0.7)   #圆形
         self.add(circ)   #进场景
@@ -61,7 +61,7 @@ class BecomeDemo(Scene):
 # ===== 样例 3：save_state / restore ======================================
 class SaveRestoreDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.7).shift(LEFT * 3.0)   #蓝色方块
         self.add(sq)   #进场景
@@ -75,7 +75,7 @@ class SaveRestoreDemo(Scene):
 # ===== 样例 4：generate_target + MoveToTarget =============================
 class TargetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=YELLOW, side_length=1.2).shift(LEFT * 3.5)   #黄色方块
         self.add(sq)   #进场景
@@ -89,7 +89,7 @@ class TargetDemo(Scene):
 # ===== 样例 5：interpolate ===============================================
 class InterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=GREEN, side_length=1.2)   #绿色方块
         self.add(sq)   #进场景
@@ -106,7 +106,7 @@ class InterpolateDemo(Scene):
 # ===== 样例 6：match_dim_size / match_width / match_height / match_depth =
 class MatchSizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         ref = Rectangle(width=2.6, height=1.0, color=GREY, fill_opacity=0.5).shift(UP * 1.6)   #参照矩形
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.0)   #等比对照
@@ -125,7 +125,7 @@ class MatchSizeDemo(Scene):
 # ===== 样例 7：match_coord / match_points / align_points =================
 class MatchPosDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         ref = Circle(radius=0.8, color=GREY, fill_opacity=0.5).shift(UP * 1.5 + RIGHT * 2.0)   #参照圆
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + DOWN * 1.5)   #x 对齐对照

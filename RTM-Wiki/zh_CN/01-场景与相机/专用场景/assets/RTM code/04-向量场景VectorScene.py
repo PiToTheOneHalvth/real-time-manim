@@ -35,7 +35,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   #把 “basis_vector_stroke_width” 传给 VectorScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #add_plane / add_axes 内部会调 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #顶部说明文字（内容后面换）
@@ -71,7 +71,7 @@ class PlaneAxesThin(PlaneAxesBase):
 # ===== 样例 2：add_vector / get_vector =====================================
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #add_vector 内部会调 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #顶部说明文字（内容后面换）
@@ -94,7 +94,7 @@ class VectorAddDemo(VectorScene):
 # ===== 样例 3：write_vector_coordinates / label_vector / get_vector_label ==
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #下面几个方法内部都会调 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #顶部说明文字（内容后面换）
@@ -124,7 +124,7 @@ class VectorLabelDemo(VectorScene):
 # ===== 样例 4：get_basis_vectors / get_basis_vector_labels =================
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         cap = Text("", font_size=28, color=YELLOW)   #顶部说明文字（内容后面换）
         cap.to_edge(UP)   #标题挪到画面顶端
@@ -150,7 +150,7 @@ class BasisDemo(VectorScene):
 # ===== 样例 5：vector_to_coords ============================================
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #vector_to_coords 内部会调 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #顶部说明文字（内容后面换）

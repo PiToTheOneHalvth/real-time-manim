@@ -26,7 +26,7 @@ class AddSoundDemo(Scene):
     GAIN = 6.0   #音量增益（dB）：改成 0 听原音量，改成 -6 听更轻
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接上
         beep = os.path.join(os.path.dirname(os.path.abspath(__file__)), "beep.wav")   #演示用的“哔”声

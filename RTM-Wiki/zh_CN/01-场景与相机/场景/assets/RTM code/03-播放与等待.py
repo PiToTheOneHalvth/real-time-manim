@@ -32,7 +32,7 @@ class PlayDemo(Scene):
     RUN_TIME = 0.6   #动画时长：改成 1.2 看慢一倍的版本
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         a = Circle(color=RED).shift(LEFT * 2.5)   #左边的圆
         b = Square(color=GREEN).shift(RIGHT * 2.5)   #右边的方块
@@ -50,7 +50,7 @@ class WaitDemo(Scene):
     FLAVOR = "play_wait"   #等待写法：四种口味，见下面的子类
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #self.wait / self.pause / self.wait_until 内部都调 self.play，必须先接上
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #屏幕顶端显示当前写法
@@ -83,7 +83,7 @@ class WaitUntil(WaitDemo):
 # ===== 样例 3：Scene.add_updater / Scene.remove_updater ===================
 class UpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接上
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject 级 updater 驱动的方块

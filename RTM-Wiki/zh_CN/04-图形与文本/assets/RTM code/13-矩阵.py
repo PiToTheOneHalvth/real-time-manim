@@ -32,7 +32,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：Matrix —— 全部构造参数轮一遍 ================================
 class MatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-Matrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -111,7 +111,7 @@ class MatrixDemo(Scene):
 # ===== 样例 2：DecimalMatrix —— 小数矩阵 ===================================
 class DecimalMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-DecimalMatrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -148,7 +148,7 @@ class DecimalMatrixDemo(Scene):
 # ===== 样例 3：IntegerMatrix —— 整数矩阵 ==================================
 class IntegerMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-IntegerMatrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -179,7 +179,7 @@ class IntegerMatrixDemo(Scene):
 # ===== 样例 4：MobjectMatrix —— 元素是任意 Mobject =========================
 class MobjectMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-MobjectMatrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -207,7 +207,7 @@ class MobjectMatrixDemo(Scene):
 # ===== 样例 5：get_det_text —— 行列式标题 ==================================
 class DetTextDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-get_det_text", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -234,7 +234,7 @@ class DetTextDemo(Scene):
 # ===== 样例 6：matrix_to_tex_string —— 转成 LaTeX 字符串 ===================
 class TexStringDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-matrix_to_tex_string", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -254,7 +254,7 @@ class TexStringDemo(Scene):
 # ===== 样例 7：matrix_to_mobject —— 转成 MathTex 对象 ======================
 class TexMobjectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-matrix_to_mobject", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

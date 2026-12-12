@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # pass "camera_class" to Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # blue square on the left of the frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # red square on the right of the frame
@@ -66,7 +66,7 @@ During playback it fades in the left square, then checks whether `self.camera` h
 
 <video src="assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> Note: `MLWindow(960, 540)` is forcibly corrected to 1920×1080 and prints one line; it is not an error, so don't change the size.
+> Note: `MLWindow(1920, 1080)` is forcibly corrected to 1920×1080 and prints one line; it is not an error, so don't change the size.
 >
 > The two labels sit **inside** the square (world coordinates), so they scale up along with it when the camera zooms in — which is exactly the proof that "the camera really is moving".
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # forward "random_seed" to Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # show the current seed at the top of the screen
         order = [0, 1, 2, 3, 4]   # prepare an index list 0~4
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # view-frame width: set it to 2.0 for a closer step, 14.0 for the full view
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # the left target
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # the right target

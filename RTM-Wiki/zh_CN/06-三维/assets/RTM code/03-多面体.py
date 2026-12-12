@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：四种柏拉图立体 + graph/faces 访问 ===========================
 class PlatonicDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         title = Text("03-platonic", font_size=34, color=YELLOW).to_edge(UP)   #样例标题
@@ -56,7 +56,7 @@ class PlatonicDemo(ThreeDScene):
 # ===== 样例 2：自定义顶点/面表 + 拖动顶点形变 ==============================
 class PolyhedronDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 与 animate 内部都会调 self.play，先接到窗口上
         title = Text("03-polyhedron", font_size=34, color=YELLOW).to_edge(UP)   #样例标题
@@ -82,7 +82,7 @@ class PolyhedronDemo(ThreeDScene):
 # ===== 样例 3：ConvexHull3D 自动求凸包 ====================================
 class HullDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         title = Text("03-hull", font_size=34, color=YELLOW).to_edge(UP)   #样例标题

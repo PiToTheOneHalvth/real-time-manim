@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Mobject constructor parameters ============================
 class CtorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         front = Square(color=RED, side_length=2.4, fill_opacity=0.8, name="hero", z_index=2)   # name "hero", layer 2
         back = Square(color=BLUE, side_length=2.4, fill_opacity=0.8)   # everything else default: name taken from the class, z_index=0
@@ -44,7 +44,7 @@ class CtorDemo(Scene):
 # ===== Sample 2: the Group container =======================================
 class GroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.2)   # square
         label = Text("G", font_size=48, color=YELLOW)   # text: a different class from the square
@@ -67,7 +67,7 @@ class GroupDemo(Scene):
 # ===== Sample 3: add / remove / add_to_back / insert =======================
 class AddRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         box = Square(color=RED, side_length=2.6, fill_opacity=0.8)   # red square (with fill)
         disc = Circle(color=BLUE, radius=1.25, fill_opacity=0.8)   # blue disc (with fill)
@@ -88,7 +88,7 @@ class AddRemoveDemo(Scene):
 # ===== Sample 4: indexing, slicing, and iteration ==========================
 class IndexingDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   # five colors
         g = VGroup(*[Square(color=c, side_length=0.9) for c in colors])   # put five squares into a "VGroup"

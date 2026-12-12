@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: PolarPlane polar plane ===================================
 class PolarDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("07-PolarPlane", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -49,7 +49,7 @@ class PolarDemo(Scene):
 # ===== Sample 2: ThreeDAxes 3D coordinate system ==========================
 class ThreeDAxesDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #move_camera calls self.play internally, so wire it up first
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #page title
@@ -72,7 +72,7 @@ class ThreeDAxesDemo(ThreeDScene):
 # ===== Sample 3: Axes.plot_surface parametric surface =====================
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #move_camera calls self.play internally, so wire it up first
         title = Text("07-plot_surface", font_size=34, color=YELLOW).to_edge(UP)   #page title

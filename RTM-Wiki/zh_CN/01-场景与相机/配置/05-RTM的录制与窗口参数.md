@@ -7,11 +7,11 @@ RTM 没有 `manim` 命令行、也不读 `manim` 的 `config`：**录制**由 `r
 ### `fast_record_scene(...)`（离线快速录制）
 
 ```python
-def fast_record_scene(scene, out_path=None, *, fps=60, hidden=True,
-                      count_only=False, segment=None, overwrite=True,
-                      cleanup=True, verbose=True, jobs=None,
-                      encoder=None, crf=None, preset=None, bitrate=None,
-                      threads=None, vaapi_device=None) -> dict:
+def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
+                      hidden=True, count_only=False, segment=None, overwrite=True,
+                      cleanup=True, verbose=True, jobs=None, encoder=None,
+                      crf=None, preset=None, bitrate=None, threads=None,
+                      vaapi_device=None, device=None) -> dict:
 ```
 
 | 参数 | 类型 | 默认值 | 说明 |
@@ -82,7 +82,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   #传法标签：类 / 实例 / 无参可调用
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   #上屏显示当前的传法
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   #蓝色方块
@@ -132,7 +132,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   #上屏显示输出路径
@@ -174,7 +174,7 @@ class FpsDemo(Scene):
     FPS = 30   #请求的帧率：30 就真的出 30 fps（帧数是 60 fps 的一半）
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   #上屏显示请求的帧率
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   #蓝色方块
@@ -241,17 +241,17 @@ if __name__ == "__main__" and "probes" in sys.argv[1:]:
 ### `record_scene(...)`（实时可见窗口录制）
 
 ```python
-def record_scene(scene, out_path=None, *, fps=60, overwrite=True,
-                 cleanup=True, verbose=True, encoder=None, crf=None,
-                 preset=None, bitrate=None, threads=None,
-                 vaapi_device=None) -> dict:
+def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
+                 overwrite=True, cleanup=True, verbose=True, encoder=None,
+                 crf=None, preset=None, bitrate=None, threads=None,
+                 vaapi_device=None, device=None) -> dict:
 ```
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `scene` | `Scene` 类 / 实例 / 无参可调用 | —（必填） | 要跑的场景，三种形态同 `fast_record_scene` |
 | `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | 输出 `.mp4` 文件路径，同上 |
-| `fps` | `int` | `60` | 采集帧率（后台线程按它抓窗口）；同样只支持 60 |
+| `fps` | `int \| None` | `None` → 窗口自己的帧率（默认 60） | 采集帧率，任意整数 1–240；未测试的帧率只警告一次 |
 | `overwrite` | `bool` | `True` | 同 `fast_record_scene` |
 | `cleanup` | `bool` | `True` | 同 `fast_record_scene` |
 | `verbose` | `bool` | `True` | 同 `fast_record_scene` |
@@ -272,7 +272,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   #实时录制：窗口可见
@@ -427,7 +427,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)  hidden=True"   #窗口参数：尺寸 + 是否隐藏
+    SIZE = "MLWindow(1920, 1080)  hidden=True"   #窗口参数：尺寸 + 是否隐藏
     W, H = 960, 540   #窗口尺寸：请求多少就出多少（偶数边长，320–7680）
 
     def construct(self):
@@ -452,7 +452,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   #1:1 输出：居中元素的位置由 frame_width 决定
 ```
 
-这段代码在做什么：`MLWindowDemo` 请求 `MLWindow(960, 540)`、`MLWindowBig` 请求 `MLWindow(1080, 1080)`；两段都 `hidden=True`（离线满速、不弹窗），标签把请求的尺寸写在画面上。
+这段代码在做什么：`MLWindowDemo` 请求 `MLWindow(1920, 1080)`、`MLWindowBig` 请求 `MLWindow(1080, 1080)`；两段都 `hidden=True`（离线满速、不弹窗），标签把请求的尺寸写在画面上。
 
 960×540（16:9）：
 
@@ -508,7 +508,7 @@ class BloomDemo(Scene):
 ### `MLWindow.enable_fast_record(...)`（录制的底层入口）
 
 ```python
-def enable_fast_record(self, path, fps=60, segment=None, hidden=True,
+def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
                        count_only=False, encoder=None, crf=None, preset=None,
                        bitrate=None, threads=None, vaapi_device=None):
 ```

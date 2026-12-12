@@ -30,7 +30,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Scene.add =================================================
 class AddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         back = Square(color=BLUE, side_length=2.5)   #the first square added
         mid = Circle(color=RED, radius=1.6)   #the second circle added
@@ -47,7 +47,7 @@ class AddDemo(Scene):
 # ===== Sample 2: Scene.remove ==============================================
 class RemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         back = Square(color=BLUE, side_length=2.5)   #the covered square
         front = Circle(color=RED, radius=1.6)   #the circle on top
@@ -61,7 +61,7 @@ class RemoveDemo(Scene):
 # ===== Sample 3: Scene.clear ===============================================
 class ClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #put up a square
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #put up a circle
@@ -76,7 +76,7 @@ class ClearDemo(Scene):
 # ===== Sample 4: bring_to_front / bring_to_back / foreground ===============
 class ZorderDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   #the on-top rule re-sorts objects inside win.play, so wire it up first
         blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #the blue square added first
@@ -103,7 +103,7 @@ class ZorderDemo(Scene):
 # ===== Sample 5: Scene.replace + query utilities ===========================
 class ReplaceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         tri = Triangle(color=GREEN).scale(1.3).shift(LEFT * 2.5)   #the triangle to be replaced
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #the red dot beside it, as a control
