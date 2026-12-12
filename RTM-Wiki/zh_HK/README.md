@@ -48,10 +48,10 @@ RTM-Wiki/
 python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py"
 
 # 只渲染其中一條
-python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py"
+python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py" decimal
 ```
 
-- 輸出固定 **1920×1080@60**（腳本里寫 `MLWindow(1920, 1080)` 會被糾正並打印一行提示，屬正常）；
+- 輸出固定 **1920×1080@60**（腳本裏寫 `MLWindow(1920, 1080)` 會被糾正並打印一行提示，屬正常）；
 - 跑腳本需要 `PYTHONPATH` 指向 real-time-manim 倉庫根目錄（或直接在該倉庫裏運行）；
 - 每頁的 `<video>` 都在 `../zh_CN/<章>/assets/RTM output` 下，文件名形如 `<頁名>-<樣例名>.mp4`。
 

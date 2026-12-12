@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | 見源碼 | `get_axes()` 的參數；上游默認值裏有已失效的 `tick_frequency`，樣例換成自己的 `AXIS_CFG` |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | `get_sphere()` 的默認參數，`get_sphere(**kwargs)` 可現場覆蓋 |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | 專屬默認斜視角（注意是 `-110°`，不是 `ThreeDScene` 存的 `-135°`） |
-| `low_quality_config` | `dict` | 見源碼 | **不建議管**：RTM 恆為 1080p60，這個低畫質覆蓋永遠不會觸發 |
+| `low_quality_config` | `dict` | 見源碼 | **不建議管**：這是 ManimCE 給 `-ql` 檔位的覆蓋配置，RTM 沒有檔位，字段讀不到 |
 | `**kwargs` | `Any` | — | 透傳給 `ThreeDScene.__init__` |
 
 > **返回**：無（構造實例）。
@@ -458,7 +458,7 @@ class SpecialDemo(SpecialThreeDScene):
 >
 > `SpecialThreeDScene` 的默認視角是 `phi=70° theta=-110°`，和 `ThreeDScene` 構造裏存的 `-135°` 不是同一個，別混用。
 >
-> `low_quality_config` 是給 `-ql` 低畫質渲染準備的，RTM 恆為 1080p60，永遠走不到。
+> `low_quality_config` 是給 ManimCE 的 `-ql` 低畫質檔位準備的；RTM 沒有檔位，這個字段永遠讀不到。
 
 ---
 

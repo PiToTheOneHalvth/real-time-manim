@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../zh_CN/01-场景与相机/专用场景/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 提醒：`MLWindow(1920, 1080)` 會被強制糾正成 1920×1080 並打印一行提示，不是報錯，不用改尺寸。
+> 提醒：`MLWindow(w, h)` 請求多大就出多大（偶數邊長 320–7680）；合法但未測試的組合打印一行提示，越界尺寸拋 `OutputFormatError`。
 >
 > 兩行標籤放在方塊**裏面**（世界座標），鏡頭推近時它們會跟着一起放大，這正是“鏡頭確實在動”的證據。
 >
@@ -130,7 +130,7 @@ class RandomSeedDemo(MovingCameraScene):
 | 參數 | 類型 | 默認值 | 能填什麼 | 是否建議改 |
 | --- | --- | --- | --- | --- |
 | `width` | `float` | `14.222` | 任意正數，常用 `2` ~ `14` | 可以改（推拉就是改它）；別小到畫面裏一個對象都裝不下，否則整屏全黑 |
-| `height` | `float` | `8.0` | 任意正數 | **不建議直接填**：`width` / `height` 鎖死 16:9，改一個另一個自動跟着變（`width=4` → `height=2.25`） |
+| `height` | `float` | `8.0` | 任意正數 | **不建議直接填**：`width` / `height` 按當前輸出畫幅聯動，改一個另一個跟着變（16:9 時 `width=4` → `height=2.25`） |
 | 位置（`move_to()` / `shift()`） | `Point3DLike` | `[0, 0, 0]`（畫面正中） | 任意座標 | 可以改（搖移就是改它）；注意 `center()` 是個方法，不能拿來賦值 |
 
 **返回**：屬性本身是 `ScreenRectangle`，可讀寫其位置與尺寸（默認 `height=8.0`、`width=14.222`）。

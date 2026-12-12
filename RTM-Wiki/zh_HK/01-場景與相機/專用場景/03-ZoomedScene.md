@@ -164,7 +164,7 @@ class ZoomAnim(ZoomActivateBase):
 
 > 提醒：`animate=True` 時 `activate_zooming` 內部會連播兩個動畫，RTM 裏必須先寫 `self.play = win.play`，否則動畫不播。
 >
-> `activate_zooming` 之前小窗還沒註冊進主相機，畫面里根本看不到它，所以 `frame.move_to(target)` 一定要放在它**之後**。兩個子類只差一個布爾值，可以對照着改 `ANIMATE` 重跑。
+> `activate_zooming` 之前小窗還沒註冊進主相機，畫面裏根本看不到它，所以 `frame.move_to(target)` 一定要放在它**之後**。兩個子類只差一個布爾值，可以對照着改 `ANIMATE` 重跑。
 
 ### get_zoom_in_animation / get_zoomed_display_pop_out_animation / get_zoom_factor
 

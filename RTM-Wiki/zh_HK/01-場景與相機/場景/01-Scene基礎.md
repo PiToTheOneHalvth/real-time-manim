@@ -119,7 +119,7 @@ class LifeDemo(Scene):
 
 <video src="../../../zh_CN/01-场景与相机/场景/assets/RTM output/01-Scene基础-life.mp4" controls width="560"></video>
 
-> 提醒：`MLWindow(1920, 1080)` 會被強制糾正成 1920×1080 並打印一行提示，不是報錯，不用改尺寸。
+> 提醒：`MLWindow(w, h)` 請求多大就出多大（偶數邊長 320–7680）；合法但未測試的組合打印一行提示，越界尺寸拋 `OutputFormatError`。
 >
 > 多個場景共用的準備工作一律放 `setup()`——RTM 專門為它補了生命週期調用，`MovingCameraScene` 的取景框 `self.camera.frame` 就是在 `setup()` 裏創建的。
 

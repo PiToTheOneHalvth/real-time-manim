@@ -37,4 +37,4 @@
 | [02-畫幅座標](配置/02-畫幅座標.md) | frame_width · top |
 | [03-路徑與窗口](配置/03-路徑與窗口.md) | config · out_path |
 | [04-ManimCE命令行速查](配置/04-ManimCE命令行速查.md) | 渲染主參數 · 全局 / 輸出 / 易用性旗標與子命令 · manim 命令 ↔ RTM 調用 |
-| [05-RTM的錄製與窗口參數](配置/05-RTM的錄製與窗口參數.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · MLWindow.enable_fast_record(...) |
+| [05-RTM的錄製與窗口參數](配置/05-RTM的錄製與窗口參數.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · 運行開關（診斷 / 靜幀層 / 編譯提示） · MLWindow.enable_fast_record(...) |

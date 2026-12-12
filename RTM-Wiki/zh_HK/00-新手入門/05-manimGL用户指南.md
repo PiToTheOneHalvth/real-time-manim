@@ -14,7 +14,7 @@
 | `self.wait()` 彈出輸入框 | `FramePreview` 的 `p`（播放）/ `s`（存 PNG）/ `q`（退出） | 沒有場景內的輸入框 |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | 保留；但只在正向播放時生效（跳幀時不安全） |
 | 改代碼自動重載（live edit） | 無 | 改完重跑腳本 |
-| `%%manim -w` IPython magic | 無 | 在腳本里跑，不用 magic |
+| `%%manim -w` IPython magic | 無 | 在腳本裏跑，不用 magic |
 | `config.renderer = "opengl"` | 無 | RTM 固定 Vulkan，沒得選 |
 | `-s, --skip_animations`（跳到結尾） | `FrameServer.save_frame(fs.duration, path)` | 任意幀 O(1) 直達，含最後一幀 |
 | `gui` 面板（pyqt 控件） | 無 | 控制條只有幀預覽那一條（輸入框 / 滑塊） |
@@ -31,7 +31,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口（尺寸會被強制成 1920×1080）
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口（默認 1920×1080@60；w、h、fps= 選別的）
         win.scene = self   #把場景綁定給窗口（必須）
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   #淡入一個圓，時長1秒

@@ -5,7 +5,7 @@
 > **三個容易踩的點（都在樣例裏驗證過，兩引擎一致）**
 > 1. 類名是 **`ImageMobject`**（小寫 `m`），不是舊文檔裏的 `ImageMObject`；`real_time_manim` 頂層直接導出 `ImageMobject`、`ImageMobjectFromCamera`、`SVGMobject`、`VMobjectFromSVGPath`、`Camera`；`AbstractImageMobject` **不在**頂層，要從 `manim.mobject.types.image_mobject` 導入（一般不直接構造它）。
 > 2. `SVGMobject(..., svg_default={...})` 是**整份**默認樣式表：鍵必須齊全（`color` / `fill_color` / `fill_opacity` / `stroke_color` / `stroke_opacity` / `stroke_width` / `opacity`），少一個就 `KeyError: 'color'`。
-> 3. `VMobjectFromSVGPath(path_obj, ...)` 要的是**已解析的 `svgelements.Path`**（`se.Path("M 0 0 L 2 0 L 2 2 Z")`），直接傳 `d` 字符串會拋 `AttributeError: 'str' object has no attribute 'approximate_arcs_with_quads'`——頁面舊錶格里寫的 `str` 是不對的。
+> 3. `VMobjectFromSVGPath(path_obj, ...)` 要的是**已解析的 `svgelements.Path`**（`se.Path("M 0 0 L 2 0 L 2 2 Z")`），直接傳 `d` 字符串會拋 `AttributeError: 'str' object has no attribute 'approximate_arcs_with_quads'`——頁面舊錶格裏寫的 `str` 是不對的。
 
 ## 參數
 

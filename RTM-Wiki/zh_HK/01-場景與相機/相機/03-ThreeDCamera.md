@@ -120,7 +120,7 @@ class CtorShadingDemo(ThreeDScene):
 > - 抽幀驗證過的結論：`ThreeDCamera` 自己的 `phi`/`theta`/`gamma`/`zoom` 構造參數在 RTM 與 ManimCE 兩個引擎下**都生效**（第 1 段）；真正「只存不用」的是 `ThreeDScene` 那邊的 `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation`。
 > - 即便如此，日常還是建議在 `construct` 裏顯式 `self.set_camera_orientation(...)`——不依賴構造鏈路，最直觀也最好改。
 > - `shading_factor`/`default_distance` 兩個參數在 0.21 裏是死參數，別費勁調。
-> - `MLWindow(1920, 1080)` 被強制糾正成 1920×1080 屬正常提示。
+> - `MLWindow(w, h)` 請求多大就出多大；合法但未測試的組合打印一行提示。
 
 ### ThreeDCamera 視角參數（get_* / set_* / get_value_trackers）
 
@@ -314,7 +314,7 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 | --- | --- | --- | --- |
 | `point` / `points` | `Point3D` / `Point3D_Array` | — | 要投影的 3D 點（單個座標或座標數組） |
 
-**返回**：按**當前視角**投影后的屏幕座標（`[x, y, z]` 數組；`project_points` 返回逐行一組）。常用於把 3D 位置換算成屏幕座標做標註。
+**返回**：按**當前視角**投影後的屏幕座標（`[x, y, z]` 數組；`project_points` 返回逐行一組）。常用於把 3D 位置換算成屏幕座標做標註。
 
 #### 樣例：project_point / project_points、exponential_projection
 
