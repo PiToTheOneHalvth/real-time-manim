@@ -32,7 +32,7 @@ def __init__(self, color: ParsableManimColor | list[ParsableManimColor] = WHITE,
 - `ret`: none (constructs instance).
 - `notes`:
   - These 5 kwargs pass through `**kwargs` of **every** subclass constructor (`Square`, `Text`, `Circle`, …), so any subclass accepts them.
-  - `z_index` participates in RTM paint order; under `ThreeDCamera` it is re-sorted by camera depth (see README §5).
+  - `z_index` participates in RTM paint order; under `ThreeDCamera` it is re-sorted by camera depth (see README §7).
 - `see`: ../zh_CN/02-Mobject通用/01-构造与容器.md
 
 ### `Group`

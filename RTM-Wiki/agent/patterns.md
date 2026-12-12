@@ -3,7 +3,7 @@
 > scope: idiomatic, copy-pasteable RTM recipes for bots — scene skeletons, value/updater-driven motion, camera moves, coordinate plots, 3D, graphs/fields/streamlines, tables/matrices, text & number animations, composition, boolean ops, baked glow sprites, progressive gradient paths, kinetic tracking, deterministic clocks. Every recipe is a full, runnable `construct()` body.
 > src: agent files `runtime.md`, `scene-camera.md`, `mobject.md`, `animation-transform.md`, `animation-motion.md`, `geometry.md`, `text.md`, `coords-charts.md`, `three-d.md`, `graph-vector.md`, `utils.md`; snippets condensed from the tested samples in `../zh_CN/`. On conflict the source tree wins.
 
-Conventions (true for every recipe): `MLWindow` size is forced to **1920×1080 @ 60 fps**; `win.scene = self` and `win.close()` are both **required**; one window per process; RTM-own animation classes come from `real_time_manim.vulkan_bind`, everything else from `real_time_manim` (bundled ManimCE). Never `import manim` first.
+Conventions (true for every recipe): `MLWindow(w, h, fps=)` owns the output format — **default 1920×1080 @ 60 fps**, any even 320–7680 px side and integer 1–240 fps; `win.scene = self` and `win.close()` are both **required**; one window per process; RTM-own animation classes come from `real_time_manim.vulkan_bind`, everything else from `real_time_manim` (bundled ManimCE). Never `import manim` first.
 
 **Reference film.** The house reference is a 38.8 s 4D-Mandelbrot short (hero image → lathe → 4D slice) that follows these recipes end to end; its look, pacing and stills-QA rules are in `filmcraft.md` and `runbook.md`. The film is not shipped inside the package — RTM is a library, not a demo host. Before recording anything you intend to show a person, read `filmcraft.md` — the look, pacing and stills-QA layer the API files do not cover.
 
@@ -21,7 +21,7 @@ from real_time_manim.vulkan_bind import MLWindow, Create, Wait
 
 class LiveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)          # forced to 1920x1080 (prints a notice)
+        win = MLWindow(960, 540)          # output format lives here; default 1920x1080@60
         win.scene = self                  # REQUIRED: bind the Scene to the window
         win.play(Text("live", color=YELLOW).to_edge(UP), run_time=0.4)
         win.play(Create(Square(color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)

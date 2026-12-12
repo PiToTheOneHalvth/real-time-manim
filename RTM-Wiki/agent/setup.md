@@ -207,7 +207,7 @@ absurd value raises `OutputFormatError` naming the rule.
 
 ## 8. Caches and disk
 
-Three layers, cleared differently (`README.md` §2b): formulas in `media/Tex` (+ `tex_cache/`),
+Three layers, cleared differently (`README.md` §8): formulas in `media/Tex` (+ `tex_cache/`),
 text→SVG in `media/texts`, parsed SVG mobjects in process memory. Recorders default to
 `cleanup=True`, which deletes `media/` after every render — so a render is not faster on the second
 run unless you pass `cleanup=False`. A container that runs many renders wants

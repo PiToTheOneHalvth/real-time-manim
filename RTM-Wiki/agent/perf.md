@@ -95,7 +95,7 @@ in `debug.md`.
   each column, and the Windows / M4 / earlier-Linux runs. Quote the row and the machine, never one
   multiplier.
 - GitHub wiki **08 Caching, Performance & Limits** — the three cache layers and what each saves
-  (`README.md` §2b has the agent-sized version).
+  (`README.md` §8 has the agent-sized version).
 - `scripts/bench/` + its `README.md` — the exact scenes and the interleaved runner, so a number can
   be reproduced on another machine.
 - Human manual: `RTM-Wiki/en_US/` mirrors `RTM-Wiki/zh_CN/` (the source of truth). The performance

@@ -1016,7 +1016,7 @@ Only `background_color` is wired. `seed` is indirect; `renderer` must NOT be set
 | `dry_run` | `bool` | `False` | not wired; use `count_only=True`. |
 | `save_pngs` / `save_as_gif` | `bool` | `False` | not wired (deprecated). |
 
-- `notes`: writing these does not error but mostly does nothing. `config.frame_rate = 30` does not give 30 fps (always 60); convert with ffmpeg afterwards.
+- `notes`: writing these does not error but mostly does nothing. `config.frame_rate = 30` does not give 30 fps — the rate comes from `MLWindow(..., fps=)` or the recorder's `fps=`; convert with ffmpeg afterwards if the file already exists.
 - `see`: ../zh_CN/01-场景与相机/配置/01-画质与输出.md
 
 ### `background_color` / `background_opacity`
