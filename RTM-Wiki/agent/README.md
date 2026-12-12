@@ -137,6 +137,7 @@ Two more RTM-specific behaviours worth knowing:
 
 | File | Covers | zh_CN source |
 | --- | --- | --- |
+| `perf.md` | **What is fast and when to tune**: default beats `jobs` below 8 s, mesh vs painter, the image/text cost model, the measured shape, `RTM_DIAGNOSTICS`, and where the human perf pages are | `scripts/bench/` + wiki 08/09 |
 | `debug.md` | **Looking at what you produced**: artifact per question (still / contact sheet / slider / `count_only` / `segment`), the slider as the default for motion, seek semantics, env-gated traces, parity metrics, the bisect loop, visual symptom catalogue | this repo's probes |
 | `setup.md` | **The machine before the scene**: install per platform, display/Xvfb, GPU pick, ffmpeg/encoders, fonts, math, env vars, caches, container recipe, setup symptom→fix | `00-新手入门/01-安装` |
 | `runtime.md` | Install, run, `MLWindow`, recording, arbitrary frames, Timeline | `00-新手入门/` |
@@ -176,7 +177,30 @@ Two more RTM-specific behaviours worth knowing:
 
 Conventions: **write everything in English**; keep identifiers/code/error strings verbatim; no marketing prose; if a detail is unknown, omit it or mark `TODO` — **do not invent**.
 
-## 8. Suggested read order (bot)
+## 8. Human manual map (when the compressed page is not enough)
+
+This folder is a reformat, not the manual. When you need prose, a full argument table, or a
+runnable sample clip for one symbol, the human page is the source — `en_US/` mirrors the Chinese
+`zh_CN/`, which is the source of truth (a translation may lag a revision):
+
+| You are reading | Human manual folder |
+| --- | --- |
+| `runtime.md`, `setup.md`, `debug.md`, `perf.md` | `00-Getting-Started/` · `00-新手入门/` (perf is wiki-only) |
+| `scene-camera.md` | `01-Scenes-and-Cameras/` · `01-场景与相机/` |
+| `mobject.md` | `02-Mobjects/` · `02-Mobject通用/` |
+| `animation-transform.md`, `animation-motion.md` | `03-Animations/` · `03-动画/` |
+| `geometry.md`, `text.md` | `04-Shapes-and-Text/` · `04-图形与文本/` |
+| `coords-charts.md` | `05-Coordinates-and-Plots/` · `05-坐标系与图表/` |
+| `three-d.md` | `06-Three-Dimensional/` · `06-三维/` |
+| `graph-vector.md` | `07-Graphs-and-Vector-Fields/` · `07-图论与向量场/` |
+| `utils.md` | `08-Utilities/` · `08-工具/` |
+
+How to use it: each human page covers one API with a **sample clip**, the full argument table and a
+"why a value does nothing" note; pages are long, so read the section for the symbol you are about to
+call rather than the page top to bottom. Internals, performance and the caching limits are **not** in
+the manual — they are GitHub wiki pages (01 Overview … 10 The llms.txt Strategy).
+
+## 9. Suggested read order (bot)
 
 1. Read this README for the global picture and constraints.
    **New machine or a traceback before the first frame?** Read `setup.md` first — display, GPU,
@@ -184,6 +208,7 @@ Conventions: **write everything in English**; keep identifiers/code/error string
 2. **If the task is “make a video”, read `runbook.md` now and follow it in order.** It includes the scaffold and every threshold; the domain files are only needed when you replace the subject.
 3. Read the domain file for the task (see file map).
 4. When a frame is wrong, read `debug.md` (artifact per question, then the trace that names the layer).
+   Before adding `jobs=` or "optimising", read `perf.md` — the default already wins below 8 s.
 5. For errors/edge behavior, read `gotchas.md`.
 6. For "how do I combine these", read `patterns.md`.
 7. Before recording a finished piece, read `filmcraft.md` (the reasons behind the runbook's numbers).

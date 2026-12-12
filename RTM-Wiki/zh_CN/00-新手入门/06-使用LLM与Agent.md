@@ -8,7 +8,7 @@ real-time-manim 是个年轻的项目，通用大模型（ChatGPT、Claude、通
 | --- | --- |
 | ManimCE 全部类、动画、颜色（RTM 内置 ManimCE 0.21.0，命名空间完全相同） | `MLWindow`、`win.play`、`win.scene`、`win.close` 这套窗口层 |
 | 写 Python、读 traceback | RTM **没有 manim 命令行**，出片靠 `fast_record_scene` |
-| 通用 Manim 教程里的一切 | 固定 1920×1080@60、Vulkan、typst 路由等 RTM 规则 |
+| 通用 Manim 教程里的一切 | 输出默认 1920×1080@60（可配置）、Vulkan、typst 路由等 RTM 规则 |
 
 结论：**别让它重学 ManimCE，只补 RTM 这层**。下面就是这层。
 
@@ -32,14 +32,18 @@ Hard facts (do not contradict these):
     win.scene = self           # REQUIRED binding
     win.play(...)              # playback goes through the window, not self.play
     win.close()                # REQUIRED, or nothing is flushed
-- Output is fixed at 1920x1080 @ 60 fps: no -ql/-qm quality flags, no --fps,
-  no transparent output, manim.cfg is mostly not read.
+- Output defaults to 1920x1080 @ 60 fps and is set in Python: the scene's
+  MLWindow(w, h, fps=...) owns the format (any even 320-7680 px side, integer
+  1-240 fps, area <= 33.2 Mpx); a recorder only overrides it when you pass
+  width=/height=/fps=. There are still no -ql/-qm quality flags, no --fps and
+  no transparent output; manim.cfg is mostly not read.
 - MathTex compiles via Typst when the typst extra is installed (no LaTeX needed);
   Tex always needs LaTeX.
 - Reference (read before coding, in this order): RTM-Wiki/agent/README.md first,
-  then the domain file (runtime, scene-camera, mobject, animation-transform,
-  animation-motion, geometry, text, coords-charts, three-d, graph-vector, utils),
-  then gotchas.md for errors, patterns.md for recipes.
+  setup.md when the machine is new, perf.md before adding jobs= or optimising,
+  debug.md when a frame looks wrong, then the domain file (runtime, scene-camera,
+  mobject, animation-transform, animation-motion, geometry, text, coords-charts,
+  three-d, graph-vector, utils), then gotchas.md for errors, patterns.md for recipes.
 ```
 
 ### 解释
@@ -50,7 +54,7 @@ Hard facts (do not contradict these):
 
 ## 3. 让它读 agent wiki
 
-仓库里有一整套**写给 agent 的压缩参考**：`RTM-Wiki/agent/`，14 个文件，覆盖 00–08 全部章节 + 报错目录 + 配方：
+仓库里有一整套**写给 agent 的压缩参考**：`RTM-Wiki/agent/`，20 个文件，覆盖 00–08 全部章节 + 环境配置 + 调试 + 性能 + 报错目录 + 配方：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -75,7 +79,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口（尺寸会被强制成 1920×1080）
+        win = MLWindow(960, 540)   #创建一个 RTM 窗口（默认 1920×1080@60；w、h、fps= 选别的）
         win.scene = self   #把场景绑定给窗口（必须）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   #画出方块，时长1秒
@@ -100,7 +104,7 @@ fast_record_scene(MyScene, "out.mp4")#导出到项目目录下的 out.mp4
 | 忘了 `win.scene = self` | `RuntimeError: win.play() called before the scene was bound...` | 在 `construct` 里绑定 |
 | 忘了 `win.close()` | 输出文件为空/不完整 | 结尾调 `win.close()` |
 | 裸 Mobject 传给 `win.play` | `TypeError: Unexpected argument ... passed to MLWindow.play()` | 用 `FadeIn`/`Create`/`Write` 包一层 |
-| `-ql` / `--fps 30` / `-t` 等旗标 | 不存在 | 输出固定 1920×1080@60，只有一档 |
+| `-ql` / `--fps 30` / `-t` 等旗标 | 不存在 | 格式在 Python 里给：`MLWindow(1280, 720, fps=30)` 或 `fast_record_scene(..., width=1280, height=720, fps=30)` |
 | 编造了一个不存在的 RTM API | `AttributeError` | 让它先读 `RTM-Wiki/agent/` 对应文件，或 grep 源码 |
 
 ## 6. 工作流：让它自己跑

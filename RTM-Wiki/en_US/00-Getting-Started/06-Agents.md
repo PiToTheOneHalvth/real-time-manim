@@ -32,14 +32,18 @@ Hard facts (do not contradict these):
     win.scene = self           # REQUIRED binding
     win.play(...)              # playback goes through the window, not self.play
     win.close()                # REQUIRED, or nothing is flushed
-- Output is fixed at 1920x1080 @ 60 fps: no -ql/-qm quality flags, no --fps,
-  no transparent output, manim.cfg is mostly not read.
+- Output defaults to 1920x1080 @ 60 fps and is set in Python: the scene's
+  MLWindow(w, h, fps=...) owns the format (any even 320-7680 px side, integer
+  1-240 fps, area <= 33.2 Mpx); a recorder only overrides it when you pass
+  width=/height=/fps=. There are still no -ql/-qm quality flags, no --fps and
+  no transparent output; manim.cfg is mostly not read.
 - MathTex compiles via Typst when the typst extra is installed (no LaTeX needed);
   Tex always needs LaTeX.
 - Reference (read before coding, in this order): RTM-Wiki/agent/README.md first,
-  then the domain file (runtime, scene-camera, mobject, animation-transform,
-  animation-motion, geometry, text, coords-charts, three-d, graph-vector, utils),
-  then gotchas.md for errors, patterns.md for recipes.
+  setup.md when the machine is new, perf.md before adding jobs= or optimising,
+  debug.md when a frame looks wrong, then the domain file (runtime, scene-camera,
+  mobject, animation-transform, animation-motion, geometry, text, coords-charts,
+  three-d, graph-vector, utils), then gotchas.md for errors, patterns.md for recipes.
 ```
 
 ### Explanation
@@ -50,7 +54,7 @@ Hard facts (do not contradict these):
 
 ## 3. Point it at the agent wiki
 
-The repo contains a whole **agent-facing condensed reference**: `RTM-Wiki/agent/`, 14 files covering all of chapters 00–08 plus an error catalog and recipes:
+The repo contains a whole **agent-facing condensed reference**: `RTM-Wiki/agent/`, 20 files covering all of chapters 00–08 plus machine setup, debugging, performance, an error catalog and recipes:
 
 | File | Covers |
 | --- | --- |
@@ -100,7 +104,7 @@ fast_record_scene(MyScene, "out.mp4")# export to out.mp4 in the project director
 | Forgot `win.scene = self` | `RuntimeError: win.play() called before the scene was bound...` | Bind it inside `construct` |
 | Forgot `win.close()` | Empty/incomplete output file | Call `win.close()` at the end |
 | Bare Mobject passed to `win.play` | `TypeError: Unexpected argument ... passed to MLWindow.play()` | Wrap it in `FadeIn`/`Create`/`Write` |
-| `-ql` / `--fps 30` / `-t` flags | They don't exist | Output is fixed at 1920×1080@60, one quality only |
+| `-ql` / `--fps 30` / `-t` flags | They don't exist | Set the format in Python: `MLWindow(1280, 720, fps=30)` or `fast_record_scene(..., width=1280, height=720, fps=30)` |
 | Invented an RTM API that doesn't exist | `AttributeError` | Have it read the matching `RTM-Wiki/agent/` file first, or grep the source |
 
 ## 6. Workflow: let it run the code itself
