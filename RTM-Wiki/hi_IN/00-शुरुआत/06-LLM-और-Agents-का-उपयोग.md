@@ -8,7 +8,7 @@ real-time-manim एक नया प्रोजेक्ट है: साम�
 | --- | --- |
 | सभी ManimCE क्लास, एनिमेशन, रंग (RTM में ManimCE 0.21.0 बंडल है — namespace बिल्कुल वही है) | विंडो लेयर: `MLWindow`, `win.play`, `win.scene`, `win.close` |
 | Python लिखना, traceback पढ़ना | RTM में **कोई manim CLI नहीं** है — आप `fast_record_scene` से रेंडर करते हैं |
-| सामान्य Manim ट्यूटोरियल में जो कुछ भी है | RTM के नियम: निश्चित 1920×1080@60, Vulkan, typst राउटिंग |
+| सामान्य Manim ट्यूटोरियल में जो कुछ भी है | RTM के नियम: आउटपुट डिफ़ॉल्ट 1920×1080@60 (कॉन्फ़िगर योग्य), Vulkan, typst राउटिंग |
 
 मूल बात: **इसे ManimCE दोबारा सीखने पर मजबूर न करें — केवल RTM लेयर भरें**। यह रही वह लेयर।
 
@@ -28,18 +28,22 @@ Hard facts (do not contradict these):
     fast_record_scene(SceneClass, "out.mp4")   # offline, no window, frame-exact
     record_scene(SceneClass, "out.mp4")        # visible window, wall-clock
 - Every scene must create an MLWindow inside construct():
-    win = MLWindow(1920, 1080)   # size is force-corrected to 1920x1080
+    win = MLWindow(1920, 1080)   # 1920x1080@60 is the default; w, h, fps= select something else
     win.scene = self           # REQUIRED binding
     win.play(...)              # playback goes through the window, not self.play
     win.close()                # REQUIRED, or nothing is flushed
-- Output is fixed at 1920x1080 @ 60 fps: no -ql/-qm quality flags, no --fps,
-  no transparent output, manim.cfg is mostly not read.
+- Output defaults to 1920x1080 @ 60 fps and is set in Python: the scene's
+  MLWindow(w, h, fps=...) owns the format (any even 320-7680 px side, integer
+  1-240 fps, area <= 33.2 Mpx); a recorder only overrides it when you pass
+  width=/height=/fps=. There are still no -ql/-qm quality flags, no --fps and
+  no transparent output; manim.cfg is mostly not read.
 - MathTex compiles via Typst when the typst extra is installed (no LaTeX needed);
   Tex always needs LaTeX.
 - Reference (read before coding, in this order): RTM-Wiki/agent/README.md first,
-  then the domain file (runtime, scene-camera, mobject, animation-transform,
-  animation-motion, geometry, text, coords-charts, three-d, graph-vector, utils),
-  then gotchas.md for errors, patterns.md for recipes.
+  setup.md when the machine is new, perf.md before adding jobs= or optimising,
+  debug.md when a frame looks wrong, then the domain file (runtime, scene-camera,
+  mobject, animation-transform, animation-motion, geometry, text, coords-charts,
+  three-d, graph-vector, utils), then gotchas.md for errors, patterns.md for recipes.
 ```
 
 ### व्याख्या
@@ -50,21 +54,26 @@ Hard facts (do not contradict these):
 
 ## 3. इसे agent wiki की ओर इंगित करें
 
-रेपो में एक पूरा **agent-facing संक्षिप्त संदर्भ** है: `RTM-Wiki/agent/`, 14 फ़ाइलें जो अध्याय 00–08 सभी को कवर करती हैं, साथ ही एक error catalog और recipes:
+रेपो में एक पूरा **agent के लिए अंग्रेज़ी में लिखा संक्षिप्त संदर्भ** है: `RTM-Wiki/agent/`, 20 पेज। यह मूल रूप से इस मैनुअल का पुनर्गठन है, साथ ही तीन ऐसे पेज जो मैनुअल में नहीं हैं:
 
 | फ़ाइल | विषय |
 | --- | --- |
-| `README.md` | अवलोकन: तथ्य, कठोर बाधाएँ, एंट्री पॉइंट, निष्पादन मोड, पठन क्रम (**इसे पहले पढ़ें**) |
-| `runtime.md` | इंस्टॉल, रन, MLWindow, रिकॉर्डिंग, मनमाने फ़्रेम, Timeline |
+| `README.md` | मानसिक मॉडल, ManimCE से अंतर, नियम, एंट्री पॉइंट, निष्पादन मोड, कैश, फ़ाइल मैप, मैनुअल मैप (**इसे पहले पढ़ें**) |
+| `setup.md` | मशीन स्वयं: हर प्लेटफ़ॉर्म पर इंस्टॉल, डिस्प्ले/Xvfb, GPU चयन, ffmpeg, फ़ॉन्ट, एनवायरनमेंट वेरिएबल, CI रेसिपी, और एक प्रोब जो ये सब एक सेकंड में साबित कर देता है |
+| `debug.md` | आउटपुट कैसे देखें: स्टिल, contact sheet, गति के लिए स्लाइडर, `count_only`/`segment`, एनवायरनमेंट वेरिएबल ट्रेस, दृश्य समस्याओं की केस-तालिका |
+| `perf.md` | क्या तेज़ है: 8 सेकंड से कम पर डिफ़ॉल्ट `jobs` से तेज़ क्यों है, mesh vs painter, चित्र/टेक्स्ट का लागत मॉडल, `RTM_DIAGNOSTICS` |
+| `runtime.md` | इंस्टॉल, रन, `MLWindow`, रिकॉर्डिंग, कोई भी फ़्रेम, `Timeline` |
 | `scene-camera.md` | Scene जीवनचक्र, play/wait, स्क्रीन पर जोड़ना, विशेष scenes, कैमरा, config |
 | `mobject.md` / `animation-transform.md` / `animation-motion.md` / `geometry.md` / `text.md` / `coords-charts.md` / `three-d.md` / `graph-vector.md` / `utils.md` | डोमेन संदर्भ (इस मैनुअल के अध्याय 01–08 के अनुरूप) |
-| `gotchas.md` | Error catalog: त्रुटि → कारण → समाधान (डीबग करने से पहले पढ़ें) |
-| `patterns.md` | कॉपी-पेस्ट करने योग्य recipes: scene skeletons, updaters, कैमरा, 3D, charts… |
+| `gotchas.md` | त्रुटि सूची: त्रुटि → कारण → समाधान |
+| `patterns.md` | कॉपी करने योग्य recipes |
+| `runbook.md` / `filmcraft.md` / `style.md` | लोगों के देखने के लिए फ़िल्म: पाइपलाइन, शिल्प, मात्रात्मक शैली मान |
 
-इसे देने के दो तरीके:
+इसे देने के तीन तरीके:
 
 1. **Agent रेपो के अंदर चलता है** (Claude Code / Codex / Hermes): कुछ न करें — रेपो-रूट का `AGENTS.md` उन्हें स्वतः `RTM-Wiki/agent/README.md` पर भेज देता है;
-2. **वेब चैट**: यह रेपो नहीं पढ़ सकता; अनुभाग 2 का ब्लॉक पर्याप्त है। और अधिक के लिए, उसके बाद पूरा `agent/README.md` पेस्ट कर दें।
+2. **Agent के पास केवल पैकेज है, रेपो नहीं**: `python -m real_time_manim` इंडेक्स प्रिंट करता है, `--full` जोड़कर जोड़ा हुआ पूरा पाठ, `--path` डायरेक्टरी; Python में `real_time_manim.llms()` उपयोग करें;
+3. **वेब चैट जहाँ केवल एक टुकड़ा पेस्ट हो सकता है**: उसे `llms-full.txt` दें (पूरी agent wiki एक फ़ाइल में, लगभग 750 KB), या अनुभाग 2 का कॉन्टेक्स्ट ब्लॉक।
 
 ## 4. न्यूनतम scene skeleton
 
@@ -75,7 +84,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (आकार बलपूर्वक 1920x1080 कर दिया जाता है)
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (डिफ़ॉल्ट 1920×1080@60; w, h, fps= से कुछ और चुनें)
         win.scene = self   # scene को विंडो से बाइंड करें (आवश्यक)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 1 सेकंड में वर्ग बनाएँ
@@ -100,7 +109,7 @@ fast_record_scene(MyScene, "out.mp4")# प्रोजेक्ट डायर�
 | `win.scene = self` भूल गया | `RuntimeError: win.play() called before the scene was bound...` | इसे `construct` के अंदर बाइंड करें |
 | `win.close()` भूल गया | खाली/अपूर्ण आउटपुट फ़ाइल | अंत में `win.close()` कॉल करें |
 | `win.play` को सीधा Mobject दिया | `TypeError: Unexpected argument ... passed to MLWindow.play()` | इसे `FadeIn`/`Create`/`Write` में लपेटें |
-| `-ql` / `--fps 30` / `-t` flags | इनका अस्तित्व ही नहीं है | आउटपुट निश्चित रूप से 1920×1080@60 है, केवल एक ही quality |
+| `-ql` / `--fps 30` / `-t` flags | इनका अस्तित्व ही नहीं है | फ़ॉर्मैट Python में दिया जाता है: `MLWindow(1280, 720, fps=30)` या `fast_record_scene(..., width=1280, height=720, fps=30)` |
 | कोई अनुपस्थित RTM API गढ़ दिया | `AttributeError` | पहले उसे मिलती-जुलती `RTM-Wiki/agent/` फ़ाइल पढ़ने दें, या सोर्स में grep करें |
 
 ## 6. वर्कफ़्लो: इसे स्वयं कोड चलाने दें

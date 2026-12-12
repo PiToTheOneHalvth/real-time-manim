@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
 ```
 
-- आउटपुट **1920×1080@60** पर निश्चित है (जो स्क्रिप्ट `MLWindow(1920, 1080)` लिखती है उसे सुधार दिया जाता है और एक सूचना प्रिंट होती है; यह अपेक्षित है);
+- आउटपुट डिफ़ॉल्ट रूप से **1920×1080@60** है (`MLWindow(w, h, fps=)` से कुछ और चुन सकते हैं: सम पक्ष 320–7680 px, पूर्णांक 1–240 fps; वैध पर अपरीक्षित संयोजन पर एक पंक्ति का संकेत प्रिंट होता है, सीमा से बाहर के मान पर `OutputFormatError` उठता है);
 - किसी स्क्रिप्ट को चलाने के लिए `PYTHONPATH` को real-time-manim रिपॉज़िटरी रूट की ओर इंगित करना ज़रूरी है (या उसी रिपॉज़िटरी के अंदर से चलाएँ);
 - हर पृष्ठ का `<video>` `../en_US/<chapter>/assets/RTM output` के अंतर्गत रहता है, जिसका नाम `<page>-<sample>.mp4` होता है।
 

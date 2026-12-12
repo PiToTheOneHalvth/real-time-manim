@@ -16,8 +16,8 @@
 | `from manim import *` | `from real_time_manim import *` | वही namespace (RTM में ManimCE शामिल है) |
 | `self.play(...)` | `win.play(...)` | RTM में प्लेबैक विंडो के ज़रिए होता है; विंडो बाइंड होने के बाद `self.play` भी काम करता है, लेकिन जो scene methods अंदर से `self.play` कॉल करते हैं (जैसे `move_camera`), उनके लिए पहले `self.play = win.play` करना पड़ता है |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait` को `real_time_manim.vulkan_bind` से इम्पोर्ट किया जाता है (टॉप-लेवल `from real_time_manim import *` में भी शामिल है) |
-| `-ql / -qm / -qh / -qp / -qk` | कोई नहीं | एकमात्र क्वालिटी 1920×1080@60 है; बाकी कुछ भी हो तो ज़बरदस्ती ठीक किया जाता है और `[rtm] forcing ...` प्रिंट होता है |
-| `--fps 30` | कोई नहीं | फ़्रेम रेट केवल 60 है |
+| `-ql / -qm / -qh / -qp / -qk` | कोई नहीं | RTM में क्वालिटी tier नहीं हैं: आकार `MLWindow(w, h)` से, फ़्रेम दर `fps=` से |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | पूर्णांक 1–240, जो दिया जाए वही लागू होता है |
 | `-o name` | `out_path="xxx.mp4"` | सीधे `.mp4` पर समाप्त होने वाला फ़ाइल पाथ दें |
 | `--format png` / `-s` (अंतिम फ़्रेम सहेजें) | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | किसी भी फ़्रेम को O(1) में PNG के रूप में सहेजें; किसी सेगमेंट को BMPs की डायरेक्टरी के रूप में एक्सपोर्ट करें |
 | `--save_sections` / `next_section` | कोई नहीं (कोई फ़ाइल नहीं बनती) | कई scenes में बाँटकर हर एक को रिकॉर्ड करें, या ffmpeg से काटें |
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (साइज़ ज़बरदस्ती 1920×1080 कर दिया जाता है)
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (डिफ़ॉल्ट 1920×1080@60; w, h, fps= से कुछ और चुनें)
         win.scene = self   # scene को विंडो से बाइंड करें (आवश्यक)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 1 सेकंड में वर्ग बनाएँ

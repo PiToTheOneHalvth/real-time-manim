@@ -120,7 +120,7 @@ class CtorShadingDemo(ThreeDScene):
 > - फ़्रेम-निष्कर्षण से सत्यापित निष्कर्ष: `ThreeDCamera` के अपने `phi`/`theta`/`gamma`/`zoom` कंस्ट्रक्टर पैरामीटर RTM और ManimCE दोनों में **प्रभावी होते हैं** (खंड 1); वास्तव में "संग्रहीत पर उपयोग नहीं" `ThreeDScene` पक्ष पर `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` है।
 > - फिर भी, रोज़मर्रा के उपयोग में `construct` में स्पष्ट रूप से `self.set_camera_orientation(...)` कॉल करना सबसे अच्छा है — यह कंस्ट्रक्टर चेन पर निर्भर नहीं करता और सबसे सीधा तथा बदलने में सबसे आसान है।
 > - `shading_factor`/`default_distance` 0.21 में डेड पैरामीटर हैं, इसलिए उन्हें ट्यून करने की जहमत न उठाएँ।
-> - `MLWindow(1920, 1080)` का ज़बरदस्ती 1920×1080 में सुधारा जाना एक सामान्य संकेत है।
+> - `MLWindow(w, h)` जितना माँगें उतना ही आउटपुट देता है; वैध पर अपरीक्षित संयोजन एक पंक्ति का संकेत प्रिंट करता है।
 
 ### ThreeDCamera व्यू पैरामीटर (get_* / set_* / get_value_trackers)
 
