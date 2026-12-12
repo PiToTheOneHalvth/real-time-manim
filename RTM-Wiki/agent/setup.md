@@ -9,7 +9,7 @@
 
 ## 0. Ten-second triage (no GPU touched)
 
-Run this first. It tells you which of the four prerequisites is missing **before** a scene prints a
+Run this first. It tells you which prerequisite is missing **before** a scene prints a
 traceback from three layers down.
 
 ```python

@@ -368,7 +368,7 @@ marketing prose; if a detail is unknown, omit it or mark `TODO` — **do not inv
 
 ## 0. Ten-second triage (no GPU touched)
 
-Run this first. It tells you which of the four prerequisites is missing **before** a scene prints a
+Run this first. It tells you which prerequisite is missing **before** a scene prints a
 traceback from three layers down.
 
 ```python
@@ -866,8 +866,9 @@ Rules that follow, in the order they matter to scene design:
 4. **Ratios travel, absolute times do not.** These are one laptop (Core Ultra 7 356H, Arc iGPU,
    Linux); a different GPU or CPU moves every absolute number. Re-measure before quoting one.
 
-The full four-configuration table (default/best per engine, with the settings spelled out) and three
-other machines are on the GitHub wiki page `09 Performance by Scene Type`.
+The full four-configuration table (default/best per engine, with the settings spelled out) and the
+other machines — macOS M4, the Windows 2.0.12 reference, the earlier XWayland run — are on the GitHub
+wiki page `09 Performance by Scene Type`.
 
 ## 3. Measure the machine you are on
 
