@@ -59,7 +59,7 @@ Essas chaves não têm nada a mostrar na tela (exceto `background_color`, mudá-
 
 > Nota: escrever este conjunto de chaves em um script **não gera erro**, e a grande maioria **também não tem efeito** (duas exceções: `seed` fixa indiretamente os números aleatórios via o valor padrão de `random_seed` de `Scene.__init__`; `renderer` é, na verdade, algo que você **não deve preencher**, o ManimCE empacotado o lê).
 >
-> A armadilha mais fácil é pensar que `config.frame_rate = 30` produzirá um vídeo de 30fps — na verdade o RTM sempre produz a 60fps. Se você quer um vídeo que não seja de 60fps, sua única opção é convertê-lo você mesmo com ffmpeg após renderizar.
+> O erro mais comum é achar que `config.frame_rate = 30` gera um vídeo a 30fps — essa chave não está ligada. Para 30fps, passe `fps=30` para `MLWindow(...)` ou `fast_record_scene` (inteiro 1–240).
 >
 > Para as flags de linha de comando correspondentes a essas chaves no ManimCE, veja [04-Folha-de-consulta-da-CLI-do-ManimCE-não-suportada-pelo-RTM](04-Folha-de-consulta-da-CLI-do-ManimCE-não-suportada-pelo-RTM.md).
 

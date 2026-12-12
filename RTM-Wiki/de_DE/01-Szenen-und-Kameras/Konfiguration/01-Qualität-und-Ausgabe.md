@@ -59,7 +59,7 @@ Diese Schlüssel haben nichts auf dem Bildschirm zu zeigen (abgesehen von `backg
 
 > Hinweis: Diese Gruppe von Schlüsseln in einem Skript zu schreiben **löst keinen Fehler aus**, und die überwiegende Mehrheit **hat auch keine Wirkung** (zwei Ausnahmen: `seed` legt die Zufallszahlen indirekt über den Standardwert von `Scene.__init__`s `random_seed` fest; `renderer` ist stattdessen etwas, das du **nicht ausfüllen solltest**, das mitgelieferte ManimCE liest ihn).
 >
-> Die einfachste Falle ist zu denken, dass `config.frame_rate = 30` ein 30-fps-Video erzeugt — tatsächlich gibt RTM immer mit 60 fps aus. Wenn du ein Video mit einer anderen Bildrate als 60 fps möchtest, bleibt dir nur, es nach dem Rendern selbst mit ffmpeg zu konvertieren.
+> Der häufigste Fallstrick: zu glauben, `config.frame_rate = 30` erzeuge ein 30-fps-Video — dieser Schlüssel ist nicht angebunden. Für 30 fps `fps=30` an `MLWindow(...)` oder `fast_record_scene` übergeben (ganze Zahl 1–240).
 >
 > Die Kommandozeilen-Flags, die diesen Schlüsseln in ManimCE entsprechen, findest du in [04-ManimCE-CLI-Cheat-Sheet-von-RTM-nicht-unterstützt](04-ManimCE-CLI-Cheat-Sheet-von-RTM-nicht-unterstützt.md).
 
