@@ -53,7 +53,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArcDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-Arc family", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribir el título
@@ -130,7 +130,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CurvedArrowDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-CurvedArrow / CurvedDoubleArrow", font_size=32, color=YELLOW)
         title.to_edge(UP)   # título de la página
@@ -200,7 +200,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CircleDotDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-Circle / Dot", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribir el título

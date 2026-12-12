@@ -47,7 +47,7 @@ class ArrowVectorFieldDemo(Scene):
     TUNED = False   # False डिफ़ॉल्ट रंग भरने और लंबाई फ़ंक्शन का उपयोग करता है; True एकल रंग + रैखिक लंबाई पर स्विच करता है
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
@@ -135,7 +135,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
@@ -194,7 +194,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ

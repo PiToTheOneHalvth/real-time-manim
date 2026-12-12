@@ -40,7 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotate, Wait
 
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escreve o título
@@ -103,7 +103,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
 
 class RotatingAxisDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escreve o título
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
 
 class RotatingEdgeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escreve o título

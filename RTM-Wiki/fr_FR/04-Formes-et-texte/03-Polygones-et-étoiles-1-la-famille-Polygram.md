@@ -44,7 +44,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # titre de la page
@@ -136,7 +136,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
                      font_size=24, color=YELLOW).to_edge(UP)   # titre de la page

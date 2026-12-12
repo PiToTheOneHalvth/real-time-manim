@@ -44,7 +44,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # 페이지 제목
@@ -136,7 +136,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
                      font_size=24, color=YELLOW).to_edge(UP)   # 페이지 제목

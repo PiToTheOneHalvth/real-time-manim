@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         inner = VGroup(Square(color=RED, side_length=1.0), Square(color=BLUE, side_length=1.0))   # innere Ebene: zwei Quadrate
         inner.arrange(RIGHT, buff=0.4)   # die innere Ebene anordnen
@@ -87,7 +87,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         g = Group()   # leerer Container
         sq = Square(color=BLUE, side_length=1.6)   # ein Quadrat mit Vertices
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   # ein Rechteck
         self.add(rect)   # es zur Szene hinzufügen
@@ -178,7 +178,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDefaultDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         before = Square()   # Standardquadrat: Seitenlänge 2, weiß
         Square.set_default(side_length=1.0, color=YELLOW)   # die Standard-Seitenlänge von "Square" auf 1 und die Standardfarbe auf Gelb ändern
@@ -235,7 +235,7 @@ class WideCircle(Circle):   # benutzerdefinierte Unterklasse: die Form in einem 
 
 class HooksDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         wc = WideCircle(radius=0.9, color=GREEN)   # benutzerdefinierte Unterklasse: nach der Erzeugung gestreckt
         c = Circle(radius=0.9, color=BLUE)   # ein einfacher Kreis zum Vergleich

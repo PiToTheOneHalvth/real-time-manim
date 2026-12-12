@@ -12,7 +12,7 @@ from real_time_manim import *
 
 class CreateCircle(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena à janela
         circle = Circle()# cria um círculo
         circle.set_fill(PINK, opacity=0.5)  # define o preenchimento e a opacidade do círculo
@@ -47,11 +47,11 @@ class CreateCircle(Scene):
 Neste trecho, o código principal vai dentro de `construct(self)` — ou seja, sobrescrevemos o método `construct` da classe `Scene`. Dentro de `construct` você pode adicionar objetos, animações e efeitos visuais: é ali que o programa de animação principal da biblioteca `real-time-manim` é escrito.
 
 ```python
-win = MLWindow(960, 540)
+win = MLWindow(1920, 1080)
 win.scene = self
 ```
 
-Essas duas linhas criam a janela RTM e vinculam a cena atual a ela (o RTM sempre renderiza em 1920×1080, então o 960×540 é corrigido automaticamente para 1920×1080). No `real-time-manim`, as janelas são renderizadas pelo `MLWindow`, que usa Vulkan — o `cairo renderer` em Python foi totalmente substituído pelo motor Vulkan, o que acelera a renderização.
+Essas duas linhas criam a janela RTM e vinculam a cena atual a ela (esses dois números são o tamanho da saída — 1920×1080 por padrão, e qualquer lado par de 320–7680 px é respeitado). No `real-time-manim`, as janelas são renderizadas pelo `MLWindow`, que usa Vulkan — o `cairo renderer` em Python foi totalmente substituído pelo motor Vulkan, o que acelera a renderização.
 
 ```python
 circle = Circle()# cria um círculo
@@ -73,7 +73,7 @@ Esta é a principal chamada de renderização de animação: um `FadeIn`, que fa
 ```python
 class HelloWorld(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena à janela
         text = Text("Hello, world!")# cria um texto
         win.play(FadeIn(text), run_time=1.0)   # faz o texto aparecer gradualmente em 1 segundo

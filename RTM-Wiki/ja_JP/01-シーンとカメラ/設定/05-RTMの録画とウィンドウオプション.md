@@ -67,7 +67,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # 渡し方: クラス / インスタンス / 引数なし呼び出し可能オブジェクト
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # 画面上に現在の渡し方を表示
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # 青い正方形
@@ -117,7 +117,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # 出力パスを画面に表示
@@ -159,7 +159,7 @@ class FpsDemo(Scene):
     FPS = 30   # 要求フレームレート: 60に変更すると強制修正は発生しない
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # 要求フレームレートを画面に表示
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # 青い正方形
@@ -252,7 +252,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # ライブ録画: ウィンドウが可視
@@ -290,13 +290,13 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `h` | `int` | `1080` | ウィンドウ/フレームバッファの高さ、上記と同じ |
 | `hidden` | `bool \| None` | `None` → クラス属性`_hidden_default`に従う | **指定可能**: `True`（非表示ウィンドウとして構築） / `False` / `None`（デフォルトに従う）。通常は直接渡さない: `fast_record_scene(hidden=...)`が既に設定している |
 
-**強制仕様**: フレームは`1920×1080`のみサポート（`MLWindow.SUPPORTED_WIDTH/HEIGHT`）、フレームレートは`60`のみサポート（`SUPPORTED_FPS`）。他の値を渡してもエラーにはならず、強制修正されてヒントが表示されます。したがって`MLWindow(960, 540)`が`[rtm] forcing 1920x1080`と表示するのは**正常**であり、変更の必要はありません。
+**強制仕様**: フレームは`1920×1080`のみサポート（`MLWindow.SUPPORTED_WIDTH/HEIGHT`）、フレームレートは`60`のみサポート（`SUPPORTED_FPS`）。他の値を渡してもエラーにはならず、強制修正されてヒントが表示されます。したがって`MLWindow(1920, 1080)`が`[rtm] forcing 1920x1080`と表示するのは**正常**であり、変更の必要はありません。
 
 ウィンドウ作成後、`win.scene = self`でmanimシーンをバインドし、`win.play(...)`で再生を駆動し、`win.close()`で終了します（**録画ヘルパーでラップされている場合**、途中でエンコードも終了します：`record._AutoRecord`は実際の`MLWindow.close()`の前に`_finish_fast_record()` / `stop_record()`を実行します。このページの`enable_fast_record`セクションを参照）。
 
 #### サンプル: `w` / `h` / `hidden`（強く関連するパラメータ群）
 
-2つのクリップはそれぞれ異なるウィンドウパラメータセット（960×540 非表示 / 3840×2160 可視）を要求し、出力画像はフレームごとに完全に同一です。サイズ要求は強制修正され、可視性はデスクトップ上にウィンドウがポップアップするかどうかにのみ影響します。
+2つのクリップはそれぞれ異なるウィンドウサイズ（960×540 非表示 / 3840×2160 可視）を要求し、出力は要求したサイズそのままです。サイズ要求は強制修正されず、可視性はデスクトップ上にウィンドウがポップアップするかどうかにのみ影響します。
 
 ```python
 import sys
@@ -306,7 +306,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # ウィンドウパラメータ: サイズ + 非表示かどうか
+    SIZE = "MLWindow(1920, 1080)"   # ウィンドウパラメータ: サイズ + 非表示かどうか
     W, H = 960, 540   # ウィンドウサイズ: 他の値は1920x1080に強制修正される
 
     def construct(self):
@@ -331,7 +331,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # hidden=False: レンダリング中にウィンドウを表示
 ```
 
-このコードの動作：`MLWindowDemo`はラベルに`MLWindow(960, 540)`要求を表示し、`MLWindowBig`は`MLWindow(3840, 2160)`を要求します。2つの録画はそれぞれ`hidden=True`（ポップアップなし）と`hidden=False`（ポップアップあり）を使用します。
+このコードの動作：`MLWindowDemo`はラベルに`MLWindow(1920, 1080)`要求を表示し、`MLWindowBig`は`MLWindow(3840, 2160)`を要求します。2つの録画はそれぞれ`hidden=True`（ポップアップなし）と`hidden=False`（ポップアップあり）を使用します。
 
 コンソールにはそれぞれ1回強制修正ヒントが表示されます。動画内では2つのクリップはラベルのテキスト以外は完全に同じです。540pの要求は1080pになり、4Kの要求も1080pになり、ウィンドウがポップアップするかどうかは画像に影響しません。
 

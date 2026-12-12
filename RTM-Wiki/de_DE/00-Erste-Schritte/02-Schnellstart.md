@@ -12,7 +12,7 @@ from real_time_manim import *
 
 class CreateCircle(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die Szene an das Fenster binden
         circle = Circle()# einen Kreis erstellen
         circle.set_fill(PINK, opacity=0.5)  # Füllung und Deckkraft des Kreises festlegen
@@ -47,11 +47,11 @@ class CreateCircle(Scene):
 In diesem Ausschnitt befindet sich der Hauptcode in `construct(self)` – das heißt, die Methode `construct` der Klasse `Scene` wird überschrieben. Innerhalb von `construct` können Objekte, Animationen und visuelle Effekte hinzugefügt werden: Hier wird das eigentliche Animationsprogramm der Bibliothek `real-time-manim` geschrieben.
 
 ```python
-win = MLWindow(960, 540)
+win = MLWindow(1920, 1080)
 win.scene = self
 ```
 
-Diese beiden Zeilen erstellen das RTM-Fenster und binden die aktuelle Szene daran (RTM rendert immer mit 1920×1080, daher wird das 960×540 automatisch auf 1920×1080 korrigiert). In `real-time-manim` werden Fenster von dem Vulkan-basierten `MLWindow` gerendert – der Python-`cairo renderer` wurde vollständig durch die Vulkan-Engine ersetzt, was das Rendern beschleunigt.
+Diese beiden Zeilen erstellen das RTM-Fenster und binden die aktuelle Szene daran (diese beiden Zahlen sind die Ausgabegröße — 1920×1080 als Standard, und jede gerade Kante von 320 bis 7680 px wird so übernommen). In `real-time-manim` werden Fenster von dem Vulkan-basierten `MLWindow` gerendert – der Python-`cairo renderer` wurde vollständig durch die Vulkan-Engine ersetzt, was das Rendern beschleunigt.
 
 ```python
 circle = Circle()# einen Kreis erstellen
@@ -73,7 +73,7 @@ Dies ist der zentrale Aufruf zum Rendern der Animation: ein `FadeIn`, das den Kr
 ```python
 class HelloWorld(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die Szene an das Fenster binden
         text = Text("Hello, world!")# einen Text erstellen
         win.play(FadeIn(text), run_time=1.0)   # den Text über 1 Sekunde einblenden

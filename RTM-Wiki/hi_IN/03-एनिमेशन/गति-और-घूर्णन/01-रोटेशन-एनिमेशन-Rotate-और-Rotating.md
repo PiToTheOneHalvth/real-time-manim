@@ -40,7 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotate, Wait
 
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -103,7 +103,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
 
 class RotatingAxisDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
 
 class RotatingEdgeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें

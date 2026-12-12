@@ -44,7 +44,7 @@ from real_time_manim.record import fast_record_scene
 
 class CodeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("11-Code", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.4)   # den Titel schreiben
@@ -123,7 +123,7 @@ from real_time_manim.record import fast_record_scene
 
 class StylesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("11-Code.get_styles_list", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.4)   # den Titel schreiben

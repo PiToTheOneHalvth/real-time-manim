@@ -53,7 +53,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GuideLinesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02b-guide-lines", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel hinschreiben
@@ -122,7 +122,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LineGraphDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02b-plot_line_graph", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel hinschreiben

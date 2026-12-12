@@ -69,7 +69,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet das manim-Fenster "self" an das RTM-Fenster "win"
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   # ein blaues Quadrat als Referenz
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   # Beschriftung oben
@@ -98,7 +98,7 @@ Danach wird `background_opacity = 0.6` geschrieben und der aktuelle Wert auf dem
 >
 > - die Hintergrundfarbe kann jederzeit geändert werden und wirkt sofort, ein „Farbwechsel-Übergang“ braucht also keine zusätzliche Animation.
 > - `background_opacity` ist nur eine auf der Kamera gespeicherte Zahl und wird beim Videoexport verworfen — für einen durchscheinenden Effekt setzt man `fill_opacity` am mobject selbst und erwartet nicht, dass der Hintergrund transparent wird.
-> - `MLWindow(960, 540)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Hinweiszeile aus; das ist kein Fehler.
+> - `MLWindow(1920, 1080)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Hinweiszeile aus; das ist kein Fehler.
 
 ### Camera.is_in_frame(mobject)
 
@@ -124,7 +124,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IsInFrameDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet das manim-Fenster "self" an das RTM-Fenster "win"
         near = Square(color=BLUE).set_fill(BLUE, 0.8)   # das Quadrat in der Bildmitte: innerhalb des Frames
         far = Circle(radius=0.8, color=RED).shift(RIGHT * 10)   # der weit entfernte Kreis: außerhalb des Frames
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UseZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet das manim-Fenster "self" an das RTM-Fenster "win"
         a = Square(color=BLUE).set_fill(BLUE, 0.9).shift(LEFT * 0.4)   # das blaue Quadrat: zuerst zur Szene hinzugefügt
         a.z_index = 1   # hohe z-Ordnung: wird bei use_z_index=True oben gezeichnet

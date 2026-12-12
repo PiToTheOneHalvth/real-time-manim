@@ -69,7 +69,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 생성
+        win = MLWindow(1920, 1080)   #RTM 창을 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #기준점 역할을 할 파란 사각형
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #상단의 캡션
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - 배경색은 언제든 바꿀 수 있고 즉시 적용되므로 "색 전환"에는 별도 애니메이션이 필요 없어요.
 > - `background_opacity`는 카메라에 기록된 숫자일 뿐이며 영상 내보낼 때 버려져요 — 반투명 효과를 원하면 mobject 자체에 `fill_opacity`를 설정하고, 배경이 흐려지기를 기대하지 마세요.
-> - `MLWindow(960, 540)`은 강제로 1920×1080으로 보정되고 안내 문구 한 줄을 출력해요; 오류가 아니에요.
+> - `MLWindow(1920, 1080)`은 강제로 1920×1080으로 보정되고 안내 문구 한 줄을 출력해요; 오류가 아니에요.
 
 ### Camera.is_in_frame(mobject)
 
@@ -124,7 +124,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IsInFrameDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 생성
+        win = MLWindow(1920, 1080)   #RTM 창을 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         near = Square(color=BLUE).set_fill(BLUE, 0.8)   #화면 중앙의 사각형: 뷰파인더 안에 있음
         far = Circle(radius=0.8, color=RED).shift(RIGHT * 10)   #멀리 떨어진 원: 뷰파인더 밖에 있음
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UseZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 생성
+        win = MLWindow(1920, 1080)   #RTM 창을 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         a = Square(color=BLUE).set_fill(BLUE, 0.9).shift(LEFT * 0.4)   #파란 사각형: 씬에 먼저 추가됨
         a.z_index = 1   #높은 z 순서: use_z_index=True일 때 위에 그림

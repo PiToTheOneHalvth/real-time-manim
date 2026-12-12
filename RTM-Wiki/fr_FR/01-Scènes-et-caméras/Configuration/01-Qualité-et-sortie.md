@@ -88,7 +88,7 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # couleur de l'étiquette : un fond clair a besoin d'une couleur sombre pour rester lisible
 
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         self.camera.background_color = self.BG   # transmettre "background_color" à la caméra : c'est la couleur d'effacement
         label = Text("background_color = %s" % self.BG, font_size=38,

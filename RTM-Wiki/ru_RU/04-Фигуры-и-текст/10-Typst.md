@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.4)   # написать заголовок
@@ -113,7 +113,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.4)   # написать заголовок
@@ -178,7 +178,7 @@ from real_time_manim.record import fast_record_scene
 
 class AutoRouteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("10-Typst autoroute", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.4)   # написать заголовок

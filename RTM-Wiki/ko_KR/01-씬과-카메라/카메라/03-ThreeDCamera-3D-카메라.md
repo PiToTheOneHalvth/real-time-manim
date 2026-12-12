@@ -51,7 +51,7 @@ class CtorAngleDemo(ThreeDScene):
         super().__init__(camera_class=partial(ThreeDCamera, phi=70 * DEGREES, theta=-60 * DEGREES), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         axes = ThreeDAxes()   #기본 3D 축
@@ -72,7 +72,7 @@ class CtorLightDemo(ThreeDScene):
             ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         axes = ThreeDAxes()   #기본 3D 축
@@ -89,7 +89,7 @@ class CtorLightDemo(ThreeDScene):
 
 class CtorShadingDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         axes = ThreeDAxes()   #기본 3D 축
@@ -120,7 +120,7 @@ class CtorShadingDemo(ThreeDScene):
 > - 프레임 추출로 검증한 결론: `ThreeDCamera` 자체의 `phi`/`theta`/`gamma`/`zoom` 생성자 매개변수는 RTM과 ManimCE 모두에서 **효과가 있어요**(세그먼트 1). 실제로 "저장만 되고 사용되지 않는" 것은 `ThreeDScene` 쪽의 `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation`이에요.
 > - 그렇더라도 실사용에서는 `construct`에서 `self.set_camera_orientation(...)`을 명시적으로 호출하는 게 여전히 가장 좋아요 — 생성자 체인에 의존하지 않고, 가장 직접적이며 바꾸기도 쉬워요.
 > - `shading_factor`/`default_distance`는 0.21에서 죽은 매개변수이므로 조정할 필요가 없어요.
-> - `MLWindow(960, 540)`이 강제로 1920×1080으로 보정되는 것은 정상적인 힌트예요.
+> - `MLWindow(1920, 1080)`이 강제로 1920×1080으로 보정되는 것은 정상적인 힌트예요.
 
 ### ThreeDCamera 뷰 매개변수 (get_* / set_* / get_value_trackers)
 
@@ -158,7 +158,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ViewZoomDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
@@ -185,7 +185,7 @@ class ViewZoomDemo(ThreeDScene):
 
 class ViewTrackerDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
@@ -205,7 +205,7 @@ class ViewTrackerDemo(ThreeDScene):
 
 class ViewAngleDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
@@ -268,7 +268,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #move_camera가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
@@ -330,7 +330,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ProjectDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
@@ -353,7 +353,7 @@ class ProjectDemo(ThreeDScene):
 
 class ExponentialDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
         cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera

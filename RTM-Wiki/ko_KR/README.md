@@ -2,7 +2,7 @@
 
 > **이 번역은 한 리비전 뒤처져 있습니다.** 출력 형식(기본 1920×1080@60, 320–7680 px / 1–240 fps 설정 가능) 같은 최신 내용은 영어판 [en_US](../en_US/README.md)과 소스 트리가 기준입니다.
 
-Real-Time-Manim (RTM)의 한국어 매뉴얼 스냅샷: **123페이지**, 9개 챕터, **351**개의 예제 클립.
+Real-Time-Manim (RTM)의 한국어 매뉴얼 스냅샷: **123페이지**, 9개 챕터, **354**개의 예제 클립.
 
 모든 API는 각각의 섹션을 가지며, 각 섹션에는 예제 비디오가 있습니다. 매개변수 표에는 "전달할 수 있는 값 / 전달하지 말아야 할 값 / 효과가 없는 이유"가 명시되어 있습니다.
 
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
 ```
 
-- 출력은 **1920×1080@60**으로 고정되어 있습니다 (`MLWindow(960, 540)`을 작성하는 스크립트는 수정되고 알림이 인쇄됩니다. 이는 예상된 동작입니다);
+- 출력은 **1920×1080@60**으로 고정되어 있습니다 (`MLWindow(1920, 1080)`을 작성하는 스크립트는 수정되고 알림이 인쇄됩니다. 이는 예상된 동작입니다);
 - 스크립트를 실행하려면 `PYTHONPATH`가 real-time-manim 저장소 루트를 가리켜야 합니다 (또는 해당 저장소 내부에서 실행해야 합니다);
 - 모든 페이지의 `<video>`는 `../en_US/<chapter>/assets/RTM output` 아래에 있으며, 이름은 `<page>-<sample>.mp4`입니다.
 

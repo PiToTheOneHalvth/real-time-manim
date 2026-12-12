@@ -60,7 +60,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LogBaseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la ventana manim llamada "self" a la ventana RTM llamada "win"
         title = Text("10-LogBase", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribe el título
@@ -106,7 +106,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LinearBaseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la ventana manim llamada "self" a la ventana RTM llamada "win"
         title = Text("10-LinearBase", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribe el título

@@ -29,7 +29,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetItemDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01b-Graph-getitem", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrit le titre
@@ -95,7 +95,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphAddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # les méthodes dynamiques du graphe rejouent les animations en interne : reliez "self.play" à win.play au préalable
         title = Text("01b-Graph-add", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
@@ -159,7 +159,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # les méthodes dynamiques du graphe rejouent les animations en interne : reliez "self.play" à win.play au préalable
         title = Text("01b-Graph-remove", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
@@ -217,7 +217,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphChangeLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # les méthodes dynamiques du graphe rejouent les animations en interne : reliez "self.play" à win.play au préalable
         title = Text("01b-Graph-change_layout", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page

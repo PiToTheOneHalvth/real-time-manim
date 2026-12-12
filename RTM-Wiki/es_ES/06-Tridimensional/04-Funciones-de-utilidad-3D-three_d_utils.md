@@ -36,7 +36,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama internamente a self.play, así que hay que conectarlo primero a la ventana
         title = Text("04-corners", font_size=34, color=YELLOW).to_edge(UP)   # título del ejemplo
@@ -104,7 +104,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama internamente a self.play, así que hay que conectarlo primero a la ventana
         title = Text("04-face_normals", font_size=34, color=YELLOW).to_edge(UP)   # título del ejemplo

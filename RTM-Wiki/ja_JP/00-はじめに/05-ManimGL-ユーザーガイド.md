@@ -31,7 +31,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成（サイズは 1920×1080 に強制補正される）
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成（サイズは 1920×1080 に強制補正される）
         win.scene = self   # シーンをウィンドウにバインド（必須）
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # 円を1秒でフェードイン

@@ -43,7 +43,7 @@ def say(cap, text):   # tauscht den Text der oberen Bildunterschrift sofort aus,
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -164,7 +164,7 @@ def say(cap, text):   # tauscht den Text der oberen Bildunterschrift sofort aus,
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # move_camera ruft intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -247,7 +247,7 @@ def say(cap, text):   # tauscht den Text der oberen Bildunterschrift sofort aus,
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # move_camera ruft intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # move_camera ruft intern self.play auf, daher zuerst an das Fenster anbinden
         axes = self.get_axes()   # aus three_d_axes_config aufgebaut; die Achsen sind am Radius der Kugel abgeschnitten

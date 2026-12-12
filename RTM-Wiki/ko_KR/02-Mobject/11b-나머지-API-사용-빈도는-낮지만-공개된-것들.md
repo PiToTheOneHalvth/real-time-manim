@@ -58,7 +58,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SortShuffleInvertDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   # 다섯 가지 색상
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # 서로 다른 다섯 개의 흩어진 위치
@@ -114,7 +114,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyFamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         v = VGroup(*[Square(color=BLUE, side_length=0.9) for _ in range(3)])   # 세 개의 사각형
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
@@ -165,7 +165,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         line = Line(LEFT * 3.5, RIGHT * 0.5, color=YELLOW).shift(UP * 1.5)   # 선분
         self.add(line)   # 씬에 추가

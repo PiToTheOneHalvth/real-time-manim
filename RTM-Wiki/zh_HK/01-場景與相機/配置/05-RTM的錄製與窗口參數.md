@@ -67,7 +67,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   #傳法標籤：類 / 實例 / 無參可調用
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   #上屏顯示當前的傳法
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   #藍色方塊
@@ -117,7 +117,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   #上屏顯示輸出路徑
@@ -159,7 +159,7 @@ class FpsDemo(Scene):
     FPS = 30   #請求的幀率：改成 60 就不觸發強制糾正
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   #上屏顯示請求的幀率
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   #藍色方塊
@@ -252,7 +252,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   #實時錄製：窗口可見
@@ -290,13 +290,13 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `h` | `int` | `1080` | 窗口/幀緩衝高度，同上 |
 | `hidden` | `bool \| None` | `None` → 跟隨類屬性 `_hidden_default` | **能填** `True`（構建為隱藏窗口）/ `False` / `None`（跟隨默認）。一般不直接傳：`fast_record_scene(hidden=...)` 已經替你設好 |
 
-**強制規格**：畫幅只支持 `1920×1080`（`MLWindow.SUPPORTED_WIDTH/HEIGHT`），幀率只支持 `60`（`SUPPORTED_FPS`）。傳別的值不報錯，而是強制糾正並打印提示——所以 `MLWindow(960, 540)` 打印 `[rtm] forcing 1920x1080` 是**正常現象**，不用改。
+**強制規格**：畫幅只支持 `1920×1080`（`MLWindow.SUPPORTED_WIDTH/HEIGHT`），幀率只支持 `60`（`SUPPORTED_FPS`）。傳別的值不報錯，而是強制糾正並打印提示——所以 `MLWindow(1920, 1080)` 打印 `[rtm] forcing 1920x1080` 是**正常現象**，不用改。
 
 窗口建好後 `win.scene = self` 把 manim 場景綁上去，`win.play(...)` 驅動播放，`win.close()` 收尾（**經錄製助手包裝**時順帶結束編碼：`record._AutoRecord` 會在真正的 `MLWindow.close()` 之前先跑 `_finish_fast_record()` / `stop_record()`，見本頁 `enable_fast_record` 小節）。
 
 #### 樣例：`w` / `h` / `hidden`（一組強相關參數）
 
-兩段各請求一組不同的窗口參數（960×540 隱藏 / 3840×2160 可見），輸出畫面逐幀相同——尺寸請求被強制糾正、顯隱隻影響桌面彈不彈窗。
+兩段各請求不同的窗口尺寸（960×540 隱藏 / 3840×2160 可見），輸出就是請求的尺寸——尺寸請求不再被強制糾正，顯隱只影響桌面彈不彈窗。
 
 ```python
 import sys
@@ -306,7 +306,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   #窗口參數：尺寸 + 是否隱藏
+    SIZE = "MLWindow(1920, 1080)"   #窗口參數：尺寸 + 是否隱藏
     W, H = 960, 540   #窗口尺寸：改別的值會被強制糾正成 1920x1080
 
     def construct(self):
@@ -331,7 +331,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   #hidden=False：邊渲邊彈窗
 ```
 
-這段代碼在做什麼：`MLWindowDemo` 把 `MLWindow(960, 540)` 的請求打在標籤上、`MLWindowBig` 請求 `MLWindow(3840, 2160)`，兩次錄製一次 `hidden=True`（不彈窗）一次 `hidden=False`（會彈窗）。
+這段代碼在做什麼：`MLWindowDemo` 把 `MLWindow(1920, 1080)` 的請求打在標籤上、`MLWindowBig` 請求 `MLWindow(3840, 2160)`，兩次錄製一次 `hidden=True`（不彈窗）一次 `hidden=False`（會彈窗）。
 
 控制台各打一行強制糾正提示，視頻裏兩段除了標籤文字完全一樣：請求 540p 得到的是 1080p，請求 4K 得到的還是 1080p，彈不彈窗不影響畫面。
 

@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         sq = Square(color=BLUE, side_length=2.2, fill_opacity=0.7)   #синий квадрат
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   #маленький жёлтый квадрат
@@ -81,7 +81,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   #ряд из четырёх квадратов
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
@@ -136,7 +136,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   #слева: смешивание цветов
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   #справа: затухание
@@ -179,7 +179,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         a = Square(color=RED, side_length=1.4).shift(LEFT * 3.0 + UP * 1.2)   #красный квадрат
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   #зелёный квадрат
@@ -231,7 +231,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   #красный квадрат
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   #синий квадрат
@@ -284,7 +284,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #три цветные вертикальные полосы
         bg.arrange(RIGHT, buff=0)

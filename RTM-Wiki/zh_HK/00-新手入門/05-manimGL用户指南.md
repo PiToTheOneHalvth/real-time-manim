@@ -31,7 +31,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口（尺寸會被強制成 1920×1080）
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口（尺寸會被強制成 1920×1080）
         win.scene = self   #把場景綁定給窗口（必須）
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   #淡入一個圓，時長1秒

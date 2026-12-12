@@ -56,7 +56,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   # "basis_vector_stroke_width" を VectorScene.__init__ に渡す
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         self.play = win.play   # add_plane / add_axes は内部で self.play を呼ぶので、先にウィンドウへ配線する
         cap = Text("", font_size=28, color=YELLOW)   # 上部のキャプションテキスト（後で内容を差し替える）
@@ -126,7 +126,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         self.play = win.play   # add_vector は内部で self.play を呼ぶので、先にウィンドウへ配線する
         cap = Text("", font_size=28, color=YELLOW)   # 上部のキャプションテキスト（後で内容を差し替える）
@@ -188,7 +188,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         self.play = win.play   # 以下のいくつかのメソッドが内部で self.play を呼ぶので、先にウィンドウへ配線する
         cap = Text("", font_size=28, color=YELLOW)   # 上部のキャプションテキスト（後で内容を差し替える）
@@ -258,7 +258,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         cap = Text("", font_size=28, color=YELLOW)   # 上部のキャプションテキスト（後で内容を差し替える）
         cap.to_edge(UP)   # タイトルをフレーム上部に移動
@@ -317,7 +317,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         self.play = win.play   # vector_to_coords は内部で self.play を呼ぶので、先にウィンドウへ配線する
         cap = Text("", font_size=28, color=YELLOW)   # 上部のキャプションテキスト（後で内容を差し替える）

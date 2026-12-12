@@ -30,7 +30,7 @@ Hechos incuestionables (no los contradiga):
     fast_record_scene(SceneClass, "out.mp4")   # offline, sin ventana, exacto fotograma a fotograma
     record_scene(SceneClass, "out.mp4")        # ventana visible, tiempo de reloj real
 - Toda escena debe crear un MLWindow dentro de construct():
-    win = MLWindow(960, 540)   # el tamaño se corrige a la fuerza a 1920x1080
+    win = MLWindow(1920, 1080)   # el tamaño se corrige a la fuerza a 1920x1080
     win.scene = self           # enlace OBLIGATORIO
     win.play(...)              # la reproducción pasa por la ventana, no por self.play
     win.close()                # OBLIGATORIO, o no se vuelca nada
@@ -77,7 +77,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM (el tamaño se corrige a la fuerza a 1920x1080)
+        win = MLWindow(1920, 1080)   # crea una ventana RTM (el tamaño se corrige a la fuerza a 1920x1080)
         win.scene = self   # vincula la escena a la ventana (obligatorio)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # dibuja el cuadrado durante 1 segundo

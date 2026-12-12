@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScaleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # blaues Quadrat
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # Markierung für den Skalierungs-Angelpunkt
@@ -85,7 +85,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # ein Rechteck: gut sichtbar, wenn es sich dreht
         self.add(rect)   # zur Szene hinzufügen
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FlipDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # eine Linie rechts hoch und links tief: eine Spiegelung ist gut sichtbar
         self.add(s)   # zur Szene hinzufügen
@@ -179,7 +179,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StretchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # violettes Quadrat
         self.add(sq)   # zur Szene hinzufügen

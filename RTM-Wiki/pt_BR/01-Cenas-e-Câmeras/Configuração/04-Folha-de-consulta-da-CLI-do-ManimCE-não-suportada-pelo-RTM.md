@@ -91,7 +91,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QualityTiersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela do RTM
+        win = MLWindow(1920, 1080)   # cria uma janela do RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         rows = VGroup(
             Text("-ql    854x480 @ 15", font_size=32, color=GREY_B),
@@ -131,7 +131,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CliEquivDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela do RTM
+        win = MLWindow(1920, 1080)   # cria uma janela do RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         cli = Text("manim -qh -o my_video --fps 60 scene.py Hello",
                    font_size=30, color=ORANGE).shift(UP * 1.2)   # a linha de comando do ManimCE

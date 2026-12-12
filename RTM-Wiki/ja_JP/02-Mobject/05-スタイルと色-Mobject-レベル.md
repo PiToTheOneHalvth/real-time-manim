@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         sq = Square(color=BLUE, side_length=2.2, fill_opacity=0.7)   # 青い四角
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   # 小さな黄色い四角
@@ -81,7 +81,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   # 4つの四角の列
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
@@ -136,7 +136,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   # 左: 色をブレンド
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   # 右: フェード
@@ -179,7 +179,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         a = Square(color=RED, side_length=1.4).shift(LEFT * 3.0 + UP * 1.2)   # 赤い四角
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   # 緑の四角
@@ -231,7 +231,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   # 赤い四角
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   # 青い四角
@@ -284,7 +284,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   # 3本の色付き縦棒
         bg.arrange(RIGHT, buff=0)

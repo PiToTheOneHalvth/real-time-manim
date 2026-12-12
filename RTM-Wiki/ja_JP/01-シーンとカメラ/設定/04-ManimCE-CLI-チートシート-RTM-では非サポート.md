@@ -91,7 +91,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QualityTiersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim ウィンドウを "win" という RTM ウィンドウにバインド
         rows = VGroup(
             Text("-ql    854x480 @ 15", font_size=32, color=GREY_B),
@@ -131,7 +131,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CliEquivDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim ウィンドウを "win" という RTM ウィンドウにバインド
         cli = Text("manim -qh -o my_video --fps 60 scene.py Hello",
                    font_size=30, color=ORANGE).shift(UP * 1.2)   # ManimCE のコマンドライン

@@ -57,7 +57,7 @@ class FrameScaleDemo(MovingCameraScene):
     HEIGHT = 4.0   #a altura da imagem que você quer ver: mude para 2.0 e execute de novo para dar um zoom de 4×
 
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #o alvo à esquerda
@@ -77,7 +77,7 @@ class FrameScaleDemo(MovingCameraScene):
 
 class FrameCenterDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #o alvo à esquerda
@@ -133,7 +133,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AutoZoomAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         group = VGroup(
@@ -149,7 +149,7 @@ class AutoZoomAnimDemo(MovingCameraScene):
 
 class AutoZoomNoAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         group = VGroup(
@@ -165,7 +165,7 @@ class AutoZoomNoAnimDemo(MovingCameraScene):
 
 class AutoZoomOnlyDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #um quadrado bem à esquerda

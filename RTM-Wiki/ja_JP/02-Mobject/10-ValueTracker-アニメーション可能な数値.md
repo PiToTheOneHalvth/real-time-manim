@@ -47,7 +47,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # self という名前の manim シーンを win という名前の RTM ウィンドウにバインド
         tracker = ValueTracker(0.0)   # 初期値 0
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # 読み出しラベル
@@ -98,7 +98,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # self という名前の manim シーンを win という名前の RTM ウィンドウにバインド
         tracker = ValueTracker(0.0)   # 数値トラッカー
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # 読み出しラベル
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # self という名前の manim シーンを win という名前の RTM ウィンドウにバインド
         ct = ComplexValueTracker(-2 + 1j)   # 複素トラッカー: 値は内部的に [実部, 虚部, 0] として格納
         cdot = Dot(color=BLUE, radius=0.12)   # 青いドット

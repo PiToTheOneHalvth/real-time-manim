@@ -60,7 +60,7 @@ from real_time_manim.record import fast_record_scene
 
 class TableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("14-Table", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く
@@ -194,7 +194,7 @@ from real_time_manim.record import fast_record_scene
 
 class MathTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("14-MathTable", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く
@@ -273,7 +273,7 @@ from real_time_manim.record import fast_record_scene
 
 class MobjectTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("14-MobjectTable", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く
@@ -349,7 +349,7 @@ from real_time_manim.record import fast_record_scene
 
 class IntegerTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("14-IntegerTable", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く
@@ -424,7 +424,7 @@ from real_time_manim.record import fast_record_scene
 
 class DecimalTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("14-DecimalTable", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く

@@ -47,7 +47,7 @@ class ArrowVectorFieldDemo(Scene):
     TUNED = False   # False는 기본 색상과 길이 함수 사용; True는 단색 + 선형 길이로 전환
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기
@@ -135,7 +135,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기
@@ -194,7 +194,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기

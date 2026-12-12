@@ -43,7 +43,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -164,7 +164,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_camera は内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -247,7 +247,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_camera は内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_camera は内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = self.get_axes()   # three_d_axes_config から構築。軸は球の半径で切断される

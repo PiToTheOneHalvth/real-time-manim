@@ -67,7 +67,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # estilo de paso: clase / instancia / invocable sin argumentos
 
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # mostrar el estilo de paso actual en pantalla
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # cuadrado azul
@@ -117,7 +117,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # mostrar la ruta de salida en pantalla
@@ -159,7 +159,7 @@ class FpsDemo(Scene):
     FPS = 30   # frecuencia de fotogramas solicitada: cámbiela a 60 y no se activa la corrección forzada
 
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # mostrar la frecuencia de fotogramas solicitada en pantalla
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # cuadrado azul
@@ -252,7 +252,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # grabación en vivo: la ventana es visible
@@ -290,7 +290,7 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `h` | `int` | `1080` | alto de ventana/framebuffer, igual que antes |
 | `hidden` | `bool \| None` | `None` → sigue el atributo de clase `_hidden_default` | **Se puede indicar** `True` (construir como ventana oculta) / `False` / `None` (seguir el valor por defecto). Normalmente no se pasa directamente: `fast_record_scene(hidden=...)` ya lo ha establecido por usted |
 
-**Especificaciones impuestas**: el fotograma solo admite `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), y la frecuencia de fotogramas solo admite `60` (`SUPPORTED_FPS`). Pasar otros valores no lanza un error; en su lugar se corrigen forzosamente y se imprime un aviso — así que `MLWindow(960, 540)` imprimiendo `[rtm] forcing 1920x1080` es **normal** y no necesita cambios.
+**Especificaciones impuestas**: el fotograma solo admite `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), y la frecuencia de fotogramas solo admite `60` (`SUPPORTED_FPS`). Pasar otros valores no lanza un error; en su lugar se corrigen forzosamente y se imprime un aviso — así que `MLWindow(1920, 1080)` imprimiendo `[rtm] forcing 1920x1080` es **normal** y no necesita cambios.
 
 Después de crear la ventana, `win.scene = self` vincula la escena de manim a ella, `win.play(...)` impulsa la reproducción y `win.close()` finaliza (cuando está **envuelto por el helper de grabación**, también termina la codificación por el camino: `record._AutoRecord` ejecuta `_finish_fast_record()` / `stop_record()` antes del `MLWindow.close()` real; véase la sección `enable_fast_record` de esta página).
 
@@ -306,7 +306,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # parámetros de ventana: tamaño + si está oculta
+    SIZE = "MLWindow(1920, 1080)"   # parámetros de ventana: tamaño + si está oculta
     W, H = 960, 540   # tamaño de ventana: cualquier otro valor se corrige forzosamente a 1920x1080
 
     def construct(self):
@@ -331,7 +331,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # hidden=False: mostrar una ventana mientras se renderiza
 ```
 
-Qué hace este código: `MLWindowDemo` imprime la solicitud `MLWindow(960, 540)` en la etiqueta, y `MLWindowBig` solicita `MLWindow(3840, 2160)`; las dos grabaciones usan `hidden=True` (sin ventana) una vez y `hidden=False` (con ventana) otra.
+Qué hace este código: `MLWindowDemo` imprime la solicitud `MLWindow(1920, 1080)` en la etiqueta, y `MLWindowBig` solicita `MLWindow(3840, 2160)`; las dos grabaciones usan `hidden=True` (sin ventana) una vez y `hidden=False` (con ventana) otra.
 
 La consola imprime un aviso de corrección forzada en cada caso; en el video los dos clips son completamente iguales salvo por el texto de la etiqueta: una solicitud de 540p obtiene 1080p, una solicitud de 4K sigue obteniendo 1080p, y que aparezca o no una ventana no afecta a la imagen.
 

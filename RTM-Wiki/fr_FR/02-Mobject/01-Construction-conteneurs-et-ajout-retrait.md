@@ -33,7 +33,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         front = Square(color=RED, side_length=2.4, fill_opacity=0.8, name="hero", z_index=2)   # nom "hero", couche 2
         back = Square(color=BLUE, side_length=2.4, fill_opacity=0.8)   # tout le reste par défaut : nom repris de la classe, z_index=0
@@ -82,7 +82,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.2)   # carré
         label = Text("G", font_size=48, color=YELLOW)   # texte : une classe différente de celle du carré
@@ -142,7 +142,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         box = Square(color=RED, side_length=2.6, fill_opacity=0.8)   # carré rouge (avec remplissage)
         disc = Circle(color=BLUE, radius=1.25, fill_opacity=0.8)   # disque bleu (avec remplissage)
@@ -202,7 +202,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   # cinq couleurs
         g = VGroup(*[Square(color=c, side_length=0.9) for c in colors])   # placer cinq carrés dans un "VGroup"

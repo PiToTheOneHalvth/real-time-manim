@@ -28,7 +28,7 @@ from real_time_manim import always_redraw
 
 class AlwaysRedrawDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         alpha = ValueTracker(0.0)   #value tracker
         track = Line(LEFT * 3.0, RIGHT * 3.0, color=GREY)   #un trozo de pista
@@ -77,7 +77,7 @@ from real_time_manim import always, f_always
 
 class AlwaysFnDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         sq = Square(color=BLUE, side_length=1.2).shift(LEFT * 3.0)   #cuadrado azul
         self.add(sq)   #añadir a la escena
@@ -134,7 +134,7 @@ from real_time_manim import always_shift, always_rotate, assert_is_mobject_metho
 
 class AlwaysShiftRotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         tri = Triangle(color=GREEN).set_fill(GREEN, opacity=1).scale(0.8).shift(DOWN * 1.5 + LEFT * 3.0)   #triángulo verde
         self.add(tri)   #añadir a la escena
@@ -186,7 +186,7 @@ from real_time_manim import turn_animation_into_updater, cycle_animation
 
 class AnimUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         sq = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + UP * 1.5)   #izquierda: termina tras una vuelta completa
         self.add(sq)   #añadir a la escena

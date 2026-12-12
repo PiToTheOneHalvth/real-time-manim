@@ -39,7 +39,7 @@ from real_time_manim.record import fast_record_scene
 
 class VGroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("06-VGroup", font_size=30, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.4)   # शीर्षक लिखें
@@ -122,7 +122,7 @@ from real_time_manim.record import fast_record_scene
 
 class VDictDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("06-VDict", font_size=30, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.4)   # शीर्षक लिखें
@@ -215,7 +215,7 @@ from real_time_manim.record import fast_record_scene
 
 class DashedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("06-DashedVMobject", font_size=30, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.4)   # शीर्षक लिखें
@@ -302,7 +302,7 @@ from real_time_manim.record import fast_record_scene
 
 class VectorizedPointDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("06-VectorizedPoint", font_size=30, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.4)   # शीर्षक लिखें
@@ -386,7 +386,7 @@ from real_time_manim.record import fast_record_scene
 
 class CurvesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("06-CurvesAsSubmobjects", font_size=30, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.4)   # शीर्षक लिखें

@@ -43,7 +43,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -100,7 +100,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -142,7 +142,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -213,7 +213,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -250,7 +250,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें

@@ -57,7 +57,7 @@ class FrameScaleDemo(MovingCameraScene):
     HEIGHT = 4.0   #보고 싶은 화면 높이: 2.0으로 바꾸고 다시 실행하면 4× 확대
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창 생성
+        win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #왼쪽 대상
@@ -77,7 +77,7 @@ class FrameScaleDemo(MovingCameraScene):
 
 class FrameCenterDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창 생성
+        win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #왼쪽 대상
@@ -133,7 +133,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AutoZoomAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창 생성
+        win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
         group = VGroup(
@@ -149,7 +149,7 @@ class AutoZoomAnimDemo(MovingCameraScene):
 
 class AutoZoomNoAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창 생성
+        win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
         group = VGroup(
@@ -165,7 +165,7 @@ class AutoZoomNoAnimDemo(MovingCameraScene):
 
 class AutoZoomOnlyDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창 생성
+        win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
         sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #왼쪽 멀리 있는 사각형

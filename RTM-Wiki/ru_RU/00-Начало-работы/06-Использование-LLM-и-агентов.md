@@ -28,7 +28,7 @@ real-time-manim — молодой проект: универсальные LLM 
     fast_record_scene(SceneClass, "out.mp4")   # оффлайн, без окна, с точностью до кадра
     record_scene(SceneClass, "out.mp4")        # видимое окно, по фактическому времени
 - Каждая сцена должна создавать MLWindow внутри construct():
-    win = MLWindow(960, 540)   # размер принудительно корректируется до 1920x1080
+    win = MLWindow(1920, 1080)   # размер принудительно корректируется до 1920x1080
     win.scene = self           # ОБЯЗАТЕЛЬНАЯ привязка
     win.play(...)              # воспроизведение идёт через окно, а не self.play
     win.close()                # ОБЯЗАТЕЛЬНО, иначе ничего не сбрасывается
@@ -75,7 +75,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM (размер принудительно корректируется до 1920x1080)
+        win = MLWindow(1920, 1080)   # создаём окно RTM (размер принудительно корректируется до 1920x1080)
         win.scene = self   # привязываем сцену к окну (обязательно)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # рисуем квадрат за 1 секунду

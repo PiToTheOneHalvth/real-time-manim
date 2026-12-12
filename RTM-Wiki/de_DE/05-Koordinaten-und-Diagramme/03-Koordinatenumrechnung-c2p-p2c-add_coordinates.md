@@ -72,7 +72,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class C2PDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben

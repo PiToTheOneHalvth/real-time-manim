@@ -43,7 +43,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -164,7 +164,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -247,7 +247,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = self.get_axes()   # construídos a partir de three_d_axes_config; os eixos são cortados no raio da esfera

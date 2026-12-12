@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #紅色方塊
         self.add(s)   #進場景
@@ -102,7 +102,7 @@ class PulseSquare(Square):   #自定義子類：給普通方法配專用動畫
 
 class OverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #左邊：直接調用
         ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #右邊：animate 調用
@@ -156,7 +156,7 @@ class FlashSquare(Square):   #只是掛註冊表的載體類
 
 class AddOverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   #註冊：FadeIn 換成 FadeOut
         print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   #查表：拿到註冊的函數

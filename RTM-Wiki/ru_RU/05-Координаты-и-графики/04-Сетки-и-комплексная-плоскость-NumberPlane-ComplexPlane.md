@@ -40,7 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberPlaneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -92,7 +92,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexPlaneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок

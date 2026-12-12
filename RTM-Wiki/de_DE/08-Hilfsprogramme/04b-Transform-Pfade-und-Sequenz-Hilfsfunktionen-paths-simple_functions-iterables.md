@@ -29,7 +29,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster "self" an das RTM-Fenster "win"
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
         win.play(Write(title), run_time=0.5)   #Titel ausschreiben
@@ -120,7 +120,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster "self" an das RTM-Fenster "win"
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
         win.play(Write(title), run_time=0.5)   #Titel ausschreiben

@@ -41,7 +41,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成する
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成する
         win.scene = self   # "self"というmanimウィンドウをRTMウィンドウ"win"にバインドする
         title = Text("03-Broadcast", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書く
@@ -79,7 +79,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成する
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成する
         win.scene = self   # "self"というmanimウィンドウをRTMウィンドウ"win"にバインドする
         title = Text("03-BroadcastTuned", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書く

@@ -38,7 +38,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         edge_x = 14.222222 / 2   # x da borda direita da imagem: = "frame_width" / 2 = "frame_x_radius"
         edge_y = 8.0 / 2   # y da borda superior da imagem: = "frame_height" / 2 = "frame_y_radius"
@@ -93,7 +93,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   # a câmera é construída aqui, a CE lê o quadro alterado
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   # rotula os raios reescritos na tela
@@ -147,7 +147,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         edge_x = 14.222222 / 2   # x da borda direita da imagem: a coordenada x de "right_side"
         edge_y = 8.0 / 2   # y da borda superior da imagem: a coordenada y de "top"

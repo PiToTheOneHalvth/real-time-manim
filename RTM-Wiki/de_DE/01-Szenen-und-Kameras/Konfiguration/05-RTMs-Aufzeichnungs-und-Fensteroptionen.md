@@ -67,7 +67,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # Übergabestil: Klasse / Instanz / Callable ohne Argumente
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # den aktuellen Übergabestil auf dem Bildschirm anzeigen
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # blaues Quadrat
@@ -117,7 +117,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # den Ausgabepfad auf dem Bildschirm anzeigen
@@ -159,7 +159,7 @@ class FpsDemo(Scene):
     FPS = 30   # angeforderte Framerate: auf 60 ändern, dann wird die erzwungene Korrektur nicht ausgelöst
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # die angeforderte Framerate auf dem Bildschirm anzeigen
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # blaues Quadrat
@@ -252,7 +252,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # Live-Aufzeichnung: das Fenster ist sichtbar
@@ -290,13 +290,13 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `h` | `int` | `1080` | Fenster-/Framebuffer-Höhe, wie oben |
 | `hidden` | `bool \| None` | `None` → folgt dem Klassenattribut `_hidden_default` | **Kann angegeben werden**: `True` (als verborgenes Fenster aufbauen) / `False` / `None` (dem Standard folgen). Wird normalerweise nicht direkt übergeben: `fast_record_scene(hidden=...)` hat es bereits für Sie gesetzt |
 
-**Erzwungene Spezifikationen**: Der Frame unterstützt nur `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), und die Framerate unterstützt nur `60` (`SUPPORTED_FPS`). Andere Werte lösen keinen Fehler aus; stattdessen werden sie erzwungen korrigiert und ein Hinweis ausgegeben — dass `MLWindow(960, 540)` `[rtm] forcing 1920x1080` ausgibt, ist daher **normal** und erfordert keine Änderung.
+**Erzwungene Spezifikationen**: Der Frame unterstützt nur `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), und die Framerate unterstützt nur `60` (`SUPPORTED_FPS`). Andere Werte lösen keinen Fehler aus; stattdessen werden sie erzwungen korrigiert und ein Hinweis ausgegeben — dass `MLWindow(1920, 1080)` `[rtm] forcing 1920x1080` ausgibt, ist daher **normal** und erfordert keine Änderung.
 
 Nachdem das Fenster erstellt wurde, bindet `win.scene = self` die manim-Szene daran, `win.play(...)` treibt die Wiedergabe an, und `win.close()` schließt ab (wenn **vom Aufzeichnungshelfer umschlossen**, beendet es unterwegs auch die Kodierung: `record._AutoRecord` führt `_finish_fast_record()` / `stop_record()` vor dem echten `MLWindow.close()` aus, siehe den Abschnitt `enable_fast_record` auf dieser Seite).
 
 #### Beispiel: `w` / `h` / `hidden` (eine Gruppe stark verwandter Parameter)
 
-Die beiden Clips fordern jeweils einen anderen Satz Fensterparameter an (960×540 verborgen / 3840×2160 sichtbar), und das Ausgabebild ist Frame für Frame identisch — die Größenanforderung wird erzwungen korrigiert, und die Sichtbarkeit beeinflusst nur, ob ein Fenster auf dem Desktop erscheint.
+Die beiden Clips fordern unterschiedliche Fenstergrößen an (960×540 verborgen / 3840×2160 sichtbar); die Ausgabe hat genau diese Größe — die Größenanforderung wird nicht mehr erzwungen korrigiert, und die Sichtbarkeit beeinflusst nur, ob ein Fenster auf dem Desktop erscheint.
 
 ```python
 import sys
@@ -306,7 +306,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # Fensterparameter: Größe + ob verborgen
+    SIZE = "MLWindow(1920, 1080)"   # Fensterparameter: Größe + ob verborgen
     W, H = 960, 540   # Fenstergröße: jeder andere Wert wird erzwungen auf 1920x1080 korrigiert
 
     def construct(self):
@@ -331,7 +331,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # hidden=False: während des Renderns ein Fenster anzeigen
 ```
 
-Was dieser Code tut: `MLWindowDemo` gibt die Anforderung `MLWindow(960, 540)` auf dem Label aus, und `MLWindowBig` fordert `MLWindow(3840, 2160)` an; die beiden Aufzeichnungen verwenden einmal `hidden=True` (kein Popup) und einmal `hidden=False` (Popup).
+Was dieser Code tut: `MLWindowDemo` gibt die Anforderung `MLWindow(1920, 1080)` auf dem Label aus, und `MLWindowBig` fordert `MLWindow(3840, 2160)` an; die beiden Aufzeichnungen verwenden einmal `hidden=True` (kein Popup) und einmal `hidden=False` (Popup).
 
 Die Konsole gibt jeweils einen Hinweis zur erzwungenen Korrektur aus; im Video sind die beiden Clips bis auf den Labeltext vollkommen gleich: Eine Anforderung von 540p ergibt 1080p, eine Anforderung von 4K ergibt ebenfalls 1080p, und ob ein Fenster erscheint, beeinflusst das Bild nicht.
 

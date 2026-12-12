@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # "camera_class" an Scene.__init__ weitergeben
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # blaues Quadrat links im Frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # rotes Quadrat rechts im Frame
@@ -66,7 +66,7 @@ Während der Wiedergabe blendet er das linke Quadrat ein und prüft dann, ob `se
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> Hinweis: `MLWindow(960, 540)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Zeile aus; das ist kein Fehler, also die Größe nicht ändern.
+> Hinweis: `MLWindow(1920, 1080)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Zeile aus; das ist kein Fehler, also die Größe nicht ändern.
 >
 > Die beiden Beschriftungen liegen **innerhalb** des Quadrats (Weltkoordinaten), skalieren beim Hineinzoomen der Kamera also mit — was genau der Beweis dafür ist, dass „die Kamera sich wirklich bewegt“.
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # "random_seed" an Scene.__init__ weitergeben
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # den aktuellen Seed oben am Bildschirm anzeigen
         order = [0, 1, 2, 3, 4]   # eine Indexliste 0~4 vorbereiten
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # Breite des Sicht-Frames: auf 2.0 für einen näheren Schritt, auf 14.0 für die Vollansicht setzen
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # das linke Ziel
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # das rechte Ziel

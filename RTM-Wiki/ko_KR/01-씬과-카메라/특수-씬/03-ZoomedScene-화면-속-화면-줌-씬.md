@@ -54,7 +54,7 @@ class ZoomBase(ZoomedScene):
         super().__init__(**self.KW, **kwargs)   # "KW"의 키를 ZoomedScene.__init__에 전달해요
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         target = make_target()   # 확대할 작은 대상이에요
         self.add(target)   # 씬에 추가해요(여기서는 너무 작아서 읽을 수 없어요)
@@ -133,7 +133,7 @@ class ZoomActivateBase(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # 두 클래스가 같은 zoom_factor를 공유하고 animate만 비교해요
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   # animate=True이면 activate_zooming이 내부적으로 self.play를 호출하므로 먼저 창에 연결해요
         target = make_target()   # 확대할 작은 대상이에요
@@ -204,7 +204,7 @@ class ManualZoomDemo(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # 기본 0.15 단계
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   # 아래에서 직접 시퀀싱하는 모든 애니메이션은 win.play를 통해 실행돼요
         target = make_target()   # 확대할 작은 대상이에요

@@ -5,7 +5,7 @@
 ## Самая быстрая миграция (три шага)
 
 1. Измените импорт с `from manim import ...` на `from real_time_manim import ...` (RTM поставляется с полным ManimCE 0.21.0 — фигуры, цвета и анимации используются **точно так же**);
-2. Добавьте две строки в начало каждого `construct`: `win = MLWindow(960, 540)` и `win.scene = self`, а также `win.close()` в конце;
+2. Добавьте две строки в начало каждого `construct`: `win = MLWindow(1920, 1080)` и `win.scene = self`, а также `win.close()` в конце;
 3. Замените рендеринг из командной строки на `fast_record_scene(SceneName, out_path="xxx.mp4")`.
 
 ## Таблица соответствия функций
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаёт окно RTM (размер принудительно исправляется до 1920×1080)
+        win = MLWindow(1920, 1080)   # создаёт окно RTM (размер принудительно исправляется до 1920×1080)
         win.scene = self   # привязывает сцену к окну (обязательно)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # рисует квадрат за 1 секунду

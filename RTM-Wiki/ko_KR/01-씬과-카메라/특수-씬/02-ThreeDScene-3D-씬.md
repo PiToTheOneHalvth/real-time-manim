@@ -43,7 +43,7 @@ def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 �
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
         self.play = win.play   # 씬 메서드들은 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = ThreeDAxes()   # 기본 3D 축
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
         self.play = win.play   # 씬 메서드들은 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = ThreeDAxes()   # 기본 3D 축
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
         self.play = win.play   # 씬 메서드들은 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = ThreeDAxes()   # 기본 3D 축
@@ -164,7 +164,7 @@ def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 �
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
         self.play = win.play   # move_camera는 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = ThreeDAxes()   # 기본 3D 축
@@ -247,7 +247,7 @@ def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 �
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
         self.play = win.play   # 씬 메서드들은 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = ThreeDAxes()   # 기본 3D 축
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
         self.play = win.play   # move_camera는 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = ThreeDAxes()   # 기본 3D 축
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
         self.play = win.play   # move_camera는 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = self.get_axes()   # three_d_axes_config로 만들어요. 축은 구의 반지름에서 잘려요

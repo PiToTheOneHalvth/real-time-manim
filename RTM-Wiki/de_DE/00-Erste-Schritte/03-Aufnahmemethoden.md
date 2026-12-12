@@ -19,7 +19,7 @@ from real_time_manim import *
 
 class Demo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die Szene an das Fenster binden
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # einen Kreis über 1 Sekunde einblenden
@@ -53,7 +53,7 @@ from real_time_manim.record import record_scene
 
 class Demo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die Szene an das Fenster binden
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # einen Kreis über 1 Sekunde einblenden

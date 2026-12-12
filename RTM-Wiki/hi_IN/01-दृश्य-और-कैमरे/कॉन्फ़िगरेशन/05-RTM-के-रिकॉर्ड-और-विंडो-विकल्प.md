@@ -67,7 +67,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # पास करने की शैली: क्लास / इंस्टेंस / बिना-आर्ग्युमेंट कॉलेबल
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # स्क्रीन पर वर्तमान पासिंग शैली दिखाएँ
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # नीला वर्ग
@@ -117,7 +117,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # स्क्रीन पर आउटपुट पाथ दिखाएँ
@@ -159,7 +159,7 @@ class FpsDemo(Scene):
     FPS = 30   # अनुरोधित फ़्रेम दर: इसे 60 कर दें तो बाध्य सुधार ट्रिगर नहीं होगा
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # स्क्रीन पर अनुरोधित फ़्रेम दर दिखाएँ
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # नीला वर्ग
@@ -252,7 +252,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # लाइव रिकॉर्डिंग: विंडो दृश्यमान रहती है
@@ -290,7 +290,7 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `h` | `int` | `1080` | विंडो/फ़्रेमबफ़र ऊँचाई, ऊपर जैसा ही |
 | `hidden` | `bool \| None` | `None` → क्लास विशेषता `_hidden_default` का पालन करता है | **भर सकते हैं** `True` (छिपी विंडो के रूप में बनाएँ) / `False` / `None` (डिफ़ॉल्ट का पालन करें)। सामान्यतः सीधे पास नहीं किया जाता: `fast_record_scene(hidden=...)` इसे आपके लिए पहले ही सेट कर चुका होता है |
 
-**लागू विनिर्देश**: फ़्रेम केवल `1920×1080` का समर्थन करता है (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), और फ़्रेम दर केवल `60` का (`SUPPORTED_FPS`)। अन्य मान पास करने पर त्रुटि नहीं उठती; बल्कि उन्हें बाध्य-रूप से सुधारा जाता है और एक संकेत प्रिंट होता है — इसलिए `MLWindow(960, 540)` का `[rtm] forcing 1920x1080` प्रिंट करना **सामान्य** है और इसमें कोई बदलाव आवश्यक नहीं।
+**लागू विनिर्देश**: फ़्रेम केवल `1920×1080` का समर्थन करता है (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), और फ़्रेम दर केवल `60` का (`SUPPORTED_FPS`)। अन्य मान पास करने पर त्रुटि नहीं उठती; बल्कि उन्हें बाध्य-रूप से सुधारा जाता है और एक संकेत प्रिंट होता है — इसलिए `MLWindow(1920, 1080)` का `[rtm] forcing 1920x1080` प्रिंट करना **सामान्य** है और इसमें कोई बदलाव आवश्यक नहीं।
 
 विंडो बनने के बाद, `win.scene = self` manim दृश्य को उससे बाइंड करता है, `win.play(...)` प्लेबैक चलाता है, और `win.close()` समापन करता है (जब **रिकॉर्डिंग हेल्पर द्वारा लपेटा जाता है** तो यह साथ में एन्कोडिंग भी समाप्त करता है: `record._AutoRecord` वास्तविक `MLWindow.close()` से पहले `_finish_fast_record()` / `stop_record()` चलाता है, इस पेज का `enable_fast_record` अनुभाग देखें)।
 
@@ -306,7 +306,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # विंडो पैरामीटर: आकार + छिपी है या नहीं
+    SIZE = "MLWindow(1920, 1080)"   # विंडो पैरामीटर: आकार + छिपी है या नहीं
     W, H = 960, 540   # विंडो आकार: कोई भी अन्य मान 1920x1080 में बाध्य-रूप से सुधारा जाता है
 
     def construct(self):
@@ -331,7 +331,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # hidden=False: रेंडर करते समय विंडो खोलें
 ```
 
-यह कोड क्या करता है: `MLWindowDemo` लेबल पर `MLWindow(960, 540)` का अनुरोध प्रिंट करता है, और `MLWindowBig` `MLWindow(3840, 2160)` का अनुरोध करता है; दोनों रिकॉर्डिंग एक बार `hidden=True` (कोई पॉपअप नहीं) और एक बार `hidden=False` (पॉपअप) से करते हैं।
+यह कोड क्या करता है: `MLWindowDemo` लेबल पर `MLWindow(1920, 1080)` का अनुरोध प्रिंट करता है, और `MLWindowBig` `MLWindow(3840, 2160)` का अनुरोध करता है; दोनों रिकॉर्डिंग एक बार `hidden=True` (कोई पॉपअप नहीं) और एक बार `hidden=False` (पॉपअप) से करते हैं।
 
 कंसोल प्रत्येक बार एक बाध्य-सुधार संकेत प्रिंट करता है; वीडियो में दोनों क्लिप लेबल टेक्स्ट के अलावा पूरी तरह समान हैं: 540p का अनुरोध 1080p पाता है, 4K का अनुरोध भी 1080p पाता है, और विंडो खुलती है या नहीं इससे चित्र प्रभावित नहीं होता।
 

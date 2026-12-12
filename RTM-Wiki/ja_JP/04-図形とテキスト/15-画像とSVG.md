@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class ImageDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("15-ImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む
@@ -129,7 +129,7 @@ from real_time_manim.record import fast_record_scene
 
 class ImageFromCameraDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("15-ImageMobjectFromCamera", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む
@@ -198,7 +198,7 @@ from real_time_manim.record import fast_record_scene
 
 class AbstractImageDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("15-AbstractImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む
@@ -284,7 +284,7 @@ from real_time_manim.record import fast_record_scene
 
 class SVGDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("15-SVGMobject", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む
@@ -381,7 +381,7 @@ from real_time_manim.record import fast_record_scene
 
 class SVGPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("15-VMobjectFromSVGPath", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む

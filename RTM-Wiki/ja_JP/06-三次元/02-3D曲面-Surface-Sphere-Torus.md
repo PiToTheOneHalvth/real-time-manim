@@ -41,7 +41,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # move_cameraは内部でself.playを呼び出すため、最初にウィンドウに接続します
         title = Text("02-surface", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル
@@ -109,7 +109,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # move_cameraは内部でself.playを呼び出すため、最初にウィンドウに接続します
         title = Text("02-sphere", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル
@@ -163,7 +163,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # move_cameraは内部でself.playを呼び出すため、最初にウィンドウに接続します
         title = Text("02-torus", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル
@@ -205,7 +205,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeshDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを開く
+        win = MLWindow(1920, 1080)   # RTMウィンドウを開く
         win.scene = self
         self.set_camera_orientation(phi=58 * DEGREES, theta=0)
 

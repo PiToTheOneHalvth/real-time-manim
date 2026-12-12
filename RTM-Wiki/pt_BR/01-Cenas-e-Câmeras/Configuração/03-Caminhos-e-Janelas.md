@@ -84,7 +84,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # linha de título
         rows = VGroup(

@@ -25,7 +25,7 @@ real-time-manimは若いプロジェクトです。汎用LLM（ChatGPT、Claude�
     fast_record_scene(SceneClass, "out.mp4")   # オフライン、ウィンドウなし、フレーム単位で正確
     record_scene(SceneClass, "out.mp4")        # 可視ウィンドウ、実時間
 - すべてのシーンは construct() 内で MLWindow を作成する必要があります：
-    win = MLWindow(960, 540)   # サイズは1920x1080に強制補正されます
+    win = MLWindow(1920, 1080)   # サイズは1920x1080に強制補正されます
     win.scene = self           # 必須のバインディング
     win.play(...)              # 再生はウィンドウ経由で行います。self.play ではありません
     win.close()                # 必須。これがないと何もフラッシュされません
@@ -67,7 +67,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成（サイズは1920x1080に強制補正）
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成（サイズは1920x1080に強制補正）
         win.scene = self   # シーンをウィンドウにバインド（必須）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 1秒かけて正方形を描画

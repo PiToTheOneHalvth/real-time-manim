@@ -37,7 +37,7 @@ from real_time_manim.record import fast_record_scene
 
 class HighlightDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("14b-add_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く
@@ -103,7 +103,7 @@ from real_time_manim.record import fast_record_scene
 
 class GetCellDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く
@@ -170,7 +170,7 @@ from real_time_manim.record import fast_record_scene
 
 class GetCellDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く
@@ -240,7 +240,7 @@ from real_time_manim.record import fast_record_scene
 
 class CreateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("14b-Table.create", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書く

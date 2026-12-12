@@ -19,7 +19,7 @@ from real_time_manim import *
 
 class Demo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène à la fenêtre
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1 seconde
@@ -53,7 +53,7 @@ from real_time_manim.record import record_scene
 
 class Demo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène à la fenêtre
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1 seconde

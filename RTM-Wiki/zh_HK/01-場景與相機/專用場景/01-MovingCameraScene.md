@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   #把 “camera_class” 傳給 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #創建一個藍色方塊，放在畫面左側
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #創建一個紅色方塊，放在畫面右側
@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../zh_CN/01-场景与相机/专用场景/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 提醒：`MLWindow(960, 540)` 會被強制糾正成 1920×1080 並打印一行提示，不是報錯，不用改尺寸。
+> 提醒：`MLWindow(1920, 1080)` 會被強制糾正成 1920×1080 並打印一行提示，不是報錯，不用改尺寸。
 >
 > 兩行標籤放在方塊**裏面**（世界座標），鏡頭推近時它們會跟着一起放大，這正是“鏡頭確實在動”的證據。
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   #把 “random_seed” 透傳給 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   #在屏幕頂端顯示當前種子
         order = [0, 1, 2, 3, 4]   #準備一個 0~4 的下標列表
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   #取景框寬度：改成 2.0 看更近的一檔，改成 14.0 就是全景
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   #左邊的目標
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   #右邊的目標

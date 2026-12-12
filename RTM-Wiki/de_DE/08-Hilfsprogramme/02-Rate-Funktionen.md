@@ -28,7 +28,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateMotionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erzeugt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erzeugt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster "self" an das RTM-Fenster "win"
         title = Text("02-rate_func on a shift", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
         win.play(Write(title), run_time=0.5)   #schreibt den Titel aus
@@ -113,7 +113,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveCommonDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erzeugt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erzeugt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster "self" an das RTM-Fenster "win"
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
         win.play(Write(title), run_time=0.5)   #schreibt den Titel aus
@@ -200,7 +200,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveFactoryDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erzeugt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erzeugt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster "self" an das RTM-Fenster "win"
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
         win.play(Write(title), run_time=0.5)   #schreibt den Titel aus

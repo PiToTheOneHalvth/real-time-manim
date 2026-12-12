@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # "camera_class" を Scene.__init__ に渡す
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインドする
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # フレーム左側の青い四角形
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # フレーム右側の赤い四角形
@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 注意: `MLWindow(960, 540)` は強制的に1920×1080に補正され、1行出力される。これはエラーではないのでサイズを変更しないこと。
+> 注意: `MLWindow(1920, 1080)` は強制的に1920×1080に補正され、1行出力される。これはエラーではないのでサイズを変更しないこと。
 >
 > 2つのラベルは四角形の**内側**（ワールド座標）に置かれるため、カメラがズームインすると四角形と一緒に拡大される。これはまさに「カメラが本当に動いている」ことの証明である。
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # "random_seed" を Scene.__init__ に渡す
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインドする
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # 現在のシードを画面上部に表示
         order = [0, 1, 2, 3, 4]   # インデックスリスト 0〜4 を準備
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # ビューフレームの幅: 2.0 にするとより近いステップ、14.0 にすると全体表示
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインドする
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # 左のターゲット
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # 右のターゲット

@@ -41,7 +41,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         title = Text("02-surface", font_size=34, color=YELLOW).to_edge(UP)   # заголовок примера
@@ -109,7 +109,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         title = Text("02-sphere", font_size=34, color=YELLOW).to_edge(UP)   # заголовок примера
@@ -163,7 +163,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         title = Text("02-torus", font_size=34, color=YELLOW).to_edge(UP)   # заголовок примера
@@ -205,7 +205,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeshDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # открыть окно RTM
+        win = MLWindow(1920, 1080)   # открыть окно RTM
         win.scene = self
         self.set_camera_orientation(phi=58 * DEGREES, theta=0)
 

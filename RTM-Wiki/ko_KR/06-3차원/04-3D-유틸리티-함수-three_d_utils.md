@@ -36,7 +36,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩해요
         self.play = win.play   # move_camera는 내부적으로 self.play를 호출하므로, 먼저 창에 연결해야 해요
         title = Text("04-corners", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -104,7 +104,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩해요
         self.play = win.play   # move_camera는 내부적으로 self.play를 호출하므로, 먼저 창에 연결해야 해요
         title = Text("04-face_normals", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목

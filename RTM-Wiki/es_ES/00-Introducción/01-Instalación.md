@@ -1,6 +1,6 @@
 # Instalación
 
-Esta página le guía por la instalación de todas las dependencias de real-time-manim. real-time-manim es compatible con **Windows 10/11** y **macOS** (no hay compilación para Linux) y requiere Python 3.11 o posterior.
+Esta página le guía por la instalación de todas las dependencias de real-time-manim. real-time-manim funciona en **Windows 10/11**, **macOS** y **Linux** (X11, o un escritorio Wayland a través de XWayland). El wheel es específico de plataforma y ya incluye la librería nativa en Windows y en Linux x86-64; en macOS —y en cualquier plataforma sin wheel— se compila una vez, como se explica abajo. Se requiere Python 3.11 o posterior.
 
 Cuando haya instalado todo lo que aparece aquí, lea [Inicio rápido](02-Inicio-rápido.md) para renderizar su primera animación.
 
@@ -76,6 +76,29 @@ MACOSX_DEPLOYMENT_TARGET=12 python3 -m pip install real-time-manim
 
 Compilar la biblioteca nativa desde el código fuente se hace con `bash native/build_mac.sh` (solo es necesario para el desarrollo del repositorio).
 
+### Vulkan en Linux (X11/XCB)
+
+El renderizador de Linux abre una ventana X11 mediante XCB (un escritorio Wayland funciona a través de XWayland). Instale el cargador de Vulkan y la librería cliente de X:
+
+```bash
+# Debian / Ubuntu
+sudo apt install libvulkan1 libxcb1
+
+# Fedora
+sudo dnf install vulkan-loader libxcb
+```
+
+El wheel de Linux x86-64 ya incluye `vulkan_core.so`, así que no hay que compilar. Solo en otra arquitectura use `bash native/build_linux.sh --install`.
+
+Se necesita una sesión de escritorio. En una máquina sin pantalla (servidor, contenedor, solo SSH) use Xvfb:
+
+```bash
+Xvfb :99 -screen 0 1920x1080x24 &
+DISPLAY=:99 python scene.py
+```
+
+El driver de Vulkan lo aporta su driver gráfico (Mesa o el del fabricante). También funciona con un driver por software (Mesa `lavapipe`).
+
 ## 4. Instalar ffmpeg (necesario para grabar vídeo)
 
 Al grabar, RTM se apoya en ffmpeg para componer los fotogramas en un mp4, por lo que ffmpeg debe estar en su `PATH`:
@@ -116,7 +139,7 @@ from real_time_manim import *
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena a la ventana
         text = Text("Hello, real-time-manim!")
         win.play(FadeIn(text), run_time=1.0)   # hacer aparecer el texto gradualmente durante 1 segundo

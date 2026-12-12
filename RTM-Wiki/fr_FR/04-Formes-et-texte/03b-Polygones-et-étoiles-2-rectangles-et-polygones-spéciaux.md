@@ -40,7 +40,7 @@ from real_time_manim.record import fast_record_scene
 
 class RectangleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-Rectangle", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrire le titre
@@ -106,7 +106,7 @@ from real_time_manim.record import fast_record_scene
 
 class SquareDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-Square", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrire le titre
@@ -171,7 +171,7 @@ from real_time_manim.record import fast_record_scene
 
 class RoundedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-RoundedRectangle", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrire le titre
@@ -234,7 +234,7 @@ from real_time_manim.record import fast_record_scene
 
 class CutoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-Cutout", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrire le titre
@@ -292,7 +292,7 @@ from real_time_manim.record import fast_record_scene
 
 class ConvexHullDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-ConvexHull", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrire le titre

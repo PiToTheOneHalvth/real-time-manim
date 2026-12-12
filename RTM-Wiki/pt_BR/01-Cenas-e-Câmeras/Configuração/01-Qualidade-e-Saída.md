@@ -88,7 +88,7 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # cor do rótulo: um fundo claro precisa de uma cor escura para continuar legível
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         self.camera.background_color = self.BG   # entrega "background_color" à câmera: essa é a cor de limpeza
         label = Text("background_color = %s" % self.BG, font_size=38,

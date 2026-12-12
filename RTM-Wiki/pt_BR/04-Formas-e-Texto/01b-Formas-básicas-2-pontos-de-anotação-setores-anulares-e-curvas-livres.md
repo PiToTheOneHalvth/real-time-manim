@@ -53,7 +53,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DotsEllipseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01b-AnnotationDot / LabeledDot / Ellipse", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título da página
@@ -165,7 +165,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SectorsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01b-AnnularSector / Sector / Annulus / Bezier / ArcPolygon",
                      font_size=24, color=YELLOW).to_edge(UP)   # título da página

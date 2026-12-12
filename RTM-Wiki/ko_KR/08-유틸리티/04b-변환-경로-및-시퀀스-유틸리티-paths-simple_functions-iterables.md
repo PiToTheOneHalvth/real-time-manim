@@ -29,7 +29,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창 생성
+        win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #manim 창 "self"를 RTM 창 "win"에 바인딩
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   #페이지 제목
         win.play(Write(title), run_time=0.5)   #제목 쓰기
@@ -120,7 +120,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창 생성
+        win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #manim 창 "self"를 RTM 창 "win"에 바인딩
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   #페이지 제목
         win.play(Write(title), run_time=0.5)   #제목 쓰기

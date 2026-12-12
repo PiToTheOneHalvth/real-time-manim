@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SmoothedHomotopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем окно manim с именем "self" к окну RTM с именем "win"
         title = Text("02b-SmoothedVectorizedHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -91,7 +91,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexHomotopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем окно manim с именем "self" к окну RTM с именем "win"
         title = Text("02b-ComplexHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -146,7 +146,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PhaseFlowDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем окно manim с именем "self" к окну RTM с именем "win"
         title = Text("02b-PhaseFlow", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок

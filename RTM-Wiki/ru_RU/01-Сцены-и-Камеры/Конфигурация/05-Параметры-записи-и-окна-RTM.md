@@ -67,7 +67,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # способ передачи: класс / экземпляр / вызываемый объект без аргументов
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # показать текущий способ передачи на экране
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # синий квадрат
@@ -117,7 +117,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # показать выходной путь на экране
@@ -159,7 +159,7 @@ class FpsDemo(Scene):
     FPS = 30   # запрошенная частота кадров: измените на 60, и принудительное исправление не сработает
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # показать запрошенную частоту кадров на экране
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # синий квадрат
@@ -252,7 +252,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # запись в реальном времени: окно видимо
@@ -290,13 +290,13 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `h` | `int` | `1080` | высота окна/фреймбуфера, как выше |
 | `hidden` | `bool \| None` | `None` → следует атрибуту класса `_hidden_default` | **Можно передать** `True` (создать как скрытое окно) / `False` / `None` (следовать значению по умолчанию). Обычно не передаётся напрямую: `fast_record_scene(hidden=...)` уже задаёт его за вас |
 
-**Принудительные характеристики**: кадр поддерживает только `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), а частота кадров — только `60` (`SUPPORTED_FPS`). Передача других значений не вызывает ошибку; вместо этого они принудительно исправляются, а в консоль выводится подсказка — поэтому вывод `[rtm] forcing 1920x1080` при `MLWindow(960, 540)` **нормален** и не требует изменений.
+**Принудительные характеристики**: кадр поддерживает только `1920×1080` (`MLWindow.SUPPORTED_WIDTH/HEIGHT`), а частота кадров — только `60` (`SUPPORTED_FPS`). Передача других значений не вызывает ошибку; вместо этого они принудительно исправляются, а в консоль выводится подсказка — поэтому вывод `[rtm] forcing 1920x1080` при `MLWindow(1920, 1080)` **нормален** и не требует изменений.
 
 После создания окна `win.scene = self` привязывает к нему сцену manim, `win.play(...)` управляет воспроизведением, а `win.close()` завершает работу (когда окно **обёрнуто помощником записи**, он заодно завершает кодирование: `record._AutoRecord` выполняет `_finish_fast_record()` / `stop_record()` перед настоящим `MLWindow.close()`, см. раздел `enable_fast_record` на этой странице).
 
 #### Пример: `w` / `h` / `hidden` (группа тесно связанных параметров)
 
-Два клипа запрашивают разные наборы параметров окна (960×540 скрытое / 3840×2160 видимое), а выходная картинка совпадает кадр в кадр — запрос размера принудительно исправляется, а видимость влияет только на то, появится ли окно на рабочем столе.
+Два клипа запрашивают разные размеры окна (960×540 скрытое / 3840×2160 видимое), и вывод имеет ровно этот размер — запрос размера больше не исправляется принудительно, а видимость влияет только на то, появится ли окно на рабочем столе.
 
 ```python
 import sys
@@ -306,7 +306,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # параметры окна: размер + скрыто ли оно
+    SIZE = "MLWindow(1920, 1080)"   # параметры окна: размер + скрыто ли оно
     W, H = 960, 540   # размер окна: любое другое значение принудительно исправляется на 1920x1080
 
     def construct(self):
@@ -331,7 +331,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # hidden=False: показывать окно во время рендеринга
 ```
 
-Что делает этот код: `MLWindowDemo` выводит на метке запрос `MLWindow(960, 540)`, а `MLWindowBig` запрашивает `MLWindow(3840, 2160)`; две записи используют `hidden=True` (без появления окна) и `hidden=False` (окно появляется) по одному разу.
+Что делает этот код: `MLWindowDemo` выводит на метке запрос `MLWindow(1920, 1080)`, а `MLWindowBig` запрашивает `MLWindow(3840, 2160)`; две записи используют `hidden=True` (без появления окна) и `hidden=False` (окно появляется) по одному разу.
 
 Консоль выводит по одной подсказке о принудительном исправлении; в видео оба клипа полностью одинаковы, кроме текста метки: запрос 540p даёт 1080p, запрос 4K всё равно даёт 1080p, а появление окна не влияет на картинку.
 

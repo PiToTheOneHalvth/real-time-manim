@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 윈도우 생성
+        win = MLWindow(1920, 1080)   #RTM 윈도우 생성
         win.scene = self   #"self"라는 이름의 manim 윈도우를 "win"이라는 RTM 윈도우에 바인딩합니다
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #파란 사각형
         self.add(sq)   #씬에 추가합니다 (업데이터가 있는 객체는 구동되기 위해 씬에 있어야 합니다)
@@ -85,7 +85,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 윈도우 생성
+        win = MLWindow(1920, 1080)   #RTM 윈도우 생성
         win.scene = self   #"self"라는 이름의 manim 윈도우를 "win"이라는 RTM 윈도우에 바인딩합니다
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #초록 사각형
         spin = lambda m, dt: m.rotate(dt * 120 * DEGREES)   #이름을 유지하세요: 제거에는 동일한 함수 객체가 필요합니다
@@ -137,7 +137,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 윈도우 생성
+        win = MLWindow(1920, 1080)   #RTM 윈도우 생성
         win.scene = self   #"self"라는 이름의 manim 윈도우를 "win"이라는 RTM 윈도우에 바인딩합니다
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #빨간 사각형
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #초당 120° 회전
@@ -190,7 +190,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 윈도우 생성
+        win = MLWindow(1920, 1080)   #RTM 윈도우 생성
         win.scene = self   #"self"라는 이름의 manim 윈도우를 "win"이라는 RTM 윈도우에 바인딩합니다
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.0)   #파란 사각형
         self.add(sq)   #씬에 추가
@@ -236,7 +236,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 윈도우 생성
+        win = MLWindow(1920, 1080)   #RTM 윈도우 생성
         win.scene = self   #"self"라는 이름의 manim 윈도우를 "win"이라는 RTM 윈도우에 바인딩합니다
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #초록 사각형
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #이름을 유지하세요

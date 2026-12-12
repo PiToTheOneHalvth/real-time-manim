@@ -66,7 +66,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class VerticalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimウィンドウ "self" をRTMウィンドウ "win" にバインド
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す
@@ -117,7 +117,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HorizontalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimウィンドウ "self" をRTMウィンドウ "win" にバインド
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す

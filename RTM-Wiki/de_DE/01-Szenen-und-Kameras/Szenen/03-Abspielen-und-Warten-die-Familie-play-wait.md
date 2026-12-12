@@ -38,7 +38,7 @@ class PlayDemo(Scene):
     RUN_TIME = 0.6   #Animationsdauer: Ändern Sie sie auf 1.2, um eine Version mit halber Geschwindigkeit zu sehen
 
     def construct(self):
-        win = MLWindow(960, 540)   #ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         a = Circle(color=RED).shift(LEFT * 2.5)   #der Kreis links
         b = Square(color=GREEN).shift(RIGHT * 2.5)   #das Quadrat rechts
@@ -97,7 +97,7 @@ class WaitDemo(Scene):
     FLAVOR = "play_wait"   #Warteform: vier Varianten, siehe die Unterklassen unten
 
     def construct(self):
-        win = MLWindow(960, 540)   #ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   #self.wait / self.pause / self.wait_until rufen intern alle self.play auf, daher zuerst verbinden
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #die aktuelle Form oben auf dem Bildschirm anzeigen
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   #eine Szenenmethode ruft intern self.play auf, daher zuerst verbinden
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #ein Quadrat, das von einem Updater auf mobject-Ebene angesteuert wird

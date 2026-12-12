@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         sq = Square(color=BLUE, side_length=2.2, fill_opacity=0.7)   # 파란색 사각형
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   # 작은 노란색 사각형
@@ -81,7 +81,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   # 네 개의 사각형이 한 줄로 있어요
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
@@ -136,7 +136,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   # 왼쪽: 색을 혼합해요
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   # 오른쪽: 흐리게 해요
@@ -179,7 +179,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         a = Square(color=RED, side_length=1.4).shift(LEFT * 3.0 + UP * 1.2)   # 빨간 사각형
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   # 초록 사각형
@@ -231,7 +231,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   # 빨간 사각형
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   # 파란 사각형
@@ -284,7 +284,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   # 색깔 있는 세로 막대 세 개
         bg.arrange(RIGHT, buff=0)

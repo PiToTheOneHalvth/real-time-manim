@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #cuadrado rojo
         self.add(s)   #añadir a la escena
@@ -102,7 +102,7 @@ class PulseSquare(Square):   #una subclase personalizada: emparejar un método n
 
 class OverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #izquierda: llamada directamente
         ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #derecha: llamada a través de animate
@@ -156,7 +156,7 @@ class FlashSquare(Square):   #solo una clase portadora para el registro
 
 class AddOverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   #registrar: FadeIn se convierte en FadeOut
         print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   #consulta: obtener la función registrada

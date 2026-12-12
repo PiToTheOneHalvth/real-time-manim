@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScreenRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         s1 = ScreenRectangle(height=2.6, color=BLUE)   # uma tela mock-up gerada em 16:9
         s1.shift(LEFT * 3.4)   # coloca à esquerda
@@ -77,7 +77,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FullScreenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         txt = Text("SCENE", font_size=48, color=WHITE)   # texto branco
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   # quadrado azul
@@ -131,7 +131,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BannerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         banner = ManimBanner(dark_theme=True)   # banner de tema escuro
         banner.scale(0.8)   # deve usar o scale sobrescrito: ele escala em conjunto o grupo de letras ainda não montado

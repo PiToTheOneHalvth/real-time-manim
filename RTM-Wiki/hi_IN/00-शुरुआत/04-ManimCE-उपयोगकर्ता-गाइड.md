@@ -5,7 +5,7 @@
 ## सबसे तेज़ माइग्रेशन (तीन चरण)
 
 1. इम्पोर्ट को `from manim import ...` से बदलकर `from real_time_manim import ...` कर दें (RTM में पूरा ManimCE 0.21.0 शामिल है — shapes, colors और animations **बिल्कुल उसी तरह** उपयोग होते हैं);
-2. हर `construct` के शुरू में दो लाइनें जोड़ें: `win = MLWindow(960, 540)` और `win.scene = self`, तथा अंत में `win.close()` जोड़ें;
+2. हर `construct` के शुरू में दो लाइनें जोड़ें: `win = MLWindow(1920, 1080)` और `win.scene = self`, तथा अंत में `win.close()` जोड़ें;
 3. कमांड-लाइन रेंडर की जगह `fast_record_scene(SceneName, out_path="xxx.mp4")` का उपयोग करें।
 
 ## फ़ंक्शन मैपिंग तालिका
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ (साइज़ ज़बरदस्ती 1920×1080 कर दिया जाता है)
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (साइज़ ज़बरदस्ती 1920×1080 कर दिया जाता है)
         win.scene = self   # scene को विंडो से बाइंड करें (आवश्यक)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 1 सेकंड में वर्ग बनाएँ

@@ -43,7 +43,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlotDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す
@@ -105,7 +105,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FunctionGraphDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す
@@ -178,7 +178,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ParametricCurveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す

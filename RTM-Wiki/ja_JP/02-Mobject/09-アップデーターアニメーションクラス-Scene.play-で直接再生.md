@@ -32,7 +32,7 @@ from real_time_manim import UpdateFromFunc
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # 「self」という名前のmanimシーンを「win」というRTMウィンドウにバインド
         dot = Dot(color=YELLOW, radius=0.12).shift(LEFT * 4.0)   # 黄色いドット
         lab = DecimalNumber(0, num_decimal_places=2, color=WHITE).scale(0.7)   # 読み出しラベル
@@ -89,7 +89,7 @@ from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # 「self」という名前のmanimシーンを「win」というRTMウィンドウにバインド
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.7)   # 青い四角
         self.add(sq)   # シーンに追加
@@ -143,7 +143,7 @@ from real_time_manim import MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # 「self」という名前のmanimシーンを「win」というRTMウィンドウにバインド
         ref = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   # 参照四角
         sat = Circle(color=PURPLE, radius=0.35)   # 衛星

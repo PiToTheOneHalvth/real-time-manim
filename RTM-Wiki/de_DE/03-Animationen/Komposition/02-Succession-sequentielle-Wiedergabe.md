@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02-Succession", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # Titel schreiben
@@ -77,7 +77,7 @@ from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02-SuccessionRateFunc", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # Titel schreiben

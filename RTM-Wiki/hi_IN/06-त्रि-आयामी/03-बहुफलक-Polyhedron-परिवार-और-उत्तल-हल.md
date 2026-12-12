@@ -32,7 +32,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # सुरक्षा वायरिंग: animate सीधे win.play से चलाया जाता है (केवल move_camera जैसे दृश्य मेथड ही वास्तव में self.play कॉल करते हैं)
         title = Text("03-polyhedron", font_size=34, color=YELLOW).to_edge(UP)   # उदाहरण शीर्षक
@@ -93,7 +93,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # move_camera आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे विंडो से वायर करें
         title = Text("03-platonic", font_size=34, color=YELLOW).to_edge(UP)   # उदाहरण शीर्षक
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # move_camera आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे विंडो से वायर करें
         title = Text("03-hull", font_size=34, color=YELLOW).to_edge(UP)   # उदाहरण शीर्षक

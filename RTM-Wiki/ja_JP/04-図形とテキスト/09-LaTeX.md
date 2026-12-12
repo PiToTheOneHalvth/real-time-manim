@@ -38,7 +38,7 @@ from real_time_manim.record import fast_record_scene
 
 class TexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを "win"という名前のRTMウィンドウにバインド
         title = Text("09-Tex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む
@@ -101,7 +101,7 @@ from real_time_manim.record import fast_record_scene
 
 class MathTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを "win"という名前のRTMウィンドウにバインド
         title = Text("09-MathTex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む
@@ -163,7 +163,7 @@ from real_time_manim.record import fast_record_scene
 
 class SingleStringDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを "win"という名前のRTMウィンドウにバインド
         title = Text("09-SingleStringMathTex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを書き込む

@@ -12,7 +12,7 @@ from real_time_manim import *
 
 class CreateCircle(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène à la fenêtre
         circle = Circle()# créer un cercle
         circle.set_fill(PINK, opacity=0.5)  # définir le remplissage et l’opacité du cercle
@@ -47,11 +47,11 @@ class CreateCircle(Scene):
 Dans cet extrait, le code principal va dans `construct(self)` — c’est-à-dire que nous redéfinissons la méthode `construct` de la classe `Scene`. À l’intérieur de `construct`, vous pouvez ajouter des objets, des animations et des effets visuels : c’est là que s’écrit le programme d’animation principal de la bibliothèque `real-time-manim`.
 
 ```python
-win = MLWindow(960, 540)
+win = MLWindow(1920, 1080)
 win.scene = self
 ```
 
-Ces deux lignes créent la fenêtre RTM et y lient la scène actuelle (RTM effectue toujours le rendu en 1920×1080, donc le 960×540 est automatiquement corrigé en 1920×1080). Dans `real-time-manim`, les fenêtres sont rendues par `MLWindow`, propulsé par Vulkan — le `cairo renderer` Python a été entièrement remplacé par le moteur Vulkan, ce qui accélère le rendu.
+Ces deux lignes créent la fenêtre RTM et y lient la scène actuelle (ces deux nombres sont la taille de sortie — 1920×1080 par défaut, et tout côté pair de 320 à 7680 px est respecté tel quel). Dans `real-time-manim`, les fenêtres sont rendues par `MLWindow`, propulsé par Vulkan — le `cairo renderer` Python a été entièrement remplacé par le moteur Vulkan, ce qui accélère le rendu.
 
 ```python
 circle = Circle()# créer un cercle
@@ -73,7 +73,7 @@ Il s’agit de l’appel principal de rendu d’animation : un `FadeIn`, qui fai
 ```python
 class HelloWorld(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène à la fenêtre
         text = Text("Hello, world!")# créer un texte
         win.play(FadeIn(text), run_time=1.0)   # faire apparaître le texte en fondu sur 1 seconde

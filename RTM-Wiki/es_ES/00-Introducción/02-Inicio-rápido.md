@@ -12,7 +12,7 @@ from real_time_manim import *
 
 class CreateCircle(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena a la ventana
         circle = Circle()# crear un círculo
         circle.set_fill(PINK, opacity=0.5)  # establecer el relleno y la opacidad del círculo
@@ -47,11 +47,11 @@ class CreateCircle(Scene):
 En este fragmento el código principal va dentro de `construct(self)`, es decir, sobrescribimos el método `construct` de la clase `Scene`. Dentro de `construct` puede añadir objetos, animaciones y efectos visuales: es donde se escribe el programa de animación principal de la biblioteca `real-time-manim`.
 
 ```python
-win = MLWindow(960, 540)
+win = MLWindow(1920, 1080)
 win.scene = self
 ```
 
-Estas dos líneas crean la ventana RTM y vinculan la escena actual a ella (RTM siempre renderiza a 1920×1080, por lo que el 960×540 se corrige automáticamente a 1920×1080). En `real-time-manim`, las ventanas se renderizan mediante `MLWindow`, impulsada por Vulkan: el `cairo renderer` de Python ha sido sustituido por completo por el motor Vulkan, lo que acelera el renderizado.
+Estas dos líneas crean la ventana RTM y vinculan la escena actual a ella (esos dos números son el tamaño de salida — 1920×1080 por defecto, y cualquier lado par de 320–7680 px se respeta tal cual). En `real-time-manim`, las ventanas se renderizan mediante `MLWindow`, impulsada por Vulkan: el `cairo renderer` de Python ha sido sustituido por completo por el motor Vulkan, lo que acelera el renderizado.
 
 ```python
 circle = Circle()# crear un círculo
@@ -73,7 +73,7 @@ Esta es la llamada principal de renderizado de animaciones: un `FadeIn`, que hac
 ```python
 class HelloWorld(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena a la ventana
         text = Text("Hello, world!")# crear un texto
         win.play(FadeIn(text), run_time=1.0)   # hacer aparecer el texto con un fundido en 1 segundo

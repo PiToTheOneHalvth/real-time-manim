@@ -1,6 +1,6 @@
 # Installation
 
-Cette page vous guide dans l’installation de toutes les dépendances de real-time-manim. real-time-manim prend en charge **Windows 10/11** et **macOS** (il n’existe pas de version Linux) et nécessite Python 3.11 ou une version ultérieure.
+Cette page vous guide dans l’installation de toutes les dépendances de real-time-manim. real-time-manim fonctionne sous **Windows 10/11**, **macOS** et **Linux** (X11, ou un bureau Wayland via XWayland). Le wheel est propre à chaque plateforme et embarque la bibliothèque native sous Windows et sous Linux x86-64 ; sous macOS — et sur toute plateforme sans wheel — on la compile une fois, comme ci-dessous. Python 3.11 ou plus est requis.
 
 Une fois tout ce qui est décrit ici installé, lisez [Démarrage rapide](02-Démarrage-rapide.md) pour effectuer le rendu de votre première animation.
 
@@ -76,6 +76,29 @@ MACOSX_DEPLOYMENT_TARGET=12 python3 -m pip install real-time-manim
 
 La compilation de la bibliothèque native depuis les sources se fait avec `bash native/build_mac.sh` (uniquement nécessaire pour le développement du dépôt).
 
+### Vulkan sous Linux (X11/XCB)
+
+Le moteur de rendu Linux ouvre une fenêtre X11 via XCB (un bureau Wayland fonctionne via XWayland). Installez le chargeur Vulkan et la bibliothèque cliente X :
+
+```bash
+# Debian / Ubuntu
+sudo apt install libvulkan1 libxcb1
+
+# Fedora
+sudo dnf install vulkan-loader libxcb
+```
+
+Le wheel Linux x86-64 embarque déjà `vulkan_core.so` : aucune compilation. Sur une autre architecture seulement, lancez `bash native/build_linux.sh --install`.
+
+Une session de bureau est nécessaire. Sur une machine sans écran (serveur, conteneur, SSH seul), utilisez Xvfb :
+
+```bash
+Xvfb :99 -screen 0 1920x1080x24 &
+DISPLAY=:99 python scene.py
+```
+
+Le pilote Vulkan vient de votre pilote graphique (Mesa ou celui du constructeur). Un pilote logiciel (Mesa `lavapipe`) fonctionne aussi.
+
 ## 4. Installer ffmpeg (nécessaire pour l’enregistrement vidéo)
 
 Lors de l’enregistrement, RTM s’appuie sur ffmpeg pour assembler les images en un mp4 ; ffmpeg doit donc être dans votre `PATH` :
@@ -116,7 +139,7 @@ from real_time_manim import *
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène à la fenêtre
         text = Text("Hello, real-time-manim!")
         win.play(FadeIn(text), run_time=1.0)   # faire apparaître le texte en fondu sur 1 seconde

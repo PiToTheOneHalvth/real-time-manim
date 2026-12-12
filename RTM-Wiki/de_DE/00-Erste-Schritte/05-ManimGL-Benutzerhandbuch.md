@@ -31,7 +31,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # erstellt ein RTM-Fenster (die Größe wird zwangsweise auf 1920×1080 korrigiert)
+        win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster (die Größe wird zwangsweise auf 1920×1080 korrigiert)
         win.scene = self   # bindet die Szene an das Fenster (erforderlich)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # blendet einen Kreis über 1 Sekunde ein

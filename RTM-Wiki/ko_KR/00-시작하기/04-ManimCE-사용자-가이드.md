@@ -5,7 +5,7 @@
 ## 가장 빠른 마이그레이션 (세 단계)
 
 1. 임포트를 `from manim import ...`에서 `from real_time_manim import ...`로 변경하세요 (RTM은 완전한 ManimCE 0.21.0을 포함합니다 — 도형, 색상, 애니메이션이 **정확히 동일하게** 사용됩니다);
-2. 모든 `construct`의 시작 부분에 두 줄을 추가하세요: `win = MLWindow(960, 540)`과 `win.scene = self`, 그리고 끝에 `win.close()`를 추가하세요;
+2. 모든 `construct`의 시작 부분에 두 줄을 추가하세요: `win = MLWindow(1920, 1080)`과 `win.scene = self`, 그리고 끝에 `win.close()`를 추가하세요;
 3. 명령줄 렌더링을 `fast_record_scene(SceneName, out_path="xxx.mp4")`로 대체하세요.
 
 ## 함수 매핑 테이블
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성 (크기는 1920×1080으로 강제 수정됨)
+        win = MLWindow(1920, 1080)   # RTM 창 생성 (크기는 1920×1080으로 강제 수정됨)
         win.scene = self   # 씬을 창에 바인딩 (필수)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 1초 동안 사각형 그리기

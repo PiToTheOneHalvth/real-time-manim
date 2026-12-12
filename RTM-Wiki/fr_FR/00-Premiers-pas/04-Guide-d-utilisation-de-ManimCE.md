@@ -5,7 +5,7 @@ Si vous avez déjà écrit des animations avec **ManimCE** (la ligne de commande
 ## Migration express (trois étapes)
 
 1. Remplacez l'import `from manim import ...` par `from real_time_manim import ...` (RTM embarque un ManimCE 0.21.0 complet — les formes, les couleurs et les animations s'utilisent **exactement de la même façon**) ;
-2. Ajoutez deux lignes au début de chaque `construct` : `win = MLWindow(960, 540)` et `win.scene = self`, plus `win.close()` à la fin ;
+2. Ajoutez deux lignes au début de chaque `construct` : `win = MLWindow(1920, 1080)` et `win.scene = self`, plus `win.close()` à la fin ;
 3. Remplacez le rendu en ligne de commande par `fast_record_scene(SceneName, out_path="xxx.mp4")`.
 
 ## Tableau de correspondance des fonctions
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM (la taille est corrigée de force à 1920×1080)
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM (la taille est corrigée de force à 1920×1080)
         win.scene = self   # lie la scène à la fenêtre (obligatoire)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # dessine le carré en 1 seconde

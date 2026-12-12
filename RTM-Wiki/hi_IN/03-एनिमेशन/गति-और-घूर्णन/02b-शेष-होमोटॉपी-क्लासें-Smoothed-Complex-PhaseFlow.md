@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SmoothedHomotopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-SmoothedVectorizedHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -91,7 +91,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexHomotopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-ComplexHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -146,7 +146,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PhaseFlowDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-PhaseFlow", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें

@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # passer "camera_class" à Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # carré bleu à gauche du frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # carré rouge à droite du frame
@@ -66,7 +66,7 @@ Pendant la lecture, il fait apparaître le carré gauche en fondu, puis vérifie
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> **Remarque** : `MLWindow(960, 540)` est corrigé de force en 1920×1080 et affiche une ligne ; ce n’est pas une erreur, donc ne changez pas la taille.
+> **Remarque** : `MLWindow(1920, 1080)` est corrigé de force en 1920×1080 et affiche une ligne ; ce n’est pas une erreur, donc ne changez pas la taille.
 >
 > Les deux étiquettes se trouvent **à l’intérieur** du carré (coordonnées monde), donc elles grossissent avec lui lorsque la caméra zoome — ce qui est exactement la preuve que « la caméra se déplace vraiment ».
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # transmettre "random_seed" à Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # afficher la graine actuelle en haut de l’écran
         order = [0, 1, 2, 3, 4]   # préparer une liste d’indices 0~4
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # largeur du frame de vue : mettez 2.0 pour un pas plus rapproché, 14.0 pour la vue complète
 
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # la cible de gauche
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # la cible de droite

@@ -48,7 +48,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 작성
@@ -118,7 +118,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 작성
@@ -182,7 +182,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 작성
@@ -247,7 +247,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 작성

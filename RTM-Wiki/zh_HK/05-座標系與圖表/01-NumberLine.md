@@ -63,7 +63,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
         win.play(Write(title), run_time=0.5)   #寫出標題
@@ -122,7 +122,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
         win.play(Write(title), run_time=0.5)   #寫出標題

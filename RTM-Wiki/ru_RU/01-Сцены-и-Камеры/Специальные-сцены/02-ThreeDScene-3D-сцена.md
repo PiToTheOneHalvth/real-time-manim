@@ -43,7 +43,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -164,7 +164,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -247,7 +247,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         axes = self.get_axes()   # строятся из three_d_axes_config; оси обрезаны по радиусу сферы

@@ -32,7 +32,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # câblage de sécurité : animate est joué directement par win.play (seules les méthodes de scène comme move_camera appellent réellement self.play)
         title = Text("03-polyhedron", font_size=34, color=YELLOW).to_edge(UP)   # titre de l’exemple
@@ -93,7 +93,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc le câbler d’abord à la fenêtre
         title = Text("03-platonic", font_size=34, color=YELLOW).to_edge(UP)   # titre de l’exemple
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc le câbler d’abord à la fenêtre
         title = Text("03-hull", font_size=34, color=YELLOW).to_edge(UP)   # titre de l’exemple

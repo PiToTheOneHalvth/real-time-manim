@@ -67,7 +67,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # 전달 방식: 클래스 / 인스턴스 / 인수 없는 호출 가능 객체
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # 현재 전달 방식을 화면에 표시
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # 파란 사각형
@@ -117,7 +117,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # 출력 경로를 화면에 표시
@@ -159,7 +159,7 @@ class FpsDemo(Scene):
     FPS = 30   # 요청 프레임 레이트: 60으로 바꾸면 강제 보정이 발생하지 않음
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # 요청한 프레임 레이트를 화면에 표시
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # 파란 사각형
@@ -252,7 +252,7 @@ from real_time_manim.record import fast_record_scene, record_scene
 
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # 실시간 녹화: 창이 보임
@@ -290,7 +290,7 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `h` | `int` | `1080` | 창/프레임버퍼 높이, 위와 같음 |
 | `hidden` | `bool \| None` | `None` → 클래스 속성 `_hidden_default`를 따름 | **넣을 수 있는 값** `True`(숨겨진 창으로 생성) / `False` / `None`(기본값을 따름). 보통 직접 전달하지 않아요: `fast_record_scene(hidden=...)`가 이미 설정해 줘요 |
 
-**강제 사양**: 프레임은 `1920×1080`만 지원하고(`MLWindow.SUPPORTED_WIDTH/HEIGHT`), 프레임 레이트는 `60`만 지원해요(`SUPPORTED_FPS`). 다른 값을 전달해도 오류가 나지 않고, 강제 보정되며 안내가 출력돼요 — 그래서 `MLWindow(960, 540)`이 `[rtm] forcing 1920x1080`을 출력하는 것은 **정상**이고 바꿀 필요가 없어요.
+**강제 사양**: 프레임은 `1920×1080`만 지원하고(`MLWindow.SUPPORTED_WIDTH/HEIGHT`), 프레임 레이트는 `60`만 지원해요(`SUPPORTED_FPS`). 다른 값을 전달해도 오류가 나지 않고, 강제 보정되며 안내가 출력돼요 — 그래서 `MLWindow(1920, 1080)`이 `[rtm] forcing 1920x1080`을 출력하는 것은 **정상**이고 바꿀 필요가 없어요.
 
 창이 만들어진 뒤 `win.scene = self`로 manim 씬을 바인딩하고, `win.play(...)`로 재생을 구동하며, `win.close()`로 마무리해요(**녹화 헬퍼로 감싸진 경우** 인코딩도 함께 끝내요: `record._AutoRecord`가 실제 `MLWindow.close()` 전에 `_finish_fast_record()` / `stop_record()`를 실행해요. 이 페이지의 `enable_fast_record` 섹션 참고).
 
@@ -306,7 +306,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # 창 매개변수: 크기 + 숨김 여부
+    SIZE = "MLWindow(1920, 1080)"   # 창 매개변수: 크기 + 숨김 여부
     W, H = 960, 540   # 창 크기: 다른 값은 1920x1080으로 강제 보정됨
 
     def construct(self):
@@ -331,7 +331,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
     fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # hidden=False: 렌더링하는 동안 창을 띄움
 ```
 
-이 코드가 하는 일: `MLWindowDemo`는 레이블에 `MLWindow(960, 540)` 요청을 표시하고, `MLWindowBig`은 `MLWindow(3840, 2160)`을 요청해요. 두 녹화는 각각 `hidden=True`(팝업 없음)와 `hidden=False`(팝업)를 한 번씩 사용해요.
+이 코드가 하는 일: `MLWindowDemo`는 레이블에 `MLWindow(1920, 1080)` 요청을 표시하고, `MLWindowBig`은 `MLWindow(3840, 2160)`을 요청해요. 두 녹화는 각각 `hidden=True`(팝업 없음)와 `hidden=False`(팝업)를 한 번씩 사용해요.
 
 콘솔에는 각각 강제 보정 안내가 한 줄씩 출력되고, 영상에서 두 클립은 레이블 텍스트만 빼면 완전히 같아요: 540p 요청은 1080p가 되고, 4K 요청도 여전히 1080p이며, 창 팝업 여부는 화면에 영향을 주지 않아요.
 

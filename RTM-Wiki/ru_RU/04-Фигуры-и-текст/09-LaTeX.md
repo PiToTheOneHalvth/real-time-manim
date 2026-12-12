@@ -38,7 +38,7 @@ from real_time_manim.record import fast_record_scene
 
 class TexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("09-Tex", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.4)   # написать заголовок
@@ -101,7 +101,7 @@ from real_time_manim.record import fast_record_scene
 
 class MathTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("09-MathTex", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.4)   # написать заголовок
@@ -163,7 +163,7 @@ from real_time_manim.record import fast_record_scene
 
 class SingleStringDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("09-SingleStringMathTex", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.4)   # написать заголовок

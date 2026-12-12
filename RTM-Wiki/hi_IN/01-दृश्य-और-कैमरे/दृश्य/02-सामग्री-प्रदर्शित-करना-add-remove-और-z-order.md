@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         back = Square(color=BLUE, side_length=2.5)   #पहली जोड़ी गई वर्ग
         mid = Circle(color=RED, radius=1.6)   #दूसरी जोड़ी गई वृत्त
@@ -72,7 +72,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         back = Square(color=BLUE, side_length=2.5)   #ढका हुआ वर्ग
         front = Circle(color=RED, radius=1.6)   #ऊपर का वृत्त
@@ -111,7 +111,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #एक वर्ग लगाएँ
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #एक वृत्त लगाएँ
@@ -155,7 +155,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZorderDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   #on-top नियम win.play के अंदर ऑब्जेक्ट्स को पुनः क्रमबद्ध करता है, इसलिए पहले इसे वायर करें
         blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #पहले जोड़ा गया नीला वर्ग
@@ -219,7 +219,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ReplaceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         tri = Triangle(color=GREEN).scale(1.3).shift(LEFT * 2.5)   #बदला जाने वाला त्रिभुज
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #पास का लाल बिंदु, नियंत्रण के रूप में

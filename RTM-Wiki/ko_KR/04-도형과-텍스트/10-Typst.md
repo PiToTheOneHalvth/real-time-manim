@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목 쓰기
@@ -113,7 +113,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목 쓰기
@@ -178,7 +178,7 @@ from real_time_manim.record import fast_record_scene
 
 class AutoRouteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("10-Typst autoroute", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목 쓰기

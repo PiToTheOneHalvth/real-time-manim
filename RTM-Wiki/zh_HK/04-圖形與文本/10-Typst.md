@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   #頁面標題
         win.play(Write(title), run_time=0.4)   #寫出標題
@@ -113,7 +113,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   #頁面標題
         win.play(Write(title), run_time=0.4)   #寫出標題
@@ -178,7 +178,7 @@ from real_time_manim.record import fast_record_scene
 
 class AutoRouteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("10-Typst 自動路由", font_size=30, color=YELLOW).to_edge(UP)   #頁面標題
         win.play(Write(title), run_time=0.4)   #寫出標題

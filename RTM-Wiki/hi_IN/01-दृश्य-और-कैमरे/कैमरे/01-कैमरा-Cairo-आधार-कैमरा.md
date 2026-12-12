@@ -69,7 +69,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #a blue square as a reference
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #caption at the top
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - बैकग्राउंड रंग किसी भी समय बदला जा सकता है और तुरंत प्रभावी होता है, इसलिए "रंग-अदला-बदली संक्रमण" के लिए किसी अतिरिक्त एनीमेशन की आवश्यकता नहीं।
 > - `background_opacity` केवल कैमरे पर दर्ज एक संख्या है और वीडियो निर्यात करते समय छोड़ दी जाती है — पारदर्शी प्रभाव के लिए mobject पर ही `fill_opacity` सेट करें, और बैकग्राउंड के फीके पड़ने की अपेक्षा न रखें।
-> - `MLWindow(960, 540)` ज़बरदस्ती 1920×1080 में सुधार दिया जाता है और एक संकेत पंक्ति प्रिंट करता है; यह कोई त्रुटि नहीं है।
+> - `MLWindow(1920, 1080)` ज़बरदस्ती 1920×1080 में सुधार दिया जाता है और एक संकेत पंक्ति प्रिंट करता है; यह कोई त्रुटि नहीं है।
 
 ### Camera.is_in_frame(mobject)
 
@@ -124,7 +124,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IsInFrameDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         near = Square(color=BLUE).set_fill(BLUE, 0.8)   #the square in the middle of the screen: inside the viewfinder
         far = Circle(radius=0.8, color=RED).shift(RIGHT * 10)   #the distant circle: outside the viewfinder
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UseZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         a = Square(color=BLUE).set_fill(BLUE, 0.9).shift(LEFT * 0.4)   #the blue square: added to the scene first
         a.z_index = 1   #high z-order: drawn on top when use_z_index=True

@@ -31,7 +31,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ (आकार बलपूर्वक 1920×1080 कर दिया जाता है)
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (आकार बलपूर्वक 1920×1080 कर दिया जाता है)
         win.scene = self   # दृश्य को विंडो से बाँधें (आवश्यक)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
         win.play(FadeIn(circle), run_time=1.0)   # 1 सेकंड में वृत्त को फ़ेड इन करें

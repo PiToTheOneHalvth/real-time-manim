@@ -47,7 +47,7 @@ class ArrowVectorFieldDemo(Scene):
     TUNED = False   # False utilise la coloration et la fonction de longueur par défaut ; True passe à une couleur unique + longueur linéaire
 
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrit le titre
@@ -135,7 +135,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrit le titre
@@ -194,7 +194,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.5)   # écrit le titre

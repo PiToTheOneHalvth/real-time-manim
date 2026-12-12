@@ -42,7 +42,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("04-rotate_vector", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
         win.play(Write(title), run_time=0.5)   #タイトルを書き出す
@@ -103,7 +103,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("04-angle_centroid", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
         win.play(Write(title), run_time=0.5)   #タイトルを書き出す
@@ -170,7 +170,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("04-shoelace_regular_vertices", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
         win.play(Write(title), run_time=0.5)   #タイトルを書き出す

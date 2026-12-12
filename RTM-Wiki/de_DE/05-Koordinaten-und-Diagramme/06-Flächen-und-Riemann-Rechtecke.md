@@ -54,7 +54,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AreaDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("06-get_area", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # schreibt den Titel aus
@@ -147,7 +147,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RiemannDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("06-get_riemann_rectangles", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # schreibt den Titel aus

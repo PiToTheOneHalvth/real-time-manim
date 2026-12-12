@@ -46,7 +46,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # "KW" のキーを LinearTransformationScene.__init__ に渡します
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         self.play = win.play   # apply_* は内部で self.play を呼ぶので、まずウィンドウに接続
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # 上部タイトルに現在のコンストラクタパラメータを表示
@@ -130,7 +130,7 @@ def say(cap, text):   # 上のキャプションテキストをアニメーシ�
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         self.play = win.play   # 各 apply_* は内部で self.play を呼ぶので、まずウィンドウに接続
         cap = Text("", font_size=26, color=YELLOW)   # 上部キャプションテキスト（後で内容交換）
@@ -202,7 +202,7 @@ def say(cap, text):   # 上のキャプションテキストをアニメーシ�
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         self.play = win.play   # 各 apply_* は内部で self.play を呼ぶので、まずウィンドウに接続
         cap = Text("", font_size=26, color=YELLOW)   # 上部キャプションテキスト（後で内容交換）
@@ -295,7 +295,7 @@ def say_low(cap, text):   # ComposeDemo 専用：add_title を上部に置くた
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         self.play = win.play   # add_title / add_unit_square / add_vector は内部で self.play を呼ぶので、まずウィンドウに接続
         cap = Text("", font_size=26, color=YELLOW)   # 上部のタイトル用にスペースを空けるため、キャプションを下部へ

@@ -45,7 +45,7 @@ class CtorDemo(Scene):
         super().__init__(random_seed=self.SEED, **kwargs)   #übergibt "random_seed" an Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         info = VGroup(
             Text("random_seed=%d" % self.SEED, font_size=36, color=YELLOW),
@@ -104,7 +104,7 @@ class LifeDemo(Scene):
         print("tear_down ran")   #(RTM ruft dies seit dem 16.10.2026 ebenfalls auf: try/finally des Record-Lebenszyklus garantiert einen Lauf)
 
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #Titel auf dem Bildschirm
         self.add(title)   #fügt den Titel zur Szene hinzu
@@ -119,7 +119,7 @@ Dass das Quadrat gezeichnet werden kann, beweist, dass `setup()` vor `construct(
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 
-> Hinweis: `MLWindow(960, 540)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Hinweiszeile aus; das ist kein Fehler, und Sie müssen die Größe nicht ändern.
+> Hinweis: `MLWindow(1920, 1080)` wird zwangsweise auf 1920×1080 korrigiert und gibt eine Hinweiszeile aus; das ist kein Fehler, und Sie müssen die Größe nicht ändern.
 >
 > Legen Sie jede Vorbereitung, die mehrere Szenen gemeinsam nutzen, in `setup()` — RTM hat dafür einen eigenen Lebenszyklus-Aufruf hinzugefügt, und der Sucher `self.camera.frame` von `MovingCameraScene` wird in `setup()` erstellt.
 
@@ -161,7 +161,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TimeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         sq = Square(color=GREEN).shift(DOWN)   #ein Quadrat, das sich bewegt und beweist, dass die Zeit wirklich vergeht
         label = Text("scene.time = 0.00", font_size=40, color=YELLOW).to_edge(UP)   #Beschriftung, die self.time anzeigt

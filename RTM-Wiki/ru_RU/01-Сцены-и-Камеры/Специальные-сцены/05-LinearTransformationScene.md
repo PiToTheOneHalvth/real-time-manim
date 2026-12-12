@@ -46,7 +46,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # передаёт ключи из "KW" в LinearTransformationScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # apply_* вызывает self.play внутри, поэтому сначала подключите его к окну
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # верхний заголовок показывает текущие параметры конструктора
@@ -130,7 +130,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # каждый apply_* вызывает self.play внутри, поэтому сначала подключите его к окну
         cap = Text("", font_size=26, color=YELLOW)   # текст верхней подписи (содержимое заменяется позже)
@@ -202,7 +202,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # каждый apply_* вызывает self.play внутри, поэтому сначала подключите его к окну
         cap = Text("", font_size=26, color=YELLOW)   # текст верхней подписи (содержимое заменяется позже)
@@ -295,7 +295,7 @@ def say_low(cap, text):   # только для ComposeDemo: разместит�
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # add_title / add_unit_square / add_vector вызывают self.play внутри, поэтому сначала подключите его к окну
         cap = Text("", font_size=26, color=YELLOW)   # разместить подпись внизу, чтобы освободить место для заголовка сверху

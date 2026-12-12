@@ -5,7 +5,7 @@
 ## 最速の移行（3つのステップ）
 
 1. インポートを `from manim import ...` から `from real_time_manim import ...` に変更します（RTM は完全な ManimCE 0.21.0 を同梱しています — 図形、色、アニメーションは**まったく同じように**使用されます）。
-2. 各 `construct` の先頭に2行追加します：`win = MLWindow(960, 540)` と `win.scene = self`、そして末尾に `win.close()` を追加します。
+2. 各 `construct` の先頭に2行追加します：`win = MLWindow(1920, 1080)` と `win.scene = self`、そして末尾に `win.close()` を追加します。
 3. コマンドラインでのレンダリングを `fast_record_scene(SceneName, out_path="xxx.mp4")` に置き換えます。
 
 ## 関数対応表
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成する（サイズは1920×1080に強制補正されます）
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成する（サイズは1920×1080に強制補正されます）
         win.scene = self   # シーンをウィンドウにバインドする（必須）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 正方形を1秒かけて描画する

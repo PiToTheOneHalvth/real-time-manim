@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # передать "camera_class" в Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # синий квадрат слева от кадра
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # красный квадрат справа от кадра
@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> **Примечание**: `MLWindow(960, 540)` принудительно исправляется на 1920×1080 и печатает одну строку; это не ошибка, поэтому не меняйте размер.
+> **Примечание**: `MLWindow(1920, 1080)` принудительно исправляется на 1920×1080 и печатает одну строку; это не ошибка, поэтому не меняйте размер.
 >
 > Две метки находятся **внутри** квадрата (мировые координаты), поэтому они увеличиваются вместе с ним при приближении камеры — это как раз доказательство того, что «камера действительно движется».
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # передать "random_seed" в Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # показать текущее зерно вверху экрана
         order = [0, 1, 2, 3, 4]   # подготовить список индексов 0~4
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # ширина кадра обзора: задайте 2.0 для более близкого шага, 14.0 для полного вида
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # левая цель
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # правая цель

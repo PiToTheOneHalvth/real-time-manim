@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #मैनिम विंडो जिसका नाम "self" है को RTM विंडो जिसका नाम "win" है से बाँधें
         sq = Square(color=BLUE, side_length=2.2, fill_opacity=0.7)   #नीला वर्ग
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   #छोटा पीला वर्ग
@@ -81,7 +81,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #मैनिम विंडो जिसका नाम "self" है को RTM विंडो जिसका नाम "win" है से बाँधें
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   #चार वर्गों की एक पंक्ति
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
@@ -136,7 +136,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #मैनिम विंडो जिसका नाम "self" है को RTM विंडो जिसका नाम "win" है से बाँधें
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   #बायाँ: रंग मिलाएँ
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   #दायाँ: फीका करें
@@ -179,7 +179,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #मैनिम विंडो जिसका नाम "self" है को RTM विंडो जिसका नाम "win" है से बाँधें
         a = Square(color=RED, side_length=1.4).shift(LEFT * 3.0 + UP * 1.2)   #लाल वर्ग
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   #हरा वर्ग
@@ -231,7 +231,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #मैनिम विंडो जिसका नाम "self" है को RTM विंडो जिसका नाम "win" है से बाँधें
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   #लाल वर्ग
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   #नीला वर्ग
@@ -284,7 +284,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #मैनिम विंडो जिसका नाम "self" है को RTM विंडो जिसका नाम "win" है से बाँधें
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #तीन रंगीन ऊर्ध्वाधर पट्टियाँ
         bg.arrange(RIGHT, buff=0)

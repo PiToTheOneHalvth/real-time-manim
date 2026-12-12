@@ -5,7 +5,7 @@ Se você já escreveu animações com **ManimCE** (o comando de linha `manim`) a
 ## Migração mais rápida (três passos)
 
 1. Troque o import de `from manim import ...` por `from real_time_manim import ...` (o RTM traz um ManimCE 0.21.0 completo — formas, cores e animações são usadas **exatamente da mesma maneira**);
-2. Adicione duas linhas no início de cada `construct`: `win = MLWindow(960, 540)` e `win.scene = self`, além de `win.close()` no final;
+2. Adicione duas linhas no início de cada `construct`: `win = MLWindow(1920, 1080)` e `win.scene = self`, além de `win.close()` no final;
 3. Substitua a renderização por linha de comando por `fast_record_scene(SceneName, out_path="xxx.mp4")`.
 
 ## Tabela de mapeamento de funções
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela do RTM (o tamanho é corrigido à força para 1920×1080)
+        win = MLWindow(1920, 1080)   # cria uma janela do RTM (o tamanho é corrigido à força para 1920×1080)
         win.scene = self   # vincula a cena à janela (obrigatório)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # desenha o quadrado ao longo de 1 segundo

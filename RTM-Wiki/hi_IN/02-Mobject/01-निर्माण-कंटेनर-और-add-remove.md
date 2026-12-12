@@ -33,7 +33,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         front = Square(color=RED, side_length=2.4, fill_opacity=0.8, name="hero", z_index=2)   # नाम "hero", लेयर 2
         back = Square(color=BLUE, side_length=2.4, fill_opacity=0.8)   # बाकी सब डिफ़ॉल्ट: नाम क्लास से लिया गया, z_index=0
@@ -82,7 +82,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         sq = Square(color=BLUE, side_length=1.2)   # वर्ग
         label = Text("G", font_size=48, color=YELLOW)   # टेक्स्ट: वर्ग से अलग क्लास
@@ -142,7 +142,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         box = Square(color=RED, side_length=2.6, fill_opacity=0.8)   # लाल वर्ग (फ़िल के साथ)
         disc = Circle(color=BLUE, radius=1.25, fill_opacity=0.8)   # नीली डिस्क (फ़िल के साथ)
@@ -202,7 +202,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   # पाँच रंग
         g = VGroup(*[Square(color=c, side_length=0.9) for c in colors])   # पाँच वर्गों को "VGroup" में रखें

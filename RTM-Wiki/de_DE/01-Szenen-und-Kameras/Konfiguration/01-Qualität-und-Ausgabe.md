@@ -88,7 +88,7 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # Etikettenfarbe: ein heller Hintergrund braucht eine dunkle Farbe, um lesbar zu bleiben
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         self.camera.background_color = self.BG   # "background_color" an die Kamera übergeben: das ist die Löschfarbe
         label = Text("background_color = %s" % self.BG, font_size=38,

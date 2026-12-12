@@ -1,6 +1,6 @@
 # Installation
 
-Diese Seite führt Sie durch die Installation aller Abhängigkeiten von real-time-manim. real-time-manim unterstützt **Windows 10/11** und **macOS** (es gibt keinen Linux-Build) und erfordert Python 3.11 oder höher.
+Diese Seite führt Sie durch die Installation aller Abhängigkeiten von real-time-manim. real-time-manim läuft unter **Windows 10/11**, **macOS** und **Linux** (X11, oder ein Wayland-Desktop über XWayland). Das Wheel ist plattformspezifisch und enthält die native Bibliothek unter Windows und Linux x86-64; unter macOS — und auf jeder Plattform ohne Wheel — bauen Sie sie einmal, wie unten beschrieben. Python 3.11 oder neuer ist erforderlich.
 
 Sobald alles hier installiert ist, lesen Sie [Schnellstart](02-Schnellstart.md), um Ihre erste Animation zu rendern.
 
@@ -76,6 +76,29 @@ MACOSX_DEPLOYMENT_TARGET=12 python3 -m pip install real-time-manim
 
 Das Bauen der nativen Bibliothek aus dem Quellcode erfolgt mit `bash native/build_mac.sh` (nur für die Repository-Entwicklung erforderlich).
 
+### Vulkan unter Linux (X11/XCB)
+
+Der Linux-Renderer öffnet ein X11-Fenster über XCB (ein Wayland-Desktop funktioniert über XWayland). Installieren Sie den Vulkan-Loader und die X-Client-Bibliothek:
+
+```bash
+# Debian / Ubuntu
+sudo apt install libvulkan1 libxcb1
+
+# Fedora
+sudo dnf install vulkan-loader libxcb
+```
+
+Das Linux-x86-64-Wheel enthält `vulkan_core.so` bereits — kein Build nötig. Nur auf einer anderen Architektur `bash native/build_linux.sh --install` ausführen.
+
+Eine Desktop-Sitzung ist erforderlich. Auf einem Rechner ohne Bildschirm (Server, Container, nur SSH) Xvfb verwenden:
+
+```bash
+Xvfb :99 -screen 0 1920x1080x24 &
+DISPLAY=:99 python scene.py
+```
+
+Der Vulkan-Treiber kommt von Ihrem Grafiktreiber (Mesa oder Hersteller). Ein Software-Treiber (Mesa `lavapipe`) funktioniert ebenfalls.
+
 ## 4. ffmpeg installieren (für Videoaufnahmen erforderlich)
 
 Beim Aufnehmen ist RTM auf ffmpeg angewiesen, um die Frames zu einer mp4 zusammenzusetzen, daher muss ffmpeg in Ihrem `PATH` liegen:
@@ -116,7 +139,7 @@ from real_time_manim import *
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die Szene an das Fenster binden
         text = Text("Hello, real-time-manim!")
         win.play(FadeIn(text), run_time=1.0)   # den Text über 1 Sekunde einblenden

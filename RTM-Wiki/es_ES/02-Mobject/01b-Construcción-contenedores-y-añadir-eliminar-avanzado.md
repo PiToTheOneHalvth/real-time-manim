@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         inner = VGroup(Square(color=RED, side_length=1.0), Square(color=BLUE, side_length=1.0))   # capa interna: dos cuadrados
         inner.arrange(RIGHT, buff=0.4)   # alinear la capa interna
@@ -87,7 +87,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         g = Group()   # contenedor vacío
         sq = Square(color=BLUE, side_length=1.6)   # un cuadrado con vértices
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   # un rectángulo
         self.add(rect)   # añadirlo a la escena
@@ -178,7 +178,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDefaultDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         before = Square()   # cuadrado por defecto: longitud de lado 2, blanco
         Square.set_default(side_length=1.0, color=YELLOW)   # cambiar la longitud de lado por defecto de "Square" a 1 y el color por defecto a amarillo
@@ -235,7 +235,7 @@ class WideCircle(Circle):   # subclase personalizada: cambiar la forma en un hoo
 
 class HooksDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         wc = WideCircle(radius=0.9, color=GREEN)   # subclase personalizada: estirada después de la generación
         c = Circle(radius=0.9, color=BLUE)   # un círculo simple para comparación

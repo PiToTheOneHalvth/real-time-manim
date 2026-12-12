@@ -40,7 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotate, Wait
 
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목을 작성합니다
@@ -103,7 +103,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
 
 class RotatingAxisDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목을 작성합니다
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
 
 class RotatingEdgeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목을 작성합니다

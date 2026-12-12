@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorInterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         title = Text("01b-interpolate", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
         win.play(Write(title), run_time=0.5)   #schreibt den Titel
@@ -123,7 +123,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorHelpersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         title = Text("01b-ColorHelpers", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
         win.play(Write(title), run_time=0.5)   #schreibt den Titel

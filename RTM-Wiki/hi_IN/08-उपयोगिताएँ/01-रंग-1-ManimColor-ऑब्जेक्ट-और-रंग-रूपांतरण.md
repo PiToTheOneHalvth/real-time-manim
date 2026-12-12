@@ -57,7 +57,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
@@ -130,7 +130,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
@@ -184,7 +184,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ

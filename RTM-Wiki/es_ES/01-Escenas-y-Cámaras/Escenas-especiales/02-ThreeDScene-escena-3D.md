@@ -43,7 +43,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -164,7 +164,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -247,7 +247,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama a self.play internamente, así que conéctelo primero a la ventana
         axes = self.get_axes()   # construidos desde three_d_axes_config; los ejes se cortan en el radio de la esfera

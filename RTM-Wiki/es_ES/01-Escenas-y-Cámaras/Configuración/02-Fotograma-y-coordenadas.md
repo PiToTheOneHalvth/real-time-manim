@@ -38,7 +38,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         edge_x = 14.222222 / 2   # x del borde derecho de la imagen: = "frame_width" / 2 = "frame_x_radius"
         edge_y = 8.0 / 2   # y del borde superior de la imagen: = "frame_height" / 2 = "frame_y_radius"
@@ -93,7 +93,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   # la cámara se construye aquí; CE lee el fotograma modificado
 
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   # mostrar en pantalla los radios reescritos
@@ -147,7 +147,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         edge_x = 14.222222 / 2   # x del borde derecho de la imagen: la coordenada x de "right_side"
         edge_y = 8.0 / 2   # y del borde superior de la imagen: la coordenada y de "top"

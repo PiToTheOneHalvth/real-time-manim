@@ -27,7 +27,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShiftDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6)   # blaues Quadrat
         self.add(sq)   # zur Szene hinzufügen
@@ -73,7 +73,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MoveToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         dot = Dot(color=YELLOW, radius=0.12)   # Zielpunkt
         dot.move_to(LEFT * 3.0 + UP * 1.6)   # den Zielpunkt oben links platzieren
@@ -127,7 +127,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NextToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         box = Square(color=BLUE, side_length=1.6, fill_opacity=0.6)   # die Referenz
         self.add(box)   # zur Szene hinzufügen
@@ -196,7 +196,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgeCornerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         frame = ScreenRectangle(height=6.8, color=GREY)   # ein Hinweis auf den Frame-Rand
         self.add(frame)   # zur Szene hinzufügen
@@ -248,7 +248,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CenterAlignDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # blaues Quadrat
         sq.shift(LEFT * 3.2 + UP * 1.4)   # zunächst nach oben links bewegen
