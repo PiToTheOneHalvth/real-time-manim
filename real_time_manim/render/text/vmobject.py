@@ -1169,6 +1169,7 @@ class VMobjectMixin:
         # stroke_alpha uses so (max stroke-rgba alpha) — consistent
         # with how fill_alpha uses fa (fill-rgba alpha from first element)
         stroke_alpha = min(1.0, so)
+        write_exact = False
         if exact_width and sw > 0:
             # Warped lines arrive here from `_send_line`; give them the exact
             # sub-pixel width (native's strip is `width+1` px, so use the next
@@ -1192,8 +1193,20 @@ class VMobjectMixin:
             stroke_w = max(0.0, float(int(math.ceil(sw - 1e-6)) - 1))
             stroke_width_alpha = min(1.0, sw / (stroke_w + 1.0))
         else:
-            stroke_w = max(1.0, sw) if sw > 0 else 0
-            stroke_width_alpha = 1.0
+            write_exact = (0.0 < sw <= 2.5 and not is_text
+                           and getattr(mob, '_write_active', False))
+            if write_exact:
+                # A Write interpolates its outline width 2 -> 0.  The int
+                # strip draws `width + 1` px, so the whole outline came out
+                # one pixel fat and stepped 3 -> 2 -> 1 -> 0 (the 2 -> 1 step
+                # is the visible "border snaps off").  Submit the exact
+                # fractional band through AddLineStripF: 2 px while drawing,
+                # then 2 -> 0 continuously, matching CE's Cairo stroke.
+                stroke_w = float(sw)
+                stroke_width_alpha = 1.0
+            else:
+                stroke_w = max(1.0, sw) if sw > 0 else 0
+                stroke_width_alpha = 1.0
         # Default per-vertex stroke alpha; the latex write-stroke synthesis
         # overrides this to fade the outline out as the fill comes in.
         stroke_point_alpha = a
@@ -1469,7 +1482,8 @@ class VMobjectMixin:
                 prev_pt = (p3x, p3y)
             if len(stroke_pts) >= 2:
                 runs.append(stroke_pts)
-            half_w = int(stroke_w) * 0.5 + 0.5
+            half_w = (float(stroke_w) * 0.5 if write_exact
+                      else int(stroke_w) * 0.5 + 0.5)
             for stroke_pts in runs:
                 # Guarantee every corner the axial room its mitre cut
                 # needs (see _mitre_room_filter); without it native's
@@ -1488,4 +1502,13 @@ class VMobjectMixin:
                     # belongs here: total = opacity * animation * width.
                     alphas[i] = min(1.0, stroke_alpha * stroke_point_alpha
                                     * stroke_width_alpha)
-                self.dll.AddLineStrip(coords, alphas, len(stroke_pts), int(stroke_w), sri, sgi, sbi, 1.0)
+                if write_exact:
+                    exact_fn = getattr(self.dll, "AddLineStripF", None)
+                else:
+                    exact_fn = None
+                if exact_fn is not None:
+                    exact_fn(coords, alphas, len(stroke_pts), float(stroke_w),
+                             sri, sgi, sbi, 1.0)
+                else:
+                    self.dll.AddLineStrip(coords, alphas, len(stroke_pts),
+                                          int(stroke_w), sri, sgi, sbi, 1.0)

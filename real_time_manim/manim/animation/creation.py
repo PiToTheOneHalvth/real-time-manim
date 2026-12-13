@@ -253,6 +253,25 @@ class DrawBorderThenFill(Animation):
     def begin(self) -> None:
         self.outline = self.get_outline()
         super().begin()
+        # RTM: the renderer paints the glyph's own interpolated stroke width.
+        # Tag the point-bearing leaves so a sub-pixel width is submitted as an
+        # exact band (AddLineStripF) instead of being rounded up to a full
+        # 1 px line; without the tag the last half-pixel of a Write's outline
+        # stayed solid and then vanished in one frame (CE thins it away).
+        # Text glyphs are excluded: their sender already fades a float width.
+        self._write_tagged = []
+        from ..mobject.text.text_mobject import Text
+        if not isinstance(self.mobject, Text):
+            for sm in self.mobject.family_members_with_points():
+                if not getattr(sm, "_write_active", False):
+                    sm._write_active = True
+                    self._write_tagged.append(sm)
+
+    def finish(self) -> None:
+        super().finish()
+        for sm in getattr(self, "_write_tagged", ()):
+            sm.__dict__.pop("_write_active", None)
+        self._write_tagged = []
 
     def get_outline(self) -> Mobject:
         outline = self.mobject.copy()
