@@ -185,8 +185,10 @@ def build(page, assets):
         "sys.path.insert(0, HERE)\n\n",
         "sys.path.insert(0, %r)   # manimce_shim.py lives with the tools\n\n" % TOOLS_DIR,
         extra_block,
-        ce_imports,
+        # Before `from manim import (...)`: the shim patches the RTM-only names
+        # (TypstMath, ApplyPointwiseFunctionToCenter, ...) that CE lacks.
         "from manimce_shim import MLWindow, render, concat\n",
+        ce_imports,
         body,
         "\nGROUPS = {\n",
     ]
@@ -260,7 +262,10 @@ def main():
                         continue
                     if extra.endswith((".txt", ".log")):
                         continue
-                    shutil.copyfile(src_file, os.path.join(ce_dir, extra))
+                    try:
+                        shutil.copyfile(src_file, os.path.join(ce_dir, extra))
+                    except shutil.SameFileError:
+                        pass
                 built += 1
         print("wrote", built, "twins, skipped", skipped, "RTM-only pages")
         return
