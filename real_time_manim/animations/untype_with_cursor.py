@@ -31,6 +31,13 @@ class UntypeWithCursor(Animation):
                 self._orig_so[id(mobj)] = 1.0
         Animation.__init__(self, text, run_time=run_time, **kwargs)
 
+    def get_auxiliary_mobjects(self):
+        """Same contract as :class:`TypeWithCursor`: the caret is separate.
+
+        FIXED + VERIFIED 2026-12-13 (wiki 03-动画/文字与数字/01b-带光标打字).
+        """
+        return (self.cursor,)
+
     def begin(self, t):
         self.y_cursor = self.cursor.get_center()[1]
         self.initial_cursor_y = self.y_cursor

@@ -14,7 +14,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-from manim import Circle, Square, VGroup  # noqa: E402
+from manim import Circle, Rectangle, Square, Text, VGroup  # noqa: E402
 
 from real_time_manim.camera_state import (  # noqa: E402
     Viewport, set_viewport, get_viewport,
@@ -273,6 +273,117 @@ def test_scene_updater_disables_the_bake():
     win = _PrepWindow(fast=True, hidden=True)
     win._prepare_static_layer(scene, [_Anim(moving)])
     assert win.calls == 0
+
+
+def test_cursor_painted_before_its_text_is_not_baked():
+    """A cursor whose animation moves it must never enter the static bake.
+
+    ``TypeWithCursor`` keeps the cursor outside ``anim.mobject``, so the static
+    split only saw the text's family.  When the cursor is its own root -- the
+    wiki sample ends up in exactly that state, and user code that does
+    ``self.add(cursor, text)`` puts it *before* the moving text -- the bake froze
+    it at ``begin()`` opacity 0: the caret never appeared while typing.  Only
+    roots the play cannot touch may be baked, whatever their paint order.
+    """
+    statics = [Square(side_length=0.2).move_to([i, 0, 0]) for i in range(20)]
+    text = Text("Inserting")
+    cursor = Rectangle(width=0.14, height=1.0).move_to(text[0])
+    scene = _Scene(statics + [cursor, text])       # caret painted first
+    from real_time_manim import TypeWithCursor
+    anim = TypeWithCursor(text, cursor, time_per_char=0.14)
+    ids = _static_root_ids(scene, [anim])
+    assert ids is not None
+    assert id(cursor) not in ids
+    assert all(id(m) in ids for m in statics)
+
+
+def test_untype_cursor_is_not_baked():
+    """``UntypeWithCursor`` inherits the same contract as the typing caret."""
+    statics = [Square(side_length=0.2).move_to([i, 0, 0]) for i in range(20)]
+    text = Text("Deleting")
+    cursor = Rectangle(width=0.14, height=1.0).move_to(text[0])
+    scene = _Scene(statics + [cursor, text])
+    from real_time_manim import UntypeWithCursor
+    anim = UntypeWithCursor(text, cursor, time_per_char=0.14)
+    ids = _static_root_ids(scene, [anim])
+    assert ids is not None
+    assert id(cursor) not in ids
+    assert all(id(m) in ids for m in statics)
+
+
+def test_cursor_inside_an_animation_group_is_not_baked():
+    """A grouped ``TypeWithCursor`` still declares its caret as moving."""
+    statics = [Square(side_length=0.2).move_to([i, 0, 0]) for i in range(20)]
+    text = Text("Inserting")
+    cursor = Rectangle(width=0.14, height=1.0).move_to(text[0])
+    scene = _Scene(statics + [cursor, text])
+    from real_time_manim import AnimationGroup, TypeWithCursor
+    anim = AnimationGroup(TypeWithCursor(text, cursor, time_per_char=0.14))
+    ids = _static_root_ids(scene, [anim])
+    assert ids is not None
+    assert id(cursor) not in ids
+
+
+def test_auxiliary_mobject_hook_is_honored():
+    """The declared contract must work even when the reference is not an attr.
+
+    ``get_auxiliary_mobjects`` is the publicly documented way for an animation
+    to say "I also repaint this root".  Storing the caret in a set means the
+    attribute sweep cannot see it, so this test fails if the hook is dropped.
+    """
+    statics = [Square(side_length=0.2).move_to([i, 0, 0]) for i in range(20)]
+    text = Text("Inserting")
+    cursor = Rectangle(width=0.14, height=1.0).move_to(text[0])
+    scene = _Scene(statics + [cursor, text])
+    from real_time_manim import Animation
+
+    class _Declared(Animation):
+        def __init__(self, mobject, extra):
+            super().__init__(mobject)
+            self._declared = {extra}
+
+        def get_auxiliary_mobjects(self):
+            return tuple(self._declared)
+
+    ids = _static_root_ids(scene, [_Declared(text, cursor)])
+    assert ids is not None
+    assert id(cursor) not in ids
+
+
+def test_a_dict_valued_mobject_is_not_baked():
+    """The pre-hook attribute sweep also follows dict values."""
+    statics = [Square(side_length=0.2).move_to([i, 0, 0]) for i in range(20)]
+    text = Text("Inserting")
+    cursor = Rectangle(width=0.14, height=1.0).move_to(text[0])
+    scene = _Scene(statics + [cursor, text])
+    from real_time_manim import Animation
+
+    class _DictAnim(Animation):
+        def __init__(self, mobject, extra):
+            super().__init__(mobject)
+            self.lookup = {"caret": extra}
+
+    ids = _static_root_ids(scene, [_DictAnim(text, cursor)])
+    assert ids is not None
+    assert id(cursor) not in ids
+
+
+def test_a_nested_container_mobject_is_not_baked():
+    """The sweep walks a few container levels, not just the first one."""
+    statics = [Square(side_length=0.2).move_to([i, 0, 0]) for i in range(20)]
+    text = Text("Inserting")
+    cursor = Rectangle(width=0.14, height=1.0).move_to(text[0])
+    scene = _Scene(statics + [cursor, text])
+    from real_time_manim import Animation
+
+    class _Nested(Animation):
+        def __init__(self, mobject, extra):
+            super().__init__(mobject)
+            self.data = {"layer": [{"caret": extra}]}
+
+    ids = _static_root_ids(scene, [_Nested(text, cursor)])
+    assert ids is not None
+    assert id(cursor) not in ids
 
 
 def test_always_update_mobjects_disables_the_bake():
