@@ -1193,7 +1193,7 @@ class VMobjectMixin:
             stroke_w = max(0.0, float(int(math.ceil(sw - 1e-6)) - 1))
             stroke_width_alpha = min(1.0, sw / (stroke_w + 1.0))
         else:
-            write_exact = (0.0 < sw <= 2.5 and not is_text
+            write_exact = (sw > 0.0 and not is_text
                            and getattr(mob, '_write_active', False))
             if write_exact:
                 # A Write interpolates its outline width 2 -> 0.  The int
