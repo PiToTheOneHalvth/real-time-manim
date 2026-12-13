@@ -43,7 +43,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # criar uma janela RTM
+        win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escrever o título
@@ -100,7 +100,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # criar uma janela RTM
+        win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escrever o título
@@ -142,7 +142,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # criar uma janela RTM
+        win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escrever o título
@@ -213,7 +213,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # criar uma janela RTM
+        win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escrever o título
@@ -250,7 +250,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # criar uma janela RTM
+        win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escrever o título

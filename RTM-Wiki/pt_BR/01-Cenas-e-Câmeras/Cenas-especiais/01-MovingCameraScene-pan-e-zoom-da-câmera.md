@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # passa "camera_class" para Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # quadrado azul à esquerda do quadro
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # quadrado vermelho à direita do quadro
@@ -66,7 +66,7 @@ Durante a reprodução, ele faz o fade in do quadrado esquerdo, depois verifica 
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> Nota: `MLWindow(960, 540)` é forcadamente corrigido para 1920×1080 e imprime uma linha; não é um erro, então não mude o tamanho.
+> Nota: `MLWindow(1920, 1080)` é forcadamente corrigido para 1920×1080 e imprime uma linha; não é um erro, então não mude o tamanho.
 >
 > Os dois rótulos ficam **dentro** do quadrado (coordenadas de mundo), então eles aumentam junto com ele quando a câmera dá zoom — o que é exatamente a prova de que "a câmera realmente está se movendo".
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # repassa "random_seed" para Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # mostra a semente atual no topo da tela
         order = [0, 1, 2, 3, 4]   # prepara uma lista de índices 0~4
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # largura do quadro de visão: defina como 2.0 para um passo mais próximo, 14.0 para a visão completa
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # o alvo da esquerda
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # o alvo da direita

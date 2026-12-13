@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: VGroup —— packing vector objects ==========================
 class VGroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("06-VGroup", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -71,7 +71,7 @@ class VGroupDemo(Scene):
 # ===== Sample 2: VDict —— the container with names ==========================
 class VDictDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("06-VDict", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -120,7 +120,7 @@ class VDictDemo(Scene):
 # ===== Sample 3: DashedVMobject —— dashing =================================
 class DashedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("06-DashedVMobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -160,7 +160,7 @@ class DashedDemo(Scene):
 # ===== Sample 4: VectorizedPoint —— the invisible anchor ====================
 class VectorizedPointDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("06-VectorizedPoint", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -203,7 +203,7 @@ class VectorizedPointDemo(Scene):
 # ===== Sample 5: CurvesAsSubmobjects —— splitting into segments ============
 class CurvesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("06-CurvesAsSubmobjects", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

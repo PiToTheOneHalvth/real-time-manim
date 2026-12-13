@@ -32,7 +32,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim scene을 "win"이라는 RTM 창에 바인딩합니다
         self.play = win.play   # 안전 연결: animate는 win.play가 직접 재생합니다 (move_camera 같은 scene 메서드만 실제로 self.play를 호출합니다)
         title = Text("03-polyhedron", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -93,7 +93,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim scene을 "win"이라는 RTM 창에 바인딩합니다
         self.play = win.play   # move_camera가 내부적으로 self.play를 호출하므로 먼저 창에 연결합니다
         title = Text("03-platonic", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim scene을 "win"이라는 RTM 창에 바인딩합니다
         self.play = win.play   # move_camera가 내부적으로 self.play를 호출하므로 먼저 창에 연결합니다
         title = Text("03-hull", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목

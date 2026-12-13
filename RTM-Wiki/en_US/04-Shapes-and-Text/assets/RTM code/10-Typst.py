@@ -32,7 +32,7 @@ def cap(text, mob, buff=0.35, color=GREY_B, size=18):
 # ===== Sample 1: Typst —— typesetting text / formulas with Typst ==========
 class TypstDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -63,7 +63,7 @@ class TypstDemo(Scene):
 # ===== Sample 2: TypstMath —— writing just a maths expression =============
 class TypstMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -89,7 +89,7 @@ class TypstMathDemo(Scene):
 # ===== Sample 3: automatic routing —— MathTex goes through Typst under RTM =
 class AutoRouteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("10-Typst autoroute", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

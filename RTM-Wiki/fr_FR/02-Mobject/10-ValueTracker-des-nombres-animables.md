@@ -47,7 +47,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         tracker = ValueTracker(0.0)   # valeur initiale 0
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # étiquette d'affichage
@@ -98,7 +98,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         tracker = ValueTracker(0.0)   # tracker de nombre
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # étiquette d'affichage
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         ct = ComplexValueTracker(-2 + 1j)   # tracker complexe : la valeur est stockée en interne sous la forme [real, imaginary, 0]
         cdot = Dot(color=BLUE, radius=0.12)   # point bleu

@@ -26,7 +26,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：width / height / depth =====================================
 class SizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   #4×2 的矩形
         self.add(rect)   #进场景
@@ -42,7 +42,7 @@ class SizeDemo(Scene):
 # ===== 样例 2：get_center / get_top / get_bottom / get_left / get_right ====
 class EdgesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=2.4, fill_opacity=0.4)   #2.4 见方的方块
         self.add(sq)   #进场景
@@ -65,7 +65,7 @@ class EdgesDemo(Scene):
 # ===== 样例 3：get_x / get_y / get_z / get_coord / get_corner =============
 class CoordsGetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=GREEN, side_length=2.0).shift(RIGHT * 1.5)   #右移 1.5 的方块
         self.add(sq)   #进场景
@@ -89,7 +89,7 @@ class CoordsGetDemo(Scene):
 # ===== 样例 4：length_over_dim / get_all_points ===========================
 class MeasurePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         circ = Circle(radius=1.2, color=YELLOW)   #半径 1.2 的圆
         self.add(circ)   #进场景
@@ -106,7 +106,7 @@ class MeasurePointsDemo(Scene):
 # ===== 样例 5：重心与边界点族 + 底层统计 =================================
 class StatsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         c = Circle(radius=1.4, color=BLUE)   #半径 1.4 的圆
         self.add(c)   #进场景

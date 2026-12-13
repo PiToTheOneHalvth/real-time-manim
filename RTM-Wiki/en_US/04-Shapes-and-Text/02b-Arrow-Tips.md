@@ -53,7 +53,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipsBaseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02b-add_tip / get_tip / tip_length", font_size=30, color=YELLOW)
         title.to_edge(UP)   # page title
@@ -149,7 +149,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipShapesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02b-7 tip shapes (tip_shape=...)", font_size=30, color=YELLOW)
         title.to_edge(UP)   # page title

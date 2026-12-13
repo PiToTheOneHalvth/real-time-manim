@@ -1,6 +1,6 @@
 # Qualität und Ausgabe
 
-Die Menge der Schlüssel in manims `config`, die „Qualität und Ausgabe“ steuern — Auflösung, Bildrate, Format, Ausgabedateiname, ... —, ist in RTM **größtenteils nicht angebunden**: RTM geht nicht durch den manim-Renderer, die Qualität ist fest auf 1920×1080@60 gesetzt, und Bildrate sowie Ausgabedateiname werden durch die `fps` / `out_path` der Aufnahmefunktion vorgegeben.
+Die Menge der Schlüssel in manims `config`, die „Qualität und Ausgabe“ steuern — Auflösung, Bildrate, Format, Ausgabedateiname, ... —, ist in RTM **größtenteils nicht angebunden**: RTM geht nicht durch den manim-Renderer, das Ausgabeformat wird in Python angegeben — das `MLWindow(w, h, fps=)` der Szene (Standard 1920×1080@60) entscheidet, `width=`/`height=`/`fps=` des Recorders können es überschreiben, `RTM_RESOLUTION`/`RTM_FPS` setzen einen Vorgabewert für eine Shell; den Ausgabedateinamen gibt `out_path` der Aufnahmefunktion an.
 
 Nur ein einziger Schlüssel auf dieser ganzen Seite ist tatsächlich angebunden: `background_color` (Hintergrundfarbe); ändere ihn, und die Wirkung ist sofort sichtbar — unten gibt es einen Clip. Es gibt zwei weitere Ausnahmen: `seed` wirkt indirekt, und `renderer` ist etwas, das du stattdessen nicht ausfüllen solltest.
 
@@ -14,10 +14,10 @@ Die folgende Tabelle markiert Punkt für Punkt den Anbindungsstatus von RTM und 
 
 | Parameter | Typ | Standardwert | Beschreibung |
 | --- | --- | --- | --- |
-| `pixel_width` | `int` | `1920` | nicht angebunden: die Ausgabebreite ist immer 1920, bestimmt durch die Größe von `MLWindow(w, h)` (und du kannst nur 1920×1080 übergeben) |
-| `pixel_height` | `int` | `1080` | nicht angebunden: die Ausgabehöhe ist immer 1080, wie oben |
-| `quality` | `str \| None` | `high_quality` | nicht angebunden: du **kannst** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality` **eintragen**, aber RTM hat nur die einzige Stufe 1920×1080@60, sodass sich das Bild unabhängig davon nicht ändert, was du einträgst |
-| `frame_rate` | `float` | `60` | nicht angebunden: die Bildrate wird durch `fast_record_scene(fps=...)` vorgegeben, und nur 60 wird unterstützt; alles andere wird zwangsweise korrigiert |
+| `pixel_width` | `int` | `1920` | nicht angebunden: die Ausgabebreite wird durch `MLWindow(w, h)` bestimmt (jede gerade Zahl 320–7680 px) |
+| `pixel_height` | `int` | `1080` | nicht angebunden: die Ausgabehöhe, wie oben |
+| `quality` | `str \| None` | `high_quality` | nicht angebunden: du **kannst** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality` **eintragen**, aber RTM ändert die Parameter nicht nach Stufe, das Bild bleibt unabhängig davon gleich (Größe/Bildrate über `MLWindow(w, h, fps=)`) |
+| `frame_rate` | `float` | `60` | nicht angebunden: die Bildrate wird durch `fast_record_scene(fps=...)` oder `MLWindow(..., fps=)` vorgegeben (ganze Zahl 1–240) |
 | `format` | `str \| None` | `mp4` | nicht angebunden: du **kannst** `png` / `gif` / `mp4` / `webm` / `mov` **eintragen**, aber RTM gibt nur `mp4` aus; um ein Bild pro Frame zu erhalten, nutze `segment=(...)`, um BMP zu exportieren |
 | `output_file` | `str` | `""` | nicht angebunden: der Ausgabedateiname wird durch `fast_record_scene(out_path=...)` vorgegeben |
 | `background_color` | `ManimColor` | `BLACK` | **angebunden**: der einzige Schlüssel, der funktioniert, siehe den Abschnitt unten |
@@ -49,8 +49,8 @@ Um Qualität/Ausgabe zu ändern, sind die entsprechenden Einstiegspunkte in RTM 
 
 | Was du ändern möchtest | In RTM verwenden | Beschreibung |
 | --- | --- | --- |
-| Auflösung | `MLWindow(w, h)` | nur 1920×1080; alles andere wird zwangsweise korrigiert und ein Hinweis ausgegeben |
-| Bildrate | `fast_record_scene(fps=...)` | nur 60, wie oben |
+| Auflösung | `MLWindow(w, h)` | jede gerade Zahl 320–7680 px (Fläche ≤ 33,2 Mpx); außerhalb der Matrix wird eine Hinweiszeile ausgegeben |
+| Bildrate | `fast_record_scene(fps=...)` / `MLWindow(..., fps=)` | jede ganze Zahl 1–240, wie oben |
 | Ausgabedateiname | `fast_record_scene(out_path=...)` | gib den Dateipfad direkt an; er geht nicht durch die `media_dir`-Verzeichnisvorlage |
 | Hintergrundfarbe | `self.camera.background_color` | das Beispiel weiter unten auf dieser Seite |
 | Log-Menge | `fast_record_scene(verbose=...)` | `True` gibt eine Fortschrittszeile pro Fenster aus, `False` ist der stille Modus |
@@ -59,7 +59,7 @@ Diese Schlüssel haben nichts auf dem Bildschirm zu zeigen (abgesehen von `backg
 
 > Hinweis: Diese Gruppe von Schlüsseln in einem Skript zu schreiben **löst keinen Fehler aus**, und die überwiegende Mehrheit **hat auch keine Wirkung** (zwei Ausnahmen: `seed` legt die Zufallszahlen indirekt über den Standardwert von `Scene.__init__`s `random_seed` fest; `renderer` ist stattdessen etwas, das du **nicht ausfüllen solltest**, das mitgelieferte ManimCE liest ihn).
 >
-> Die einfachste Falle ist zu denken, dass `config.frame_rate = 30` ein 30-fps-Video erzeugt — tatsächlich gibt RTM immer mit 60 fps aus. Wenn du ein Video mit einer anderen Bildrate als 60 fps möchtest, bleibt dir nur, es nach dem Rendern selbst mit ffmpeg zu konvertieren.
+> Der häufigste Fallstrick: zu glauben, `config.frame_rate = 30` erzeuge ein 30-fps-Video — dieser Schlüssel ist nicht angebunden. Für 30 fps `fps=30` an `MLWindow(...)` oder `fast_record_scene` übergeben (ganze Zahl 1–240).
 >
 > Die Kommandozeilen-Flags, die diesen Schlüsseln in ManimCE entsprechen, findest du in [04-ManimCE-CLI-Cheat-Sheet-von-RTM-nicht-unterstützt](04-ManimCE-CLI-Cheat-Sheet-von-RTM-nicht-unterstützt.md).
 
@@ -88,7 +88,7 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # Etikettenfarbe: ein heller Hintergrund braucht eine dunkle Farbe, um lesbar zu bleiben
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         self.camera.background_color = self.BG   # "background_color" an die Kamera übergeben: das ist die Löschfarbe
         label = Text("background_color = %s" % self.BG, font_size=38,

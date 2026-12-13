@@ -29,7 +29,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6).shift(LEFT * 3.5)   #das Original
         self.add(sq)   #zur Szene hinzufügen
@@ -80,7 +80,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BecomeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         circ = Circle(radius=0.9, color=ORANGE, fill_opacity=0.7)   #Kreis
         self.add(circ)   #zur Szene hinzufügen
@@ -129,7 +129,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SaveRestoreDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.7).shift(LEFT * 3.0)   #blaues Quadrat
         self.add(sq)   #zur Szene hinzufügen
@@ -169,7 +169,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TargetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         sq = Square(color=YELLOW, side_length=1.2).shift(LEFT * 3.5)   #gelbes Quadrat
         self.add(sq)   #zur Szene hinzufügen
@@ -212,7 +212,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         sq = Square(color=GREEN, side_length=1.2)   #grünes Quadrat
         self.add(sq)   #zur Szene hinzufügen
@@ -264,7 +264,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MatchSizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         ref = Rectangle(width=2.6, height=1.0, color=GREY, fill_opacity=0.5).shift(UP * 1.6)   #das Referenzrechteck
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.0)   #der proportionale Vergleich
@@ -321,7 +321,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MatchPosDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #erstellt ein RTM-Fenster
+        win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         ref = Circle(radius=0.8, color=GREY, fill_opacity=0.5).shift(UP * 1.5 + RIGHT * 2.0)   #der Referenzkreis
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + DOWN * 1.5)   #der x-Ausrichtungsvergleich

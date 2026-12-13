@@ -28,7 +28,7 @@ Hard facts (do not contradict these):
     fast_record_scene(SceneClass, "out.mp4")   # offline, no window, frame-exact
     record_scene(SceneClass, "out.mp4")        # visible window, wall-clock
 - Every scene must create an MLWindow inside construct():
-    win = MLWindow(960, 540)   # 1920x1080@60 is the default; w, h, fps= choose another
+    win = MLWindow(1920, 1080)   # 1920x1080@60 is the default; w, h, fps= choose another
     win.scene = self           # REQUIRED binding
     win.play(...)              # playback goes through the window, not self.play
     win.close()                # REQUIRED, or nothing is flushed
@@ -89,7 +89,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window (1920x1080@60 by default; w, h, fps= choose another)
+        win = MLWindow(1920, 1080)   # create an RTM window (1920x1080@60 by default; w, h, fps= choose another)
         win.scene = self   # bind the scene to the window (required)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # draw the square over 1 second

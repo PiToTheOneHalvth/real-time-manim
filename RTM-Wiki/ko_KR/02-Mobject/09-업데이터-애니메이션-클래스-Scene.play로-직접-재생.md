@@ -32,7 +32,7 @@ from real_time_manim import UpdateFromFunc
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         dot = Dot(color=YELLOW, radius=0.12).shift(LEFT * 4.0)   # 노란색 점
         lab = DecimalNumber(0, num_decimal_places=2, color=WHITE).scale(0.7)   # 표시 라벨
@@ -89,7 +89,7 @@ from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.7)   # 파란색 사각형
         self.add(sq)   # 씬에 추가
@@ -143,7 +143,7 @@ from real_time_manim import MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         ref = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   # 기준 사각형
         sat = Circle(color=PURPLE, radius=0.35)   # 위성

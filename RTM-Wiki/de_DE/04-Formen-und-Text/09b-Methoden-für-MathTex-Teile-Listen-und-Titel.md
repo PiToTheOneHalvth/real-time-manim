@@ -34,7 +34,7 @@ from real_time_manim.record import fast_record_scene
 
 class ColorByTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("09b-set_color_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -95,7 +95,7 @@ from real_time_manim.record import fast_record_scene
 
 class ColorMapDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("09b-set_color_by_tex_to_color_map", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -155,7 +155,7 @@ from real_time_manim.record import fast_record_scene
 
 class GetPartDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("09b-get_part_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -215,7 +215,7 @@ from real_time_manim.record import fast_record_scene
 
 class OpacityByTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("09b-set_opacity_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -285,7 +285,7 @@ from real_time_manim.record import fast_record_scene
 
 class PartsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("09b-MathTexPart", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -345,7 +345,7 @@ from real_time_manim.record import fast_record_scene
 
 class BulletedListDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("09b-BulletedList", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -422,7 +422,7 @@ from real_time_manim.record import fast_record_scene
 
 class TitleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
 
         # —— Standard: kommt mit einer Unterstreichung über die Bildschirmbreite ——

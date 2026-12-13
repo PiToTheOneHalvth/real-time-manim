@@ -32,7 +32,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
 # ===== 样例 1：ThreeDScene 构造参数、set_to_default_angled_camera_orientation =
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -58,7 +58,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -82,7 +82,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -106,7 +106,7 @@ class CtorAmbient(ThreeDScene):
 # ===== 样例 2：set_camera_orientation / move_camera ========================
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -146,7 +146,7 @@ class OrientationDemo(ThreeDScene):
 # ===== 样例 3：begin/stop_ambient_camera_rotation、3dillusion ==============
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -178,7 +178,7 @@ class RotationDemo(ThreeDScene):
 # ===== 样例 4：fixed_in_frame / fixed_orientation ==========================
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -244,7 +244,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = self.get_axes()   #按 three_d_axes_config 生成，坐标轴在球面半径处截断
@@ -315,5 +315,5 @@ if __name__ == "__main__":
             continue
         src = os.path.join(OUT, name + ".mp4")
         if os.path.exists(src):
-            shutil.copy(src, os.path.join(HERE, "..", PAGE + "-" + name + ".mp4"))
+            shutil.copy(src, os.path.join(ASSETS, "RTM output", PAGE + "-" + name + ".mp4"))
             print("publish ->", PAGE + "-" + name + ".mp4")

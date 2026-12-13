@@ -10,13 +10,13 @@ Diese Seite ist der einzige Ort im gesamten Wiki, der ManimCE-Inhalte enthält; 
 
 | Parameter | Typ | Standardwert | Beschreibung |
 | --- | --- | --- | --- |
-| `-ql` | Stufe | — | niedrige Qualität 854×480 @ 15 FPS. RTM-Äquivalent: keines — fest bei 1920×1080@60 |
-| `-qm` | Stufe | — | mittlere Qualität 1280×720 @ 30 FPS. RTM-Äquivalent: wie oben |
-| `-qh` | Stufe | Standard | hohe Qualität 1920×1080 @ 60 FPS. RTMs feste Ausgabe entspricht genau dieser Stufe |
-| `-qp` | Stufe | — | Produktionsqualität 2560×1440 @ 60 FPS. RTM-Äquivalent: wie oben |
-| `-qk` | Stufe | — | 4K 3840×2160 @ 60 FPS. RTM-Äquivalent: wie oben |
-| `-r, --resolution W,H` | `W,H` | aus `manim.cfg` | benutzerdefinierte Auflösung (`W;H`, `W,H`, `W-H` funktionieren alle). RTM-Äquivalent: `MLWindow(w, h)`, nur 1920×1080 |
-| `--fps, --frame_rate F` | `float` | `60` | benutzerdefinierte Bildrate. RTM-Äquivalent: `fast_record_scene(fps=...)`, nur 60 |
+| `-ql` | Stufe | — | niedrige Qualität 854×480 @ 15 FPS. RTM-Äquivalent: `MLWindow(856, 480, fps=15)` — 854 ist ungerade, die Kantenlänge muss gerade sein |
+| `-qm` | Stufe | — | mittlere Qualität 1280×720 @ 30 FPS. RTM-Äquivalent: `MLWindow(1280, 720, fps=30)` |
+| `-qh` | Stufe | Standard | hohe Qualität 1920×1080 @ 60 FPS. Das ist genau RTMs Standardausgabe (`MLWindow()` ohne Größe oder `fast_record_scene` ohne `width=`/`height=`/`fps=`) |
+| `-qp` | Stufe | — | Produktionsqualität 2560×1440 @ 60 FPS. RTM-Äquivalent: `MLWindow(2560, 1440)` |
+| `-qk` | Stufe | — | 4K 3840×2160 @ 60 FPS. RTM-Äquivalent: `MLWindow(3840, 2160)` (wird akzeptiert; nur 1080p60 ist byte-genau verifiziert) |
+| `-r, --resolution W,H` | `W,H` | aus `manim.cfg` | benutzerdefinierte Auflösung (`W;H`, `W,H`, `W-H` funktionieren alle). RTM-Äquivalent: `MLWindow(w, h)` oder `fast_record_scene(width=, height=)` |
+| `--fps, --frame_rate F` | `float` | `60` | benutzerdefinierte Bildrate. RTM-Äquivalent: `fast_record_scene(fps=...)` (ganze Zahl 1–240) |
 | `--format [png\|gif\|mp4\|webm\|mov]` | Enum | `mp4` | Ausgabeformat (`png` = nur Bilder). RTM: nur mp4; für Einzelbilder `segment=(...)` verwenden |
 | `-o, --output_file name` | `str` | automatisch benannt | gibt den Namen der Ausgabedatei an. RTM-Äquivalent: `out_path="my_video.mp4"` |
 | `--media_dir path` | Pfad | `./media` | Wurzelverzeichnis für alle Produkte wie Video/LaTeX. RTM-Äquivalent: `out_path` gibt den Dateipfad direkt an |
@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### Beispiel: Qualitätsstufen `-q`
 
-Fünf Stufen und RTMs feste Stufe nebeneinander auf dem Bildschirm: ManimCE kann von 854×480@15 bis 4K@60 wählen, während RTM nur die einzige Stufe 1920×1080@60 hat.
+Fünf Stufen neben RTMs Standardausgabe: ManimCE wählt zwischen 854×480@15 und 4K@60; RTM hat keine Stufen — Größe und Bildrate kommen direkt aus `MLWindow(w, h, fps=)` (standardmäßig 1920×1080@60).
 
 ```python
 from manim import (
@@ -91,7 +91,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QualityTiersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster "self" an das RTM-Fenster "win" binden
         rows = VGroup(
             Text("-ql    854x480 @ 15", font_size=32, color=GREY_B),
@@ -101,21 +101,21 @@ class QualityTiersDemo(Scene):
             Text("-qk    3840x2160 @ 60", font_size=32, color=GREY_B),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # die fünf Qualitätsstufen von oben nach unten anordnen
         note = Text("RTM: no tiers - size and fps are explicit", font_size=34,
-                    color=ORANGE).to_edge(DOWN, buff=0.7)   # RTM hat nur diese eine Stufe
+                    color=ORANGE).to_edge(DOWN, buff=0.7)   ##RTM hat keine Stufen: Größe und fps explizit
         self.add(rows)   # die fünf Qualitätsstufen in die Szene setzen
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   # die fünf Qualitätsstufen einblenden
-        win.play(Write(note), run_time=0.7)   # die feste Stufe von RTM schreiben
+        win.play(Write(note), run_time=0.7)   ##RTMs Standardausgabe schreiben
         win.play(Wait(0.5))   # 0,5 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Er ordnet die fünf Qualitätsstufen `-ql` bis `-qk` (Auflösung @ Bildrate) in einer Spalte an und blendet sie auf dem Bildschirm ein, wobei `-qh` gelb hervorgehoben ist — es ist RTMs feste Ausgabestufe; schließlich wird „RTM = 1920x1080 @ 60 only“ am unteren Bildrand geschrieben.
+Was dieser Code tut: Er ordnet die fünf Qualitätsstufen `-ql` bis `-qk` (Auflösung @ Bildrate) in einer Spalte an und blendet sie auf dem Bildschirm ein, wobei `-qh` gelb hervorgehoben ist — es entspricht der Standardstufe von ManimCE; schließlich wird am unteren Bildrand „RTM: no tiers - size and fps are explicit“ geschrieben.
 
-Eines genügt als Merksatz aus diesem Video: **RTM hat keine Stufen**; welche Größe/Bildrate auch immer übergeben wird, sie wird zwangsweise auf 1080p60 korrigiert (echte Aufnahmen des erzwungenen Hinweises siehe im `MLWindow`-Beispiel in [05-RTMs-Aufzeichnungs-und-Fensteroptionen](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md)).
+Eines genügt als Merksatz aus diesem Video: **RTM kennt keine Stufen**: Größe/Bildrate direkt über `MLWindow(w, h, fps=)` oder `fast_record_scene(width=, height=, fps=)` angeben (echte Aufnahmen siehe das `MLWindow`-Beispiel in [05-RTMs-Aufzeichnungs-und-Fensteroptionen](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md)).
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-quality_tiers.mp4" controls width="560"></video>
 
-> Hinweis: Die `-q`-Stufen und `--fps` haben in RTM überhaupt keinen Einstiegspunkt; die Werte, die in `MLWindow(w, h)` oder `fast_record_scene(fps=...)` eingetragen werden, dienen nur dazu, „eine Zeile erzwungenen Hinweis auszulösen“. Wer eine niedrig aufgelöste Vorschau möchte, die schneller rendert, hat als einzige Option, das Ergebnis nach dem Rendern mit ffmpeg herunterzuskalieren.
+> Hinweis: Die `-q`-Stufen und `--fps` haben in RTM keinen entsprechenden Parameter — Größe und Bildrate sind **explizit**: `MLWindow(w, h, fps=...)` oder `fast_record_scene(width=, height=, fps=)` geben aus, was übergeben wird (jede gerade Zahl 320–7680 px, ganze Zahl 1–240 fps). Für eine schnelle Vorschau in niedriger Auflösung nehmen Sie einfach mit kleinerem `width=`/`height=` auf.
 
 #### Beispiel: Kommandozeile <-> RTM-Aufruf
 
@@ -131,7 +131,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CliEquivDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster "self" an das RTM-Fenster "win" binden
         cli = Text("manim -qh -o my_video --fps 60 scene.py Hello",
                    font_size=30, color=ORANGE).shift(UP * 1.2)   # die ManimCE-Kommandozeile
@@ -154,7 +154,7 @@ Merkhilfe: `-o name` auf der Kommandozeile entspricht `out_path`, `--fps` entspr
 
 > Hinweis: Das zweite Argument von `fast_record_scene` ist direkt ein **Dateipfad** (mit `.mp4`), nicht der „Name ohne Endung“ der Kommandozeile; das Szenen-Argument kann eine Klasse, eine Instanz oder ein aufrufbares Objekt ohne Argumente sein (siehe das `scene`-Beispiel in [05-RTMs-Aufzeichnungs-und-Fensteroptionen](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md)).
 
-**Zusammenfassung**: ManimCEs Kommandozeilen-Flags existieren in RTM überhaupt nicht; die Qualität ist fest auf 1080p60, die Ausgabe wird durch die beiden Argumente `out_path`/`fps` bestimmt, und um das Ergebnis zu sehen, verwendet man `hidden=False` oder `record_scene`.
+**Zusammenfassung**: ManimCEs Kommandozeilen-Flags existieren in RTM überhaupt nicht; das Format geben das `MLWindow(w, h, fps=)` der Szene (Standard 1080p60) oder `width=`/`height=`/`fps=` des Recorders an, Ausgabepfad und Bildrate `out_path`/`fps`, und um das Ergebnis zu sehen, verwendet man `hidden=False` oder `record_scene`.
 
 Wer wirklich die Kommandozeile von ManimCE ausführen möchte (etwa nur, um einen Entwurf in niedriger Auflösung zu erhalten), installiert zuerst ManimCE separat (`pip install "real-time-manim[test]"` oder `pip install manim`); danach funktioniert der `manim`-Befehl wie gewohnt — nur ist das nicht RTMs Bild.
 

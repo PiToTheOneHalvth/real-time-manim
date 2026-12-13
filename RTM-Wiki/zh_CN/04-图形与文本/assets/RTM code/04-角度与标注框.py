@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：Angle —— 半径 / 象限 / 优角 / 圆点 / 直角折角 ================
 class AngleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-Angle", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -78,7 +78,7 @@ class AngleDemo(Scene):
 # ===== 样例 2：Angle.from_three_points —— 三点定角 =========================
 class AngleThreePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-Angle.from_three_points", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -99,7 +99,7 @@ class AngleThreePointsDemo(Scene):
 # ===== 样例 3：RightAngle —— 直角标记的长度与颜色 ==========================
 class RightAngleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-RightAngle", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -133,7 +133,7 @@ class RightAngleDemo(Scene):
 # ===== 样例 4：SurroundingRectangle —— 颜色 / 间距 / 圆角 ==================
 class SurroundingDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-SurroundingRectangle", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -166,7 +166,7 @@ class SurroundingDemo(Scene):
 # ===== 样例 5：BackgroundRectangle —— 垫底色 / 描边 / 不透明度 / 边距 =====
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-BackgroundRectangle", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -197,7 +197,7 @@ class BackgroundDemo(Scene):
 # ===== 样例 6：Cross / Underline —— 否定的两种画法 =========================
 class CrossUnderlineDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-Cross / Underline", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

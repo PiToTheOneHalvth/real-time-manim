@@ -32,7 +32,7 @@ def cap(text, mob, buff=0.35, color=GREY_B, size=18):
 # ===== Sample 1: Code —— syntax-highlighted code blocks ===================
 class CodeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("11-Code", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -71,7 +71,7 @@ class CodeDemo(Scene):
 # ===== Sample 2: Code.get_styles_list —— the available colour schemes =====
 class StylesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("11-Code.get_styles_list", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

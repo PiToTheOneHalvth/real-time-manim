@@ -31,7 +31,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: sort / shuffle / invert =================================
 class SortShuffleInvertDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   # five colours
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # five distinct scattered positions
@@ -54,7 +54,7 @@ class SortShuffleInvertDemo(Scene):
 # ===== Sample 2: apply_to_family =========================================
 class ApplyFamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         v = VGroup(*[Square(color=BLUE, side_length=0.9) for _ in range(3)])   # three squares
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
@@ -72,7 +72,7 @@ class ApplyFamilyDemo(Scene):
 # ===== Sample 3: the point-along-path family =============================
 class PathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         line = Line(LEFT * 3.5, RIGHT * 0.5, color=YELLOW).shift(UP * 1.5)   # a line segment
         self.add(line)   # add to the scene

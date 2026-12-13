@@ -39,7 +39,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UncreateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-Uncreate", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # вывести заголовок
@@ -105,7 +105,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnwriteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-Unwrite", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # вывести заголовок
@@ -166,7 +166,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class AddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-Add", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # вывести заголовок

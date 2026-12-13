@@ -45,7 +45,7 @@ class CtorDemo(Scene):
         super().__init__(random_seed=self.SEED, **kwargs)   #passa "random_seed" para Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a cena manim chamada "self" à janela RTM chamada "win"
         info = VGroup(
             Text("random_seed=%d" % self.SEED, font_size=36, color=YELLOW),
@@ -104,7 +104,7 @@ class LifeDemo(Scene):
         print("tear_down ran")   #(o RTM também chama isto desde 2026-10-16: o try/finally do ciclo de vida de gravação garante uma execução)
 
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #título na tela
         self.add(title)   #adiciona o título à cena
@@ -119,7 +119,7 @@ O fato de o quadrado poder ser desenhado prova que `setup()` executa antes de `c
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 
-> Nota: `MLWindow(960, 540)` é corrigido à força para 1920×1080 e imprime uma linha de aviso; isso não é um erro, e você não precisa mudar o tamanho.
+> Nota: `MLWindow(1920, 1080)` é corrigido à força para 1920×1080 e imprime uma linha de aviso; isso não é um erro, e você não precisa mudar o tamanho.
 >
 > Coloque qualquer preparação compartilhada por várias cenas em `setup()` — o RTM adicionou uma chamada de ciclo de vida dedicada para isso, e o visor `self.camera.frame` de `MovingCameraScene` é criado em `setup()`.
 
@@ -161,7 +161,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TimeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a cena manim chamada "self" à janela RTM chamada "win"
         sq = Square(color=GREEN).shift(DOWN)   #um quadrado que se move, provando que o tempo realmente passa
         label = Text("scene.time = 0.00", font_size=40, color=YELLOW).to_edge(UP)   #rótulo mostrando self.time

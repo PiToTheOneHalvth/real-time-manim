@@ -51,7 +51,7 @@ class CtorAngleDemo(ThreeDScene):
         super().__init__(camera_class=partial(ThreeDCamera, phi=70 * DEGREES, theta=-60 * DEGREES), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         axes = ThreeDAxes()   #the default 3D axes
@@ -72,7 +72,7 @@ class CtorLightDemo(ThreeDScene):
             ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         axes = ThreeDAxes()   #the default 3D axes
@@ -89,7 +89,7 @@ class CtorLightDemo(ThreeDScene):
 
 class CtorShadingDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         axes = ThreeDAxes()   #the default 3D axes
@@ -120,7 +120,7 @@ What this code does: three contrasted segments.
 > - a frame-extraction-verified conclusion: `ThreeDCamera`'s own `phi`/`theta`/`gamma`/`zoom` constructor parameters **both take effect** under RTM and ManimCE (segment 1); what is really "stored but unused" is `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` on the `ThreeDScene` side.
 > - even so, in everyday use it is still best to explicitly call `self.set_camera_orientation(...)` in `construct` — it does not depend on the constructor chain and is the most direct and easiest to change.
 > - `shading_factor`/`default_distance` are dead parameters in 0.21, so don't bother tuning them.
-> - `MLWindow(960, 540)` being forcibly corrected to 1920×1080 is a normal hint.
+> - `MLWindow(1920, 1080)` being forcibly corrected to 1920×1080 is a normal hint.
 
 ### ThreeDCamera view parameters (get_* / set_* / get_value_trackers)
 
@@ -158,7 +158,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ViewZoomDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         cam = self.camera   #ThreeDScene's built-in ThreeDCamera
@@ -185,7 +185,7 @@ class ViewZoomDemo(ThreeDScene):
 
 class ViewTrackerDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         cam = self.camera   #ThreeDScene's built-in ThreeDCamera
@@ -205,7 +205,7 @@ class ViewTrackerDemo(ThreeDScene):
 
 class ViewAngleDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         cam = self.camera   #ThreeDScene's built-in ThreeDCamera
@@ -268,7 +268,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #move_camera calls self.play internally, so wire it to the window first
         cam = self.camera   #ThreeDScene's built-in ThreeDCamera
@@ -330,7 +330,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ProjectDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         cam = self.camera   #ThreeDScene's built-in ThreeDCamera
@@ -353,7 +353,7 @@ class ProjectDemo(ThreeDScene):
 
 class ExponentialDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it to the window first
         cam = self.camera   #ThreeDScene's built-in ThreeDCamera

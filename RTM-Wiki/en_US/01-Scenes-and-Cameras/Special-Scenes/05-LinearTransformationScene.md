@@ -46,7 +46,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # pass the keys in "KW" to LinearTransformationScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # apply_* calls self.play internally, so wire it to the window first
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # top title shows the current constructor parameters
@@ -130,7 +130,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # every apply_* calls self.play internally, so wire it to the window first
         cap = Text("", font_size=26, color=YELLOW)   # top caption text (content swapped later)
@@ -202,7 +202,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # every apply_* calls self.play internally, so wire it to the window first
         cap = Text("", font_size=26, color=YELLOW)   # top caption text (content swapped later)
@@ -295,7 +295,7 @@ def say_low(cap, text):   # for ComposeDemo only: put the caption at the bottom 
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # add_title / add_unit_square / add_vector call self.play internally, so wire it to the window first
         cap = Text("", font_size=26, color=YELLOW)   # put the caption at the bottom to make room for the title at the top

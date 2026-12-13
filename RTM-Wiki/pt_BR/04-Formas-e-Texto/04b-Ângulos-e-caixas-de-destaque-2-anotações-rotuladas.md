@@ -39,7 +39,7 @@ from real_time_manim.record import fast_record_scene
 
 class LabelDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04b-Label", font_size=30, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escreve o título
@@ -126,7 +126,7 @@ from real_time_manim.record import fast_record_scene
 
 class LabeledLineDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04b-LabeledLine", font_size=30, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escreve o título
@@ -198,7 +198,7 @@ from real_time_manim.record import fast_record_scene
 
 class LabeledArrowDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04b-LabeledArrow", font_size=30, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escreve o título
@@ -265,7 +265,7 @@ from real_time_manim.record import fast_record_scene
 
 class LabeledPolygramDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04b-LabeledPolygram", font_size=30, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.5)   # escreve o título

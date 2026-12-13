@@ -37,7 +37,7 @@ class AddSoundDemo(Scene):
     GAIN = 6.0   #ganho de volume (dB): mude para 0 para o volume original, ou -6 para algo mais baixo
 
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   #um método de cena chama self.play internamente, então conecte-o primeiro
         beep = os.path.join(os.path.dirname(os.path.abspath(__file__)), "beep.wav")   #o "bipe" do exemplo

@@ -27,7 +27,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShiftDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6)   # carré bleu
         self.add(sq)   # l’ajoute à la scène
@@ -73,7 +73,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MoveToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         dot = Dot(color=YELLOW, radius=0.12)   # point cible
         dot.move_to(LEFT * 3.0 + UP * 1.6)   # place le point cible en haut à gauche
@@ -127,7 +127,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NextToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         box = Square(color=BLUE, side_length=1.6, fill_opacity=0.6)   # la référence
         self.add(box)   # l’ajoute à la scène
@@ -196,7 +196,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgeCornerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         frame = ScreenRectangle(height=6.8, color=GREY)   # un repère pour le bord de l’image
         self.add(frame)   # l’ajoute à la scène
@@ -248,7 +248,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CenterAlignDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # carré bleu
         sq.shift(LEFT * 3.2 + UP * 1.4)   # le déplace d’abord en haut à gauche

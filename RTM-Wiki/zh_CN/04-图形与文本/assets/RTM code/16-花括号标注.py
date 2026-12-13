@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：Brace —— 朝向 / 间距 / 尖锐度 / 描边填充 / 方法 ==============
 class BraceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-Brace", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -83,7 +83,7 @@ class BraceDemo(Scene):
 # ===== 样例 2：BraceText —— 花括号 + 普通文本一步到位 =====================
 class BraceTextDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-BraceText", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -115,7 +115,7 @@ class BraceTextDemo(Scene):
 # ===== 样例 3：BraceLabel —— 默认 MathTex 标签 + 四个方法 ==================
 class BraceLabelDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-BraceLabel", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -147,7 +147,7 @@ class BraceLabelDemo(Scene):
 # ===== 样例 4：BraceBetweenPoints —— 标两点之间的距离 ======================
 class BraceBetweenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-BraceBetweenPoints", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -184,7 +184,7 @@ class BraceBetweenDemo(Scene):
 # ===== 样例 5：ArcBrace —— 弧线花括号 ======================================
 class ArcBraceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-ArcBrace", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

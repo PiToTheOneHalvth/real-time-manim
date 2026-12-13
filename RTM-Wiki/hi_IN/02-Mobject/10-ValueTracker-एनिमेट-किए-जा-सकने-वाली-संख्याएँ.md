@@ -47,7 +47,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         tracker = ValueTracker(0.0)   # प्रारंभिक मान 0
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # readout लेबल
@@ -98,7 +98,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         tracker = ValueTracker(0.0)   # संख्या tracker
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # readout लेबल
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         ct = ComplexValueTracker(-2 + 1j)   # complex tracker: मान आंतरिक रूप से [real, imaginary, 0] के रूप में संग्रहीत होता है
         cdot = Dot(color=BLUE, radius=0.12)   # नीला बिंदु

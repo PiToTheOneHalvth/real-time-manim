@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   # 빨간 사각형
         self.add(s)   # 씬에 추가
@@ -102,7 +102,7 @@ class PulseSquare(Square):   # 사용자 정의 하위 클래스: 일반 메서�
 
 class OverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   # 왼쪽: 직접 호출
         ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   # 오른쪽: animate를 통해 호출
@@ -156,7 +156,7 @@ class FlashSquare(Square):   # 레지스트리를 위한 단순 전달 클래스
 
 class AddOverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   # 등록: FadeIn이 FadeOut이 됨
         print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   # 조회: 등록된 함수 가져오기

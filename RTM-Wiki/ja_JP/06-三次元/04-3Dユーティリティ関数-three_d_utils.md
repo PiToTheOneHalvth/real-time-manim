@@ -23,6 +23,8 @@ get_3d_vmob_end_corner_index(vmob: VMobject) -> int
 
 #### サンプル: 開始/終了コーナーと法線マーカー
 
+半透明の立方体から1つの面を取り出し、その開始コーナー（赤い球）と終了コーナー（黄色い球）をマークし、グラデーションの端点と開始/終了の法線をコンソールに出力します。
+
 ```python
 from real_time_manim import ThreeDScene, Cube, Dot3D, Arrow3D, Text, \
     GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES, \
@@ -34,7 +36,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成する
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成する
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインドする
         self.play = win.play   # move_cameraは内部でself.playを呼び出すため、まずウィンドウに接続する
         title = Text("04-corners", font_size=34, color=YELLOW).to_edge(UP)   # サンプルのタイトル
@@ -92,6 +94,8 @@ get_3d_vmob_end_corner_unit_normal(vmob: VMobject) -> Vector3D
 
 #### サンプル: アンカーインデックスでの `get_3d_vmob_unit_normal`
 
+立方体の側面から開始 / 中間 / 終了の3つのアンカーを取り出し、それぞれ面に垂直な緑の法線矢印を描きます。
+
 ```python
 from real_time_manim import ThreeDScene, Cube, VGroup, Arrow3D, Text, \
     GREEN, GREY_B, YELLOW, UP, DOWN, DEGREES, \
@@ -100,7 +104,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成する
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成する
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインドする
         self.play = win.play   # move_cameraは内部でself.playを呼び出すため、まずウィンドウに接続する
         title = Text("04-face_normals", font_size=34, color=YELLOW).to_edge(UP)   # サンプルのタイトル

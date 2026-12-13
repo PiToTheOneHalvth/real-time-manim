@@ -45,7 +45,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeInDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену "self" к окну RTM "win"
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -127,7 +127,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeOutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену "self" к окну RTM "win"
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -186,7 +186,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SwapGroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену "self" к окну RTM "win"
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок

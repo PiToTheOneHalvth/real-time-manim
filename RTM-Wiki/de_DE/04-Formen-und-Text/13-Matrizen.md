@@ -53,7 +53,7 @@ from real_time_manim.record import fast_record_scene
 
 class MatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-Matrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -173,7 +173,7 @@ from real_time_manim.record import fast_record_scene
 
 class DecimalMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-DecimalMatrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -248,7 +248,7 @@ from real_time_manim.record import fast_record_scene
 
 class IntegerMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-IntegerMatrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -317,7 +317,7 @@ from real_time_manim.record import fast_record_scene
 
 class MobjectMatrixDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-MobjectMatrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -384,7 +384,7 @@ from real_time_manim.record import fast_record_scene
 
 class DetTextDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-get_det_text", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -447,7 +447,7 @@ from real_time_manim.record import fast_record_scene
 
 class TexStringDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-matrix_to_tex_string", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben
@@ -503,7 +503,7 @@ from real_time_manim.record import fast_record_scene
 
 class TexMobjectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-matrix_to_mobject", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel schreiben

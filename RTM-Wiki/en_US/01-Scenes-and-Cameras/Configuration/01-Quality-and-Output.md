@@ -59,7 +59,7 @@ None of these keys change what is drawn (apart from `background_color`), so this
 
 > Note: setting these keys in a script **does not raise an error**, and the vast majority **have no effect** (two exceptions: `seed` indirectly fixes the random numbers through the default value of `Scene.__init__`'s `random_seed`; `renderer` is one you **should not set**, since the bundled ManimCE reads it).
 >
-> The easiest pitfall is thinking that `config.frame_rate = 30` will produce a 30fps video — in fact RTM always outputs at 60fps. If you want a non-60fps video, your only option is to convert it yourself with ffmpeg after rendering.
+> The easiest pitfall is thinking `config.frame_rate = 30` produces a 30fps video — that key is not wired up. For 30fps, pass `fps=30` to `MLWindow(...)` or `fast_record_scene` (an integer 1–240).
 >
 > For the command-line flags corresponding to these keys in ManimCE, see [04-ManimCE-CLI-Cheat-Sheet](04-ManimCE-CLI-Cheat-Sheet.md).
 

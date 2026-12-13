@@ -51,7 +51,7 @@ class CtorAngleDemo(ThreeDScene):
         super().__init__(camera_class=partial(ThreeDCamera, phi=70 * DEGREES, theta=-60 * DEGREES), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -72,7 +72,7 @@ class CtorLightDemo(ThreeDScene):
             ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -89,7 +89,7 @@ class CtorLightDemo(ThreeDScene):
 
 class CtorShadingDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -120,7 +120,7 @@ class CtorShadingDemo(ThreeDScene):
 > - 抽帧验证过的结论：`ThreeDCamera` 自己的 `phi`/`theta`/`gamma`/`zoom` 构造参数在 RTM 与 ManimCE 两个引擎下**都生效**（第 1 段）；真正「只存不用」的是 `ThreeDScene` 那边的 `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation`。
 > - 即便如此，日常还是建议在 `construct` 里显式 `self.set_camera_orientation(...)`——不依赖构造链路，最直观也最好改。
 > - `shading_factor`/`default_distance` 两个参数在 0.21 里是死参数，别费劲调。
-> - `MLWindow(960, 540)` 就真的出 960×540；矩阵外的尺寸会打印一行提示。
+> - `MLWindow(w, h)` 请求多大就出多大；合法但未测试的组合打印一行提示。
 
 ### ThreeDCamera 视角参数（get_* / set_* / get_value_trackers）
 
@@ -158,7 +158,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ViewZoomDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -185,7 +185,7 @@ class ViewZoomDemo(ThreeDScene):
 
 class ViewTrackerDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -205,7 +205,7 @@ class ViewTrackerDemo(ThreeDScene):
 
 class ViewAngleDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -268,7 +268,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -330,7 +330,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ProjectDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -353,7 +353,7 @@ class ProjectDemo(ThreeDScene):
 
 class ExponentialDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera

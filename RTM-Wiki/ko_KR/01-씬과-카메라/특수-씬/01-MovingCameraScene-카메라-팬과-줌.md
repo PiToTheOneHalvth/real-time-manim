@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # "camera_class"를 Scene.__init__에 넘겨요
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # 프레임 왼쪽의 파란 사각형
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # 프레임 오른쪽의 빨간 사각형
@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 참고: `MLWindow(960, 540)`은 1920×1080으로 강제 보정되고 한 줄을 출력해요; 오류가 아니니 크기를 바꾸지 마세요.
+> 참고: `MLWindow(w, h)`는 요청한 크기 그대로 출력해요(짝수 변 320–7680); 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
 >
 > 두 레이블은 사각형 **안에**(월드 좌표) 있으므로, 카메라가 줌인하면 사각형과 함께 커져요 — 이것이 바로 "카메라가 정말 움직이고 있다"는 증거예요.
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # "random_seed"를 Scene.__init__으로 전달해요
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # 현재 시드를 화면 위쪽에 표시해요
         order = [0, 1, 2, 3, 4]   # 인덱스 리스트 0~4를 준비해요
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # 뷰 프레임 너비: 더 가까이 가려면 2.0, 전체 뷰는 14.0으로 설정하세요
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # 왼쪽 목표
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # 오른쪽 목표

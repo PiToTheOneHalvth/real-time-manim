@@ -67,7 +67,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LinesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02-Line / DashedLine / TangentLine / Elbow", font_size=28, color=YELLOW)
         title.to_edge(UP)   # título de la página
@@ -164,7 +164,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02-Arrow / Vector / DoubleArrow", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título de la página

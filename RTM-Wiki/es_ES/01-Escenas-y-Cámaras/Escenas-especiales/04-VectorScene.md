@@ -56,7 +56,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   # pasa "basis_vector_stroke_width" a VectorScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # add_plane / add_axes llaman internamente a self.play, así que conéctelo antes a la ventana
         cap = Text("", font_size=28, color=YELLOW)   # texto del rótulo superior (el contenido se cambia después)
@@ -126,7 +126,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # add_vector llama internamente a self.play, así que conéctelo antes a la ventana
         cap = Text("", font_size=28, color=YELLOW)   # texto del rótulo superior (el contenido se cambia después)
@@ -188,7 +188,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # varios métodos siguientes llaman internamente a self.play, así que conéctelo antes a la ventana
         cap = Text("", font_size=28, color=YELLOW)   # texto del rótulo superior (el contenido se cambia después)
@@ -258,7 +258,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         cap = Text("", font_size=28, color=YELLOW)   # texto del rótulo superior (el contenido se cambia después)
         cap.to_edge(UP)   # mueve el título al borde superior del fotograma
@@ -317,7 +317,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # vector_to_coords llama internamente a self.play, así que conéctelo antes a la ventana
         cap = Text("", font_size=28, color=YELLOW)   # texto del rótulo superior (el contenido se cambia después)

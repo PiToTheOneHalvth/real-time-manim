@@ -22,7 +22,7 @@ Transform(mobject, target_mobject, path_func=None, path_arc=0, path_arc_axis=Non
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | —（必填） | 被变形的源对象（会被原地改变） |
-| `target_mobject` | `Mobject` | —（**必填，无默认**） | 变形目标。RTM 自有 `Transform` **必须显式传**（没有 `=None` 默认）
+| `target_mobject` | `Mobject` | —（**必填，无默认**） | 变形目标。RTM 自有 `Transform` **必须显式传**（没有 `=None` 默认） |
 | `path_func` | `Callable \| None` | `None` | 自定义路径函数 `(start_pts, end_pts, alpha) -> pts`，见 `manim.utils.paths` |
 | `path_arc` | `float` | `0` | 圆弧角度（弧度），`>0` 逆时针 |
 | `path_arc_axis` | `np.ndarray \| None` | `None`（→ `OUT`） | 圆弧旋转轴（3D 时用）；`None` 时内部按 `[0,0,1]` 处理 |

@@ -15,8 +15,8 @@ RTM **没有命令行**：不装 `manim` CLI 那套旗标，画幅由 `MLWindow(
 | `-qh` | 档位 | 默认 | 高画质 1920×1080 @ 60 FPS。这就是 RTM 的默认输出（`MLWindow()` 不写尺寸，或 `fast_record_scene` 不给 `width=`/`height=`/`fps=`） |
 | `-qp` | 档位 | — | 生产画质 2560×1440 @ 60 FPS。RTM 等价：`MLWindow(2560, 1440)` |
 | `-qk` | 档位 | — | 4K 3840×2160 @ 60 FPS。RTM 等价：`MLWindow(3840, 2160)`（会被接受；只有 1080p60 是逐字节校验的） |
-| `-r, --resolution W,H` | `W,H` | 取自 `manim.cfg` | 自定义分辨率（`W;H`、`W,H`、`W-H` 均可）。RTM 等价：`MLWindow(w, h)`，只能 1920×1080 |
-| `--fps, --frame_rate F` | `float` | `60` | 自定义帧率。RTM 等价：`fast_record_scene(fps=...)`，只能 60 |
+| `-r, --resolution W,H` | `W,H` | 取自 `manim.cfg` | 自定义分辨率（`W;H`、`W,H`、`W-H` 均可）。RTM 等价：`MLWindow(w, h)` 或 `fast_record_scene(width=, height=)` |
+| `--fps, --frame_rate F` | `float` | `60` | 自定义帧率。RTM 等价：`fast_record_scene(fps=...)`（整数 1–240） |
 | `--format [png\|gif\|mp4\|webm\|mov]` | 枚举 | `mp4` | 输出格式（`png`=只出图）。RTM：只出 mp4；逐帧出图用 `segment=(...)` |
 | `-o, --output_file 名称` | `str` | 自动命名 | 指定输出文件名。RTM 等价：`out_path="my_video.mp4"` |
 | `--media_dir 路径` | 路径 | `./media` | 视频/LaTeX 等所有产物的根目录。RTM 等价：`out_path` 直接给文件路径 |
@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### 样例：画质档位 `-q`
 
-五个档位和 RTM 的固定档位上屏对照：ManimCE 可以在 854×480@15 到 4K@60 之间挑，RTM 只有 1920×1080@60 一档。
+五个档位和 RTM 的默认输出并排对照：ManimCE 可以在 854×480@15 到 4K@60 之间挑；RTM 没有档位，尺寸和帧率由 `MLWindow(w, h, fps=)` 直接给（默认 1920×1080@60）。
 
 ```python
 from manim import (
@@ -91,7 +91,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QualityTiersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         rows = VGroup(
             Text("-ql    854x480 @ 15", font_size=32, color=GREY_B),
@@ -101,10 +101,10 @@ class QualityTiersDemo(Scene):
             Text("-qk    3840x2160 @ 60", font_size=32, color=GREY_B),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #五档画质从上到下排好
         note = Text("RTM: no tiers - size and fps are explicit", font_size=34,
-                    color=ORANGE).to_edge(DOWN, buff=0.7)   #RTM 只有这一档
+                    color=ORANGE).to_edge(DOWN, buff=0.7)   ##RTM 没有档位：尺寸和帧率直接给
         self.add(rows)   #把五档画质放进场景
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   #五档画质淡入
-        win.play(Write(note), run_time=0.7)   #写出 RTM 的固定档位
+        win.play(Write(note), run_time=0.7)   ##写出 RTM 的默认输出
         win.play(Wait(0.5))   #进行 0.5s 的等待
         win.close()   #关闭 RTM 窗口
 ```
@@ -131,7 +131,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CliEquivDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         cli = Text("manim -qh -o my_video --fps 60 scene.py Hello",
                    font_size=30, color=ORANGE).shift(UP * 1.2)   #ManimCE 的命令行

@@ -43,7 +43,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -115,7 +115,7 @@ class GraphLayoutDemo(Scene):
     CONFIG = {}           # "layout_config": लेआउट एल्गोरिथ्म kwargs (जैसे spring का यादृच्छिक बीज)
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -180,7 +180,7 @@ class DiGraphTipDemo(Scene):
     TIP = None   # सिरा कॉन्फ़िग: None डिफ़ॉल्ट आकार का उपयोग करता है, {...} सिरे को एक स्तर बड़ा करता है
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -244,7 +244,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें

@@ -41,7 +41,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("02-surface", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -109,7 +109,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("02-sphere", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -163,7 +163,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("02-torus", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -205,7 +205,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeshDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ouvre une fenêtre RTM
+        win = MLWindow(1920, 1080)   # ouvre une fenêtre RTM
         win.scene = self
         self.set_camera_orientation(phi=58 * DEGREES, theta=0)
 

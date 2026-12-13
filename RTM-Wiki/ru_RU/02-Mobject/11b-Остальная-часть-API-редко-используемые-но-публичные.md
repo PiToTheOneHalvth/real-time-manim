@@ -58,7 +58,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SortShuffleInvertDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   # пять цветов
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # пять различных разбросанных позиций
@@ -114,7 +114,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyFamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         v = VGroup(*[Square(color=BLUE, side_length=0.9) for _ in range(3)])   # три квадрата
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
@@ -165,7 +165,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         line = Line(LEFT * 3.5, RIGHT * 0.5, color=YELLOW).shift(UP * 1.5)   # отрезок
         self.add(line)   # добавить в сцену

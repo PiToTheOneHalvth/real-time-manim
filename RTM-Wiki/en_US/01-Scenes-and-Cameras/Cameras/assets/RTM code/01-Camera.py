@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: background_color / background_opacity =====================
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #a blue square as a reference
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #caption at the top
@@ -47,7 +47,7 @@ class BackgroundDemo(Scene):
 # ===== Sample 2: is_in_frame =================================================
 class IsInFrameDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         near = Square(color=BLUE).set_fill(BLUE, 0.8)   #the square in the middle of the screen: inside the viewfinder
         far = Circle(radius=0.8, color=RED).shift(RIGHT * 10)   #the distant circle: outside the viewfinder
@@ -67,7 +67,7 @@ class IsInFrameDemo(Scene):
 # ===== Sample 3: use_z_index =================================================
 class UseZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         a = Square(color=BLUE).set_fill(BLUE, 0.9).shift(LEFT * 0.4)   #the blue square: added to the scene first
         a.z_index = 1   #high z-order: drawn on top when use_z_index=True

@@ -38,7 +38,7 @@ class PlayDemo(Scene):
     RUN_TIME = 0.6   #एनिमेशन अवधि: आधी गति वाला संस्करण देखने के लिए इसे 1.2 करें
 
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim scene को "win" नामक RTM विंडो से बाँधें
         a = Circle(color=RED).shift(LEFT * 2.5)   #बाईं ओर का वृत्त
         b = Square(color=GREEN).shift(RIGHT * 2.5)   #दाईं ओर का वर्ग
@@ -97,7 +97,7 @@ class WaitDemo(Scene):
     FLAVOR = "play_wait"   #प्रतीक्षा रूप: चार प्रकार, नीचे उपवर्ग देखें
 
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim scene को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   #self.wait / self.pause / self.wait_until आंतरिक रूप से self.play कॉल करते हैं, इसलिए पहले इसे जोड़ें
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #स्क्रीन के शीर्ष पर वर्तमान रूप दिखाएँ
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim scene को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   #एक scene मेथड आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे जोड़ें
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject-स्तरीय updater द्वारा चलाया जाने वाला वर्ग

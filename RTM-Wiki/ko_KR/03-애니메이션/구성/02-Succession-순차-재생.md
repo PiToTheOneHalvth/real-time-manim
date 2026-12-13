@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("02-Succession", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기
@@ -77,7 +77,7 @@ from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("02-SuccessionRateFunc", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기

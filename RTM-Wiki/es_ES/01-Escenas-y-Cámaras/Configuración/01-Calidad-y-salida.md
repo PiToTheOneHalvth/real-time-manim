@@ -1,6 +1,6 @@
 # Calidad y salida
 
-El conjunto de claves de `config` de manim que gobiernan la «calidad y salida» —resolución, tasa de fotogramas, formato, nombre del archivo de salida, ...— **en su mayoría no están cableadas** en RTM: RTM no pasa por el renderizador de manim, la calidad está fijada en 1920×1080@60, y la tasa de fotogramas y el nombre del archivo de salida vienen dados por el `fps` / `out_path` de la función de grabación.
+El conjunto de claves de `config` de manim que gobiernan la «calidad y salida» —resolución, tasa de fotogramas, formato, nombre del archivo de salida, ...— **en su mayoría no están cableadas** en RTM: RTM no pasa por el renderizador de manim, el formato de salida se da en Python — lo decide el `MLWindow(w, h, fps=)` de la escena (1920×1080@60 por defecto), los `width=`/`height=`/`fps=` del grabador pueden sobrescribirlo, y `RTM_RESOLUTION`/`RTM_FPS` fijan el valor predeterminado de un shell; el nombre del archivo de salida lo da el `out_path` de la función de grabación.
 
 Solo una clave de toda esta página está realmente cableada: `background_color` (color de fondo); cámbiela y el efecto es inmediato — hay un clip más abajo. Hay otras dos excepciones: `seed` surte efecto de forma indirecta, y `renderer` es, en cambio, algo que no debería rellenar.
 
@@ -14,10 +14,10 @@ La siguiente tabla marca, punto por punto, el estado de cableado de RTM y «qui�
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
-| `pixel_width` | `int` | `1920` | no cableada: el ancho de salida es siempre 1920, determinado por el tamaño de `MLWindow(w, h)` (y solo puede pasar 1920×1080) |
-| `pixel_height` | `int` | `1080` | no cableada: el alto de salida es siempre 1080, igual que la anterior |
-| `quality` | `str \| None` | `high_quality` | no cableada: **puede rellenar** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality`, pero RTM solo tiene el único nivel 1920×1080@60, así que lo que rellene no cambia la imagen |
-| `frame_rate` | `float` | `60` | no cableada: la tasa de fotogramas viene dada por `fast_record_scene(fps=...)`, y solo se admite 60; cualquier otro valor se corrige a la fuerza |
+| `pixel_width` | `int` | `1920` | no cableada: el ancho de salida lo decide `MLWindow(w, h)` (cualquier valor par de 320–7680 px) |
+| `pixel_height` | `int` | `1080` | no cableada: el alto de salida, igual que la anterior |
+| `quality` | `str \| None` | `high_quality` | no cableada: **puede rellenar** `low_quality` / `medium_quality` / `high_quality` / `production_quality` / `fourk_quality`, pero RTM no cambia ningún parámetro por nivel: rellene lo que rellene, la imagen no cambia (el tamaño y la tasa se eligen con `MLWindow(w, h, fps=)`) |
+| `frame_rate` | `float` | `60` | no cableada: la tasa de fotogramas la dan `fast_record_scene(fps=...)` o `MLWindow(..., fps=)` (entero de 1–240) |
 | `format` | `str \| None` | `mp4` | no cableada: **puede rellenar** `png` / `gif` / `mp4` / `webm` / `mov`, pero RTM solo produce `mp4`; para obtener una imagen por fotograma use `segment=(...)` para exportar BMP |
 | `output_file` | `str` | `""` | no cableada: el nombre del archivo de salida viene dado por `fast_record_scene(out_path=...)` |
 | `background_color` | `ManimColor` | `BLACK` | **cableada**: la única clave que funciona, véase la sección siguiente |
@@ -49,8 +49,8 @@ Para cambiar la calidad/salida, los puntos de entrada correspondientes en RTM so
 
 | Qué quiere cambiar | Uso en RTM | Descripción |
 | --- | --- | --- |
-| Resolución | `MLWindow(w, h)` | solo 1920×1080; pasar cualquier otra cosa se corrige a la fuerza y se imprime una indicación |
-| Tasa de fotogramas | `fast_record_scene(fps=...)` | solo 60, igual que la anterior |
+| Resolución | `MLWindow(w, h)` | cualquier valor par de 320–7680 px (área ≤ 33,2 Mpx); fuera de la matriz probada imprime una línea de aviso |
+| Tasa de fotogramas | `fast_record_scene(fps=...)` / `MLWindow(..., fps=)` | cualquier entero de 1–240, igual que la anterior |
 | Nombre del archivo de salida | `fast_record_scene(out_path=...)` | indique la ruta del archivo directamente; no pasa por la plantilla de directorio `media_dir` |
 | Color de fondo | `self.camera.background_color` | el ejemplo más abajo en esta página |
 | Cantidad de registro | `fast_record_scene(verbose=...)` | `True` imprime una línea de progreso por ventana, `False` es modo silencioso |
@@ -59,7 +59,7 @@ Estas claves no tienen nada que mostrar en pantalla (aparte de `background_color
 
 > Nota: escribir este conjunto de claves en un script **no genera un error**, y la gran mayoría **tampoco tiene efecto** (dos excepciones: `seed` fija indirectamente los números aleatorios mediante el valor por defecto de `random_seed` de `Scene.__init__`; `renderer` es, en cambio, algo que **no debería rellenar**, el ManimCE incluido lo lee).
 >
-> El escollo más fácil es pensar que `config.frame_rate = 30` producirá un vídeo a 30fps — en realidad RTM siempre produce a 60fps. Si quiere un vídeo que no sea a 60fps, su única opción es convertirlo usted mismo con ffmpeg después de renderizar.
+> El error más común es creer que `config.frame_rate = 30` produce un vídeo a 30fps: esa clave no está conectada. Para 30fps, pase `fps=30` a `MLWindow(...)` o a `fast_record_scene` (entero 1–240).
 >
 > Para los indicadores de línea de comandos correspondientes a estas claves en ManimCE, véase [04-Chuleta-de-la-CLI-de-ManimCE-no-admitida-por-RTM](04-Chuleta-de-la-CLI-de-ManimCE-no-admitida-por-RTM.md).
 

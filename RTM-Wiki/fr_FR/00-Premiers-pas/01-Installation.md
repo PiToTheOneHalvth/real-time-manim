@@ -1,6 +1,6 @@
 # Installation
 
-Cette page vous guide dans l’installation de toutes les dépendances de real-time-manim. real-time-manim prend en charge **Windows 10/11** et **macOS** (il n’existe pas de version Linux) et nécessite Python 3.11 ou une version ultérieure.
+Cette page vous guide dans l’installation de toutes les dépendances de real-time-manim. real-time-manim fonctionne sous **Windows 10/11**, **macOS** et **Linux** (X11, ou un bureau Wayland via XWayland). Le wheel est propre à chaque plateforme et embarque la bibliothèque native sous Windows et sous Linux x86-64 ; sous macOS — et sur toute plateforme sans wheel — on la compile une fois, comme ci-dessous. Python 3.11 ou plus est requis.
 
 Une fois tout ce qui est décrit ici installé, lisez [Démarrage rapide](02-Démarrage-rapide.md) pour effectuer le rendu de votre première animation.
 
@@ -76,6 +76,46 @@ MACOSX_DEPLOYMENT_TARGET=12 python3 -m pip install real-time-manim
 
 La compilation de la bibliothèque native depuis les sources se fait avec `bash native/build_mac.sh` (uniquement nécessaire pour le développement du dépôt).
 
+### Vulkan sous Linux (X11/XCB)
+
+Le moteur de rendu Linux ouvre une fenêtre X11 via XCB (un bureau Wayland fonctionne via XWayland). Installez le chargeur Vulkan et la bibliothèque cliente X :
+
+```bash
+# Debian / Ubuntu
+sudo apt install libvulkan1 libxcb1
+
+# Fedora
+sudo dnf install vulkan-loader libxcb
+
+# Arch
+sudo pacman -S vulkan-icd-loader libxcb
+```
+
+Le wheel Linux x86-64 embarque déjà `vulkan_core.so` : aucune compilation. Sur une autre architecture seulement, ou pour modifier le moteur de rendu lui-même, il faut compiler une fois :
+
+```bash
+sudo apt install build-essential libvulkan-dev libxcb1-dev   # compilateur + en-têtes
+bash native/build_linux.sh --install                          # -> real_time_manim/vulkan_core.so
+```
+
+`native/build_linux.sh` est équivalent à `build.ps1` / `build_mac.sh` : il compile les mêmes sources avec `cc -fPIC -shared`, en liant `-lvulkan -lxcb`, et le produit se trouve dans `dist/release/vulkan_core.so` (avec `--install`, il est copié dans le répertoire du paquet). Les shaders SPIR-V sont fournis avec le dépôt ; aucun compilateur de shaders n’est nécessaire.
+
+**Une session de bureau est indispensable.** Sur une machine sans écran — serveur, conteneur, session SSH seule — la fenêtre n’a nulle part où s’accrocher et RTM signale directement l’erreur :
+
+```
+RuntimeError: no X11 display: DISPLAY is unset, so the renderer cannot open a window.
+real-time-manim needs a desktop session; on a headless machine run it under Xvfb ...
+```
+
+Pour exporter des images sans tête, utilisez Xvfb :
+
+```bash
+Xvfb :99 -screen 0 1920x1080x24 &
+DISPLAY=:99 python scene.py
+```
+
+Remarque sur le GPU : le pilote Vulkan vient de votre pilote graphique (Mesa ou le paquet du constructeur) ; un pilote logiciel (Mesa `lavapipe`) fonctionne aussi — c’est ainsi que la CI du projet rend des images sur des machines sans GPU.
+
 ## 4. Installer ffmpeg (nécessaire pour l’enregistrement vidéo)
 
 Lors de l’enregistrement, RTM s’appuie sur ffmpeg pour assembler les images en un mp4 ; ffmpeg doit donc être dans votre `PATH` :
@@ -88,6 +128,11 @@ brew install ffmpeg
 ```bash
 # Windows : winget, ou téléchargez depuis le site officiel et ajoutez-le au PATH
 winget install ffmpeg
+```
+
+```bash
+# Linux
+sudo apt install ffmpeg
 ```
 
 Vérifiez :
@@ -116,7 +161,7 @@ from real_time_manim import *
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène à la fenêtre
         text = Text("Hello, real-time-manim!")
         win.play(FadeIn(text), run_time=1.0)   # faire apparaître le texte en fondu sur 1 seconde

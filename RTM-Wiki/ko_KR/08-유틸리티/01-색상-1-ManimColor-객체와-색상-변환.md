@@ -57,7 +57,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기
@@ -130,7 +130,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기
@@ -184,7 +184,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목 쓰기

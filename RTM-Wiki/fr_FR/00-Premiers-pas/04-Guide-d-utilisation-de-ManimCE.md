@@ -5,7 +5,7 @@ Si vous avez déjà écrit des animations avec **ManimCE** (la ligne de commande
 ## Migration express (trois étapes)
 
 1. Remplacez l'import `from manim import ...` par `from real_time_manim import ...` (RTM embarque un ManimCE 0.21.0 complet — les formes, les couleurs et les animations s'utilisent **exactement de la même façon**) ;
-2. Ajoutez deux lignes au début de chaque `construct` : `win = MLWindow(960, 540)` et `win.scene = self`, plus `win.close()` à la fin ;
+2. Ajoutez deux lignes au début de chaque `construct` : `win = MLWindow(1920, 1080)` et `win.scene = self`, plus `win.close()` à la fin ;
 3. Remplacez le rendu en ligne de commande par `fast_record_scene(SceneName, out_path="xxx.mp4")`.
 
 ## Tableau de correspondance des fonctions
@@ -16,8 +16,8 @@ Si vous avez déjà écrit des animations avec **ManimCE** (la ligne de commande
 | `from manim import *` | `from real_time_manim import *` | Le même espace de noms (RTM embarque ManimCE) |
 | `self.play(...)` | `win.play(...)` | Dans RTM, la lecture passe par la fenêtre ; `self.play` fonctionne aussi une fois la fenêtre liée, mais les méthodes de scène qui appellent `self.play` en interne (comme `move_camera`) nécessitent d'abord `self.play = win.play` |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait` est importé depuis `real_time_manim.vulkan_bind` (également disponible via `from real_time_manim import *` au niveau supérieur) |
-| `-ql / -qm / -qh / -qp / -qk` | aucun | La seule qualité est 1920×1080@60 ; toute autre valeur est corrigée de force et affiche `[rtm] forcing ...` |
-| `--fps 30` | aucun | La fréquence d'images est fixée à 60 uniquement |
+| `-ql / -qm / -qh / -qp / -qk` | aucun | RTM ne distingue pas les niveaux de qualité : la taille passe par `MLWindow(w, h)`, la fréquence d'images par `fps=` |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | entier 1–240, appliqué tel quel |
 | `-o name` | `out_path="xxx.mp4"` | Passez directement un chemin de fichier se terminant par `.mp4` |
 | `--format png` / `-s` (enregistrer la dernière image) | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | Enregistrez n'importe quelle image en PNG en O(1) ; exportez un segment sous forme de répertoire de BMP |
 | `--save_sections` / `next_section` | aucun (ne produit aucun fichier) | Découpez en plusieurs scènes et enregistrez chacune, ou découpez avec ffmpeg |
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM (la taille est corrigée de force à 1920×1080)
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM (par défaut 1920×1080@60 ; w, h, fps= pour choisir autre chose)
         win.scene = self   # lie la scène à la fenêtre (obligatoire)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # dessine le carré en 1 seconde

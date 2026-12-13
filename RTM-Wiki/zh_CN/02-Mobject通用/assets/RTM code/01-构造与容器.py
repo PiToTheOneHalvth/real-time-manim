@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：Mobject 构造参数 ============================================
 class CtorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         front = Square(color=RED, side_length=2.4, fill_opacity=0.8, name="hero", z_index=2)   #名字 “hero”、叠放层级 2
         back = Square(color=BLUE, side_length=2.4, fill_opacity=0.8)   #其余全走默认：name 取类名、z_index=0
@@ -44,7 +44,7 @@ class CtorDemo(Scene):
 # ===== 样例 2：Group 容器 ==================================================
 class GroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.2)   #方块
         label = Text("G", font_size=48, color=YELLOW)   #文字：和方块不同类
@@ -67,7 +67,7 @@ class GroupDemo(Scene):
 # ===== 样例 3：add / remove / add_to_back / insert =========================
 class AddRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         box = Square(color=RED, side_length=2.6, fill_opacity=0.8)   #红色方块（带填充）
         disc = Circle(color=BLUE, radius=1.25, fill_opacity=0.8)   #蓝色圆盘（带填充）
@@ -88,7 +88,7 @@ class AddRemoveDemo(Scene):
 # ===== 样例 4：索引、切片与迭代 ===========================================
 class IndexingDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   #五个颜色
         g = VGroup(*[Square(color=c, side_length=0.9) for c in colors])   #五个方块装进 “VGroup”

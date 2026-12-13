@@ -32,7 +32,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: ImageMobject —— bitmap images ============================
 class ImageDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-ImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -74,7 +74,7 @@ class ImageDemo(Scene):
 # ===== Sample 2: ImageMobjectFromCamera —— using the camera picture as an image
 class ImageFromCameraDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-ImageMobjectFromCamera", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -104,7 +104,7 @@ class ImageFromCameraDemo(Scene):
 # ===== Sample 3: AbstractImageMobject —— the pixel array's three methods ===
 class AbstractImageDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-AbstractImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -136,7 +136,7 @@ class AbstractImageDemo(Scene):
 # ===== Sample 4: SVGMobject —— vector files ===============================
 class SVGDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-SVGMobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -185,7 +185,7 @@ class SVGDemo(Scene):
 # ===== Sample 5: VMobjectFromSVGPath —— path data on hand =================
 class SVGPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-VMobjectFromSVGPath", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

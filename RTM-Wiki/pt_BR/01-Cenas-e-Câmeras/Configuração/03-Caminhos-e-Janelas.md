@@ -44,7 +44,7 @@ Mas o pipeline de LaTeX / Text / imagens do próprio manim continua rodando, e a
 
 ### Chaves de janela do `config` (folha de referência D, todas não conectadas)
 
-**O que faz**: no ManimCE este conjunto de chaves configura a janela de pré-visualização OpenGL (posição, tamanho, tela cheia, chaves de depuração); a janela do RTM é criada por `MLWindow(w, h, hidden)`, e o tamanho só pode ser 1920×1080.
+**O que faz**: no ManimCE este conjunto de chaves configura a janela de pré-visualização OpenGL (posição, tamanho, tela cheia, chaves de depuração); a janela do RTM é criada por `MLWindow(w, h, hidden, fps=)`, e o tamanho e a taxa de quadros são os que você dá ali (padrão 1920×1080@60, qualquer lado par de 320–7680 px, inteiro de 1 a 240 fps); estas chaves em si não estão conectadas.
 
 | Parâmetro | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Mas o pipeline de LaTeX / Text / imagens do próprio manim continua rodando, e a
 | `gui_location` | `tuple[int,...]` | `(0,0)` | não conectado |
 | `fullscreen` | `bool` | `False` | não conectado: a saída gravada é sempre um quadro 1920×1080, independentemente de a janela estar em tela cheia |
 | `window_position` | `str` | `UR` | não conectado: o RTM não gerencia a posição da janela (a posição do popup segue o sistema) |
-| `window_size` | `str \| tuple` | `default` | não conectado: o tamanho da janela = os dois parâmetros de `MLWindow(w, h)`, e somente 1920×1080 |
+| `window_size` | `str \| tuple` | `default` | não conectado: o tamanho da janela = os dois parâmetros de `MLWindow(w, h)` (padrão 1920×1080, qualquer par de 320–7680) |
 | `window_monitor` | `int` | `0` | não conectado (em qual monitor renderizar) |
 | `force_window` | `bool` | `False` | não conectado: para abrir uma janela use `fast_record_scene(hidden=False)` ou `record_scene` |
 | `enable_wireframe` | `bool` | `False` | não conectado (depuração wireframe) |
@@ -69,7 +69,7 @@ Mas o pipeline de LaTeX / Text / imagens do próprio manim continua rodando, e a
 | --- | --- | --- |
 | Especificar o arquivo de saída | `fast_record_scene(..., out_path="my.mp4")` | o exemplo de `out_path` em [05](05-Opções-de-Gravação-e-Janela-do-RTM.md) |
 | Saída para um subdiretório | `out_path="clips/my.mp4"` (diretório criado automaticamente) | o mesmo que acima |
-| Tamanho da janela | `MLWindow(w, h)` (somente 1920×1080) | o exemplo de `MLWindow` em [05](05-Opções-de-Gravação-e-Janela-do-RTM.md) |
+| Tamanho da janela | `MLWindow(w, h)` (padrão 1920×1080, qualquer par de 320–7680) | o exemplo de `MLWindow` em [05](05-Opções-de-Gravação-e-Janela-do-RTM.md) |
 | Visibilidade da janela | `fast_record_scene(..., hidden=...)` | o mesmo que acima |
 | Assistir enquanto renderiza / gravação ao vivo | `record_scene(...)` | o exemplo de `record_scene` em [05](05-Opções-de-Gravação-e-Janela-do-RTM.md) |
 | Manter o diretório temporário do manim | `fast_record_scene(..., cleanup=False)` | [05](05-Opções-de-Gravação-e-Janela-do-RTM.md) |
@@ -84,7 +84,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # linha de título
         rows = VGroup(

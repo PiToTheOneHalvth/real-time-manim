@@ -22,7 +22,7 @@ Inherits `Uncreate(Create)`. It is `Create` played backwards: it **erases along 
 | `mobject` | `VMobject` | —(required) | the vector object to erase |
 | `reverse_rate_function` | `bool` | `True` | play backwards. Since 2026-10-16 it defaults to CE's `smooth(1-t)` curve (this parameter can be passed explicitly); it is no longer a linear reverse |
 | `remover` | `bool` | `True` | remove from the scene when finished; **not advisable** to change it to `False` (after erasing, staying in the scene is usually not what you want) |
-| `introducer` | `bool` | `False` | the RTM version **accepts** it (it goes through `Animation`'s default `False`; passing `True` explicitly takes effect)
+| `introducer` | `bool` | `False` | the RTM version **accepts** it (it goes through `Animation`'s default `False`; passing `True` explicitly takes effect) |
 | `run_time` / `lag_ratio` | `float` | `1.0` / `1.0` | same defaults as `Create` |
 | rest | — | — | `Create`/`Animation` common parameters (`rate_func=smooth`, etc.) |
 
@@ -39,7 +39,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UncreateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Uncreate", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -105,7 +105,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnwriteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Unwrite", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -166,7 +166,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class AddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Add", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title

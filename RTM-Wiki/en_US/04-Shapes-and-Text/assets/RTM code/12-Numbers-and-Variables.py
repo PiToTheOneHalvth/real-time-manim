@@ -36,7 +36,7 @@ def cap(text, mob, buff=0.3, color=GREY_B, size=18):
 # ===== Sample 1: DecimalNumber —— numeric display =========================
 class DecimalNumberDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("12-DecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -104,7 +104,7 @@ class DecimalNumberDemo(Scene):
 # ===== Sample 2: Integer —— an integer counter =============================
 class IntegerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("12-Integer", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -137,7 +137,7 @@ class IntegerDemo(Scene):
 # ===== Sample 3: Variable —— "variable = value" ============================
 class VariableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("12-Variable", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -171,7 +171,7 @@ class VariableDemo(Scene):
 # ===== Sample 4: TextDecimalNumber —— numbers without LaTeX (RTM-specific) ==
 class TextDecimalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("12-TextDecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

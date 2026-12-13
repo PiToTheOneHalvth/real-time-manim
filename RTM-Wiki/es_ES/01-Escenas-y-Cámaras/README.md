@@ -37,4 +37,4 @@
 | [02-Fotograma-y-coordenadas](Configuración/02-Fotograma-y-coordenadas.md) | frame_width · top |
 | [03-Rutas-y-ventanas](Configuración/03-Rutas-y-ventanas.md) | config · out_path |
 | [04-Chuleta-de-la-CLI-de-ManimCE-no-admitida-por-RTM](Configuración/04-Chuleta-de-la-CLI-de-ManimCE-no-admitida-por-RTM.md) | parámetros principales de renderizado · flags globales / de salida / de usabilidad y subcomandos · comandos manim ↔ llamadas RTM |
-| [05-Opciones-de-grabación-y-ventana-de-RTM](Configuración/05-Opciones-de-grabación-y-ventana-de-RTM.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · MLWindow.enable_fast_record(...) |
+| [05-Opciones-de-grabación-y-ventana-de-RTM](Configuración/05-Opciones-de-grabación-y-ventana-de-RTM.md) | fast_record_scene(...) · record_scene(...) · MLWindow(w, h, hidden) · interruptores de ejecución (diagnóstico / capa estática / avisos de compilación) · MLWindow.enable_fast_record(...) |

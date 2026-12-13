@@ -43,7 +43,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す
@@ -115,7 +115,7 @@ class GraphLayoutDemo(Scene):
     CONFIG = {}           # "layout_config": レイアウトアルゴリズムの kwargs (例: spring のランダムシード)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す
@@ -180,7 +180,7 @@ class DiGraphTipDemo(Scene):
     TIP = None   # 先端設定: None はデフォルトサイズ、{...} は先端を一段階拡大
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す
@@ -244,7 +244,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.5)   # タイトルを書き出す

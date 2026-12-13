@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: get_family / family_members_with_points / split ==========
 class FamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         inner = VGroup(Square(color=RED, side_length=1.0), Square(color=BLUE, side_length=1.0))   # inner layer: two squares
         inner.arrange(RIGHT, buff=0.4)   # line up the inner layer
@@ -52,7 +52,7 @@ class FamilyDemo(Scene):
 # ===== Sample 2: has_points / has_no_points / get_num_points ==============
 class PointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         g = Group()   # empty container
         sq = Square(color=BLUE, side_length=1.6)   # a square with vertices
@@ -71,7 +71,7 @@ class PointsDemo(Scene):
 # ===== Sample 3: set ======================================================
 class SetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   # a rectangle
         self.add(rect)   # add it to the scene
@@ -89,7 +89,7 @@ class SetDemo(Scene):
 # ===== Sample 4: set_default (classmethod) ================================
 class SetDefaultDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         before = Square()   # default square: side length 2, white
         Square.set_default(side_length=1.0, color=YELLOW)   # change "Square"'s default side length to 1 and default color to yellow
@@ -114,7 +114,7 @@ class WideCircle(Circle):   # custom subclass: change the shape in a constructio
 
 class HooksDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         wc = WideCircle(radius=0.9, color=GREEN)   # custom subclass: stretched after generation
         c = Circle(radius=0.9, color=BLUE)   # a plain circle for comparison

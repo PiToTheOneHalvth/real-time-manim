@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """01-Graph与DiGraph.md 四个样例的完整源码（与页面里的代码块逐字一致）。
 
 跑法：python 01-Graph与DiGraph.py <片段名>...
@@ -32,7 +32,7 @@ class GraphLayoutDemo(Scene):
     CONFIG = {}           #“layout_config”：布局算法参数（如 spring 的随机种子）
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -66,7 +66,7 @@ class GraphLayoutPartiteDemo(GraphLayoutDemo):
 # ===== 样例 2：vertex_config / edge_config =================================
 class GraphConfigDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -99,7 +99,7 @@ class DiGraphTipDemo(Scene):
     TIP = None   #箭头尖配置：None 用默认大小，{...} 把箭头放大一号
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -130,7 +130,7 @@ class DiGraphTipBig(DiGraphTipDemo):
 # ===== 样例 4：from_networkx ===============================================
 class FromNetworkxDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

@@ -38,7 +38,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         edge_x = 14.222222 / 2   # x da borda direita da imagem: = "frame_width" / 2 = "frame_x_radius"
         edge_y = 8.0 / 2   # y da borda superior da imagem: = "frame_height" / 2 = "frame_y_radius"
@@ -93,7 +93,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   # a câmera é construída aqui, a CE lê o quadro alterado
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   # rotula os raios reescritos na tela
@@ -128,7 +128,7 @@ A mudança está inteiramente na geração da imagem: o ManimCE lê o novo quadr
 | --- | --- | --- | --- |
 | `top` / `bottom` | `Vector3D` | `[0, ±4, 0]` | somente leitura: as coordenadas do ponto médio da borda superior/inferior; para posicionar rótulos basta `move_to(config.top)` |
 | `left_side` / `right_side` | `Vector3D` | `[±7.111..., 0, 0]` | somente leitura: as coordenadas do ponto médio da borda esquerda/direita, o mesmo que acima |
-| `aspect_ratio` | `float` | `1.777...` | somente leitura: proporção de aspecto em pixels = 16/9. Não pode ser escrita: a saída do RTM é fixada em 1920×1080, o quadro é sempre 16:9 |
+| `aspect_ratio` | `float` | `1.777...` | somente leitura: proporção de aspecto em pixels. Ela acompanha `MLWindow(w, h)` (em 16:9 é 16/9) e não é um valor fixo; para mudar o quadro, mude o tamanho da janela |
 | `frame_size` | `tuple[int, int]` | `(1920, 1080)` | somente leitura: `(pixel_width, pixel_height)`, o mesmo que acima |
 
 #### Exemplo: pontos médios das bordas
@@ -147,7 +147,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         edge_x = 14.222222 / 2   # x da borda direita da imagem: a coordenada x de "right_side"
         edge_y = 8.0 / 2   # y da borda superior da imagem: a coordenada y de "top"
@@ -182,7 +182,7 @@ No vídeo dá para ver claramente essas quatro âncoras tocando exatamente os ce
 > Nota:
 >
 > - `top` / `bottom` / `left_side` / `right_side` são propriedades calculadas somente leitura; não tente atribuir a elas. Para pôr algo na borda, tanto `move_to(config.top)` quanto `to_edge(UP, buff=...)` funcionam.
-> - `aspect_ratio` / `frame_size` também são somente leitura — "mudar o quadro" não é possível; a saída em pixels do RTM é sempre 1920×1080 (para uma demonstração da correção forçada veja o exemplo de `MLWindow` em [05-Opções-de-Gravação-e-Janela-do-RTM](05-Opções-de-Gravação-e-Janela-do-RTM.md)).
+> - `aspect_ratio` / `frame_size` também são somente leitura — "mudar o quadro" significa mudar `MLWindow(w, h)`: a proporção de aspecto em pixels decide `frame_width = frame_height * w / h` (demonstração no exemplo de `MLWindow` em [05-Opções-de-Gravação-e-Janela-do-RTM](05-Opções-de-Gravação-e-Janela-do-RTM.md)).
 
 Dos três exemplos, `frame_layout` e `edge_points` são idênticos pixel a pixel (114 quadros / 1.90s, 156 quadros / 2.60s); `frame_override` tem a mesma contagem de quadros (114 quadros), e os dois lados acabam consistentes (o bug de inconsistência de conversão curvas/retas foi corrigido em 2026-10-16, clipe re-renderizado em 2026-10-17); para a comparação veja `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
 

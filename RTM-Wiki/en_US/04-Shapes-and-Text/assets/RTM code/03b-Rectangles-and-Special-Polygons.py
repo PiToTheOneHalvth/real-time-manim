@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Rectangle —— width, height, grid lines ====================
 class RectangleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03b-Rectangle", font_size=28, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -59,7 +59,7 @@ class RectangleDemo(Scene):
 # ===== Sample 2: Square —— side_length is readable and writable ============
 class SquareDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03b-Square", font_size=28, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -87,7 +87,7 @@ class SquareDemo(Scene):
 # ===== Sample 3: RoundedRectangle —— corner radius (single / four different) ==
 class RoundedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03b-RoundedRectangle", font_size=28, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -111,7 +111,7 @@ class RoundedDemo(Scene):
 # ===== Sample 4: Cutout —— punching holes out of a main shape ==============
 class CutoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03b-Cutout", font_size=28, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -132,7 +132,7 @@ class CutoutDemo(Scene):
 # ===== Sample 5: ConvexHull —— the convex hull of a family of points =======
 class ConvexHullDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03b-ConvexHull", font_size=28, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title

@@ -36,7 +36,7 @@ def cap(text, mob, buff=0.3, color=GREY_B, size=18):
 # ===== 样例 1：DecimalNumber —— 数值显示 ===================================
 class DecimalNumberDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("12-DecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -104,7 +104,7 @@ class DecimalNumberDemo(Scene):
 # ===== 样例 2：Integer —— 整数计数器 =======================================
 class IntegerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("12-Integer", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -137,7 +137,7 @@ class IntegerDemo(Scene):
 # ===== 样例 3：Variable —— “变量 = 值” =====================================
 class VariableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("12-Variable", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -171,7 +171,7 @@ class VariableDemo(Scene):
 # ===== 样例 4：TextDecimalNumber —— 不依赖 LaTeX 的数字（RTM 特有）=========
 class TextDecimalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("12-TextDecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题

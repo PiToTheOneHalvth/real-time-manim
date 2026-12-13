@@ -54,7 +54,7 @@ class ZoomBase(ZoomedScene):
         super().__init__(**self.KW, **kwargs)   # "KW" のキーを ZoomedScene.__init__ に渡す
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         target = make_target()   # ズームインする小さなターゲット
         self.add(target)   # シーンに追加（ここでは読めないほど小さい）
@@ -133,7 +133,7 @@ class ZoomActivateBase(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # 両クラスとも zoom_factor は同じで、animate だけを比較する
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         self.play = win.play   # animate=True の場合、activate_zooming が内部で self.play を呼ぶため、先にウィンドウに接続する
         target = make_target()   # ズームインする小さなターゲット
@@ -204,7 +204,7 @@ class ManualZoomDemo(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # デフォルトの 0.15 段階
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         self.play = win.play   # 以下の手動シーケンスのアニメーションはすべて win.play を通す
         target = make_target()   # ズームインする小さなターゲット

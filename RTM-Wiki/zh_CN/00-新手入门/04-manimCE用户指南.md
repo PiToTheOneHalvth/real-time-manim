@@ -4,7 +4,7 @@
 ## 最快迁移（三步）
 
 1. 导入从 `from manim import ...` 改成 `from real_time_manim import ...`（RTM 自带整套 ManimCE 0.21.0，形状、颜色、动画的用法**完全一样**）；
-2. 每个 `construct` 开头加两行：`win = MLWindow(960, 540)` 和 `win.scene = self`，结尾加 `win.close()`；
+2. 每个 `construct` 开头加两行：`win = MLWindow(1920, 1080)` 和 `win.scene = self`，结尾加 `win.close()`；
 3. 命令行出片换成 `fast_record_scene(Scene名, out_path="xxx.mp4")`。
 
 ## 函数对照表
@@ -42,7 +42,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口（尺寸会被强制成 1920×1080）
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口（默认 1920×1080@60；w、h、fps= 选别的）
         win.scene = self   #把场景绑定给窗口（必须）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   #画出方块，时长1秒

@@ -56,7 +56,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   # передать "basis_vector_stroke_width" в VectorScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # add_plane / add_axes внутри вызывают self.play, поэтому сначала подключите его к окну
         cap = Text("", font_size=28, color=YELLOW)   # текст верхней подписи (содержимое заменяется позже)
@@ -126,7 +126,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # add_vector внутри вызывает self.play, поэтому сначала подключите его к окну
         cap = Text("", font_size=28, color=YELLOW)   # текст верхней подписи (содержимое заменяется позже)
@@ -188,7 +188,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # несколько методов ниже внутри вызывают self.play, поэтому сначала подключите его к окну
         cap = Text("", font_size=28, color=YELLOW)   # текст верхней подписи (содержимое заменяется позже)
@@ -258,7 +258,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         cap = Text("", font_size=28, color=YELLOW)   # текст верхней подписи (содержимое заменяется позже)
         cap.to_edge(UP)   # переместить заголовок в верхнюю часть кадра
@@ -317,7 +317,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # vector_to_coords внутри вызывает self.play, поэтому сначала подключите его к окну
         cap = Text("", font_size=28, color=YELLOW)   # текст верхней подписи (содержимое заменяется позже)

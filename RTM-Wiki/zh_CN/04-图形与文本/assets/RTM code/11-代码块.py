@@ -32,7 +32,7 @@ def cap(text, mob, buff=0.35, color=GREY_B, size=18):
 # ===== 样例 1：Code —— 语法高亮的代码块 ====================================
 class CodeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("11-Code", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题
@@ -71,7 +71,7 @@ class CodeDemo(Scene):
 # ===== 样例 2：Code.get_styles_list —— 可用的配色方案 ======================
 class StylesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("11-Code.get_styles_list", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.4)   #写出标题

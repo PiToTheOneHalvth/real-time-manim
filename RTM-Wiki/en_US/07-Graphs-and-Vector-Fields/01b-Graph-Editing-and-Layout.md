@@ -29,7 +29,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetItemDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01b-Graph-getitem", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -95,7 +95,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphAddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # the graph's dynamic methods replay animations internally: wire "self.play" to win.play first
         title = Text("01b-Graph-add", font_size=34, color=YELLOW).to_edge(UP)   # page title
@@ -159,7 +159,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # the graph's dynamic methods replay animations internally: wire "self.play" to win.play first
         title = Text("01b-Graph-remove", font_size=34, color=YELLOW).to_edge(UP)   # page title
@@ -217,7 +217,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphChangeLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # the graph's dynamic methods replay animations internally: wire "self.play" to win.play first
         title = Text("01b-Graph-change_layout", font_size=34, color=YELLOW).to_edge(UP)   # page title

@@ -44,7 +44,7 @@ from real_time_manim.record import fast_record_scene
 
 class BraceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-Brace", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribir el título
@@ -145,7 +145,7 @@ from real_time_manim.record import fast_record_scene
 
 class BraceTextDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-BraceText", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribir el título
@@ -224,7 +224,7 @@ from real_time_manim.record import fast_record_scene
 
 class BraceLabelDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-BraceLabel", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribir el título
@@ -298,7 +298,7 @@ from real_time_manim.record import fast_record_scene
 
 class BraceBetweenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-BraceBetweenPoints", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribir el título
@@ -376,7 +376,7 @@ from real_time_manim.record import fast_record_scene
 
 class ArcBraceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-ArcBrace", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.5)   # escribir el título

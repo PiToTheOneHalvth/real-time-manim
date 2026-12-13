@@ -34,7 +34,7 @@ from real_time_manim.record import fast_record_scene
 
 class ColorByTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-set_color_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -95,7 +95,7 @@ from real_time_manim.record import fast_record_scene
 
 class ColorMapDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-set_color_by_tex_to_color_map", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -155,7 +155,7 @@ from real_time_manim.record import fast_record_scene
 
 class GetPartDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-get_part_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -215,7 +215,7 @@ from real_time_manim.record import fast_record_scene
 
 class OpacityByTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-set_opacity_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -285,7 +285,7 @@ from real_time_manim.record import fast_record_scene
 
 class PartsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-MathTexPart", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -345,7 +345,7 @@ from real_time_manim.record import fast_record_scene
 
 class BulletedListDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-BulletedList", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -422,7 +422,7 @@ from real_time_manim.record import fast_record_scene
 
 class TitleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
 
         # —— डिफ़ॉल्ट: स्क्रीन जितनी चौड़ी अंडरलाइन के साथ आता है ——

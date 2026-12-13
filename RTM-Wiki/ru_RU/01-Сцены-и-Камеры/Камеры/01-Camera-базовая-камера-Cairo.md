@@ -69,7 +69,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   # синий квадрат для ориентира
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   # подпись вверху
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - цвет фона можно менять в любой момент, и он применяется сразу, поэтому «переход со сменой цвета» не требует дополнительной анимации.
 > - `background_opacity` — это просто число, записанное на камере, и при экспорте видео оно отбрасывается — для полупрозрачного эффекта задайте `fill_opacity` у самого mobject и не ждите, что фон станет прозрачным.
-> - `MLWindow(960, 540)` принудительно исправляется на 1920×1080 и печатает строку подсказки; это не ошибка.
+> - `MLWindow(w, h)` — сколько запросили, столько и вышло; допустимая, но непроверенная комбинация печатает только одну строку-подсказку, а размер за пределами допустимого вызывает `OutputFormatError`.
 
 ### Camera.is_in_frame(mobject)
 
@@ -124,7 +124,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IsInFrameDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         near = Square(color=BLUE).set_fill(BLUE, 0.8)   # квадрат в середине экрана: внутри видоискателя
         far = Circle(radius=0.8, color=RED).shift(RIGHT * 10)   # далёкий круг: вне видоискателя
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UseZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         a = Square(color=BLUE).set_fill(BLUE, 0.9).shift(LEFT * 0.4)   # синий квадрат: добавлен в сцену первым
         a.z_index = 1   # высокий z-порядок: рисуется сверху, когда use_z_index=True

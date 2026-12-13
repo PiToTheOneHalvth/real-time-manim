@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Create's lag_ratio and the full set of common parameters ====
 class CreateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -61,7 +61,7 @@ class CreateDemo(Scene):
 # ===== Sample 2: Write's linear and explicitly overriding the automatic run_time/lag_ratio ====
 class WriteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -90,7 +90,7 @@ class WriteDemo(Scene):
 # ===== Sample 3: DrawBorderThenFill strokes the outline first, then fills ====
 class BorderFillDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -122,7 +122,7 @@ class BorderFillDemo(Scene):
 # ===== Sample 4: ShowPartial, the abstract base class, played straight in (measured to play under RTM) ====
 class ShowPartialDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title

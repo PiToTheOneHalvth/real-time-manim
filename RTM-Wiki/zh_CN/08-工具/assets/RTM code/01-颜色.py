@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：ManimColor 的各种 value 形式 + to_hex ========================
 class ColorParseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -53,7 +53,7 @@ class ColorParseDemo(Scene):
 # ===== 样例 2：darker / lighter 变暗变亮 ====================================
 class ColorDepthDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -77,7 +77,7 @@ class ColorDepthDemo(Scene):
 # ===== 样例 3：color_gradient 多色渐变序列 ==================================
 class ColorGradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

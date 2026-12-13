@@ -46,7 +46,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("01-cube", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -102,7 +102,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("01-prism", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -153,7 +153,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("01-dot3d", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple

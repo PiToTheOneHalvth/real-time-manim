@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScaleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # carré bleu
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # marqueur du pivot de mise à l'échelle
@@ -85,7 +85,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # un rectangle : facile à voir quand il tourne
         self.add(rect)   # l'ajoute à la scène
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FlipDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # une ligne haute à droite et basse à gauche : un miroir est facile à voir
         self.add(s)   # l'ajoute à la scène
@@ -179,7 +179,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StretchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # carré violet
         self.add(sq)   # l'ajoute à la scène

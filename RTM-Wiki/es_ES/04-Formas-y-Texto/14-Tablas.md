@@ -60,7 +60,7 @@ from real_time_manim.record import fast_record_scene
 
 class TableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("14-Table", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -194,7 +194,7 @@ from real_time_manim.record import fast_record_scene
 
 class MathTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("14-MathTable", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -225,7 +225,7 @@ class MathTableDemo(Scene):
                         add_background_rectangles_to_entries=True,
                         entries_background_color=BLUE)
         mt3.scale(0.8).move_to([0, -2.0, 0])
-        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=18, color=GREY_B).next_to(mt3, DOWN, buff=0.35)), run_time=0.8)
         win.play(Wait(0.4))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
@@ -273,7 +273,7 @@ from real_time_manim.record import fast_record_scene
 
 class MobjectTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("14-MobjectTable", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -349,7 +349,7 @@ from real_time_manim.record import fast_record_scene
 
 class IntegerTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("14-IntegerTable", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -375,7 +375,7 @@ class IntegerTableDemo(Scene):
                            include_outer_lines=True, v_buff=1.2, h_buff=2.0,
                            color=TEAL)
         it3.scale(0.85).move_to([0, -2.0, 0])
-        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).next_to(it3, DOWN, buff=0.35)), run_time=0.8)
         win.play(Wait(0.4))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
@@ -424,7 +424,7 @@ from real_time_manim.record import fast_record_scene
 
 class DecimalTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("14-DecimalTable", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título

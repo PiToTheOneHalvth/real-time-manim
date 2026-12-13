@@ -33,7 +33,7 @@ def cap(text, mob, buff=0.35, color=GREY_B, size=18):
 # ===== Sample 1: Table —— a plain-text table ==============================
 class TableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-Table", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -122,7 +122,7 @@ class TableDemo(Scene):
 # ===== Sample 2: MathTable —— a formula table =============================
 class MathTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-MathTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -161,7 +161,7 @@ class MathTableDemo(Scene):
 # ===== Sample 3: MobjectTable —— shapes in the cells =====================
 class MobjectTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-MobjectTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -197,7 +197,7 @@ class MobjectTableDemo(Scene):
 # ===== Sample 4: IntegerTable —— an integer table ========================
 class IntegerTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-IntegerTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -231,7 +231,7 @@ class IntegerTableDemo(Scene):
 # ===== Sample 5: DecimalTable —— a decimal table =========================
 class DecimalTableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-DecimalTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

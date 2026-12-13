@@ -47,7 +47,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         tracker = ValueTracker(0.0)   # 초기값 0
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # 표시기 라벨
@@ -98,7 +98,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         tracker = ValueTracker(0.0)   # 숫자 트래커
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # 표시기 라벨
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         ct = ComplexValueTracker(-2 + 1j)   # 복소수 트래커: 값은 내부적으로 [실수부, 허수부, 0]으로 저장됩니다
         cdot = Dot(color=BLUE, radius=0.12)   # 파란 점

@@ -57,7 +57,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # вывести заголовок
@@ -130,7 +130,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # вывести заголовок
@@ -184,7 +184,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # вывести заголовок

@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：默认画幅 ====================================================
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         edge_x = 14.222222 / 2   #画面右边缘的 x：= “frame_width” / 2 = “frame_x_radius”
         edge_y = 8.0 / 2   #画面上边缘的 y：= “frame_height” / 2 = “frame_y_radius”
@@ -56,7 +56,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   #相机在这里构造，CE 会读走改过的画幅
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   #上屏标注改写后的半径
@@ -76,7 +76,7 @@ class FrameOverrideDemo(Scene):
 # ===== 样例 3：四边中点 ====================================================
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         edge_x = 14.222222 / 2   #画面右边缘的 x：“right_side” 的 x 坐标
         edge_y = 8.0 / 2   #画面上边缘的 y：“top” 的 y 坐标

@@ -44,7 +44,7 @@ Mais le propre pipeline LaTeX / Text / image de manim tourne toujours, et les cl
 
 ### Clés de fenêtre de `config` (aide-mémoire D, toutes sans effet)
 
-**Ce que cela fait** : dans ManimCE, ce lot de clés configure la fenêtre d'aperçu OpenGL (position, taille, plein écran, commutateurs de débogage) ; la fenêtre de RTM est créée par `MLWindow(w, h, hidden)`, et la taille ne peut être que 1920×1080.
+**Ce que cela fait** : dans ManimCE, ce lot de clés configure la fenêtre d'aperçu OpenGL (position, taille, plein écran, commutateurs de débogage) ; la fenêtre de RTM est créée par `MLWindow(w, h, hidden, fps=)`, et la taille/fréquence d'images est exactement celle donnée ici (par défaut 1920×1080@60, tout nombre pair de 320 à 7680 px, tout entier de 1 à 240 fps) ; ce lot de clés lui-même n'est pas câblé.
 
 | Paramètre | Type | Défaut | Description |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Mais le propre pipeline LaTeX / Text / image de manim tourne toujours, et les cl
 | `gui_location` | `tuple[int,...]` | `(0,0)` | sans effet |
 | `fullscreen` | `bool` | `False` | sans effet : la sortie enregistrée est toujours une image 1920×1080, que la fenêtre soit ou non en plein écran |
 | `window_position` | `str` | `UR` | sans effet : RTM ne gère pas la position de la fenêtre (la position d'apparition suit le système) |
-| `window_size` | `str \| tuple` | `default` | sans effet : la taille de fenêtre = les deux paramètres de `MLWindow(w, h)`, et uniquement 1920×1080 |
+| `window_size` | `str \| tuple` | `default` | sans effet : la taille de fenêtre = les deux paramètres de `MLWindow(w, h)` (par défaut 1920×1080, tout nombre pair de 320 à 7680) |
 | `window_monitor` | `int` | `0` | sans effet (sur quel moniteur effectuer le rendu) |
 | `force_window` | `bool` | `False` | sans effet : pour ouvrir une fenêtre, utilisez `fast_record_scene(hidden=False)` ou `record_scene` |
 | `enable_wireframe` | `bool` | `False` | sans effet (débogage en mode filaire) |
@@ -69,7 +69,7 @@ Mais le propre pipeline LaTeX / Text / image de manim tourne toujours, et les cl
 | --- | --- | --- |
 | Spécifier le fichier de sortie | `fast_record_scene(..., out_path="my.mp4")` | l'exemple `out_path` dans [05](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md) |
 | Sortir dans un sous-répertoire | `out_path="clips/my.mp4"` (répertoire créé automatiquement) | idem ci-dessus |
-| Taille de la fenêtre | `MLWindow(w, h)` (uniquement 1920×1080) | l'exemple `MLWindow` dans [05](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md) |
+| Taille de la fenêtre | `MLWindow(w, h)` (par défaut 1920×1080, tout nombre pair de 320 à 7680) | l'exemple `MLWindow` dans [05](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md) |
 | Visibilité de la fenêtre | `fast_record_scene(..., hidden=...)` | idem ci-dessus |
 | Regarder pendant le rendu / enregistrement en direct | `record_scene(...)` | l'exemple `record_scene` dans [05](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md) |
 | Conserver le répertoire temporaire manim | `fast_record_scene(..., cleanup=False)` | [05](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md) |
@@ -84,7 +84,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # ligne de titre
         rows = VGroup(

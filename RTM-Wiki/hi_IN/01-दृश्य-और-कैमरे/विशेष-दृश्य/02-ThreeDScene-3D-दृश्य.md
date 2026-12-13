@@ -43,7 +43,7 @@ def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # दृश्य विधियाँ अंदर से self.play कॉल करती हैं, इसलिए पहले इसे विंडो से जोड़ें
         axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # दृश्य विधियाँ अंदर से self.play कॉल करती हैं, इसलिए पहले इसे विंडो से जोड़ें
         axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # दृश्य विधियाँ अंदर से self.play कॉल करती हैं, इसलिए पहले इसे विंडो से जोड़ें
         axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
@@ -164,7 +164,7 @@ def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # move_camera अंदर से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
@@ -247,7 +247,7 @@ def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # दृश्य विधियाँ अंदर से self.play कॉल करती हैं, इसलिए पहले इसे विंडो से जोड़ें
         axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # move_camera अंदर से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   # move_camera अंदर से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         axes = self.get_axes()   # three_d_axes_config से बनाए गए; अक्ष गोले की त्रिज्या पर काटे गए हैं

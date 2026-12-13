@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：add_updater ===============================================
 class AddUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #蓝色方块
         self.add(sq)   #进场景（带 updater 的对象必须进场景才会被驱动）
@@ -48,7 +48,7 @@ class AddUpdaterDemo(Scene):
 # ===== 样例 2：remove_updater / clear_updaters ============================
 class RemoveClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #绿色方块
         spin = lambda m, dt: m.rotate(dt * 120 * DEGREES)   #命名保存：移除时要传同一个函数对象
@@ -69,7 +69,7 @@ class RemoveClearDemo(Scene):
 # ===== 样例 3：suspend_updating / resume_updating / update ===============
 class SuspendDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #红色方块
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #每秒转 120°
@@ -87,7 +87,7 @@ class SuspendDemo(Scene):
 # ===== 样例 4：always（属性）=============================================
 class AlwaysDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.0)   #蓝色方块
         self.add(sq)   #进场景
@@ -102,7 +102,7 @@ class AlwaysDemo(Scene):
 # ===== 样例 5：查询与 match_updaters =====================================
 class QueryMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #绿色方块
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #命名保存

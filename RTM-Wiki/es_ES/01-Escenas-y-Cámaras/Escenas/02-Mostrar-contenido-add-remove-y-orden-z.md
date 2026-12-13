@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         back = Square(color=BLUE, side_length=2.5)   #el primer cuadrado añadido
         mid = Circle(color=RED, radius=1.6)   #el segundo círculo añadido
@@ -72,7 +72,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         back = Square(color=BLUE, side_length=2.5)   #el cuadrado cubierto
         front = Circle(color=RED, radius=1.6)   #el círculo encima
@@ -111,7 +111,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #colocar un cuadrado
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #colocar un círculo
@@ -155,7 +155,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZorderDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   #la regla de prioridad superior reordena los objetos dentro de win.play, así que conéctelo primero
         blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #el cuadrado azul añadido primero
@@ -219,7 +219,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ReplaceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         tri = Triangle(color=GREEN).scale(1.3).shift(LEFT * 2.5)   #el triángulo que se va a reemplazar
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #el punto rojo de al lado, como control

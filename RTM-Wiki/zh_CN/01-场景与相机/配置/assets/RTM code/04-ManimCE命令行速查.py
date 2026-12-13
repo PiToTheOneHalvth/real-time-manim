@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：画质档位 ====================================================
 class QualityTiersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         rows = VGroup(
             Text("-ql    854x480 @ 15", font_size=32, color=GREY_B),
@@ -39,10 +39,10 @@ class QualityTiersDemo(Scene):
             Text("-qk    3840x2160 @ 60", font_size=32, color=GREY_B),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #五档画质从上到下排好
         note = Text("RTM: no tiers - size and fps are explicit", font_size=34,
-                    color=ORANGE).to_edge(DOWN, buff=0.7)   #RTM 只有这一档
+                    color=ORANGE).to_edge(DOWN, buff=0.7)   ##RTM 没有档位：尺寸和帧率直接给
         self.add(rows)   #把五档画质放进场景
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   #五档画质淡入
-        win.play(Write(note), run_time=0.7)   #写出 RTM 的固定档位
+        win.play(Write(note), run_time=0.7)   ##写出 RTM 的默认输出
         win.play(Wait(0.5))   #进行 0.5s 的等待
         win.close()   #关闭 RTM 窗口
 
@@ -50,7 +50,7 @@ class QualityTiersDemo(Scene):
 # ===== 样例 2：命令行 ↔ RTM 调用 ==========================================
 class CliEquivDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         cli = Text("manim -qh -o my_video --fps 60 scene.py Hello",
                    font_size=30, color=ORANGE).shift(UP * 1.2)   #ManimCE 的命令行

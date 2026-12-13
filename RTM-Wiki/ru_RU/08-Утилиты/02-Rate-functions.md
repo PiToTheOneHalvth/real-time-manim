@@ -28,7 +28,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateMotionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("02-rate_func on a shift", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
         win.play(Write(title), run_time=0.5)   #вывести заголовок
@@ -113,7 +113,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveCommonDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
         win.play(Write(title), run_time=0.5)   #вывести заголовок
@@ -200,7 +200,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveFactoryDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #создать окно RTM
+        win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
         win.play(Write(title), run_time=0.5)   #вывести заголовок

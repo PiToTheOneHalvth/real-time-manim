@@ -46,7 +46,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # "KW" में मौजूद कुंजियाँ LinearTransformationScene.__init__ को पास करें
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   # apply_* आंतरिक रूप से self.play कॉल करते हैं, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # शीर्ष शीर्षक वर्तमान कंस्ट्रक्टर पैरामीटर दिखाता है
@@ -130,7 +130,7 @@ def say(cap, text):   # एनिमेशन समय खर्च किए �
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   # हर apply_* आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text("", font_size=26, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाएगी)
@@ -202,7 +202,7 @@ def say(cap, text):   # एनिमेशन समय खर्च किए �
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   # हर apply_* आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text("", font_size=26, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाएगी)
@@ -295,7 +295,7 @@ def say_low(cap, text):   # केवल ComposeDemo के लिए: add_title
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   # add_title / add_unit_square / add_vector आंतरिक रूप से self.play कॉल करते हैं, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text("", font_size=26, color=YELLOW)   # ऊपर शीर्षक के लिए जगह बनाने हेतु कैप्शन नीचे रखें

@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: shift ====================================================
 class ShiftDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6)   # blue square
         self.add(sq)   # add it to the scene
@@ -43,7 +43,7 @@ class ShiftDemo(Scene):
 # ===== Sample 2: move_to ==================================================
 class MoveToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         dot = Dot(color=YELLOW, radius=0.12)   # target point
         dot.move_to(LEFT * 3.0 + UP * 1.6)   # put the target point in the upper left
@@ -59,7 +59,7 @@ class MoveToDemo(Scene):
 # ===== Sample 3: next_to ==================================================
 class NextToDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         box = Square(color=BLUE, side_length=1.6, fill_opacity=0.6)   # the reference
         self.add(box)   # add it to the scene
@@ -87,7 +87,7 @@ class NextToDemo(Scene):
 # ===== Sample 4: to_edge / to_corner ======================================
 class EdgeCornerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         frame = ScreenRectangle(height=6.8, color=GREY)   # a hint at the frame border
         self.add(frame)   # add it to the scene
@@ -109,7 +109,7 @@ class EdgeCornerDemo(Scene):
 # ===== Sample 5: center / align_to ========================================
 class CenterAlignDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # blue square
         sq.shift(LEFT * 3.2 + UP * 1.4)   # move it to the upper left first

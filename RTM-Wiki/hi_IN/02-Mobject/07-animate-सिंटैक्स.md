@@ -35,7 +35,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #लाल वर्ग
         self.add(s)   #दृश्य में जोड़ें
@@ -102,7 +102,7 @@ class PulseSquare(Square):   #एक कस्टम सबक्लास: स�
 
 class OverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #बायाँ: सीधे कॉल किया गया
         ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #दायाँ: animate के माध्यम से कॉल किया गया
@@ -156,7 +156,7 @@ class FlashSquare(Square):   #रजिस्ट्री के लिए ब�
 
 class AddOverrideDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   #रजिस्टर करें: FadeIn बन जाए FadeOut
         print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   #लुकअप: रजिस्टर्ड फ़ंक्शन प्राप्त करें

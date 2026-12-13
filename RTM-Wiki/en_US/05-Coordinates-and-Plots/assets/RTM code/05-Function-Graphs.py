@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: plot and discontinuities ================================
 class PlotDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -53,7 +53,7 @@ class PlotDemo(Scene):
 # ===== Sample 2: FunctionGraph without a coordinate system ===============
 class FunctionGraphDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -72,7 +72,7 @@ class FunctionGraphDemo(Scene):
 # ===== Sample 3: plot_parametric_curve ===================================
 class ParametricCurveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title

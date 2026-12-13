@@ -57,7 +57,7 @@ class FrameScaleDemo(MovingCameraScene):
     HEIGHT = 4.0   #見たい画像の高さ: 2.0 に変更して再度実行すると 4 倍ズームインします
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
         cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #左側のターゲット
@@ -77,7 +77,7 @@ class FrameScaleDemo(MovingCameraScene):
 
 class FrameCenterDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
         cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #左側のターゲット
@@ -133,7 +133,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AutoZoomAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
         cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
         group = VGroup(
@@ -149,7 +149,7 @@ class AutoZoomAnimDemo(MovingCameraScene):
 
 class AutoZoomNoAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
         cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
         group = VGroup(
@@ -165,7 +165,7 @@ class AutoZoomNoAnimDemo(MovingCameraScene):
 
 class AutoZoomOnlyDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
         cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
         sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #左に遠い正方形

@@ -28,7 +28,7 @@ from real_time_manim import always_redraw
 
 class AlwaysRedrawDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         alpha = ValueTracker(0.0)   # tracker de valeur
         track = Line(LEFT * 3.0, RIGHT * 3.0, color=GREY)   # un morceau de piste
@@ -77,7 +77,7 @@ from real_time_manim import always, f_always
 
 class AlwaysFnDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.2).shift(LEFT * 3.0)   # carré bleu
         self.add(sq)   # ajouter à la scène
@@ -134,7 +134,7 @@ from real_time_manim import always_shift, always_rotate, assert_is_mobject_metho
 
 class AlwaysShiftRotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         tri = Triangle(color=GREEN).set_fill(GREEN, opacity=1).scale(0.8).shift(DOWN * 1.5 + LEFT * 3.0)   # triangle vert
         self.add(tri)   # ajouter à la scène
@@ -186,7 +186,7 @@ from real_time_manim import turn_animation_into_updater, cycle_animation
 
 class AnimUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + UP * 1.5)   # gauche : se termine après un tour complet
         self.add(sq)   # ajouter à la scène

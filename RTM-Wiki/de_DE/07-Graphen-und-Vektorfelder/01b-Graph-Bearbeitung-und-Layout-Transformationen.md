@@ -29,7 +29,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetItemDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01b-Graph-getitem", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=0.5)   # den Titel ausschreiben
@@ -95,7 +95,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphAddDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # die dynamischen Methoden des Graphen spielen Animationen intern erneut ab: "self.play" zuerst mit win.play verbinden
         title = Text("01b-Graph-add", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
@@ -159,7 +159,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # die dynamischen Methoden des Graphen spielen Animationen intern erneut ab: "self.play" zuerst mit win.play verbinden
         title = Text("01b-Graph-remove", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
@@ -217,7 +217,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphChangeLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # die dynamischen Methoden des Graphen spielen Animationen intern erneut ab: "self.play" zuerst mit win.play verbinden
         title = Text("01b-Graph-change_layout", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel

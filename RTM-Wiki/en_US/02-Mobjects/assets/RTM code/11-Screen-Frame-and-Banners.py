@@ -26,7 +26,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: ScreenRectangle =========================================
 class ScreenRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         s1 = ScreenRectangle(height=2.6, color=BLUE)   # a mock screen generated at 16:9
         s1.shift(LEFT * 3.4)   # put it on the left
@@ -43,7 +43,7 @@ class ScreenRectDemo(Scene):
 # ===== Sample 2: FullScreenRectangle =====================================
 class FullScreenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         txt = Text("SCENE", font_size=48, color=WHITE)   # white text
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   # blue square
@@ -61,7 +61,7 @@ class FullScreenDemo(Scene):
 # ===== Sample 3: ManimBanner =============================================
 class BannerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         banner = ManimBanner(dark_theme=True)   # dark-theme banner
         banner.scale(0.8)   # must use the overridden scale: it scales the not-yet-mounted letter group in step

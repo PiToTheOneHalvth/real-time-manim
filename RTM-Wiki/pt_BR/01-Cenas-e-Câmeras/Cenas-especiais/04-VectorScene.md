@@ -56,7 +56,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   # passa "basis_vector_stroke_width" para VectorScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # add_plane / add_axes chamam self.play internamente, então conecte-o à janela primeiro
         cap = Text("", font_size=28, color=YELLOW)   # texto da legenda superior (conteúdo trocado depois)
@@ -126,7 +126,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # add_vector chama self.play internamente, então conecte-o à janela primeiro
         cap = Text("", font_size=28, color=YELLOW)   # texto da legenda superior (conteúdo trocado depois)
@@ -188,7 +188,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # vários métodos abaixo chamam self.play internamente, então conecte-o à janela primeiro
         cap = Text("", font_size=28, color=YELLOW)   # texto da legenda superior (conteúdo trocado depois)
@@ -258,7 +258,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         cap = Text("", font_size=28, color=YELLOW)   # texto da legenda superior (conteúdo trocado depois)
         cap.to_edge(UP)   # move o título para o topo do quadro
@@ -317,7 +317,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # vector_to_coords chama self.play internamente, então conecte-o à janela primeiro
         cap = Text("", font_size=28, color=YELLOW)   # texto da legenda superior (conteúdo trocado depois)

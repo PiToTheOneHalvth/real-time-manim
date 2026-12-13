@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो जिसका नाम "self" है, को RTM विंडो जिसका नाम "win" है, से बाइंड करें
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #नीला वर्ग
         self.add(sq)   #दृश्य में जोड़ें (updater वाली वस्तु को चलाने के लिए उसे दृश्य में होना ज़रूरी है)
@@ -85,7 +85,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो जिसका नाम "self" है, को RTM विंडो जिसका नाम "win" है, से बाइंड करें
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #हरा वर्ग
         spin = lambda m, dt: m.rotate(dt * 120 * DEGREES)   #इसे नामित रखें: हटाने के लिए वही फंक्शन ऑब्जेक्ट चाहिए
@@ -137,7 +137,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो जिसका नाम "self" है, को RTM विंडो जिसका नाम "win" है, से बाइंड करें
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #लाल वर्ग
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #प्रति सेकंड 120° घुमाएँ
@@ -190,7 +190,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो जिसका नाम "self" है, को RTM विंडो जिसका नाम "win" है, से बाइंड करें
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.0)   #नीला वर्ग
         self.add(sq)   #दृश्य में जोड़ें
@@ -236,7 +236,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो जिसका नाम "self" है, को RTM विंडो जिसका नाम "win" है, से बाइंड करें
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #हरा वर्ग
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #इसे नामित रखें

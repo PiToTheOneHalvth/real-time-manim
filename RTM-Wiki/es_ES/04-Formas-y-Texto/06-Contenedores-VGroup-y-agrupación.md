@@ -39,7 +39,7 @@ from real_time_manim.record import fast_record_scene
 
 class VGroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("06-VGroup", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -122,7 +122,7 @@ from real_time_manim.record import fast_record_scene
 
 class VDictDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("06-VDict", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -215,7 +215,7 @@ from real_time_manim.record import fast_record_scene
 
 class DashedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("06-DashedVMobject", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -302,7 +302,7 @@ from real_time_manim.record import fast_record_scene
 
 class VectorizedPointDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("06-VectorizedPoint", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -386,7 +386,7 @@ from real_time_manim.record import fast_record_scene
 
 class CurvesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("06-CurvesAsSubmobjects", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título

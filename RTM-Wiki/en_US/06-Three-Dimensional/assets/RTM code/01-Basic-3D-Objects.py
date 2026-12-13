@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Cube's side length / color / opacity / stroke ==============
 class CubeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01-cube", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -49,7 +49,7 @@ class CubeDemo(ThreeDScene):
 # ===== Sample 2: Prism's dimensions (three side lengths) ===================
 class PrismDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01-prism", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -70,7 +70,7 @@ class PrismDemo(ThreeDScene):
 # ===== Sample 3: Dot3D's radius / color / resolution =======================
 class Dot3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01-dot3d", font_size=34, color=YELLOW).to_edge(UP)   # sample title

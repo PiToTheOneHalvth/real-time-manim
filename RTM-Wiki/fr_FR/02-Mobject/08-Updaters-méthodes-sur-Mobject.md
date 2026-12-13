@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #carré bleu
         self.add(sq)   #ajout à la scène (un objet avec un updater doit être dans la scène pour être piloté)
@@ -85,7 +85,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #carré vert
         spin = lambda m, dt: m.rotate(dt * 120 * DEGREES)   #gardez-la nommée : le retrait exige le même objet fonction
@@ -137,7 +137,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #carré rouge
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #tourne de 120° par seconde
@@ -190,7 +190,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.0)   #carré bleu
         self.add(sq)   #ajout à la scène
@@ -236,7 +236,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #carré vert
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #gardez-la nommée

@@ -38,7 +38,7 @@ class PlayDemo(Scene):
     RUN_TIME = 0.6   #アニメーション時間：1.2に変更すると半分の速度になります
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #"self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         a = Circle(color=RED).shift(LEFT * 2.5)   #左側の円
         b = Square(color=GREEN).shift(RIGHT * 2.5)   #右側の正方形
@@ -97,7 +97,7 @@ class WaitDemo(Scene):
     FLAVOR = "play_wait"   #待機形式：4種類。下のサブクラスを参照
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #"self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   #self.wait / self.pause / self.wait_until は内部で self.play を呼ぶため、最初に結線
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #現在の形式を画面上部に表示
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #"self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   #シーンメソッドが内部で self.play を呼ぶため、最初に結線
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject レベルアップデータで駆動される正方形

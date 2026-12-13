@@ -12,7 +12,7 @@ from real_time_manim import *
 
 class CreateCircle(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the scene to the window
         circle = Circle()# create a circle
         circle.set_fill(PINK, opacity=0.5)  # set the circle's fill and opacity
@@ -47,11 +47,11 @@ class CreateCircle(Scene):
 In this snippet the main code goes into `construct(self)` — that is, we override the `construct` method of the `Scene` class. Inside `construct` you can add objects, animations and visual effects: it's where the main animation program of the `real-time-manim` library is written.
 
 ```python
-win = MLWindow(960, 540)
+win = MLWindow(1920, 1080)
 win.scene = self
 ```
 
-These two lines create the RTM window and bind the current scene to it (RTM always renders at 1920×1080, so the 960×540 is automatically corrected to 1920×1080). In `real-time-manim`, windows are rendered by the Vulkan-powered `MLWindow` — the Python `cairo renderer` has been entirely replaced by the Vulkan engine, which speeds up rendering.
+These two lines create the RTM window and bind the current scene to it (the two numbers are the output size — 1920×1080 is the default, and any even 320–7680 px side is honoured). In `real-time-manim`, windows are rendered by the Vulkan-powered `MLWindow` — the Python `cairo renderer` has been entirely replaced by the Vulkan engine, which speeds up rendering.
 
 ```python
 circle = Circle()# create a circle
@@ -73,7 +73,7 @@ This is the main animation-rendering call: a `FadeIn`, which fades the circle in
 ```python
 class HelloWorld(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the scene to the window
         text = Text("Hello, world!")# create a text
         win.play(FadeIn(text), run_time=1.0)   # fade in the text over 1 second

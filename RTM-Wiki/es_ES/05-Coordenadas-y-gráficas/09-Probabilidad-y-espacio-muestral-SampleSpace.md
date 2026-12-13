@@ -66,7 +66,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class VerticalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crea una ventana RTM
+        win = MLWindow(1920, 1080)   #crea una ventana RTM
         win.scene = self   #vincula la ventana de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
         win.play(Write(title), run_time=0.5)   #escribe el título
@@ -117,7 +117,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HorizontalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crea una ventana RTM
+        win = MLWindow(1920, 1080)   #crea una ventana RTM
         win.scene = self   #vincula la ventana de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
         win.play(Write(title), run_time=0.5)   #escribe el título

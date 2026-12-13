@@ -44,7 +44,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # ページタイトル
@@ -136,7 +136,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
                      font_size=24, color=YELLOW).to_edge(UP)   # ページタイトル

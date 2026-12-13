@@ -41,7 +41,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   # move_camera आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         title = Text("02-surface", font_size=34, color=YELLOW).to_edge(UP)   # उदाहरण शीर्षक
@@ -109,7 +109,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   # move_camera आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         title = Text("02-sphere", font_size=34, color=YELLOW).to_edge(UP)   # उदाहरण शीर्षक
@@ -163,7 +163,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         self.play = win.play   # move_camera आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         title = Text("02-torus", font_size=34, color=YELLOW).to_edge(UP)   # उदाहरण शीर्षक
@@ -205,7 +205,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeshDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो खोलें
+        win = MLWindow(1920, 1080)   # एक RTM विंडो खोलें
         win.scene = self
         self.set_camera_orientation(phi=58 * DEGREES, theta=0)
 

@@ -56,7 +56,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   # "basis_vector_stroke_width" को VectorScene.__init__ को भेजता है
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाता है
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाता है
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाँधता है
         self.play = win.play   # add_plane / add_axes अंदर ही self.play कॉल करते हैं, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text("", font_size=28, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाती है)
@@ -126,7 +126,7 @@ def say(cap, text):   # एनिमेशन का समय खर्च क�
 
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाता है
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाता है
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाँधता है
         self.play = win.play   # add_vector अंदर ही self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text("", font_size=28, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाती है)
@@ -188,7 +188,7 @@ def say(cap, text):   # एनिमेशन का समय खर्च क�
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाता है
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाता है
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाँधता है
         self.play = win.play   # नीचे कई विधियाँ अंदर ही self.play कॉल करती हैं, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text("", font_size=28, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाती है)
@@ -258,7 +258,7 @@ def say(cap, text):   # एनिमेशन का समय खर्च क�
 
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाता है
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाता है
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाँधता है
         cap = Text("", font_size=28, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाती है)
         cap.to_edge(UP)   # शीर्षक को फ़्रेम के ऊपर ले जाता है
@@ -317,7 +317,7 @@ def say(cap, text):   # एनिमेशन का समय खर्च क�
 
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाता है
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाता है
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाँधता है
         self.play = win.play   # vector_to_coords अंदर ही self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text("", font_size=28, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाती है)

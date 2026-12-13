@@ -26,7 +26,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: width / height / depth ===================================
 class SizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   # a 4×2 rectangle
         self.add(rect)   # add it to the scene
@@ -42,7 +42,7 @@ class SizeDemo(Scene):
 # ===== Sample 2: get_center / get_top / get_bottom / get_left / get_right ==
 class EdgesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=2.4, fill_opacity=0.4)   # a 2.4-by-2.4 square
         self.add(sq)   # add it to the scene
@@ -65,7 +65,7 @@ class EdgesDemo(Scene):
 # ===== Sample 3: get_x / get_y / get_z / get_coord / get_corner ===========
 class CoordsGetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=GREEN, side_length=2.0).shift(RIGHT * 1.5)   # a square moved right by 1.5
         self.add(sq)   # add it to the scene
@@ -89,7 +89,7 @@ class CoordsGetDemo(Scene):
 # ===== Sample 4: length_over_dim / get_all_points =========================
 class MeasurePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         circ = Circle(radius=1.2, color=YELLOW)   # a circle of radius 1.2
         self.add(circ)   # add it to the scene
@@ -106,7 +106,7 @@ class MeasurePointsDemo(Scene):
 # ===== Sample 5: center of mass, boundary points and low-level stats ======
 class StatsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         c = Circle(radius=1.4, color=BLUE)   # a circle of radius 1.4
         self.add(c)   # add it to the scene

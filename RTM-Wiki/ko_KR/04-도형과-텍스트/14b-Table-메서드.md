@@ -37,7 +37,7 @@ from real_time_manim.record import fast_record_scene
 
 class HighlightDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만듭니다
+        win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-add_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목을 씁니다
@@ -103,7 +103,7 @@ from real_time_manim.record import fast_record_scene
 
 class GetCellDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만듭니다
+        win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목을 씁니다
@@ -170,7 +170,7 @@ from real_time_manim.record import fast_record_scene
 
 class GetCellDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만듭니다
+        win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목을 씁니다
@@ -240,7 +240,7 @@ from real_time_manim.record import fast_record_scene
 
 class CreateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만듭니다
+        win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-Table.create", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목을 씁니다

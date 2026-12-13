@@ -28,7 +28,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         a = Square(color=RED, side_length=0.9)   # das Quadrat an der oberen Kante
         b = Square(color=BLUE, side_length=0.9)   # das Quadrat an der unteren rechten Ecke
@@ -74,7 +74,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # blaues Quadrat
         self.add(sq)   # zur Szene hinzufügen
@@ -121,7 +121,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrangeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         row = VGroup(*[Square(color=c, side_length=0.8) for c in (RED, BLUE, GREEN)])   # drei Quadrate
         row.arrange(RIGHT, buff=0.35)   # Standard center=True: das Ganze zentrieren
@@ -176,7 +176,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GridDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         colors = (RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE)   # sechs Farben = die Füllreihenfolge
         cells = VGroup(*[Square(color=c, side_length=0.7) for c in colors])   # sechs Quadrate
@@ -226,7 +226,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurroundReplaceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         txt = Text("target", font_size=36, color=YELLOW)   # der umschlossene Text
         self.add(txt)   # zur Szene hinzufügen
@@ -275,7 +275,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PutEndsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         line = Line(LEFT * 2, RIGHT * 2, color=BLUE)   # anfangs: eine horizontale Linie der Länge 4
         p1 = Dot(color=RED, radius=0.1).move_to(LEFT * 3 + DOWN * 1.5)   # Zielstart
@@ -316,7 +316,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OffScreenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=RED, side_length=1.2)   # rotes Quadrat
         sq.shift(LEFT * 12)   # weit außerhalb des Frames verschieben
@@ -362,7 +362,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpaceOutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         g = VGroup(*[Square(color=BLUE, side_length=0.7) for _ in range(3)])   # drei Quadrate
         g.arrange(RIGHT, buff=0.05)   # fast aneinanderliegend

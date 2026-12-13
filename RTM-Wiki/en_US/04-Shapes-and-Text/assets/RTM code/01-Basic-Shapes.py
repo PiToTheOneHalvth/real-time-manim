@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: the arc family Arc / ArcBetweenPoints / TangentialArc =====
 class ArcDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Arc family", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -68,7 +68,7 @@ class ArcDemo(Scene):
 # ===== Sample 2: the curved arrows CurvedArrow / CurvedDoubleArrow =========
 class CurvedArrowDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-CurvedArrow / CurvedDoubleArrow", font_size=32, color=YELLOW)
         title.to_edge(UP)   # page title
@@ -96,7 +96,7 @@ class CurvedArrowDemo(Scene):
 # ===== Sample 3: circles and dots Circle / Dot =============================
 class CircleDotDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Circle / Dot", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title

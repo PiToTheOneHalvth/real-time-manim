@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: the four Platonic solids + graph/faces access =============
 class PlatonicDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("03-platonic", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -56,7 +56,7 @@ class PlatonicDemo(ThreeDScene):
 # ===== Sample 2: custom vertex/face tables + dragging a vertex to deform ===
 class PolyhedronDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # safety wiring: animate is played directly by win.play (only scene methods like move_camera really call self.play)
         title = Text("03-polyhedron", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -82,7 +82,7 @@ class PolyhedronDemo(ThreeDScene):
 # ===== Sample 3: ConvexHull3D computes the hull automatically ==============
 class HullDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("03-hull", font_size=34, color=YELLOW).to_edge(UP)   # sample title

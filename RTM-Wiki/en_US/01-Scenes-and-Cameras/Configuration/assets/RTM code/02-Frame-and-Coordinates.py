@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: default frame =============================================
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         edge_x = 14.222222 / 2   # x of the picture's right edge: = "frame_width" / 2 = "frame_x_radius"
         edge_y = 8.0 / 2   # y of the picture's top edge: = "frame_height" / 2 = "frame_y_radius"
@@ -56,7 +56,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   # the camera is constructed here, CE reads the changed frame
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   # label the rewritten radii on screen
@@ -76,7 +76,7 @@ class FrameOverrideDemo(Scene):
 # ===== Sample 3: edge midpoints ============================================
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         edge_x = 14.222222 / 2   # x of the picture's right edge: the x coordinate of "right_side"
         edge_y = 8.0 / 2   # y of the picture's top edge: the y coordinate of "top"

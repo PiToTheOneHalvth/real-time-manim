@@ -32,7 +32,7 @@ def cap(text, mob, buff=0.35, color=GREY_B, size=18):
 # ===== Sample 1: Text —— plain text (font / size / weight / slant / spacing / colours) ==
 class TextDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("08-Text", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -62,7 +62,7 @@ class TextDemo(Scene):
 # ===== Sample 2: MarkupText —— Pango markup text ==========================
 class MarkupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("08-MarkupText", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -88,7 +88,7 @@ class MarkupDemo(Scene):
 # ===== Sample 3: Paragraph —— multiple text blocks, aligned line by line ===
 class ParagraphDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("08-Paragraph", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title
@@ -114,7 +114,7 @@ class ParagraphDemo(Scene):
 # ===== Sample 4: register_font —— temporarily register a font file ========
 class RegisterFontDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("08-register_font", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.4)   # write the title

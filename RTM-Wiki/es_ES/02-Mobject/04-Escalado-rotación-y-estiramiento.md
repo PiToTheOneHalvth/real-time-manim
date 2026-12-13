@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScaleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # cuadrado azul
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # marcador para el pivote de escalado
@@ -85,7 +85,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # un rectángulo: fácil de ver cuando gira
         self.add(rect)   # añadirlo a la escena
@@ -134,7 +134,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FlipDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # una línea alta a la derecha y baja a la izquierda: un espejo es fácil de ver
         self.add(s)   # añadirla a la escena
@@ -179,7 +179,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StretchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # cuadrado morado
         self.add(sq)   # añadirlo a la escena

@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: interpolate, two-color interpolation =======================
 class ColorInterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01b-interpolate", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -55,7 +55,7 @@ class ColorInterpolateDemo(Scene):
 # ===== Sample 2: average / random with invert / opacity / contrasting =======
 class ColorHelpersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01b-ColorHelpers", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title

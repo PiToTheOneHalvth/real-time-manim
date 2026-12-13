@@ -43,7 +43,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -164,7 +164,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_camera は内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -247,7 +247,7 @@ def say(cap, text):   # アニメーション時間を消費せずに上部キ�
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_camera は内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = ThreeDAxes()   # デフォルトの3D軸
@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | ソース参照 | `get_axes()` のパラメータ。アップストリームのデフォルトには廃止された `tick_frequency` が含まれるため、サンプルでは独自の `AXIS_CFG` に置き換えています |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | `get_sphere()` のデフォルトパラメータ。`get_sphere(**kwargs)` でその場で上書きできます |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | サブクラス独自のデフォルト斜めビュー（`ThreeDScene` が保存する `-135°` ではなく `-110°` であることに注意） |
-| `low_quality_config` | `dict` | ソース参照 | **気にする価値なし**: RTMは常に1080p60なので、この低品質オーバーライドは決して発動しません |
+| `low_quality_config` | `dict` | ソース参照 | **気にする必要なし**: これは ManimCE が `-ql` ティアに与える上書き設定です。RTM にはティアがないため、このフィールドは読み取られません |
 | `**kwargs` | `Any` | — | `ThreeDScene.__init__` に転送されます |
 
 > **戻り値**: なし（インスタンスを構築します）。
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_camera は内部で self.play を呼ぶため、先にウィンドウに接続する
         axes = self.get_axes()   # three_d_axes_config から構築。軸は球の半径で切断される
@@ -458,7 +458,7 @@ class SpecialDemo(SpecialThreeDScene):
 >
 > `SpecialThreeDScene` のデフォルトビューは `phi=70° theta=-110°` であり、`ThreeDScene` のコンストラクタに保存されている `-135°` とは異なります。混同しないでください。
 >
-> `low_quality_config` は `-ql` 低品質レンダリング向けです。RTMは常に1080p60なので、到達しません。
+> `low_quality_config` は ManimCE の `-ql` 低画質ティア向けに用意されています。RTM にはティアがないため、このフィールドが読み取られることはありません。
 
 ---
 

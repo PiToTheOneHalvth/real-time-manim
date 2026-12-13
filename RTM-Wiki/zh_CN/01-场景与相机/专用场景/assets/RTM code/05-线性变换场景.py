@@ -56,7 +56,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   #把 “KW” 里的键传给 LinearTransformationScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #apply_* 内部会调 self.play，先接到窗口上
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   #顶部标题显示当前构造参数
@@ -94,7 +94,7 @@ class LtsGhost(CtorBase):
 # ===== 样例 2：apply_matrix / apply_inverse / apply_transposed_matrix =======
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #apply_* 内部都会调 self.play，先接到窗口上
         cap = Text("", font_size=26, color=YELLOW)   #顶部说明文字（内容后面换）
@@ -122,7 +122,7 @@ class ApplyDemo(LinearTransformationScene):
 # ===== 样例 3：apply_nonlinear_transformation / apply_function ==============
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #apply_* 内部都会调 self.play，先接到窗口上
         cap = Text("", font_size=26, color=YELLOW)   #顶部说明文字（内容后面换）
@@ -152,7 +152,7 @@ class NonlinearDemo(LinearTransformationScene):
 # ===== 样例 4：add_title / add_unit_square / add_vector / 标签 =============
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #add_title / add_unit_square / add_vector 内部会调 self.play，先接到窗口上
         cap = Text("", font_size=26, color=YELLOW)   #说明文字放底部，给顶部的标题让位
@@ -244,5 +244,5 @@ if __name__ == "__main__":
             continue
         src = os.path.join(OUT, name + ".mp4")
         if os.path.exists(src):
-            shutil.copy(src, os.path.join(HERE, "..", PAGE + "-" + name + ".mp4"))
+            shutil.copy(src, os.path.join(ASSETS, "RTM output", PAGE + "-" + name + ".mp4"))
             print("publish ->", PAGE + "-" + name + ".mp4")

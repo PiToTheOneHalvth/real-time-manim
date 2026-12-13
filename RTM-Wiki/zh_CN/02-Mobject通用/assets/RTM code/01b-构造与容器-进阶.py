@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：get_family / family_members_with_points / split ============
 class FamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         inner = VGroup(Square(color=RED, side_length=1.0), Square(color=BLUE, side_length=1.0))   #里层：两个方块
         inner.arrange(RIGHT, buff=0.4)   #里层排成一行
@@ -52,7 +52,7 @@ class FamilyDemo(Scene):
 # ===== 样例 2：has_points / has_no_points / get_num_points ================
 class PointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         g = Group()   #空容器
         sq = Square(color=BLUE, side_length=1.6)   #有顶点的方块
@@ -71,7 +71,7 @@ class PointsDemo(Scene):
 # ===== 样例 3：set ========================================================
 class SetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   #一个矩形
         self.add(rect)   #进场景
@@ -89,7 +89,7 @@ class SetDemo(Scene):
 # ===== 样例 4：set_default（类方法）======================================
 class SetDefaultDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         before = Square()   #默认方块：边长 2、白色
         Square.set_default(side_length=1.0, color=YELLOW)   #把 “Square” 的默认边长改成 1、默认颜色改成黄
@@ -114,7 +114,7 @@ class WideCircle(Circle):   #自定义子类：在构造钩子里改形状
 
 class HooksDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         wc = WideCircle(radius=0.9, color=GREEN)   #自定义子类：生成后被拉宽
         c = Circle(radius=0.9, color=BLUE)   #普通圆对照

@@ -40,7 +40,7 @@ class ZoomBase(ZoomedScene):
         super().__init__(**self.KW, **kwargs)   #把 “KW” 里的键传给 ZoomedScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         target = make_target()   #要放大的小目标
         self.add(target)   #放进场景（这时小得看不清）
@@ -78,7 +78,7 @@ class ZoomActivateBase(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   #两个类共用同一 zoom_factor，只比 animate
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #animate=True 时 activate_zooming 内部会调 self.play，先接到窗口上
         target = make_target()   #要放大的小目标
@@ -107,7 +107,7 @@ class ManualZoomDemo(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   #默认 0.15 一档
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #下面手动编排的动画全走 win.play
         target = make_target()   #要放大的小目标
@@ -182,5 +182,5 @@ if __name__ == "__main__":
             continue
         src = os.path.join(OUT, name + ".mp4")
         if os.path.exists(src):
-            shutil.copy(src, os.path.join(HERE, "..", PAGE + "-" + name + ".mp4"))
+            shutil.copy(src, os.path.join(ASSETS, "RTM output", PAGE + "-" + name + ".mp4"))
             print("publish ->", PAGE + "-" + name + ".mp4")

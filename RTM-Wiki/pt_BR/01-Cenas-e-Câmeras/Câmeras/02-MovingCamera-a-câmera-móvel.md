@@ -23,7 +23,6 @@ def __init__(self, frame: Mobject | None = None, fixed_dimension: int = 0, defau
 Por que esta seção não tem vídeo: `frame` é puxado de volta ao padrão por `Camera.__init__` e `fixed_dimension` é armazenado mas não usado (ambos os motores igualmente); os dois parâmetros de contorno só desenham o visor se você adicionar explicitamente `self.camera.frame` à cena com `add`, e um quadro com a largura de contorno padrão 0 e preenchimento 0 não produz saída de pixel em nenhum dos motores, então renderizar um trecho com os valores padrão não mostra diferença.
 
 Incidentalmente, o `camera_class` da `Scene` aceita apenas uma **classe**, e o renderizador constrói a câmera com uma chamada `camera_class()` sem argumentos. Para realmente passar parâmetros do construtor, você precisa usar `functools.partial(MovingCamera, ...)` ou uma subclasse que sobrescreva os padrões — não vale o esforço para esses parâmetros.
-
 ### MovingCamera.frame_height / frame_width / frame_center (propriedades)
 
 ```python
@@ -57,7 +56,7 @@ class FrameScaleDemo(MovingCameraScene):
     HEIGHT = 4.0   #a altura da imagem que você quer ver: mude para 2.0 e execute de novo para dar um zoom de 4×
 
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #o alvo à esquerda
@@ -77,7 +76,7 @@ class FrameScaleDemo(MovingCameraScene):
 
 class FrameCenterDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #o alvo à esquerda
@@ -133,7 +132,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AutoZoomAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         group = VGroup(
@@ -149,7 +148,7 @@ class AutoZoomAnimDemo(MovingCameraScene):
 
 class AutoZoomNoAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         group = VGroup(
@@ -165,7 +164,7 @@ class AutoZoomNoAnimDemo(MovingCameraScene):
 
 class AutoZoomOnlyDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #cria uma janela RTM
+        win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #um quadrado bem à esquerda

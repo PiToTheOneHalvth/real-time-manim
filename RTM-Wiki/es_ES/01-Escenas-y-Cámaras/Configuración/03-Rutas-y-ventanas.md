@@ -44,7 +44,7 @@ Pero el propio pipeline de LaTeX / Text / imágenes de manim sigue funcionando, 
 
 ### Claves de ventana de `config` (chuleta D, todas no conectadas)
 
-**Qué hace**: en ManimCE este lote de claves configura la ventana de vista previa de OpenGL (posición, tamaño, pantalla completa, interruptores de depuración); la ventana de RTM se crea con `MLWindow(w, h, hidden)`, y el tamaño solo puede ser 1920×1080.
+**Qué hace**: en ManimCE este lote de claves configura la ventana de vista previa de OpenGL (posición, tamaño, pantalla completa, interruptores de depuración); en RTM la ventana la crea `MLWindow(w, h, hidden, fps=)`, y el tamaño y la tasa son justamente los que se dan ahí (1920×1080@60 por defecto, cualquier lado par de 320–7680 px y una tasa entera de 1–240 fps); este lote de claves en sí no está conectado.
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Pero el propio pipeline de LaTeX / Text / imágenes de manim sigue funcionando, 
 | `gui_location` | `tuple[int,...]` | `(0,0)` | no conectado |
 | `fullscreen` | `bool` | `False` | no conectado: la salida grabada es siempre un fotograma de 1920×1080, independientemente de si la ventana está en pantalla completa |
 | `window_position` | `str` | `UR` | no conectado: RTM no gestiona la posición de la ventana (la posición de la ventana emergente sigue al sistema) |
-| `window_size` | `str \| tuple` | `default` | no conectado: el tamaño de la ventana = los dos parámetros de `MLWindow(w, h)`, y solo 1920×1080 |
+| `window_size` | `str \| tuple` | `default` | no conectado: el tamaño de la ventana = los dos parámetros de `MLWindow(w, h)` (1920×1080 por defecto, cualquier valor par de 320–7680) |
 | `window_monitor` | `int` | `0` | no conectado (en qué monitor renderizar) |
 | `force_window` | `bool` | `False` | no conectado: para abrir una ventana use `fast_record_scene(hidden=False)` o `record_scene` |
 | `enable_wireframe` | `bool` | `False` | no conectado (depuración de estructura alámbrica) |
@@ -69,7 +69,7 @@ Pero el propio pipeline de LaTeX / Text / imágenes de manim sigue funcionando, 
 | --- | --- | --- |
 | Especificar el archivo de salida | `fast_record_scene(..., out_path="my.mp4")` | el ejemplo de `out_path` en [05](05-Opciones-de-grabación-y-ventana-de-RTM.md) |
 | Salida a un subdirectorio | `out_path="clips/my.mp4"` (directorio creado automáticamente) | igual que arriba |
-| Tamaño de la ventana | `MLWindow(w, h)` (solo 1920×1080) | el ejemplo de `MLWindow` en [05](05-Opciones-de-grabación-y-ventana-de-RTM.md) |
+| Tamaño de la ventana | `MLWindow(w, h)` (1920×1080 por defecto, cualquier valor par de 320–7680) | el ejemplo de `MLWindow` en [05](05-Opciones-de-grabación-y-ventana-de-RTM.md) |
 | Visibilidad de la ventana | `fast_record_scene(..., hidden=...)` | igual que arriba |
 | Ver mientras se renderiza / grabación en vivo | `record_scene(...)` | el ejemplo de `record_scene` en [05](05-Opciones-de-grabación-y-ventana-de-RTM.md) |
 | Conservar el directorio temporal de manim | `fast_record_scene(..., cleanup=False)` | [05](05-Opciones-de-grabación-y-ventana-de-RTM.md) |
@@ -84,7 +84,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana de RTM
+        win = MLWindow(1920, 1080)   # crear una ventana de RTM
         win.scene = self   # vincular la ventana de manim llamada "self" a la ventana de RTM llamada "win"
         title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # línea de título
         rows = VGroup(

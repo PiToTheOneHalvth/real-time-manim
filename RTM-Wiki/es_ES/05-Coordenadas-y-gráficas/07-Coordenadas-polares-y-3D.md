@@ -66,7 +66,7 @@ from real_time_manim.record import fast_record_scene
 
 class PolarDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
         title = Text("07-PolarPlane", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
         win.play(Write(title), run_time=0.5)   #escribir el título
@@ -149,7 +149,7 @@ from real_time_manim.record import fast_record_scene
 
 class ThreeDAxesDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
         self.play = win.play   #move_camera llama internamente a self.play, así que conéctelo primero
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
@@ -213,7 +213,7 @@ from real_time_manim.record import fast_record_scene
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana RTM
+        win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #enlazar la ventana de manim llamada "self" con la ventana RTM llamada "win"
         self.play = win.play   #move_camera llama internamente a self.play, así que conéctelo primero
         title = Text("07-plot_surface", font_size=34, color=YELLOW).to_edge(UP)   #título de la página

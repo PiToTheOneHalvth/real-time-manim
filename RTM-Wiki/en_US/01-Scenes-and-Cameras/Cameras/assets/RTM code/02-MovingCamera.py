@@ -29,7 +29,7 @@ class FrameScaleDemo(MovingCameraScene):
     HEIGHT = 4.0   #the picture height you want to see: change it to 2.0 and run again to zoom in 4×
 
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         cam = self.camera   #MovingCameraScene's built-in movable camera
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #the target on the left
@@ -49,7 +49,7 @@ class FrameScaleDemo(MovingCameraScene):
 
 class FrameCenterDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         cam = self.camera   #MovingCameraScene's built-in movable camera
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #the target on the left
@@ -67,7 +67,7 @@ class FrameCenterDemo(MovingCameraScene):
 # ===== Sample 2: auto_zoom ==================================================
 class AutoZoomAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         cam = self.camera   #MovingCameraScene's built-in movable camera
         group = VGroup(
@@ -83,7 +83,7 @@ class AutoZoomAnimDemo(MovingCameraScene):
 
 class AutoZoomNoAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         cam = self.camera   #MovingCameraScene's built-in movable camera
         group = VGroup(
@@ -99,7 +99,7 @@ class AutoZoomNoAnimDemo(MovingCameraScene):
 
 class AutoZoomOnlyDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         cam = self.camera   #MovingCameraScene's built-in movable camera
         sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #a square far to the left

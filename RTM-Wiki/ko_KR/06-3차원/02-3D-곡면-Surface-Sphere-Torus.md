@@ -41,7 +41,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩합니다
         self.play = win.play   # move_camera가 내부적으로 self.play를 호출하므로 먼저 창에 연결합니다
         title = Text("02-surface", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -109,7 +109,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩합니다
         self.play = win.play   # move_camera가 내부적으로 self.play를 호출하므로 먼저 창에 연결합니다
         title = Text("02-sphere", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -163,7 +163,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩합니다
         self.play = win.play   # move_camera가 내부적으로 self.play를 호출하므로 먼저 창에 연결합니다
         title = Text("02-torus", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -205,7 +205,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeshDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 엽니다
+        win = MLWindow(1920, 1080)   # RTM 창을 엽니다
         win.scene = self
         self.set_camera_orientation(phi=58 * DEGREES, theta=0)
 

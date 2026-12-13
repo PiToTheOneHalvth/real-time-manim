@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：强调点与标签点、椭圆 ======================================
 class DotsEllipseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01b-AnnotationDot / LabeledDot / Ellipse", font_size=30, color=YELLOW)
         title.to_edge(UP)   #页面标题
@@ -67,7 +67,7 @@ class DotsEllipseDemo(Scene):
 # ===== 样例 2：扇环家族、贝塞尔曲线与弧多边形 ============================
 class SectorsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01b-AnnularSector / Sector / Annulus / Bezier / ArcPolygon",
                      font_size=24, color=YELLOW).to_edge(UP)   #页面标题

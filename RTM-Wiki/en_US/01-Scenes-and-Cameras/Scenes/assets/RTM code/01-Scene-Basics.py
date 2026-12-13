@@ -36,7 +36,7 @@ class CtorDemo(Scene):
         super().__init__(random_seed=self.SEED, **kwargs)   #pass "random_seed" to Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         info = VGroup(
             Text("random_seed=%d" % self.SEED, font_size=36, color=YELLOW),
@@ -68,7 +68,7 @@ class LifeDemo(Scene):
         print("tear_down ran")   #(RTM calls this too since 2026-10-16: the record lifecycle's try/finally guarantees one run)
 
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title
         self.add(title)   #add the title to the scene
@@ -80,7 +80,7 @@ class LifeDemo(Scene):
 # ===== Sample 3: Scene.camera / Scene.time =================================
 class TimeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=GREEN).shift(DOWN)   #a square that moves, proving time really passes
         label = Text("scene.time = 0.00", font_size=40, color=YELLOW).to_edge(UP)   #label showing self.time

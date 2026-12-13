@@ -221,21 +221,30 @@ class GlyphMixin:
             stroke_fade = max(0.0, 1.0 - max(0.0, (sub_alpha - 0.5) * 2.0))
             fill_alpha = max(0.0, (sub_alpha - 0.5) * 2.0)
 
-            # Handwriting outline keeps the text's own colour; as the fill
-            # completes it recedes INWARD (width shrinks 2px -> 0) instead of
-            # popping off, so the letter ends with no sudden border
-            # disappearance and no residual ring.
+            # Handwriting outline keeps the text's own colour.  The bezier
+            # stroke has no per-vertex alpha and native adds a 1 px floor
+            # (`half_w = width*0.5 + 0.5`), so shrinking the width to 0 left a
+            # full-opacity rim that vanished in one frame -- the same snap the
+            # glyph-strip path had.  Submit the fill and the outline as two
+            # passes instead: width 1 (native's 2 px band) and the fade in
+            # `alpha`, which is the only channel tessellate_stroke honours.
             sr, sg, sb = self._glyph_rgb(sub, base)
-            stroke_width = 2.0 * stroke_fade
-            show_stroke = 1 if stroke_width > 0.001 else 0
-
-            self.dll.AddBezierPath(
-                arr, n,
-                sr, sg, sb, stroke_width,
-                sr, sg, sb, fill_alpha,
-                stroke_progress, show_stroke, 1 if fill_alpha > 0 else 0, alpha,
-                sr, sg, sb, 0.0, 0.0, 0.0, 0.0,
-            )
+            if fill_alpha > 0.0:
+                self.dll.AddBezierPath(
+                    arr, n,
+                    sr, sg, sb, 0.0,
+                    sr, sg, sb, fill_alpha,
+                    1.0, 0, 1, alpha,
+                    sr, sg, sb, 0.0, 0.0, 0.0, 0.0,
+                )
+            if stroke_fade > 0.001:
+                self.dll.AddBezierPath(
+                    arr, n,
+                    sr, sg, sb, 1.0,
+                    sr, sg, sb, 0.0,
+                    stroke_progress, 1, 0, alpha * stroke_fade,
+                    sr, sg, sb, 0.0, 0.0, 0.0, 0.0,
+                )
 
 
 

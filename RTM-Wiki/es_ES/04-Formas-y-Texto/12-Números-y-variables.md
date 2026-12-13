@@ -57,7 +57,7 @@ from real_time_manim.animations.text import TextDecimalNumber
 
 class DecimalNumberDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-DecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -173,7 +173,7 @@ from real_time_manim.animations.text import TextDecimalNumber
 
 class IntegerDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-Integer", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -250,7 +250,7 @@ from real_time_manim.animations.text import TextDecimalNumber
 
 class VariableDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-Variable", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título
@@ -333,7 +333,7 @@ from real_time_manim.animations.text import TextDecimalNumber
 
 class TextDecimalDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-TextDecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
         win.play(Write(title), run_time=0.4)   # escribir el título

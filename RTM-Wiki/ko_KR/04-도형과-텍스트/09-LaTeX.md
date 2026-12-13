@@ -38,7 +38,7 @@ from real_time_manim.record import fast_record_scene
 
 class TexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("09-Tex", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목을 작성합니다
@@ -101,7 +101,7 @@ from real_time_manim.record import fast_record_scene
 
 class MathTexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("09-MathTex", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목을 작성합니다
@@ -163,7 +163,7 @@ from real_time_manim.record import fast_record_scene
 
 class SingleStringDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성합니다
+        win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("09-SingleStringMathTex", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.4)   # 제목을 작성합니다

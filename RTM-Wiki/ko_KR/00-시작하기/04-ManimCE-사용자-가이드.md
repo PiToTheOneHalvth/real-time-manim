@@ -5,7 +5,7 @@
 ## 가장 빠른 마이그레이션 (세 단계)
 
 1. 임포트를 `from manim import ...`에서 `from real_time_manim import ...`로 변경하세요 (RTM은 완전한 ManimCE 0.21.0을 포함합니다 — 도형, 색상, 애니메이션이 **정확히 동일하게** 사용됩니다);
-2. 모든 `construct`의 시작 부분에 두 줄을 추가하세요: `win = MLWindow(960, 540)`과 `win.scene = self`, 그리고 끝에 `win.close()`를 추가하세요;
+2. 모든 `construct`의 시작 부분에 두 줄을 추가하세요: `win = MLWindow(1920, 1080)`과 `win.scene = self`, 그리고 끝에 `win.close()`를 추가하세요;
 3. 명령줄 렌더링을 `fast_record_scene(SceneName, out_path="xxx.mp4")`로 대체하세요.
 
 ## 함수 매핑 테이블
@@ -16,8 +16,8 @@
 | `from manim import *` | `from real_time_manim import *` | 동일한 네임스페이스 (RTM이 ManimCE를 포함) |
 | `self.play(...)` | `win.play(...)` | RTM에서는 재생이 창을 통해 이루어집니다; 창에 바인딩된 후에는 `self.play`도 작동하지만, 내부적으로 `self.play`를 호출하는 씬 메서드(예: `move_camera`)는 먼저 `self.play = win.play`를 설정해야 합니다 |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait`는 `real_time_manim.vulkan_bind`에서 임포트됩니다 (최상위 `from real_time_manim import *`에도 포함) |
-| `-ql / -qm / -qh / -qp / -qk` | 없음 | 유일한 품질은 1920×1080@60입니다; 다른 값은 강제로 수정되고 `[rtm] forcing ...`이 출력됩니다 |
-| `--fps 30` | 없음 | 프레임 속도는 60만 지원됩니다 |
+| `-ql / -qm / -qh / -qp / -qk` | 없음 | RTM에는 화질 등급이 없습니다: 크기는 `MLWindow(w, h)`, 프레임 레이트는 `fps=`로 지정합니다 |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | 정수 1–240, 그대로 반영됩니다 |
 | `-o name` | `out_path="xxx.mp4"` | `.mp4`로 끝나는 파일 경로를 직접 전달하세요 |
 | `--format png` / `-s` (마지막 프레임 저장) | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | 어떤 프레임이든 O(1)에 PNG로 저장 가능; 세그먼트를 BMP 디렉터리로 내보내기 |
 | `--save_sections` / `next_section` | 없음 (파일 생성 안 함) | 여러 씬으로 나누어 각각 녹화하거나 ffmpeg로 자르세요 |
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성 (크기는 1920×1080으로 강제 수정됨)
+        win = MLWindow(1920, 1080)   # RTM 창 생성 (기본 1920×1080@60; w, h, fps= 로 다른 값 선택)
         win.scene = self   # 씬을 창에 바인딩 (필수)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 1초 동안 사각형 그리기

@@ -36,7 +36,7 @@ from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Wait
 
 class MoveAlongPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 이름의 RTM 창에 바인딩합니다.
         title = Text("02-MoveAlongPath", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목을 씁니다
@@ -94,7 +94,7 @@ from real_time_manim.vulkan_bind import MLWindow, Homotopy, Wait
 
 class HomotopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창 생성
+        win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 이름의 RTM 창에 바인딩합니다.
         title = Text("02-Homotopy", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=0.5)   # 제목을 씁니다

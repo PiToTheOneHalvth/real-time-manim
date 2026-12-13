@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Line3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre (le Create de cet exemple passe par win.play et ne nécessite aucun câblage)
         title = Text("01b-line3d", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -92,7 +92,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Arrow3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("01b-arrow3d", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -153,7 +153,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("01b-cone", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple
@@ -219,7 +219,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CylinderDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         title = Text("01b-cylinder", font_size=34, color=YELLOW).to_edge(UP)   # titre de l'exemple

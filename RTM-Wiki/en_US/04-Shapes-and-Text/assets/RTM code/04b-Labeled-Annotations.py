@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Label —— text + background box + frame ====================
 class LabelDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04b-Label", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -71,7 +71,7 @@ class LabelDemo(Scene):
 # ===== Sample 2: LabeledLine —— a label on a line ===========================
 class LabeledLineDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04b-LabeledLine", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -103,7 +103,7 @@ class LabeledLineDemo(Scene):
 # ===== Sample 3: LabeledArrow —— the arrow version ==========================
 class LabeledArrowDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04b-LabeledArrow", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title
@@ -129,7 +129,7 @@ class LabeledArrowDemo(Scene):
 # ===== Sample 4: LabeledPolygram —— it finds the position inside the polygon ===
 class LabeledPolygramDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04b-LabeledPolygram", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write the title

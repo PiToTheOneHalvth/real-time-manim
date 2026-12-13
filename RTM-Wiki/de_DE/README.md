@@ -2,7 +2,7 @@
 
 > **Diese Übersetzung ist eine Revision zurück.** Für alles Neue (das Ausgabeformat: standardmäßig 1920×1080@60, konfigurierbar bis 320–7680 px / 1–240 fps) gelten die englische Fassung [en_US](../en_US/README.md) und der Quellbaum.
 
-Ein Snapshot des deutschen Handbuchs für Real-Time-Manim (RTM): **123 Seiten**, 9 Kapitel, **351** Beispielclips.
+Ein Snapshot des deutschen Handbuchs für Real-Time-Manim (RTM): **123 Seiten**, 9 Kapitel, **354** Beispielclips.
 
 Jede API erhält ihren eigenen Abschnitt, jeweils mit einem Beispielvideo; die Parametertabellen legen dar, „was übergeben werden darf / was man vermeiden sollte / warum es keine Wirkung hat“.
 
@@ -51,7 +51,7 @@ python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Var
 python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
 ```
 
-- Die Ausgabe ist auf **1920×1080@60** festgelegt (ein Skript, das `MLWindow(960, 540)` schreibt, wird korrigiert und gibt einen Hinweis aus; das ist beabsichtigt);
+- Die Ausgabe ist standardmäßig **1920×1080@60** (`MLWindow(w, h, fps=)` wählt anderes: gerade Kantenlänge 320–7680 px, ganze Zahl 1–240 fps; gültige, aber ungetestete Kombinationen geben eine Hinweiszeile aus, Werte außerhalb der Grenzen lösen `OutputFormatError` aus);
 - Zum Ausführen eines Skripts muss `PYTHONPATH` auf das Wurzelverzeichnis des real-time-manim-Repositories zeigen (oder man führt es innerhalb dieses Repositories aus);
 - Das `<video>` jeder Seite liegt unter `../en_US/<chapter>/assets/RTM output` und heißt `<page>-<sample>.mp4`.
 

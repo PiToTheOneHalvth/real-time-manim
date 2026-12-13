@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """03-方向与常量.md 两个样例的完整源码（与页面里的代码块逐字一致）。
 跑法：python 03-方向与常量.py <片段名>...
 不带参数就渲染全部片段，并拼出页面里的两条样例视频（输出到上一级 assets/）。
@@ -28,7 +28,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：方向常量罗盘 =================================================
 class DirectionDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("03-direction constants", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题
@@ -63,7 +63,7 @@ class DirectionDemo(Scene):
 # ===== 样例 2：compass_directions 与数学常量 ================================
 class CompassMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("03-compass_directions", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.5)   #写出标题

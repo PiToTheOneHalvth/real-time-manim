@@ -46,7 +46,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # "KW"의 키를 LinearTransformationScene.__init__에 전달해요
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   # apply_*는 내부적으로 self.play를 호출하므로 먼저 창에 연결해요
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # 상단 제목에 현재 생성자 매개변수를 표시해요
@@ -130,7 +130,7 @@ def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 �
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   # 모든 apply_*는 내부적으로 self.play를 호출하므로 먼저 창에 연결해요
         cap = Text("", font_size=26, color=YELLOW)   # 상단 캡션 텍스트(내용은 나중에 교체)
@@ -202,7 +202,7 @@ def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 �
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   # 모든 apply_*는 내부적으로 self.play를 호출하므로 먼저 창에 연결해요
         cap = Text("", font_size=26, color=YELLOW)   # 상단 캡션 텍스트(내용은 나중에 교체)
@@ -295,7 +295,7 @@ def say_low(cap, text):   # ComposeDemo 전용: 상단의 add_title 자리를 �
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 만들어요
+        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   # add_title / add_unit_square / add_vector는 내부적으로 self.play를 호출하므로 먼저 창에 연결해요
         cap = Text("", font_size=26, color=YELLOW)   # 상단 제목 자리를 만들기 위해 캡션을 아래에 둬요

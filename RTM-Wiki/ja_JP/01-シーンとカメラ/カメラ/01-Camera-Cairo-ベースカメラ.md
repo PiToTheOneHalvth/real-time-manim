@@ -69,7 +69,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   # 参照用の青い正方形
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   # 上部にキャプション
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - 背景色はいつでも変更でき、即座に反映されるため、「色交換トランジション」に追加のアニメーションは不要です。
 > - `background_opacity` はカメラに記録された単なる数値で、ビデオ書き出し時に破棄されます — 半透明効果には mobject 自身の `fill_opacity` を設定し、背景がフェードすることは期待しないでください。
-> - `MLWindow(960, 540)` は強制的に 1920×1080 に修正され、ヒント行を出力します; これはエラーではありません。
+> - `MLWindow(1920, 1080)` は強制的に 1920×1080 に修正され、ヒント行を出力します; これはエラーではありません。
 
 ### Camera.is_in_frame(mobject)
 
@@ -124,7 +124,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IsInFrameDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         near = Square(color=BLUE).set_fill(BLUE, 0.8)   # 画面中央の正方形: ビューファインダー内
         far = Circle(radius=0.8, color=RED).shift(RIGHT * 10)   # 遠くの円: ビューファインダー外
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UseZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM ウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         a = Square(color=BLUE).set_fill(BLUE, 0.9).shift(LEFT * 0.4)   # 青い正方形: 最初にシーンに追加
         a.z_index = 1   # 高い z 順序: use_z_index=True のときに上に描画

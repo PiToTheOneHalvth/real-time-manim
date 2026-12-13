@@ -38,7 +38,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         edge_x = 14.222222 / 2   # x del borde derecho de la imagen: = "frame_width" / 2 = "frame_x_radius"
         edge_y = 8.0 / 2   # y del borde superior de la imagen: = "frame_height" / 2 = "frame_y_radius"
@@ -93,7 +93,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   # la cámara se construye aquí; CE lee el fotograma modificado
 
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   # mostrar en pantalla los radios reescritos
@@ -128,7 +128,7 @@ El cambio está enteramente en la conversión de imagen: ManimCE lee el nuevo fo
 | --- | --- | --- | --- |
 | `top` / `bottom` | `Vector3D` | `[0, ±4, 0]` | solo lectura: las coordenadas del punto medio del borde superior/inferior; al colocar rótulos, basta con `move_to(config.top)` |
 | `left_side` / `right_side` | `Vector3D` | `[±7.111..., 0, 0]` | solo lectura: las coordenadas del punto medio del borde izquierdo/derecho, igual que arriba |
-| `aspect_ratio` | `float` | `1.777...` | solo lectura: relación de aspecto de píxeles = 16/9. No se puede escribir: la salida de RTM está fijada a 1920×1080, el fotograma siempre es 16:9 |
+| `aspect_ratio` | `float` | `1.777...` | solo lectura: relación de aspecto de píxeles. Sigue a `MLWindow(w, h)` (con 16:9 es 16/9), no es un valor fijo; para cambiar el fotograma hay que cambiar el tamaño de la ventana |
 | `frame_size` | `tuple[int, int]` | `(1920, 1080)` | solo lectura: `(pixel_width, pixel_height)`, igual que arriba |
 
 #### Ejemplo: puntos medios de los bordes
@@ -147,7 +147,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         edge_x = 14.222222 / 2   # x del borde derecho de la imagen: la coordenada x de "right_side"
         edge_y = 8.0 / 2   # y del borde superior de la imagen: la coordenada y de "top"
@@ -182,7 +182,7 @@ En el vídeo se ve claramente cómo estos cuatro anclajes tocan los centros exac
 > Nota:
 >
 > - `top` / `bottom` / `left_side` / `right_side` son propiedades de solo lectura calculadas; no intente asignarles valores. Para colocar algo en el borde, sirve tanto `move_to(config.top)` como `to_edge(UP, buff=...)`.
-> - `aspect_ratio` / `frame_size` también son de solo lectura — no se puede «cambiar el fotograma»; la salida de píxeles de RTM siempre es 1920×1080 (para ver una demostración de la corrección forzada, véase el ejemplo de `MLWindow` en [05-Opciones de grabación y ventana de RTM](05-Opciones-de-grabación-y-ventana-de-RTM.md)).
+> - `aspect_ratio` / `frame_size` también son de solo lectura — «cambiar el fotograma» exige cambiar `MLWindow(w, h)`: la relación de aspecto en píxeles determina `frame_width = frame_height * w / h` (demostración en el ejemplo de `MLWindow` de [05-Opciones de grabación y ventana de RTM](05-Opciones-de-grabación-y-ventana-de-RTM.md)).
 
 De los tres ejemplos, `frame_layout` y `edge_points` son idénticos píxel por píxel (114 fotogramas / 1,90 s, 156 fotogramas / 2,60 s); `frame_override` tiene el mismo recuento de fotogramas (114 fotogramas), y ambos lados terminan siendo coherentes (el error de inconsistencia de conversión entre curvas y líneas rectas se corrigió el 2026-10-16; el clip se volvió a renderizar el 2026-10-17); para la comparación, véase `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
 

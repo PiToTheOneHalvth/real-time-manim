@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: add_updater =============================================
 class AddUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #blue square
         self.add(sq)   #add to the scene (an object with an updater must be in the scene to be driven)
@@ -48,7 +48,7 @@ class AddUpdaterDemo(Scene):
 # ===== Sample 2: remove_updater / clear_updaters ==========================
 class RemoveClearDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #green square
         spin = lambda m, dt: m.rotate(dt * 120 * DEGREES)   #keep it named: removal needs the same function object
@@ -69,7 +69,7 @@ class RemoveClearDemo(Scene):
 # ===== Sample 3: suspend_updating / resume_updating / update =============
 class SuspendDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #red square
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #rotate 120° per second
@@ -87,7 +87,7 @@ class SuspendDemo(Scene):
 # ===== Sample 4: always (property) =======================================
 class AlwaysDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.0)   #blue square
         self.add(sq)   #add to the scene
@@ -102,7 +102,7 @@ class AlwaysDemo(Scene):
 # ===== Sample 5: queries and match_updaters ==============================
 class QueryMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.0)   #green square
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #keep it named

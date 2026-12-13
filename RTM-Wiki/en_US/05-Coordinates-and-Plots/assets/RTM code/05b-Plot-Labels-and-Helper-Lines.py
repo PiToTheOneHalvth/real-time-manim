@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: plot_implicit_curve implicit curve ======================
 class ImplicitDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05b-plot_implicit_curve", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -47,7 +47,7 @@ class ImplicitDemo(Scene):
 # ===== Sample 2: get_graph_label + get_T_label curve labels ==============
 class LabelsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05b-graph_label_T_label", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title
@@ -74,7 +74,7 @@ class LabelsDemo(Scene):
 # ===== Sample 3: get_vertical_lines_to_graph + secant group ==============
 class SecantDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05b-secant_slope_group", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.5)   # write out the title

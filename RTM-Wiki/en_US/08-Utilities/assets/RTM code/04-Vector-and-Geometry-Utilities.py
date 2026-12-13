@@ -30,7 +30,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: rotate_vector, rotating a vector about an axis =============
 class RotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("04-rotate_vector", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -61,7 +61,7 @@ class RotateDemo(Scene):
 # ===== Sample 2: angle and centroid ========================================
 class AngleCentroidDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("04-angle_centroid", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title
@@ -101,7 +101,7 @@ class AngleCentroidDemo(Scene):
 # ===== Sample 3: shoelace area and regular_vertices regular-polygon vertices =
 class PolygonDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("04-shoelace_regular_vertices", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=0.5)   #write out the title

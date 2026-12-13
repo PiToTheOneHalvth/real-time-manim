@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela do RTM
+        win = MLWindow(1920, 1080)   # cria uma janela do RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.4)   # escreve o título
@@ -113,7 +113,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela do RTM
+        win = MLWindow(1920, 1080)   # cria uma janela do RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.4)   # escreve o título
@@ -178,7 +178,7 @@ from real_time_manim.record import fast_record_scene
 
 class AutoRouteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela do RTM
+        win = MLWindow(1920, 1080)   # cria uma janela do RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("10-Typst autoroute", font_size=30, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=0.4)   # escreve o título

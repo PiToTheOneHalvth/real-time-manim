@@ -56,7 +56,7 @@ class FrameScaleDemo(MovingCameraScene):
     HEIGHT = 4.0   #想看到的畫面高度：改成 2.0 再跑一次，畫面放大到 4 倍
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         cam = self.camera   #MovingCameraScene 自帶的可移動相機
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #左邊的目標
@@ -76,7 +76,7 @@ class FrameScaleDemo(MovingCameraScene):
 
 class FrameCenterDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         cam = self.camera   #MovingCameraScene 自帶的可移動相機
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #左邊的目標
@@ -132,7 +132,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AutoZoomAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         cam = self.camera   #MovingCameraScene 自帶的可移動相機
         group = VGroup(
@@ -148,7 +148,7 @@ class AutoZoomAnimDemo(MovingCameraScene):
 
 class AutoZoomNoAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         cam = self.camera   #MovingCameraScene 自帶的可移動相機
         group = VGroup(
@@ -164,7 +164,7 @@ class AutoZoomNoAnimDemo(MovingCameraScene):
 
 class AutoZoomOnlyDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         cam = self.camera   #MovingCameraScene 自帶的可移動相機
         sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #很靠左的方塊

@@ -21,7 +21,7 @@ from real_time_manim.record import fast_record_scene
 
 class SwapVTKTest(Scene):
     def construct(self):
-        win = MLWindow(960, 540)
+        win = MLWindow(1920, 1080)
         win.scene = self
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)
         win.play(Write(title), run_time=0.5)

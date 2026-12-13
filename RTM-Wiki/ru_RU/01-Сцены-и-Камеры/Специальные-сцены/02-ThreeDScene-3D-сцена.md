@@ -43,7 +43,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -164,7 +164,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -247,7 +247,7 @@ def say(cap, text):   # мгновенно заменить текст верх�
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         axes = ThreeDAxes()   # 3D-оси по умолчанию
@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | см. исходный код | параметры `get_axes()`; стандартное значение upstream содержит нерабочий `tick_frequency`, поэтому в примере подставляется собственный `AXIS_CFG` |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | параметры по умолчанию для `get_sphere()`, которые `get_sphere(**kwargs)` может переопределить на месте |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | собственный наклонный вид подкласса по умолчанию (обратите внимание: `-110°`, а не `-135°`, сохраняемый `ThreeDScene`) |
-| `low_quality_config` | `dict` | см. исходный код | **не стоит возиться**: RTM всегда 1080p60, поэтому это переопределение для низкого качества никогда не срабатывает |
+| `low_quality_config` | `dict` | см. исходный код | **не стоит возиться**: это переопределение, которое ManimCE готовит для уровня `-ql`, а у RTM уровней нет, поэтому поле не читается |
 | `**kwargs` | `Any` | — | передаются в `ThreeDScene.__init__` |
 
 > **Возвращает**: ничего (создаёт экземпляр).
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # создать окно RTM
+        win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         self.play = win.play   # move_camera внутри вызывает self.play, поэтому сначала подключите его к окну
         axes = self.get_axes()   # строятся из three_d_axes_config; оси обрезаны по радиусу сферы
@@ -458,7 +458,7 @@ class SpecialDemo(SpecialThreeDScene):
 >
 > Вид по умолчанию у `SpecialThreeDScene` — `phi=70° theta=-110°`, что не совпадает с `-135°`, сохраняемым в конструкторе `ThreeDScene`, так что не путайте их.
 >
-> `low_quality_config` предназначен для низкокачественного рендеринга `-ql`; RTM всегда 1080p60, поэтому до него дело не доходит.
+> `low_quality_config` предназначен для низкокачественного уровня `-ql` в ManimCE; у RTM уровней нет, поэтому это поле никогда не читается.
 
 ---
 

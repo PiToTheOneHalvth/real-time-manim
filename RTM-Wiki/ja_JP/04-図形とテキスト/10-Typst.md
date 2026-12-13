@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" を RTMウィンドウ "win" にバインド
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを描画
@@ -113,7 +113,7 @@ from real_time_manim.record import fast_record_scene
 
 class TypstMathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" を RTMウィンドウ "win" にバインド
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを描画
@@ -178,7 +178,7 @@ from real_time_manim.record import fast_record_scene
 
 class AutoRouteDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" を RTMウィンドウ "win" にバインド
         title = Text("10-Typst autoroute", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=0.4)   # タイトルを描画

@@ -46,7 +46,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # die Schlüssel in "KW" an LinearTransformationScene.__init__ übergeben
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # apply_*-Aufrufe verwenden intern self.play, also zuerst an das Fenster anbinden
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # die obere Überschrift zeigt die aktuellen Konstruktorparameter
@@ -130,7 +130,7 @@ def say(cap, text):   # den oberen Beschriftungstext sofort austauschen, ohne An
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # jeder apply_*-Aufruf verwendet intern self.play, also zuerst an das Fenster anbinden
         cap = Text("", font_size=26, color=YELLOW)   # oberer Beschriftungstext (Inhalt wird später ausgetauscht)
@@ -202,7 +202,7 @@ def say(cap, text):   # den oberen Beschriftungstext sofort austauschen, ohne An
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # jeder apply_*-Aufruf verwendet intern self.play, also zuerst an das Fenster anbinden
         cap = Text("", font_size=26, color=YELLOW)   # oberer Beschriftungstext (Inhalt wird später ausgetauscht)
@@ -295,7 +295,7 @@ def say_low(cap, text):   # nur für ComposeDemo: die Beschriftung nach unten le
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # add_title / add_unit_square / add_vector verwenden intern self.play, also zuerst an das Fenster anbinden
         cap = Text("", font_size=26, color=YELLOW)   # die Beschriftung nach unten legen, um Platz für den Titel oben zu schaffen

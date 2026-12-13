@@ -33,7 +33,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         front = Square(color=RED, side_length=2.4, fill_opacity=0.8, name="hero", z_index=2)   # name "hero", layer 2
         back = Square(color=BLUE, side_length=2.4, fill_opacity=0.8)   # everything else default: name taken from the class, z_index=0
@@ -82,7 +82,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.2)   # square
         label = Text("G", font_size=48, color=YELLOW)   # text: a different class from the square
@@ -142,7 +142,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         box = Square(color=RED, side_length=2.6, fill_opacity=0.8)   # red square (with fill)
         disc = Circle(color=BLUE, radius=1.25, fill_opacity=0.8)   # blue disc (with fill)
@@ -202,7 +202,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   # five colors
         g = VGroup(*[Square(color=c, side_length=0.9) for c in colors])   # put five squares into a "VGroup"

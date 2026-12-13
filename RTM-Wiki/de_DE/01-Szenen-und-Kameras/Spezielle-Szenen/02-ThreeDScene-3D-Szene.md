@@ -43,7 +43,7 @@ def say(cap, text):   # tauscht den Text der oberen Bildunterschrift sofort aus,
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -164,7 +164,7 @@ def say(cap, text):   # tauscht den Text der oberen Bildunterschrift sofort aus,
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # move_camera ruft intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -247,7 +247,7 @@ def say(cap, text):   # tauscht den Text der oberen Bildunterschrift sofort aus,
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # move_camera ruft intern self.play auf, daher zuerst an das Fenster anbinden
         axes = ThreeDAxes()   # Standard-3D-Achsen
@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | siehe Quellcode | die Parameter von `get_axes()`; der Upstream-Standard enthält das nicht mehr vorhandene `tick_frequency`, daher setzt das Beispiel sein eigenes `AXIS_CFG` ein |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | die Standardparameter von `get_sphere()`, die `get_sphere(**kwargs)` an Ort und Stelle überschreiben kann |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | die eigene Standard-Schrägansicht der Unterklasse (beachte: `-110°`, nicht die von `ThreeDScene` gespeicherten `-135°`) |
-| `low_quality_config` | `dict` | siehe Quellcode | **nicht weiter beachten**: RTM ist immer 1080p60, daher greift diese Low-Quality-Überschreibung nie |
+| `low_quality_config` | `dict` | siehe Quellcode | **nicht weiter beachten**: Das ist die Überschreibungs-Konfiguration, die ManimCE für die `-ql`-Stufe verwendet; RTM hat keine Stufen, das Feld wird nie gelesen |
 | `**kwargs` | `Any` | — | wird an `ThreeDScene.__init__` weitergereicht |
 
 > **Rückgabe**: keine (erzeugt eine Instanz).
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # move_camera ruft intern self.play auf, daher zuerst an das Fenster anbinden
         axes = self.get_axes()   # aus three_d_axes_config aufgebaut; die Achsen sind am Radius der Kugel abgeschnitten
@@ -458,7 +458,7 @@ Was dieser Code tut: Zuerst überbrückt er die Upstream-Bugs mit drei Workaroun
 >
 > Die Standardansicht von `SpecialThreeDScene` ist `phi=70° theta=-110°`, was nicht mit den `-135°` übereinstimmt, die im Konstruktor von `ThreeDScene` gespeichert werden — nicht vermischen.
 >
-> `low_quality_config` ist für das `-ql`-Low-Quality-Rendering gedacht; RTM ist immer 1080p60, daher wird es nie erreicht.
+> `low_quality_config` ist für die `-ql`-Niedrigqualitätsstufe von ManimCE gedacht; RTM hat keine Stufen, dieses Feld wird nie gelesen.
 
 ---
 

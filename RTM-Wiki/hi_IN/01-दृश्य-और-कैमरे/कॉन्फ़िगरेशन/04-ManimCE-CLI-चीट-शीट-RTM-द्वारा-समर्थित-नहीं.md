@@ -10,13 +10,13 @@ RTM में **कोई कमांड लाइन नहीं है**: �
 
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
-| `-ql` | tier | — | निम्न गुणवत्ता 854×480 @ 15 FPS. RTM समतुल्य: कोई नहीं — 1920×1080@60 पर निश्चित |
-| `-qm` | tier | — | मध्यम गुणवत्ता 1280×720 @ 30 FPS. RTM समतुल्य: ऊपर जैसा ही |
-| `-qh` | tier | default | उच्च गुणवत्ता 1920×1080 @ 60 FPS. RTM का निश्चित आउटपुट ठीक इसी tier का है |
-| `-qp` | tier | — | उत्पादन गुणवत्ता 2560×1440 @ 60 FPS. RTM समतुल्य: ऊपर जैसा ही |
-| `-qk` | tier | — | 4K 3840×2160 @ 60 FPS. RTM समतुल्य: ऊपर जैसा ही |
-| `-r, --resolution W,H` | `W,H` | `manim.cfg` से | कस्टम रिज़ॉल्यूशन (`W;H`, `W,H`, `W-H` सभी चलते हैं). RTM समतुल्य: `MLWindow(w, h)`, केवल 1920×1080 |
-| `--fps, --frame_rate F` | `float` | `60` | कस्टम फ़्रेम दर. RTM समतुल्य: `fast_record_scene(fps=...)`, केवल 60 |
+| `-ql` | tier | — | निम्न गुणवत्ता 854×480 @ 15 FPS। RTM समतुल्य: `MLWindow(856, 480, fps=15)` — 854 विषम है, पक्ष सम होना चाहिए |
+| `-qm` | tier | — | मध्यम गुणवत्ता 1280×720 @ 30 FPS। RTM समतुल्य: `MLWindow(1280, 720, fps=30)` |
+| `-qh` | tier | default | उच्च गुणवत्ता 1920×1080 @ 60 FPS। यही RTM का डिफ़ॉल्ट आउटपुट है (`MLWindow()` में आकार न लिखें, या `fast_record_scene` को `width=`/`height=`/`fps=` न दें) |
+| `-qp` | tier | — | उत्पादन गुणवत्ता 2560×1440 @ 60 FPS। RTM समतुल्य: `MLWindow(2560, 1440)` |
+| `-qk` | tier | — | 4K 3840×2160 @ 60 FPS। RTM समतुल्य: `MLWindow(3840, 2160)` (स्वीकार किया जाएगा; केवल 1080p60 बाइट-दर-बाइट सत्यापित है) |
+| `-r, --resolution W,H` | `W,H` | `manim.cfg` से | कस्टम रिज़ॉल्यूशन (`W;H`, `W,H`, `W-H` सभी चलते हैं). RTM समतुल्य: `MLWindow(w, h)` या `fast_record_scene(width=, height=)` |
+| `--fps, --frame_rate F` | `float` | `60` | कस्टम फ़्रेम दर. RTM समतुल्य: `fast_record_scene(fps=...)` (पूर्णांक 1–240) |
 | `--format [png\|gif\|mp4\|webm\|mov]` | enum | `mp4` | आउटपुट प्रारूप (`png` = केवल छवियाँ). RTM: केवल mp4; फ़्रेम-दर-फ़्रेम छवियों के लिए `segment=(...)` का उपयोग करें |
 | `-o, --output_file name` | `str` | स्वतः नामित | आउटपुट फ़ाइल नाम निर्दिष्ट करें. RTM समतुल्य: `out_path="my_video.mp4"` |
 | `--media_dir path` | path | `./media` | वीडियो/LaTeX आदि सभी उत्पादों के लिए रूट निर्देशिका. RTM समतुल्य: `out_path` सीधे फ़ाइल पथ देता है |
@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### उदाहरण: गुणवत्ता tier `-q`
 
-पाँच tier और RTM का निश्चित tier स्क्रीन पर साथ-साथ: ManimCE 854×480@15 से लेकर 4K@60 तक चुन सकता है, जबकि RTM में केवल एक ही 1920×1080@60 tier है।
+पाँच प्रीसेट और RTM का डिफ़ॉल्ट आउटपुट साथ-साथ: ManimCE 854×480@15 से 4K@60 तक चुन सकता है; RTM में प्रीसेट नहीं हैं — साइज़ और फ़्रेम रेट सीधे `MLWindow(w, h, fps=)` से देते हैं (डिफ़ॉल्ट 1920×1080@60)।
 
 ```python
 from manim import (
@@ -91,7 +91,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QualityTiersDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाँधें
         rows = VGroup(
             Text("-ql    854x480 @ 15", font_size=32, color=GREY_B),
@@ -101,21 +101,21 @@ class QualityTiersDemo(Scene):
             Text("-qk    3840x2160 @ 60", font_size=32, color=GREY_B),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # पाँच गुणवत्ता tier को ऊपर से नीचे व्यवस्थित करें
         note = Text("RTM: no tiers - size and fps are explicit", font_size=34,
-                    color=ORANGE).to_edge(DOWN, buff=0.7)   # RTM में केवल यही एक tier है
+                    color=ORANGE).to_edge(DOWN, buff=0.7)   ##RTM में टियर नहीं — साइज़ और fps सीधे
         self.add(rows)   # पाँच गुणवत्ता tier को दृश्य में डालें
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   # पाँच गुणवत्ता tier को फ़ेड इन करें
-        win.play(Write(note), run_time=0.7)   # RTM का निश्चित tier लिखें
+        win.play(Write(note), run_time=0.7)   ##RTM का डिफ़ॉल्ट आउटपुट लिखें
         win.play(Wait(0.5))   # 0.5s प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह पाँच गुणवत्ता tier `-ql` से `-qk` तक (रिज़ॉल्यूशन @ फ़्रेम दर) को एक स्तंभ में रखता है और उन्हें स्क्रीन पर फ़ेड इन करता है, `-qh` को पीले रंग में हाइलाइट किया गया है — यही RTM का निश्चित आउटपुट tier है; अंत में यह चित्र के नीचे "RTM = 1920x1080 @ 60 only" लिखता है।
+यह कोड क्या करता है: पाँच गुणवत्ता tier `-ql` से `-qk` तक (रिज़ॉल्यूशन @ फ़्रेम दर) को एक स्तंभ में रखकर स्क्रीन पर फ़ेड इन करता है, `-qh` को पीले रंग में हाइलाइट किया गया है — यह ManimCE का डिफ़ॉल्ट tier है; अंत में चित्र के नीचे «RTM: no tiers - size and fps are explicit» लिखा जाता है।
 
-इस वीडियो से याद रखने के लिए एक बात ही काफ़ी है: **RTM में कोई tier नहीं है**; आप जो भी आकार/फ़्रेम दर पास करें, उसे बलपूर्वक 1080p60 में सुधार दिया जाता है (बलपूर्वक संकेत की वास्तविक फ़ुटेज के लिए [05-RTM-के-रिकॉर्ड-और-विंडो-विकल्प](05-RTM-के-रिकॉर्ड-और-विंडो-विकल्प.md) में `MLWindow` उदाहरण देखें)।
+इस वीडियो से याद रखने के लिए एक बात ही काफ़ी है: **RTM में tier नहीं होते**: आकार/फ़्रेम दर सीधे `MLWindow(w, h, fps=)` या `fast_record_scene(width=, height=, fps=)` से दें (वास्तविक फ़ुटेज के लिए [05-RTM-के-रिकॉर्ड-और-विंडो-विकल्प](05-RTM-के-रिकॉर्ड-और-विंडो-विकल्प.md) में `MLWindow` उदाहरण देखें)।
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/04-ManimCE-CLI-Cheat-Sheet-quality_tiers.mp4" controls width="560"></video>
 
-> नोट: `-q` tier और `--fps` का RTM में कोई प्रवेश बिंदु ही नहीं है; आप `MLWindow(w, h)` या `fast_record_scene(fps=...)` में जो मान भरते हैं, वे केवल "बलपूर्वक संकेत की एक पंक्ति ट्रिगर करने" के लिए होते हैं। यदि आप तेज़ी से रेंडर होने वाला निम्न-रिज़ॉल्यूशन प्रीव्यू चाहते हैं, तो आपका एकमात्र विकल्प रेंडरिंग के बाद ffmpeg से डाउनस्केल करना है।
+> नोट: `-q` tier और `--fps` का RTM में कोई समकक्ष पैरामीटर नहीं है — आकार और फ़्रेम दर **स्पष्ट** हैं: `MLWindow(w, h, fps=...)` या `fast_record_scene(width=, height=, fps=)` जो देगा वही आउटपुट मिलेगा (कोई भी सम 320–7680 px, पूर्णांक 1–240 fps)। तेज़, कम-रिज़ॉल्यूशन प्रीव्यू चाहिए तो सीधे छोटे `width=`/`height=` से रिकॉर्ड करें।
 
 #### उदाहरण: कमांड लाइन <-> RTM कॉल
 
@@ -131,7 +131,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CliEquivDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाँधें
         cli = Text("manim -qh -o my_video --fps 60 scene.py Hello",
                    font_size=30, color=ORANGE).shift(UP * 1.2)   # ManimCE कमांड लाइन
@@ -154,7 +154,7 @@ class CliEquivDemo(Scene):
 
 > नोट: `fast_record_scene` का दूसरा आर्ग्युमेंट सीधे एक **फ़ाइल पथ** है (`.mp4` के साथ), न कि कमांड लाइन का "बिना एक्सटेंशन वाला नाम"; scene आर्ग्युमेंट एक class, एक instance, या बिना-आर्ग्युमेंट callable हो सकता है ([05-RTM-के-रिकॉर्ड-और-विंडो-विकल्प](05-RTM-के-रिकॉर्ड-और-विंडो-विकल्प.md) में `scene` उदाहरण देखें)।
 
-**सारांश**: ManimCE के कमांड-लाइन फ़्लैग RTM में बिल्कुल मौजूद नहीं हैं; गुणवत्ता 1080p60 पर निश्चित है, आउटपुट `out_path`/`fps` दो आर्ग्युमेंट से दिया जाता है, और प्रभाव देखने के लिए `hidden=False` या `record_scene` का उपयोग करें।
+**सारांश**: ManimCE के कमांड-लाइन फ़्लैग RTM में बिल्कुल मौजूद नहीं हैं; फ़ॉर्मैट दृश्य के `MLWindow(w, h, fps=)` (डिफ़ॉल्ट 1080p60) या रिकॉर्डर के `width=`/`height=`/`fps=` से दिया जाता है, आउटपुट पाथ और फ़्रेम दर `out_path`/`fps` से, और प्रभाव देखने के लिए `hidden=False` या `record_scene` उपयोग करें।
 
 यदि आप वास्तव में ManimCE की कमांड लाइन चलाना चाहते हैं (मान लीजिए, बस एक निम्न-रिज़ॉल्यूशन ड्राफ़्ट पाने के लिए), तो पहले ManimCE अलग से इंस्टॉल करें (`pip install "real-time-manim[test]"` या `pip install manim`); उसके बाद `manim` कमांड सामान्य रूप से काम करता है — सिवाय इसके कि वह RTM का चित्र नहीं है।
 

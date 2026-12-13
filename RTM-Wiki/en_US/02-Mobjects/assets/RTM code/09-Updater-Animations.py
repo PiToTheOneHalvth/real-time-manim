@@ -28,7 +28,7 @@ from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositio
 # ===== Sample 1: UpdateFromFunc ==========================================
 class UpdateFromFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         dot = Dot(color=YELLOW, radius=0.12).shift(LEFT * 4.0)   # yellow dot
         lab = DecimalNumber(0, num_decimal_places=2, color=WHITE).scale(0.7)   # readout label
@@ -48,7 +48,7 @@ class UpdateFromFuncDemo(Scene):
 # ===== Sample 2: UpdateFromAlphaFunc =====================================
 class UpdateAlphaDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.7)   # blue square
         self.add(sq)   # add to the scene
@@ -66,7 +66,7 @@ class UpdateAlphaDemo(Scene):
 # ===== Sample 3: MaintainPositionRelativeTo ==============================
 class MaintainDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         ref = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   # reference square
         sat = Circle(color=PURPLE, radius=0.35)   # satellite

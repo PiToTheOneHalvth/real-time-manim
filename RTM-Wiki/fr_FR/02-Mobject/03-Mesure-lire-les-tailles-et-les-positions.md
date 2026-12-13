@@ -28,7 +28,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   # un rectangle 4×2
         self.add(rect)   # l'ajoute à la scène
@@ -71,7 +71,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=2.4, fill_opacity=0.4)   # un carré de 2,4 par 2,4
         self.add(sq)   # l'ajoute à la scène
@@ -125,7 +125,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsGetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=GREEN, side_length=2.0).shift(RIGHT * 1.5)   # un carré déplacé de 1,5 vers la droite
         self.add(sq)   # l'ajoute à la scène
@@ -176,7 +176,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeasurePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         circ = Circle(radius=1.2, color=YELLOW)   # un cercle de rayon 1,2
         self.add(circ)   # l'ajoute à la scène
@@ -232,7 +232,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StatsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         c = Circle(radius=1.4, color=BLUE)   # un cercle de rayon 1,4
         self.add(c)   # l'ajoute à la scène

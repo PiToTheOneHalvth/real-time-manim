@@ -28,7 +28,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   # ein 4×2-Rechteck
         self.add(rect)   # zur Szene hinzufügen
@@ -71,7 +71,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=BLUE, side_length=2.4, fill_opacity=0.4)   # ein Quadrat mit 2.4 × 2.4
         self.add(sq)   # zur Szene hinzufügen
@@ -125,7 +125,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsGetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=GREEN, side_length=2.0).shift(RIGHT * 1.5)   # ein um 1.5 nach rechts verschobenes Quadrat
         self.add(sq)   # zur Szene hinzufügen
@@ -176,7 +176,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeasurePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         circ = Circle(radius=1.2, color=YELLOW)   # ein Kreis mit Radius 1.2
         self.add(circ)   # zur Szene hinzufügen
@@ -232,7 +232,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StatsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         c = Circle(radius=1.4, color=BLUE)   # ein Kreis mit Radius 1.4
         self.add(c)   # zur Szene hinzufügen

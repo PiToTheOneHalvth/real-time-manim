@@ -32,7 +32,7 @@ from real_time_manim import UpdateFromFunc
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # manim दृश्य "self" को RTM विंडो "win" से बाइंड करें
         dot = Dot(color=YELLOW, radius=0.12).shift(LEFT * 4.0)   # पीला डॉट
         lab = DecimalNumber(0, num_decimal_places=2, color=WHITE).scale(0.7)   # रीडआउट लेबल
@@ -89,7 +89,7 @@ from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # manim दृश्य "self" को RTM विंडो "win" से बाइंड करें
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.7)   # नीला वर्ग
         self.add(sq)   # दृश्य में जोड़ें
@@ -143,7 +143,7 @@ from real_time_manim import MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # manim दृश्य "self" को RTM विंडो "win" से बाइंड करें
         ref = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   # संदर्भ वर्ग
         sat = Circle(color=PURPLE, radius=0.35)   # सैटेलाइट

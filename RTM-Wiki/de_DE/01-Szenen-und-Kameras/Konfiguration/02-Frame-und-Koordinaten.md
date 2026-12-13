@@ -38,7 +38,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das Manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         edge_x = 14.222222 / 2   # x der rechten Bildkante: = "frame_width" / 2 = "frame_x_radius"
         edge_y = 8.0 / 2   # y der oberen Bildkante: = "frame_height" / 2 = "frame_y_radius"
@@ -93,7 +93,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   # hier wird die Kamera konstruiert, CE liest den geänderten Frame
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das Manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   # die neu geschriebenen Radien auf dem Bildschirm beschriften
@@ -128,7 +128,7 @@ Die Änderung liegt vollständig in der Bildausgabe: ManimCE liest den neuen Fra
 | --- | --- | --- | --- |
 | `top` / `bottom` | `Vector3D` | `[0, ±4, 0]` | schreibgeschützt: die Koordinaten des Mittelpunkts der oberen/unteren Kante; beim Platzieren von Beschriftungen einfach `move_to(config.top)` |
 | `left_side` / `right_side` | `Vector3D` | `[±7.111..., 0, 0]` | schreibgeschützt: die Koordinaten des Mittelpunkts der linken/rechten Kante, wie oben |
-| `aspect_ratio` | `float` | `1.777...` | schreibgeschützt: Pixel-Seitenverhältnis = 16/9. Kann nicht geschrieben werden: RTMs Ausgabe ist auf 1920×1080 festgelegt, der Frame ist immer 16:9 |
+| `aspect_ratio` | `float` | `1.777...` | schreibgeschützt: Pixel-Seitenverhältnis. Es folgt `MLWindow(w, h)` (bei 16:9 ist es 16/9) und ist kein fester Wert; um das Bildformat zu ändern, ändern Sie die Fenstergröße |
 | `frame_size` | `tuple[int, int]` | `(1920, 1080)` | schreibgeschützt: `(pixel_width, pixel_height)`, wie oben |
 
 #### Beispiel: Kantenmittelpunkte
@@ -147,7 +147,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das Manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         edge_x = 14.222222 / 2   # x der rechten Bildkante: die x-Koordinate von "right_side"
         edge_y = 8.0 / 2   # y der oberen Bildkante: die y-Koordinate von "top"
@@ -182,7 +182,7 @@ Im Video sieht man deutlich, dass diese vier Anker genau die Mitten der vier Bil
 > Hinweis:
 >
 > - `top` / `bottom` / `left_side` / `right_side` sind berechnete schreibgeschützte Eigenschaften; versuchen Sie nicht, ihnen Werte zuzuweisen. Um etwas an die Kante zu setzen, funktioniert entweder `move_to(config.top)` oder `to_edge(UP, buff=...)`.
-> - `aspect_ratio` / `frame_size` sind ebenfalls schreibgeschützt — „den Frame ändern“ ist nicht möglich; RTMs Pixelausgabe ist immer 1920×1080 (eine Demonstration der erzwungenen Korrektur finden Sie im `MLWindow`-Beispiel in [05-RTM-Aufzeichnung-und-Fensteroptionen](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md)).
+> - `aspect_ratio` / `frame_size` sind ebenfalls schreibgeschützt — um „den Frame zu ändern“, ändern Sie `MLWindow(w, h)`: Das Pixel-Seitenverhältnis bestimmt `frame_width = frame_height * w / h` (Demonstration im `MLWindow`-Beispiel in [05-RTMs-Aufzeichnungs-und-Fensteroptionen](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md)).
 
 Von den drei Beispielen sind `frame_layout` und `edge_points` pixelgenau identisch (114 Frames / 1,90 s, 156 Frames / 2,60 s); `frame_override` hat dieselbe Frame-Anzahl (114 Frames), und beide Seiten stimmen am Ende überein (der Fehler bei der Inkonsistenz der Konvertierung von Kurven/Geraden wurde am 2026-10-16 behoben, Clip am 2026-10-17 neu gerendert); den Vergleich finden Sie in `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
 

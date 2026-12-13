@@ -56,7 +56,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   # übergibt "basis_vector_stroke_width" an VectorScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         self.play = win.play   # add_plane / add_axes rufen intern self.play auf, daher zuerst an das Fenster anbinden
         cap = Text("", font_size=28, color=YELLOW)   # oberer Beschriftungstext (Inhalt wird später getauscht)
@@ -126,7 +126,7 @@ def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne An
 
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         self.play = win.play   # add_vector ruft intern self.play auf, daher zuerst an das Fenster anbinden
         cap = Text("", font_size=28, color=YELLOW)   # oberer Beschriftungstext (Inhalt wird später getauscht)
@@ -188,7 +188,7 @@ def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne An
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         self.play = win.play   # mehrere Methoden unten rufen intern self.play auf, daher zuerst an das Fenster anbinden
         cap = Text("", font_size=28, color=YELLOW)   # oberer Beschriftungstext (Inhalt wird später getauscht)
@@ -258,7 +258,7 @@ def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne An
 
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         cap = Text("", font_size=28, color=YELLOW)   # oberer Beschriftungstext (Inhalt wird später getauscht)
         cap.to_edge(UP)   # den Titel an den oberen Rand des Frames verschieben
@@ -317,7 +317,7 @@ def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne An
 
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erstellen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         self.play = win.play   # vector_to_coords ruft intern self.play auf, daher zuerst an das Fenster anbinden
         cap = Text("", font_size=28, color=YELLOW)   # oberer Beschriftungstext (Inhalt wird später getauscht)

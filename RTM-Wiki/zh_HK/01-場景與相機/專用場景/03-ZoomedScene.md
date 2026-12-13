@@ -54,7 +54,7 @@ class ZoomBase(ZoomedScene):
         super().__init__(**self.KW, **kwargs)   #把 “KW” 裏的鍵傳給 ZoomedScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         target = make_target()   #要放大的小目標
         self.add(target)   #放進場景（這時小得看不清）
@@ -133,7 +133,7 @@ class ZoomActivateBase(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   #兩個類共用同一 zoom_factor，只比 animate
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         self.play = win.play   #animate=True 時 activate_zooming 內部會調 self.play，先接到窗口上
         target = make_target()   #要放大的小目標
@@ -164,7 +164,7 @@ class ZoomAnim(ZoomActivateBase):
 
 > 提醒：`animate=True` 時 `activate_zooming` 內部會連播兩個動畫，RTM 裏必須先寫 `self.play = win.play`，否則動畫不播。
 >
-> `activate_zooming` 之前小窗還沒註冊進主相機，畫面里根本看不到它，所以 `frame.move_to(target)` 一定要放在它**之後**。兩個子類只差一個布爾值，可以對照着改 `ANIMATE` 重跑。
+> `activate_zooming` 之前小窗還沒註冊進主相機，畫面裏根本看不到它，所以 `frame.move_to(target)` 一定要放在它**之後**。兩個子類只差一個布爾值，可以對照着改 `ANIMATE` 重跑。
 
 ### get_zoom_in_animation / get_zoomed_display_pop_out_animation / get_zoom_factor
 
@@ -204,7 +204,7 @@ class ManualZoomDemo(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   #默認 0.15 一檔
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         self.play = win.play   #下面手動編排的動畫全走 win.play
         target = make_target()   #要放大的小目標

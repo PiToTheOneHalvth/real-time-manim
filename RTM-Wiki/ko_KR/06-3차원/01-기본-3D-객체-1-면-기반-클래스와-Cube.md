@@ -46,7 +46,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성
+        win = MLWindow(1920, 1080)   # RTM 창을 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         self.play = win.play   # move_camera는 내부적으로 self.play를 호출하므로, 먼저 창에 연결해야 해요
         title = Text("01-cube", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -102,7 +102,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성
+        win = MLWindow(1920, 1080)   # RTM 창을 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         self.play = win.play   # move_camera는 내부적으로 self.play를 호출하므로, 먼저 창에 연결해야 해요
         title = Text("01-prism", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목
@@ -153,7 +153,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTM 창을 생성
+        win = MLWindow(1920, 1080)   # RTM 창을 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         self.play = win.play   # move_camera는 내부적으로 self.play를 호출하므로, 먼저 창에 연결해야 해요
         title = Text("01-dot3d", font_size=34, color=YELLOW).to_edge(UP)   # 예제 제목

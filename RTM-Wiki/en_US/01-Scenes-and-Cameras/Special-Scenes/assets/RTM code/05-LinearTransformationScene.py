@@ -56,7 +56,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # pass the keys in "KW" to LinearTransformationScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # apply_* calls self.play internally, so wire it to the window first
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # top title shows the current constructor parameters
@@ -94,7 +94,7 @@ class LtsGhost(CtorBase):
 # ===== Sample 2: apply_matrix / apply_inverse / apply_transposed_matrix =====
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # every apply_* calls self.play internally, so wire it to the window first
         cap = Text("", font_size=26, color=YELLOW)   # top caption text (content swapped later)
@@ -122,7 +122,7 @@ class ApplyDemo(LinearTransformationScene):
 # ===== Sample 3: apply_nonlinear_transformation / apply_function ============
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # every apply_* calls self.play internally, so wire it to the window first
         cap = Text("", font_size=26, color=YELLOW)   # top caption text (content swapped later)
@@ -152,7 +152,7 @@ class NonlinearDemo(LinearTransformationScene):
 # ===== Sample 4: add_title / add_unit_square / add_vector / label ==========
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # add_title / add_unit_square / add_vector call self.play internally, so wire it to the window first
         cap = Text("", font_size=26, color=YELLOW)   # put the caption at the bottom to make room for the title at the top
@@ -244,5 +244,5 @@ if __name__ == "__main__":
             continue
         src = os.path.join(OUT, name + ".mp4")
         if os.path.exists(src):
-            shutil.copy(src, os.path.join(HERE, "..", PAGE + "-" + name + ".mp4"))
+            shutil.copy(src, os.path.join(ASSETS, "RTM output", PAGE + "-" + name + ".mp4"))
             print("publish ->", PAGE + "-" + name + ".mp4")

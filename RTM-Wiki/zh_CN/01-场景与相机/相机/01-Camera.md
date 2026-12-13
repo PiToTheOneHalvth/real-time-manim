@@ -69,7 +69,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BackgroundDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #一个蓝色方块当参照物
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #顶部说明
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - 背景色随时可改、随时生效，做「换色转场」不用额外动画。
 > - `background_opacity` 只是记录在相机上的一个数，导出视频时会被丢掉——想做半透明效果，请给 mobject 本身设 `fill_opacity`，别指望背景变淡。
-> - `MLWindow(960, 540)` 就真的出 960×540，矩阵外的尺寸只打印一行提示，不是报错。
+> - `MLWindow(w, h)` 请求多大就出多大；合法但未测试的组合只打印一行提示，越界尺寸抛 `OutputFormatError`。
 
 ### Camera.is_in_frame(mobject)
 
@@ -124,7 +124,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IsInFrameDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         near = Square(color=BLUE).set_fill(BLUE, 0.8)   #画面正中的方块：在取景框内
         far = Circle(radius=0.8, color=RED).shift(RIGHT * 10)   #远处的圆：在取景框外
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UseZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         a = Square(color=BLUE).set_fill(BLUE, 0.9).shift(LEFT * 0.4)   #蓝色方块：先加进场景
         a.z_index = 1   #z 序高：use_z_index=True 时画在上面

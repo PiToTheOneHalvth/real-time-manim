@@ -43,7 +43,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -164,7 +164,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -247,7 +247,7 @@ def say(cap, text):   # cambia al instante el texto del rótulo superior sin gas
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # los métodos de la escena llaman a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama a self.play internamente, así que conéctelo primero a la ventana
         axes = ThreeDAxes()   # ejes 3D por defecto
@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | véase el código fuente | los parámetros de `get_axes()`; el valor por defecto de upstream contiene el difunto `tick_frequency`, así que el ejemplo sustituye su propio `AXIS_CFG` |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | los parámetros por defecto de `get_sphere()`, que `get_sphere(**kwargs)` puede sobrescribir en el momento |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | la vista oblicua por defecto propia de la subclase (ojo, es `-110°`, no el `-135°` que almacena `ThreeDScene`) |
-| `low_quality_config` | `dict` | véase el código fuente | **no vale la pena**: RTM es siempre 1080p60, así que esta anulación de baja calidad nunca se activa |
+| `low_quality_config` | `dict` | véase el código fuente | **mejor no tocarlo**: es la configuración de anulación de ManimCE para el nivel `-ql`; RTM no tiene niveles, así que el campo nunca se lee |
 | `**kwargs` | `Any` | — | se reenvía a `ThreeDScene.__init__` |
 
 > **Devuelve**: nada (construye una instancia).
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # crea una ventana RTM
+        win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # move_camera llama a self.play internamente, así que conéctelo primero a la ventana
         axes = self.get_axes()   # construidos desde three_d_axes_config; los ejes se cortan en el radio de la esfera
@@ -458,7 +458,7 @@ Qué hace este código: primero sortea los bugs de upstream con tres soluciones 
 >
 > La vista por defecto de `SpecialThreeDScene` es `phi=70° theta=-110°`, que no es la misma que el `-135°` almacenado en el constructor de `ThreeDScene`, así que no las mezcle.
 >
-> `low_quality_config` está pensado para el renderizado de baja calidad `-ql`; RTM es siempre 1080p60, así que nunca se llega a él.
+> `low_quality_config` está pensado para el nivel de baja calidad `-ql` de ManimCE; RTM no tiene niveles, así que este campo nunca se lee.
 
 ---
 

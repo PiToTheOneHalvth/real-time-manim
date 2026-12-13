@@ -56,7 +56,7 @@ class PlaneAxesBase(VectorScene):
         super().__init__(basis_vector_stroke_width=self.STROKE, **kwargs)   #把 “basis_vector_stroke_width” 傳給 VectorScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         self.play = win.play   #add_plane / add_axes 內部會調 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #頂部説明文字（內容後面換）
@@ -126,7 +126,7 @@ def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
 
 class VectorAddDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         self.play = win.play   #add_vector 內部會調 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #頂部説明文字（內容後面換）
@@ -188,7 +188,7 @@ def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         self.play = win.play   #下面幾個方法內部都會調 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #頂部説明文字（內容後面換）
@@ -258,7 +258,7 @@ def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
 
 class BasisDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         cap = Text("", font_size=28, color=YELLOW)   #頂部説明文字（內容後面換）
         cap.to_edge(UP)   #標題挪到畫面頂端
@@ -317,7 +317,7 @@ def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
 
 class CoordsDemo(VectorScene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         self.play = win.play   #vector_to_coords 內部會調 self.play，先接到窗口上
         cap = Text("", font_size=28, color=YELLOW)   #頂部説明文字（內容後面換）

@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   #把 “camera_class” 传给 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #创建一个蓝色方块，放在画面左侧
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #创建一个红色方块，放在画面右侧
@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 提醒：`MLWindow(960, 540)` 就真的出 960×540；矩阵外的尺寸会打印一行提示，不是报错。
+> 提醒：`MLWindow(w, h)` 请求多大就出多大（偶数边长 320–7680）；合法但未测试的组合打印一行提示，越界尺寸抛 `OutputFormatError`。
 >
 > 两行标签放在方块**里面**（世界坐标），镜头推近时它们会跟着一起放大，这正是“镜头确实在动”的证据。
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   #把 “random_seed” 透传给 Scene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   #在屏幕顶端显示当前种子
         order = [0, 1, 2, 3, 4]   #准备一个 0~4 的下标列表
@@ -130,7 +130,7 @@ class RandomSeedDemo(MovingCameraScene):
 | 参数 | 类型 | 默认值 | 能填什么 | 是否建议改 |
 | --- | --- | --- | --- | --- |
 | `width` | `float` | `14.222` | 任意正数，常用 `2` ~ `14` | 可以改（推拉就是改它）；别小到画面里一个对象都装不下，否则整屏全黑 |
-| `height` | `float` | `8.0` | 任意正数 | **不建议直接填**：`width` / `height` 锁死 16:9，改一个另一个自动跟着变（`width=4` → `height=2.25`） |
+| `height` | `float` | `8.0` | 任意正数 | **不建议直接填**：`width` / `height` 按当前输出画幅联动，改一个另一个跟着变（16:9 时 `width=4` → `height=2.25`） |
 | 位置（`move_to()` / `shift()`） | `Point3DLike` | `[0, 0, 0]`（画面正中） | 任意坐标 | 可以改（摇移就是改它）；注意 `center()` 是个方法，不能拿来赋值 |
 
 **返回**：属性本身是 `ScreenRectangle`，可读写其位置与尺寸（默认 `height=8.0`、`width=14.222`）。
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   #取景框宽度：改成 2.0 看更近的一档，改成 14.0 就是全景
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   #左边的目标
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   #右边的目标

@@ -51,7 +51,7 @@ class CtorAngleDemo(ThreeDScene):
         super().__init__(camera_class=partial(ThreeDCamera, phi=70 * DEGREES, theta=-60 * DEGREES), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         axes = ThreeDAxes()   # 既定の3D軸
@@ -72,7 +72,7 @@ class CtorLightDemo(ThreeDScene):
             ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         axes = ThreeDAxes()   # 既定の3D軸
@@ -89,7 +89,7 @@ class CtorLightDemo(ThreeDScene):
 
 class CtorShadingDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         axes = ThreeDAxes()   # 既定の3D軸
@@ -120,7 +120,7 @@ class CtorShadingDemo(ThreeDScene):
 > - フレーム抽出で確認済みの結論: `ThreeDCamera` 自身の `phi`/`theta`/`gamma`/`zoom` コンストラクタ引数はRTMとManimCEの**両方で有効**です(セグメント1)。実際に「保存されるが未使用」なのは `ThreeDScene` 側の `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` です。
 > - それでも日常的には、`construct` 内で明示的に `self.set_camera_orientation(...)` を呼ぶのが最善です。コンストラクタチェーンに依存せず、最も直接的で変更も容易です。
 > - `shading_factor`/`default_distance` は0.21ではデッドパラメータなので、調整に手間をかける必要はありません。
-> - `MLWindow(960, 540)` が1920×1080に強制補正されるのは正常なヒントです。
+> - `MLWindow(w, h)` は要求したサイズのまま出力されます。合法でも未テストの組み合わせでは1行のヒントが表示されます。
 
 ### ThreeDCamera ビューパラメータ (get_* / set_* / get_value_trackers)
 
@@ -158,7 +158,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ViewZoomDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
@@ -185,7 +185,7 @@ class ViewZoomDemo(ThreeDScene):
 
 class ViewTrackerDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
@@ -205,7 +205,7 @@ class ViewTrackerDemo(ThreeDScene):
 
 class ViewAngleDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
@@ -268,7 +268,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # move_cameraは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
@@ -330,7 +330,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ProjectDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
@@ -353,7 +353,7 @@ class ProjectDemo(ThreeDScene):
 
 class ExponentialDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
         cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera

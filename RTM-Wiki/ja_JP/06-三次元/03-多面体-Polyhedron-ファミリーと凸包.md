@@ -32,7 +32,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # 安全のための配線: animateはwin.playによって直接再生されます(実際にself.playを呼ぶのはmove_cameraのようなシーンメソッドだけです)
         title = Text("03-polyhedron", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル
@@ -93,7 +93,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # move_cameraは内部的にself.playを呼ぶので、最初にウィンドウに配線します
         title = Text("03-platonic", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル
@@ -148,7 +148,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         self.play = win.play   # move_cameraは内部的にself.playを呼ぶので、最初にウィンドウに配線します
         title = Text("03-hull", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル

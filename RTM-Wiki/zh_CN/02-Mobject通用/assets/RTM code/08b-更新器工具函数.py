@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：always_redraw =============================================
 class AlwaysRedrawDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         alpha = ValueTracker(0.0)   #数值追踪器
         track = Line(LEFT * 3.0, RIGHT * 3.0, color=GREY)   #一段轨道
@@ -44,7 +44,7 @@ class AlwaysRedrawDemo(Scene):
 # ===== 样例 2：always / f_always（模块级函数）============================
 class AlwaysFnDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.2).shift(LEFT * 3.0)   #蓝色方块
         self.add(sq)   #进场景
@@ -62,7 +62,7 @@ class AlwaysFnDemo(Scene):
 # ===== 样例 3：always_shift / always_rotate ==============================
 class AlwaysShiftRotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         tri = Triangle(color=GREEN).set_fill(GREEN, opacity=1).scale(0.8).shift(DOWN * 1.5 + LEFT * 3.0)   #绿色三角
         self.add(tri)   #进场景
@@ -79,7 +79,7 @@ class AlwaysShiftRotateDemo(Scene):
 # ===== 样例 4：turn_animation_into_updater / cycle_animation =============
 class AnimUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + UP * 1.5)   #左边：转一圈就结束
         self.add(sq)   #进场景

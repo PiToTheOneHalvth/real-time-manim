@@ -38,7 +38,7 @@ class PlayDemo(Scene):
     RUN_TIME = 0.6   #애니메이션 지속 시간: 1.2로 바꾸면 절반 속도 버전을 볼 수 있어요
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   #RTM 창을 생성해요
         win.scene = self   #"self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         a = Circle(color=RED).shift(LEFT * 2.5)   #왼쪽의 원
         b = Square(color=GREEN).shift(RIGHT * 2.5)   #오른쪽의 사각형
@@ -97,7 +97,7 @@ class WaitDemo(Scene):
     FLAVOR = "play_wait"   #대기 형식: 네 가지 flavors, 아래 서브클래스를 참고하세요
 
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   #RTM 창을 생성해요
         win.scene = self   #"self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #self.wait / self.pause / self.wait_until은 내부적으로 모두 self.play를 호출하므로 먼저 연결해요
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #화면 상단에 현재 형식을 표시해요
@@ -174,7 +174,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #RTM 창을 생성해요
+        win = MLWindow(1920, 1080)   #RTM 창을 생성해요
         win.scene = self   #"self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로 먼저 연결해요
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject 수준 updater로 구동되는 사각형

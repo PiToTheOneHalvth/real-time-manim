@@ -46,7 +46,7 @@ class CtorBase(LinearTransformationScene):
         super().__init__(**self.KW, **kwargs)   # transmet les clés de "KW" à LinearTransformationScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # les appels apply_* utilisent self.play en interne, donc le relier d'abord à la fenêtre
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # le titre du haut montre les paramètres actuels du constructeur
@@ -130,7 +130,7 @@ def say(cap, text):   # échange instantanément le texte de la légende du haut
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # chaque apply_* appelle self.play en interne, donc le relier d'abord à la fenêtre
         cap = Text("", font_size=26, color=YELLOW)   # texte de la légende du haut (contenu échangé plus tard)
@@ -202,7 +202,7 @@ def say(cap, text):   # échange instantanément le texte de la légende du haut
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # chaque apply_* appelle self.play en interne, donc le relier d'abord à la fenêtre
         cap = Text("", font_size=26, color=YELLOW)   # texte de la légende du haut (contenu échangé plus tard)
@@ -295,7 +295,7 @@ def say_low(cap, text):   # pour ComposeDemo uniquement : place la légende en b
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
-        win = MLWindow(960, 540)   # crée une fenêtre RTM
+        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # add_title / add_unit_square / add_vector appellent self.play en interne, donc le relier d'abord à la fenêtre
         cap = Text("", font_size=26, color=YELLOW)   # place la légende en bas pour faire de la place au titre en haut

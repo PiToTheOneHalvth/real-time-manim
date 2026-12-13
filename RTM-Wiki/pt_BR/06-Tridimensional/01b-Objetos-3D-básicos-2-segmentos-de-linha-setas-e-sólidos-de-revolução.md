@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Line3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então vincule-o à janela primeiro (o Create deste exemplo passa por win.play e não precisa de vinculação)
         title = Text("01b-line3d", font_size=34, color=YELLOW).to_edge(UP)   # título do exemplo
@@ -92,7 +92,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Arrow3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então vincule-o à janela primeiro
         title = Text("01b-arrow3d", font_size=34, color=YELLOW).to_edge(UP)   # título do exemplo
@@ -153,7 +153,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então vincule-o à janela primeiro
         title = Text("01b-cone", font_size=34, color=YELLOW).to_edge(UP)   # título do exemplo
@@ -219,7 +219,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CylinderDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então vincule-o à janela primeiro
         title = Text("01b-cylinder", font_size=34, color=YELLOW).to_edge(UP)   # título do exemplo

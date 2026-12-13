@@ -54,7 +54,7 @@ class ZoomBase(ZoomedScene):
         super().__init__(**self.KW, **kwargs)   # pasar las claves de "KW" a ZoomedScene.__init__
 
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         target = make_target()   # el objetivo pequeño al que hacer zoom
         self.add(target)   # añadirlo a la escena (es demasiado pequeño para leerlo aquí)
@@ -133,7 +133,7 @@ class ZoomActivateBase(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # ambas clases comparten el mismo zoom_factor y comparan solo animate
 
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # con animate=True, activate_zooming llama internamente a self.play, así que conéctelo primero a la ventana
         target = make_target()   # el objetivo pequeño al que hacer zoom
@@ -204,7 +204,7 @@ class ManualZoomDemo(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # el paso por defecto de 0.15
 
     def construct(self):
-        win = MLWindow(960, 540)   # crear una ventana RTM
+        win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   # todas las animaciones secuenciadas a mano a continuación pasan por win.play
         target = make_target()   # el objetivo pequeño al que hacer zoom

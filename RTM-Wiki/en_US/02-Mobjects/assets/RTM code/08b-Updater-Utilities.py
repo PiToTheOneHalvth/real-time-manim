@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: always_redraw ===========================================
 class AlwaysRedrawDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         alpha = ValueTracker(0.0)   #value tracker
         track = Line(LEFT * 3.0, RIGHT * 3.0, color=GREY)   #a piece of track
@@ -44,7 +44,7 @@ class AlwaysRedrawDemo(Scene):
 # ===== Sample 2: always / f_always (module-level functions) ==============
 class AlwaysFnDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.2).shift(LEFT * 3.0)   #blue square
         self.add(sq)   #add to the scene
@@ -62,7 +62,7 @@ class AlwaysFnDemo(Scene):
 # ===== Sample 3: always_shift / always_rotate ============================
 class AlwaysShiftRotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         tri = Triangle(color=GREEN).set_fill(GREEN, opacity=1).scale(0.8).shift(DOWN * 1.5 + LEFT * 3.0)   #green triangle
         self.add(tri)   #add to the scene
@@ -79,7 +79,7 @@ class AlwaysShiftRotateDemo(Scene):
 # ===== Sample 4: turn_animation_into_updater / cycle_animation ===========
 class AnimUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + UP * 1.5)   #left: ends after one full turn
         self.add(sq)   #add to the scene

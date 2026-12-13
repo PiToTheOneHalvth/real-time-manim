@@ -44,7 +44,7 @@ But manim's own LaTeX / Text / image pipeline is still running, and the director
 
 ### `config` window keys (cheat-sheet D, all not wired up)
 
-**What it does**: in ManimCE these keys configure the OpenGL preview window (position, size, fullscreen, debug switches); RTM's window is created by `MLWindow(w, h, hidden)`, and the size can only be 1920×1080.
+**What it does**: in ManimCE these keys configure the OpenGL preview window (position, size, fullscreen, debug switches); RTM's window is created by `MLWindow(w, h, hidden, fps=)` and the size/rate are whatever you pass there (default 1920×1080@60; any even 320–7680 px side, integer 1–240 fps). These keys themselves are not wired up.
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # title line
         rows = VGroup(

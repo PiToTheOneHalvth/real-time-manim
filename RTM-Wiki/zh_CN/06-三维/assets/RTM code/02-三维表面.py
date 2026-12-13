@@ -30,7 +30,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：Surface 的参数方程 / resolution / 棋盘格配色 =================
 class SurfaceDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         title = Text("02-surface", font_size=34, color=YELLOW).to_edge(UP)   #样例标题
@@ -51,7 +51,7 @@ class SurfaceDemo(ThreeDScene):
 # ===== 样例 2：Sphere 的 v_range 裁球冠 ====================================
 class SphereDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         title = Text("02-sphere", font_size=34, color=YELLOW).to_edge(UP)   #样例标题
@@ -74,7 +74,7 @@ class SphereDemo(ThreeDScene):
 # ===== 样例 3：Torus 的半径与 v_range 裁半环管 ============================
 class TorusDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         title = Text("02-torus", font_size=34, color=YELLOW).to_edge(UP)   #样例标题

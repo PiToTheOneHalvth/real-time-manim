@@ -33,7 +33,7 @@ class CtorAngleDemo(ThreeDScene):
         super().__init__(camera_class=partial(ThreeDCamera, phi=70 * DEGREES, theta=-60 * DEGREES), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -54,7 +54,7 @@ class CtorLightDemo(ThreeDScene):
             ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -71,7 +71,7 @@ class CtorLightDemo(ThreeDScene):
 
 class CtorShadingDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
@@ -92,7 +92,7 @@ class CtorShadingDemo(ThreeDScene):
 # ===== 样例 2：get_* / set_* / get_value_trackers ===========================
 class ViewZoomDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -119,7 +119,7 @@ class ViewZoomDemo(ThreeDScene):
 
 class ViewTrackerDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -139,7 +139,7 @@ class ViewTrackerDemo(ThreeDScene):
 
 class ViewAngleDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -160,7 +160,7 @@ class ViewAngleDemo(ThreeDScene):
 # ===== 样例 3：add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects ==
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -187,7 +187,7 @@ class FixedDemo(ThreeDScene):
 # ===== 样例 4：project_point / project_points、exponential_projection =======
 class ProjectDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera
@@ -210,7 +210,7 @@ class ProjectDemo(ThreeDScene):
 
 class ExponentialDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #场景方法内部会调 self.play，先接到窗口上
         cam = self.camera   #ThreeDScene 自带的 ThreeDCamera

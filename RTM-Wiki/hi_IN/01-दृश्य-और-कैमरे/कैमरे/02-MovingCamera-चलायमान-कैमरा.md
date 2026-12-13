@@ -57,7 +57,7 @@ class FrameScaleDemo(MovingCameraScene):
     HEIGHT = 4.0   #वह चित्र ऊँचाई जो आप देखना चाहते हैं: इसे 2.0 करके फिर चलाएँ तो 4× ज़ूम इन होगा
 
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
         cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #बाईं ओर का लक्ष्य
@@ -77,7 +77,7 @@ class FrameScaleDemo(MovingCameraScene):
 
 class FrameCenterDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
         cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #बाईं ओर का लक्ष्य
@@ -133,7 +133,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AutoZoomAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
         cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
         group = VGroup(
@@ -149,7 +149,7 @@ class AutoZoomAnimDemo(MovingCameraScene):
 
 class AutoZoomNoAnimDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
         cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
         group = VGroup(
@@ -165,7 +165,7 @@ class AutoZoomNoAnimDemo(MovingCameraScene):
 
 class AutoZoomOnlyDemo(MovingCameraScene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
         cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
         sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #बहुत बाईं ओर का एक वर्ग

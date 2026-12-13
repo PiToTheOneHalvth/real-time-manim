@@ -31,7 +31,7 @@ class SceneFormDemo(Scene):
     TAG = "scene = class"   # passing style: class / instance / no-arg callable
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text(self.TAG, font_size=40, color=YELLOW).to_edge(UP)   # show the current passing style on screen
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # blue square
@@ -63,7 +63,7 @@ if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]
 # ===== Sample: out_path ====================================================
 class OutPathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("out_path = clips/demo.mp4", font_size=38,
                      color=YELLOW).to_edge(UP)   # show the output path on screen
@@ -84,7 +84,7 @@ class FpsDemo(Scene):
     FPS = 30   # requested frame rate: 30 really renders 30 fps (half the frames of 60)
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("fps = %d" % self.FPS, font_size=40, color=YELLOW).to_edge(UP)   # show the requested frame rate on screen
         sq = Square(side_length=1.8, color=BLUE).set_fill(BLUE, 0.5).set_stroke(width=4)   # blue square
@@ -106,7 +106,7 @@ if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
 
 # ===== Sample: MLWindow's w / h / hidden ===================================
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   # the window size IS the output size (even side, 320-7680)
+    SIZE = "MLWindow(1920, 1080)"   # the window size IS the output size (even side, 320-7680)
     W, H = 960, 540   # ask for 960x540: really renders 960x540
 
     def construct(self):
@@ -134,7 +134,7 @@ if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
 # ===== Sample: record_scene ================================================
 class RecordSceneDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("record_scene = live window", font_size=38,
                      color=YELLOW).to_edge(UP)   # live recording: the window is visible

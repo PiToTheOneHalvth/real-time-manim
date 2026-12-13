@@ -41,7 +41,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("03-Broadcast", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
@@ -79,7 +79,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("03-BroadcastTuned", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
         win.play(Write(title), run_time=0.5)   # शीर्षक लिखें

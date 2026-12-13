@@ -46,7 +46,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_cameraは内部でself.playを呼ぶため、先にウィンドウに結線
         title = Text("01-cube", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル
@@ -102,7 +102,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_cameraは内部でself.playを呼ぶため、先にウィンドウに結線
         title = Text("01-prism", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル
@@ -153,7 +153,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         self.play = win.play   # move_cameraは内部でself.playを呼ぶため、先にウィンドウに結線
         title = Text("01-dot3d", font_size=34, color=YELLOW).to_edge(UP)   # サンプルタイトル

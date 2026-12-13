@@ -28,7 +28,7 @@ from real_time_manim import always_redraw
 
 class AlwaysRedrawDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाँधें
         alpha = ValueTracker(0.0)   #मान ट्रैकर
         track = Line(LEFT * 3.0, RIGHT * 3.0, color=GREY)   #पटरी का एक टुकड़ा
@@ -77,7 +77,7 @@ from real_time_manim import always, f_always
 
 class AlwaysFnDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाँधें
         sq = Square(color=BLUE, side_length=1.2).shift(LEFT * 3.0)   #नीला वर्ग
         self.add(sq)   #दृश्य में जोड़ें
@@ -134,7 +134,7 @@ from real_time_manim import always_shift, always_rotate, assert_is_mobject_metho
 
 class AlwaysShiftRotateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाँधें
         tri = Triangle(color=GREEN).set_fill(GREEN, opacity=1).scale(0.8).shift(DOWN * 1.5 + LEFT * 3.0)   #हरा त्रिभुज
         self.add(tri)   #दृश्य में जोड़ें
@@ -186,7 +186,7 @@ from real_time_manim import turn_animation_into_updater, cycle_animation
 
 class AnimUpdaterDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाँधें
         sq = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + UP * 1.5)   #बाएँ: एक पूरे चक्कर के बाद समाप्त होता है
         self.add(sq)   #दृश्य में जोड़ें

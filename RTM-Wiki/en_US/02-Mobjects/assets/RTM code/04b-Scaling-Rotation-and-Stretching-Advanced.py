@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: rescale_to_fit ===========================================
 class RescaleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.5)   #a 1×1 square
         self.add(sq)   #add to the scene
@@ -44,7 +44,7 @@ class RescaleDemo(Scene):
 # ===== Sample 2: scale_to_fit_* / stretch_to_fit_* ========================
 class FitDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         a = Rectangle(width=1.0, height=1.0, color=BLUE, fill_opacity=0.4)   #left: the pair that keeps the aspect ratio
         a.shift(LEFT * 4.0 + UP * 1.4)
@@ -64,7 +64,7 @@ class FitDemo(Scene):
 # ===== Sample 3: pose_at_angle ============================================
 class PoseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         tri = Triangle(color=YELLOW, fill_opacity=0.4).scale(1.2)   #the triangle being posed
         flat = Triangle(color=GREY, fill_opacity=0.3).shift(RIGHT * 3.2)   #the unposed reference
@@ -79,7 +79,7 @@ class PoseDemo(Scene):
 # ===== Sample 4: apply_function / apply_matrix / apply_complex_function ===
 class ApplyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         c1 = Circle(radius=0.8, color=BLUE, fill_opacity=0.4)   #first circle: deform at the origin first
         self.add(c1)   #add to the scene
@@ -110,7 +110,7 @@ class ApplyDemo(Scene):
 # ===== Sample 5: apply_points_function_about_point ========================
 class PointsFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         ln = Line(LEFT * 1.5, RIGHT * 1.5, color=BLUE)   #a horizontal segment
         ln.shift(UP * 1.5)
@@ -126,7 +126,7 @@ class PointsFuncDemo(Scene):
 # ===== Sample 6: repeat / reverse_points ==================================
 class RepeatRevDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         arc = Arc(radius=1.5, start_angle=0, angle=TAU * 0.7, color=YELLOW)   #an open arc: start and end clearly distinct
         mark = Dot(color=RED, radius=0.09).move_to(arc.point_from_proportion(0.25))   #a marker at 25% of the path

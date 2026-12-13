@@ -42,7 +42,7 @@ class CameraClassDemo(MovingCameraScene):
         super().__init__(camera_class=self.CAM, **kwargs)   # "camera_class" को Scene.__init__ में पास करें
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # फ़्रेम के बाईं ओर नीला वर्ग
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # फ़्रेम के दाईं ओर लाल वर्ग
@@ -66,7 +66,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> **नोट**: `MLWindow(960, 540)` को ज़बरदस्ती 1920×1080 में सुधारा जाता है और एक पंक्ति प्रिंट करता है; यह त्रुटि नहीं है, इसलिए आकार न बदलें।
+> **नोट**: `MLWindow(w, h)` जितना माँगें उतना ही आउटपुट देता है (सम पक्ष 320–7680); वैध पर अपरीक्षित संयोजन एक पंक्ति का संकेत प्रिंट करता है, सीमा से बाहर के आकार पर `OutputFormatError` उठता है।
 >
 > दोनों लेबल वर्ग के **अंदर** (विश्व निर्देशांक) बैठे हैं, इसलिए कैमरा ज़ूम इन होने पर वे उसके साथ बड़े होते हैं — यही इस बात का प्रमाण है कि "कैमरा वाकई गति कर रहा है"।
 >
@@ -90,7 +90,7 @@ class RandomSeedDemo(MovingCameraScene):
         super().__init__(random_seed=self.SEED, **kwargs)   # "random_seed" को Scene.__init__ में आगे भेजें
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         tag = Text("random_seed=%d" % self.SEED, font_size=40, color=YELLOW).to_edge(UP)   # स्क्रीन के शीर्ष पर वर्तमान सीड दिखाएँ
         order = [0, 1, 2, 3, 4]   # 0~4 की इंडेक्स सूची तैयार करें
@@ -148,7 +148,7 @@ class FrameDemo(MovingCameraScene):
     WIDTH = 4.0   # व्यू-फ़्रेम चौड़ाई: नज़दीकी स्टेप के लिए इसे 2.0 करें, पूर्ण व्यू के लिए 14.0
 
     def construct(self):
-        win = MLWindow(960, 540)   # एक RTM विंडो बनाएँ
+        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
         a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # बायाँ लक्ष्य
         b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # दायाँ लक्ष्य

@@ -30,7 +30,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RescaleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   #créer une fenêtre RTM
         win.scene = self   #lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.5)   #un carré 1×1
         self.add(sq)   #ajouter à la scène
@@ -74,7 +74,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FitDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   #créer une fenêtre RTM
         win.scene = self   #lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         a = Rectangle(width=1.0, height=1.0, color=BLUE, fill_opacity=0.4)   #gauche : la paire qui conserve le rapport d’aspect
         a.shift(LEFT * 4.0 + UP * 1.4)
@@ -120,7 +120,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PoseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   #créer une fenêtre RTM
         win.scene = self   #lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         tri = Triangle(color=YELLOW, fill_opacity=0.4).scale(1.2)   #le triangle à poser
         flat = Triangle(color=GREY, fill_opacity=0.3).shift(RIGHT * 3.2)   #la référence non posée
@@ -171,7 +171,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   #créer une fenêtre RTM
         win.scene = self   #lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         c1 = Circle(radius=0.8, color=BLUE, fill_opacity=0.4)   #premier cercle : déformer d’abord à l’origine
         self.add(c1)   #ajouter à la scène
@@ -240,7 +240,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PointsFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   #créer une fenêtre RTM
         win.scene = self   #lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         ln = Line(LEFT * 1.5, RIGHT * 1.5, color=BLUE)   #un segment horizontal
         ln.shift(UP * 1.5)
@@ -283,7 +283,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RepeatRevDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   #créer une fenêtre RTM
         win.scene = self   #lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         arc = Arc(radius=1.5, start_angle=0, angle=TAU * 0.7, color=YELLOW)   #un arc ouvert : début et fin clairement distincts
         mark = Dot(color=RED, radius=0.09).move_to(arc.point_from_proportion(0.25))   #un marqueur à 25 % du chemin

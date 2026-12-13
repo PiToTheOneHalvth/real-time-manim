@@ -60,7 +60,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana de RTM
+        win = MLWindow(1920, 1080)   #crear una ventana de RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana de RTM llamada "win"
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
         win.play(Write(title), run_time=0.5)   #escribir el título
@@ -102,7 +102,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeValuesDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #crear una ventana de RTM
+        win = MLWindow(1920, 1080)   #crear una ventana de RTM
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana de RTM llamada "win"
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
         win.play(Write(title), run_time=0.5)   #escribir el título

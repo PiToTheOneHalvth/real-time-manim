@@ -54,7 +54,7 @@ class ZoomBase(ZoomedScene):
         super().__init__(**self.KW, **kwargs)   # die Schlüssel aus "KW" an ZoomedScene.__init__ übergeben
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         target = make_target()   # das kleine Ziel, in das hineingezoomt wird
         self.add(target)   # zur Szene hinzufügen (es ist hier zu klein, um es zu lesen)
@@ -133,7 +133,7 @@ class ZoomActivateBase(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # beide Klassen teilen denselben zoom_factor und vergleichen nur animate
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # bei animate=True ruft activate_zooming intern self.play auf, also zuerst an das Fenster anbinden
         target = make_target()   # das kleine Ziel, in das hineingezoomt wird
@@ -204,7 +204,7 @@ class ManualZoomDemo(ZoomedScene):
         super().__init__(zoom_factor=0.15, **kwargs)   # die Standardstufe 0.15
 
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # alle unten von Hand sequenzierten Animationen laufen über win.play
         target = make_target()   # das kleine Ziel, in das hineingezoomt wird

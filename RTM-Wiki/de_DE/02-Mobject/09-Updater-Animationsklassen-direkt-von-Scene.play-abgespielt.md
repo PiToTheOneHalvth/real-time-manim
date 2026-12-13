@@ -32,7 +32,7 @@ from real_time_manim import UpdateFromFunc
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         dot = Dot(color=YELLOW, radius=0.12).shift(LEFT * 4.0)   # gelber Punkt
         lab = DecimalNumber(0, num_decimal_places=2, color=WHITE).scale(0.7)   # Anzeige-Label
@@ -89,7 +89,7 @@ from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.7)   # blaues Quadrat
         self.add(sq)   # zur Szene hinzufügen
@@ -143,7 +143,7 @@ from real_time_manim import MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # ein RTM-Fenster erzeugen
+        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         ref = Square(color=GREEN, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   # Referenzquadrat
         sat = Circle(color=PURPLE, radius=0.35)   # Satellit

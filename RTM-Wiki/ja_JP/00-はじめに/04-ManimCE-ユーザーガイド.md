@@ -5,7 +5,7 @@
 ## 最速の移行（3つのステップ）
 
 1. インポートを `from manim import ...` から `from real_time_manim import ...` に変更します（RTM は完全な ManimCE 0.21.0 を同梱しています — 図形、色、アニメーションは**まったく同じように**使用されます）。
-2. 各 `construct` の先頭に2行追加します：`win = MLWindow(960, 540)` と `win.scene = self`、そして末尾に `win.close()` を追加します。
+2. 各 `construct` の先頭に2行追加します：`win = MLWindow(1920, 1080)` と `win.scene = self`、そして末尾に `win.close()` を追加します。
 3. コマンドラインでのレンダリングを `fast_record_scene(SceneName, out_path="xxx.mp4")` に置き換えます。
 
 ## 関数対応表
@@ -16,8 +16,8 @@
 | `from manim import *` | `from real_time_manim import *` | 同じ名前空間です（RTM は ManimCE を同梱） |
 | `self.play(...)` | `win.play(...)` | RTM では再生はウィンドウを通して行われます。ウィンドウがバインドされた後は `self.play` も機能しますが、内部的に `self.play` を呼び出すシーンメソッド（`move_camera` など）は先に `self.play = win.play` とする必要があります |
 | `self.wait(1)` | `win.play(Wait(1))` | `Wait` は `real_time_manim.vulkan_bind` からインポートされます（トップレベルの `from real_time_manim import *` にも含まれます） |
-| `-ql / -qm / -qh / -qp / -qk` | なし | 唯一の品質は 1920×1080@60 です。それ以外は強制補正され `[rtm] forcing ...` と表示されます |
-| `--fps 30` | なし | フレームレートは 60 のみです |
+| `-ql / -qm / -qh / -qp / -qk` | なし | RTM は画質ティアを分けません：サイズは `MLWindow(w, h)`、フレームレートは `fps=` |
+| `--fps 30` | `fast_record_scene(..., fps=30)` | 1〜240の整数、そのまま反映される |
 | `-o name` | `out_path="xxx.mp4"` | `.mp4` で終わるファイルパスを直接渡します |
 | `--format png` / `-s`（最終フレーム保存） | `FrameServer.save_frame(t, path)` / `segment=(a, b)` | 任意のフレームをO(1)でPNGとして保存します。セグメントをBMPファイルのディレクトリとしてエクスポートします |
 | `--save_sections` / `next_section` | なし（ファイルを生成しません） | 複数のシーンに分割してそれぞれを録画するか、ffmpegでカットします |
@@ -43,7 +43,7 @@ from real_time_manim.record import fast_record_scene
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # RTMウィンドウを作成する（サイズは1920×1080に強制補正されます）
+        win = MLWindow(1920, 1080)   # RTMウィンドウを作成する（デフォルト 1920×1080@60。w、h、fps= で別の値も選べます）
         win.scene = self   # シーンをウィンドウにバインドする（必須）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   # 正方形を1秒かけて描画する

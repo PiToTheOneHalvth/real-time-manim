@@ -43,7 +43,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class CtorDefault(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -69,7 +69,7 @@ class CtorAngled(ThreeDScene):
             {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -93,7 +93,7 @@ class CtorAmbient(ThreeDScene):
         super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -164,7 +164,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -247,7 +247,7 @@ def say(cap, text):   # troca instantaneamente o texto da legenda superior sem g
 
 class RotationDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos da cena chamam self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -315,7 +315,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FixedDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
@@ -375,7 +375,7 @@ def set_camera_to_default_position(self) -> None:
 | `three_d_axes_config` | `dict` | veja o código-fonte | os parâmetros de `get_axes()`; o padrão upstream contém o defunto `tick_frequency`, então o exemplo substitui por seu próprio `AXIS_CFG` |
 | `sphere_config` | `dict` | `{"radius": 2, "resolution": (24, 48)}` | os parâmetros padrão de `get_sphere()`, que `get_sphere(**kwargs)` pode sobrescrever na hora |
 | `default_angled_camera_position` | `dict` | `{"phi": 70*DEGREES, "theta": -110*DEGREES}` | a visão oblíqua padrão própria da subclasse (observe que é `-110°`, não o `-135°` armazenado por `ThreeDScene`) |
-| `low_quality_config` | `dict` | veja o código-fonte | **não vale a pena se preocupar**: o RTM é sempre 1080p60, então esta substituição de baixa qualidade nunca é acionada |
+| `low_quality_config` | `dict` | veja o código-fonte | **não vale a pena se preocupar**: é a configuração de substituição que o ManimCE usa para a faixa `-ql`, e o RTM não tem faixas, então o campo não é lido |
 | `**kwargs` | `Any` | — | repassado para `ThreeDScene.__init__` |
 
 > **Retorna**: nada (constrói uma instância).
@@ -431,7 +431,7 @@ class SpecialDemo(SpecialThreeDScene):
         return axes
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = self.get_axes()   # construídos a partir de three_d_axes_config; os eixos são cortados no raio da esfera
@@ -458,7 +458,7 @@ O que este código faz: primeiro contorna os bugs upstream com três soluções 
 >
 > A visão padrão de `SpecialThreeDScene` é `phi=70° theta=-110°`, que não é a mesma que o `-135°` armazenado no construtor de `ThreeDScene`, então não as misture.
 >
-> `low_quality_config` é destinado à renderização de baixa qualidade `-ql`; o RTM é sempre 1080p60, então ele nunca é alcançado.
+> `low_quality_config` existe para a faixa de baixa qualidade `-ql` do ManimCE; o RTM não tem faixas, então este campo nunca é lido.
 
 ---
 

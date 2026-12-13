@@ -21,7 +21,7 @@ from real_time_manim.record import fast_record_scene
 class ProbeCorners(Scene):
     """P1：VGroup.set_points_as_corners + Create（无 VDict）。"""
     def construct(self):
-        win = MLWindow(960, 540)
+        win = MLWindow(1920, 1080)
         win.scene = self
         v = VGroup(color=GOLD_E, stroke_width=4)
         v.set_points_as_corners([LEFT * 3 + DOWN, LEFT * 1 + UP,
@@ -37,7 +37,7 @@ class ProbeCorners(Scene):
 class ProbeVDict(Scene):
     """P2：VDict + __setitem__ + 索引取出再动画。"""
     def construct(self):
-        win = MLWindow(960, 540)
+        win = MLWindow(1920, 1080)
         win.scene = self
         vd = VDict()
         g = VGroup(color=GOLD_E, stroke_width=4)

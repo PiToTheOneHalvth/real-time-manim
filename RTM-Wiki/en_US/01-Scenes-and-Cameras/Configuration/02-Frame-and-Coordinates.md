@@ -38,7 +38,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameLayoutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         edge_x = 14.222222 / 2   # x of the picture's right edge: = "frame_width" / 2 = "frame_x_radius"
         edge_y = 8.0 / 2   # y of the picture's top edge: = "frame_height" / 2 = "frame_y_radius"
@@ -93,7 +93,7 @@ class FrameOverrideDemo(Scene):
         super().__init__(**kwargs)   # the camera is constructed here, CE reads the changed frame
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
                      color=WHITE).to_edge(UP, buff=0.3)   # label the rewritten radii on screen
@@ -128,7 +128,7 @@ The change is entirely in the imaging: ManimCE reads the new frame, the field of
 | --- | --- | --- | --- |
 | `top` / `bottom` | `Vector3D` | `[0, ±4, 0]` | read-only: the coordinates of the top/bottom edge midpoint; when placing labels just `move_to(config.top)` |
 | `left_side` / `right_side` | `Vector3D` | `[±7.111..., 0, 0]` | read-only: the coordinates of the left/right edge midpoint, same as above |
-| `aspect_ratio` | `float` | `1.777...` | read-only: pixel aspect ratio = 16/9. Cannot be written: RTM's output is locked to 1920×1080, the frame is always 16:9 |
+| `aspect_ratio` | `float` | `1.777...` | read-only: the pixel aspect ratio, which follows `MLWindow(w, h)` (16/9 at the default size) — it is not fixed |
 | `frame_size` | `tuple[int, int]` | `(1920, 1080)` | read-only: `(pixel_width, pixel_height)`, same as above |
 
 #### Sample: edge midpoints
@@ -147,7 +147,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgePointsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         edge_x = 14.222222 / 2   # x of the picture's right edge: the x coordinate of "right_side"
         edge_y = 8.0 / 2   # y of the picture's top edge: the y coordinate of "top"

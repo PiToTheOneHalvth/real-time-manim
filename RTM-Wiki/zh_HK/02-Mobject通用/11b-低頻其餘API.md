@@ -58,7 +58,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SortShuffleInvertDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         colors = (RED, BLUE, GREEN, YELLOW, PURPLE)   #五個顏色
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   #五個互不相同的散亂位置
@@ -78,7 +78,7 @@ class SortShuffleInvertDemo(Scene):
         win.close()   #關閉 RTM 窗口
 ```
 
-這段代碼在做什麼：五個彩色方塊先散亂擺在九宮格里，隨後列表順序連變四次。
+這段代碼在做什麼：五個彩色方塊先散亂擺在九宮格裏，隨後列表順序連變四次。
 
 - `sort()` 按當前**中心 x** 改列表順序，`arrange` 後顏色從左到右=位置從左到右。
 - `invert()` 把列表整個倒過來，重排後順序鏡像。
@@ -114,7 +114,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyFamilyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         v = VGroup(*[Square(color=BLUE, side_length=0.9) for _ in range(3)])   #三個方塊
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
@@ -165,7 +165,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #創建一個 RTM 窗口
+        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         line = Line(LEFT * 3.5, RIGHT * 0.5, color=YELLOW).shift(UP * 1.5)   #一段線
         self.add(line)   #進場景

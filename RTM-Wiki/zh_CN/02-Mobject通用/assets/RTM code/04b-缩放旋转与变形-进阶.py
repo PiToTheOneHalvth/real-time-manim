@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：rescale_to_fit =============================================
 class RescaleDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.5)   #1×1 的方块
         self.add(sq)   #进场景
@@ -44,7 +44,7 @@ class RescaleDemo(Scene):
 # ===== 样例 2：scale_to_fit_* / stretch_to_fit_* ===========================
 class FitDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         a = Rectangle(width=1.0, height=1.0, color=BLUE, fill_opacity=0.4)   #左边：保长宽比的一组
         a.shift(LEFT * 4.0 + UP * 1.4)
@@ -64,7 +64,7 @@ class FitDemo(Scene):
 # ===== 样例 3：pose_at_angle ==============================================
 class PoseDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         tri = Triangle(color=YELLOW, fill_opacity=0.4).scale(1.2)   #摆姿势的三角形
         flat = Triangle(color=GREY, fill_opacity=0.3).shift(RIGHT * 3.2)   #不摆姿势的对照
@@ -79,7 +79,7 @@ class PoseDemo(Scene):
 # ===== 样例 4：apply_function / apply_matrix / apply_complex_function =====
 class ApplyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         c1 = Circle(radius=0.8, color=BLUE, fill_opacity=0.4)   #第一个圆：先在原点变形
         self.add(c1)   #进场景
@@ -110,7 +110,7 @@ class ApplyDemo(Scene):
 # ===== 样例 5：apply_points_function_about_point ==========================
 class PointsFuncDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         ln = Line(LEFT * 1.5, RIGHT * 1.5, color=BLUE)   #一段水平线
         ln.shift(UP * 1.5)
@@ -126,7 +126,7 @@ class PointsFuncDemo(Scene):
 # ===== 样例 6：repeat / reverse_points ====================================
 class RepeatRevDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         arc = Arc(radius=1.5, start_angle=0, angle=TAU * 0.7, color=YELLOW)   #不闭合的弧：首尾分明
         mark = Dot(color=RED, radius=0.09).move_to(arc.point_from_proportion(0.25))   #路径 25% 处的标记

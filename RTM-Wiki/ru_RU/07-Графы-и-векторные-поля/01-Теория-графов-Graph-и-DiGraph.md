@@ -43,7 +43,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -115,7 +115,7 @@ class GraphLayoutDemo(Scene):
     CONFIG = {}           # "layout_config": kwargs алгоритма компоновки (например, random seed для spring)
 
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -180,7 +180,7 @@ class DiGraphTipDemo(Scene):
     TIP = None   # конфигурация наконечника: None использует размер по умолчанию, {...} увеличивает наконечник на один шаг
 
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок
@@ -244,7 +244,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # создаём окно RTM
+        win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=0.5)   # выводим заголовок

@@ -29,7 +29,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: Line3D's thickness and parallel/perpendicular classmethods
 class Line3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first (this sample's Create goes through win.play and needs no wiring)
         title = Text("01b-line3d", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -49,7 +49,7 @@ class Line3DDemo(ThreeDScene):
 # ===== Sample 2: Arrow3D's arrow sizes and get_end =========================
 class Arrow3DDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01b-arrow3d", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -72,7 +72,7 @@ class Arrow3DDemo(ThreeDScene):
 # ===== Sample 3: Cone's show_base / u_min / v_range ========================
 class ConeDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01b-cone", font_size=34, color=YELLOW).to_edge(UP)   # sample title
@@ -95,7 +95,7 @@ class ConeDemo(ThreeDScene):
 # ===== Sample 4: Cylinder's show_ends / v_range / direction ================
 class CylinderDemo(ThreeDScene):
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         title = Text("01b-cylinder", font_size=34, color=YELLOW).to_edge(UP)   # sample title

@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== Sample 1: copy =====================================================
 class CopyDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6).shift(LEFT * 3.5)   #the original
         self.add(sq)   #add to the scene
@@ -43,7 +43,7 @@ class CopyDemo(Scene):
 # ===== Sample 2: become ===================================================
 class BecomeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         circ = Circle(radius=0.9, color=ORANGE, fill_opacity=0.7)   #circle
         self.add(circ)   #add to the scene
@@ -61,7 +61,7 @@ class BecomeDemo(Scene):
 # ===== Sample 3: save_state / restore ====================================
 class SaveRestoreDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.7).shift(LEFT * 3.0)   #blue square
         self.add(sq)   #add to the scene
@@ -75,7 +75,7 @@ class SaveRestoreDemo(Scene):
 # ===== Sample 4: generate_target + MoveToTarget ===========================
 class TargetDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=YELLOW, side_length=1.2).shift(LEFT * 3.5)   #yellow square
         self.add(sq)   #add to the scene
@@ -89,7 +89,7 @@ class TargetDemo(Scene):
 # ===== Sample 5: interpolate =============================================
 class InterpolateDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=GREEN, side_length=1.2)   #green square
         self.add(sq)   #add to the scene
@@ -106,7 +106,7 @@ class InterpolateDemo(Scene):
 # ===== Sample 6: match_dim_size / match_width / match_height / match_depth =
 class MatchSizeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         ref = Rectangle(width=2.6, height=1.0, color=GREY, fill_opacity=0.5).shift(UP * 1.6)   #the reference rectangle
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.0)   #the proportional comparison
@@ -125,7 +125,7 @@ class MatchSizeDemo(Scene):
 # ===== Sample 7: match_coord / match_points / align_points ===============
 class MatchPosDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #create an RTM window
+        win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         ref = Circle(radius=0.8, color=GREY, fill_opacity=0.5).shift(UP * 1.5 + RIGHT * 2.0)   #the reference circle
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + DOWN * 1.5)   #the x-alignment comparison

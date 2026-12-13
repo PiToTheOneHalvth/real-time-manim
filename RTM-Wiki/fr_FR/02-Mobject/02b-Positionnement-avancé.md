@@ -28,7 +28,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         a = Square(color=RED, side_length=0.9)   # le carré sur le bord supérieur
         b = Square(color=BLUE, side_length=0.9)   # le carré au coin inférieur droit
@@ -74,7 +74,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # carré bleu
         self.add(sq)   # l'ajouter à la scène
@@ -121,7 +121,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrangeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         row = VGroup(*[Square(color=c, side_length=0.8) for c in (RED, BLUE, GREEN)])   # trois carrés
         row.arrange(RIGHT, buff=0.35)   # center=True par défaut : centrer l'ensemble
@@ -176,7 +176,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GridDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         colors = (RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE)   # six couleurs = l'ordre de remplissage
         cells = VGroup(*[Square(color=c, side_length=0.7) for c in colors])   # six carrés
@@ -226,7 +226,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurroundReplaceDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         txt = Text("target", font_size=36, color=YELLOW)   # le texte à encadrer
         self.add(txt)   # l'ajouter à la scène
@@ -275,7 +275,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PutEndsDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         line = Line(LEFT * 2, RIGHT * 2, color=BLUE)   # au départ : une ligne horizontale de longueur 4
         p1 = Dot(color=RED, radius=0.1).move_to(LEFT * 3 + DOWN * 1.5)   # départ cible
@@ -316,7 +316,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OffScreenDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=RED, side_length=1.2)   # carré rouge
         sq.shift(LEFT * 12)   # le déplacer loin hors image
@@ -362,7 +362,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpaceOutDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         g = VGroup(*[Square(color=BLUE, side_length=0.7) for _ in range(3)])   # trois carrés
         g.arrange(RIGHT, buff=0.05)   # presque en contact

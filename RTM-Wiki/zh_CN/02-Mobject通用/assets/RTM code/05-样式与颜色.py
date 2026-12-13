@@ -27,7 +27,7 @@ from real_time_manim.record import fast_record_scene
 # ===== 样例 1：set_color ==================================================
 class SetColorDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=2.2, fill_opacity=0.7)   #蓝色方块
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   #黄色小方块
@@ -43,7 +43,7 @@ class SetColorDemo(Scene):
 # ===== 样例 2：渐变四件套 ================================================
 class GradientDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   #一排四个方块
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
@@ -68,7 +68,7 @@ class GradientDemo(Scene):
 # ===== 样例 3：fade_to / fade ============================================
 class FadeDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   #左侧：混色
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   #右侧：变淡
@@ -83,7 +83,7 @@ class FadeDemo(Scene):
 # ===== 样例 4：get_color / match_color / to_original_color ===============
 class GetMatchDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         a = Square(color=RED, side_length=1.4).shift(LEFT * 3.0 + UP * 1.2)   #红方块
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   #绿方块
@@ -105,7 +105,7 @@ class GetMatchDemo(Scene):
 # ===== 样例 5：set_z_index / set_z_index_by_z_Point3D ====================
 class ZIndexDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   #红方块
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   #蓝方块
@@ -123,7 +123,7 @@ class ZIndexDemo(Scene):
 # ===== 样例 6：add_background_rectangle 三个变体 =========================
 class BgRectDemo(Scene):
     def construct(self):
-        win = MLWindow(960, 540)   #创建一个 RTM 窗口
+        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #三条彩色竖条
         bg.arrange(RIGHT, buff=0)
