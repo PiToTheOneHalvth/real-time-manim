@@ -2,7 +2,7 @@
 
 > scope: Rotate/Rotating; MoveAlongPath/Homotopy (+SmoothedVectorizedHomotopy/ComplexHomotopy/PhaseFlow); Broadcast; Wait/ChangeSpeed/Animation + rate_func overview; AnimationGroup/LaggedStart/LaggedStartMap/Succession; Animation base (common params, set_default, set_rate_func); Scene.play/wait/pause/wait_until; `.animate` + generate_target/MoveToTarget; updater animations + update utils + TracedPath/AnimatedBoundary; text/number animations.
 > src: `../zh_CN/03-动画/{移动与旋转,等待与变速,组合编排,通用,更新器动画,文字与数字}/`
-> NOTE: `import` all animation classes from `real_time_manim` (top level) or `real_time_manim.vulkan_bind` (legacy). Use RTM's `Wait` from `vulkan_bind`, not `manim`'s. `win.play(...)` is the driver (see README §5).
+> NOTE: `import` all animation classes from `real_time_manim` (top level) or `real_time_manim.vulkan_bind` (legacy). Use RTM's `Wait` from `vulkan_bind`, not `manim`'s. `win.play(...)` is the driver (see README §7).
 
 ---
 

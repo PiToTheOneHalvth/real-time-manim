@@ -26,6 +26,7 @@ ORDER = (
     "README.md",
     "setup.md",
     "debug.md",
+    "perf.md",
     "runtime.md",
     "scene-camera.md",
     "patterns.md",

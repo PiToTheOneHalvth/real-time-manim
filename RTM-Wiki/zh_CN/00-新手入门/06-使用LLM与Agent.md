@@ -84,7 +84,7 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口（默认 1920×1080@60；w、h、fps= 选别的）
+        win = MLWindow(960, 540)   #创建一个 RTM 窗口（默认 1920×1080@60；w、h、fps= 选别的）
         win.scene = self   #把场景绑定给窗口（必须）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
         win.play(Create(sq), run_time=1.0)   #画出方块，时长1秒

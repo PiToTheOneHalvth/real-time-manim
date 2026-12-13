@@ -42,7 +42,16 @@ Core mental model (from the agent README §5): **the data model is ManimCE** —
 
 RTM is a library, not a CLI. A video is a `Scene` subclass whose `construct()` drives an `MLWindow`, plus a recorder call.
 
-**On a new machine, start with [`RTM-Wiki/agent/setup.md`](RTM-Wiki/agent/setup.md)** (display, GPU, ffmpeg, fonts, a one-second probe). **When a frame looks wrong, [`RTM-Wiki/agent/debug.md`](RTM-Wiki/agent/debug.md)** picks the artifact (still, contact sheet, slider) and the trace that names the layer. **If the goal is a film a person will watch, follow [`RTM-Wiki/agent/runbook.md`](RTM-Wiki/agent/runbook.md) top to bottom before writing code.** It has the preflight/storyboard table, a complete tested scaffold, exact beat timings, HUD zones and sizes, the stills QA thresholds, recording/verification commands and a symptom→fix table. The scene below is the minimal runnable shape, not a film.
+Before writing code, pick the page for the task — they are not alternatives:
+
+- **New machine** → [`setup.md`](RTM-Wiki/agent/setup.md): display, GPU, `ffmpeg`, fonts, and a
+  one-second probe that proves all four.
+- **A film a person will watch** → [`runbook.md`](RTM-Wiki/agent/runbook.md), top to bottom:
+  preflight/storyboard, a tested scaffold, beat timings, HUD sizes, stills QA, recording and
+  delivery. [`filmcraft.md`](RTM-Wiki/agent/filmcraft.md) explains why its numbers are those
+  numbers. The scene below is the minimal runnable shape, not a film.
+- **A frame that looks wrong** → [`debug.md`](RTM-Wiki/agent/debug.md): the artifact per question
+  (still, contact sheet, slider) and the trace that names the layer.
 
 **Setup** (only if not installed): `pip install real-time-manim`; macOS additionally `brew install molten-vk`; any recording additionally needs `ffmpeg` on `PATH`. Math without LaTeX: `pip install "real-time-manim[typst]"`.
 
