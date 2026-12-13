@@ -22,6 +22,10 @@ from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
+#本页演示的是录制函数 / 窗口参数（fps、分辨率、输出路径、record_scene），
+#这些 API 只有 RTM 有，ManimCE 没有对应物，所以本页不生成 ManimCE 对照视频。
+CE_TWIN = False
+
 if __name__ == "__main__":
     os.chdir(OUT)   #下面所有 out_path 都写成相对文件名，统一落到 final/ 目录
 

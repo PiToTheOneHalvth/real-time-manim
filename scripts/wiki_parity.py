@@ -292,7 +292,11 @@ def fill_missing(rows, verbose=True):
             cls = classes.get(frag)
             if cls is None:
                 continue
-            out_name = "%s-%s-manimce" % (page, frag)
+            # SCENES fragments are usually short (`basic`) but a few already
+            # carry the page prefix (`01-Camera-background_1`); prefixing them
+            # again wrote `01-Camera-01-Camera-...`, a name no RTM clip matches.
+            full = frag if frag.startswith(page + "-") else page + "-" + frag
+            out_name = full + "-manimce"
             target = os.path.join(final, out_name + ".mp4")
             targets.append(target)
             if not os.path.exists(target):

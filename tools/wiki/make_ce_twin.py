@@ -19,6 +19,7 @@ import ast
 import io
 import os
 import re
+import shutil
 import sys
 
 #: Default wiki tree: the in-repo manual.  Override with ``--wiki``.
@@ -64,6 +65,29 @@ def rtm_header(src, path):
         if i >= end:
             break
     return names, offset
+
+
+def _frag(page, frag):
+    """Fully-prefixed clip name for a SCENES fragment.
+
+    Page scripts are inconsistent: most name their scenes with the short form
+    (``basic``), but a few already carry the page prefix
+    (``01-Camera-background_1``).  Prefixing unconditionally produced
+    ``01-Camera-01-Camera-background_1`` -- the doubled names that made
+    ``ManimCE output`` disagree with ``RTM output`` on every such chapter.
+    """
+    return frag if frag.startswith(page + "-") else page + "-" + frag
+
+
+def _tuples(text, names):
+    """``(out_name, [frag, ...])`` rows from every ``PAIRS``/``OUTPUTS`` table."""
+    rows = []
+    for table in names:
+        m = re.search(r"^%s\s*=\s*\[(.*?)^\]" % table, text, re.M | re.S)
+        if not m:
+            continue
+        rows.extend(re.findall(r'\(\s*"([^"]+)"\s*,\s*\[([^\]]*)\]', m.group(1)))
+    return rows
 
 
 def build(page, assets):
@@ -124,8 +148,7 @@ def build(page, assets):
     )
     scenes = re.findall(r'\(\s*"([^"]+)"\s*,\s*([A-Za-z_]\w*)\s*\)',
                         src[trailer_start:])
-    pairs = re.findall(r'\(\s*"([^"]+)"\s*,\s*\[([^\]]*)\]',
-                       src[src.find("PAIRS = "):])
+    pairs = _tuples(src, ("PAIRS", "OUTPUTS", "SAMPLES"))
     # Samples whose SCENES row is marked `# RTM-only` use an API ManimCE does
     # not have (e.g. TextDecimalNumber): they get no CE twin at all, so their
     # class stays in the file as dead code but is never rendered.
@@ -140,13 +163,13 @@ def build(page, assets):
         group_entries = [("all", "%s-manimce" % page, single.group(1))]
         concat_entries = [(page, "%s-manimce" % page, ["%s-manimce" % page])]
     else:
-        group_entries = [(frag, "%s-%s-manimce" % (page, frag), cls)
+        group_entries = [(frag, _frag(page, frag) + "-manimce", cls)
                          for frag, cls in scenes]
         concat_entries = []
         for name, frags_raw in pairs:
             fl = [x.strip().strip('"') for x in frags_raw.split(",") if x.strip()]
-            concat_entries.append((name, "%s-%s-manimce" % (page, name),
-                                   ["%s-%s-manimce" % (page, f) for f in fl]))
+            concat_entries.append((name, _frag(page, name) + "-manimce",
+                                   [_frag(page, f) + "-manimce" for f in fl]))
 
     out = [
         "# -*- coding: utf-8 -*-\n",
@@ -192,12 +215,58 @@ def build(page, assets):
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("page", help="page name without .py, e.g. 01-基本形状")
+    ap.add_argument("page", nargs="?", help="page name without .py, e.g. 01-基本形状")
     ap.add_argument("--wiki", default=WIKI, help="wiki tree to search (default: %(default)s)")
     ap.add_argument("--write", action="store_true", help="write the twin instead of printing it")
     ap.add_argument("--all", action="store_true",
                     help="build every page script found under --wiki")
     args = ap.parse_args()
+
+    if args.all:
+        built = skipped = 0
+        for root, _dirs, files in os.walk(args.wiki):
+            if os.path.basename(root) != "RTM code" or \
+                    os.path.basename(os.path.dirname(root)) != "assets":
+                continue
+            assets = os.path.dirname(root)
+            for name in sorted(files):
+                if not name.endswith(".py") or name.startswith("_"):
+                    continue
+                page = name[:-3]
+                if page == "demo_rtm":
+                    # Debug helper, not a page: wiki_render_all.py skips it and
+                    # RTM output has no clip for it, so a twin would be an orphan.
+                    continue
+                src = io.open(os.path.join(root, name), encoding="utf-8-sig").read()
+                if "CE_TWIN = False" in src:
+                    skipped += 1
+                    continue
+                try:
+                    text = build(page, assets)
+                except SystemExit as exc:
+                    print("[skip]", page, "-", exc)
+                    skipped += 1
+                    continue
+                ce_dir = os.path.join(assets, "ManimCE code")
+                os.makedirs(ce_dir, exist_ok=True)
+                dst = os.path.join(ce_dir, page + "-manimce.py")
+                io.open(dst, "w", encoding="utf-8", newline="\n").write(text)
+                # The class bodies open support files by path relative to HERE
+                # (beep.wav, sample_photo.png, sample_icon.svg).  The twin runs
+                # from ManimCE code/, so those files must sit next to it too.
+                for extra in sorted(os.listdir(root)):
+                    src_file = os.path.join(root, extra)
+                    if not os.path.isfile(src_file) or extra.endswith(".py"):
+                        continue
+                    if extra.endswith((".txt", ".log")):
+                        continue
+                    shutil.copyfile(src_file, os.path.join(ce_dir, extra))
+                built += 1
+        print("wrote", built, "twins, skipped", skipped, "RTM-only pages")
+        return
+
+    if not args.page:
+        raise SystemExit("give a page name or --all")
 
     assets = None
     for root, _dirs, _files in os.walk(args.wiki):

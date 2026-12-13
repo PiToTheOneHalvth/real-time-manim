@@ -23,7 +23,8 @@ Render one page, then the page video; audit the result; compare it with CE.
 
 ```bash
 python tools/wiki/wiki_render.py "<assets>/RTM code/<page>.py" [fragment]   # render + publish
-python tools/wiki/wiki_render_all.py                                        # whole manual
+python tools/wiki/wiki_render_all.py                                        # whole manual (RTM)
+python tools/wiki/wiki_render_ce_all.py                                     # every CE twin
 python tools/wiki/wiki_concat.py --check                                    # stale page videos
 python tools/wiki/wiki_audit.py --report out/audit.txt                      # spec + links + twins
 python tools/wiki/wiki_sweep.py --jobs 6                                    # diff every pair
@@ -33,6 +34,7 @@ python tools/wiki/wiki_sweep.py --jobs 6                                    # di
 | --- | --- |
 | `wiki_render.py` | Re-render a page's fragments and refresh `RTM output/` (uses the page's `SCENES`/`PAIRS`). |
 | `wiki_render_all.py` | The same for every page script in a tree. |
+| `wiki_render_ce_all.py` | Render every `*-manimce.py`, publish each clip and print the twin coverage table. |
 | `wiki_concat.py` | Rebuild page-level concat videos from their fragments; `--check` reports stale ones. |
 | `wiki_audit.py` | Whole-wiki spec audit: sources present, links resolve, every clip referenced and twinned. |
 | `wiki_sweep.py` | Older whole-wiki diff (pairs one naming convention); prefer `scripts/wiki_parity.py`. |

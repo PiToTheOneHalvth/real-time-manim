@@ -134,7 +134,10 @@ def render(names):
     here = os.path.dirname(os.path.abspath(script_path))
     page = _page_name(script_path)
     out_dir = os.path.join(here, "final", page)
-    media_dir = os.path.join(here, "final", "_media")
+    # Per-page subtree: `wiki_render_ce_all.py` renders several pages of the
+    # same chapter in parallel, and sharing `final/_media` made manim's
+    # partial-movie files collide (PyAV raised FileNotFoundError mid-mux).
+    media_dir = os.path.join(here, "final", "_media", page)
     os.makedirs(out_dir, exist_ok=True)
 
     config.pixel_width, config.pixel_height = WIDTH, HEIGHT
@@ -165,6 +168,7 @@ def render(names):
                 raise RuntimeError(f"manim produced no file for {class_name}")
             dst = os.path.join(out_dir, out_name + ".mp4")
             shutil.copyfile(produced, dst)
+            _publish_final(script_path, module, out_name, dst)
             written.append(dst)
             print(f"[ce] {page}: {out_name}.mp4  <- "
                   f"{os.path.basename(produced)}", flush=True)
@@ -174,11 +178,37 @@ def render(names):
             # wiki's `02b-箭头尖端` has two samples and only one of them trips
             # manim's family-zip check, yet both were lost.  Record it and go on;
             # `concat` skips any group whose fragment is missing.
+            import traceback
+            traceback.print_exc()
             failed.append((out_name, f"{type(exc).__name__}: {exc}"))
             print(f"[ce] {page}: {out_name} SKIPPED -- {type(exc).__name__}: "
                   f"{exc}", flush=True)
     shutil.rmtree(media_dir, ignore_errors=True)
     return written, failed
+
+
+def _publish_final(script_path, module, out_name, dst):
+    """Copy a finished clip into ``assets/ManimCE output``.
+
+    ``render`` used to stop at ``ManimCE code/final/<page>/`` and only
+    ``concat`` published, so every page whose samples are single-scene groups
+    (no ``CONCATS`` row) rendered fine yet left ``ManimCE output`` empty --
+    the cache that is supposed to mirror ``RTM output`` one file per clip.
+    Fragments that feed a ``CONCATS`` row stay unpublished: their joined twin
+    is the one the page compares against.
+    """
+    parts = set()
+    for entry in getattr(module, "CONCATS", []) or []:
+        if len(entry) >= 3:
+            parts.update(entry[2])
+    if out_name in parts:
+        return None
+    assets = os.path.dirname(os.path.dirname(os.path.abspath(script_path)))
+    out_dir = os.path.join(assets, "ManimCE output")
+    os.makedirs(out_dir, exist_ok=True)
+    final = os.path.join(out_dir, out_name + ".mp4")
+    shutil.copyfile(dst, final)
+    return final
 
 
 def _find_mp4(media_dir, class_name):
@@ -211,7 +241,8 @@ def concat(parts, dst):
         resolved.append(found)
 
     os.makedirs(here, exist_ok=True)
-    listing = os.path.join(code_dir, "concat.txt")
+    # Also per-process: two pages in one assets dir may concat at the same time.
+    listing = os.path.join(code_dir, "concat-%d.txt" % os.getpid())
     with open(listing, "w", encoding="utf-8") as fh:
         for path in resolved:
             fh.write("file '%s'\n" % path.replace("\\", "/"))
