@@ -1193,7 +1193,7 @@ class VMobjectMixin:
             stroke_w = max(0.0, float(int(math.ceil(sw - 1e-6)) - 1))
             stroke_width_alpha = min(1.0, sw / (stroke_w + 1.0))
         else:
-            write_exact = (sw > 0.0 and not is_text
+            write_exact = (sw > 0.0
                            and getattr(mob, '_write_active', False))
             if write_exact:
                 # A Write interpolates its outline width 2 -> 0.  The int
@@ -1261,7 +1261,15 @@ class VMobjectMixin:
         # `stroke_width_alpha` instead.
         do_stroke = vis_stroke > 0.01 and sw > 0
 
-        if is_text and vis_fill > 0.01:
+        # A Text nested inside a container (Table/Matrix/VGroup) is Written by
+        # CE's DrawBorderThenFill, which tags its glyph leaves `_write_active`
+        # and interpolates the real stroke width 2 -> 0 while the fill ramps
+        # in.  Suppressing that stroke as soon as fill appeared left the glyph
+        # as a flat grey fill during the whole second half (the old "grey
+        # fill, no outline" look reported for 14-表格/13-矩阵).  Keep it while
+        # the Write tag is present; ordinary text animations still skip the
+        # stroke once fill is visible.
+        if is_text and vis_fill > 0.01 and not getattr(mob, '_write_active', False):
             do_stroke = False
 
         if not do_stroke and getattr(mob, '_transforming', False) and sw > 0 and not is_text:

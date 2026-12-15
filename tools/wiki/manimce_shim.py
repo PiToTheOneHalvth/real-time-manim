@@ -236,6 +236,43 @@ def _apply_ce_compat():
         tinterp._rtm_compat = True
         Transform.interpolate_submobject = tinterp
 
+    # A fixed-in-frame / fixed-orientation label is registered per *sub*mobject,
+    # so `cap.become(Text(...))` -- which rebuilds the glyph family -- silently
+    # drops the registration and the caption starts tilting with the camera.
+    # Keep the roots and re-register their current family each frame.
+    from manim.camera.three_d_camera import ThreeDCamera
+    if not getattr(ThreeDCamera.transform_points_pre_display, "_rtm_compat", False):
+        _orig_tp = ThreeDCamera.transform_points_pre_display
+        _orig_fif = ThreeDCamera.add_fixed_in_frame_mobjects
+        _orig_fo = ThreeDCamera.add_fixed_orientation_mobjects
+
+        def _fif(self, *mobjects, **kwargs):
+            self.__dict__.setdefault("_rtm_fixed_roots", []).extend(
+                (m, True) for m in mobjects)
+            return _orig_fif(self, *mobjects, **kwargs)
+
+        def _fo(self, *mobjects, **kwargs):
+            self.__dict__.setdefault("_rtm_fixed_roots", []).extend(
+                (m, False) for m in mobjects)
+            return _orig_fo(self, *mobjects, **kwargs)
+
+        def _tp(self, mobject, points):
+            roots = getattr(self, "_rtm_fixed_roots", None)
+            if roots:
+                for root, in_frame in roots:
+                    center = None if in_frame else root.get_center
+                    for subm in root.get_family():
+                        if in_frame:
+                            self.fixed_in_frame_mobjects.add(subm)
+                        else:
+                            self.fixed_orientation_mobjects.setdefault(subm, center)
+            return _orig_tp(self, mobject, points)
+
+        _fif._rtm_compat = _tp._rtm_compat = True
+        ThreeDCamera.add_fixed_in_frame_mobjects = _fif
+        ThreeDCamera.add_fixed_orientation_mobjects = _fo
+        ThreeDCamera.transform_points_pre_display = _tp
+
     # RTM exposes the surrounding frame as `Circumscribe._frame`; one sample
     # adds it to the scene separately.  Rebuild the same shape after init.
     from manim.animation.indication import Circumscribe

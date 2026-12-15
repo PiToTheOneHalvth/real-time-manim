@@ -327,6 +327,28 @@ def encoder_pipeline(encoder=None, crf=None, preset=None, bitrate=None,
     return before_input, filter_tail, codec_args, software_frames
 
 
+def _fit_capture_filter(cap_w, cap_h, out_w, out_h):
+    """ffmpeg filter that turns a clamped drawable into the requested output.
+
+    A window manager may hand back a drawable of its own choosing (this repo
+    measured 1419x1713 for a requested 1920x1080 window on a 2880x1800 HiDPI
+    panel).  A plain ``scale=out_w:out_h`` then shears the geometry: the scene
+    is drawn uniformly scaled by ``win_w / frame_width``, so a 1.8-unit square
+    became 254x118 in the mp4 -- the "compressed" live recordings.
+
+    The scene is drawn centred in the frame's 16:9 band, so crop that band out
+    of the taller drawable and scale *that* up: the picture stays square.
+    Returns ``None`` when the drawable already matches.
+    """
+    if (cap_w, cap_h) == (out_w, out_h):
+        return None
+    ar = out_w / float(out_h)
+    band = min(cap_h, int(round(cap_w / ar)))
+    y = max(0, (cap_h - band) // 2)
+    return ("crop=%d:%d:0:%d,scale=%d:%d:flags=lanczos,setsar=1"
+            % (cap_w, band, y, out_w, out_h))
+
+
 def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
                           video_filter=None, encoder=None, crf=None,
                           preset=None, bitrate=None, vaapi_device=None):
@@ -511,9 +533,8 @@ class RecordingMixin:
         # the encoder never got a frame, and the mp4 came out 0 bytes (#164).
         out_w, out_h = w, h
         cap_w, cap_h = self._capture_extent()
-        video_filter = None
-        if (cap_w, cap_h) != (out_w, out_h):
-            video_filter = "scale=%d:%d:flags=lanczos,setsar=1" % (out_w, out_h)
+        video_filter = _fit_capture_filter(cap_w, cap_h, out_w, out_h)
+        if video_filter is not None:
             w, h = cap_w, cap_h
 
         # Hide window for faster rendering (no compositing)
@@ -1410,10 +1431,7 @@ class RecordingMixin:
         # drawable this capture came from.
         target_w = getattr(self, "output_w", self.win_w)
         target_h = getattr(self, "output_h", self.win_h)
-        video_filter = None
-        if (w, h) != (target_w, target_h):
-            video_filter = (f"scale={target_w}:{target_h}:flags=lanczos,"
-                            f"setsar=1")
+        video_filter = _fit_capture_filter(w, h, target_w, target_h)
         cmd = fast_pipe_ffmpeg_args(w, h, self._record_fps, "bgra",
                                     self._record_path,
                                     video_filter=video_filter,

@@ -31,6 +31,12 @@ def _write_progress(anim, mob, alpha):
     """`Create` / `Uncreate` / `Write` / `DrawBorderThenFill` / `ShowIncreasingSubsets`."""
     bounds = getattr(anim, "_get_bounds", None)
     cut_points = False
+    # Multi-family DrawBorderThenFill (Write over a Table/VGroup/Text): the
+    # container keeps the raw-alpha stagger driver (cut_points stays False),
+    # but its point-bearing family members (table Lines, glyph leaves) have
+    # already been cut/interpolated by manim, so they must not be cut again
+    # by the container's split `_vulkan_progress`.
+    cut_members = False
     if callable(bounds):
         cut_points = True
         sub = _eased_sub_bound(anim, alpha)
@@ -41,12 +47,24 @@ def _write_progress(anim, mob, alpha):
     else:
         sub_alpha = _eased_sub_bound(anim, alpha)
         if sub_alpha is None:
-            # MULTI-family (Write over a VGroup/Text): `_vulkan_progress` here is
-            # not a drawn fraction but the STAGGER driver `vulkan_bind` spreads
+            # MULTI-family (Write over a VGroup/Table/VGroup of Texts):
+            # `_vulkan_progress` here is the STAGGER driver `vulkan_bind` spreads
             # as `clamp(p*N - i)` across children; manim's per-sub eased values
-            # cannot be expressed through it (see `_eased_sub_bound`).  Leave it
-            # alone so the 逐字家族 keeps its timing.
+            # cannot be expressed through it (see `_eased_sub_bound`).  The
+            # DrawBorderThenFill family (Write/Unwrite/DrawBorderThenFill) has
+            # no `_get_bounds`, but it STILL cuts every family member's points
+            # itself in phase 1 and interpolates the full outline in phase 2
+            # (`integer_interpolate(0, 2, sub_alpha)` -> `pointwise_become_partial`
+            # / `interpolate`).  A Table's Lines and a VGroup's glyphs therefore
+            # arrive already cut; leaving `_vulkan_points_partial` off made the
+            # container stagger overwrite each Line's `_vulkan_progress` and the
+            # senders cut the cut path a second time (missing table borders and
+            # stale line shadows in 14-表格/13-矩阵).  Tag the family partial and
+            # draw the geometry manim produced; the channel stays for the
+            # container's own stagger.
             lower, upper = 0.0, alpha
+            if hasattr(anim, "outline"):
+                cut_members = True
         else:
             # `DrawBorderThenFill`/`Write`/`Unwrite` expose no `_get_bounds`, but
             # the DrawBorderThenFill family STILL cuts the points itself: phase 1
@@ -90,7 +108,7 @@ def _write_progress(anim, mob, alpha):
     #   while RTM draws 40 % of it.
     # * `Create(VGroup)` -- each child cut by manim at its own stagger value
     #   and then cut again by `vulkan_bind`'s `clamp(p*N - i)` distribution.
-    if cut_points:
+    if cut_points or cut_members:
         members = _family_members(anim)
     else:
         members = []
@@ -107,6 +125,11 @@ def _write_progress(anim, mob, alpha):
         letter_alphas = _letter_alphas(anim, alpha)
         if letter_alphas is not None:
             mob._letter_alphas = letter_alphas
+            # manim's own ShowPartial/DrawBorderThenFill has ALREADY cut the
+            # glyph points to the outline prefix in phase 1 (and restored the
+            # full path in phase 2), so `_send_text_write` must not draw the
+            # path a second time through its own `progress` cut.
+            mob._letter_alphas_precut = True
 
 
 def _letter_alphas(anim, alpha):

@@ -30,6 +30,27 @@ if REPO not in sys.path:
 RTM_OUT = "RTM output"
 
 
+def faststart(path):
+    """Move the mp4 index to the front (`moov` before `mdat`).
+
+    The recorders pipe frames straight into ffmpeg, which writes the index
+    last.  A browser that cannot range-request the tail of the file shows the
+    clip as 0:00 and cannot seek until it is fully buffered -- that is the
+    "some RTM clips are 0s" report.  A stream copy fixes the layout without
+    touching one pixel.
+    """
+    tmp = path + ".faststart.mp4"
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path,
+                        "-c", "copy", "-movflags", "+faststart", tmp],
+                       check=True)
+        os.replace(tmp, path)
+    except Exception:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
+
 def _load(path):
     spec = importlib.util.spec_from_file_location(
         "_wiki_page_" + str(abs(hash(path))), path)
@@ -156,6 +177,7 @@ def render(page_py, fragments, keep_going=False, verbose=False,
             subprocess.run(
                 ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat",
                  "-safe", "0", "-i", lst, "-c", "copy", dst], check=True)
+        faststart(dst)
         refreshed.append(dst)
         claimed.add(os.path.basename(dst))
         print(f"  -> {dst}  ({os.path.getsize(dst)} bytes)")
@@ -208,6 +230,7 @@ def render(page_py, fragments, keep_going=False, verbose=False,
                 dst = os.path.join(rtm_out, name)
                 if os.path.getmtime(src) >= os.path.getmtime(dst):
                     shutil.copy2(src, dst)
+                    faststart(dst)
                     refreshed.append(dst)
                     print(f"  -> {dst}  ({os.path.getsize(dst)} bytes, scene clip)")
 
@@ -223,6 +246,7 @@ def render(page_py, fragments, keep_going=False, verbose=False,
             if os.path.getmtime(stray) >= os.path.getmtime(dst):
                 os.makedirs(rtm_out, exist_ok=True)
                 shutil.move(stray, dst)
+                faststart(dst)
                 refreshed.append(dst)
                 print(f"  -> {dst}  ({os.path.getsize(dst)} bytes, single-clip page)")
 

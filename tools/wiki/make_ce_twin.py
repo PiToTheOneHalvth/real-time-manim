@@ -31,7 +31,10 @@ PAGE_DIR = None
 
 #: Importers whose names move into the twin's ``from manim import (...)``.
 _SOURCE_MODULES = {"real_time_manim", "real_time_manim.vulkan_bind",
-                   "real_time_manim.record"}
+                   "real_time_manim.record",
+                   # `TextDecimalNumber` lives in a submodule; the shim puts the
+                   # name on `manim`, so it belongs in the CE import list too.
+                   "real_time_manim.animations.text"}
 #: Names the shim provides, or that the CE file must not import from manim.
 _DROP_NAMES = {"MLWindow", "fast_record_scene", "record_scene"}
 
@@ -155,9 +158,12 @@ def build(page, assets):
     rtm_only = set(re.findall(
         r'\(\s*"([^"]+)"\s*,\s*[A-Za-z_]\w*\s*\)[^\n]*#\s*RTM-only',
         src[trailer_start:]))
-    scenes = [(f, c) for f, c in scenes if f not in rtm_only]
-    pairs = [(n, f) for n, f in pairs
-             if not rtm_only & {x.strip().strip('"') for x in f.split(",")}]
+    # The shim now maps the RTM-only names onto the closest ManimCE primitive
+    # (TypstMath -> Typst, TextDecimalNumber -> DecimalNumber, ShowPartial ->
+    # Create, ...), so those samples DO get a comparison twin.  Dropping them
+    # left `GROUPS = {}` and the published CE clip silently kept an old file.
+    if rtm_only:
+        print("  comparison-only samples kept:", ", ".join(sorted(rtm_only)))
 
     if single is not None:
         group_entries = [("all", "%s-manimce" % page, single.group(1))]
