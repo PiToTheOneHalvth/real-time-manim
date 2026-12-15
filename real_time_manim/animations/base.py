@@ -286,3 +286,20 @@ class Animation:
         if self.mobject is not None:
             return [self.mobject]
         return []
+
+    def get_auxiliary_mobjects(self):
+        """Mobjects this animation repaints but does not own.
+
+        ``mobject`` is the object being animated; a few animations additionally
+        move a *separate* scene root -- ``TypeWithCursor`` parks its caret next
+        to the text.  The offline static-layer bake asks this method which roots
+        a play can repaint; a root missing from the answer is baked once and
+        never drawn again (the caret then freezes at its ``begin()`` state,
+        which is transparent).  Override and return a tuple of Mobjects.
+
+        FIXED + VERIFIED 2026-12-13 (wiki 03-动画/文字与数字/01b-带光标打字):
+        do not remove this hook or narrow it back to ``mobject`` -- the caret
+        no longer moves while typing.  Pinned by
+        ``tests/test_static_layer.py::test_cursor_*``.
+        """
+        return ()

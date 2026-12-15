@@ -42,6 +42,15 @@ class TypeWithCursor(ShowIncreasingSubsets):
                 pass
         Animation.__init__(self, text, run_time=run_time, **kwargs)
 
+    def get_auxiliary_mobjects(self):
+        """The caret is an independent root, so the static bake must skip it.
+
+        FIXED + VERIFIED 2026-12-13 (wiki 03-动画/文字与数字/01b-带光标打字):
+        before this hook the static layer baked the caret at ``begin()``
+        opacity 0 and the wiki clip showed no caret moving while typing.
+        """
+        return (self.cursor,)
+
     def begin(self, t):
         self.y_cursor = self.cursor.get_center()[1]
         self.initial_cursor_y = self.y_cursor

@@ -144,7 +144,21 @@ def _animation_family_ids(anims):
     for TransformMatching*).  Those copies were ``Scene.add``\\ ed before the
     play, so they *are* roots -- treating them as static would bake their
     invisible start state and freeze them.
+
+    Animations can also repaint a root they do not own, declared through
+    ``Animation.get_auxiliary_mobjects()`` (``TypeWithCursor``'s caret is the
+    canonical case); the attribute sweep below catches third-party animations
+    that predate that hook.
+
+    FIXED + VERIFIED 2026-12-13 (wiki 03-动画/文字与数字/01b-带光标打字):
+    the caret must stay out of the static bake.  Do NOT narrow this back to
+    ``mobject`` + the two ghost names: the baked caret is captured at the
+    opacity ``begin()`` gave it (0) and never repainted, so the clip shows no
+    caret moving while typing.  Regression-locked by
+    ``tests/test_static_layer.py::test_cursor_*``.
     """
+    from manim import Mobject
+
     moving = set()
 
     def collect(anim):
@@ -155,6 +169,35 @@ def _animation_family_ids(anims):
             extra = getattr(anim, name, None)
             if extra is not None:
                 moving.update(_family_ids(extra))
+        get_aux = getattr(anim, "get_auxiliary_mobjects", None)
+        if callable(get_aux):
+            try:
+                extras = get_aux() or ()
+            except Exception:                       # an override must not break play
+                extras = ()
+            for extra in extras:
+                if isinstance(extra, Mobject):
+                    moving.update(_family_ids(extra))
+        # Belt and braces for animations written before the hook (or by a
+        # third party): anything the animation object references is touched by
+        # it.  Over-marking a copy that is not a root costs nothing; missing a
+        # root freezes it.  Containers are walked a few levels because sample
+        # code and third-party animations often keep mobjects in a dict/list.
+        def walk(value, depth=0):
+            if isinstance(value, Mobject):
+                moving.update(_family_ids(value))
+                return
+            if depth >= 3:
+                return
+            if isinstance(value, dict):
+                for item in value.values():
+                    walk(item, depth + 1)
+            elif isinstance(value, (list, tuple, set, frozenset)):
+                for item in value:
+                    walk(item, depth + 1)
+
+        for value in getattr(anim, "__dict__", {}).values():
+            walk(value)
         for sub in (getattr(anim, "_anims", None)
                     or getattr(anim, "animations", None) or ()):
             collect(sub)
