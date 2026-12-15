@@ -3,7 +3,7 @@
 演示参数（文档「参数」表逐条）：
     Indicate(mobject, scale_factor=1.6, color=RED, rate_func=there_and_back, **kwargs)  ✓
     Flash(point, line_length=0.3, num_lines=30, flash_radius=0.18, line_stroke_width=5,
-          color=RED, time_width=1.5, run_time=1.2, **kwargs(rate_func=rush_from))       ✓
+          color=RED, time_width=1.5, run_time=2.0, **kwargs(rate_func=rush_from))       ✓
     Blink(mobject, time_on=0.35, time_off=0.25, blinks=3, hide_at_end=True, **kwargs)   ✓
 不演示：`point` 传坐标点（传 mobject 时只取中心，两者画面等价）；
         `**kwargs` 里 Transform/Animation 的其余通用参数（无独立可视效果）。
@@ -50,14 +50,14 @@ class Page_01_强调与闪烁(Scene):
 
         title = Text("Indicate / Flash / Blink",
                      font_size=38, color=GREEN).to_edge(UP)   #标题只用 ASCII：两引擎字体回退才稳
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— 步骤 1：Indicate(mobject, scale_factor, color, rate_func, **kwargs) ——
         s1a = Text("Indicate(sq, scale_factor=1.6,", font_size=32, color=GREY_B)
         s1b = Text("          color=RED, rate_func=there_and_back)", font_size=32, color=GREY_B)
         sig1 = VGroup(s1a, s1b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.5).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             Indicate(
                 sq,                                      # 参数 mobject ✓
@@ -65,9 +65,9 @@ class Page_01_强调与闪烁(Scene):
                 color=RED,                               # 参数 color=RED ✓（默认 PURE_YELLOW）
                 rate_func=there_and_back,                # 参数 rate_func ✓（显式：去一趟再回来）
             ),
-            run_time=1.4,                                # 参数 **kwargs(run_time)：play 级覆盖 ✓
+            run_time=2.3,                                # 参数 **kwargs(run_time)：play 级覆盖 ✓
         )
-        win.play(FadeOut(sig1), FadeOut(sq), run_time=0.45)
+        win.play(FadeOut(sig1), FadeOut(sq), run_time=1.0)
 
         # —— 步骤 2：Flash(point, line_length, num_lines, flash_radius,
         #                   line_stroke_width, color, time_width, run_time, **kwargs) ——
@@ -76,7 +76,7 @@ class Page_01_强调与闪烁(Scene):
         s2c = Text("        color=RED, time_width=1.5, rate_func=rush_from)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         dot = Dot(radius=0.12, color=DARK_GRAY).next_to(sig2, DOWN, buff=1.0)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         win.play(
             Flash(
                 dot,                                     # 参数 point（传 mobject → 取中心）✓
@@ -86,19 +86,19 @@ class Page_01_强调与闪烁(Scene):
                 line_stroke_width=5,                     # 参数 line_stroke_width=5 ✓（默认 3）
                 color=RED,                               # 参数 color=RED ✓（默认 PURE_YELLOW）
                 time_width=1.5,                          # 参数 time_width=1.5 ✓（默认 1）
-                run_time=1.2,                            # 参数 run_time=1.2 ✓（默认 1.0）
+                run_time=2.0,                            # 参数 run_time=2.0 ✓（默认 1.0）
                 rate_func=rush_from,                     # 参数 **kwargs → 透传给每条线的 ShowPassingFlash ✓
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(FadeOut(sig2), FadeOut(dot), run_time=0.45)
+        win.play(FadeOut(sig2), FadeOut(dot), run_time=1.0)
 
         # —— 步骤 3：Blink(mobject, time_on, time_off, blinks, hide_at_end, **kwargs) ——
         s3a = Text("Blink(txt, time_on=0.35, time_off=0.25,", font_size=32, color=GREY_B)
         s3b = Text("        blinks=3, hide_at_end=True)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         txt = Text("Blinking", font_size=48, color=GREEN).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
         self.add(txt)                                  #Blink 不负责引入对象：先放进场景才闪得起来
         win.play(
             Blink(
@@ -109,9 +109,9 @@ class Page_01_强调与闪烁(Scene):
                 hide_at_end=True,                        # 参数 hide_at_end=True ✓（默认 False：结束时保持隐藏）
             ),
         )
-        win.play(FadeOut(sig3), run_time=0.45)
+        win.play(FadeOut(sig3), run_time=1.0)
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
 
 

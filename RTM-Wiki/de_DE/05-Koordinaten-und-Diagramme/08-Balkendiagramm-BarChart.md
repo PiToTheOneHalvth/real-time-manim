@@ -63,7 +63,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erzeugen
         win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   #den Titel ausschreiben
 
         chart = BarChart(values=[-4, 6, -2, 3],   #Parameter "values": darf negativ sein; negative Balken zeigen automatisch nach unten
                          bar_names=["one", "two", "three", "four"],   #Parameter "bar_names": x-Achsen-Beschriftungen
@@ -71,9 +71,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #Bildschirmlänge beider Achsen
                          x_axis_config={"font_size": 24})   #an Axes weitergegeben: Schriftgröße der x-Achsen-Ticks
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": Wertbeschriftungen am oberen Balkenrand (gibt nur zurück; selbst hinzufügen)
-        win.play(FadeIn(chart), run_time=0.8)   #das gesamte Koordinatensystem und die Balken blenden ein
-        win.play(FadeIn(labels), run_time=0.4)   #die Wertbeschriftungen blenden ein
-        win.play(Wait(0.8))   #0,8 s warten
+        win.play(FadeIn(chart), run_time=1.5)   #das gesamte Koordinatensystem und die Balken blenden ein
+        win.play(FadeIn(labels), run_time=0.9)   #die Wertbeschriftungen blenden ein
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -105,7 +105,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erzeugen
         win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   #den Titel ausschreiben
 
         chart = BarChart(values=[3, 4, 2],   #anfängliche Balkenhöhen
                          bar_names=["A", "B", "C"],
@@ -114,12 +114,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #die Bildunterschrift unter dem Titel platzieren
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #das Koordinatensystem und die Bildunterschrift erscheinen gemeinsam
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #das Koordinatensystem und die Bildunterschrift erscheinen gemeinsam
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #"change_bar_values": Balkenhöhen an Ort und Stelle ändern
-                 run_time=1.0)   #sanfter Übergang über .animate
+                 run_time=1.7)   #sanfter Übergang über .animate
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #erneut ändern
-        win.play(Wait(0.6))   #0,6 s warten
+                 run_time=1.7)   #erneut ändern
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #das RTM-Fenster schließen
 ```
 

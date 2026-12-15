@@ -59,8 +59,8 @@ class CtorDemo(Scene):
         row = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   #crea los cuadrados en el orden de índices mezclado
         row.arrange(RIGHT, buff=0.3).to_edge(DOWN)   #los ordena de izquierda a derecha en una fila; orden de colores = orden de la mezcla
         self.add(info, row)   #añade las etiquetas y esta fila de cuadrados a la escena
-        win.play(FadeIn(row), run_time=0.5)   #hace aparecer toda la fila con un fundido
-        win.play(Wait(0.5))   #espera 0.5s
+        win.play(FadeIn(row), run_time=1.0)   #hace aparecer toda la fila con un fundido
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #cierra la ventana RTM
 ```
 
@@ -108,8 +108,8 @@ class LifeDemo(Scene):
         win.scene = self   #vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #título en pantalla
         self.add(title)   #añade el título a la escena
-        win.play(Create(self.square), run_time=0.8)   #dibuja el cuadrado preparado en setup()
-        win.play(Wait(0.5))   #espera 0.5s
+        win.play(Create(self.square), run_time=1.5)   #dibuja el cuadrado preparado en setup()
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #cierra la ventana RTM
 ```
 
@@ -171,8 +171,8 @@ class TimeDemo(Scene):
 
         label.add_updater(show_time)   #updater a nivel de mobject: RTM lo impulsa en cada fotograma
         self.add(sq, label)   #añade el cuadrado y la etiqueta a la escena
-        win.play(sq.animate.shift(RIGHT * 4), run_time=0.8, rate_func=linear)   #el cuadrado se mueve a la derecha a velocidad constante
-        win.play(Wait(0.4))   #espera 0.4s
+        win.play(sq.animate.shift(RIGHT * 4), run_time=1.5, rate_func=linear)   #el cuadrado se mueve a la derecha a velocidad constante
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #cierra la ventana RTM
 ```
 

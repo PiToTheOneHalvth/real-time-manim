@@ -50,17 +50,17 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         tracker = ValueTracker(0.0)   # प्रारंभिक मान 0
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # readout लेबल
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   # readout label
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   # हर फ़्रेम में मान पढ़ें और उसे प्रदर्शित करें
         self.add(lbl, tracker)   # चलाए जाने के लिए tracker को दृश्य में जोड़ना आवश्यक है
-        win.play(tracker.animate.set_value(5.0), run_time=0.8)   # एनिमेटेड मान परिवर्तन: 0 → 5
-        win.play(tracker.animate.increment_value(-2.0), run_time=0.6)   # एनिमेटेड वृद्धि: -2
+        win.play(tracker.animate.set_value(5.0), run_time=1.5)   # एनिमेटेड मान परिवर्तन: 0 → 5
+        win.play(tracker.animate.increment_value(-2.0), run_time=1.2)   # एनिमेटेड वृद्धि: -2
         tracker += 2.0   # मान को उसी स्थान पर तुरंत बदलें (+= का in-place संस्करण)
         print("after += :", tracker.get_value())   #5.0
         print("(tracker * 3).get_value() =", (tracker * 3).get_value())   #* → एक नई ऑब्जेक्ट, मूल अपरिवर्तित रहती है
         print("- / / / // / % / ** =", (tracker - 1).get_value(), (tracker / 2).get_value(), (tracker // 2).get_value(), (tracker % 2).get_value(), (tracker ** 2).get_value())   #प्रत्येक अंकगणितीय ऑपरेटर → एक नया ValueTracker
         print("bool(tracker) =", bool(tracker))   #bool, bool(get_value()) के समतुल्य है
-        win.play(Wait(0.5))   # 0.5s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -101,13 +101,13 @@ class InterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         tracker = ValueTracker(0.0)   # संख्या tracker
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # readout लेबल
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   # readout label
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   # हर फ़्रेम में मान पढ़ें और उसे प्रदर्शित करें
         self.add(lbl, tracker)   # दृश्य में जोड़ें
-        win.play(tracker.animate.set_value(4.0), run_time=0.6)   # पहले 4.0 तक एनिमेट करें
+        win.play(tracker.animate.set_value(4.0), run_time=1.2)   # पहले 4.0 तक एनिमेट करें
         tracker.interpolate(ValueTracker(0.0), ValueTracker(2.0), 0.5, path_func=straight_path())   # सीधे 0.5 पर 0 और 2 का इंटरपोलेशन लें (तुरंत)
         print("after interpolate =", tracker.get_value())   #1.0
-        win.play(Wait(0.5))   # 0.5s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -153,13 +153,17 @@ class ComplexDemo(Scene):
         ct = ComplexValueTracker(-2 + 1j)   # complex tracker: मान आंतरिक रूप से [real, imaginary, 0] के रूप में संग्रहीत होता है
         cdot = Dot(color=BLUE, radius=0.12)   # नीला बिंदु
         cdot.add_updater(lambda x: x.move_to(ct.points))   # बिंदु सीधे आंतरिक निर्देशांक का अनुसरण करता है
-        self.add(cdot, ct)   # दृश्य में जोड़ें
-        win.play(ct.animate.set_value(3 + 2j), run_time=1.0)   # एनिमेटेड मान परिवर्तन: बिंदु (-2, 1) से (3, 2) तक जाता है
+        lab = Text("z = -2.0 +1.0i", font_size=44, color=YELLOW).move_to(UP * 2.6)   #complex readout
+        lab.add_updater(lambda m: m.become(
+            Text("z = %.1f %+.1fi" % (ct.get_value().real, ct.get_value().imag),
+                 font_size=44, color=YELLOW).move_to(UP * 2.6)))   #write real/imaginary part every frame
+        self.add(cdot, ct, lab)   #add to the scene
+        win.play(ct.animate.set_value(3 + 2j), run_time=1.7)   #animate the value: dot walks (-2, 1) -> (3, 2)
         cdot.clear_updaters()   # अनुसरण रोकें
         print("ct.get_value() =", ct.get_value())   #3+2j
         #प्रदर्शित नहीं किया जा सकता: ct * 1j / ct + 1 जैसा अंकगणित
         #    TypeError: float() argument must be a string or a real number, not 'complex'
-        win.play(Wait(0.4))   # 0.4s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

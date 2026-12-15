@@ -57,6 +57,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
+    FadeToColor, ShrinkToCenter,
 )
 # ShrinkToCenter / FadeToColor는 RTM의 내보내기 목록에 없습니다. 번들된 ManimCE와 함께 real_time_manim에서 임포트하세요. 테스트되어 작동합니다.
 from real_time_manim import FadeToColor, ShrinkToCenter
@@ -76,32 +77,39 @@ class Page_03b_Shrink_and_Recolor(Scene):
         win.scene = self                          # 매개변수 win.scene
 
         title = Text("ShrinkToCenter / FadeToColor", font_size=40, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. ShrinkToCenter: 0으로 축소하여 중심으로 붕괴시킵니다 ---
-        lab1 = Text("ShrinkToCenter(word, run_time=1.4, rate_func=smooth)",
+        lab1 = Text("ShrinkToCenter(word, run_time=2.3, rate_func=smooth)",
                     font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)
         word = Text("Bye", font_size=48, color=YELLOW).move_to(LEFT * 2.0 + DOWN * 1.4)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Write(word), run_time=0.8)
-        win.play(ShrinkToCenter(word, run_time=1.4, rate_func=smooth), run_time=1.4)   # 매개변수 ShrinkToCenter ✓
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Write(word), run_time=1.5)
+        win.play(ShrinkToCenter(word, run_time=2.3, rate_func=smooth), run_time=2.3)   # 매개변수 ShrinkToCenter ✓
         self.remove(word)      # 참고: ShrinkToCenter는 제거자가 아닙니다. 끝나면 객체는 여전히 씬에 있습니다(그냥 보이지 않을 뿐).
-        win.play(FadeOut(lab1), run_time=0.45)
+        win.play(FadeOut(lab1), run_time=1.0)
 
         # --- 2. FadeToColor: 색상을 지정된 색상으로 페이드합니다(두 가지 다른 대상 색상 표시) ---
         lab2 = VGroup(
-            Text("FadeToColor(msg, RED, run_time=1.2)", font_size=30, color=GREY_B),
-            Text("FadeToColor(msg, YELLOW, run_time=1.2)", font_size=30, color=GREY_B),
+            Text("FadeToColor(msg, RED, run_time=2.0)", font_size=30, color=GREY_B),
+            Text("FadeToColor(msg, YELLOW, run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         msg = Text("Hello World!", font_size=44, color=WHITE).move_to(DOWN * 1.6)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Write(msg), run_time=0.8)
-        win.play(FadeToColor(msg, RED, run_time=1.2, rate_func=smooth), run_time=1.2)      # 매개변수 color=RED ✓
-        win.play(FadeToColor(msg, YELLOW, run_time=1.2, rate_func=smooth), run_time=1.2)   # 매개변수 color=YELLOW ✓
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Write(msg), run_time=1.5)
+        win.play(FadeToColor(msg, RED, run_time=2.0, rate_func=smooth), run_time=2.0)      # 매개변수 color=RED ✓
+        win.play(FadeToColor(msg, YELLOW, run_time=2.0, rate_func=smooth), run_time=2.0)   # 매개변수 color=YELLOW ✓
 
-        win.play(Wait(0.4))
-        win.play(FadeOut(VGroup(title, lab2, msg)), run_time=0.6)
+        win.play(Wait(0.9))
+        win.play(FadeOut(VGroup(title, lab2, msg)), run_time=1.2)
         win.close()                                 # 매개변수 win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_03b_Shrink_and_Recolor,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "03b-Shrink-and-Recolor.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 이 코드가 하는 일: 첫 번째 구간에서는 `Bye`를 쓰고 `ShrinkToCenter`를 재생합니다. 텍스트가 자신의 중심을 기준으로 0으로 축소되어 사라집니다. 이어지는 `self.remove(word)` 줄은 '제거자가 아님'을 보여줍니다. 이 줄이 없으면 객체는 여전히 씬에 남아 공간을 차지할 것입니다.

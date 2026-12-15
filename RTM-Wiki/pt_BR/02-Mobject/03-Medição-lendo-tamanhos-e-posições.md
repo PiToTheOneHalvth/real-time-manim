@@ -33,11 +33,11 @@ class SizeDemo(Scene):
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   # um retângulo 4×2
         self.add(rect)   # adiciona-o à cena
         print("initial: width =", rect.width, "height =", rect.height, "depth =", rect.depth)   # 4.0 2.0 0.0
-        win.play(rect.animate.set(width=2.0), run_time=0.6)   # atribuir "width" = uma escala uniforme
+        win.play(rect.animate.set(width=2.0), run_time=1.2)   # atribuir "width" = uma escala uniforme
         print("after width=2.0: width =", rect.width, "height =", rect.height)   # 2.0 1.0: a altura também escala uniformemente
-        win.play(rect.animate.set(height=3.0), run_time=0.6)   # atribuir "height": escala uniforme para cima
+        win.play(rect.animate.set(height=3.0), run_time=1.2)   # atribuir "height": escala uniforme para cima
         print("after height=3.0: width =", rect.width, "height =", rect.height)   # 6.0 3.0
-        win.play(Wait(0.4))   # pausa de 0,4 s
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -86,8 +86,8 @@ class EdgesDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   # coloca um ponto vermelho no ponto crítico
             print(name, "=", p.round(2))   # imprime a coordenada para verificar
         self.add(marks)   # adiciona os marcadores à cena
-        win.play(FadeIn(marks), run_time=0.5)   # aparece com fade os cinco pontos vermelhos
-        win.play(Wait(0.5))   # pausa de 0,5 s
+        win.play(FadeIn(marks), run_time=1.0)   # aparece com fade os cinco pontos vermelhos
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -141,8 +141,8 @@ class CoordsGetDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   # coloca um ponto vermelho no ponto crítico
             print(name, "=", p.round(2))   # imprime a coordenada para verificar
         self.add(marks)   # adiciona os marcadores à cena
-        win.play(FadeIn(marks), run_time=0.5)   # aparece com fade os pontos vermelhos
-        win.play(Wait(0.4))   # pausa de 0,4 s
+        win.play(FadeIn(marks), run_time=1.0)   # aparece com fade os pontos vermelhos
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -185,8 +185,13 @@ class MeasurePointsDemo(Scene):
         print("get_all_points =", pts.shape)   # (32, 3)
         cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   # um pequeno ponto vermelho em cada vértice
         self.add(cloud)   # adiciona a nuvem de pontos à cena
-        win.play(FadeIn(cloud), run_time=0.6)   # aparece com fade a nuvem de pontos: os pontos de controle de Bézier
-        win.play(Wait(0.4))   # pausa de 0,4 s
+        cap = VGroup(
+            Text("length_over_dim = 2.40 / 2.40 / 0 (width / height / depth)", font_size=24, color=GREY_B),
+            Text("red dots = get_all_points() Bézier control points; handles lie off the circle", font_size=24, color=GREY_B),
+        ).arrange(DOWN, buff=0.12, aligned_edge=LEFT).to_edge(DOWN)   #spell out the measured values and why the red dots miss the circle
+        self.add(cap)
+        win.play(FadeIn(cloud), FadeIn(cap), run_time=1.2)   #fade in the point cloud: Bézier control points
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -251,8 +256,8 @@ class StatsDemo(Scene):
         print("reduce_across_dimension(max, 0) =", c.reduce_across_dimension(max, 0))   # reduz max sobre x
         print("get_merged_array('points') =", c.get_merged_array("points").shape)   # concatenação dos vértices da família
         print("get_points_defining_boundary =", c.get_points_defining_boundary().shape)   # pontos de amostragem do contorno
-        win.play(FadeIn(marks), run_time=0.5)   # aparece com fade os pontos vermelhos
-        win.play(Wait(0.4))   # pausa de 0,4 s
+        win.play(FadeIn(marks), run_time=1.0)   # aparece com fade os pontos vermelhos
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

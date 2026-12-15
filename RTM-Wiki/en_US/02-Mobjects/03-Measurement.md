@@ -33,11 +33,11 @@ class SizeDemo(Scene):
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   # a 4×2 rectangle
         self.add(rect)   # add it to the scene
         print("initial: width =", rect.width, "height =", rect.height, "depth =", rect.depth)   # 4.0 2.0 0.0
-        win.play(rect.animate.set(width=2.0), run_time=0.6)   # assigning "width" = a uniform scale
+        win.play(rect.animate.set(width=2.0), run_time=1.2)   # assigning "width" = a uniform scale
         print("after width=2.0: width =", rect.width, "height =", rect.height)   # 2.0 1.0: the height scales uniformly too
-        win.play(rect.animate.set(height=3.0), run_time=0.6)   # assigning "height": uniform scale up
+        win.play(rect.animate.set(height=3.0), run_time=1.2)   # assigning "height": uniform scale up
         print("after height=3.0: width =", rect.width, "height =", rect.height)   # 6.0 3.0
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 
@@ -86,8 +86,8 @@ class EdgesDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   # drop a red dot on the critical point
             print(name, "=", p.round(2))   # print the coordinate to verify
         self.add(marks)   # add the markers to the scene
-        win.play(FadeIn(marks), run_time=0.5)   # fade in the five red dots
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(FadeIn(marks), run_time=1.0)   # fade in the five red dots
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 ```
 
@@ -141,8 +141,8 @@ class CoordsGetDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   # drop a red dot on the critical point
             print(name, "=", p.round(2))   # print the coordinate to verify
         self.add(marks)   # add the markers to the scene
-        win.play(FadeIn(marks), run_time=0.5)   # fade in the red dots
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(FadeIn(marks), run_time=1.0)   # fade in the red dots
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 
@@ -185,8 +185,13 @@ class MeasurePointsDemo(Scene):
         print("get_all_points =", pts.shape)   # (32, 3)
         cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   # a small red dot on each vertex
         self.add(cloud)   # add the point cloud to the scene
-        win.play(FadeIn(cloud), run_time=0.6)   # fade in the point cloud: the Bézier control points
-        win.play(Wait(0.4))   # pause 0.4s
+        cap = VGroup(
+            Text("length_over_dim = 2.40 / 2.40 / 0 (width / height / depth)", font_size=24, color=GREY_B),
+            Text("red dots = get_all_points() Bézier control points; handles lie off the circle", font_size=24, color=GREY_B),
+        ).arrange(DOWN, buff=0.12, aligned_edge=LEFT).to_edge(DOWN)   #spell out the measured values and why the red dots miss the circle
+        self.add(cap)
+        win.play(FadeIn(cloud), FadeIn(cap), run_time=1.2)   #fade in the point cloud: Bézier control points
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 ```
 
@@ -251,8 +256,8 @@ class StatsDemo(Scene):
         print("reduce_across_dimension(max, 0) =", c.reduce_across_dimension(max, 0))   # reduce max over x
         print("get_merged_array('points') =", c.get_merged_array("points").shape)   # concatenation of the family's vertices
         print("get_points_defining_boundary =", c.get_points_defining_boundary().shape)   # contour sample points
-        win.play(FadeIn(marks), run_time=0.5)   # fade in the red dots
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(FadeIn(marks), run_time=1.0)   # fade in the red dots
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 

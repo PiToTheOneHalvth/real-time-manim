@@ -69,7 +69,7 @@ class PolarDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #das manim-Fenster "self" an das RTM-Fenster "win" binden
         title = Text("07-PolarPlane", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel schreiben
+        win.play(Write(title), run_time=1.0)   #den Titel schreiben
 
         plane = PolarPlane(size=5,   #Parameter "size": Durchmesser der Ebene
                            azimuth_units="PI radians",   #Parameter "azimuth_units": Azimutwinkel in π-Brüchen beschriften
@@ -79,9 +79,9 @@ class PolarDemo(Scene):
                                       theta_range=[0, TAU], color=ORANGE)   #fünfblättrige Rose
         lab = Text("plot_polar_graph(2*sin(5*theta))",
                    font_size=18, color=GREY_B).to_edge(DOWN, buff=0.3)   #Beschriftung des Parameter-Untertitels
-        win.play(Create(plane), FadeIn(lab), run_time=1.0)   #die Polar-Ebene (mit Beschriftungen) und der Untertitel erscheinen zusammen
-        win.play(Create(rose), run_time=1.2)   #die Rosenkurve zeichnen
-        win.play(Wait(0.6))   #0,6 s warten
+        win.play(Create(plane), FadeIn(lab), run_time=1.7)   #die Polar-Ebene (mit Beschriftungen) und der Untertitel erscheinen zusammen
+        win.play(Create(rose), run_time=2.0)   #die Rosenkurve zeichnen
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #das RTM-Fenster schließen
 
 
@@ -153,7 +153,7 @@ class ThreeDAxesDemo(ThreeDScene):
         win.scene = self   #das manim-Fenster "self" an das RTM-Fenster "win" binden
         self.play = win.play   #move_camera ruft self.play intern auf, daher zuerst verbinden
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel schreiben
+        win.play(Write(title), run_time=1.0)   #den Titel schreiben
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-4, 4, 1),   #Datenbereich der drei Achsen
                         x_length=7, y_length=7, z_length=5)   #Bildschirmlänge jeder Achse
@@ -162,10 +162,10 @@ class ThreeDAxesDemo(ThreeDScene):
         d2 = Dot(ax.c2p(-2, 2, -3), color=GREEN)
         lab = Text("ThreeDAxes + c2p(1,1,2) / c2p(-2,2,-3)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #Beschriftung des Methoden-Untertitels
-        win.play(Create(ax), FadeIn(lab), run_time=0.8)   #die 3D-Achsen und der Untertitel erscheinen zusammen
-        win.play(FadeIn(d1), FadeIn(d2), run_time=0.4)   #die beiden Raumpunkte werden eingeblendet
-        self.move_camera(theta=-0.6, phi=1.1, run_time=1.0)   #"move_camera": in eine 3D-Ansicht drehen, um die Tiefe zu zeigen
-        win.play(Wait(0.6))   #0,6 s warten
+        win.play(Create(ax), FadeIn(lab), run_time=1.5)   #die 3D-Achsen und der Untertitel erscheinen zusammen
+        win.play(FadeIn(d1), FadeIn(d2), run_time=0.9)   #die beiden Raumpunkte werden eingeblendet
+        self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #"move_camera": in eine 3D-Ansicht drehen, um die Tiefe zu zeigen
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #das RTM-Fenster schließen
 
 
@@ -217,17 +217,19 @@ class SurfaceDemo(ThreeDScene):
         win.scene = self   #das manim-Fenster "self" an das RTM-Fenster "win" binden
         self.play = win.play   #move_camera ruft self.play intern auf, daher zuerst verbinden
         title = Text("07-plot_surface", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel schreiben
+        self.add_fixed_in_frame_mobjects(title)   #pin the title to the screen: text stays upright when the camera turns
+        win.play(Write(title), run_time=1.0)   #write the title
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-2, 2, 1))   #Datenbereich der drei Achsen
         surf = ax.plot_surface(lambda u, v: np.sin(u) * np.cos(v),   #"plot_surface": parametrische Oberfläche
                                u_range=(-3, 3), v_range=(-3, 3), resolution=(12, 12))   #u/v-Bereiche und Rasterauflösung
         lab = Text("plot_surface(sin(u)*cos(v))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #Beschriftung des Methoden-Untertitels
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   #die Achsen und der Untertitel erscheinen zusammen
-        win.play(FadeIn(surf), run_time=0.6)   #die Oberfläche wird eingeblendet
-        self.move_camera(theta=-0.6, phi=1.1, run_time=1.0)   #in eine 3D-Ansicht drehen, um die Welligkeit der Oberfläche zu zeigen
-        win.play(Wait(0.6))   #0,6 s warten
+        self.add_fixed_in_frame_mobjects(lab)   #pin the caption too, so the camera cannot tilt it
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and caption arrive together
+        win.play(FadeIn(surf), run_time=1.2)   #fade the surface in
+        self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #turn to a 3D view to see the surface
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   #das RTM-Fenster schließen
 ```
 

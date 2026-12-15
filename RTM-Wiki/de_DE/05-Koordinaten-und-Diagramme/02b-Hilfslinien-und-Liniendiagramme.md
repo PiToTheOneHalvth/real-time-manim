@@ -56,7 +56,7 @@ class GuideLinesDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02b-guide-lines", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel hinschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel hinschreiben
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # ein Koordinatensystem mit Achsenbeschriftungen
@@ -68,13 +68,13 @@ class GuideLinesDemo(Scene):
             1, ax.c2p(3, -2), line_func=Line, color=GREEN)   # eine durchgezogene Linie von der y-Achse (index=1) zum Punkt ziehen
         lab = Text("vertical / lines_to_point / from_axis(1, Line)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung der Methode
-        win.play(Create(ax), run_time=0.8)   # das Koordinatensystem zeichnen
-        win.play(FadeIn(lab), run_time=0.3)   # die Beschriftung blendet ein
-        win.play(FadeIn(dot), run_time=0.3)   # der Zielpunkt blendet ein
-        win.play(Create(vline), run_time=0.6)   # die blaue vertikale gestrichelte Linie wächst von der x-Achse zum Punkt
-        win.play(Create(both), run_time=0.6)   # die grauen horizontalen und vertikalen Hilfslinien
-        win.play(Create(solid), run_time=0.6)   # die grüne durchgezogene Linie verbindet die y-Achse mit dem Punkt
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(ax), run_time=1.5)   # das Koordinatensystem zeichnen
+        win.play(FadeIn(lab), run_time=0.8)   # die Beschriftung blendet ein
+        win.play(FadeIn(dot), run_time=0.8)   # der Zielpunkt blendet ein
+        win.play(Create(vline), run_time=1.2)   # die blaue vertikale gestrichelte Linie wächst von der x-Achse zum Punkt
+        win.play(Create(both), run_time=1.2)   # die grauen horizontalen und vertikalen Hilfslinien
+        win.play(Create(solid), run_time=1.2)   # die grüne durchgezogene Linie verbindet die y-Achse mit dem Punkt
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -125,7 +125,7 @@ class LineGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02b-plot_line_graph", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel hinschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel hinschreiben
 
         ax = Axes(x_range=[0, 5, 1], y_range=[0, 5, 1],
                   x_length=8, y_length=5).add_coordinates()   # ein Koordinatensystem im ersten Quadranten
@@ -134,11 +134,11 @@ class LineGraphDemo(Scene):
                                 line_color=GOLD_E, stroke_width=4)   # Parameter "line_color"/"stroke_width": Farbe und Konturstärke der Polylinie
         lab = Text("plot_line_graph(x=[0,1.5,2.8,4], y=[1,3,4,2.5])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung der Parameter
-        win.play(Create(ax), run_time=0.7)   # das Koordinatensystem zeichnen
-        win.play(FadeIn(lab), run_time=0.3)   # die Beschriftung blendet ein
-        win.play(Create(lg["line_graph"]), run_time=1.0)   # die Polylinie selbst (der Schlüssel "line_graph" des zurückgegebenen VDict)
-        win.play(FadeIn(lg["vertex_dots"]), run_time=0.5)   # die Scheitelpunkt-Punkte (der Schlüssel "vertex_dots")
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(ax), run_time=1.3)   # das Koordinatensystem zeichnen
+        win.play(FadeIn(lab), run_time=0.8)   # die Beschriftung blendet ein
+        win.play(Create(lg["line_graph"]), run_time=1.7)   # die Polylinie selbst (der Schlüssel "line_graph" des zurückgegebenen VDict)
+        win.play(FadeIn(lg["vertex_dots"]), run_time=1.0)   # die Scheitelpunkt-Punkte (der Schlüssel "vertex_dots")
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

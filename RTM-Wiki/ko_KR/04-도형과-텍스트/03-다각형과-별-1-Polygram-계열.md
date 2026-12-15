@@ -48,34 +48,34 @@ class PolygonsDemo(Scene):
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 작성합니다
+        win.play(Write(title), run_time=1.0)   # 제목을 작성합니다
 
         # —— Polygram: 정점 한 그룹 = 위치 인자 하나, 뒤섞인 순서는 자체 교차할 수 있습니다 ——
         pb = Polygram([[-5.6, 2.0, 0], [-2.6, 0.8, 0], [-3.6, 2.0, 0], [-4.6, 0.8, 0]],
                       color=TEAL, stroke_width=5)   # 정점이 "왼쪽 위 → 오른쪽 아래 → 오른쪽 위 → 왼쪽 아래" 순서로 교차 배치됨
         cap1 = Text("Polygram (crossed order)", font_size=20, color=GREY_B).move_to([-4.6, 0.4, 0])
-        win.play(Create(pb), FadeIn(cap1), run_time=0.7)   # 보타이 + 캡션 그리기
+        win.play(Create(pb), FadeIn(cap1), run_time=1.3)   # 보타이 + 캡션 그리기
 
         # —— Polygon: 정점 순서대로 연결하고 닫으며 채울 수 있습니다 ——
         pg = Polygon([-1.6, 2.0, 0], [1.6, 2.0, 0], [0.9, 0.7, 0], [-0.7, 0.7, 0],
                      color=GREEN, fill_opacity=0.55, stroke_width=5)   # 네 정점으로 이루어진 불규칙 사각형
         cap2 = Text("Polygon(*vertices)", font_size=20, color=GREY_B).move_to([0, 0.4, 0])
-        win.play(Create(pg), FadeIn(cap2), run_time=0.7)   # 사각형 + 캡션 그리기
+        win.play(Create(pg), FadeIn(cap2), run_time=1.3)   # 사각형 + 캡션 그리기
 
         # —— Triangle: 정삼각형(n=3 특수화) ——
         tri = Triangle(radius=1.2, color=BLUE, fill_opacity=0.55).shift([4.6, 1.5, 0])   # 정삼각형
         cap3 = Text("Triangle()", font_size=20, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(tri), FadeIn(cap3), run_time=0.6)   # 삼각형 + 캡션 그리기
+        win.play(Create(tri), FadeIn(cap3), run_time=1.2)   # 삼각형 + 캡션 그리기
 
         # —— RegularPolygon: n이 바뀌면 모양이 즉시 바뀝니다 ——
         r4 = RegularPolygon(n=4, radius=1.1, color=PURPLE, fill_opacity=0.55).shift([-4.6, -1.5, 0])   # n=4
         r6 = RegularPolygon(n=6, radius=1.1, color=ORANGE, fill_opacity=0.55).shift([0, -1.5, 0])   # n=6
         r8 = RegularPolygon(n=8, radius=1.1, color=BLUE, fill_opacity=0.55).shift([4.6, -1.5, 0])   # n=8
         cap4 = Text("RegularPolygon(n=4 / 6 / 8)", font_size=22, color=GREY_B).move_to([0, -2.8, 0])
-        win.play(Create(r4), run_time=0.45)   # n=4 그리기
-        win.play(Create(r6), run_time=0.45)   # n=6 그리기
-        win.play(Create(r8), FadeIn(cap4), run_time=0.45)   # n=8 + 캡션 그리기
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Create(r4), run_time=1.0)   # n=4 그리기
+        win.play(Create(r6), run_time=1.0)   # n=6 그리기
+        win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # n=8 + 캡션 그리기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -139,43 +139,43 @@ class StarsRoundDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
-                     font_size=24, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 작성합니다
+                     font_size=22, color=YELLOW).to_edge(UP, buff=0.2)   # page title
+        win.play(Write(title), run_time=1.0)   # 제목을 작성합니다
 
         # —— 첫 번째 줄: 별 세 개 ——
-        s5 = Star(n=5, outer_radius=1.5, inner_radius=0.6, color=GOLD, fill_opacity=0.9)
-        s5.shift([-4.7, 1.5, 0])   # 손으로 지정한 안쪽 반지름을 가진 오각별
-        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, 0.4, 0])
-        win.play(Create(s5), FadeIn(cap1), run_time=0.6)   # 금색 오각별 + 캡션 그리기
+        s5 = Star(n=5, outer_radius=1.1, inner_radius=0.45, color=GOLD, fill_opacity=0.9)
+        s5.shift([-4.7, 1.3, 0])   # 손으로 지정한 안쪽 반지름을 가진 오각별
+        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, -0.05, 0])
+        win.play(Create(s5), FadeIn(cap1), run_time=1.2)   # 금색 오각별 + 캡션 그리기
 
-        rp = RegularPolygram(5, density=2, radius=1.4, color=TEAL, stroke_width=5)
-        rp.shift([-0.6, 1.5, 0])   # 오각별 베이스 클래스: 한 점 건너 연결(교차 선 내장)
-        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, 0.4, 0])
-        win.play(Create(rp), FadeIn(cap2), run_time=0.6)   # 오각별 와이어프레임 + 캡션 그리기
+        rp = RegularPolygram(5, density=2, radius=1.1, color=TEAL, stroke_width=5)
+        rp.shift([-0.6, 1.3, 0])   # 오각별 베이스 클래스: 한 점 건너 연결(교차 선 내장)
+        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, -0.05, 0])
+        win.play(Create(rp), FadeIn(cap2), run_time=1.2)   # 오각별 와이어프레임 + 캡션 그리기
 
-        s7 = Star(n=7, outer_radius=1.4, density=3, color=BLUE, fill_opacity=0.6)
-        s7.shift([4.6, 1.5, 0])   # 일곱 개의 뾰족점을 가진 별: inner_radius를 density가 유도하도록 둠
-        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(s7), FadeIn(cap3), run_time=0.6)   # 일곱 개의 뾰족점 별 + 캡션 그리기
+        s7 = Star(n=7, outer_radius=1.1, density=3, color=BLUE, fill_opacity=0.6)
+        s7.shift([4.6, 1.3, 0])   # 일곱 개의 뾰족점을 가진 별: inner_radius를 density가 유도하도록 둠
+        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, -0.05, 0])
+        win.play(Create(s7), FadeIn(cap3), run_time=1.2)   # 일곱 개의 뾰족점 별 + 캡션 그리기
 
         # —— 두 번째 줄: 동일한 사다리꼴, 모서리 반지름만 다름 ——
         t1 = Polygon([-5.9, -0.7, 0], [-3.3, -0.7, 0], [-3.7, -2.5, 0], [-5.5, -2.5, 0],
                      color=ORANGE, fill_opacity=0.55).round_corners(0.15)   # 약간 둥글림
         cap4 = Text("round_corners(0.15)", font_size=19, color=GREY_B).move_to([-4.6, -2.85, 0])
-        win.play(Create(t1), FadeIn(cap4), run_time=0.6)   # 약간 둥근 사다리꼴 + 캡션 그리기
+        win.play(Create(t1), FadeIn(cap4), run_time=1.2)   # 약간 둥근 사다리꼴 + 캡션 그리기
 
         t2 = Polygon([-2.7, -0.7, 0], [-0.1, -0.7, 0], [-0.5, -2.5, 0], [-2.3, -2.5, 0],
                      color=PURPLE, fill_opacity=0.55).round_corners(0.55)   # 강한 둥글림
         cap5 = Text("round_corners(0.55)", font_size=19, color=GREY_B).move_to([-1.4, -2.85, 0])
-        win.play(Create(t2), FadeIn(cap5), run_time=0.6)   # 강하게 둥근 사다리꼴 + 캡션 그리기
+        win.play(Create(t2), FadeIn(cap5), run_time=1.2)   # 강하게 둥근 사다리꼴 + 캡션 그리기
 
         # —— get_vertices(): 모든 정점을 표시 ——
         hexa = RegularPolygon(n=6, radius=1.1, color=BLUE, fill_opacity=0.3).shift([4.6, -1.6, 0])   # 빈 육각형
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in hexa.get_vertices()])   # 정점에 노란 점 배치
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
-        win.play(Create(hexa), run_time=0.5)   # 육각형을 먼저 그림
-        win.play(FadeIn(dots), FadeIn(cap6), run_time=0.5)   # 노란 정점 점 + 캡션
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Create(hexa), run_time=1.0)   # 육각형을 먼저 그림
+        win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # 노란 정점 점 + 캡션
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 

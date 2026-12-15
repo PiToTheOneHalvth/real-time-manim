@@ -60,51 +60,15 @@ class CtorAngleDemo(ThreeDScene):
         self.camera.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定してカメラと一緒に回転しないようにします
         cap.to_edge(UP)   # タイトルを画面の上端へ移動
         self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体がフェードイン: ビューは既に角度付きです
-        win.play(Wait(1.2))   # 1.2秒ホールド: コンストラクタ引数による初期ビューが直接反映されます
+        win.play(FadeIn(cube), run_time=1.0)   # 立方体がフェードイン: ビューは既に角度付きです
+        win.play(Wait(2.0))   # 2.0秒ホールド: コンストラクタ引数による初期ビューが直接反映されます
         win.close()   # RTMウィンドウを閉じる
 
 
-class CtorLightDemo(ThreeDScene):
-    def __init__(self, **kwargs):
         # さらに"light_source_start_point"もpartialでコンストラクタへ渡します: 光源が右上前方へ反転します
-        super().__init__(camera_class=partial(
-            ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
-        win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
-        self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
-        axes = ThreeDAxes()   # 既定の3D軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 参照用の青い立方体
-        cap = Text("ctor light=9U+7R+10O", font_size=30, color=YELLOW)   # 上部のキャプション
-        self.camera.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定
-        cap.to_edge(UP)   # タイトルを画面の上端へ移動
-        self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   # 前のセグメントと同じ角度に戻し、照明のみを比較
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体がフェードイン: 明暗面が前のセグメントと反対になります
-        win.play(Wait(1.0))   # 1.0秒ホールド
-        win.close()   # RTMウィンドウを閉じる
 
 
-class CtorShadingDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
-        win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
-        self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
-        axes = ThreeDAxes()   # 既定の3D軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 参照用の青い立方体
-        cap = Text("should_apply_shading=True", font_size=30, color=YELLOW)   # 上部のキャプション
-        self.camera.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定
-        cap.to_edge(UP)   # タイトルを画面の上端へ移動
-        self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   # ビューを明示的に設定
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体がフェードイン: 面ごとに明るさが異なります
-        win.play(Wait(0.7))   # 0.7秒ホールド
-        self.camera.should_apply_shading = False   # シェーディングをオフ: 全面が同じ色になります
-        cap.become(Text("should_apply_shading=False", font_size=30, color=YELLOW).to_edge(UP))   # キャプションを入れ替え
-        win.play(Wait(1.0))   # 1.0秒ホールドしてフラットな色を確認
-        win.close()   # RTMウィンドウを閉じる
+
 ```
 
 このコードの動作: 対照的な3つのセグメント。
@@ -173,54 +137,18 @@ class ViewZoomDemo(ThreeDScene):
         cam.add_fixed_in_frame_mobjects(info)   # 読み取り値も画面に固定
         self.add(axes, cube, cap, info)   # 軸、立方体、タイトル、読み取り値をシーンに追加
         self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   # ビューを明示的に設定
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体がフェードイン
+        win.play(FadeIn(cube), run_time=1.0)   # 立方体がフェードイン
         cam.set_focal_distance(18.0)   # 焦点距離を変更: 即座に反映
         cam.set_zoom(1.15)   # ズームを変更: 即座に反映
         info.become(Text("phi=%.2f theta=%.2f gamma=%.2f zoom=%.2f focal=%.1f" % (
             cam.get_phi(), cam.get_theta(), cam.get_gamma(), cam.get_zoom(), cam.get_focal_distance()),
             font_size=24, color=WHITE).next_to(cap, DOWN))   # 読み取り値を更新
-        win.play(Wait(1.2))   # 1.2秒ホールドしてズームインした画像を確認
+        win.play(Wait(2.0))   # 2.0秒ホールドしてズームインした画像を確認
         win.close()   # RTMウィンドウを閉じる
 
 
-class ViewTrackerDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
-        win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
-        self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
-        cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
-        axes = ThreeDAxes()   # 既定の3D軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 参照用の青い立方体
-        cap = Text("get_value_trackers()[1].animate.set_value(-1.2)", font_size=26, color=YELLOW)   # 上部のキャプション
-        cam.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定
-        cap.to_edge(UP)   # タイトルを画面の上端へ移動
-        self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   # ビューを明示的に設定
-        trackers = cam.get_value_trackers()   # 5つのValueTracker: phi, theta, focal_distance, gamma, zoom
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体がフェードイン
-        win.play(trackers[1].animate.set_value(-1.2), run_time=1.0)   # thetaトラッカーをアニメーション: カメラが軌道運動
-        win.play(Wait(0.6))   # 0.6秒ホールドして終了
-        win.close()   # RTMウィンドウを閉じる
 
 
-class ViewAngleDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
-        win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
-        self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
-        cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
-        axes = ThreeDAxes()   # 既定の3D軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 参照用の青い立方体
-        cap = Text("set_phi(0.6) / set_gamma(0.25)", font_size=28, color=YELLOW)   # 上部のキャプション
-        cam.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定
-        cap.to_edge(UP)   # タイトルを画面の上端へ移動
-        self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   # ビューを明示的に設定
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体がフェードイン
-        cam.set_phi(0.6)   # 極角を変更: 即座に反映、より浅い上からの見下ろし
-        cam.set_gamma(0.25)   # ロール角を変更: 即座に反映、ビュー軸周りに画像が回転
-        win.play(Wait(1.2))   # 1.2秒ホールドしてジャンプ後のビューを確認
-        win.close()   # RTMウィンドウを閉じる
 ```
 
 このコードの動作: 各セグメントが一種類の使い方を示します。
@@ -282,13 +210,13 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   # ラベル: 向きのみロックし、位置は3D空間に残る
         self.add(axes, cube, tag, title)   # 4つのオブジェクトをシーンに追加: カメラのadd_fixed_*は描画モードを登録するだけで、追加はしてくれません
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # ビューを明示的に設定
-        win.play(Wait(0.8))   # 0.8秒ホールドして2つのオブジェクトの位置を確認
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # 90°周回: タイトルは動かず、ラベルは立方体と共に画面上を移動
-        win.play(Wait(0.4))   # 0.4秒ホールド
+        win.play(Wait(1.5))   # 1.5秒ホールドして2つのオブジェクトの位置を確認
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # 90°周回: タイトルは動かず、ラベルは立方体と共に画面上を移動
+        win.play(Wait(0.9))   # 0.9秒ホールド
         cam.remove_fixed_in_frame_mobjects(title)   # 画面固定を解除
         cam.remove_fixed_orientation_mobjects(tag)   # 向きロックを解除
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # もう一度周回: 両方のオブジェクトが通常の3Dオブジェクトになる
-        win.play(Wait(0.4))   # 0.4秒ホールドして終了
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # もう一度周回: 両方のオブジェクトが通常の3Dオブジェクトになる
+        win.play(Wait(1.6))   # 1.6秒ホールドして終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -347,31 +275,10 @@ class ProjectDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN)   # 投影結果を画面に表示
         cam.add_fixed_in_frame_mobjects(info)   # 読み取り値を画面に固定
         self.add(info)   # 読み取り値をシーンに追加
-        win.play(Wait(1.2))   # 1.2秒ホールドして投影値を確認
+        win.play(Wait(2.0))   # 2.0秒ホールドして投影値を確認
         win.close()   # RTMウィンドウを閉じる
 
 
-class ExponentialDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
-        win.scene = self   # "self"という名前のmanimウィンドウを"win"という名前のRTMウィンドウにバインド
-        self.play = win.play   # シーンメソッドは内部的にself.playを呼ぶので、先にウィンドウへ接続します
-        cam = self.camera   # ThreeDSceneに内蔵のThreeDCamera
-        axes = ThreeDAxes()   # 既定の3D軸
-        near = Cube(side_length=1.2).set_color(BLUE)   # 近い立方体
-        far = Cube(side_length=1.2).set_color(GREEN).shift(DOWN * 2.5 + RIGHT * 2.5)   # 遠い立方体
-        cap = Text("exponential_projection=False", font_size=28, color=YELLOW)   # 上部のキャプション
-        cam.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定
-        cap.to_edge(UP)   # タイトルを画面の上端へ移動
-        self.add(axes, near, far, cap)   # 軸、2つの立方体、タイトルをシーンに追加
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   # ビューを明示的に設定
-        cam.set_focal_distance(6.0)   # 焦点距離を縮めて強い遠近感に: 2つの投影の違いが現れます
-        win.play(FadeIn(near, far), run_time=0.5)   # 2つの立方体がフェードイン
-        win.play(Wait(0.8))   # 0.8秒ホールドして通常の投影を確認
-        cam.exponential_projection = True   # 指数投影に切り替え: 遠くの物体が過剰に拡大されなくなります
-        cap.become(Text("exponential_projection=True", font_size=28, color=YELLOW).to_edge(UP))   # キャプションを入れ替え
-        win.play(Wait(1.0))   # 1.0秒ホールドして比較
-        win.close()   # RTMウィンドウを閉じる
 ```
 
 このコードの動作: セグメント1は原点と2つの単位ベクトル `RIGHT` と `UP` を画面座標に投影して表示します。投影は**現在のビュー**に対して計算されるため、角度付きビューを設定した後で尋ねることにのみ意味があります。

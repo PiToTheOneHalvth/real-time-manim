@@ -36,10 +36,10 @@ class SetColorDemo(Scene):
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   #छोटा पीला वर्ग
         g = Group(sq, kid)   #छोटे वर्ग को सबमब्जेक्ट के रूप में समूह में डालें
         self.add(g)   #दृश्य में जोड़ें
-        win.play(g.animate.set_color(ORANGE), run_time=0.6)   #डिफ़ॉल्ट family=True: सबमब्जेक्ट्स सहित पूरा समूह बदलें
-        win.play(g.animate.set_color(GREEN, family=False), run_time=0.6)   #family=False: केवल समूह के स्वयं के गुण बदलें
+        win.play(g.animate.set_color(ORANGE), run_time=1.2)   #डिफ़ॉल्ट family=True: सबमब्जेक्ट्स सहित पूरा समूह बदलें
+        win.play(g.animate.set_color(GREEN, family=False), run_time=1.2)   #family=False: केवल समूह के स्वयं के गुण बदलें
         print("sq =", sq.get_color(), "| kid =", kid.get_color())   #सबमब्जेक्ट नारंगी रहता है: family=False नीचे तक प्रसारित नहीं होता
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -86,20 +86,20 @@ class GradientDemo(Scene):
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   #चार वर्गों की एक पंक्ति
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
         self.add(r1)   #दृश्य में जोड़ें
-        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=0.5)   #समूह में ग्रेडिएंट: चारों वर्ग बारी-बारी से बीच के रंग लेते हैं
+        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=1.0)   #समूह में ग्रेडिएंट: चारों वर्ग बारी-बारी से बीच के रंग लेते हैं
         r2 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   #दूसरी पंक्ति
         r2.arrange(RIGHT, buff=0.25).shift(UP * 0.7)
         self.add(r2)   #दृश्य में जोड़ें
-        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=0.5)   #सबमब्जेक्ट्स को सीधे एक-एक करके रंगें (एक समतुल्य कार्यान्वयन)
+        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=1.0)   #सबमब्जेक्ट्स को सीधे एक-एक करके रंगें (एक समतुल्य कार्यान्वयन)
         r3 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   #तीसरी पंक्ति: अलग-अलग आकार के वृत्त
         r3.arrange(RIGHT, buff=0.35).shift(DOWN * 1.0)
         self.add(r3)   #दृश्य में जोड़ें
-        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=0.5)   #रेडियल: केंद्र से दूरी से रंग लिए जाते हैं
+        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=1.0)   #रेडियल: केंद्र से दूरी से रंग लिए जाते हैं
         r4 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   #चौथी पंक्ति
         r4.arrange(RIGHT, buff=0.35).shift(DOWN * 2.4)
         self.add(r4)   #दृश्य में जोड़ें
-        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=0.5)   #ऊपर जैसा ही
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=1.0)   #ऊपर जैसा ही
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -141,10 +141,10 @@ class FadeDemo(Scene):
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   #बायाँ: रंग मिलाएँ
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   #दायाँ: फीका करें
         self.add(f1, f2)   #दृश्य में जोड़ें
-        win.play(f1.animate.fade_to(RED, 0.7), run_time=0.6)   #70% लाल की ओर मिलाएँ
-        win.play(f2.animate.fade(darkness=0.6), run_time=0.6)   #वेक्टर ऑब्जेक्ट को 60% फीका करें
+        win.play(f1.animate.fade_to(RED, 0.7), run_time=1.2)   #70% लाल की ओर मिलाएँ
+        win.play(f2.animate.fade(darkness=0.6), run_time=1.2)   #वेक्टर ऑब्जेक्ट को 60% फीका करें
         print("f1 =", f1.get_color(), "| f2 =", f2.get_color())   #रंग पढ़कर सत्यापित करें
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -185,16 +185,16 @@ class GetMatchDemo(Scene):
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   #हरा वर्ग
         self.add(a, b)   #दृश्य में जोड़ें
         print("a =", a.get_color())   #वर्तमान रंग पढ़ें
-        win.play(a.animate.match_color(b), run_time=0.6)   #a का रंग b के रंग पर सेट करें
+        win.play(a.animate.match_color(b), run_time=1.2)   #a का रंग b के रंग पर सेट करें
         print("after match: a =", a.get_color(), "b =", b.get_color())
         w = Text("color", font_size=38, color=WHITE).shift(DOWN * 1.6)   #सफ़ेद टेक्स्ट: ग्लिफ़्स को अलग-अलग रंगा जा सकता है
         w[0:2].set_color(RED)   #केवल पहले दो अक्षर लाल रंगें
         self.add(w)   #दृश्य में जोड़ें
-        win.play(FadeIn(w), run_time=0.4)   #टेक्स्ट को फ़ेड इन करें
-        win.play(Wait(0.5))   #देखें कि पहले दो अक्षर लाल हैं
+        win.play(FadeIn(w), run_time=0.9)   #टेक्स्ट को फ़ेड इन करें
+        win.play(Wait(1.0))   #देखें कि पहले दो अक्षर लाल हैं
         w.to_original_color()   #सभी जगह self.color पर रीसेट करें: ग्लिफ़्स के व्यक्तिगत रंग साफ़ हो जाते हैं
         print("after reset w =", w.get_color())   #गुण काला प्रिंट करता है (Text का रंग डिफ़ॉल्ट रूप से काला है)
-        win.play(Wait(0.5))   #देखें कि सभी ग्लिफ़ बहाल हैं
+        win.play(Wait(1.6))   #देखें कि सभी ग्लिफ़ बहाल हैं
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -236,13 +236,13 @@ class ZIndexDemo(Scene):
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   #लाल वर्ग
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   #नीला वर्ग
         self.add(zA, zB)   #बाद में जोड़ा गया नीला ऊपर है (समान स्तर डालने के क्रम पर वापस जाते हैं)
-        win.play(Wait(0.5))   #पहले डिफ़ॉल्ट स्टैकिंग देखें
+        win.play(Wait(1.0))   #पहले डिफ़ॉल्ट स्टैकिंग देखें
         zA.set_z_index(2)   #लाल का स्तर 2 पर सेट करें: यह तुरंत ऊपरी परत पर पहुँच जाता है
-        win.play(Wait(0.5))   #लाल को नीले को ढकते देखने के लिए रुकें
+        win.play(Wait(1.0))   #लाल को नीले को ढकते देखने के लिए रुकें
         zB.set_z(3.0)   #नीले को z निर्देशांक दें (2D कैनवास पर कोई दृश्य स्थिति परिवर्तन नहीं)
         zB.set_z_index_by_z_Point3D()   #नीला स्तर = केंद्र z निर्देशांक = 3: यह फिर से ढक देता है
         print("z_index:", zA.z_index, zB.z_index)   #2 3
-        win.play(Wait(0.5))   #नीले को लाल को ढकते देखने के लिए रुकें
+        win.play(Wait(1.6))   #नीले को लाल को ढकते देखने के लिए रुकें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -290,18 +290,18 @@ class BgRectDemo(Scene):
         bg.arrange(RIGHT, buff=0)
         self.add(bg)   #व्यस्त पृष्ठभूमि
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #सफ़ेद टेक्स्ट
-        txt.add_background_rectangle(color=BLACK, opacity=0.75)   #इसके पीछे अर्ध-पारदर्शी काला ब्लॉक रखें
+        txt.add_background_rectangle(color=BLACK, opacity=0.95)   #इसके पीछे अर्ध-पारदर्शी काला ब्लॉक रखें
         self.add(txt)
-        win.play(FadeIn(bg), FadeIn(txt), run_time=0.6)   #पृष्ठभूमि और टेक्स्ट को साथ में फ़ेड इन करें
+        win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #पृष्ठभूमि और टेक्स्ट को साथ में फ़ेड इन करें
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
-        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.7)   #प्रत्येक अक्षर को उसका अपना ब्लॉक दें
+        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #प्रत्येक अक्षर को उसका अपना ब्लॉक दें
         self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
-        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.7)   #वर्टिसेस वाले प्रत्येक सदस्य को उसका अपना ब्लॉक दें
+        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #वर्टिसेस वाले प्रत्येक सदस्य को उसका अपना ब्लॉक दें
         self.add(rings)
-        win.play(FadeIn(duo), FadeIn(rings), run_time=0.5)   #दोनों समूहों को फ़ेड इन करें
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #दोनों समूहों को फ़ेड इन करें
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 

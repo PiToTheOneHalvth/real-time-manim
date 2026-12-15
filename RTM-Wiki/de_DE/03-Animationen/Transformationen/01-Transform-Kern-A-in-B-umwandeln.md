@@ -127,7 +127,7 @@ class Page_01_Transform_Core(Scene):
         win.scene = self                          # Parameter win.scene
 
         title = Text("Transform core · turn A into B", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. Transform: jeder dokumentierte Parameter explizit übergeben; Quelle und Ziel unterscheiden sich in Form / Position / Farbe ---
         lab1 = VGroup(
@@ -137,8 +137,8 @@ class Page_01_Transform_Core(Scene):
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq = Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         circ = Circle(radius=0.8, color=GREEN).set_fill(GREEN, 0.6).move_to(RIGHT * 2.8 + DOWN * 0.4)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         win.play(                                                    # Punktmengen-Interpolation plus ein Bogenpfad
             Transform(sq, circ,                                     # Parameter mobject / target_mobject ✓
                       path_func=None,                               # Parameter path_func=None ✓ (der nächste Schritt setzt eine benutzerdefinierte Funktion ein)
@@ -146,53 +146,60 @@ class Page_01_Transform_Core(Scene):
                       path_arc_axis=OUT,                            # Parameter path_arc_axis ✓ (in 2D immer die z-Achse)
                       path_arc_centers=None,                        # Parameter path_arc_centers ✓ (siehe „Nicht demonstriert“)
                       replace_mobject_with_target_in_scene=False,   # Parameter ✓ (Standard; wenn abgeschlossen, bleibt die Quelle in der Szene)
-                      run_time=1.5),                                # Parameter run_time / **kwargs ✓
-            run_time=1.5,
+                      run_time=2.4),                                # Parameter run_time / **kwargs ✓
+            run_time=2.4,
         )
-        win.play(FadeOut(VGroup(lab1, sq)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab1, sq)), run_time=1.0)
 
         # --- 2. path_func von Transform: ein benutzerdefinierter Interpolationspfad ---
         lab2 = VGroup(
             Text("Transform(sq2, tri, path_func=arc_up,", font_size=30, color=GREY_B),
-            Text("                      run_time=1.3)", font_size=30, color=GREY_B),
+            Text("                      run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq2 = Square(side_length=1.2, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         tri = Triangle(color=RED).scale(0.8).set_fill(RED, 0.6).move_to(RIGHT * 3.2 + DOWN * 1.2)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Create(sq2), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Create(sq2), run_time=1.0)
         win.play(                                     # die interpolierten Punkte verlaufen entlang des benutzerdefinierten Pfads nach oben und kommen dann wieder herunter
-            Transform(sq2, tri, path_func=arc_up, run_time=1.3),
-            run_time=1.3,
+            Transform(sq2, tri, path_func=arc_up, run_time=2.1),
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(lab2, sq2)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab2, sq2)), run_time=1.0)
 
         # --- 3. ReplacementTransform: wenn abgeschlossen, verschwindet die Quelle und das Ziel übernimmt die Szene ---
         lab3 = VGroup(
             Text("ReplacementTransform(left, right,", font_size=30, color=GREY_B),
-            Text("                     run_time=1.2)", font_size=30, color=GREY_B),
+            Text("                     run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         left = Text("left", font_size=44, color=BLUE).move_to(LEFT * 3.2 + DOWN * 1.2)
         right = Text("right", font_size=44, color=GREEN).move_to(RIGHT * 3.2 + DOWN * 1.2)
         self.add(left)                              # das Quellobjekt zuerst in die Szene legen
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(ReplacementTransform(left, right, run_time=1.2), run_time=1.2)
-        win.play(FadeOut(VGroup(lab3, right)), run_time=0.5)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(ReplacementTransform(left, right, run_time=2.0), run_time=2.0)
+        win.play(FadeOut(VGroup(lab3, right)), run_time=1.0)
 
         # --- 4. MoveToTarget: zuerst generate_target() aufrufen, um .target einzurichten, dann abspielen ---
         lab4 = VGroup(
             Text("sq3.generate_target(); sq3.target.shift(", font_size=30, color=GREY_B),
             Text("  RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)", font_size=30, color=GREY_B),
-            Text("MoveToTarget(sq3, run_time=1.3)", font_size=30, color=GREY_B),
+            Text("MoveToTarget(sq3, run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq3 = Square(side_length=0.9, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.4 + DOWN * 1.4)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
-        win.play(Create(sq3), run_time=0.5)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
+        win.play(Create(sq3), run_time=1.0)
         sq3.generate_target()                       # Parameter mobject.target ✓ (zuerst den Zielzustand einrichten)
         sq3.target.shift(RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)
-        win.play(MoveToTarget(sq3, run_time=1.3), run_time=1.3)
+        win.play(MoveToTarget(sq3, run_time=2.1), run_time=2.1)
 
-        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=1.2)
         win.close()                                 # Parameter win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_01_Transform_Core,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Transform-Core.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 Was dieser Code tut: vier Abschnitte.

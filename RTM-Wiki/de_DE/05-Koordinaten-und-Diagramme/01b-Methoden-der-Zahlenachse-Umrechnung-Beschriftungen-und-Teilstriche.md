@@ -39,28 +39,28 @@ class N2PP2NDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01b-n2p-p2n", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         line = NumberLine(x_range=[-2.5, 3, 0.5], length=10)   # Zahlenachse mit Halbschritten
         line.add_numbers(x_values=[-2, 0, 2])   # nur -2/0/2 beschriften
         lab = Text("n2p/p2n  value <-> point", font_size=28,
-                   color=GREY_B).next_to(line, DOWN, buff=0.6)   # Beschriftung der Methodenbeschreibung
-        win.play(Create(line), run_time=0.8)   # die Zahlenachse zeichnen
-        win.play(FadeIn(lab), run_time=0.3)   # die Beschriftung wird eingeblendet
+                   color=GREY_B).next_to(line, UP, buff=0.5)   # method description label
+        win.play(Create(line), run_time=1.5)   # die Zahlenachse zeichnen
+        win.play(FadeIn(lab), run_time=0.8)   # die Beschriftung wird eingeblendet
 
         red = Dot(line.n2p(1.5), color=RED)   # "n2p": Wert 1.5 -> Szenenpunkt
-        readout = Text("p2n=0.00", font_size=28, color=GREEN).next_to(lab, DOWN, buff=0.35)
-        win.play(FadeIn(red), FadeIn(readout), run_time=0.4)   # der rote Punkt und die Ablesebeschriftung werden eingeblendet
-        win.play(red.animate.move_to(line.n2p(-1.5)), run_time=1.0)   # den roten Punkt zum Wert -1.5 bewegen
+        readout = Text("p2n=0.00", font_size=28, color=GREEN).next_to(lab, UP, buff=0.3)
+        win.play(FadeIn(red), FadeIn(readout), run_time=0.9)   # der rote Punkt und die Ablesebeschriftung werden eingeblendet
+        win.play(red.animate.move_to(line.n2p(-1.5)), run_time=1.7)   # den roten Punkt zum Wert -1.5 bewegen
         point = red.get_center()   # die aktuelle Szenenkoordinate des roten Punktes nehmen
         readout.become(Text("p2n=%.2f" % line.p2n(point),   # "p2n": Szenenpunkt -> Wert, als Text zurückgelesen
-                            font_size=28, color=GREEN).next_to(lab, DOWN, buff=0.35))
-        win.play(Wait(0.6))   # 0,6 s pausieren, um das Rückleseergebnis zu sehen
+                            font_size=28, color=GREEN).next_to(lab, UP, buff=0.3))
+        win.play(Wait(1.2))   # 0,6 s pausieren, um das Rückleseergebnis zu sehen
 
         yel = Dot(line @ 3, color=YELLOW)   # die "@"-Form: äquivalent zu n2p(3)
         tag = Text("line @ 3", font_size=28, color=YELLOW).next_to(yel, UP, buff=0.3)
-        win.play(FadeIn(yel), FadeIn(tag), run_time=0.4)   # der gelbe Punkt und die Beschriftung werden eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(FadeIn(yel), FadeIn(tag), run_time=0.9)   # der gelbe Punkt und die Beschriftung werden eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -110,16 +110,16 @@ class AddNumbersLabelsDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01b-add_numbers-labels", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         line = NumberLine(x_range=[-2.5, 3, 0.5], length=10)   # Zahlenachse mit Halbschritten
         line.add_numbers(x_values=[-2, 0, 2], num_decimal_places=1)   # "add_numbers": nur die angegebenen Werte beschriften, eine Nachkommastelle beibehalten
         line.add_labels({0: "start", 3: "end"}, direction=UP, font_size=28)   # "add_labels": Werte durch beliebige Textbeschriftungen ersetzen
         lab = Text("add_numbers([-2,0,2]) + add_labels({0:start,3:end})",
                    font_size=24, color=GREY_B).next_to(line, DOWN, buff=0.6)   # Beschriftung der Methodenbeschreibung
-        win.play(Create(line), run_time=0.8)   # die Zahlenachse zeichnen
-        win.play(FadeIn(lab), run_time=0.4)   # die Beschriftung wird eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(line), run_time=1.5)   # die Zahlenachse zeichnen
+        win.play(FadeIn(lab), run_time=0.9)   # die Beschriftung wird eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -171,7 +171,7 @@ class TicksRotateDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01b-ticks-rotate", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         line = NumberLine(x_range=[-2, 2, 1], length=6, include_ticks=False)   # zunächst keine Teilstriche zeichnen
         line.add_ticks()   # "add_ticks": die Teilstriche nachträglich aus x_range einfügen
@@ -180,11 +180,11 @@ class TicksRotateDemo(Scene):
                     font_size=24, color=GREY_B).next_to(line, DOWN, buff=0.6)   # Beschriftung der Methodenbeschreibung
         lab2 = Text("unit_size=%.2f" % line.get_unit_size(),   # "get_unit_size": die Bildschirmlänge von 1 Werteeinheit
                     font_size=26, color=GREEN).next_to(lab1, DOWN, buff=0.3)
-        win.play(Create(line), run_time=0.8)   # die Zahlenachse zeichnen (einschließlich der hinzugefügten gelben Teilstriche)
-        win.play(FadeIn(VGroup(lab1, lab2)), run_time=0.4)   # die beiden Beschriftungszeilen werden eingeblendet
-        win.play(Wait(0.4))   # pausieren, um die Teilstrichfarbe zu betrachten
-        win.play(line.animate(run_time=1.0).rotate(0.5, about_point=line.n2p(0)))   # die gesamte Achse um den Punkt für den Wert 0 rotieren
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(line), run_time=1.5)   # die Zahlenachse zeichnen (einschließlich der hinzugefügten gelben Teilstriche)
+        win.play(FadeIn(VGroup(lab1, lab2)), run_time=0.9)   # die beiden Beschriftungszeilen werden eingeblendet
+        win.play(Wait(0.9))   # pausieren, um die Teilstrichfarbe zu betrachten
+        win.play(line.animate(run_time=1.7).rotate(0.5, about_point=line.n2p(0)))   # die gesamte Achse um den Punkt für den Wert 0 rotieren
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

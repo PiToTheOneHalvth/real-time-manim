@@ -69,24 +69,24 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   #प्रतिदर्श समष्टि बॉक्स
         poly.divide_vertically(   #"divide_vertically": प्रायिकता सूची द्वारा लंबवत विभाजित करें
-            p_list=np.array([0.37, 0.13, 0.5]),   #पैरामीटर "p_list": प्रत्येक ब्लॉक का हिस्सा (योग 1 से कम होने पर शेष स्वतः भरता है)
+            p_list=np.array([0.37, 0.13, 0.5]),   #पैरामीटर "p_list": प्रत्येक ब्लॉक का हिस्सा (योग 1.7 से कम होने पर शेष स्वतः भरता है)
             colors=[BLACK, WHITE, GRAY],   #पैरामीटर "colors": रंग योजना (gradient स्वतः लागू होता है)
             vect=RIGHT)   #पैरामीटर "vect": विभाजन दिशा
         poly.add_title("Sample space")   #"add_title": बॉक्स के ऊपर शीर्षक
-        win.play(Create(poly), run_time=0.8)   #बॉक्स और विभाजित ब्लॉक बनाएँ
-        win.play(Wait(0.5))   #0.5s प्रतीक्षा करें
+        win.play(Create(poly), run_time=1.5)   #बॉक्स और विभाजित ब्लॉक बनाएँ
+        win.play(Wait(1.0))   #1.7s प्रतीक्षा करें
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #ब्लॉक 0 के बाईं ओर एक ब्रेस लगाएँ
         t0 = b0.get_text("0.37")   #"get_text": ब्रेस के बगल का लेबल
         b2 = Brace(poly.vertical_parts[2], RIGHT)   #सबसे दाएँ ब्लॉक के दाईं ओर एक लगाएँ
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   #दोनों लेबल एक के बाद एक फ़ेड इन होते हैं
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   #0.6s प्रतीक्षा करें
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   #दोनों लेबल एक के बाद एक फ़ेड इन होते हैं
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   #1.6s प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   #एक अधिक चपटी प्रतिदर्श समष्टि
         grid.divide_horizontally(   #"divide_horizontally": प्रायिकता सूची द्वारा क्षैतिज विभाजित करें
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   #पैरामीटर "vect": विभाजन दिशा
         grid.add_title("horizontal division")   #शीर्षक विभाजन विधि बताता है (Tex में `_` न रखें)
-        win.play(Create(grid), run_time=0.8)   #तीनों ब्लॉक बनाएँ
-        win.play(Wait(0.5))   #0.5s प्रतीक्षा करें
+        win.play(Create(grid), run_time=1.5)   #तीनों ब्लॉक बनाएँ
+        win.play(Wait(1.0))   #1.7s प्रतीक्षा करें
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #प्रत्येक पंक्ति के बाईं ओर एक ब्रेस
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   #तीनों ब्रेसिज़ एक साथ फ़ेड इन होती हैं
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   #तीनों लेबल एक साथ फ़ेड इन होते हैं
-        win.play(Wait(0.6))   #0.6s प्रतीक्षा करें
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   #तीनों ब्रेसिज़ एक साथ फ़ेड इन होती हैं
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   #तीनों लेबल एक साथ फ़ेड इन होते हैं
+        win.play(Wait(1.6))   #1.6s प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 

@@ -168,7 +168,7 @@ class Hello(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena a la ventana
         text = Text("Hello, real-time-manim!")
-        win.play(FadeIn(text), run_time=1.0)   # hacer aparecer el texto gradualmente durante 1 segundo
+        win.play(FadeIn(text), run_time=1.0)   # hacer aparecer el texto gradualmente durante 1.7 segundo
         win.close()   # cerrar la ventana
 
 fast_record_scene(Hello, "hello.mp4")# exportar a hello.mp4 en el directorio del proyecto

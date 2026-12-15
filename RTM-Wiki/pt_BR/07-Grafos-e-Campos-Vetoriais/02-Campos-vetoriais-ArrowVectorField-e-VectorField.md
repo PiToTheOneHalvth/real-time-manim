@@ -50,13 +50,13 @@ class ArrowVectorFieldDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
         lab = Text(
             "color=RED, length_func=lambda x: x/3, vector_config={stroke_width:2}"
             if self.TUNED else "default: color=norm gradient, length_func=0.45*sigmoid",
             font_size=24, color=GREY_B,
         ).next_to(title, DOWN, buff=0.3)   # mostra os parâmetros atuais do construtor
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # o rótulo surge com fade vindo de baixo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # função do campo: posição -> vetor
         if self.TUNED:
             vf = ArrowVectorField(
@@ -71,8 +71,8 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # parâmetro "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # grade de amostragem
             )
-        win.play(FadeIn(vf), run_time=0.8)   # o campo de setas inteiro surge com fade
-        win.play(Wait(0.6))   # espera 0.6 s
+        win.play(FadeIn(vf), run_time=1.5)   # o campo de setas inteiro surge com fade
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -138,28 +138,29 @@ class NudgeDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
         lab = VGroup(
             Text("vf.nudge(dot, dt=1, substeps=20)   # one RK4 step",
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # rótulo de assinatura em duas linhas
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # o rótulo surge com fade vindo de baixo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # função do campo
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
                               opacity=0.4)   # um campo semitransparente como fundo
+        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
         dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # ponto de partida
-        win.play(FadeIn(vf), FadeIn(dot), run_time=0.5)   # o campo e o ponto vermelho surgem com fade
+        win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # o campo e o ponto vermelho surgem com fade
         start = dot.get_center().copy()   # lembra o ponto inicial
         vf.nudge(dot, dt=1, substeps=20)   # parâmetros "dt" / "substeps": um grande passo de RK4 (instantâneo, sem animação)
         step = Line(start, dot.get_center(), stroke_width=4, color=ORANGE)   # desenha o deslocamento deste passo
-        win.play(Create(step), run_time=0.4)   # o segmento laranja marca o deslocamento de um passo
-        win.play(Wait(0.3))   # espera 0.3 s
+        win.play(Create(step), run_time=0.9)   # o segmento laranja marca o deslocamento de um passo
+        win.play(Wait(0.8))   # espera 0.8 s
         dot.add_updater(vf.get_nudge_updater(speed=1))   # parâmetro "speed": muda para fluxo contínuo ao longo do campo
-        win.play(Wait(2.0))   # o ponto vermelho flui ao longo do campo por 2 segundos
+        win.play(Wait(3.2))   # o ponto vermelho flui ao longo do campo por 3.2 segundos
         dot.clear_updaters()   # desanexa o updater; o ponto para
-        win.play(Wait(0.6))   # espera 0.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -197,18 +198,18 @@ class SubmobjectMoveDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # rótulo de assinatura
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # o rótulo surge com fade vindo de baixo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # função do campo
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
                               color=GREEN)   # uma grade de setas verdes um pouco mais esparsa
-        win.play(FadeIn(vf), run_time=0.5)   # o campo de setas inteiro surge com fade
+        win.play(FadeIn(vf), run_time=1.0)   # o campo de setas inteiro surge com fade
         vf.start_submobject_movement(speed=1.5)   # parâmetro "speed": todas as setas derivam juntas ao longo do campo
-        win.play(Wait(2.0))   # deriva por 2 segundos
+        win.play(Wait(3.2))   # deriva por 3.2 segundos
         vf.stop_submobject_movement()   # para na posição atual
-        win.play(Wait(0.6))   # espera 0.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

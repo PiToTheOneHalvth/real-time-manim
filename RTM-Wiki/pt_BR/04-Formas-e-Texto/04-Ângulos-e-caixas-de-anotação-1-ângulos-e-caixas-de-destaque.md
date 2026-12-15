@@ -47,33 +47,33 @@ class AngleDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-Angle", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— quatro valores de quadrante: o mesmo ângulo, o arco de marcação desenhado em um quadrante diferente ——
         quads = [(1, 1), (-1, 1), (1, -1), (-1, -1)]   # o parâmetro "quadrant"
         for i, q in enumerate(quads):
             l1 = Line(ORIGIN, RIGHT * 1.6)   # o parâmetro "line1"
-            l2 = Line(ORIGIN, UP * 1.6)   # o parâmetro "line2"
+            l2 = Line(ORIGIN, LEFT * 0.9 + UP * 1.3)   # the "line2" parameter
             ang = Angle(l1, l2, radius=0.45, quadrant=q, color=ORANGE)   # os parâmetros "radius / quadrant"
-            grp = VGroup(l1, l2, ang).move_to([-4.3 + i * 2.6, 1.5, 0])
+            grp = VGroup(l1, l2, ang).move_to([-4.3 + i * 2.6, 1.9, 0])
             cap = Text("quadrant=%s" % (q,), font_size=18, color=GREY_B).next_to(grp, DOWN, buff=0.25)
-            win.play(Create(grp), FadeIn(cap), run_time=0.5)   # desenha os ângulos um a um + legendas de quadrante
+            win.play(Create(grp), FadeIn(cap), run_time=1.0)   # desenha os ângulos um a um + legendas de quadrante
 
         # —— other_angle (o ângulo reflexo) + a família dot: adiciona um ponto dentro do arco e altera seu raio/posição/cor ——
         l1 = Line(ORIGIN, RIGHT * 1.6)
         l2 = Line(ORIGIN, UP * 1.6)
         big = Angle(l1, l2, radius=1.5, other_angle=True, color=RED)   # o parâmetro "other_angle=True"
-        grp = VGroup(l1, l2, big).move_to([-1.4, -1.6, 0])
+        grp = VGroup(l1, l2, big).move_to([-1.4, -1.9, 0])
         cap = Text("other_angle=True", font_size=18, color=GREY_B).next_to(grp, DOWN, buff=0.25)
-        win.play(Create(grp), FadeIn(cap), run_time=0.5)   # ângulo reflexo + legenda
+        win.play(Create(grp), FadeIn(cap), run_time=1.0)   # ângulo reflexo + legenda
 
         l1b = Line(ORIGIN, RIGHT * 1.6)   # outra cópia do segundo lado (um objeto só pode marcar um ângulo)
         l2b = Line(ORIGIN, UP * 1.6)
         marked = Angle(l1b, l2b, radius=1.0, dot=True, dot_radius=0.12,
                        dot_distance=0.75, dot_color=YELLOW, color=TEAL)   # os parâmetros "dot / dot_radius / dot_distance / dot_color"
-        grp2 = VGroup(l1b, l2b, marked).move_to([1.6, -1.6, 0])
+        grp2 = VGroup(l1b, l2b, marked).move_to([1.6, -1.9, 0])
         cap2 = Text("dot=True dot_distance=0.75", font_size=18, color=GREY_B).next_to(grp2, DOWN, buff=0.25)
-        win.play(Create(grp2), FadeIn(cap2), run_time=0.5)   # com um ponto + legenda
+        win.play(Create(grp2), FadeIn(cap2), run_time=1.0)   # com um ponto + legenda
 
         # —— elbow=True: usa um canto de ângulo reto em vez de um arco; get_value() lê o valor do ângulo ——
         l1c = Line(ORIGIN, RIGHT * 1.6)
@@ -85,8 +85,8 @@ class AngleDemo(Scene):
         deg = (l2c.get_angle() - l1c.get_angle()) % (2 * PI)
         cap3 = Text("elbow=True (%.1f deg)" % (deg / PI * 180),
                     font_size=18, color=GREY_B).next_to(grp3, DOWN, buff=0.25)   # a diferença dos dois ângulos de direção = 90.0
-        win.play(Create(grp3), FadeIn(cap3), run_time=0.6)   # canto + leitura do ângulo
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Create(grp3), FadeIn(cap3), run_time=1.2)   # canto + leitura do ângulo
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -140,7 +140,7 @@ class AngleThreePointsDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-Angle.from_three_points", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         a = ORIGIN + LEFT * 2.2 + DOWN * 1.2   # o parâmetro "A": ponto inicial
         b = ORIGIN + LEFT * 0.2 + DOWN * 1.2   # o parâmetro "B": vértice
@@ -148,10 +148,15 @@ class AngleThreePointsDemo(Scene):
         dots = VGroup(Dot(a, radius=0.07, color=WHITE), Dot(b, radius=0.07, color=WHITE),
                       Dot(c, radius=0.07, color=WHITE))   # marca os três vértices com pequenos pontos
         ang = Angle.from_three_points(a, b, c, radius=0.7, color=GOLD)   # um ângulo a partir de três pontos (B é o vértice)
+        names = VGroup(
+            Text("A", font_size=24, color=WHITE).next_to(dots[0], DOWN, buff=0.2),
+            Text("B", font_size=24, color=GOLD).next_to(dots[1], DOWN, buff=0.2),
+            Text("C", font_size=24, color=WHITE).next_to(dots[2], UP, buff=0.2),
+        )   #label A / B / C: B is the vertex
         cap = Text("Angle.from_three_points(A, B, C)", font_size=20, color=GREY_B).to_edge(DOWN, buff=1.0)
-        win.play(FadeIn(dots), run_time=0.4)   # mostra os pontos primeiro
-        win.play(Create(ang), FadeIn(cap), run_time=0.7)   # depois desenha o ângulo
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(FadeIn(dots), FadeIn(names), run_time=0.9)   # show the dots first
+        win.play(Create(ang), FadeIn(cap), run_time=1.3)   # depois desenha o ângulo
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -200,7 +205,7 @@ class RightAngleDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-RightAngle", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— length informado explicitamente como 0.25 / 0.6, com cores diferentes ——
         l1 = Line(ORIGIN, RIGHT * 1.6)
@@ -208,14 +213,14 @@ class RightAngleDemo(Scene):
         small = RightAngle(l1, l2, length=0.25, color=RED)   # o parâmetro "length=0.25"
         grp = VGroup(l1, l2, small).move_to([-2.6, 0.8, 0])
         cap = Text("length=0.25", font_size=18, color=GREY_B).next_to(grp, DOWN, buff=0.25)
-        win.play(Create(grp), FadeIn(cap), run_time=0.5)   # marca de ângulo reto pequena + legenda
+        win.play(Create(grp), FadeIn(cap), run_time=1.0)   # marca de ângulo reto pequena + legenda
 
         l3 = Line(ORIGIN, RIGHT * 1.6)
         l4 = Line(ORIGIN, UP * 1.6)
         big = RightAngle(l3, l4, length=0.6, color=GREEN)   # o parâmetro "length=0.6"
         grp2 = VGroup(l3, l4, big).move_to([1.2, 0.8, 0])
         cap2 = Text("length=0.6", font_size=18, color=GREY_B).next_to(grp2, DOWN, buff=0.25)
-        win.play(Create(grp2), FadeIn(cap2), run_time=0.5)   # marca de ângulo reto grande + legenda
+        win.play(Create(grp2), FadeIn(cap2), run_time=1.0)   # marca de ângulo reto grande + legenda
 
         # —— length omitido: derivado dos dois lados ——
         l5 = Line(ORIGIN, RIGHT * 1.6)
@@ -223,8 +228,8 @@ class RightAngleDemo(Scene):
         auto = RightAngle(l5, l6, color=BLUE)   # não passe length (padrão None)
         grp3 = VGroup(l5, l6, auto).move_to([4.6, 0.8, 0])
         cap3 = Text("length=None (auto)", font_size=18, color=GREY_B).next_to(grp3, DOWN, buff=0.25)
-        win.play(Create(grp3), FadeIn(cap3), run_time=0.5)   # comprimento automático + legenda
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Create(grp3), FadeIn(cap3), run_time=1.0)   # comprimento automático + legenda
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -273,30 +278,30 @@ class SurroundingDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-SurroundingRectangle", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— um único objeto: amarelo brilhante padrão, buff 0.1, sem cantos arredondados ——
         sq = Square(side_length=1.4, color=BLUE, fill_opacity=0.5).move_to([-3.4, 1.2, 0])
         f1 = SurroundingRectangle(sq)   # o parâmetro "*mobjects" com apenas um objeto
         cap = Text("SurroundingRectangle(sq)", font_size=18, color=GREY_B).next_to(VGroup(sq, f1), DOWN, buff=0.25)
-        win.play(Create(sq), run_time=0.4)   # desenha primeiro o objeto emoldurado
-        win.play(Create(f1), FadeIn(cap), run_time=0.5)   # depois adiciona a moldura padrão + legenda
+        win.play(Create(sq), run_time=0.9)   # desenha primeiro o objeto emoldurado
+        win.play(Create(f1), FadeIn(cap), run_time=1.0)   # depois adiciona a moldura padrão + legenda
 
         # —— um buff maior + cantos arredondados + uma cor diferente ——
         ci = Circle(radius=0.7, color=GREEN, fill_opacity=0.5).move_to([0, 1.2, 0])
         f2 = SurroundingRectangle(ci, color=RED, buff=0.45, corner_radius=0.25)   # os parâmetros "color / buff / corner_radius"
         cap2 = Text("buff=0.45 corner_radius=0.25", font_size=18, color=GREY_B).next_to(VGroup(ci, f2), DOWN, buff=0.25)
-        win.play(Create(ci), run_time=0.4)
-        win.play(Create(f2), FadeIn(cap2), run_time=0.5)   # uma moldura larga e arredondada + legenda
+        win.play(Create(ci), run_time=0.9)
+        win.play(Create(f2), FadeIn(cap2), run_time=1.0)   # uma moldura larga e arredondada + legenda
 
         # —— vários objetos: usa a caixa delimitadora geral ——
         tri = Triangle(color=PURPLE, fill_opacity=0.5).scale(0.6).move_to([3.0, 1.0, 0])
         dot = Dot(point=[4.6, 1.8, 0], radius=0.1, color=ORANGE)
         f3 = SurroundingRectangle(tri, dot, color=TEAL, buff=0.2)   # o parâmetro "*mobjects" com dois objetos: a caixa delimitadora geral
         cap3 = Text("SurroundingRectangle(tri, dot)", font_size=18, color=GREY_B).next_to(VGroup(tri, dot, f3), DOWN, buff=0.25)
-        win.play(Create(tri), FadeIn(dot), run_time=0.4)
-        win.play(Create(f3), FadeIn(cap3), run_time=0.5)   # caixa delimitadora geral + legenda
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Create(tri), FadeIn(dot), run_time=0.9)
+        win.play(Create(f3), FadeIn(cap3), run_time=1.0)   # caixa delimitadora geral + legenda
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -351,28 +356,28 @@ class BackgroundDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-BackgroundRectangle", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— padrão: um fundo preto 75% opaco sob texto branco ——
         t1 = Text("readable", font_size=34, color=WHITE).move_to([-3.0, 1.2, 0])
         b1 = BackgroundRectangle(t1)   # valores padrão dos parâmetros: color=None (tratado como preto), fill_opacity=0.75, buff=0
-        win.play(FadeIn(b1), run_time=0.4)   # coloca o fundo primeiro
-        win.play(FadeIn(t1), run_time=0.4)   # depois adiciona o texto
+        win.play(FadeIn(b1), run_time=0.9)   # coloca o fundo primeiro
+        win.play(FadeIn(t1), run_time=0.9)   # depois adiciona o texto
 
         # —— altera a cor + adiciona um contorno + ajusta a opacidade ——
         t2 = Text("tinted", font_size=34, color=WHITE).move_to([1.4, 1.2, 0])
         b2 = BackgroundRectangle(t2, color=PURPLE, stroke_width=4, stroke_opacity=1,
                                  fill_opacity=0.5)   # os parâmetros "color / stroke_width / stroke_opacity / fill_opacity"
-        win.play(FadeIn(b2), run_time=0.4)
-        win.play(FadeIn(t2), run_time=0.4)
+        win.play(FadeIn(b2), run_time=0.9)
+        win.play(FadeIn(t2), run_time=0.9)
 
         # —— um buff maior: o fundo é um anel maior que o texto ——
         t3 = Text("padded", font_size=34, color=WHITE).move_to([-1.0, -1.4, 0])
         b3 = BackgroundRectangle(t3, color=TEAL, fill_opacity=0.9, buff=0.35)   # o parâmetro "buff=0.35"
         cap = Text("buff=0.35", font_size=18, color=GREY_B).next_to(VGroup(t3, b3), DOWN, buff=0.25)
-        win.play(FadeIn(b3), FadeIn(cap), run_time=0.4)
-        win.play(FadeIn(t3), run_time=0.4)   # o fundo é um anel maior que o texto
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(FadeIn(b3), FadeIn(cap), run_time=0.9)
+        win.play(FadeIn(t3), run_time=0.9)   # o fundo é um anel maior que o texto
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -428,35 +433,35 @@ class CrossUnderlineDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-Cross / Underline", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Cross: posição e tamanho são decididos pelo objeto riscado ——
         sq = Square(side_length=1.2, color=BLUE, fill_opacity=0.5).move_to([-3.4, 0.6, 0])
         x1 = Cross(sq)   # o parâmetro "mobject=sq": a cruz fica sobre o quadrado e seu tamanho acompanha o quadrado
         cap1 = Text("Cross(sq)", font_size=18, color=GREY_B).next_to(VGroup(sq, x1), DOWN, buff=0.25)
-        win.play(Create(sq), run_time=0.4)
-        win.play(Create(x1), FadeIn(cap1), run_time=0.5)
+        win.play(Create(sq), run_time=0.9)
+        win.play(Create(x1), FadeIn(cap1), run_time=1.0)
 
         # —— uma cor / largura / escala diferentes ——
         ci = Circle(radius=0.6, color=GREEN, fill_opacity=0.5).move_to([0, 0.6, 0])
         x2 = Cross(ci, stroke_color=YELLOW, stroke_width=14, scale_factor=1.4)   # os parâmetros "stroke_color / stroke_width / scale_factor"
         cap2 = Text("stroke_width=14 scale_factor=1.4", font_size=18, color=GREY_B).next_to(VGroup(ci, x2), DOWN, buff=0.25)
-        win.play(Create(ci), run_time=0.4)
-        win.play(Create(x2), FadeIn(cap2), run_time=0.5)
+        win.play(Create(ci), run_time=0.9)
+        win.play(Create(x2), FadeIn(cap2), run_time=1.0)
 
         # —— Underline: forneça apenas a largura e o buff (o comprimento segue a largura do objeto) ——
         t = Text("underlined", font_size=34, color=WHITE).move_to([3.4, 0.6, 0])
         u1 = Underline(t, buff=0.08, color=RED)   # o parâmetro "buff=0.08"
         cap3 = Text("Underline(t, buff=0.08)", font_size=18, color=GREY_B).next_to(VGroup(t, u1), DOWN, buff=0.35)
-        win.play(FadeIn(t), run_time=0.4)
-        win.play(Create(u1), FadeIn(cap3), run_time=0.5)
+        win.play(FadeIn(t), run_time=0.9)
+        win.play(Create(u1), FadeIn(cap3), run_time=1.0)
 
         t2 = Text("loose", font_size=34, color=WHITE).move_to([3.4, -1.6, 0])
         u2 = Underline(t2, buff=0.5, color=ORANGE)   # o parâmetro "buff=0.5": mais longe do texto
         cap4 = Text("buff=0.5", font_size=18, color=GREY_B).next_to(VGroup(t2, u2), DOWN, buff=0.35)
-        win.play(FadeIn(t2), run_time=0.4)
-        win.play(Create(u2), FadeIn(cap4), run_time=0.5)
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(FadeIn(t2), run_time=0.9)
+        win.play(Create(u2), FadeIn(cap4), run_time=1.0)
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 ```
 

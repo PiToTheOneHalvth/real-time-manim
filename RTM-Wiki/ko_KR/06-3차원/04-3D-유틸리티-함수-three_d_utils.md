@@ -56,11 +56,13 @@ class CornersDemo(ThreeDScene):
         a0 = Arrow3D(p0, p0 + 0.8 * n0, color=GREEN, thickness=0.05)   # 시작 모서리의 법선 화살표
         a1 = Arrow3D(p1, p1 + 0.8 * n1, color=GREEN, thickness=0.05)   # 끝 모서리의 법선 화살표
         tag = Text("corners(red/yellow) normals(green)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(cube, d0, d1, a0, a1, tag)   # 큐브, 모서리 마커, 법선 화살표를 씬에 추가해요
+        self.add(cube, d0, d1, a0, a1)   #add the cube, corner markers and normal arrows
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점을 설정해요
-        win.play(Wait(0.8))   # 마커를 볼 수 있도록 0.8초 멈춰요
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90° 궤도 회전을 애니메이션해요
-        win.play(Wait(0.4))   # 0.4초 멈추고 마무리해요
+        win.play(Wait(1.5))   # 마커를 볼 수 있도록 1.5초 멈춰요
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° 궤도 회전을 애니메이션해요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -119,11 +121,13 @@ class FaceNormalsDemo(ThreeDScene):
             arrows.add(Arrow3D(p, p + 0.7 * n, color=GREEN, thickness=0.05))
         tag = Text("normals at idx 0 / %d / %d" % (end_idx // 2, end_idx),   # 세 인덱스를 라벨에 넣어요
                    font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(face, arrows, tag)   # 이 면과 세 화살표를 씬에 추가해요 (큐브 전체는 필요 없어요)
+        self.add(face, arrows)   #add this face and three arrows (do not need the whole cube)
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점을 설정해요
-        win.play(Wait(0.8))   # 세 법선 화살표를 볼 수 있도록 0.8초 멈춰요
-        self.move_camera(theta=-120 * DEGREES, run_time=1.2)   # 90° 궤도 회전을 애니메이션해요
-        win.play(Wait(0.4))   # 0.4초 멈추고 마무리해요
+        win.play(Wait(1.5))   # 세 법선 화살표를 볼 수 있도록 1.5초 멈춰요
+        self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # 90° 궤도 회전을 애니메이션해요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 

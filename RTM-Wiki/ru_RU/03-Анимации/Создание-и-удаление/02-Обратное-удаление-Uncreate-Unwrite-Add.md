@@ -42,26 +42,26 @@ class UncreateDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-Uncreate", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         l1 = Text("Uncreate(mobject, reverse_rate_function=True, remover=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         lag_ratio=1.0, run_time=1.2, rate_func=smooth)",
+        l2 = Text("         lag_ratio=1.0, run_time=2.0, rate_func=smooth)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # двухстрочная метка с сигнатурой "Uncreate"
         sq = Square(side_length=1.6, color=BLUE).next_to(lab1, DOWN, buff=0.6)   # синий квадрат, который сначала рисуем, а затем стираем
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # метка появляется снизу с затуханием
-        win.play(Create(sq, run_time=1.0), run_time=1.0)   # сначала рисуем квадрат
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # метка появляется снизу с затуханием
+        win.play(Create(sq, run_time=1.7), run_time=1.7)   # сначала рисуем квадрат
         win.play(
             Uncreate(sq,                            # параметр "mobject"
                      reverse_rate_function=True,    # параметр "reverse_rate_function": воспроизведение в обратном направлении
                      remover=True,                  # параметр "remover": удаляется со сцены после стирания
                      lag_ratio=1.0,                 # параметр "lag_ratio"
-                     run_time=1.2,                  # параметр "run_time"
+                     run_time=2.0,                  # параметр "run_time"
                      rate_func=smooth),             # параметр "rate_func"
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -108,25 +108,25 @@ class UnwriteDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-Unwrite", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         l3 = Text("Unwrite(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.4, lag_ratio=0.2)",
+        l4 = Text("        run_time=2.3, lag_ratio=0.2)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # двухстрочная метка с сигнатурой "Unwrite"
         txt = Text("Goodbye Manim", font_size=44, color=GREEN).next_to(lab2, DOWN, buff=0.6)   # текст, который сначала пишем, а затем стираем
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # метка появляется снизу с затуханием
-        win.play(Write(txt, rate_func=linear, run_time=1.0), run_time=1.0)   # сначала пишем текст
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # метка появляется снизу с затуханием
+        win.play(Write(txt, rate_func=linear, run_time=1.7), run_time=1.7)   # сначала пишем текст
         win.play(
             Unwrite(txt,                            # параметр "vmobject"
                     rate_func=linear,               # параметр "rate_func": ручное стирание с постоянной скоростью
                     reverse=False,                  # параметр "reverse": не по умолчанию, стирание с начала
-                    run_time=1.4,                   # параметр "run_time"
+                    run_time=2.3,                   # параметр "run_time"
                     lag_ratio=0.2),                 # параметр "lag_ratio"
-            run_time=1.4,
+            run_time=2.3,
         )
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -169,7 +169,7 @@ class AddDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-Add", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         l5 = Text("Add(*mobjects, run_time=0.0 instant / 0.5 hold) in Succession",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # метка с сигнатурой
@@ -178,16 +178,16 @@ class AddDemo(Scene):
         dot_a = Circle(radius=0.16, color=GREEN).move_to(rect.get_left() + RIGHT * 0.7)   # первая добавляемая точка
         dot_b = Circle(radius=0.16, color=RED).move_to(rect.get_center() + RIGHT * 0.7)   # вторая добавляемая точка
         dot_c = Circle(radius=0.16, color=BLUE).move_to(rect.get_right() + LEFT * 0.7)   # добавляется в той же группе, что и "dot_b"
-        win.play(FadeIn(l5, shift=DOWN), run_time=0.4)   # метка появляется снизу с затуханием
-        win.play(Create(rect, run_time=0.8), run_time=0.8)   # рисуем жёлтую рамку
+        win.play(FadeIn(l5, shift=DOWN), run_time=0.9)   # метка появляется снизу с затуханием
+        win.play(Create(rect, run_time=1.5), run_time=1.5)   # рисуем жёлтую рамку
         win.play(
             Succession(
                 Add(dot_a, run_time=0.0),           # параметр "run_time=0.0": добавляется мгновенно
-                Wait(0.4),                          # пауза 0.4 с
-                Add(dot_b, dot_c, run_time=0.5),    # более 1 оборачивается в Group; run_time=0.5 удерживается полсекунды
+                Wait(0.9),                          # пауза 0.9 с
+                Add(dot_b, dot_c, run_time=1.0),    # более 1 оборачивается в Group; run_time=0.5 удерживается полсекунды
             ),
         )
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 

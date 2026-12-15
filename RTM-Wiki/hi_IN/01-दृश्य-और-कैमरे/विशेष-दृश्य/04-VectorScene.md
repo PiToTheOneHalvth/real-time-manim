@@ -66,27 +66,21 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # Create के साथ ग्रिड तल खींचता है
         self.plane = plane   # get_vector / add_vector दोनों self.plane पढ़ते हैं, इसलिए इसे हाथ से टाँगें
-        win.play(Wait(0.6))   # 0.6s के लिए रोकें
+        win.play(Wait(1.2))   # 2.0s के लिए रोकें
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # ग्रिड को हटा देता है
         self.add_axes(animate=True, color=WHITE)   # Create के साथ अक्ष खींचता है
-        win.play(Wait(0.4))   # 0.4s के लिए रोकें
+        win.play(Wait(0.9))   # 1.6s के लिए रोकें
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # i_hat / j_hat को स्क्रीन पर रखता है, कंस्ट्रक्टर की स्ट्रोक चौड़ाई पर
-        win.play(Wait(0.8))   # 0.8s के लिए रोकें और समाप्त करें
+        win.play(Wait(1.6))   # 1.6s के लिए रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 
 
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   # डिफ़ॉल्ट स्ट्रोक चौड़ाई
-    TAG = "6.0"
 
 
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   # एक कदम पतला
-    TAG = "2.0"
 ```
 
 यह कोड क्या करता है: पहली क्लिप (स्ट्रोक चौड़ाई 6.0) `add_plane(animate=True)` से ग्रिड को `Create` करती है और उसे हाथ से `self.plane` पर टाँगती है, फिर ग्रिड हटाने के बाद `add_axes(animate=True, color=WHITE)` से अक्ष खींचती है, और अंत में डिफ़ॉल्ट `i_hat`/`j_hat` को स्क्रीन पर रखती है — आधार सदिशों की मोटाई कंस्ट्रक्टर पैरामीटर है। दूसरी क्लिप शब्दशः वही है, बस स्ट्रोक चौड़ाई `2.0` है, और तुलना के लिए दोनों क्लिप एक ही वीडियो में जोड़ दी गई हैं।
@@ -137,12 +131,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # निर्देशांकों से सदिश बनाता है, जो GrowArrow के साथ प्रवेश करता है
-        win.play(Wait(0.8))   # 0.8s के लिए रोकें
+        win.play(Wait(1.5))   # 2.4s के लिए रोकें
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # केवल Arrow बनाता है: दृश्य में नहीं जोड़ा जाता, पंजीकृत नहीं होता
         self.add(arrow)   # कब जोड़ना है, यह स्वयं तय करें
-        win.play(Wait(0.8))   # 0.8s के लिए रोकें और समाप्त करें
+        win.play(Wait(1.6))   # 1.6s के लिए रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -200,18 +194,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # स्तंभ मैट्रिक्स [2, 1] लिखता है और उसे foreground layer में पंजीकृत करता है
-        win.play(Wait(0.8))   # 0.8s के लिए रोकें
+        win.play(Wait(1.5))   # 2.4s के लिए रोकें
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # सदिश के पास एक लेबल Write करता है; एक अक्षर तीर वाले अक्षर v के रूप में टाइपसेट होता है
-        win.play(Wait(0.8))   # 0.8s के लिए रोकें
+        win.play(Wait(1.5))   # 2.4s के लिए रोकें
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # केवल लेबल बनाता है, कोई एनिमेशन नहीं play करता; सारे पैरामीटर यहीं हैं
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # इसे स्वयं दृश्य में जोड़ें
-        win.play(Wait(0.8))   # 0.8s के लिए रोकें और समाप्त करें
+        win.play(Wait(1.6))   # 1.6s के लिए रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -270,14 +264,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # डिफ़ॉल्ट: i_hat हरा (X_COLOR), j_hat लाल (Y_COLOR)
         labels = self.get_basis_vector_labels()   # i_hat / j_hat के लिए MathTex लेबल
         self.add(basis, labels)   # इन्हें एक साथ दृश्य में जोड़ता है
-        win.play(Wait(0.9))   # 0.9s के लिए रोकें
+        win.play(Wait(1.6))   # 2.5s के लिए रोकें
 
         self.remove(basis, labels)   # डिफ़ॉल्ट रंग वाले आधार सदिशों को हटा देता है
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # manim के मानक GREEN / RED ले आता है (डिफ़ॉल्ट से अलग)
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # लेबल दोबारा इस्तेमाल होते हैं, केवल रंग बदले हैं
-        win.play(Wait(0.9))   # 0.9s के लिए रोकें और समाप्त करें
+        win.play(Wait(1.6))   # 1.6s के लिए रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -325,14 +319,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # इसे दृश्य में जोड़ता है
         plane = self.add_plane(animate=False)   # ग्रिड को सीधे स्क्रीन पर रखता है
         self.plane = plane   # सदिशों से कोई लेना-देना नहीं, बस पृष्ठभूमि
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.7s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # सदिश-से-निर्देशांक विघटन, अंत में पहले जैसा
-        win.play(Wait(0.5))   # 0.5s के लिए रोकें
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # दशमलव वाले सदिश को दशमलव लेबल मिलते हैं
-        win.play(Wait(0.5))   # 0.5s के लिए रोकें और समाप्त करें
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # RTM विंडो बंद करें
 ```
 

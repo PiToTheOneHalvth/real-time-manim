@@ -50,13 +50,13 @@ class ArrowVectorFieldDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
         lab = Text(
             "color=RED, length_func=lambda x: x/3, vector_config={stroke_width:2}"
             if self.TUNED else "default: color=norm gradient, length_func=0.45*sigmoid",
             font_size=24, color=GREY_B,
         ).next_to(title, DOWN, buff=0.3)   # 현재 생성자 매개변수 표시
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # 라벨이 아래에서 페이드 인
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 필드 함수: 위치 -> 벡터
         if self.TUNED:
             vf = ArrowVectorField(
@@ -71,8 +71,8 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # 매개변수 "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # 샘플링 그리드
             )
-        win.play(FadeIn(vf), run_time=0.8)   # 전체 화살표 필드 페이드 인
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(FadeIn(vf), run_time=1.5)   # 전체 화살표 필드 페이드 인
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -138,28 +138,29 @@ class NudgeDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
         lab = VGroup(
             Text("vf.nudge(dot, dt=1, substeps=20)   # one RK4 step",
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # 두 줄 시그니처 라벨
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # 라벨이 아래에서 페이드 인
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 필드 함수
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
                               opacity=0.4)   # 반투명 필드를 배경으로
+        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
         dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # 시작점
-        win.play(FadeIn(vf), FadeIn(dot), run_time=0.5)   # 필드와 빨간 점 페이드 인
+        win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # 필드와 빨간 점 페이드 인
         start = dot.get_center().copy()   # 시작점 기억
         vf.nudge(dot, dt=1, substeps=20)   # 매개변수 "dt" / "substeps": 큰 RK4 단계 (즉시, 애니메이션 없음)
         step = Line(start, dot.get_center(), stroke_width=4, color=ORANGE)   # 이 단계 변위 그리기
-        win.play(Create(step), run_time=0.4)   # 주황색 선분이 한 단계 변위 표시
-        win.play(Wait(0.3))   # 0.3초 대기
+        win.play(Create(step), run_time=0.9)   # 주황색 선분이 한 단계 변위 표시
+        win.play(Wait(0.8))   # 0.8초 대기
         dot.add_updater(vf.get_nudge_updater(speed=1))   # 매개변수 "speed": 연속 필드 흐름으로 전환
-        win.play(Wait(2.0))   # 빨간 점이 필드를 따라 2초간 흐름
+        win.play(Wait(3.2))   # 빨간 점이 필드를 따라 3.2초간 흐름
         dot.clear_updaters()   # 업데이터 제거; 점 정지
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -197,18 +198,18 @@ class SubmobjectMoveDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # manim 씬 "self"를 RTM 창 "win"에 바인딩
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # 시그니처 라벨
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # 라벨이 아래에서 페이드 인
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 필드 함수
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
                               color=GREEN)   # 약간 더 성긴 초록색 화살표 그리드
-        win.play(FadeIn(vf), run_time=0.5)   # 전체 화살표 필드 페이드 인
+        win.play(FadeIn(vf), run_time=1.0)   # 전체 화살표 필드 페이드 인
         vf.start_submobject_movement(speed=1.5)   # 매개변수 "speed": 모든 화살표가 함께 필드를 따라 표류
-        win.play(Wait(2.0))   # 2초간 표류
+        win.play(Wait(3.2))   # 3.2초간 표류
         vf.stop_submobject_movement()   # 현재 위치에서 정지
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 

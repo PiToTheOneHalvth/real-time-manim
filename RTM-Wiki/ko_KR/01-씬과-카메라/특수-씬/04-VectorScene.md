@@ -66,27 +66,21 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # Create로 그리드 평면을 그려요
         self.plane = plane   # get_vector / add_vector 둘 다 self.plane을 읽으므로 직접 걸어 둬요
-        win.play(Wait(0.6))   # 0.6초 멈춰요
+        win.play(Wait(1.2))   # 1.2초 멈춰요
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # 그리드를 치워요
         self.add_axes(animate=True, color=WHITE)   # Create로 축을 그려요
-        win.play(Wait(0.4))   # 0.4초 멈춰요
+        win.play(Wait(0.9))   # 0.9초 멈춰요
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # i_hat / j_hat을 생성자의 획 너비로 화면에 올려요
-        win.play(Wait(0.8))   # 0.8초 멈추고 마쳐요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마쳐요
         win.close()   # RTM 창을 닫아요
 
 
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   # 기본 획 너비
-    TAG = "6.0"
 
 
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   # 한 단계 더 얇게
-    TAG = "2.0"
 ```
 
 이 코드가 하는 일: 첫 번째 클립(획 너비 6.0)은 `add_plane(animate=True)`로 그리드를 `Create`하고 직접 `self.plane`에 걸어 둔 뒤, 그리드를 치운 다음 `add_axes(animate=True, color=WHITE)`로 축을 그리고, 마지막으로 기본 `i_hat`/`j_hat`을 화면에 올려요. 기저 벡터의 두께는 생성자 매개변수예요. 두 번째 클립은 획 너비가 `2.0`이라는 점만 빼면 한 글자도 다르지 않고, 두 클립을 하나의 영상으로 이어 비교해요.
@@ -137,12 +131,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # 좌표로 벡터를 만들고 GrowArrow로 등장시켜요
-        win.play(Wait(0.8))   # 0.8초 멈춰요
+        win.play(Wait(1.5))   # 1.5초 멈춰요
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # Arrow만 만들어요: 씬에 추가되지 않고 등록되지도 않아요
         self.add(arrow)   # 언제 추가할지는 직접 정해요
-        win.play(Wait(0.8))   # 0.8초 멈추고 마쳐요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마쳐요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -200,18 +194,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # 열 행렬 [2, 1]을 쓰고 전경 레이어에 등록해요
-        win.play(Wait(0.8))   # 0.8초 멈춰요
+        win.play(Wait(1.5))   # 1.5초 멈춰요
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # 벡터 옆에 레이블을 Write해요; 한 글자 v는 화살표가 붙은 문자로 조판돼요
-        win.play(Wait(0.8))   # 0.8초 멈춰요
+        win.play(Wait(1.5))   # 1.5초 멈춰요
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # 레이블만 만들고 애니메이션은 재생하지 않아요; 모든 매개변수는 여기 있어요
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # 직접 씬에 추가해요
-        win.play(Wait(0.8))   # 0.8초 멈추고 마쳐요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마쳐요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -270,14 +264,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # 기본값: i_hat은 녹색(X_COLOR), j_hat은 빨간색(Y_COLOR)
         labels = self.get_basis_vector_labels()   # i_hat / j_hat용 MathTex 레이블
         self.add(basis, labels)   # 둘을 함께 씬에 추가해요
-        win.play(Wait(0.9))   # 0.9초 멈춰요
+        win.play(Wait(1.6))   # 1.6초 멈춰요
 
         self.remove(basis, labels)   # 기본 색상 기저 벡터를 치워요
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # manim 표준 GREEN / RED로 바꿔 넣어요(기본값과 다름)
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # 레이블은 재사용하고 색상만 바꿔요
-        win.play(Wait(0.9))   # 0.9초 멈추고 마쳐요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마쳐요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -325,14 +319,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # 씬에 추가해요
         plane = self.add_plane(animate=False)   # 그리드를 바로 화면에 올려요
         self.plane = plane   # 벡터와는 상관없고 그냥 배경이에요
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.7s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # 벡터→좌표 분해, 끝나면 복원해요
-        win.play(Wait(0.5))   # 0.5초 멈춰요
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # 소수는 소수 레이블이 붙어요
-        win.play(Wait(0.5))   # 0.5초 멈추고 마쳐요
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # RTM 창을 닫아요
 ```
 

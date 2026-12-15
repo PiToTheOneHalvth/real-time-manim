@@ -39,16 +39,16 @@ class MoveAlongPathDemo(Scene):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         title = Text("02-MoveAlongPath", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # schreibt den Titel
+        win.play(Write(title), run_time=1.0)   # schreibt den Titel
 
-        sig = Text("MoveAlongPath(dot, path, run_time=2.0, rate_func=linear)",
+        sig = Text("MoveAlongPath(dot, path, run_time=3.2, rate_func=linear)",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # Signaturbezeichnung
         path = Circle(radius=1.9, color=GREY_B).shift(DOWN * 0.9)   # grauer kreisförmiger Pfad
         dot = Dot(radius=0.14, color=ORANGE).move_to(path.point_from_proportion(0.0))   # oranger Punkt am Startpunkt
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(dot), run_time=0.4)   # blendet Bezeichnung und Punkt ein
-        win.play(Create(path, run_time=0.8, rate_func=linear))   # zeichnet den Pfad (damit die Trajektorie sichtbar ist)
-        win.play(MoveAlongPath(dot, path, run_time=2.0, rate_func=linear))   # Parameter "path / run_time / rate_func"
-        win.play(Wait(0.6))   # wartet, um das Ergebnis zu sehen
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(dot), run_time=0.9)   # blendet Bezeichnung und Punkt ein
+        win.play(Create(path, run_time=1.5, rate_func=linear))   # zeichnet den Pfad (damit die Trajektorie sichtbar ist)
+        win.play(MoveAlongPath(dot, path, run_time=3.2, rate_func=linear))   # Parameter "path / run_time / rate_func"
+        win.play(Wait(1.6))   # wartet, um das Ergebnis zu sehen
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -97,18 +97,18 @@ class HomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         title = Text("02-Homotopy", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # schreibt den Titel
+        win.play(Write(title), run_time=1.0)   # schreibt den Titel
 
-        sig = Text("Homotopy(wave, rect, run_time=2.0, rate_func=linear)",
+        sig = Text("Homotopy(wave, rect, run_time=3.2, rate_func=linear)",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # Signaturbezeichnung
         rect = Rectangle(width=4.4, height=1.6, color=YELLOW).set_fill(YELLOW, 0.35).shift(DOWN * 1.2)   # gelbes Rechteck
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(rect), run_time=0.4)   # blendet Bezeichnung und Rechteck ein
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(rect), run_time=0.9)   # blendet Bezeichnung und Rechteck ein
 
         def wave(x, y, z, t):   # Parameter "homotopy": (x, y, z, t) -> (x', y', z')
             return (x, y + 0.45 * np.sin(2.2 * x + 2.0 * np.pi * t), z)
 
-        win.play(Homotopy(wave, rect, run_time=2.0, rate_func=linear))   # Parameter "homotopy / run_time / rate_func"
-        win.play(Wait(0.6))   # wartet, um das Ergebnis zu sehen
+        win.play(Homotopy(wave, rect, run_time=3.2, rate_func=linear))   # Parameter "homotopy / run_time / rate_func"
+        win.play(Wait(1.6))   # wartet, um das Ergebnis zu sehen
         win.close()   # schließt das RTM-Fenster
 ```
 

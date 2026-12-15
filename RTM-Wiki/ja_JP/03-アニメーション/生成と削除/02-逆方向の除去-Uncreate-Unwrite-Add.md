@@ -42,26 +42,26 @@ class UncreateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02-Uncreate", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l1 = Text("Uncreate(mobject, reverse_rate_function=True, remover=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         lag_ratio=1.0, run_time=1.2, rate_func=smooth)",
+        l2 = Text("         lag_ratio=1.0, run_time=2.0, rate_func=smooth)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行の"Uncreate"シグネチャラベル
         sq = Square(side_length=1.6, color=BLUE).next_to(lab1, DOWN, buff=0.6)   # まず描画し後で消去する青い正方形
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
-        win.play(Create(sq, run_time=1.0), run_time=1.0)   # まず正方形を描画
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
+        win.play(Create(sq, run_time=1.7), run_time=1.7)   # まず正方形を描画
         win.play(
             Uncreate(sq,                            # 引数 "mobject"
                      reverse_rate_function=True,    # 引数 "reverse_rate_function": 逆再生
                      remover=True,                  # 引数 "remover": 消去後にシーンから削除
                      lag_ratio=1.0,                 # 引数 "lag_ratio"
-                     run_time=1.2,                  # 引数 "run_time"
+                     run_time=2.0,                  # 引数 "run_time"
                      rate_func=smooth),             # 引数 "rate_func"
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -108,25 +108,25 @@ class UnwriteDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02-Unwrite", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l3 = Text("Unwrite(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.4, lag_ratio=0.2)",
+        l4 = Text("        run_time=2.3, lag_ratio=0.2)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行の"Unwrite"シグネチャラベル
         txt = Text("Goodbye Manim", font_size=44, color=GREEN).next_to(lab2, DOWN, buff=0.6)   # まず書き出し後で消去するテキスト
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
-        win.play(Write(txt, rate_func=linear, run_time=1.0), run_time=1.0)   # まずテキストを書き出す
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
+        win.play(Write(txt, rate_func=linear, run_time=1.7), run_time=1.7)   # まずテキストを書き出す
         win.play(
             Unwrite(txt,                            # 引数 "vmobject"
                     rate_func=linear,               # 引数 "rate_func": 等速の手による消去
                     reverse=False,                  # 引数 "reverse": デフォルトでない、先頭から消去
-                    run_time=1.4,                   # 引数 "run_time"
+                    run_time=2.3,                   # 引数 "run_time"
                     lag_ratio=0.2),                 # 引数 "lag_ratio"
-            run_time=1.4,
+            run_time=2.3,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -169,7 +169,7 @@ class AddDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02-Add", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l5 = Text("Add(*mobjects, run_time=0.0 instant / 0.5 hold) in Succession",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
@@ -178,16 +178,16 @@ class AddDemo(Scene):
         dot_a = Circle(radius=0.16, color=GREEN).move_to(rect.get_left() + RIGHT * 0.7)   # 最初に追加されるドット
         dot_b = Circle(radius=0.16, color=RED).move_to(rect.get_center() + RIGHT * 0.7)   # 2番目に追加されるドット
         dot_c = Circle(radius=0.16, color=BLUE).move_to(rect.get_right() + LEFT * 0.7)   # "dot_b"と同じグループで追加される
-        win.play(FadeIn(l5, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
-        win.play(Create(rect, run_time=0.8), run_time=0.8)   # 黄色いボックスを描画
+        win.play(FadeIn(l5, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
+        win.play(Create(rect, run_time=1.5), run_time=1.5)   # 黄色いボックスを描画
         win.play(
             Succession(
                 Add(dot_a, run_time=0.0),           # 引数 "run_time=0.0": 瞬時に追加
-                Wait(0.4),                          # 0.4秒の間隔
-                Add(dot_b, dot_c, run_time=0.5),    # 2つ以上はGroupにラップ。run_time=0.5で0.5秒ホールド
+                Wait(0.9),                          # 0.9秒の間隔
+                Add(dot_b, dot_c, run_time=1.0),    # 2つ以上はGroupにラップ。run_time=0.5で0.5秒ホールド
             ),
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 

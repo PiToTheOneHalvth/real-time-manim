@@ -91,24 +91,6 @@ class SceneFormDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方块放大
         win.play(Wait(0.5))   #进行 0.5s 的等待
         win.close()   #关闭 RTM 窗口
-
-
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   #同一个场景，改成实例形态
-
-
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   #同一个场景，改成无参可调用形态
-
-
-def run_callable():
-    SceneFormCallable().construct()   #无参可调用形态：一个不收参数的函数，把场景跑完
-
-
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   #类：最常用的形态
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   #实例：自己先建好再传
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   #无参可调用：流程完全自己写
 ```
 
 这段代码在做什么：三个子类只是把标签换成了 `scene = class` / `scene = instance` / `scene = callable`，场景内容一模一样；然后用三条 `fast_record_scene` 调用分别以**类、实例、无参可调用**三种形态录制，出来的三段画面对应视频里的三格。
@@ -183,15 +165,6 @@ class FpsDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方块放大
         win.play(Wait(0.5))   #进行 0.5s 的等待
         win.close()   #关闭 RTM 窗口
-
-
-class FpsDemo60(FpsDemo):
-    FPS = 60   #同一个场景，请求 60 fps
-
-
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   #fps=30：按 30 fps 出片（帧网格也跟着改成 30）
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   #fps=60：同一场景，114 帧
 ```
 
 这段代码在做什么：两段只差调用里的 `fps=30` / `fps=60`（场景里只是把数字打到标签上）。区别全在时间轴上：30 fps 那段 1.90 s 只有 57 帧，60 fps 那段是 114 帧，动作在屏幕上的速度一样。
@@ -286,6 +259,19 @@ class RecordSceneDemo(Scene):
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   #实时可见窗口录制：弹窗、按真实时间跑
+
+
+# ===== 不产视频的参数：count_only / segment / overwrite / cleanup / verbose ==
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   #count_only：只数帧，不采集也不写文件
+    print("count_only 的返回值：", result)   #out_path 照常返回，但磁盘上没有这个文件
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   #segment：按帧区间导出 BMP 目录，不是 MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   #cleanup=False：保留本次运行的临时输出
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   #overwrite=False：目标已存在就报错
+    except FileExistsError as exc:
+        print("overwrite=False 的报错：", exc)   #FileExistsError：target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   #verbose=False：不打进度行
 ```
 
 这段代码在做什么：场景内容和前面一样（标签换成 `record_scene = live window`），但录制走的是 `record_scene`——你会看到窗口真的弹出来把动画播完，控制台打印 `[Record] Recording to ... at 60 fps`，收尾时报告 `Captured N frames in X.Xs (... fps), encoding ...`。
@@ -294,7 +280,7 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 
 <video src="assets/RTM output/05-RTM的录制与窗口参数-record_scene.mp4" controls width="560"></video>
 
-> 提醒：实时录制的**帧数不保证和离线渲染对齐**——它按墙钟走（含窗口启动/收尾时间），抓屏速度还受机器性能限制（本机实测约 6.5 帧/秒抓屏，成片按实际时长重排到 60fps，画面略卡但节奏正确：130 帧 / 2.17s，对比离线的 114 帧 / 1.90s）。
+> 提醒：`record_scene` 是**逐帧抓取**——渲染线程每画完一帧就读一次 framebuffer 直接送编码器，所以帧数与离线渲染一致（本机实测 114 帧 / 1.90s，和上面的离线片同长）。它需要一块可见窗口、按真实时间把动画播完；要帧级可复现又不想弹窗，用 `fast_record_scene`。
 >
 > 要帧级可复现的输出，用 `fast_record_scene`。
 
@@ -427,8 +413,8 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   #窗口参数：尺寸 + 是否隐藏
-    W, H = 960, 540   #窗口尺寸：请求多少就出多少（偶数边长，320–7680）
+    SIZE = "MLWindow(960, 540)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）
+    W, H = 960, 540   #请求 960x540：真的出 960x540
 
     def construct(self):
         win = MLWindow(self.W, self.H)   #创建一个 RTM 窗口：“w” / “h” 就是这两个参数
@@ -440,19 +426,9 @@ class MLWindowDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方块放大
         win.play(Wait(0.5))   #进行 0.5s 的等待
         win.close()   #关闭 RTM 窗口
-
-
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   #换成 1:1：画面宽度随像素宽高比变成 8（frame_width = 8 * w / h）
-    W, H = 1080, 1080   #正方形输出：to_edge(UP) / 居中 依然和 ManimCE 一致
-
-
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   #hidden=True：窗口从不弹出（屏幕放不下的尺寸一律用它）
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   #1:1 输出：居中元素的位置由 frame_width 决定
 ```
 
-这段代码在做什么：`MLWindowDemo` 请求 `MLWindow(1920, 1080)`、`MLWindowBig` 请求 `MLWindow(1080, 1080)`；两段都 `hidden=True`（离线满速、不弹窗），标签把请求的尺寸写在画面上。
+这段代码在做什么：`MLWindowDemo` 请求 `MLWindow(960, 540)`、`MLWindowBig` 请求 `MLWindow(1080, 1080)`；两段都 `hidden=True`（离线满速、不弹窗），标签把请求的尺寸写在画面上。
 
 960×540（16:9）：
 
@@ -535,7 +511,7 @@ def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
 
 背景色是唯一接线的 config 键，见 [01-画质与输出](01-画质与输出.md)。
 
-出片情况：`scene_forms` 342 帧 / 5.70s、`out_path` 114 帧 / 1.90s、`fps-30` 57 帧 / 1.90s（30 fps）、`fps-60` 114 帧 / 1.90s、`mlwindow-540` 与 `mlwindow-1080` 各 114 帧 / 1.90s；`record_scene` 130 帧 / 2.17s。两段 fps 的画面逐帧对齐，只有帧数不同——这正是帧率被真正采纳的证据。
+出片情况：`scene_forms` 342 帧 / 5.70s、`out_path` 114 帧 / 1.90s、`fps-30` 57 帧 / 1.90s（30 fps）、`fps-60` 114 帧 / 1.90s、`mlwindow-540` 与 `mlwindow-1080` 各 114 帧 / 1.90s；`record_scene` 114 帧 / 1.90s。两段 fps 的画面逐帧对齐，只有帧数不同——这正是帧率被真正采纳的证据。
 
 ---
 

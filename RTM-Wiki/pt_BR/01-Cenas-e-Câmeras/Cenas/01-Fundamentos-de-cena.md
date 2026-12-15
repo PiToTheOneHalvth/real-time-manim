@@ -59,8 +59,8 @@ class CtorDemo(Scene):
         row = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   #cria quadrados na ordem de índices embaralhada
         row.arrange(RIGHT, buff=0.3).to_edge(DOWN)   #organiza da esquerda para a direita em uma linha; ordem de cores = ordem do embaralhamento
         self.add(info, row)   #adiciona os rótulos e esta linha de quadrados à cena
-        win.play(FadeIn(row), run_time=0.5)   #faz a linha inteira aparecer com fade in
-        win.play(Wait(0.5))   #espera 0.5s
+        win.play(FadeIn(row), run_time=1.0)   #faz a linha inteira aparecer com fade in
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -108,8 +108,8 @@ class LifeDemo(Scene):
         win.scene = self   #vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #título na tela
         self.add(title)   #adiciona o título à cena
-        win.play(Create(self.square), run_time=0.8)   #desenha o quadrado preparado em setup()
-        win.play(Wait(0.5))   #espera 0.5s
+        win.play(Create(self.square), run_time=1.5)   #desenha o quadrado preparado em setup()
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -171,8 +171,8 @@ class TimeDemo(Scene):
 
         label.add_updater(show_time)   #updater no nível do mobject: o RTM o aciona a cada quadro
         self.add(sq, label)   #adiciona o quadrado e o rótulo à cena
-        win.play(sq.animate.shift(RIGHT * 4), run_time=0.8, rate_func=linear)   #o quadrado se move para a direita a velocidade constante
-        win.play(Wait(0.4))   #espera 0.4s
+        win.play(sq.animate.shift(RIGHT * 4), run_time=1.5, rate_func=linear)   #o quadrado se move para a direita a velocidade constante
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 

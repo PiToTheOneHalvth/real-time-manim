@@ -43,27 +43,27 @@ class RectangleDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-Rectangle", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         # —— 4x2 par défaut ——
         r1 = Rectangle(color=BLUE)   # le paramètre color : WHITE par défaut
         r1.move_to([-4.4, 1.4, 0])   # width=4.0 / height=2.0 par défaut
         cap1 = Text("Rectangle()  4x2", font_size=19, color=GREY_B).move_to([-4.4, 0.1, 0])
-        win.play(Create(r1), FadeIn(cap1), run_time=0.6)   # dessiner le rectangle par défaut + légende
+        win.play(Create(r1), FadeIn(cap1), run_time=1.2)   # dessiner le rectangle par défaut + légende
 
         # —— width / height donnés explicitement ——
         r2 = Rectangle(width=2.4, height=1.6, color=GREEN)   # les paramètres « width / height »
         r2.move_to([0, 1.4, 0])   # étroit et court
         cap2 = Text("width=2.4 height=1.6", font_size=19, color=GREY_B).move_to([0, 0.1, 0])
-        win.play(Create(r2), FadeIn(cap2), run_time=0.6)   # dessiner la taille personnalisée + légende
+        win.play(Create(r2), FadeIn(cap2), run_time=1.2)   # dessiner la taille personnalisée + légende
 
         # —— grid_xstep / grid_ystep : dessiner une grille à l'intérieur du rectangle ——
         r3 = Rectangle(width=3.2, height=1.8, color=ORANGE,
                        grid_xstep=0.8, grid_ystep=0.6)   # les paramètres « grid_xstep / grid_ystep »
         r3.move_to([4.4, 1.4, 0])   # l'intérieur est découpé en petites cellules
         cap3 = Text("grid_xstep=0.8 grid_ystep=0.6", font_size=19, color=GREY_B).move_to([4.4, 0.1, 0])
-        win.play(Create(r3), FadeIn(cap3), run_time=0.6)   # dessiner le rectangle quadrillé + légende
-        win.play(Wait(0.4))   # maintenir pour voir le résultat
+        win.play(Create(r3), FadeIn(cap3), run_time=1.2)   # dessiner le rectangle quadrillé + légende
+        win.play(Wait(1.6))   # maintenir pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
 
@@ -109,25 +109,25 @@ class SquareDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-Square", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         sq1 = Square(color=BLUE, fill_opacity=0.5)   # side_length=2.0 par défaut
         sq1.move_to([-3.6, 0.4, 0])
         cap1 = Text("Square()  2.0", font_size=19, color=GREY_B).move_to([-3.6, -1.5, 0])
-        win.play(Create(sq1), FadeIn(cap1), run_time=0.6)   # dessiner le carré par défaut + légende
+        win.play(Create(sq1), FadeIn(cap1), run_time=1.2)   # dessiner le carré par défaut + légende
 
         sq2 = Square(side_length=1.2, color=TEAL, fill_opacity=0.5)   # le paramètre « side_length »
         sq2.move_to([0, 0.4, 0])
         cap2 = Text("side_length=1.2", font_size=19, color=GREY_B).move_to([0, -1.5, 0])
-        win.play(Create(sq2), FadeIn(cap2), run_time=0.6)   # dessiner le petit carré + légende
+        win.play(Create(sq2), FadeIn(cap2), run_time=1.2)   # dessiner le petit carré + légende
 
         # —— side_length est un attribut lisible et modifiable : l'assigner modifie la forme sur place ——
         sq3 = Square(color=PURPLE, fill_opacity=0.5)
         sq3.move_to([4.0, 0.4, 0])
         cap3 = Text("sq.side_length = 2.6", font_size=19, color=GREY_B).move_to([4.0, -1.5, 0])
-        win.play(Create(sq3), FadeIn(cap3), run_time=0.6)   # dessiner d'abord à la taille par défaut
+        win.play(Create(sq3), FadeIn(cap3), run_time=1.2)   # dessiner d'abord à la taille par défaut
         sq3.side_length = 2.6   # 2.0 par défaut ; l'assignation modifie immédiatement la forme (sans reconstruction)
-        win.play(Wait(0.5))   # maintenir après l'assignation pour que le changement soit visible
+        win.play(Wait(1.6))   # maintenir après l'assignation pour que le changement soit visible
         win.close()   # fermer la fenêtre RTM
 
 
@@ -174,21 +174,21 @@ class RoundedDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-RoundedRectangle", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         rr1 = RoundedRectangle(corner_radius=0.5, width=3.4, height=1.6,
                                color=TEAL, fill_opacity=0.5)   # le paramètre « corner_radius=0.5 »
         rr1.move_to([0, 1.3, 0])
         cap1 = Text("RoundedRectangle(corner_radius=0.5)", font_size=19, color=GREY_B).move_to([0, 0.2, 0])
-        win.play(Create(rr1), FadeIn(cap1), run_time=0.6)   # les quatre coins ont le même rayon + légende
+        win.play(Create(rr1), FadeIn(cap1), run_time=1.2)   # les quatre coins ont le même rayon + légende
 
         rr2 = RoundedRectangle(corner_radius=[0.05, 0.35, 0.65, 1.0],
                                width=3.4, height=1.6,
                                color=PURPLE, fill_opacity=0.5)   # le paramètre « corner_radius=[quatre valeurs] »
         rr2.move_to([0, -1.6, 0])
         cap2 = Text("corner_radius=[0.05, 0.35, 0.65, 1.0]", font_size=19, color=GREY_B).move_to([0, -2.7, 0])
-        win.play(Create(rr2), FadeIn(cap2), run_time=0.6)   # un rayon différent à chaque coin + légende
-        win.play(Wait(0.4))   # maintenir pour voir le résultat
+        win.play(Create(rr2), FadeIn(cap2), run_time=1.2)   # un rayon différent à chaque coin + légende
+        win.play(Wait(1.6))   # maintenir pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
 
@@ -237,18 +237,20 @@ class CutoutDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-Cutout", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         main = Rectangle(width=5.0, height=2.6, color=TEAL,
                          fill_opacity=0.9).move_to([-2.4, -0.4, 0])   # la forme principale (avec remplissage)
         # les paramètres « main_shape / *mobjects » : chaque forme qui suit est découpée dans la forme principale
-        cut = Cutout(main,
-                     Circle(radius=0.55, color=WHITE).move_to([-4.0, -0.4, 0]),   # découper un trou rond
-                     Triangle(color=WHITE).scale(0.7).move_to([-1.2, -0.4, 0]))   # et découper un trou triangulaire
+        hole1 = Circle(radius=0.55, color=WHITE).move_to([-4.0, -0.4, 0])   #circle to cut out
+        hole2 = Triangle(color=WHITE).scale(0.7).move_to([-1.2, -0.4, 0])   # cut a round hole
+        cut = Cutout(main, hole1.copy(), hole2.copy())   # and cut a triangular hole
         cap = Text("Cutout(main, Circle, Triangle)", font_size=19, color=GREY_B).move_to([-2.4, -2.1, 0])
-        win.play(Create(main), run_time=0.5)   # dessiner d'abord la forme principale
-        win.play(Create(cut), FadeIn(cap), run_time=0.8)   # remplacer par la forme trouée + légende
-        win.play(Wait(0.4))   # maintenir pour voir le résultat
+        win.play(Create(main), run_time=1.0)   #draw the main shape first
+        win.play(FadeIn(hole1), FadeIn(hole2), run_time=1.0)   #then show the two outlines to cut out
+        win.play(FadeOut(hole1), FadeOut(hole2), FadeIn(cut),   #the subtraction moment: outlines vanish, holes remain
+                 FadeIn(cap), run_time=1.5)
+        win.play(Wait(1.6))   #hold to view the result
         win.close()   # fermer la fenêtre RTM
 
 
@@ -295,16 +297,16 @@ class ConvexHullDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03b-ConvexHull", font_size=28, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         pts = [[-4.6, -1.2, 0], [-3.2, 1.4, 0], [-1.6, 0.2, 0], [-2.2, -1.6, 0],
                [-0.6, 1.0, 0], [0.4, -0.8, 0], [-1.0, 1.8, 0]]   # sept points irréguliers
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in pts])   # dessiner d'abord les points
         hull = ConvexHull(*pts, color=GREEN, fill_opacity=0.4)   # les paramètres « *points / tolerance »
         cap = Text("ConvexHull(*points, tolerance=1e-05)", font_size=19, color=GREY_B).move_to([-2.2, -2.7, 0])
-        win.play(FadeIn(dots), run_time=0.5)   # les points dispersés
-        win.play(FadeIn(hull), FadeIn(cap), run_time=0.8)   # l'enveloppe convexe + légende
-        win.play(Wait(0.4))   # maintenir pour voir le résultat
+        win.play(FadeIn(dots), run_time=1.0)   # les points dispersés
+        win.play(FadeIn(hull), FadeIn(cap), run_time=1.5)   # l'enveloppe convexe + légende
+        win.play(Wait(1.6))   # maintenir pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 ```
 

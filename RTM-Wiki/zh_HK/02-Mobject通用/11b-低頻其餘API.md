@@ -64,17 +64,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   #五個互不相同的散亂位置
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   #先散亂擺放
         self.add(v)   #進場景
-        win.play(Wait(0.4))   #看清初始散亂位置
+        win.play(Wait(0.9))   #看清初始散亂位置
         v.sort()   #sort：按當前中心 x 從左到右改列表順序
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   #按列表順序排成一行：顏色按位置排好
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   #按列表順序排成一行：顏色按位置排好
         v.invert(recursive=False)   #invert：反轉列表順序
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   #順序整個反過來
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   #順序整個反過來
         random.seed(7)   #固定隨機種子，便於復現
         v.shuffle(recursive=False)   #shuffle：隨機打亂
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   #隨機順序
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   #隨機順序
         v.sort(submob_func=lambda m: str(m.color))   #submob_func 優先級更高：按顏色名排序
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   #顏色名從 A 到 Z
-        win.play(Wait(0.4))   #進行 0.4s 的等待
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   #顏色名從 A 到 Z
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -120,12 +120,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   #進場景
         v.apply_to_family(lambda m: m.set_stroke(width=6))   #對每個有頂點的成員調用一次
-        win.play(FadeIn(v), run_time=0.4)   #粗描邊的方塊淡入
+        win.play(FadeIn(v), run_time=0.9)   #粗描邊的方塊淡入
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   #兩個圓
         self.add(g)   #進場景
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   #對圓同樣生效
-        win.play(FadeIn(g), run_time=0.4)   #紅粗描邊的圓淡入
-        win.play(Wait(0.4))   #進行 0.4s 的等待
+        win.play(FadeIn(g), run_time=0.9)   #紅粗描邊的圓淡入
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -177,14 +177,14 @@ class PathDemo(Scene):
         pieces = line.get_pieces(4)   #切成 4 段
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   #進場景
-        win.play(FadeIn(pieces), run_time=0.5)   #四段漸變色顯示
+        win.play(FadeIn(pieces), run_time=1.0)   #四段漸變色顯示
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   #圓：曲線上的取點更直觀
         self.add(c)   #進場景
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   #反算比例
-        win.play(FadeIn(c), run_time=0.4)   #圓淡入
-        win.play(Wait(0.4))   #進行 0.4s 的等待
+        win.play(FadeIn(c), run_time=0.9)   #圓淡入
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 

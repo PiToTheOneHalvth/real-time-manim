@@ -28,6 +28,7 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 6)))
 from real_time_manim import (  # noqa: E402
     DOWN,
+    GREY_B,
     UP,
     YELLOW,
     LinearTransformationScene,
@@ -50,6 +51,7 @@ def say_low(cap, text):   #ComposeDemo 专用：说明放底部，给顶部的 a
 class CtorBase(LinearTransformationScene):
     KW = {}            #子类填要传给 LinearTransformationScene.__init__ 的构造参数
     LABEL = ""         #子类填本段的标题文字
+    NOTE = ""          #子类填一句“这段该看哪里”
     TRANSFORM = False  #True 的子类在结尾播一次剪切
 
     def __init__(self, **kwargs):
@@ -62,31 +64,38 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   #顶部标题显示当前构造参数
         cap.to_edge(UP)   #标题挪到画面顶端
         self.add(cap)   #放进场景（网格与基向量由 setup 自动加好）
-        win.play(Wait(1.3))   #停 1.3s 看清默认布景
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #第二行：这组参数改了什么
+            self.add(note)
+        win.play(Wait(2.1))   #停 2.1s 看清默认布景
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   #一次水平剪切：残影开关的效果才看得见
-            win.play(Wait(0.6))   #停 0.6s 看残影
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   #一次水平剪切：残影开关的效果才看得见
+            win.play(Wait(1.6))   #停 1.6s 看残影
         win.close()   #关闭 RTM 窗口
 
 
 class LtsPlain(CtorBase):
     LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   #默认布景
+    NOTE = "两层网格 + 两条基向量：这就是后面的对照组"
     KW = {}                                          #空字典 = 用 manim 的默认值
 
 
 class LtsCoords(CtorBase):
     LABEL = "show_coordinates=True"                 #背景网格显示刻度数字
+    NOTE = "网格交叉点上多了刻度数字（其余同对照组）"
     KW = {"show_coordinates": True}
 
 
 class LtsBgOff(CtorBase):
     LABEL = "include_background/foreground_plane=False"   #两个网格平面都不要
+    NOTE = "两层网格都不画了，只剩基向量"
     KW = {"include_background_plane": False,              #关掉背景平面
           "include_foreground_plane": False}              #关掉前景平面：画面只剩基向量
 
 
 class LtsGhost(CtorBase):
     LABEL = "leave_ghost_vectors=True"              #变换后保留基向量残影
+    NOTE = "剪切后旧的基向量留在原地当残影"
     KW = {"leave_ghost_vectors": True}
     TRANSFORM = True                                #本段要播一次变换
 
@@ -102,20 +111,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   #放进场景
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   #水平剪切：整格向右上斜
-        win.play(Wait(0.5))   #停 0.5s
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   #水平剪切：整格向右上斜
+        win.play(Wait(1.0))   #停 1.0s
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   #求 M 的逆并施加：撤销上一步
-        win.play(Wait(0.5))   #停 0.5s
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   #求 M 的逆并施加：撤销上一步
+        win.play(Wait(1.0))   #停 1.0s
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   #传入 M，实际施加 M 的转置（竖直剪切）
-        win.play(Wait(0.5))   #停 0.5s
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   #传入 M，实际施加 M 的转置（竖直剪切）
+        win.play(Wait(1.0))   #停 1.0s
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   #施加转置之逆：又回到原网格
-        win.play(Wait(0.6))   #停 0.6s 收工
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   #施加转置之逆：又回到原网格
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 
@@ -140,12 +149,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   #tanh 保证有界
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   #先细分平面再施加函数
-        win.play(Wait(0.6))   #停 0.6s
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   #先细分平面再施加函数
+        win.play(Wait(1.2))   #停 1.2s
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   #直接对每个点施加函数
-        win.play(Wait(0.6))   #停 0.6s 收工
+        self.apply_function(squash, run_time=2.5)   #直接对每个点施加函数
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 
@@ -162,29 +171,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   #顶部大标题（自动加背景条、进前景层）
                        scale_factor=0.9, animate=True)   #animate=True 时内部播 Write
-        win.play(Wait(0.7))   #停 0.7s
+        win.play(Wait(1.3))   #停 1.3s
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   #画出单位正方形（DrawBorderThenFill）
-        win.play(Wait(0.5))   #停 0.5s
+        win.play(Wait(1.0))   #停 1.0s
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   #放一个向量并登记进 moving_vectors
-        win.play(Wait(0.6))   #停 0.6s
+        win.play(Wait(1.2))   #停 1.2s
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   #写出列矩阵坐标
-        win.play(Wait(0.6))   #停 0.6s
+        win.play(Wait(1.2))   #停 1.2s
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   #变换时会自动改写的标签
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   #停 0.6s
+        win.play(Wait(1.2))   #停 1.2s
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   #旋转 90°：方块变竖、标签随矩阵改写
-        win.play(Wait(0.7))   #停 0.7s 收工
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   #旋转 90°：方块变竖、标签随矩阵改写
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 

@@ -60,51 +60,15 @@ class CtorAngleDemo(ThreeDScene):
         self.camera.add_fixed_in_frame_mobjects(cap)   #den Titel an den Bildschirm anheften, damit er sich nicht mit der Kamera dreht
         cap.to_edge(UP)   #den Titel an den oberen Rand des Bildes verschieben
         self.add(axes, cube, cap)   #die Achsen, den Würfel und den Titel zur Szene hinzufügen
-        win.play(FadeIn(cube), run_time=0.5)   #der Würfel blendet ein: die Ansicht ist bereits angewinkelt
-        win.play(Wait(1.2))   #1,2 s halten: die initiale Ansicht aus den Konstruktorparametern wirkt direkt
+        win.play(FadeIn(cube), run_time=1.0)   #der Würfel blendet ein: die Ansicht ist bereits angewinkelt
+        win.play(Wait(2.0))   #1,2.0 s halten: die initiale Ansicht aus den Konstruktorparametern wirkt direkt
         win.close()   #das RTM-Fenster schließen
 
 
-class CtorLightDemo(ThreeDScene):
-    def __init__(self, **kwargs):
         #auch "light_source_start_point" mit partial in den Konstruktor übergeben: das Licht wechselt nach oben-rechts-vorne
-        super().__init__(camera_class=partial(
-            ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
-        win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
-        self.play = win.play   #eine Szenenmethode ruft intern self.play auf, daher zuerst an das Fenster verbinden
-        axes = ThreeDAxes()   #die standardmäßigen 3D-Achsen
-        cube = Cube(side_length=1.5).set_color(BLUE)   #ein blauer Würfel als Referenz
-        cap = Text("ctor light=9U+7R+10O", font_size=30, color=YELLOW)   #Beschriftung oben
-        self.camera.add_fixed_in_frame_mobjects(cap)   #den Titel an den Bildschirm anheften
-        cap.to_edge(UP)   #den Titel an den oberen Rand des Bildes verschieben
-        self.add(axes, cube, cap)   #die Achsen, den Würfel und den Titel zur Szene hinzufügen
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #die Ansicht explizit auf den Winkel des vorherigen Segments zurücksetzen, um nur die Beleuchtung zu vergleichen
-        win.play(FadeIn(cube), run_time=0.5)   #der Würfel blendet ein: seine hellen/dunklen Flächen sind entgegengesetzt zum vorherigen Segment
-        win.play(Wait(1.0))   #1,0 s halten
-        win.close()   #das RTM-Fenster schließen
 
 
-class CtorShadingDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
-        win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
-        self.play = win.play   #eine Szenenmethode ruft intern self.play auf, daher zuerst an das Fenster verbinden
-        axes = ThreeDAxes()   #die standardmäßigen 3D-Achsen
-        cube = Cube(side_length=1.5).set_color(BLUE)   #ein blauer Würfel als Referenz
-        cap = Text("should_apply_shading=True", font_size=30, color=YELLOW)   #Beschriftung oben
-        self.camera.add_fixed_in_frame_mobjects(cap)   #den Titel an den Bildschirm anheften
-        cap.to_edge(UP)   #den Titel an den oberen Rand des Bildes verschieben
-        self.add(axes, cube, cap)   #die Achsen, den Würfel und den Titel zur Szene hinzufügen
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #die Ansicht explizit setzen
-        win.play(FadeIn(cube), run_time=0.5)   #der Würfel blendet ein: die Flächen haben unterschiedliche Helligkeit
-        win.play(Wait(0.7))   #0,7 s halten
-        self.camera.should_apply_shading = False   #Schattierung ausschalten: alle Flächen werden zur gleichen Farbe
-        cap.become(Text("should_apply_shading=False", font_size=30, color=YELLOW).to_edge(UP))   #den Beschriftungstext entsprechend austauschen
-        win.play(Wait(1.0))   #1,0 s halten, um die flache Farbe zu sehen
-        win.close()   #das RTM-Fenster schließen
+
 ```
 
 Was dieser Code tut: drei gegenübergestellte Segmente.
@@ -173,54 +137,18 @@ class ViewZoomDemo(ThreeDScene):
         cam.add_fixed_in_frame_mobjects(info)   #die Messwerte ebenfalls an den Bildschirm anheften
         self.add(axes, cube, cap, info)   #die Achsen, den Würfel, den Titel und die Messwerte zur Szene hinzufügen
         self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #die Ansicht explizit setzen
-        win.play(FadeIn(cube), run_time=0.5)   #der Würfel blendet ein
+        win.play(FadeIn(cube), run_time=1.0)   #der Würfel blendet ein
         cam.set_focal_distance(18.0)   #die Brennweite ändern: wirkt sofort
         cam.set_zoom(1.15)   #den Zoom ändern: wirkt sofort
         info.become(Text("phi=%.2f theta=%.2f gamma=%.2f zoom=%.2f focal=%.1f" % (
             cam.get_phi(), cam.get_theta(), cam.get_gamma(), cam.get_zoom(), cam.get_focal_distance()),
             font_size=24, color=WHITE).next_to(cap, DOWN))   #die Messwerte aktualisieren
-        win.play(Wait(1.2))   #1,2 s halten, um das gezoomte Bild zu sehen
+        win.play(Wait(2.0))   #1,2.0 s halten, um das gezoomte Bild zu sehen
         win.close()   #das RTM-Fenster schließen
 
 
-class ViewTrackerDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
-        win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
-        self.play = win.play   #eine Szenenmethode ruft intern self.play auf, daher zuerst an das Fenster verbinden
-        cam = self.camera   #die eingebaute ThreeDCamera von ThreeDScene
-        axes = ThreeDAxes()   #die standardmäßigen 3D-Achsen
-        cube = Cube(side_length=1.5).set_color(BLUE)   #ein blauer Würfel als Referenz
-        cap = Text("get_value_trackers()[1].animate.set_value(-1.2)", font_size=26, color=YELLOW)   #Beschriftung oben
-        cam.add_fixed_in_frame_mobjects(cap)   #den Titel an den Bildschirm anheften
-        cap.to_edge(UP)   #den Titel an den oberen Rand des Bildes verschieben
-        self.add(axes, cube, cap)   #die Achsen, den Würfel und den Titel zur Szene hinzufügen
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #die Ansicht explizit setzen
-        trackers = cam.get_value_trackers()   #5 ValueTrackers: phi, theta, focal_distance, gamma, zoom
-        win.play(FadeIn(cube), run_time=0.5)   #der Würfel blendet ein
-        win.play(trackers[1].animate.set_value(-1.2), run_time=1.0)   #den Theta-Tracker animieren: die Kamera umkreist
-        win.play(Wait(0.6))   #0,6 s halten und abschließen
-        win.close()   #das RTM-Fenster schließen
 
 
-class ViewAngleDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
-        win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
-        self.play = win.play   #eine Szenenmethode ruft intern self.play auf, daher zuerst an das Fenster verbinden
-        cam = self.camera   #die eingebaute ThreeDCamera von ThreeDScene
-        axes = ThreeDAxes()   #die standardmäßigen 3D-Achsen
-        cube = Cube(side_length=1.5).set_color(BLUE)   #ein blauer Würfel als Referenz
-        cap = Text("set_phi(0.6) / set_gamma(0.25)", font_size=28, color=YELLOW)   #Beschriftung oben
-        cam.add_fixed_in_frame_mobjects(cap)   #den Titel an den Bildschirm anheften
-        cap.to_edge(UP)   #den Titel an den oberen Rand des Bildes verschieben
-        self.add(axes, cube, cap)   #die Achsen, den Würfel und den Titel zur Szene hinzufügen
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #die Ansicht explizit setzen
-        win.play(FadeIn(cube), run_time=0.5)   #der Würfel blendet ein
-        cam.set_phi(0.6)   #den Polarwinkel ändern: wirkt sofort, eine flachere Draufsicht
-        cam.set_gamma(0.25)   #den Rollwinkel ändern: wirkt sofort, das Bild rollt um die Ansichtsachse
-        win.play(Wait(1.2))   #1,2 s halten, um die Ansicht nach dem Sprung zu sehen
-        win.close()   #das RTM-Fenster schließen
 ```
 
 Was dieser Code tut: Jedes Segment demonstriert eine Art der Verwendung.
@@ -282,13 +210,13 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #Beschriftung: nur die Orientierung ist gesperrt, die Position bleibt im 3D-Raum
         self.add(axes, cube, tag, title)   #die vier Objekte zur Szene hinzufügen: die add_fixed_* der Kamera registrieren nur den Zeichenmodus, sie fügen nicht automatisch hinzu
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #die Ansicht explizit setzen
-        win.play(Wait(0.8))   #0,8 s halten, um die Positionen der beiden Objekte zu sehen
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   #um 90° kreisen: der Titel bewegt sich nicht, die Beschriftung bewegt sich mit dem Würfel über das Bild
-        win.play(Wait(0.4))   #0,4 s halten
+        win.play(Wait(1.5))   #0,8 s halten, um die Positionen der beiden Objekte zu sehen
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #um 90° kreisen: der Titel bewegt sich nicht, die Beschriftung bewegt sich mit dem Würfel über das Bild
+        win.play(Wait(0.9))   #0,5.5 s halten
         cam.remove_fixed_in_frame_mobjects(title)   #das Anheften an den Bildschirm rückgängig machen
         cam.remove_fixed_orientation_mobjects(tag)   #die Orientierungssperre rückgängig machen
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   #erneut kreisen: beide Objekte werden zu gewöhnlichen 3D-Objekten
-        win.play(Wait(0.4))   #0,4 s halten und abschließen
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #erneut kreisen: beide Objekte werden zu gewöhnlichen 3D-Objekten
+        win.play(Wait(1.6))   #0,1.6 s halten und abschließen
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -347,31 +275,10 @@ class ProjectDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN)   #das Projektionsergebnis auf den Bildschirm bringen
         cam.add_fixed_in_frame_mobjects(info)   #die Messwerte an den Bildschirm anheften
         self.add(info)   #die Messwerte zur Szene hinzufügen
-        win.play(Wait(1.2))   #1,2 s halten, um die Projektionswerte zu sehen
+        win.play(Wait(2.0))   #1,2.0 s halten, um die Projektionswerte zu sehen
         win.close()   #das RTM-Fenster schließen
 
 
-class ExponentialDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
-        win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
-        self.play = win.play   #eine Szenenmethode ruft intern self.play auf, daher zuerst an das Fenster verbinden
-        cam = self.camera   #die eingebaute ThreeDCamera von ThreeDScene
-        axes = ThreeDAxes()   #die standardmäßigen 3D-Achsen
-        near = Cube(side_length=1.2).set_color(BLUE)   #der nahe Würfel
-        far = Cube(side_length=1.2).set_color(GREEN).shift(DOWN * 2.5 + RIGHT * 2.5)   #der ferne Würfel
-        cap = Text("exponential_projection=False", font_size=28, color=YELLOW)   #Beschriftung oben
-        cam.add_fixed_in_frame_mobjects(cap)   #den Titel an den Bildschirm anheften
-        cap.to_edge(UP)   #den Titel an den oberen Rand des Bildes verschieben
-        self.add(axes, near, far, cap)   #die Achsen, die beiden Würfel und den Titel zur Szene hinzufügen
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #die Ansicht explizit setzen
-        cam.set_focal_distance(6.0)   #die Brennweite näher heranziehen: stärkere Perspektive, damit der Unterschied zwischen den beiden Projektionen sichtbar wird
-        win.play(FadeIn(near, far), run_time=0.5)   #die beiden Würfel blenden ein
-        win.play(Wait(0.8))   #0,8 s halten, um die gewöhnliche Projektion zu sehen
-        cam.exponential_projection = True   #zur exponentiellen Projektion wechseln: entfernte Objekte werden nicht mehr übermäßig vergrößert
-        cap.become(Text("exponential_projection=True", font_size=28, color=YELLOW).to_edge(UP))   #den Beschriftungstext entsprechend austauschen
-        win.play(Wait(1.0))   #1,0 s zum Vergleichen halten
-        win.close()   #das RTM-Fenster schließen
 ```
 
 Was dieser Code tut: Segment 1 projiziert den Ursprung und die beiden Einheitsvektoren `RIGHT` und `UP` in Bildschirmkoordinaten und gibt sie aus — beachte, dass die Projektion für die **aktuelle Ansicht** berechnet wird, sodass es nur sinnvoll ist, danach zu fragen, nachdem die angewinkelte Ansicht eingerichtet wurde.

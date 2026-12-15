@@ -62,34 +62,21 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #왼쪽 대상
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #오른쪽 대상
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #뷰파인더의 높이와 너비(화면 안쪽에 배치: 확대 후 가장자리에 붙은 라벨은 화면 밖으로 나감)
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #두 사각형과 수치 표시를 씬에 추가
-        win.play(FadeIn(a, b), run_time=0.5)   #두 사각형이 페이드 인: 이 시점에서는 아직 기본 프레임
-        win.play(Wait(0.4))   #0.4초 유지
+        win.play(FadeIn(a, b), run_time=1.0)   #두 사각형이 페이드 인: 이 시점에서는 아직 기본 프레임
+        win.play(Wait(0.9))   #0.9초 유지
         cam.frame_height = self.HEIGHT   #높이 변경
         cam.frame_width = self.HEIGHT * 16 / 9   #16:9에 맞게 너비 변경: 쌍으로 할당해야 비례 줌
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #수치 표시 갱신
-        win.play(Wait(1.0))   #1.0초 유지하여 확대된 화면 확인
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #refresh the readout
+        win.play(Wait(1.7))   #hold 1.7s to see the zoomed picture
         win.close()   #RTM 창 닫기
 
 
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창 생성
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
-        cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #왼쪽 대상
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #오른쪽 대상
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #뷰파인더 중심
-        self.add(a, b, info)   #두 사각형과 수치 표시를 씬에 추가
-        win.play(FadeIn(a, b), run_time=0.5)   #두 사각형이 페이드 인
-        win.play(Wait(0.4))   #0.4초 유지
-        cam.frame_center = b   #뷰파인더 중심을 빨간 사각형으로 이동(좌표 배열도 허용)
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #수치 표시 갱신
-        win.play(Wait(1.0))   #1.0초 유지: 카메라가 오른쪽으로 팬
-        win.close()   #RTM 창 닫기
 ```
 
 이 코드가 하는 일: 첫 번째 세그먼트는 먼저 기본 프레임(`8.00 × 14.22`)에서 5단위 떨어진 두 사각형을 보여 주고, 그다음 `frame_height`를 4.0으로, `frame_width`를 16:9에 맞춰 7.11로 설정합니다 — 둘 다 할당해야 깔끔한 비례 줌이 되고, 화면이 즉시 2× 클로즈업으로 바뀌며, 수치 표시도 함께 갱신됩니다.
@@ -142,41 +129,13 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #아래쪽 작은 점
         )   #세 객체를 하나의 그룹으로
         self.add(group)   #세 객체를 씬에 추가
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #세 객체를 정확히 프레이밍하도록 애니메이션으로 확대
-        win.play(Wait(0.6))   #0.6초 유지
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #세 객체를 정확히 프레이밍하도록 애니메이션으로 확대
+        win.play(Wait(1.6))   #1.6초 유지
         win.close()   #RTM 창 닫기
 
 
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창 생성
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
-        cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #왼쪽 사각형
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #오른쪽 원
-            Dot(color=YELLOW).shift(DOWN * 2),   #아래쪽 작은 점
-        )   #세 객체를 하나의 그룹으로
-        self.add(group)   #세 객체를 씬에 추가
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False: 즉시 적용되어 화면이 바로 그 위치로 점프
-        win.play(Wait(1.0))   #1.0초 유지
-        win.close()   #RTM 창 닫기
 
 
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창 생성
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
-        cam = self.camera   #MovingCameraScene에 내장된 움직일 수 있는 카메라
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #왼쪽 멀리 있는 사각형
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #오른쪽 원
-        self.add(sq, circ)   #사각형과 원을 씬에 추가
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #먼저 원으로 확대: 사각형이 프레임 밖으로 나감
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #사각형은 화면 밖이라 무시: 카메라가 움직이지 않음
-        win.play(Wait(0.5))   #0.5초 유지
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #제한 없음: 사각형도 포함되므로 카메라가 축소
-        win.play(Wait(0.5))   #0.5초 유지하고 마무리
-        win.close()   #RTM 창 닫기
 ```
 
 이 코드가 하는 일: 영상은 차례로 세 구간으로 구성됩니다.

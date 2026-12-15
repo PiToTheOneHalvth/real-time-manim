@@ -95,15 +95,12 @@ class BackgroundColorDemo(Scene):
                      color=self.TXT).to_edge(UP)   # die aktuelle Hintergrundfarbe auf dem Bildschirm anzeigen
         sq = Square(side_length=2.0, color=WHITE).set_fill(WHITE, 0.8).set_stroke(width=4)   # weißes Quadrat: Kontrast zum Hintergrund
         self.add(label)   # das Etikett in die Szene setzen
-        win.play(Create(sq), run_time=0.8)   # das weiße Quadrat zeichnen
-        win.play(sq.animate.scale(1.25), run_time=0.6)   # das Quadrat etwas vergrößern
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Create(sq), run_time=1.5)   # das weiße Quadrat zeichnen
+        win.play(sq.animate.scale(1.25), run_time=1.2)   # das Quadrat etwas vergrößern
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 
 
-class BackgroundColorLight(BackgroundColorDemo):
-    BG = "#e8e4d8"    # dieselbe Szene, nur "background_color" auf Cremeweiß tauschen
-    TXT = "#12233a"   # das Etikett zurück auf Tiefblau tauschen
 ```
 
 Was dieser Code tut: Er öffnet ein RTM-Fenster und bindet die Szene daran, dann setzt er `self.camera.background_color` auf Tiefblau — ab diesem Frame ist die Löschfarbe des gesamten Bildschirms diese.

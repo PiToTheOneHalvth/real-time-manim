@@ -40,10 +40,10 @@ class Line3DDemo(ThreeDScene):
         perp = Line3D.perpendicular_to(line, point=[2, -2, 0.75], length=3)   # ein Segment durch den gegebenen Punkt, senkrecht zum Hauptsegment
         self.add(para, perp)   # zuerst die beiden Referenzsegmente zur Szene hinzufügen
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # eine schräge Ansicht einstellen
-        win.play(Create(line), run_time=0.8)   # das Hauptsegment Stück für Stück zeichnen
-        win.play(Wait(0.5))   # 0,5 s pausieren, um die Parallel-/Senkrecht-Beziehung zu sehen
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # eine 90°-Kameradrehung animieren
-        win.play(Wait(0.4))   # 0,4 s pausieren und abschließen
+        win.play(Create(line), run_time=1.5)   # das Hauptsegment Stück für Stück zeichnen
+        win.play(Wait(1.0))   # 0,7.0 s pausieren, um die Parallel-/Senkrecht-Beziehung zu sehen
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # eine 90°-Kameradrehung animieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -102,13 +102,16 @@ class Arrow3DDemo(ThreeDScene):
                     thickness=0.08, height=0.6, base_radius=0.18)
         tip = Text("tip=(%.1f, %.1f, %.1f)" % tuple(a.get_end()),   # die Koordinaten der Pfeilspitze in ein Label formatieren
                    font_size=24, color=GREY_B).next_to(a.get_end(), UR, buff=0.2)   # neben der Pfeilspitze platzieren
-        self.add_fixed_orientation_mobjects(tip)   # nur die Ausrichtung fixieren: Der Text zeigt zur Kamera, bleibt aber im 3D-Raum
-        self.add(a, b, tip)   # die beiden Pfeile und das Label zur Szene hinzufügen
+        self.add_fixed_in_frame_mobjects(tip)   #pin labels to the screen: no tilt, never hidden by solids
+        tip.move_to([0, -3.1, 0])   #bottom centre
+        self.add(a, b)   #add the two arrows to the scene
+        self.add_fixed_in_frame_mobjects(tip)   #pin labels to the screen: no tilt, never hidden by solids
+        tip.move_to([0, -3.1, 0])   #bottom centre
         print("arrow tip:", a.get_end())   # zusätzlich eine Kopie in der Konsole ausgeben
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # eine schräge Ansicht einstellen
-        win.play(Wait(0.8))   # 0,8 s pausieren, um die beiden Pfeile zu sehen
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # eine 90°-Kameradrehung animieren
-        win.play(Wait(0.4))   # 0,4 s pausieren und abschließen
+        win.play(Wait(1.5))   # 0,8 s pausieren, um die beiden Pfeile zu sehen
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # eine 90°-Kameradrehung animieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -163,13 +166,16 @@ class ConeDemo(ThreeDScene):
         b = Cone(base_radius=1, height=2, u_min=0.5, v_range=(0, PI))   # oben abgestumpft + nur eine halbe Umdrehung
         b.set_color(GREEN)   # Umfärben: Der Parameter "color=" einer Surface-Unterklasse hat keine Wirkung; set_color nach der Konstruktion aufrufen
         b.shift(RIGHT * 2.5)   # rechts platzieren
-        tag1 = Text("show_base=True", font_size=24, color=GREY_B).next_to(a, DOWN)   # Label unten links
-        tag2 = Text("u_min=0.5 v_range=(0,PI)", font_size=24, color=GREY_B).next_to(b, DOWN)   # Label unten rechts
-        self.add(a, b, tag1, tag2)   # die beiden Kegel und Labels zur Szene hinzufügen
+        tag1 = Text("show_base=True", font_size=24, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("u_min=0.5 v_range=(0,PI)", font_size=24, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cones to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # eine schräge Ansicht einstellen
-        win.play(Wait(0.8))   # 0,8 s pausieren, um den Formunterschied zu sehen
-        self.move_camera(theta=-120 * DEGREES, run_time=1.2)   # eine 90°-Kameradrehung animieren
-        win.play(Wait(0.4))   # 0,4 s pausieren und abschließen
+        win.play(Wait(1.5))   # 0,8 s pausieren, um den Formunterschied zu sehen
+        self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # eine 90°-Kameradrehung animieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -230,13 +236,16 @@ class CylinderDemo(ThreeDScene):
                      direction=RIGHT)   # die Mittelachse horizontal ausrichten
         b.set_color(RED)   # Umfärben: Der Parameter "color=" einer Surface-Unterklasse hat keine Wirkung; set_color nach der Konstruktion aufrufen
         b.shift(RIGHT * 2.5 + UP * 0.4)   # rechts platzieren, etwas höher
-        tag1 = Text("show_ends=True", font_size=24, color=GREY_B).next_to(a, DOWN)   # Label unten links
-        tag2 = Text("half + no ends + direction", font_size=24, color=GREY_B).next_to(b, DOWN)   # Label unten rechts
-        self.add(a, b, tag1, tag2)   # die beiden Zylinder und Labels zur Szene hinzufügen
+        tag1 = Text("show_ends=True", font_size=24, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("half + no ends + direction", font_size=24, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cylinders to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # eine schräge Ansicht einstellen
-        win.play(Wait(0.8))   # 0,8 s pausieren, um den Formunterschied zu sehen
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # eine 90°-Kameradrehung animieren
-        win.play(Wait(0.4))   # 0,4 s pausieren und abschließen
+        win.play(Wait(1.5))   # 0,8 s pausieren, um den Formunterschied zu sehen
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # eine 90°-Kameradrehung animieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 

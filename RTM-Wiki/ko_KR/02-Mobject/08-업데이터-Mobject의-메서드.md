@@ -42,9 +42,9 @@ class AddUpdaterDemo(Scene):
         lbl.add_updater(val)   #기본적으로 목록 끝에 추가됩니다
         lbl.add_updater(pos, index=0, call_updater=True)   #목록의 맨 앞에 삽입하고 부착 직후 한 번 즉시 실행합니다
         self.add(lbl)   #씬에 라벨을 추가합니다
-        win.play(Wait(1.0))   #1초 동안 유지: 사각형은 계속 회전하고 숫자는 계속 갱신됩니다
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #애니메이션 동안에도 업데이터가 계속 구동됩니다
-        win.play(Wait(0.4))   #0.4초 대기
+        win.play(Wait(1.7))   #1.7초 동안 유지: 사각형은 계속 회전하고 숫자는 계속 갱신됩니다
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #애니메이션 동안에도 업데이터가 계속 구동됩니다
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 윈도우 닫기
 ```
 
@@ -92,14 +92,14 @@ class RemoveClearDemo(Scene):
         sq.add_updater(spin)   #부착
         self.add(sq)   #씬에 추가
         print("updaters after attach =", len(sq.get_updaters()))   #1
-        win.play(Wait(0.6))   #회전을 시작합니다
+        win.play(Wait(1.2))   #회전을 시작합니다
         sq.remove_updater(spin)   #동일한 함수 객체로 제거합니다
         print("updaters after remove =", len(sq.get_updaters()))   #0
         sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #다른 익명 함수를 부착합니다: 초당 1씩 하강
-        win.play(Wait(0.5))   #하강합니다
+        win.play(Wait(1.0))   #하강합니다
         sq.clear_updaters()   #모든 업데이터를 비웁니다 (재귀적으로)
         print("updaters after clear =", len(sq.get_updaters()))   #0
-        win.play(Wait(0.4))   #0.4초 대기
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 윈도우 닫기
 ```
 
@@ -142,13 +142,13 @@ class SuspendDemo(Scene):
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #빨간 사각형
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #초당 120° 회전
         self.add(sq)   #씬에 추가
-        win.play(Wait(0.5))   #회전을 시작합니다
+        win.play(Wait(1.0))   #회전을 시작합니다
         sq.suspend_updating(recursive=True)   #일시 중지: 함수는 여전히 목록에 있지만 실행되지 않습니다
-        win.play(Wait(0.5))   #회전이 멈춥니다
+        win.play(Wait(1.0))   #회전이 멈춥니다
         sq.resume_updating(recursive=True)   #재개: dt=0으로 즉시 한 번 실행합니다
-        win.play(Wait(0.3))   #다시 회전합니다
+        win.play(Wait(0.8))   #다시 회전합니다
         sq.update(dt=0, recursive=True)   #수동으로 한 번 트리거 (렌더 루프 외부에서만 필요)
-        win.play(Wait(0.3))   #0.3초 대기
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 윈도우 닫기
 ```
 
@@ -197,8 +197,8 @@ class AlwaysDemo(Scene):
         tag = Text("tag", font_size=28, color=YELLOW)   #따라가는 라벨
         tag.always.next_to(sq, UP, buff=0.3)   #슈가: add_updater(..., call_updater=True)와 동일
         self.add(tag)   #씬에 추가
-        win.play(sq.animate.shift(RIGHT * 2.5), run_time=0.8)   #라벨이 내내 따라갑니다
-        win.play(Wait(0.4))   #0.4초 대기
+        win.play(sq.animate.shift(RIGHT * 2.5), run_time=1.5)   #라벨이 내내 따라갑니다
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 윈도우 닫기
 ```
 
@@ -249,7 +249,7 @@ class QueryMatchDemo(Scene):
         d2.match_updaters(sq)   #sq의 업데이터 목록을 복사합니다 (sq 자신의 것만)
         self.add(d2)   #씬에 추가
         print("d2 updaters =", len(d2.get_updaters()))   #1
-        win.play(Wait(0.8))   #둘 다 회전합니다
+        win.play(Wait(1.6))   #둘 다 회전합니다
         win.close()   #RTM 윈도우 닫기
 ```
 

@@ -48,7 +48,7 @@ class AnimationGroupDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-AnimationGroup", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         l1 = Text("AnimationGroup(sq.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
@@ -57,7 +57,7 @@ class AnimationGroupDemo(Scene):
         sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 2.1)   #quadrado vermelho
         ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 2.1)   #círculo azul
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 2.1)   #triângulo verde
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.4)   #rótulos e formas surgem com fade
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #rótulos e formas surgem com fade
         ag = AnimationGroup(                                      #parâmetro "*animations" (3 construtores .animate)
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -67,7 +67,7 @@ class AnimationGroupDemo(Scene):
         )
         ag.run_time = 1.8                                         #parâmetro "run_time" (a atribuição de atributo estica o eixo inteiro para 1,8s)
         win.play(ag)   #as três ações começam em turno
-        win.play(Wait(0.6))   #segura para ver o resultado
+        win.play(Wait(1.6))   #segura para ver o resultado
         win.close()   #fecha a janela RTM
 ```
 
@@ -117,21 +117,21 @@ class LaggedStartDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-LaggedStart", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         l1 = Text("LaggedStart(*[FadeIn(d, shift=DOWN) for d in dots],", font_size=30, color=GREY_B)
-        l2 = Text("            lag_ratio=0.3, run_time=1.6)", font_size=30, color=GREY_B)
+        l2 = Text("            lag_ratio=0.3, run_time=2.5)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #rótulos da assinatura
         cols = [RED, YELLOW, GREEN, BLUE, PURPLE]   #cores das 5 faixas
         dots = VGroup(*[Dot(radius=0.18, color=c).shift(LEFT * 4.4 + RIGHT * 2.2 * i + DOWN * 1.8)   #5 pontos coloridos
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(sig, shift=DOWN), run_time=0.4)   #rótulos surgem com fade
+        win.play(FadeIn(sig, shift=DOWN), run_time=0.9)   #rótulos surgem com fade
         win.play(LaggedStart(                                    #parâmetro "*animations" (5 FadeIns em cores diferentes)
             *[FadeIn(d, shift=DOWN) for d in dots],
             lag_ratio=0.3,                                       #parâmetro "lag_ratio" (escalonamento em fluxo)
-            run_time=1.6,                                        #parâmetro "run_time"
+            run_time=2.5,                                        #parâmetro "run_time"
         ))
-        win.play(Wait(0.6))   #segura para ver o resultado
+        win.play(Wait(1.6))   #segura para ver o resultado
         win.close()   #fecha a janela RTM
 ```
 
@@ -176,22 +176,22 @@ class LaggedStartMapDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-LaggedStartMap", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         l1 = Text("LaggedStartMap(ApplyMethod, words,", font_size=30, color=GREY_B)
         l2 = Text("   lambda m: (m.set_color, YELLOW),", font_size=30, color=GREY_B)
-        l3 = Text("   lag_ratio=0.15, run_time=2.0, rate_func=there_and_back)", font_size=28, color=GREY_B)
+        l3 = Text("   lag_ratio=0.15, run_time=3.2, rate_func=there_and_back)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #rótulos da assinatura
         words = Text("manim", font_size=64, color=GREY_B).shift(DOWN * 1.9)   #a palavra tingida letra por letra
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.4)   #rótulos e palavra surgem com fade
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.9)   #rótulos e palavra surgem com fade
         win.play(LaggedStartMap(                                 #parâmetro "animation_class / mobject / arg_creator"
             ApplyMethod, words,
             lambda m: (m.set_color, YELLOW),                     #parâmetro "arg_creator" (submob -> tupla de argumentos)
             lag_ratio=0.15,                                      #parâmetro "lag_ratio"
-            run_time=2.0,                                        #parâmetro "run_time"
+            run_time=3.2,                                        #parâmetro "run_time"
             rate_func=there_and_back,                            #parâmetro "**kwargs" (repassado a cada animação filha)
         ))
-        win.play(Wait(0.6))   #segura para ver o resultado
+        win.play(Wait(1.6))   #segura para ver o resultado
         win.close()   #fecha a janela RTM
 ```
 

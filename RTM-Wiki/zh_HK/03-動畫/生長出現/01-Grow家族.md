@@ -99,68 +99,68 @@ class Page_01_Grow家族(Scene):
         win.scene = self
 
         title = Text("Grow 家族：Point / Center / Edge", font_size=44, color=YELLOW).to_edge(UP)
-        win.play(Write(title, run_time=0.8), run_time=0.8)
+        win.play(Write(title, run_time=1.5), run_time=1.5)
 
         # —— 一、GrowFromPoint：從指定點長出來（point 可以是座標，也可以是 mobject）——
-        l1 = Text("GrowFromPoint(mobject, point, point_color, run_time=1.3)",
+        l1 = Text("GrowFromPoint(mobject, point, point_color, run_time=2.1)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=1.4, color=BLUE).next_to(l1, DOWN, buff=0.7).shift(LEFT * 2.6)
         anchor = Dot(radius=0.1, color=GREY_B).next_to(l1, DOWN, buff=0.7).shift(RIGHT * 1.4)
         tri = Triangle(color=RED).scale(0.8).next_to(l1, DOWN, buff=0.7).shift(RIGHT * 3.4)
-        win.play(FadeIn(VGroup(l1, anchor), shift=DOWN), run_time=0.4)
+        win.play(FadeIn(VGroup(l1, anchor), shift=DOWN), run_time=0.9)
         win.play(
             GrowFromPoint(                          # 參數 mobject=sq
                 sq,
                 ORIGIN,                              # 參數 point=ORIGIN（座標當起點）
                 point_color=RED,                     # 參數 point_color=RED（起點是紅色）
-                run_time=1.3,                        # 參數 **kwargs(run_time)
+                run_time=2.1,                        # 參數 **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
         win.play(
             GrowFromPoint(                          # 參數 mobject=tri
                 tri,
                 anchor,                              # 參數 point=另一個 mobject（取其中心）
                 point_color=BLUE,                    # 參數 point_color=BLUE
-                run_time=1.3,                        # 參數 **kwargs(run_time)
+                run_time=2.1,                        # 參數 **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(l1, sq, anchor, tri)), run_time=0.5)
+        win.play(FadeOut(VGroup(l1, sq, anchor, tri)), run_time=1.0)
 
         # —— 二、GrowFromCenter：從自身中心長大 ——
-        l2 = Text("GrowFromCenter(mobject, point_color=GREEN, run_time=1.3)",
+        l2 = Text("GrowFromCenter(mobject, point_color=GREEN, run_time=2.1)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         ci = Circle(radius=0.85, color=GREEN).next_to(l2, DOWN, buff=0.7)
-        win.play(FadeIn(l2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l2, shift=DOWN), run_time=0.9)
         win.play(
             GrowFromCenter(                         # 參數 mobject
                 ci,                                 # （point 由自身中心自動給出）
                 point_color=GREEN,                  # 參數 point_color=GREEN
-                run_time=1.3,                       # 參數 **kwargs(run_time)
+                run_time=2.1,                       # 參數 **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(l2, ci)), run_time=0.5)
+        win.play(FadeOut(VGroup(l2, ci)), run_time=1.0)
 
         # —— 三、GrowFromEdge：從包圍盒的某條邊長出來 ——
         l3 = Text("GrowFromEdge(mobject, edge=RIGHT, point_color=ORANGE)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         rect = (Rectangle(width=3.4, height=1.1, color=ORANGE)
                 .next_to(l3, DOWN, buff=0.8))
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)
         win.play(
             GrowFromEdge(                           # 參數 mobject
                 rect,
                 RIGHT,                              # 參數 edge=RIGHT（從右邊長出來）
                 point_color=ORANGE,                 # 參數 point_color=ORANGE
-                run_time=1.3,                       # 參數 **kwargs(run_time)
+                run_time=2.1,                       # 參數 **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
 
-        win.play(Wait(0.5))
-        win.play(FadeOut(VGroup(l3, rect)), run_time=0.6)
+        win.play(Wait(1.0))
+        win.play(FadeOut(VGroup(l3, rect)), run_time=1.2)
         win.close()
 
 

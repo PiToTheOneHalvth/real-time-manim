@@ -54,13 +54,16 @@ class CubeDemo(ThreeDScene):
         a = Cube(side_length=2, fill_opacity=0.75, fill_color=BLUE)   # 기본값: 모서리 길이 2, 반투명 파란색, 획 없음
         b = Cube(side_length=1.2, fill_color=GREEN, fill_opacity=1.0, stroke_width=6)   # 불투명 초록색, 두꺼운 획
         b.next_to(a, RIGHT, buff=1.2)   # 기본 큐브 오른쪽에 배치
-        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN)   # 왼쪽 아래 라벨
-        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN)   # 오른쪽 아래 라벨
-        self.add(a, b, tag1, tag2)   # 두 큐브와 라벨을 씬에 추가
+        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cubes to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점 설정
-        win.play(Wait(0.8))   # 0.8초 멈춰서 3D 효과를 확인
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90° 회전 애니메이션으로 반대쪽 면을 확인
-        win.play(Wait(0.4))   # 0.4초 멈추고 종료
+        win.play(Wait(1.5))   # 1.5초 멈춰서 3D 효과를 확인
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # 90° 회전 애니메이션으로 반대쪽 면을 확인
+        win.play(Wait(1.6))   # 1.6초 멈추고 종료
         win.close()   # RTM 창 닫기
 ```
 
@@ -110,13 +113,16 @@ class PrismDemo(ThreeDScene):
         a = Prism(dimensions=[3, 2, 1])   # 기본 변 길이 [x, y, z] = [3, 2, 1]
         b = Prism(dimensions=[1, 1, 3], fill_color=RED, fill_opacity=0.6)   # 길쭉하고 얇은 빨간 프리즘
         b.next_to(a, RIGHT, buff=1.2)   # 기본 프리즘 오른쪽에 배치
-        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN)   # 왼쪽 아래 라벨
-        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN)   # 오른쪽 아래 라벨
-        self.add(a, b, tag1, tag2)   # 두 프리즘과 라벨을 씬에 추가
+        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two prisms to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # 비스듬한 시점 설정
-        win.play(Wait(0.8))   # 0.8초 멈춰서 변 길이 차이를 확인
-        self.move_camera(theta=-150 * DEGREES, run_time=1.4)   # 90° 회전 애니메이션
-        win.play(Wait(0.4))   # 0.4초 멈추고 종료
+        win.play(Wait(1.5))   # 1.5초 멈춰서 변 길이 차이를 확인
+        self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # 90° 회전 애니메이션
+        win.play(Wait(1.6))   # 1.6초 멈추고 종료
         win.close()   # RTM 창 닫기
 ```
 
@@ -161,13 +167,18 @@ class Dot3DDemo(ThreeDScene):
         big = Dot3D(2 * UR, radius=0.5, color=RED)   # 3D 점을 표시하는 큰 빨간 구
         rough = Dot3D(LEFT * 2.5 + DOWN, radius=0.4, color=GREEN, resolution=(4, 2))   # 아주 낮은 해상도: 날카로운 각진 면
         smooth = Dot3D(RIGHT * 2.5 + DOWN, radius=0.4, color=GREEN)   # 기본값 (8, 8): 조금 더 매끄러움
-        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN)   # 왼쪽 아래 라벨
-        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN)   # 오른쪽 아래 라벨
-        self.add(big, rough, smooth, tag1, tag2)   # 세 구와 라벨을 씬에 추가
+        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN, buff=1.0)   #bottom-right label
+        self.add(big, rough, smooth)   #add the three dots to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점 설정
-        win.play(Wait(0.8))   # 0.8초 멈춰서 해상도를 비교
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90° 회전 애니메이션
-        win.play(Wait(0.4))   # 0.4초 멈추고 종료
+        win.play(Wait(1.5))   #hold 2.4s to compare resolutions
+        win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
+                 smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
+                 run_time=2.0)
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # RTM 창 닫기
 ```
 

@@ -42,11 +42,11 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   # move the title to the top of the frame
         self.add(axes, cube, cap)   # add the axes, the cube and the title to the scene
         say(cap, "default phi=0° theta=0°")   # nothing passed: the start is the straight-on view
-        win.play(FadeIn(cube), run_time=0.5)   # fade in the cube
-        win.play(Wait(1.4))   # pause 1.4s to see the default view
+        win.play(FadeIn(cube), run_time=1.0)   # fade in the cube
+        win.play(Wait(2.3))   # pause 2.3s to see the default view
         self.set_to_default_angled_camera_orientation()   # apply the stored default angled view {phi:70°, theta:-135°}
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # jump to manim's classic oblique view
+        win.play(Wait(2.5))   # jump to manim's classic oblique view
         win.close()   # close the RTM window
 
 
@@ -68,11 +68,11 @@ class CtorAngled(ThreeDScene):
         cap.to_edge(UP)   # move the title to the top of the frame
         self.add(axes, cube, cap)   # add the axes, the cube and the title to the scene
         say(cap, "ctor kwarg stored ... view unchanged")   # a constructor parameter was passed, but nobody reads it
-        win.play(FadeIn(cube), run_time=0.5)   # fade in the cube
-        win.play(Wait(1.4))   # still the straight-on view: passing the parameter alone has no effect
+        win.play(FadeIn(cube), run_time=1.0)   # fade in the cube
+        win.play(Wait(2.3))   # still the straight-on view: passing the parameter alone has no effect
         self.set_to_default_angled_camera_orientation()   # only calling this method reads and applies it
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # this time it jumps to the custom phi=60° theta=-45°
+        win.play(Wait(2.5))   # this time it jumps to the custom phi=60° theta=-45°
         win.close()   # close the RTM window
 
 
@@ -93,13 +93,13 @@ class CtorAmbient(ThreeDScene):
         self.add(axes, cube, cap)   # add the axes, the cube and the title to the scene
         self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   # set an oblique view first so you can tell whether it rotates
         say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   # fade in the cube
-        win.play(Wait(1.5))   # the frame does not budge: nobody reads this parameter
+        win.play(FadeIn(cube), run_time=1.0)   # fade in the cube
+        win.play(Wait(2.4))   # the frame does not budge: nobody reads this parameter
         self.begin_ambient_camera_rotation(rate=0.15)   # ambient rotation only works through the method
         say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   # now it starts turning
+        win.play(Wait(2.4))   # now it starts turning
         self.stop_ambient_camera_rotation()   # stop
-        win.play(Wait(0.3))   # pause 0.3s and finish
+        win.play(Wait(1.6))   # pause 0.8s and finish
         win.close()   # close the RTM window
 
 
@@ -118,28 +118,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # jump to a new view instantly, no animation
-        win.play(Wait(0.8))   # pause 0.8s to see the result
-
+        win.play(Wait(1.5))   #hold 1.5s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   # animate the orbit to the new phi/theta
-        win.play(Wait(0.3))   # pause 0.3s
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
+        win.play(Wait(0.8))   # pause 1.5s to see the result
+
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   # roll the frame 25° about the view axis
-        win.play(Wait(0.3))   # pause 0.3s
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # roll the frame 25° about the view axis
+        win.play(Wait(0.8))   # pause 0.8s
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   # zoom in to 1.8x
-        win.play(Wait(0.3))   # pause 0.3s
+        self.move_camera(zoom=1.8, run_time=1.5)   # zoom in to 1.8x
+        win.play(Wait(0.8))   # pause 0.8s
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   # move the frame centre onto the cube
-        win.play(Wait(0.6))   # pause 0.6s
+        self.move_camera(frame_center=cube, run_time=1.5)   # move the frame centre onto the cube
+        win.play(Wait(1.2))   # pause 1.2s
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # reset phi/theta/gamma/zoom in one step
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   # pause 0.5s and finish
+        win.play(Wait(1.6))   # pause 1.0s and finish
         win.close()   # close the RTM window
 
 
@@ -159,19 +159,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   # orbit steadily about the vertical axis, 0.15 radians per second
-        win.play(Wait(1.6))   # keep waiting while it turns, so the frame keeps rotating
+        win.play(Wait(2.5))   # keep waiting while it turns, so the frame keeps rotating
         self.stop_ambient_camera_rotation()   # stop (about must match the one passed to begin)
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   # switch to turning about the polar-angle direction
-        win.play(Wait(1.6))   # keep waiting while it turns
+        win.play(Wait(2.5))   # keep waiting while it turns
         self.stop_ambient_camera_rotation(about="phi")   # stop
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   # wobble slightly around the current view for a sense of depth
+        win.play(Wait(2.5))   #keep waiting while it wobbles
+        self.stop_3dillusion_camera_rotation()   #stop
         win.play(Wait(1.6))   # keep waiting while it wobbles
-        self.stop_3dillusion_camera_rotation()   # stop
-        win.play(Wait(0.3))   # pause 0.3s and finish
         win.close()   # close the RTM window
 
 
@@ -191,15 +191,15 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # label: orientation locked only, position still in 3D space
         self.add(axes, cube, tag)   # add the axes, the cube and the label to the scene (the title is already pinned)
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the position of the two objects
+        win.play(Wait(1.5))   # pause 1.5s to see the position of the two objects
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # orbit 90°: the title does not budge, the label moves with the cube in the frame
-        win.play(Wait(0.4))   # pause 0.4s
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # orbit 90°: the title does not budge, the label moves with the cube in the frame
+        win.play(Wait(0.9))   # pause 0.9s
 
         self.remove_fixed_in_frame_mobjects(title)   # release the screen pin
         self.remove_fixed_orientation_mobjects(tag)   # release the orientation lock
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # orbit once more: both objects become ordinary 3D objects and tilt with the view
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # orbit once more: both objects become ordinary 3D objects and tilt with the view
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 
 
@@ -255,9 +255,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # add the axes, the sphere and the title to the scene
         self.set_camera_to_default_position()   # back to default_angled_camera_position (phi=70° theta=-110°)
         print("default view:", self.get_default_camera_position())   # print the default view to the console
-        win.play(Wait(0.8))   # pause 0.8s to see the default oblique view
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   # orbit to show the sense of depth
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the default oblique view
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # orbit to show the sense of depth
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 
 

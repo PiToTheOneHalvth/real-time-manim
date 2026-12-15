@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Dot, DecimalNumber, ValueTracker, ComplexValueTracker,
-    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, straight_path,
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -29,17 +29,17 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         tracker = ValueTracker(0.0)   #初始值 0
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   #读数标签
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #读数标签：放在画面正中，一眼能盯住
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   #每帧读值显示
         self.add(lbl, tracker)   #tracker 必须进场景才会被驱动
-        win.play(tracker.animate.set_value(5.0), run_time=0.8)   #动画式改值：0 → 5
-        win.play(tracker.animate.increment_value(-2.0), run_time=0.6)   #动画式增减：-2
+        win.play(tracker.animate.set_value(5.0), run_time=1.5)   #动画式改值：0 → 5
+        win.play(tracker.animate.increment_value(-2.0), run_time=1.2)   #动画式增减：-2
         tracker += 2.0   #原地立即改值（+= 原地版本）
         print("after += :", tracker.get_value())   #5.0
         print("(tracker * 3).get_value() =", (tracker * 3).get_value())   #* → 新对象，原对象不变
         print("- / / / // / % / ** =", (tracker - 1).get_value(), (tracker / 2).get_value(), (tracker // 2).get_value(), (tracker % 2).get_value(), (tracker ** 2).get_value())   #各算术运算符 → 新 ValueTracker
         print("bool(tracker) =", bool(tracker))   #bool 等价于 bool(get_value())
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -49,13 +49,13 @@ class InterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         tracker = ValueTracker(0.0)   #数值追踪器
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   #读数标签
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #读数标签：放在画面正中，一眼能盯住
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   #每帧读值显示
         self.add(lbl, tracker)   #进场景
-        win.play(tracker.animate.set_value(4.0), run_time=0.6)   #先动画到 4.0
+        win.play(tracker.animate.set_value(4.0), run_time=1.2)   #先动画到 4.0
         tracker.interpolate(ValueTracker(0.0), ValueTracker(2.0), 0.5, path_func=straight_path())   #直接取 0 与 2 在 0.5 处的插值（瞬间）
         print("after interpolate =", tracker.get_value())   #1.0
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -67,13 +67,17 @@ class ComplexDemo(Scene):
         ct = ComplexValueTracker(-2 + 1j)   #复数追踪器：值内部存成 [实部, 虚部, 0]
         cdot = Dot(color=BLUE, radius=0.12)   #蓝点
         cdot.add_updater(lambda x: x.move_to(ct.points))   #点直接跟着内部坐标走
-        self.add(cdot, ct)   #进场景
-        win.play(ct.animate.set_value(3 + 2j), run_time=1.0)   #动画式改值：点从 (-2, 1) 走到 (3, 2)
+        lab = Text("z = -2.0 +1.0i", font_size=44, color=YELLOW).move_to(UP * 2.6)   #复数读数
+        lab.add_updater(lambda m: m.become(
+            Text("z = %.1f %+.1fi" % (ct.get_value().real, ct.get_value().imag),
+                 font_size=44, color=YELLOW).move_to(UP * 2.6)))   #每帧把实部/虚部写出来
+        self.add(cdot, ct, lab)   #进场景
+        win.play(ct.animate.set_value(3 + 2j), run_time=1.7)   #动画式改值：点从 (-2, 1) 走到 (3, 2)
         cdot.clear_updaters()   #停掉跟随
         print("ct.get_value() =", ct.get_value())   #3+2j
         #无法演示：ct * 1j / ct + 1 等算术运算
         #    TypeError: float() argument must be a string or a real number, not 'complex'
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

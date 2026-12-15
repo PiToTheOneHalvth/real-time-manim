@@ -41,25 +41,22 @@ class TexDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("09-Tex", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.4)   #写出标题
+        win.play(Write(title), run_time=0.9)   #写出标题
 
         # —— 默认：正文里用 $...$ 写公式，font_size 控制整体字号 ——
         t1 = Tex(r"The area is $A = \pi r^2$.", font_size=40).move_to([0, 1.5, 0])   #参数 “*tex_strings / font_size”
-        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=0.7)
+        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=1.3)
 
         # —— color：整体颜色（正文与公式一起变）——
         t2 = Tex(r"$E = mc^2$", font_size=48, color=TEAL).move_to([0, 0.2, 0])   #参数 “color”
-        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=0.7)
+        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=1.3)
 
         # —— tex_environment：换一个数学环境（默认是 document）——
         t3 = Tex(r"a + b = c", font_size=36,
                  tex_environment="align*").move_to([0, -1.4, 0])   #参数 “tex_environment”
-        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=0.7)
-        win.play(Wait(0.5))   #停留看结果
+        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=1.3)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
-
-
-# ===== 样例 2：MathTex —— 纯公式、可拆片段 =================================
 ```
 
 这段代码在做什么：
@@ -104,28 +101,25 @@ class MathTexDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("09-MathTex", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.4)   #写出标题
+        win.play(Write(title), run_time=0.9)   #写出标题
 
         # —— 默认：每个位置参数是一个片段，单个字符串可含多个 $...$ ——
         m1 = MathTex(r"x^2 + y^2 = z^2", font_size=48).move_to([0, 1.4, 0])   #参数 “*tex_strings”
-        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=1.5)
 
         # —— 显式分片：每片独立单位，便于后面单片上色 ——
         m2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=48).move_to([0, 0.0, 0])   #参数 “{{ }} 分片”
         m2[0].set_color(RED)
         m2[2].set_color(GREEN)
         m2[4].set_color(BLUE)
-        win.play(Write(m2), FadeIn(cap("每片独立上色", m2)), run_time=0.8)
+        win.play(Write(m2), FadeIn(cap("每片独立上色", m2)), run_time=1.5)
 
         # —— color / font_size：整体样式 ——
         m3 = MathTex(r"\int_0^1 x^2\,dx = \frac{1}{3}", font_size=44,
                      color=ORANGE).move_to([0, -1.6, 0])   #参数 “color / font_size”
-        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=0.8)
-        win.play(Wait(0.5))   #停留看结果
+        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=1.5)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
-
-
-# ===== 样例 3：SingleStringMathTex —— 单个公式串 ===========================
 ```
 
 这段代码在做什么：第一段直接写一整串公式；第二段用 `{{ }}` 把 `x^2+y^2=z^2` 拆成五片并给 `x`/`y`/`z` 三片分别上红绿蓝；第三段是定积分，给 `color=ORANGE` 与 44 号字号。
@@ -166,22 +160,22 @@ class SingleStringDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("09-SingleStringMathTex", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.4)   #写出标题
+        win.play(Write(title), run_time=0.9)   #写出标题
 
         # —— 只接一个字符串：不拆片段，最轻量的公式对象 ——
         s1 = SingleStringMathTex(r"\sum_{i=1}^{n} i = \frac{n(n+1)}{2}",
                                  font_size=44).move_to([0, 1.2, 0])   #参数 “tex_string”
-        win.play(Write(s1), FadeIn(cap("SingleStringMathTex(求和)", s1)), run_time=0.8)
+        win.play(Write(s1), FadeIn(cap("SingleStringMathTex(求和)", s1)), run_time=1.5)
 
         # —— 与 MathTex 的差别：它只有一片，不能按片段取 ——
         s2 = SingleStringMathTex(r"[a, b] = [c, d]", font_size=44,
                                  color=TEAL).move_to([0, -0.4, 0])
-        win.play(Write(s2), FadeIn(cap("整串一个对象（color=TEAL）", s2)), run_time=0.8)
+        win.play(Write(s2), FadeIn(cap("整串一个对象（color=TEAL）", s2)), run_time=1.5)
 
         # —— font_size 再变一次，看缩放 ——
         s3 = SingleStringMathTex(r"f(x) = e^{-x^2}", font_size=64).move_to([0, -2.2, 0])
-        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=0.8)
-        win.play(Wait(0.5))   #停留看结果
+        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=1.5)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 ```
 

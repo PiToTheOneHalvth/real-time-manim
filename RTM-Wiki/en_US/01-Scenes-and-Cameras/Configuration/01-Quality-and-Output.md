@@ -88,22 +88,17 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # label colour: a light background needs a dark colour to stay legible
 
     def construct(self):
-        win = MLWindow(960, 540)   # create an RTM window
+        win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         self.camera.background_color = self.BG   # hand "background_color" to the camera: that is the clear colour
         label = Text("background_color = %s" % self.BG, font_size=38,
                      color=self.TXT).to_edge(UP)   # show the current background colour on screen
         sq = Square(side_length=2.0, color=WHITE).set_fill(WHITE, 0.8).set_stroke(width=4)   # white square: contrast against the background
         self.add(label)   # put the label into the scene
-        win.play(Create(sq), run_time=0.8)   # draw the white square
-        win.play(sq.animate.scale(1.25), run_time=0.6)   # scale the square up a little
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Create(sq), run_time=1.5)   # draw the white square
+        win.play(sq.animate.scale(1.25), run_time=1.2)   # scale the square up a little
+        win.play(Wait(1.6))   # wait for 1.0s
         win.close()   # close the RTM window
-
-
-class BackgroundColorLight(BackgroundColorDemo):
-    BG = "#e8e4d8"    # same scene, just swap "background_color" to off-white
-    TXT = "#12233a"   # swap the label back to deep blue
 ```
 
 What this code does: it opens an RTM window and binds the scene to it, then sets `self.camera.background_color` to deep blue — from that frame on the whole screen's clear colour is that.

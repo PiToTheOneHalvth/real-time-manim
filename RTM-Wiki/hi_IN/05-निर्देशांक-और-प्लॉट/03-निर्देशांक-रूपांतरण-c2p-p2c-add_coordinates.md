@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # बिना तीरों वाला निर्देशांक तंत्र
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # अक्ष के नाम
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # विधि विवरण लेबल
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # निर्देशांक तंत्र और लेबल साथ में प्रकट होते हैं
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # निर्देशांक तंत्र और लेबल साथ में प्रकट होते हैं
 
         p = ax.c2p(2, 1.5)   # "c2p": डेटा निर्देशांक -> स्क्रीन निर्देशांक, एलिमेंट रखने का एकमात्र सही तरीका
         dot = Dot(p, color=GREEN)   # c2p परिणाम पर एक हरा बिंदु
         coords = ax.p2c(p)   # "p2c": स्क्रीन निर्देशांक -> डेटा निर्देशांक (c2p का व्युत्क्रम)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # पढ़ा गया परिणाम स्क्रीन पर दिखाएँ
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # हरा बिंदु और पढ़ा गया टेक्स्ट फ़ेड इन होते हैं
-        win.play(Wait(0.6))   # पढ़ा गया परिणाम देखने के लिए 0.6s रुकें
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # हरा बिंदु और पढ़ा गया टेक्स्ट फ़ेड इन होते हैं
+        win.play(Wait(1.2))   # पढ़ा गया परिणाम देखने के लिए 2.0s रुकें
 
         q = ax @ (1, -2)   # "@" रूप: ax.c2p(1, -2) के बराबर
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # राउंड-ट्रिप स्व-जाँच: p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # @ परिणाम पर एक पीला बिंदु
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # पीला बिंदु और लेबल फ़ेड इन होते हैं
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # पीला बिंदु और लेबल फ़ेड इन होते हैं
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # बैच रूपांतरण: एक साथ 3 बिंदु गणना करने के लिए दो समान-लंबाई ऐरे पास करें
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # विकर्ण पर रखे गए तीन नीले बिंदु
-        win.play(FadeIn(dots3), run_time=0.4)   # तीन नीले बिंदु फ़ेड इन होते हैं
-        win.play(Wait(0.6))   # 0.6 s प्रतीक्षा करें
+        win.play(FadeIn(dots3), run_time=0.9)   # तीन नीले बिंदु फ़ेड इन होते हैं
+        win.play(Wait(1.6))   # 1.6 s प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

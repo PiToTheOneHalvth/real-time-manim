@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # कम रिज़ॉल्यूशन: फ़ेस पठनीय रहते हुए रेंडरिंग समय कम रखता है
         self.add(surf)   # सतह को दृश्य में जोड़ें
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # डिफ़ॉल्ट नीला चेकरबोर्ड देखने के लिए 0.8s रोकें
+        win.play(Wait(1.5))   # डिफ़ॉल्ट नीला चेकरबोर्ड देखने के लिए 2.4s रोकें
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # विधि: चेकरबोर्ड का रंग उसी स्थान पर बदलें
-        win.play(Wait(0.6))   # नए रंग देखने के लिए 0.6s रोकें
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # 90° परिक्रमा एनिमेट करें
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.2))   # नए रंग देखने के लिए 2.0s रोकें
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # 90° परिक्रमा एनिमेट करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_range ऊपरी अर्धगोला काटता है
         half.set_color(RED)   # रंग बदलें: Surface उपवर्ग के "color=" पैरामीटर का कोई प्रभाव नहीं; निर्माण के बाद set_color कॉल करें
         half.shift(RIGHT * 2.5)   # इसे दाईं ओर रखें
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # नीचे-बाएँ लेबल
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # नीचे-दाएँ लेबल
-        self.add(full, half, tag1, tag2)   # दोनों गोले और लेबल दृश्य में जोड़ें
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # गोलाकार-टोपी आकार देखने के लिए 0.8s रोकें
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90° परिक्रमा एनिमेट करें
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.5))   # गोलाकार-टोपी आकार देखने के लिए 2.4s रोकें
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° परिक्रमा एनिमेट करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_range आधी ट्यूब काटता है
         half.set_color(GREEN)   # रंग बदलें: Surface उपवर्ग के "color=" पैरामीटर का कोई प्रभाव नहीं; निर्माण के बाद set_color कॉल करें
         half.shift(RIGHT * 2.5)   # इसे दाईं ओर रखें
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # नीचे-बाएँ लेबल
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # नीचे-दाएँ लेबल
-        self.add(full, half, tag1, tag2)   # दोनों टोरस और लेबल दृश्य में जोड़ें
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # अर्ध-ट्यूब क्रॉस-सेक्शन देखने के लिए 0.8s रोकें
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90° परिक्रमा एनिमेट करें
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.5))   # अर्ध-ट्यूब क्रॉस-सेक्शन देखने के लिए 2.4s रोकें
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° परिक्रमा एनिमेट करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 

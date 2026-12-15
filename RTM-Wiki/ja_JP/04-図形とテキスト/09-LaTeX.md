@@ -41,21 +41,21 @@ class TexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを "win"という名前のRTMウィンドウにバインド
         title = Text("09-Tex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書き込む
+        win.play(Write(title), run_time=0.9)   # タイトルを書き込む
 
         # —— 既定: 本文中の $...$ 内に数式を書く; font_size が全体のサイズを制御する ——
         t1 = Tex(r"The area is $A = \pi r^2$.", font_size=40).move_to([0, 1.5, 0])   # "*tex_strings / font_size" 引数
-        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=0.7)
+        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=1.3)
 
         # —— color: 全体的な色 (本文と数式が一緒に変化) ——
         t2 = Tex(r"$E = mc^2$", font_size=48, color=TEAL).move_to([0, 0.2, 0])   # "color" 引数
-        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=0.7)
+        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=1.3)
 
         # —— tex_environment: 数学環境に切り替える (既定はdocument) ——
         t3 = Tex(r"a + b = c", font_size=36,
                  tex_environment="align*").move_to([0, -1.4, 0])   # "tex_environment" 引数
-        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=0.7)
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=1.3)
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTMウィンドウを閉じる
 
 
@@ -104,11 +104,11 @@ class MathTexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを "win"という名前のRTMウィンドウにバインド
         title = Text("09-MathTex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書き込む
+        win.play(Write(title), run_time=0.9)   # タイトルを書き込む
 
         # —— 既定: 各位置引数は1つの部分; 1つの文字列に複数の $...$ を含められる ——
         m1 = MathTex(r"x^2 + y^2 = z^2", font_size=48).move_to([0, 1.4, 0])   # "*tex_strings" 引数
-        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=1.5)
 
         # —— 明示的な部分: 各部分は独立したユニットで、後で色付けするのに便利 ——
         m2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=48).move_to([0, 0.0, 0])   # "{{ }}" 部分分割
@@ -120,8 +120,8 @@ class MathTexDemo(Scene):
         # —— color / font_size: 全体的なスタイル ——
         m3 = MathTex(r"\int_0^1 x^2\,dx = \frac{1}{3}", font_size=44,
                      color=ORANGE).move_to([0, -1.6, 0])   # "color / font_size" 引数
-        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=0.8)
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=1.5)
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTMウィンドウを閉じる
 
 
@@ -166,7 +166,7 @@ class SingleStringDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを "win"という名前のRTMウィンドウにバインド
         title = Text("09-SingleStringMathTex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書き込む
+        win.play(Write(title), run_time=0.9)   # タイトルを書き込む
 
         # —— 単一の文字列のみを受け取る: 部分分割なし、最も軽量な数式オブジェクト ——
         s1 = SingleStringMathTex(r"\sum_{i=1}^{n} i = \frac{n(n+1)}{2}",
@@ -180,8 +180,8 @@ class SingleStringDemo(Scene):
 
         # —— もう一度font_sizeを変更してスケーリングを確認 ——
         s3 = SingleStringMathTex(r"f(x) = e^{-x^2}", font_size=64).move_to([0, -2.2, 0])
-        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=0.8)
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=1.5)
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTMウィンドウを閉じる
 ```
 

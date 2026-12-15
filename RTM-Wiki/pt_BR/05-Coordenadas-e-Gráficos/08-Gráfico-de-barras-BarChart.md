@@ -63,7 +63,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         chart = BarChart(values=[-4, 6, -2, 3],   #parâmetro "values": pode ser negativo; barras negativas apontam para baixo automaticamente
                          bar_names=["one", "two", "three", "four"],   #parâmetro "bar_names": rótulos do eixo x
@@ -71,9 +71,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #comprimento na tela dos dois eixos
                          x_axis_config={"font_size": 24})   #repassado para Axes: tamanho da fonte dos ticks do eixo x
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": rótulos de valor no topo das barras (apenas retorna; adicione você mesmo)
-        win.play(FadeIn(chart), run_time=0.8)   #todo o sistema de coordenadas e as barras aparecem com fade in
-        win.play(FadeIn(labels), run_time=0.4)   #os rótulos de valor aparecem com fade in
-        win.play(Wait(0.8))   #espera 0,8s
+        win.play(FadeIn(chart), run_time=1.5)   #todo o sistema de coordenadas e as barras aparecem com fade in
+        win.play(FadeIn(labels), run_time=0.9)   #os rótulos de valor aparecem com fade in
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -105,7 +105,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         chart = BarChart(values=[3, 4, 2],   #alturas iniciais das barras
                          bar_names=["A", "B", "C"],
@@ -114,12 +114,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #posiciona a legenda abaixo do título
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #o sistema de coordenadas e a legenda aparecem juntos
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #o sistema de coordenadas e a legenda aparecem juntos
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #"change_bar_values": altera as alturas das barras no lugar
-                 run_time=1.0)   #transição suave através de .animate
+                 run_time=1.7)   #transição suave através de .animate
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #altera novamente
-        win.play(Wait(0.6))   #espera 0,6s
+                 run_time=1.7)   #altera novamente
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 

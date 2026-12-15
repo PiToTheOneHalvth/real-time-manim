@@ -50,13 +50,13 @@ class ArrowVectorFieldDemo(Scene):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet die Manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # schreibt den Titel
+        win.play(Write(title), run_time=1.0)   # schreibt den Titel
         lab = Text(
             "color=RED, length_func=lambda x: x/3, vector_config={stroke_width:2}"
             if self.TUNED else "default: color=norm gradient, length_func=0.45*sigmoid",
             font_size=24, color=GREY_B,
         ).next_to(title, DOWN, buff=0.3)   # zeigt die aktuellen Konstruktorparameter
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # Label blendet von unten ein
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # Label blendet von unten ein
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # Feldfunktion: Position -> Vektor
         if self.TUNED:
             vf = ArrowVectorField(
@@ -71,8 +71,8 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # Parameter "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # Sampling-Gitter
             )
-        win.play(FadeIn(vf), run_time=0.8)   # das gesamte Pfeilfeld blendet ein
-        win.play(Wait(0.6))   # 0.6 s warten
+        win.play(FadeIn(vf), run_time=1.5)   # das gesamte Pfeilfeld blendet ein
+        win.play(Wait(1.6))   # 1.6 s warten
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -138,28 +138,29 @@ class NudgeDemo(Scene):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet die Manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # schreibt den Titel
+        win.play(Write(title), run_time=1.0)   # schreibt den Titel
         lab = VGroup(
             Text("vf.nudge(dot, dt=1, substeps=20)   # one RK4 step",
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # zweizeiliges Signatur-Label
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # Label blendet von unten ein
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # Label blendet von unten ein
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # Feldfunktion
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
                               opacity=0.4)   # ein halbtransparentes Feld als Hintergrund
+        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
         dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # Startpunkt
-        win.play(FadeIn(vf), FadeIn(dot), run_time=0.5)   # Feld und roter Punkt blenden ein
+        win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # Feld und roter Punkt blenden ein
         start = dot.get_center().copy()   # merkt sich den Startpunkt
         vf.nudge(dot, dt=1, substeps=20)   # Parameter "dt" / "substeps": ein großer RK4-Schritt (sofort, ohne Animation)
         step = Line(start, dot.get_center(), stroke_width=4, color=ORANGE)   # zeichnet die Verschiebung dieses Schritts
-        win.play(Create(step), run_time=0.4)   # die orange Strecke markiert die Ein-Schritt-Verschiebung
-        win.play(Wait(0.3))   # 0.3 s warten
+        win.play(Create(step), run_time=0.9)   # die orange Strecke markiert die Ein-Schritt-Verschiebung
+        win.play(Wait(0.8))   # 0.8 s warten
         dot.add_updater(vf.get_nudge_updater(speed=1))   # Parameter "speed": Wechsel zu kontinuierlichem Fluss entlang des Feldes
-        win.play(Wait(2.0))   # der rote Punkt fließt 2 Sekunden lang entlang des Feldes
+        win.play(Wait(3.2))   # der rote Punkt fließt 2 Sekunden lang entlang des Feldes
         dot.clear_updaters()   # löst den Updater; der Punkt bleibt stehen
-        win.play(Wait(0.6))   # 0.6 s warten
+        win.play(Wait(1.6))   # 1.6 s warten
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -197,18 +198,18 @@ class SubmobjectMoveDemo(Scene):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet die Manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # schreibt den Titel
+        win.play(Write(title), run_time=1.0)   # schreibt den Titel
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # Signatur-Label
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # Label blendet von unten ein
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # Label blendet von unten ein
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # Feldfunktion
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
                               color=GREEN)   # ein etwas dünner besetztes grünes Pfeilgitter
-        win.play(FadeIn(vf), run_time=0.5)   # das gesamte Pfeilfeld blendet ein
+        win.play(FadeIn(vf), run_time=1.0)   # das gesamte Pfeilfeld blendet ein
         vf.start_submobject_movement(speed=1.5)   # Parameter "speed": alle Pfeile driften gemeinsam entlang des Feldes
-        win.play(Wait(2.0))   # 2 Sekunden driften
+        win.play(Wait(3.2))   # 2 Sekunden driften
         vf.stop_submobject_movement()   # an der aktuellen Position stoppen
-        win.play(Wait(0.6))   # 0.6 s warten
+        win.play(Wait(1.6))   # 1.6 s warten
         win.close()   # schließt das RTM-Fenster
 ```
 

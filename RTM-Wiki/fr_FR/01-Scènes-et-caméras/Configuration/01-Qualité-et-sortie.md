@@ -88,22 +88,19 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # couleur de l'étiquette : un fond clair a besoin d'une couleur sombre pour rester lisible
 
     def construct(self):
-        win = MLWindow(960, 540)   # créer une fenêtre RTM
+        win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         self.camera.background_color = self.BG   # transmettre "background_color" à la caméra : c'est la couleur d'effacement
         label = Text("background_color = %s" % self.BG, font_size=38,
                      color=self.TXT).to_edge(UP)   # afficher la couleur d'arrière-plan actuelle à l'écran
         sq = Square(side_length=2.0, color=WHITE).set_fill(WHITE, 0.8).set_stroke(width=4)   # carré blanc : contraste avec l'arrière-plan
         self.add(label)   # placer l'étiquette dans la scène
-        win.play(Create(sq), run_time=0.8)   # dessiner le carré blanc
-        win.play(sq.animate.scale(1.25), run_time=0.6)   # agrandir légèrement le carré
-        win.play(Wait(0.5))   # attendre 0,5 s
+        win.play(Create(sq), run_time=1.5)   # dessiner le carré blanc
+        win.play(sq.animate.scale(1.25), run_time=1.2)   # agrandir légèrement le carré
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 
 
-class BackgroundColorLight(BackgroundColorDemo):
-    BG = "#e8e4d8"    # même scène, remplacez simplement "background_color" par du blanc cassé
-    TXT = "#12233a"   # repasser l'étiquette en bleu profond
 ```
 
 Ce que fait ce code : il ouvre une fenêtre RTM et y lie la scène, puis règle `self.camera.background_color` sur du bleu profond — à partir de cette image, la couleur d'effacement de tout l'écran est celle-là.

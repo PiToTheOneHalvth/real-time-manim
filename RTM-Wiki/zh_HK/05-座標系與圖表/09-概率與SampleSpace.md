@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   #樣本空間方框
         poly.divide_vertically(   #“divide_vertically”：按概率列表垂直切塊
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   #參數 “colors”：配色（自動做漸變）
             vect=RIGHT)   #參數 “vect”：切分方向
         poly.add_title("Sample space")   #“add_title”：方框上方的標題
-        win.play(Create(poly), run_time=0.8)   #畫出方框與切塊
-        win.play(Wait(0.5))   #進行 0.5s 的等待
+        win.play(Create(poly), run_time=1.5)   #畫出方框與切塊
+        win.play(Wait(1.0))   #進行 1.7s 的等待
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #給第 0 塊在左側掛花括號
         t0 = b0.get_text("0.37")   #“get_text”：花括號旁的標籤
         b2 = Brace(poly.vertical_parts[2], RIGHT)   #最右一塊在右側掛
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   #左右兩個標籤依次淡入
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   #左右兩個標籤依次淡入
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   #更扁的樣本空間
         grid.divide_horizontally(   #“divide_horizontally”：按概率列表水平切塊
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   #參數 “vect”：切分方向
         grid.add_title("horizontal division")   #標題寫明切分方式（Tex 裏別寫 `_`）
-        win.play(Create(grid), run_time=0.8)   #畫出三塊
-        win.play(Wait(0.5))   #進行 0.5s 的等待
+        win.play(Create(grid), run_time=1.5)   #畫出三塊
+        win.play(Wait(1.0))   #進行 1.7s 的等待
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #每行左側一個花括號
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   #三個花括號一起淡入
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   #三個標籤一起淡入
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   #三個花括號一起淡入
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   #三個標籤一起淡入
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 

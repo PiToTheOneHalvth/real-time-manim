@@ -22,7 +22,7 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana de RTM
         win.scene = self   # vincular la escena a la ventana
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1.7 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # desplazar el círculo hacia la derecha
         win.play(Wait(0.5))   # esperar 0.5 segundos
         win.close()   # cerrar la ventana
@@ -57,7 +57,7 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana de RTM
         win.scene = self   # vincular la escena a la ventana
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1.7 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # desplazar el círculo hacia la derecha
         win.play(Wait(0.5))   # esperar 0.5 segundos
         win.close()   # cerrar la ventana
@@ -67,7 +67,7 @@ record_scene(Demo, "demo_live.mp4")# abrir la ventana y reproducir en vivo, grab
 
 **Qué verá**: aparece una ventana real y reproduce la animación hasta el final (`[Record] Recording to ... at 60 fps` al empezar, `[Record] Captured N frames in X.Xs ... encoding ...` al terminar). La duración del mp4 grabado coincide con la reproducción real.
 
-> Nota: el recuento de fotogramas de esta ruta **no está garantizado que coincida con el renderizado sin conexión**: se basa en el reloj de pared (incluido el tiempo de inicio y cierre de la ventana), y la velocidad de captura está limitada por la máquina (la captura medida es de ~6.5 fotogramas por segundo, y el resultado se reajusta a 60 fps según su duración real: la misma animación da 114 fotogramas / 1.90s sin conexión, pero 130 fotogramas / 2.17s en vivo). Para una salida reproducible y exacta por fotograma, use `fast_record_scene`.
+> Nota: `record_scene` captura **fotograma a fotograma** — el hilo de render lee el framebuffer una vez por fotograma dibujado y lo envía directo al codificador; así el número de fotogramas coincide con el renderizado sin ventana (medido en esta máquina: 114 fotogramas / 1,90 s). Necesita una ventana visible; para una salida exacta y reproducible sin ventana, usa `fast_record_scene`.
 
 ## 3. `FramePreview` — vista previa por fotograma (recorrer, sin vídeo)
 
@@ -112,7 +112,7 @@ Para capturar y guardar un fotograma concreto directamente desde un script (sin 
 from real_time_manim import FrameServer   # añadir al principio del archivo
 
 fs = FrameServer(Demo)            # ejecutar construct() una vez, sin dibujar nada
-fs.save_frame(1.5, "frame_1.5.png")# guardar el fotograma en 1.5 segundos como PNG (~10 ms, cualquier fotograma es igual de rápido)
+fs.save_frame(1.5, "frame_1.5.png")# guardar el fotograma en 2.4 segundos como PNG (~10 ms, cualquier fotograma es igual de rápido)
 fs.close()
 ```
 

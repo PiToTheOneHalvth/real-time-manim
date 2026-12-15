@@ -53,65 +53,20 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   # शीर्षक को फ़्रेम के शीर्ष पर ले जाएँ
         self.add(axes, cube, cap)   # अक्ष, घन और शीर्षक को दृश्य में जोड़ें
         say(cap, "default phi=0° theta=0°")   # कुछ पास नहीं किया: प्रारंभ सीधा सामने वाला दृश्य है
-        win.play(FadeIn(cube), run_time=0.5)   # घन को फ़ेड इन करें
-        win.play(Wait(1.4))   # डिफ़ॉल्ट दृश्य देखने के लिए 1.4s रुकें
+        win.play(FadeIn(cube), run_time=1.0)   # घन को फ़ेड इन करें
+        win.play(Wait(2.3))   # डिफ़ॉल्ट दृश्य देखने के लिए 2.3s रुकें
         self.set_to_default_angled_camera_orientation()   # संग्रहीत डिफ़ॉल्ट तिरछा दृश्य {phi:70°, theta:-135°} लागू करें
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # manim के पारंपरिक तिरछे दृश्य पर जाएँ
+        win.play(Wait(2.5))   # manim के पारंपरिक तिरछे दृश्य पर जाएँ
         win.close()   # RTM विंडो बंद करें
 
 
-class CtorAngled(ThreeDScene):
-    def __init__(self, **kwargs):
         # कंस्ट्रक्टर पैरामीटर केवल self.default_angled_camera_orientation_kwargs में संग्रहीत होता है; कोई इसे अपने आप उपयोग नहीं करता
-        super().__init__(
-            default_angled_camera_orientation_kwargs=
-            {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
-        win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
-        self.play = win.play   # दृश्य विधियाँ अंदर से self.play कॉल करती हैं, इसलिए पहले इसे विंडो से जोड़ें
-        axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
-        cube = Cube(side_length=1.5).set_color(BLUE)   # संदर्भ के लिए एक नीला घन
-        cap = Text("", font_size=30, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाएगी)
-        self.add_fixed_in_frame_mobjects(cap)   # शीर्षक को स्क्रीन पर पिन करें
-        cap.to_edge(UP)   # शीर्षक को फ़्रेम के शीर्ष पर ले जाएँ
-        self.add(axes, cube, cap)   # अक्ष, घन और शीर्षक को दृश्य में जोड़ें
-        say(cap, "ctor kwarg stored ... view unchanged")   # कंस्ट्रक्टर पैरामीटर पास किया गया, पर कोई इसे पढ़ता नहीं
-        win.play(FadeIn(cube), run_time=0.5)   # घन को फ़ेड इन करें
-        win.play(Wait(1.4))   # अभी भी सीधा सामने वाला दृश्य: अकेले पैरामीटर पास करने का कोई प्रभाव नहीं
-        self.set_to_default_angled_camera_orientation()   # केवल इस विधि को कॉल करने पर ही यह पढ़ा और लागू किया जाता है
-        say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # इस बार यह कस्टम phi=60° theta=-45° पर जाता है
-        win.close()   # RTM विंडो बंद करें
 
 
-class CtorAmbient(ThreeDScene):
-    def __init__(self, **kwargs):
+
         # यह कंस्ट्रक्टर पैरामीटर भी केवल self.ambient_camera_rotation में संग्रहीत होता है; लाइब्रेरी में कोई इसे नहीं पढ़ता (upstream ऐसा ही है)
-        super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
-    def construct(self):
-        win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
-        win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
-        self.play = win.play   # दृश्य विधियाँ अंदर से self.play कॉल करती हैं, इसलिए पहले इसे विंडो से जोड़ें
-        axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
-        cube = Cube(side_length=1.5).set_color(BLUE)   # संदर्भ के लिए एक नीला घन
-        cap = Text("", font_size=30, color=YELLOW)   # शीर्ष कैप्शन टेक्स्ट (सामग्री बाद में बदली जाएगी)
-        self.add_fixed_in_frame_mobjects(cap)   # शीर्षक को स्क्रीन पर पिन करें
-        cap.to_edge(UP)   # शीर्षक को फ़्रेम के शीर्ष पर ले जाएँ
-        self.add(axes, cube, cap)   # अक्ष, घन और शीर्षक को दृश्य में जोड़ें
-        self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   # पहले एक तिरछा दृश्य सेट करें ताकि पता चले कि यह घूमता है या नहीं
-        say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   # घन को फ़ेड इन करें
-        win.play(Wait(1.5))   # फ़्रेम हिलता नहीं: इस पैरामीटर को कोई पढ़ता नहीं
-        self.begin_ambient_camera_rotation(rate=0.15)   # परिवेशीय घूर्णन केवल विधि के माध्यम से काम करता है
-        say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   # अब यह घूमना शुरू करता है
-        self.stop_ambient_camera_rotation()   # रोकें
-        win.play(Wait(0.3))   # 0.3s रुकें और समाप्त करें
-        win.close()   # RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: लगातार तीन क्लिप, सभी कंस्ट्रक्टर पैरामीटर के बारे में।
@@ -176,28 +131,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # तुरंत नए दृश्य पर जाएँ, कोई एनिमेशन नहीं
-        win.play(Wait(0.8))   # परिणाम देखने के लिए 0.8s रुकें
-
+        win.play(Wait(1.5))   #hold 2.4s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   # नए phi/theta तक कक्षा को एनिमेट करें
-        win.play(Wait(0.3))   # 0.3s रुकें
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
+        win.play(Wait(0.8))   # परिणाम देखने के लिए 1.5s रुकें
+
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   # फ़्रेम को दृश्य अक्ष के चारों ओर 25° रोल करें
-        win.play(Wait(0.3))   # 0.3s रुकें
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # फ़्रेम को दृश्य अक्ष के चारों ओर 25° रोल करें
+        win.play(Wait(0.8))   # 1.5s रुकें
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   # 1.8x तक ज़ूम इन करें
-        win.play(Wait(0.3))   # 0.3s रुकें
+        self.move_camera(zoom=1.8, run_time=1.5)   # 1.8x तक ज़ूम इन करें
+        win.play(Wait(0.8))   # 1.5s रुकें
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   # फ़्रेम केंद्र को घन पर ले जाएँ
-        win.play(Wait(0.6))   # 0.6s रुकें
+        self.move_camera(frame_center=cube, run_time=1.5)   # फ़्रेम केंद्र को घन पर ले जाएँ
+        win.play(Wait(1.2))   # 2.0s रुकें
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # एक ही कदम में phi/theta/gamma/zoom रीसेट करें
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   # 0.5s रुकें और समाप्त करें
+        win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -260,19 +215,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   # ऊर्ध्वाधर अक्ष के चारों ओर लगातार परिक्रमा, 0.15 रेडियन प्रति सेकंड
-        win.play(Wait(1.6))   # जब तक यह घूमता है प्रतीक्षा करते रहें, ताकि फ़्रेम घूमता रहे
+        win.play(Wait(2.5))   # जब तक यह घूमता है प्रतीक्षा करते रहें, ताकि फ़्रेम घूमता रहे
         self.stop_ambient_camera_rotation()   # रोकें (about वही होना चाहिए जो begin को पास किया था)
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   # ध्रुवीय-कोण दिशा के चारों ओर घूमने पर स्विच करें
-        win.play(Wait(1.6))   # जब तक यह घूमता है प्रतीक्षा करते रहें
+        win.play(Wait(2.5))   # जब तक यह घूमता है प्रतीक्षा करते रहें
         self.stop_ambient_camera_rotation(about="phi")   # रोकें
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   # गहराई का आभास देने के लिए वर्तमान दृश्य के चारों ओर हल्का-सा डगमगाएँ
+        win.play(Wait(2.5))   #keep waiting while it wobbles
+        self.stop_3dillusion_camera_rotation()   #stop
         win.play(Wait(1.6))   # जब तक यह डगमगाता है प्रतीक्षा करते रहें
-        self.stop_3dillusion_camera_rotation()   # रोकें
-        win.play(Wait(0.3))   # 0.3s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -328,16 +283,24 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # लेबल: केवल अभिविन्यास लॉक, स्थिति अब भी 3D आकाश में
         self.add(axes, cube, tag)   # अक्ष, घन और लेबल को दृश्य में जोड़ें (शीर्षक पहले से पिन है)
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # एक तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # दोनों वस्तुओं की स्थिति देखने के लिए 0.8s रुकें
+        win.play(Wait(1.5))   # दोनों वस्तुओं की स्थिति देखने के लिए 2.4s रुकें
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # 90° परिक्रमा: शीर्षक नहीं हिलता, लेबल फ़्रेम में घन के साथ चलता है
-        win.play(Wait(0.4))   # 0.4s रुकें
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # 90° परिक्रमा: शीर्षक नहीं हिलता, लेबल फ़्रेम में घन के साथ चलता है
+        win.play(Wait(0.9))   # 1.6s रुकें
 
         self.remove_fixed_in_frame_mobjects(title)   # स्क्रीन पिन छोड़ें
         self.remove_fixed_orientation_mobjects(tag)   # अभिविन्यास लॉक छोड़ें
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # एक बार और परिक्रमा: दोनों वस्तुएँ साधारण 3D वस्तुएँ बन जाती हैं और दृश्य के साथ झुकती हैं
-        win.play(Wait(0.4))   # 0.4s रुकें और समाप्त करें
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # एक बार और परिक्रमा: दोनों वस्तुएँ साधारण 3D वस्तुएँ बन जाती हैं और दृश्य के साथ झुकती हैं
+        win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
+AXIS_CFG = {
+    "num_axis_pieces": 1,
+    "axis_config": {
+        "unit_size": 2,
+        "numbers_with_elongated_ticks": [0, 1, 2],
+        "stroke_width": 2,
+    },
+}
 ```
 
 यह कोड क्या करता है: यह पहले एक तिरछा दृश्य सेट करता है ताकि दोनों वस्तुओं की प्रारंभिक स्थिति दिखे — पीला शीर्षक स्क्रीन के शीर्ष पर चिपका हुआ, हरा लेबल 3D आकाश में घन के ऊपर लटका हुआ।
@@ -442,9 +405,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # अक्ष, गोला और शीर्षक को दृश्य में जोड़ें
         self.set_camera_to_default_position()   # वापस default_angled_camera_position पर (phi=70° theta=-110°)
         print("default view:", self.get_default_camera_position())   # डिफ़ॉल्ट दृश्य कंसोल पर प्रिंट करें
-        win.play(Wait(0.8))   # डिफ़ॉल्ट तिरछा दृश्य देखने के लिए 0.8s रुकें
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   # गहराई का आभास दिखाने के लिए परिक्रमा करें
-        win.play(Wait(0.4))   # 0.4s रुकें और समाप्त करें
+        win.play(Wait(1.5))   # डिफ़ॉल्ट तिरछा दृश्य देखने के लिए 2.4s रुकें
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # गहराई का आभास दिखाने के लिए परिक्रमा करें
+        win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 

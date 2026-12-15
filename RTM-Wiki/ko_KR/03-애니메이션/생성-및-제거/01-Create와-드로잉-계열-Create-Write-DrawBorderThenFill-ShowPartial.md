@@ -51,29 +51,29 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 작성
+        win.play(Write(title), run_time=1.0)   # 제목 작성
 
         l1 = Text("Create(mobject, lag_ratio=0.3, introducer=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.3, rate_func=smooth, remover=False, ...)",
+        l2 = Text("         run_time=2.1, rate_func=smooth, remover=False, ...)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄짜리 "Create" 시그니처 라벨
         obj1 = Text("Create", font_size=52, color=BLUE).next_to(lab1, DOWN, buff=0.7)   # 획 단위로 그려지는 글자들
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인
         win.play(
             Create(obj1,                               # 매개변수 "mobject"
                    lag_ratio=0.3,                      # 매개변수 "lag_ratio": 글자가 차례로 그려짐
                    introducer=True,                    # 매개변수 "introducer"
-                   run_time=1.3,                       # 매개변수 "run_time"
+                   run_time=2.1,                       # 매개변수 "run_time"
                    rate_func=smooth,                   # 매개변수 "rate_func"
                    remover=False,                      # 매개변수 "remover": 그려진 후 유지
                    name="Create(Text)",                # 매개변수 "name"
                    suspend_mobject_updating=True,      # 매개변수 "suspend_mobject_updating"
                    reverse_rate_function=False,        # 매개변수 "reverse_rate_function"
                    use_override=True),                 # 매개변수 "use_override"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -121,26 +121,26 @@ class WriteDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 작성
+        win.play(Write(title), run_time=1.0)   # 제목 작성
 
         l3 = Text("Write(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.5, lag_ratio=0.2, stroke_width=2, ...)",
+        l4 = Text("        run_time=2.4, lag_ratio=0.2, stroke_width=2, ...)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄짜리 "Write" 시그니처 라벨
         obj2 = Text("Hello Manim", font_size=48, color=GREEN).next_to(lab2, DOWN, buff=0.7)   # 작성될 텍스트
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인
         win.play(
             Write(obj2,                                # 매개변수 "vmobject"
                   rate_func=linear,                    # 매개변수 "rate_func": 일정 속도 필기
                   reverse=False,                       # 매개변수 "reverse": 순방향으로 작성
-                  run_time=1.5,                        # 매개변수 "run_time": 자동값을 덮어씀
+                  run_time=2.4,                        # 매개변수 "run_time": 자동값을 덮어씀
                   lag_ratio=0.2,                       # 매개변수 "lag_ratio": 자동값을 덮어씀
                   stroke_width=2,                      # 매개변수 "stroke_width"
                   stroke_color=None),                  # 매개변수 "stroke_color"
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -185,9 +185,9 @@ class BorderFillDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 작성
+        win.play(Write(title), run_time=1.0)   # 제목 작성
 
-        l5 = Text("DrawBorderThenFill(vmobject, run_time=1.8,",
+        l5 = Text("DrawBorderThenFill(vmobject, run_time=2.9,",
                   font_size=30, color=GREY_B)
         l6 = Text("    rate_func=double_smooth, stroke_width=6,",
                   font_size=30, color=GREY_B)
@@ -196,18 +196,18 @@ class BorderFillDemo(Scene):
         lab3 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 세 줄짜리 시그니처 라벨
         obj3 = (Square(side_length=1.8, color=ORANGE)
                 .set_fill(ORANGE, 1.0).next_to(lab3, DOWN, buff=0.6))   # 채워진 주황색 정사각형
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인
         win.play(
             DrawBorderThenFill(                        # 매개변수 "vmobject"
                 obj3,
-                run_time=1.8,                          # 매개변수 "run_time"
+                run_time=2.9,                          # 매개변수 "run_time"
                 rate_func=double_smooth,               # 매개변수 "rate_func": 단계마다 스무딩 패스 하나씩
                 stroke_width=6,                        # 매개변수 "stroke_width": 더 두꺼운 윤곽선
                 stroke_color=BLUE,                     # 매개변수 "stroke_color": 파란색 윤곽선
                 introducer=True),                      # 매개변수 "introducer"
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(Wait(0.6))    # 0.6초 대기
+        win.play(Wait(1.6))    # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -250,19 +250,19 @@ class ShowPartialDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 작성
+        win.play(Write(title), run_time=1.0)   # 제목 작성
 
-        l8 = Text("ShowPartial(mobject, run_time=1.3, introducer=True)",
+        l8 = Text("ShowPartial(mobject, run_time=2.1, introducer=True)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         obj4 = Circle(radius=0.7, color=GREEN).next_to(l8, DOWN, buff=0.7)   # 프레임 단위로 그려지는 원
-        win.play(FadeIn(l8, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(l8, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인
         win.play(
             ShowPartial(obj4,                          # 매개변수 "mobject"
-                        run_time=1.3,                  # 매개변수 "run_time"
+                        run_time=2.1,                  # 매개변수 "run_time"
                         introducer=True),              # 매개변수 "introducer"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 

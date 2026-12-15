@@ -46,12 +46,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # 3번째 면(측면)의 색을 바꿉니다
         pyramid.graph[4].set_color(RED)   # 꼭대기 정점에 색을 지정합니다
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # 콘솔에서 구조를 확인합니다
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   # 사각뿔과 레이블을 씬에 추가합니다
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점을 설정합니다
-        win.play(Wait(0.8))   # 색이 지정된 면과 정점을 보기 위해 0.8초 일시정지합니다
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   # 꼭대기를 끕니다: updater가 입체 전체를 변형합니다
-        win.play(Wait(0.4))   # 0.4초 일시정지하고 마칩니다
+        win.play(Wait(1.5))   # 색이 지정된 면과 정점을 보기 위해 1.5초 일시정지합니다
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # 꼭대기를 끕니다: updater가 입체 전체를 변형합니다
+        win.play(Wait(1.6))   # 1.6초 일시정지하고 마칩니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -108,12 +106,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   # 속성 접근을 시연하기 위해 팔면체를 가져옵니다
         octa.graph[0].set_color(RED)   # 정점 하나에 색을 지정합니다(graph는 정점 Graph입니다)
         octa.faces[2].set_color(YELLOW)   # 면 하나에 색을 지정합니다(faces는 면 VGroup입니다)
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   # 네 가지 입체와 레이블을 씬에 추가합니다
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #add the four solids to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # 비스듬한 시점을 설정합니다
-        win.play(Wait(0.8))   # 네 가지 입체를 보기 위해 0.8초 일시정지합니다
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   # 90° 회전을 애니메이션합니다
-        win.play(Wait(0.4))   # 0.4초 일시정지하고 마칩니다
+        win.play(Wait(1.5))   # 네 가지 입체를 보기 위해 1.5초 일시정지합니다
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # 90° 회전을 애니메이션합니다
+        win.play(Wait(1.6))   # 1.6초 일시정지하고 마칩니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -158,11 +158,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   # 볼록 껍질을 다면체로 자동 계산합니다
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   # 원래 점들을 작은 빨간 구로 표시합니다
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   # 볼록 껍질, 점들, 레이블을 씬에 추가합니다
+        self.add(hull, dots)   #add the hull and its points to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점을 설정합니다
-        win.play(Wait(0.8))   # 볼록 껍질의 외피를 보기 위해 0.8초 일시정지합니다
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90° 회전을 애니메이션합니다
-        win.play(Wait(0.4))   # 0.4초 일시정지하고 마칩니다
+        win.play(Wait(1.5))   # 볼록 껍질의 외피를 보기 위해 1.5초 일시정지합니다
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # 90° 회전을 애니메이션합니다
+        win.play(Wait(1.6))   # 1.6초 일시정지하고 마칩니다
         win.close()   # RTM 창을 닫습니다
 ```
 

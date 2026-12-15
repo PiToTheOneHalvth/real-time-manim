@@ -64,17 +64,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # 5つの異なる散らばった位置
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   # 最初に散らばせる
         self.add(v)   # シーンに追加
-        win.play(Wait(0.4))   # 初期の散らばった位置を見るために一時停止
+        win.play(Wait(0.9))   # 初期の散らばった位置を見るために一時停止
         v.sort()   #sort: 現在の中心x座標で左から右にリストを並べ替える
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # リスト順に並べる: 位置順の色
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # リスト順に並べる: 位置順の色
         v.invert(recursive=False)   #invert: リストの順序を逆にする
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # 順序が完全に逆になる
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # 順序が完全に逆になる
         random.seed(7)   # 再現性のために乱数シードを固定
         v.shuffle(recursive=False)   #shuffle: ランダム化
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # ランダムな順序
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # ランダムな順序
         v.sort(submob_func=lambda m: str(m.color))   #submob_funcが優先: 色名でソート
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # 色名をアルファベット順に
-        win.play(Wait(0.4))   # 0.4秒一時停止
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # 色名をアルファベット順に
+        win.play(Wait(1.6))   # 1.6秒一時停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -120,12 +120,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   # シーンに追加
         v.apply_to_family(lambda m: m.set_stroke(width=6))   # 点を持つすべてのメンバーに対して一度呼び出される
-        win.play(FadeIn(v), run_time=0.4)   # 太いストロークの正方形がフェードイン
+        win.play(FadeIn(v), run_time=0.9)   # 太いストロークの正方形がフェードイン
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   # 2つの円
         self.add(g)   # シーンに追加
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   # 円にも同様に機能する
-        win.play(FadeIn(g), run_time=0.4)   # 赤い太いストロークの円がフェードイン
-        win.play(Wait(0.4))   # 0.4秒一時停止
+        win.play(FadeIn(g), run_time=0.9)   # 赤い太いストロークの円がフェードイン
+        win.play(Wait(1.6))   # 1.6秒一時停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -177,14 +177,14 @@ class PathDemo(Scene):
         pieces = line.get_pieces(4)   # 4つのセグメントに分割
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   # シーンに追加
-        win.play(FadeIn(pieces), run_time=0.5)   # 4つのグラデーションセグメントが表示される
+        win.play(FadeIn(pieces), run_time=1.0)   # 4つのグラデーションセグメントが表示される
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   # 円: 曲線上の点を取るのがより直感的
         self.add(c)   # シーンに追加
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   # 割合に逆変換
-        win.play(FadeIn(c), run_time=0.4)   # 円がフェードイン
-        win.play(Wait(0.4))   # 0.4秒一時停止
+        win.play(FadeIn(c), run_time=0.9)   # 円がフェードイン
+        win.play(Wait(1.6))   # 1.6秒一時停止
         win.close()   # RTMウィンドウを閉じる
 ```
 

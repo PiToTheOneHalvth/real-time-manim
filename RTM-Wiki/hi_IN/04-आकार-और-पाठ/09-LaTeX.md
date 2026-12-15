@@ -41,21 +41,21 @@ class TexDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09-Tex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.4)   # शीर्षक लिखें
+        win.play(Write(title), run_time=0.9)   # शीर्षक लिखें
 
         # —— डिफ़ॉल्ट: मुख्य पाठ के अंदर $...$ में सूत्र लिखें; font_size समग्र आकार नियंत्रित करता है ——
         t1 = Tex(r"The area is $A = \pi r^2$.", font_size=40).move_to([0, 1.5, 0])   # "*tex_strings / font_size" पैरामीटर
-        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=0.7)
+        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=1.3)
 
         # —— color: समग्र रंग (मुख्य पाठ और सूत्र साथ में बदलते हैं) ——
         t2 = Tex(r"$E = mc^2$", font_size=48, color=TEAL).move_to([0, 0.2, 0])   # "color" पैरामीटर
-        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=0.7)
+        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=1.3)
 
         # —— tex_environment: एक गणित वातावरण में बदलें (डिफ़ॉल्ट रूप से document) ——
         t3 = Tex(r"a + b = c", font_size=36,
                  tex_environment="align*").move_to([0, -1.4, 0])   # "tex_environment" पैरामीटर
-        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=0.7)
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रुकें
+        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=1.3)
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -104,11 +104,11 @@ class MathTexDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09-MathTex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.4)   # शीर्षक लिखें
+        win.play(Write(title), run_time=0.9)   # शीर्षक लिखें
 
         # —— डिफ़ॉल्ट: प्रत्येक स्थितीय आर्ग्युमेंट एक भाग है; एक स्ट्रिंग में कई $...$ हो सकते हैं ——
         m1 = MathTex(r"x^2 + y^2 = z^2", font_size=48).move_to([0, 1.4, 0])   # "*tex_strings" पैरामीटर
-        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=1.5)
 
         # —— स्पष्ट भाग: प्रत्येक भाग अपनी इकाई है, बाद में एक को रंगने के लिए सुविधाजनक ——
         m2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=48).move_to([0, 0.0, 0])   # "{{ }}" भाग विभाजन
@@ -120,8 +120,8 @@ class MathTexDemo(Scene):
         # —— color / font_size: समग्र शैली ——
         m3 = MathTex(r"\int_0^1 x^2\,dx = \frac{1}{3}", font_size=44,
                      color=ORANGE).move_to([0, -1.6, 0])   # "color / font_size" पैरामीटर
-        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=0.8)
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रुकें
+        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=1.5)
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -166,7 +166,7 @@ class SingleStringDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09-SingleStringMathTex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.4)   # शीर्षक लिखें
+        win.play(Write(title), run_time=0.9)   # शीर्षक लिखें
 
         # —— केवल एकल स्ट्रिंग लेता है: कोई भाग विभाजन नहीं, सबसे हल्का सूत्र ऑब्जेक्ट ——
         s1 = SingleStringMathTex(r"\sum_{i=1}^{n} i = \frac{n(n+1)}{2}",
@@ -180,8 +180,8 @@ class SingleStringDemo(Scene):
 
         # —— स्केलिंग देखने के लिए font_size को एक बार और बदलें ——
         s3 = SingleStringMathTex(r"f(x) = e^{-x^2}", font_size=64).move_to([0, -2.2, 0])
-        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=0.8)
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रुकें
+        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=1.5)
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 

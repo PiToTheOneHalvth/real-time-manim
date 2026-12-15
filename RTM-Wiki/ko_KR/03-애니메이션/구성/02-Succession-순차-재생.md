@@ -38,23 +38,23 @@ class SuccessionDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("02-Succession", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("Succession(sq1.animate.move_to(sq2),", font_size=30, color=GREY_B)
-        l2 = Text("           sq2.animate.move_to(sq3), Wait(0.6),", font_size=30, color=GREY_B)
-        l3 = Text("           sq3.animate(run_time=0.8).set_color(RED))", font_size=30, color=GREY_B)
+        l2 = Text("           sq2.animate.move_to(sq3), Wait(1.2),", font_size=30, color=GREY_B)
+        l3 = Text("           sq3.animate(run_time=1.5).set_color(RED))", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         sq1 = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).shift(LEFT * 3.6 + DOWN * 2.1)   # 파란 정사각형
         sq2 = Square(side_length=1.1, color=GREEN).set_fill(GREEN, 0.5).shift(DOWN * 2.1)   # 초록 정사각형
         sq3 = Square(side_length=1.1, color=GREY_B).shift(RIGHT * 3.6 + DOWN * 2.1)   # 회색 정사각형
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq1, sq2, sq3)), run_time=0.4)   # 라벨과 정사각형 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq1, sq2, sq3)), run_time=0.9)   # 라벨과 정사각형 페이드 인
         win.play(Succession(                                      # 매개변수 "*animations" (4개의 하위 애니메이션)
-            sq1.animate(run_time=1.0).move_to(sq2.get_center()),
-            sq2.animate(run_time=1.0).move_to(sq3.get_center()),
-            Wait(0.6),                                            # 매개변수 "*animations" (빈 세그먼트로 직접 사용된 Wait)
-            sq3.animate(run_time=0.8).set_color(RED),
+            sq1.animate(run_time=1.7).move_to(sq2.get_center()),
+            sq2.animate(run_time=1.7).move_to(sq3.get_center()),
+            Wait(1.2),                                            # 매개변수 "*animations" (빈 세그먼트로 직접 사용된 Wait)
+            sq3.animate(run_time=1.5).set_color(RED),
         ))
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -80,20 +80,20 @@ class SuccessionRateFuncDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("02-SuccessionRateFunc", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("Succession(a.animate.shift(UP), b.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("           rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         a = Circle(radius=0.55, color=RED).set_fill(RED, 0.5).shift(LEFT * 2.2 + DOWN * 2.3)   # 빨간 원
         b = Circle(radius=0.55, color=BLUE).set_fill(BLUE, 0.5).shift(RIGHT * 2.2 + DOWN * 2.3)   # 파란 원
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(a, b)), run_time=0.4)   # 라벨과 원 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(a, b)), run_time=0.9)   # 라벨과 원 페이드 인
         win.play(Succession(                                      # 매개변수 "rate_func" (전체 직렬 타임라인에 적용)
-            a.animate(run_time=1.0).shift(UP * 1.6),
-            b.animate(run_time=1.0).shift(UP * 1.6),
+            a.animate(run_time=1.7).shift(UP * 1.6),
+            b.animate(run_time=1.7).shift(UP * 1.6),
             rate_func=smooth,
         ))
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 

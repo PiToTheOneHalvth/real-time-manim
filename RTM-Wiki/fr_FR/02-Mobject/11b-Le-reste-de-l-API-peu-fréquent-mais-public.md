@@ -64,17 +64,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # cinq positions dispersées distinctes
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   # on les disperse d’abord
         self.add(v)   # ajoute à la scène
-        win.play(Wait(0.4))   # pause pour voir les positions dispersées initiales
+        win.play(Wait(0.9))   # pause pour voir les positions dispersées initiales
         v.sort()   #sort : réordonne la liste de gauche à droite selon x du centre actuel
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # les aligne dans l’ordre de la liste : couleurs ordonnées par position
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # les aligne dans l’ordre de la liste : couleurs ordonnées par position
         v.invert(recursive=False)   #invert : inverse l’ordre de la liste
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # l’ordre est entièrement inversé
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # l’ordre est entièrement inversé
         random.seed(7)   # fixe la graine aléatoire pour la reproductibilité
         v.shuffle(recursive=False)   #shuffle : mélange aléatoirement
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # ordre aléatoire
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # ordre aléatoire
         v.sort(submob_func=lambda m: str(m.color))   #submob_func est prioritaire : trie par nom de couleur
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # noms de couleurs de A à Z
-        win.play(Wait(0.4))   # pause de 0,4 s
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # noms de couleurs de A à Z
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -120,12 +120,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   # ajoute à la scène
         v.apply_to_family(lambda m: m.set_stroke(width=6))   # appelée une fois pour chaque membre avec des points
-        win.play(FadeIn(v), run_time=0.4)   # les carrés aux contours épais apparaissent en fondu
+        win.play(FadeIn(v), run_time=0.9)   # les carrés aux contours épais apparaissent en fondu
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   # deux cercles
         self.add(g)   # ajoute à la scène
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   # fonctionne aussi pour les cercles
-        win.play(FadeIn(g), run_time=0.4)   # les cercles aux contours épais rouges apparaissent en fondu
-        win.play(Wait(0.4))   # pause de 0,4 s
+        win.play(FadeIn(g), run_time=0.9)   # les cercles aux contours épais rouges apparaissent en fondu
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -177,14 +177,14 @@ class PathDemo(Scene):
         pieces = line.get_pieces(4)   # découpé en 4 segments
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   # ajoute à la scène
-        win.play(FadeIn(pieces), run_time=0.5)   # les quatre segments en dégradé apparaissent
+        win.play(FadeIn(pieces), run_time=1.0)   # les quatre segments en dégradé apparaissent
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   # cercle : prendre un point sur une courbe est plus intuitif
         self.add(c)   # ajoute à la scène
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   # inverse pour retrouver une proportion
-        win.play(FadeIn(c), run_time=0.4)   # le cercle apparaît en fondu
-        win.play(Wait(0.4))   # pause de 0,4 s
+        win.play(FadeIn(c), run_time=0.9)   # le cercle apparaît en fondu
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

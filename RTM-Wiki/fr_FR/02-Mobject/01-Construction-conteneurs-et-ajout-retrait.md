@@ -41,8 +41,8 @@ class CtorDemo(Scene):
         self.add(front, back)   # "front" ajouté avant "back", mais la couche supérieure reste au-dessus
         print("color =", back.color, "| name =", back.name, "| dim =", back.dim)   # couleur, nom, dimension des coordonnées des sommets
         print("target =", front.target, "| z_index =", front.z_index, back.z_index)   # le cache target est vide par défaut
-        win.play(FadeIn(front), FadeIn(back), run_time=0.6)   # faire apparaître les deux carrés ensemble
-        win.play(Wait(0.5))   # pause de 0,5 s
+        win.play(FadeIn(front), FadeIn(back), run_time=1.2)   # faire apparaître les deux carrés ensemble
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -97,8 +97,8 @@ class GroupDemo(Scene):
             VGroup(Mobject())   # "VGroup" n'accepte que les objets vectoriels
         except TypeError as exc:   # un "Mobject" nu n'a pas de données vectorielles
             print("VGroup rejects non-vector objects ->", exc)
-        win.play(FadeIn(g), run_time=0.6)   # faire apparaître le groupe entier
-        win.play(Wait(0.5))   # pause de 0,5 s
+        win.play(FadeIn(g), run_time=1.2)   # faire apparaître le groupe entier
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -149,14 +149,14 @@ class AddRemoveDemo(Scene):
         g = Group(box)   # placer d'abord le carré dans un "Group"
         g.add(disc)   # add : le disque s'ajoute à la queue, au-dessus du carré
         self.add(g)   # ajouter le groupe entier à la scène
-        win.play(FadeIn(g), run_time=0.5)   # faire apparaître : le disque couvre le centre du carré
+        win.play(FadeIn(g), run_time=1.0)   # faire apparaître : le disque couvre le centre du carré
         g.remove(disc)   # remove : le disque quitte le groupe, seul le carré reste à l'écran
-        win.play(Wait(0.4))   # pause de 0,4 s pour voir le résultat
+        win.play(Wait(0.9))   # pause de 0,5.5 s pour voir le résultat
         g.add_to_back(disc)   # add_to_back : le disque est placé en tête, sous le carré
-        win.play(Wait(0.4))   # pause de 0,4 s pour voir le résultat
+        win.play(Wait(0.9))   # pause de 0,5.5 s pour voir le résultat
         g.remove(disc)   # le retirer d'abord : insert ne déduplique pas, un objet existant obtient une seconde référence
         g.insert(1, disc)   # insert : insérer par index à la queue, le disque couvre à nouveau le carré
-        win.play(Wait(0.4))   # pause de 0,4 s pour voir le résultat
+        win.play(Wait(1.6))   # pause de 0,1.6 s pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -210,11 +210,11 @@ class IndexingDemo(Scene):
         self.add(g)   # ajouter le groupe entier à la scène
         print("len(g) =", len(g))   # nombre d'enfants
         print("g[0] =", type(g[0]).__name__, "| g[1:3] =", type(g[1:3]).__name__)   # une tranche renvoie un nouveau groupe du même type
-        win.play(g[2].animate.shift(UP * 1.2), run_time=0.5)   # un enfant extrait par index peut être animé directement
+        win.play(g[2].animate.shift(UP * 1.2), run_time=1.0)   # un enfant extrait par index peut être animé directement
         part = g[1:3]   # découper les deux carrés du milieu
-        win.play(part.animate.set_color(ORANGE), run_time=0.5)   # recolorer uniquement ces deux-là
+        win.play(part.animate.set_color(ORANGE), run_time=1.0)   # recolorer uniquement ces deux-là
         print("iteration =", [type(m).__name__ for m in g])   # une boucle for parcourt les enfants dans l'ordre
-        win.play(Wait(0.5))   # pause de 0,5 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

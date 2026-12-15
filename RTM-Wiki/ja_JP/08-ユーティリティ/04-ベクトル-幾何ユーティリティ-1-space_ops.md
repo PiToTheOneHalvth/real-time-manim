@@ -45,28 +45,28 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("04-rotate_vector", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         o = Dot(ORIGIN, radius=0.06, color=WHITE)   #座標原点
         v0 = Vector(2.4 * RIGHT, color=GREY_B)   #基底ベクトル: RIGHT そのもの
         l0 = Text("RIGHT", font_size=18, color=GREY_B).next_to(v0.get_end(), DOWN, buff=0.2)
-        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=0.7)   #まず基底の矢印を描画
+        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=1.3)   #まず基底の矢印を描画
 
         v45 = Vector(2.4 * rotate_vector(RIGHT, PI / 4), color=YELLOW)   #既定の軸 OUT で反時計回りに45°回転
         a45 = Arc(radius=1.2, start_angle=0, angle=PI / 4, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=5)   #0°から45°への弧
-        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).move_to([1.3, 1.9, 0])   #45°ラベル（弧の外側に配置）
-        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=0.7)   #45°回転の結果
+        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).next_to(v45.get_end(), UR, buff=0.25)   #45° label (placed outside the arc)
+        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=1.3)   #45°回転の結果
 
         v90 = Vector(2.4 * rotate_vector(RIGHT, PI / 2), color=GREEN)   #90°回転: RIGHT は正確に UP になる
         a90 = Arc(radius=1.7, start_angle=0, angle=PI / 2, arc_center=ORIGIN,
                   color=GREEN, stroke_width=4)   #0°から90°への弧（より大きな掃引）
-        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).move_to([2.1, 0.8, 0])   #90°ラベル
-        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=0.7)   #90°回転の結果
+        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).next_to(v90.get_end(), UP, buff=0.2)   #90° label
+        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=1.3)   #90°回転の結果
         note = Text("rotate_vector(v, angle, axis=OUT) returns a new vector",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #下部注記: 元のベクトルは変更されない
-        win.play(FadeIn(note), run_time=0.35)   #注記をフェードイン
-        win.play(Wait(0.6))   #0.6秒待機
+        win.play(FadeIn(note), run_time=0.8)   #注記をフェードイン
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -106,7 +106,7 @@ class AngleCentroidDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("04-angle_centroid", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         a = Vector([2.6, 0.9, 0], color=RED)   #ベクトル1
         b = Vector([1.1, 2.4, 0], color=BLUE)   #ベクトル2
@@ -116,10 +116,10 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #それぞれの極角。弧の配置に使用
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #2つの矢印の間の弧
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.05, 0.45, 0])   #角度の値
-        win.play(Create(a), FadeIn(la), run_time=0.5)   #まず v1 を描画
-        win.play(Create(b), FadeIn(lb), run_time=0.5)   #次に v2 を描画
-        win.play(Create(arc), FadeIn(lt), run_time=0.5)   #角度を測定
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #角度の値
+        win.play(Create(a), FadeIn(la), run_time=1.0)   #まず v1 を描画
+        win.play(Create(b), FadeIn(lb), run_time=1.0)   #次に v2 を描画
+        win.play(Create(arc), FadeIn(lt), run_time=1.0)   #角度を測定
 
         pts = [np.array([-3.1, -1.0, 0]), np.array([-1.2, -2.0, 0]),   #左下の4つの点（不規則四角形）
                np.array([-0.7, 0.5, 0]), np.array([-2.9, 1.3, 0])]
@@ -131,12 +131,12 @@ class AngleCentroidDemo(Scene):
         mid = midpoint(pts[0], pts[1])   #底辺の中点
         mdot = Dot(mid, radius=0.09, color=GREEN)
         lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
-        win.play(Create(quad), FadeIn(pdots), run_time=0.7)   #不規則四角形を表示
-        win.play(FadeIn(star), FadeIn(lc), run_time=0.4)   #重心マーカー
-        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.4)   #中点マーカー
+        win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #不規則四角形を表示
+        win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #重心マーカー
+        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #中点マーカー
         note = Text("angle_between_vectors -> [0, PI]", font_size=18, color=YELLOW).to_edge(DOWN)
-        win.play(FadeIn(note), run_time=0.35)   #下部注記をフェードイン
-        win.play(Wait(0.6))   #0.6秒待機
+        win.play(FadeIn(note), run_time=0.8)   #下部注記をフェードイン
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -173,7 +173,7 @@ class PolygonDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("04-shoelace_regular_vertices", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         verts, sa = regular_vertices(5, radius=1.4, start_angle=PI / 2)   #半径1.4の正五角形の頂点と開始角
         poly = Polygon(*verts, color=PURPLE, fill_opacity=0.3, stroke_width=5).shift([-2.3, -0.4, 0])   #左半分: 正五角形
@@ -185,8 +185,8 @@ class PolygonDemo(Scene):
         dire = shoelace_direction(np.array(verts))   #巻き方向: "CW" か "CCW"
         la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #面積の値
         ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #方向
-        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=0.9)   #五角形全体が現れる
-        win.play(FadeIn(la), FadeIn(ld), run_time=0.5)   #面積と方向の行
+        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #五角形全体が現れる
+        win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #面積と方向の行
 
         sq = [np.array([1.0, -1.0, 0]), np.array([1.0, 1.0, 0]),   #右半分: 時計回り順の正方形
               np.array([3.0, 1.0, 0]), np.array([3.0, -1.0, 0])]   #(左下 → 左上 → 右上 → 右下)
@@ -197,11 +197,11 @@ class PolygonDemo(Scene):
         sdir = shoelace_direction(np.array(sq))
         lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
         lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
-        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=0.7)   #時計回り正方形
-        win.play(FadeIn(lsa), FadeIn(lsd), run_time=0.5)   #その面積と方向
+        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #時計回り正方形
+        win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #その面積と方向
         note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #下部注記: 閉じる必要、np.array 必須
-        win.play(FadeIn(note), run_time=0.35)   #下部注記をフェードイン
-        win.play(Wait(0.6))   #0.6秒待機
+        win.play(FadeIn(note), run_time=0.8)   #下部注記をフェードイン
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 

@@ -48,21 +48,22 @@ class FadeInDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену "self" к окну RTM "win"
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   #write the title
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
+                  font_size=24, color=GREY_B)
+        l2 = Text("        lag_ratio=0.0, name='FadeIn')",
+                  font_size=24, color=GREY_B)
+        l3 = Text("FadeIn(c, target_position=ORIGIN)", font_size=24, color=GREY_B)
+        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #two-line "FadeIn" signature label
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # двухстрочная подпись с сигнатурой "FadeIn"
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # демонстрационный объект "sq"
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # демонстрационный объект "ci"
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # подпись появляется снизу
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # подпись появляется снизу
         win.play(
             FadeIn(sq,                               # один из "*mobjects"
                    shift=DOWN,                       # параметр "shift": входит снизу
                    scale=0.5,                        # параметр "scale": вырастает от половинного размера до полного
-                   run_time=1.1,                     # параметр "run_time"
+                   run_time=1.8,                     # параметр "run_time"
                    lag_ratio=0.0,                    # параметр "lag_ratio"
                    name="FadeIn(Square)",            # параметр "name"
                    suspend_mobject_updating=True,    # параметр "suspend_mobject_updating"
@@ -70,10 +71,10 @@ class FadeInDemo(Scene):
                    use_override=True),               # параметр "use_override"
             FadeIn(ci,                               # второй из "*mobjects" (другой экземпляр)
                    target_position=ORIGIN,           # параметр "target_position": вплывает из центра
-                   run_time=1.1),                    # параметр "run_time"
-            run_time=1.1, rate_func=smooth,          # "rate_func" уровня play
+                   run_time=1.8),                    # параметр "run_time"
+            run_time=1.8, rate_func=smooth,          # "rate_func" уровня play
         )
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрываем окно RTM
 ```
 
@@ -130,9 +131,9 @@ class FadeOutDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену "self" к окну RTM "win"
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
                   font_size=30, color=GREY_B)
         l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
                   font_size=30, color=GREY_B)
@@ -140,23 +141,23 @@ class FadeOutDemo(Scene):
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # объект "sq" для затухания
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # объект "ci" для затухания
         self.add(lab1, sq, ci)   # сначала статически помещаем демонстрационные объекты в сцену (главный герой этого примера — "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.0)   FadeOut(ci, scale=0.3, ...)",
+        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # подпись для замены (в том же слоте, что и lab1)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.4)   # старая подпись затухает, а новая сменяет её на месте
+        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # старая подпись затухает, а новая сменяет её на месте
         win.play(
             FadeOut(sq,                              # один из "*mobjects"
                     shift=UP,                        # параметр "shift": уплывает вверх
-                    run_time=1.0,                    # параметр "run_time"
+                    run_time=1.7,                    # параметр "run_time"
                     lag_ratio=0.0),                  # параметр "lag_ratio"
             FadeOut(ci,                              # второй из "*mobjects"
                     scale=0.3,                       # параметр "scale": сжимается до 0.3 раза во время затухания
                     target_position=ORIGIN,          # параметр "target_position": затухает в сторону центра
-                    run_time=1.0,                    # параметр "run_time"
+                    run_time=1.7,                    # параметр "run_time"
                     name="FadeOut(Circle)"),         # параметр "name"
-            run_time=1.0, rate_func=linear,          # "rate_func" уровня play
+            run_time=1.7, rate_func=linear,          # "rate_func" уровня play
         )
-        win.play(FadeOut(l3), run_time=0.4)   # подпись тоже затухает
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(FadeOut(l3), run_time=0.9)   # подпись тоже затухает
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрываем окно RTM
 ```
 
@@ -189,7 +190,7 @@ class SwapGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену "self" к окну RTM "win"
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
 
         l4 = Text("AnimationGroup(FadeOut(x, shift=UP), FadeIn(y1, y2, shift=UP))",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # подпись с комбинированной сигнатурой
@@ -198,17 +199,17 @@ class SwapGroupDemo(Scene):
         ya = Circle(radius=0.5, color=YELLOW).move_to(x)   # первый объект для появления: размещён на исходной позиции "x"
         yb = (Triangle(color=GREEN).scale(0.9)
               .next_to(l4, DOWN, buff=0.7).shift(RIGHT * 2.0))   # второй объект для появления
-        win.play(FadeIn(l4, shift=DOWN), run_time=0.4)   # подпись появляется снизу
-        win.play(Create(x), run_time=0.7)   # сначала рисуем квадрат, который нужно убрать
+        win.play(FadeIn(l4, shift=DOWN), run_time=0.9)   # подпись появляется снизу
+        win.play(Create(x), run_time=1.3)   # сначала рисуем квадрат, который нужно убрать
         win.play(
             AnimationGroup(
                 FadeOut(x, shift=UP),                # убираем: уплывает вверх
                 FadeIn(ya, yb, shift=UP),            # появляем: новые объекты проявляются снизу
                 lag_ratio=0.0,                       # параметр "lag_ratio": убывание и появление одновременно
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.8))   # пауза 0.8 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрываем окно RTM
 ```
 

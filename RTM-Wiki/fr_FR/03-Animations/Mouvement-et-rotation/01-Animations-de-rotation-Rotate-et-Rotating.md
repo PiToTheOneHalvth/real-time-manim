@@ -43,17 +43,17 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l1 = Text("Rotate(sq, angle=2*PI/3, about_point=PIVOT,", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=smooth)", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # centre de rotation
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # carré bleu
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.4)   # fait apparaître l'étiquette et les formes en fondu
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # fait apparaître l'étiquette et les formes en fondu
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # paramètre "angle / about_point"
-                        run_time=1.6, rate_func=smooth))                        # paramètre "run_time / rate_func"
-        win.play(Wait(0.6))   # maintient pour voir le résultat
+                        run_time=2.5, rate_func=smooth))                        # paramètre "run_time / rate_func"
+        win.play(Wait(1.6))   # maintient pour voir le résultat
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -106,16 +106,16 @@ class RotatingAxisDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l1 = Text("Rotating(arrow, angle=180*DEGREES, axis=IN,", font_size=30, color=GREY_B)
-        l2 = Text("          run_time=1.4, rate_func=linear)", font_size=30, color=GREY_B)
+        l2 = Text("          run_time=2.3, rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         arrow = Arrow(ORIGIN, RIGHT * 2.0, buff=0, color=GOLD).shift(DOWN * 1.6)   # flèche dorée
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.4)   # fait apparaître l'étiquette et la flèche en fondu
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.9)   # fait apparaître l'étiquette et la flèche en fondu
         win.play(Rotating(arrow, angle=180 * DEGREES, axis=IN,   # paramètre "angle / axis=IN" (rotation inverse dans l'image 2D)
-                          run_time=1.4, rate_func=linear))       # paramètre "run_time / rate_func"
-        win.play(Wait(0.6))   # maintient pour voir le résultat
+                          run_time=2.3, rate_func=linear))       # paramètre "run_time / rate_func"
+        win.play(Wait(1.6))   # maintient pour voir le résultat
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -137,16 +137,16 @@ class RotatingEdgeDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l1 = Text("Rotating(tri, angle=90*DEGREES, about_edge=UP,", font_size=30, color=GREY_B)
-        l2 = Text("           run_time=1.6, rate_func=rush_into)", font_size=30, color=GREY_B)
+        l2 = Text("           run_time=2.5, rate_func=rush_into)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         tri = Triangle(color=TEAL).scale(1.1).set_fill(TEAL, 0.5).shift(DOWN * 2.0)   # triangle bleu-vert
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.4)   # fait apparaître l'étiquette et le triangle en fondu
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.9)   # fait apparaître l'étiquette et le triangle en fondu
         win.play(Rotating(tri, angle=90 * DEGREES, about_edge=UP,   # paramètre "about_edge=UP" (le bord supérieur comme charnière)
-                          run_time=1.6, rate_func=rush_into))       # paramètre "run_time / rate_func"
-        win.play(Wait(0.6))   # maintient pour voir le résultat
+                          run_time=2.5, rate_func=rush_into))       # paramètre "run_time / rate_func"
+        win.play(Wait(1.6))   # maintient pour voir le résultat
         win.close()   # ferme la fenêtre RTM
 ```
 

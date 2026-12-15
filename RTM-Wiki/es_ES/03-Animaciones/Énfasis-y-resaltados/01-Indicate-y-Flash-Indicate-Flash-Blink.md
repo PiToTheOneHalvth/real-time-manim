@@ -124,14 +124,14 @@ class Page_01_Indicate_and_Flash(Scene):
 
         title = Text("Indicate / Flash / Blink",
                      font_size=38, color=GREEN).to_edge(UP)   #título usa solo ASCII: el fallback de fuentes sigue siendo fiable en ambos motores
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— paso 1: Indicate(mobject, scale_factor, color, rate_func, **kwargs) ——
         s1a = Text("Indicate(sq, scale_factor=1.6,", font_size=32, color=GREY_B)
         s1b = Text("          color=RED, rate_func=there_and_back)", font_size=32, color=GREY_B)
         sig1 = VGroup(s1a, s1b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.5).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             Indicate(
                 sq,                                      # parámetro mobject ✓
@@ -139,9 +139,9 @@ class Page_01_Indicate_and_Flash(Scene):
                 color=RED,                               # parámetro color=RED ✓ (por defecto PURE_YELLOW)
                 rate_func=there_and_back,                # parámetro rate_func ✓ (explícito: va y vuelve)
             ),
-            run_time=1.4,                                # parámetro **kwargs(run_time): sobrescrito en el nivel de play ✓
+            run_time=2.3,                                # parámetro **kwargs(run_time): sobrescrito en el nivel de play ✓
         )
-        win.play(FadeOut(sig1), FadeOut(sq), run_time=0.45)
+        win.play(FadeOut(sig1), FadeOut(sq), run_time=1.0)
 
         # —— paso 2: Flash(point, line_length, num_lines, flash_radius,
         #                   line_stroke_width, color, time_width, run_time, **kwargs) ——
@@ -150,7 +150,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s2c = Text("        color=RED, time_width=1.5, rate_func=rush_from)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         dot = Dot(radius=0.12, color=DARK_GRAY).next_to(sig2, DOWN, buff=1.0)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         win.play(
             Flash(
                 dot,                                     # parámetro point (pasando un mobject → su centro) ✓
@@ -160,19 +160,19 @@ class Page_01_Indicate_and_Flash(Scene):
                 line_stroke_width=5,                     # parámetro line_stroke_width=5 ✓ (por defecto 3)
                 color=RED,                               # parámetro color=RED ✓ (por defecto PURE_YELLOW)
                 time_width=1.5,                          # parámetro time_width=1.5 ✓ (por defecto 1)
-                run_time=1.2,                            # parámetro run_time=1.2 ✓ (por defecto 1.0)
+                run_time=2.0,                            # parámetro run_time=1.2 ✓ (por defecto 1.0)
                 rate_func=rush_from,                     # parámetro **kwargs → se pasan al ShowPassingFlash de cada línea ✓
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(FadeOut(sig2), FadeOut(dot), run_time=0.45)
+        win.play(FadeOut(sig2), FadeOut(dot), run_time=1.0)
 
         # —— paso 3: Blink(mobject, time_on, time_off, blinks, hide_at_end, **kwargs) ——
         s3a = Text("Blink(txt, time_on=0.35, time_off=0.25,", font_size=32, color=GREY_B)
         s3b = Text("        blinks=3, hide_at_end=True)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         txt = Text("Blinking", font_size=48, color=GREEN).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
         self.add(txt)                                  #Blink no introduce el objeto: hay que añadirlo primero a la escena o no podrá parpadear
         win.play(
             Blink(
@@ -183,10 +183,15 @@ class Page_01_Indicate_and_Flash(Scene):
                 hide_at_end=True,                        # parámetro hide_at_end=True ✓ (por defecto False: permanece oculto al final)
             ),
         )
-        win.play(FadeOut(sig3), run_time=0.45)
+        win.play(FadeOut(sig3), run_time=1.0)
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01_Indicate_and_Flash,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Indicate-and-Flash.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Qué hace este código: abre una ventana RTM, vincula la escena a ella, escribe primero el título y luego demuestra tres segmentos.

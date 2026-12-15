@@ -54,13 +54,16 @@ class CubeDemo(ThreeDScene):
         a = Cube(side_length=2, fill_opacity=0.75, fill_color=BLUE)   # значения по умолчанию: длина стороны 2, полупрозрачный синий, без обводки
         b = Cube(side_length=1.2, fill_color=GREEN, fill_opacity=1.0, stroke_width=6)   # непрозрачный зелёный, более толстая обводка
         b.next_to(a, RIGHT, buff=1.2)   # разместить справа от куба по умолчанию
-        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN)   # подпись слева внизу
-        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN)   # подпись справа внизу
-        self.add(a, b, tag1, tag2)   # добавить два куба и подписи в сцену
+        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cubes to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # задать наклонный вид
-        win.play(Wait(0.8))   # пауза 0,8 с, чтобы увидеть трёхмерный эффект
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # анимировать поворот на 90°, чтобы увидеть другую сторону
-        win.play(Wait(0.4))   # пауза 0,4 с и завершение
+        win.play(Wait(1.5))   # пауза 0,8 с, чтобы увидеть трёхмерный эффект
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # анимировать поворот на 90°, чтобы увидеть другую сторону
+        win.play(Wait(1.6))   # пауза 0,1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -110,13 +113,16 @@ class PrismDemo(ThreeDScene):
         a = Prism(dimensions=[3, 2, 1])   # длины сторон по умолчанию [x, y, z] = [3, 2, 1]
         b = Prism(dimensions=[1, 1, 3], fill_color=RED, fill_opacity=0.6)   # высокая тонкая красная призма
         b.next_to(a, RIGHT, buff=1.2)   # разместить справа от призмы по умолчанию
-        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN)   # подпись слева внизу
-        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN)   # подпись справа внизу
-        self.add(a, b, tag1, tag2)   # добавить две призмы и подписи в сцену
+        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two prisms to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # задать наклонный вид
-        win.play(Wait(0.8))   # пауза 0,8 с, чтобы увидеть разницу длин сторон
-        self.move_camera(theta=-150 * DEGREES, run_time=1.4)   # анимировать поворот на 90°
-        win.play(Wait(0.4))   # пауза 0,4 с и завершение
+        win.play(Wait(1.5))   # пауза 0,8 с, чтобы увидеть разницу длин сторон
+        self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # анимировать поворот на 90°
+        win.play(Wait(1.6))   # пауза 0,1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -161,13 +167,18 @@ class Dot3DDemo(ThreeDScene):
         big = Dot3D(2 * UR, radius=0.5, color=RED)   # большая красная сфера, отмечающая трёхмерную точку
         rough = Dot3D(LEFT * 2.5 + DOWN, radius=0.4, color=GREEN, resolution=(4, 2))   # очень низкое разрешение: резкие грани
         smooth = Dot3D(RIGHT * 2.5 + DOWN, radius=0.4, color=GREEN)   # по умолчанию (8, 8): немного глаже
-        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN)   # подпись слева внизу
-        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN)   # подпись справа внизу
-        self.add(big, rough, smooth, tag1, tag2)   # добавить три сферы и подписи в сцену
+        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN, buff=1.0)   #bottom-right label
+        self.add(big, rough, smooth)   #add the three dots to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # задать наклонный вид
-        win.play(Wait(0.8))   # пауза 0,8 с для сравнения разрешения
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # анимировать поворот на 90°
-        win.play(Wait(0.4))   # пауза 0,4 с и завершение
+        win.play(Wait(1.5))   #hold 2.4s to compare resolutions
+        win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
+                 smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
+                 run_time=2.0)
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # закрыть окно RTM
 ```
 

@@ -95,22 +95,22 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.scene = self                          # 매개변수 win.scene
 
         title = Text("02-Scene.play / wait parameters (win.play equivalent)", font_size=42, color=YELLOW).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— 단계 1: 여러 애니메이션과 play 수준 run_time / rate_func를 사용한 하나의 play ——
         l1 = Text("win.play(Create(sq), FadeIn(ci, scale=0.5),", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=linear)   # setattr on each", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=linear)   # setattr on each", font_size=30, color=GREY_B)
         sig1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).to_edge(UP).shift(DOWN * 1.05)
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).shift(LEFT * 2.4 + DOWN * 2.0)
         ci = Circle(radius=0.68, color=GREEN).set_fill(GREEN, 0.5).shift(RIGHT * 2.4 + DOWN * 2.0)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=0.9)
         win.play(
             Create(sq),                          # 매개변수 *anims: Create
             FadeIn(ci, scale=0.5),               # 매개변수 *anims: FadeIn(scale)
-            run_time=1.6,                        # 매개변수 **kwargs: run_time (두 애니메이션 모두 1.6초로 늘어남)
+            run_time=2.5,                        # 매개변수 **kwargs: run_time (두 애니메이션 모두 2.5초로 늘어남)
             rate_func=linear,                    # 매개변수 **kwargs: rate_func
         )
-        win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.4)
+        win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.9)
 
         # —— 단계 2: 리스트 언패킹: win.play(*[FadeIn(m) for m in dots]) ——
         l3 = Text("win.play(*[FadeIn(m, shift=DOWN) for m in dots])",
@@ -118,21 +118,21 @@ class Page_02_play_and_wait_Parameters(Scene):
         cols = [RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE]
         dots = VGroup(*[Dot(radius=0.16, color=c).shift(LEFT * 5 + RIGHT * 2 * i + DOWN * 1.9)
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)
         win.play(*[FadeIn(m, shift=DOWN) for m in dots])          # 매개변수 *anims (리스트/제너레이터 언패킹)
-        win.play(Wait(0.4))
-        win.play(FadeOut(VGroup(l3, dots)), run_time=0.4)
+        win.play(Wait(0.9))
+        win.play(FadeOut(VGroup(l3, dots)), run_time=0.9)
 
         # —— 단계 3: Wait(duration): ≈ Scene.wait(duration) ——
-        l4 = Text("win.play(Wait(1.2))   #  ≡  self.wait(1.2)", font_size=30, color=GREY_B)
+        l4 = Text("win.play(Wait(2.0))   #  ≡  self.wait(1.2)", font_size=30, color=GREY_B)
         l4.to_edge(UP).shift(DOWN * 1.05)
         tr = Triangle(color=ORANGE).scale(0.8).set_fill(ORANGE, 0.5).shift(DOWN * 1.9)
         txt = Text("still for 1.2 seconds", font_size=30, color=GREY_B).next_to(tr, DOWN, buff=0.45)
-        win.play(FadeIn(l4, shift=DOWN), FadeIn(tr), FadeIn(txt), run_time=0.4)
-        win.play(Wait(1.2))                                        # 매개변수 duration=1.2
-        win.play(Wait(0.4))
+        win.play(FadeIn(l4, shift=DOWN), FadeIn(tr), FadeIn(txt), run_time=0.9)
+        win.play(Wait(2.0))                                        # 매개변수 duration=1.2
+        win.play(Wait(0.9))
 
-        win.play(FadeOut(VGroup(title, l4, tr, txt)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, l4, tr, txt)), run_time=1.2)
         win.close()
 
 

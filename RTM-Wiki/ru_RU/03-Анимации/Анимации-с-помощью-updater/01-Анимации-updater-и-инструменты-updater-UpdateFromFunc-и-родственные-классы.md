@@ -129,17 +129,17 @@ class Page_01_Updater_Animations(Scene):
 
         title = Text("UpdateFromFunc / UpdateFromAlphaFunc / MaintainPositionRelativeTo",
                      font_size=24, color=GREEN).to_edge(UP)   # title использует только ASCII: резервный шрифт двух движков стабильнее
-        win.play(Write(title), run_time=0.85)
+        win.play(Write(title), run_time=1.5)
 
         # —— Шаг 1: UpdateFromFunc(mobject, update_function, suspend..., run_time) ——
         s1a = Text("UpdateFromFunc(label, lambda l: l.next_to(dot, UP),",
                    font_size=28, color=GREY_B)
-        s1b = Text("    suspend_mobject_updating=False, run_time=2.4)",
+        s1b = Text("    suspend_mobject_updating=False, run_time=3.7)",
                    font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         dot = Dot(radius=0.12, color=RED).next_to(sig1, DOWN, buff=1.1).shift(LEFT * 3.5)
         label = Text("hi", font_size=40, color=RED).next_to(dot, UP, buff=0.3)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         self.add(dot, label)
         win.play(                                    # параметры mobject=dot + управляет label каждый кадр
             dot.animate.shift(RIGHT * 7),
@@ -147,52 +147,57 @@ class Page_01_Updater_Animations(Scene):
                 label,                               # параметр mobject ✓
                 lambda l: l.next_to(dot, UP),        # параметр update_function ✓ (вызывается каждый кадр)
                 suspend_mobject_updating=False,      # параметр suspend_mobject_updating=False ✓
-                run_time=2.4,                        # параметр **kwargs: run_time=2.4 ✓ (нужно задавать явно)
+                run_time=3.7,                        # параметр **kwargs: run_time=2.4 ✓ (нужно задавать явно)
             ),
             rate_func=linear,
         )
-        win.play(FadeOut(sig1), FadeOut(dot), FadeOut(label), run_time=0.45)
+        win.play(FadeOut(sig1), FadeOut(dot), FadeOut(label), run_time=1.0)
 
         # —— Шаг 2: UpdateFromAlphaFunc(mobject, update_function, ...) ——
         s2a = Text("UpdateFromAlphaFunc(sq, lambda m, a: m.set_fill(RED, opacity=a),",
                    font_size=26, color=GREY_B)
-        s2b = Text("    suspend_mobject_updating=False, run_time=2.0)",
+        s2b = Text("    suspend_mobject_updating=False, run_time=3.2)",
                    font_size=26, color=GREY_B)
         sig2 = VGroup(s2a, s2b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=2.0, color=GREEN).next_to(sig2, DOWN, buff=0.6)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         self.add(sq)
         win.play(
             UpdateFromAlphaFunc(
                 sq,                                   # параметр mobject ✓
                 lambda m, a: m.set_fill(RED, opacity=a),   # параметр update_function ✓ (получает дополнительный аргумент прогресса)
                 suspend_mobject_updating=False,       # параметр suspend_mobject_updating=False ✓
-                run_time=2.0,                         # параметр **kwargs: run_time=2.0 ✓
+                run_time=3.2,                         # параметр **kwargs: run_time=2.0 ✓
             ),
         )
-        win.play(FadeOut(sig2), FadeOut(sq), run_time=0.45)
+        win.play(FadeOut(sig2), FadeOut(sq), run_time=1.0)
 
         # —— Шаг 3: MaintainPositionRelativeTo(mobject, tracked_mobject, **kwargs) ——
-        s3a = Text("MaintainPositionRelativeTo(b, a, run_time=2.2)",
+        s3a = Text("MaintainPositionRelativeTo(b, a, run_time=3.4)",
                    font_size=30, color=GREY_B)
         sig3 = s3a.next_to(title, DOWN, buff=0.4)
         a = Dot(radius=0.14, color=GREEN).next_to(sig3, DOWN, buff=1.1).shift(LEFT * 2)
         b = Dot(radius=0.14, color=PURPLE).next_to(a, RIGHT, buff=1.2)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
         self.add(a, b)
         win.play(                                    # параметры mobject=b / tracked_mobject=a
             a.animate.shift(RIGHT * 2.5 + DOWN * 0.9),
             MaintainPositionRelativeTo(
                 b,                                   # параметр mobject (ведомый объект) ✓
                 a,                                   # параметр tracked_mobject (отслеживаемый объект) ✓
-                run_time=2.2,                        # параметр **kwargs: run_time=2.2 ✓
+                run_time=3.4,                        # параметр **kwargs: run_time=2.2 ✓
             ),
             rate_func=linear,
         )
-        win.play(FadeOut(sig3), FadeOut(a), FadeOut(b), run_time=0.5)
+        win.play(FadeOut(sig3), FadeOut(a), FadeOut(b), run_time=1.0)
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01_Updater_Animations,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Updater-Animations.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Что делает этот код: все три сегмента — «покадровые callback».

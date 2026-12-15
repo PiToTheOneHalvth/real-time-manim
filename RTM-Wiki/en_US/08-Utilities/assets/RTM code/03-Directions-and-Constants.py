@@ -31,20 +31,20 @@ class DirectionDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("03-direction constants", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         origin = Dot(ORIGIN, radius=0.07, color=WHITE)   #origin ORIGIN
-        win.play(FadeIn(origin), run_time=0.3)   #show the origin first
-        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN, buff=0.2)
-        win.play(FadeIn(lab0), run_time=0.25)   #origin label
+        win.play(FadeIn(origin), run_time=0.8)   #show the origin first
+        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN + LEFT, buff=0.25)   #nudge down-left: all four arrows start here
+        win.play(FadeIn(lab0), run_time=0.7)   #origin label
 
         mains = [("RIGHT", RIGHT, BLUE), ("UP", UP, GREEN),   #four cardinal directions
                  ("LEFT", LEFT, RED), ("DOWN", DOWN, ORANGE)]
         for nm, d, c in mains:   #draw arrows right → up → left → down in turn
             ar = Arrow(ORIGIN, 2.0 * d, buff=0, color=c, stroke_width=6)   #direction arrow of length one unit
             lb = Text(nm, font_size=20, color=c).next_to(ar.get_end(), d, buff=0.2)   #write the constant name outside the arrow
-            win.play(Create(ar), run_time=0.45)   #draw the arrow
-            win.play(FadeIn(lb), run_time=0.2)   #then add its name
+            win.play(Create(ar), run_time=1.0)   #draw the arrow
+            win.play(FadeIn(lb), run_time=0.7)   #then add its name
 
         diags = [("UR", UR), ("UL", UL), ("DL", DL), ("DR", DR)]   #four diagonal directions
         dgrp = VGroup()
@@ -52,11 +52,11 @@ class DirectionDemo(Scene):
             ar = Arrow(ORIGIN, 1.7 * d, buff=0, color=PURPLE, stroke_width=5)
             lb = Text(nm, font_size=18, color=PURPLE).next_to(ar.get_end(), d, buff=0.18)
             dgrp.add(ar, lb)
-        win.play(FadeIn(dgrp), run_time=0.5)   #the whole group of diagonal arrows fades in
+        win.play(FadeIn(dgrp), run_time=1.0)   #the whole group of diagonal arrows fades in
         note = Text("UR = UP + RIGHT   |   IN / OUT = Z axis", font_size=18,
                     color=GREY_B).to_edge(DOWN)   #note on how diagonals are built and the Z axis
-        win.play(FadeIn(note), run_time=0.35)   #note fades in
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(note), run_time=0.8)   #note fades in
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 
 
@@ -66,7 +66,7 @@ class CompassMathDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("03-compass_directions", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         # —— left half: compass_directions rotates start_vect n times ——
         c = [-3.6, -0.4, 0]   #center of the left figure
@@ -78,8 +78,8 @@ class CompassMathDemo(Scene):
         lab_l.move_to([-3.6, 1.7, 0])   #left figure title
         lab_r = Text("dot[0] = start_vect", font_size=15, color=BLUE)
         lab_r.next_to(ring, DOWN, buff=0.35)   #the blue dot is the starting direction
-        win.play(Create(ring), FadeIn(lab_l), run_time=0.5)   #helper circle and title
-        win.play(FadeIn(dots), FadeIn(lab_r), run_time=0.5)   #8 evenly spaced direction dots
+        win.play(Create(ring), FadeIn(lab_l), run_time=1.0)   #helper circle and title
+        win.play(FadeIn(dots), FadeIn(lab_r), run_time=1.0)   #8 evenly spaced direction dots
         # —— right half: the three math constants TAU / PI / DEGREES ——
         cc = [3.0, 0.2, 0]   #center of the right figure
         full = Arc(radius=1.5, start_angle=0, angle=TAU, arc_center=cc,
@@ -94,11 +94,11 @@ class CompassMathDemo(Scene):
             Text("45 * DEGREES = 0.78540", font_size=17, color=RED),
         ).arrange(DOWN, buff=0.18, aligned_edge=LEFT)   #three value lines, same colors as the three arcs
         vals.move_to([3.0, -2.4, 0])   #placed below the right figure
-        win.play(Create(full), run_time=0.7)   #draw the full turn first
-        win.play(Create(half), run_time=0.45)   #then overlay the half turn
-        win.play(Create(wedge), run_time=0.3)   #finally the 45° arc
-        win.play(FadeIn(vals), run_time=0.45)   #the three value lines fade in
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(Create(full), run_time=1.3)   #draw the full turn first
+        win.play(Create(half), run_time=1.0)   #then overlay the half turn
+        win.play(Create(wedge), run_time=0.8)   #finally the 45° arc
+        win.play(FadeIn(vals), run_time=1.0)   #the three value lines fade in
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 
 

@@ -122,53 +122,53 @@ class Page_01b_Sweeps_and_Waves(Scene):
 
         title = Text("ShowPassingFlash / ApplyWave",
                      font_size=36, color=GREEN).to_edge(UP)   #title में केवल ASCII है: दोनों इंजनों में फ़ॉन्ट फ़ॉलबैक विश्वसनीय रहता है
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— चरण 1: ShowPassingFlash(mobject, time_width, **kwargs) ——
-        sig1 = Text("ShowPassingFlash(poly, time_width=0.5, run_time=1.6)",
+        sig1 = Text("ShowPassingFlash(poly, time_width=0.5, run_time=2.5)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         poly = RegularPolygon(5, color=DARK_GRAY).scale(1.6).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             ShowPassingFlash(
                 poly,                                    # पैरामीटर mobject ✓
                 time_width=0.5,                          # पैरामीटर time_width=0.5 ✓ (डिफ़ॉल्ट 0.1: किरण पूरे स्ट्रोक का 50% ढकती है)
-                run_time=1.6,                            # पैरामीटर **kwargs(run_time) ✓
+                run_time=2.5,                            # पैरामीटर **kwargs(run_time) ✓
             ),
-            run_time=1.6,
+            run_time=2.5,
         )
         # RTM के संस्करण में remover का डिफ़ॉल्ट True है, समाप्त होने पर mobject दृश्य से हट जाता है, इसलिए पेंटागन को दोबारा FadeOut नहीं किया गया
         #(2026-10-16 से remover को स्पष्ट रूप से False पास किया जा सकता है, जिससे ऑब्जेक्ट दृश्य में बना रहता है)।
-        win.play(FadeOut(sig1), run_time=0.45)
+        win.play(FadeOut(sig1), run_time=1.0)
 
         # —— चरण 2: ShowPassingFlashWithThinningStrokeWidth(
         #                vmobject, n_segments, time_width, remover, **kwargs) ——
         s2a = Text("ShowPassingFlashWithThinningStrokeWidth(", font_size=28, color=GREY_B)
         s2b = Text("    ring, n_segments=12, time_width=0.15,", font_size=28, color=GREY_B)
-        s2c = Text("    remover=True, run_time=1.8)", font_size=28, color=GREY_B)
+        s2c = Text("    remover=True, run_time=2.9)", font_size=28, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         ring = Circle(radius=1.2, stroke_width=10, color=BLUE).next_to(sig2, DOWN, buff=0.6)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         win.play(
             ShowPassingFlashWithThinningStrokeWidth(
                 ring,                                    # पैरामीटर vmobject ✓
                 n_segments=12,                           # पैरामीटर n_segments=12 ✓ (डिफ़ॉल्ट 10)
                 time_width=0.15,                         # पैरामीटर time_width=0.15 ✓ (डिफ़ॉल्ट 0.1)
                 remover=True,                            # पैरामीटर remover=True ✓ (डिफ़ॉल्ट, स्पष्ट रूप से पास किया गया)
-                run_time=1.8,                            # पैरामीटर **kwargs(run_time) ✓
+                run_time=2.9,                            # पैरामीटर **kwargs(run_time) ✓
             ),
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(FadeOut(sig2), FadeOut(ring), run_time=0.45)
+        win.play(FadeOut(sig2), FadeOut(ring), run_time=1.0)
 
         # —— चरण 3: ApplyWave(mobject, direction, amplitude, wave_func,
         #                      time_width, ripples, run_time) ——
         s3a = Text("ApplyWave(txt, direction=UP, amplitude=0.35,", font_size=30, color=GREY_B)
         s3b = Text("           wave_func=smooth, time_width=1,", font_size=30, color=GREY_B)
-        s3c = Text("           ripples=3, run_time=2)", font_size=30, color=GREY_B)
+        s3c = Text("           ripples=3, run_time=3.2)", font_size=30, color=GREY_B)
         sig3 = VGroup(s3a, s3b, s3c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         wtxt = Text("WaveWaveWave", font_size=46, color=YELLOW).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
         win.play(
             ApplyWave(
                 wtxt,                                    # पैरामीटर mobject ✓
@@ -177,14 +177,19 @@ class Page_01b_Sweeps_and_Waves(Scene):
                 wave_func=smooth,                        # पैरामीटर wave_func=smooth ✓ (एकल शिखर की आकृति)
                 time_width=1,                            # पैरामीटर time_width=1 ✓ (तरंग-लंबाई का अनुपात)
                 ripples=3,                               # पैरामीटर ripples=3 ✓ (डिफ़ॉल्ट 1)
-                run_time=2,                              # पैरामीटर run_time=2 ✓
+                run_time=3.2,                              # पैरामीटर run_time=2 ✓
             ),
         )
-        win.play(FadeOut(sig3), FadeOut(wtxt), run_time=0.5)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig3), FadeOut(wtxt), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01b_Sweeps_and_Waves,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Sweeps-and-Waves.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: पहले शीर्षक लिखता है, फिर तीन सेगमेंट प्रदर्शित करता है।

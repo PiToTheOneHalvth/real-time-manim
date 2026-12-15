@@ -43,7 +43,7 @@ class AxesCtorDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("02-Axes", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],   #參數 “x_range”/“y_range”：數據範圍與刻度步長
                   x_length=8, y_length=5,                   #參數 “x_length”/“y_length”：屏幕物理長度
@@ -53,10 +53,10 @@ class AxesCtorDemo(Scene):
         curve = ax.plot(lambda x: 0.5 * x**2, color=BLUE)   #順手畫一條拋物線（參數見 05 頁）
         lab = Text("x_range=[-4,4,1]  y_range=[-3,3,1]  tips=False",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #參數説明標籤
-        win.play(Create(ax), run_time=1.0)   #畫出座標系（含刻度數字）
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   #軸名稱與説明標籤淡入
-        win.play(Create(curve), run_time=1.0)   #畫出拋物線
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Create(ax), run_time=1.7)   #畫出座標系（含刻度數字）
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   #軸名稱與説明標籤淡入
+        win.play(Create(curve), run_time=1.7)   #畫出拋物線
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -107,16 +107,16 @@ class AxesAddCoordDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("02-add_coordinates", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1], x_length=9, y_length=5)   #默認 tips=True（軸端帶箭頭）
         ax.add_coordinates({1: "Mon", 2: "Tue"}, [-2, 0, 2])   #“add_coordinates”：x 軸 dict 數值->標籤，y 軸 list 只顯指定數值
         labels = ax.get_axis_labels("x", "y")   #軸名稱
         lab = Text("add_coordinates({1:Mon,2:Tue}, [-2,0,2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #參數説明標籤
-        win.play(Create(ax), run_time=0.9)   #畫出座標系（含箭頭與自定義標籤）
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   #軸名稱與説明標籤淡入
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Create(ax), run_time=1.6)   #畫出座標系（含箭頭與自定義標籤）
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   #軸名稱與説明標籤淡入
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 

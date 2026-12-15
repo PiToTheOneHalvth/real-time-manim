@@ -50,13 +50,13 @@ class ArrowVectorFieldDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
         lab = Text(
             "color=RED, length_func=lambda x: x/3, vector_config={stroke_width:2}"
             if self.TUNED else "default: color=norm gradient, length_func=0.45*sigmoid",
             font_size=24, color=GREY_B,
         ).next_to(title, DOWN, buff=0.3)   # वर्तमान कंस्ट्रक्टर पैरामीटर दिखाएँ
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # क्षेत्र फ़ंक्शन: स्थिति -> सदिश
         if self.TUNED:
             vf = ArrowVectorField(
@@ -71,8 +71,8 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # पैरामीटर "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # नमूनाकरण ग्रिड
             )
-        win.play(FadeIn(vf), run_time=0.8)   # पूरा तीर क्षेत्र फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(vf), run_time=1.5)   # पूरा तीर क्षेत्र फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -138,28 +138,29 @@ class NudgeDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
         lab = VGroup(
             Text("vf.nudge(dot, dt=1, substeps=20)   # one RK4 step",
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # दो-पंक्ति सिग्नेचर लेबल
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # क्षेत्र फ़ंक्शन
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
                               opacity=0.4)   # पृष्ठभूमि के रूप में एक अर्ध-पारदर्शी क्षेत्र
+        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
         dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # प्रारंभिक बिंदु
-        win.play(FadeIn(vf), FadeIn(dot), run_time=0.5)   # क्षेत्र और लाल बिंदु फ़ेड इन होते हैं
+        win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # क्षेत्र और लाल बिंदु फ़ेड इन होते हैं
         start = dot.get_center().copy()   # प्रारंभिक बिंदु याद रखें
         vf.nudge(dot, dt=1, substeps=20)   # पैरामीटर "dt" / "substeps": एक बड़ा RK4 चरण (तत्काल, कोई एनिमेशन नहीं)
         step = Line(start, dot.get_center(), stroke_width=4, color=ORANGE)   # इस चरण का विस्थापन खींचें
-        win.play(Create(step), run_time=0.4)   # नारंगी खंड एक-चरण विस्थापन को चिह्नित करता है
-        win.play(Wait(0.3))   # 0.3 सेकंड प्रतीक्षा करें
+        win.play(Create(step), run_time=0.9)   # नारंगी खंड एक-चरण विस्थापन को चिह्नित करता है
+        win.play(Wait(0.8))   # 0.8 सेकंड प्रतीक्षा करें
         dot.add_updater(vf.get_nudge_updater(speed=1))   # पैरामीटर "speed": क्षेत्र के साथ सतत प्रवाह पर स्विच करें
-        win.play(Wait(2.0))   # लाल बिंदु 2 सेकंड तक क्षेत्र के साथ बहता है
+        win.play(Wait(3.2))   # लाल बिंदु 3.2 सेकंड तक क्षेत्र के साथ बहता है
         dot.clear_updaters()   # updater हटाएँ; बिंदु रुक जाता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -197,18 +198,18 @@ class SubmobjectMoveDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # सिग्नेचर लेबल
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # क्षेत्र फ़ंक्शन
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
                               color=GREEN)   # थोड़ा विरल हरा तीर ग्रिड
-        win.play(FadeIn(vf), run_time=0.5)   # पूरा तीर क्षेत्र फ़ेड इन होता है
+        win.play(FadeIn(vf), run_time=1.0)   # पूरा तीर क्षेत्र फ़ेड इन होता है
         vf.start_submobject_movement(speed=1.5)   # पैरामीटर "speed": सभी तीर एक साथ क्षेत्र के साथ बहते हैं
-        win.play(Wait(2.0))   # 2 सेकंड तक बहाव
+        win.play(Wait(3.2))   # 3.2 सेकंड तक बहाव
         vf.stop_submobject_movement()   # वर्तमान स्थिति पर रोकें
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

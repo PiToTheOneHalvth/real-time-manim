@@ -45,16 +45,16 @@ class ShapesDefaultDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-ShapesDefault", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l1 = Text("TransformMatchingShapes(src, tar, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
         l2 = Text("    fade_transform_mismatches=False, key_map=None, path_arc=PI/2)",
                   font_size=28, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #两行签名标签
-        src = Text("the morse code", font_size=44).next_to(lab1, DOWN, buff=0.8)   #源：待重排的句子
-        tar = Text("here come dots", font_size=44).move_to(src)   #目标：重排后的句子
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   #标签从下方淡入
+        src = Text("abcdef", font_size=44).next_to(lab1, DOWN, buff=0.8)   #源：待重排的词（和目标是两套完全不同的字形）
+        tar = Text("uvwxyz", font_size=44).move_to(src)   #目标：重排后的词
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   #标签从下方淡入
         self.add(src)   #源对象先加进场景（播完会被移除，目标接管）
         win.play(
             TransformMatchingShapes(                #参数 “mobject”（源，播完移除）
@@ -65,9 +65,9 @@ class ShapesDefaultDemo(Scene):
                 key_map=None,                       #参数 “key_map”：None，不手工配对
                 path_arc=PI / 2,                    #参数 “path_arc”（**kwargs）：同形零件走弧线
             ),
-            run_time=2.6,
+            run_time=4.0,
         )
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -77,13 +77,13 @@ class ShapesMismatchDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-ShapesMismatch", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l3 = Text("TransformMatchingShapes(src, tar, transform_mismatches=True, ...)",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   #签名标签
-        src2 = Text("the morse code", font_size=44).next_to(l3, DOWN, buff=0.8)   #源：待重排的句子
-        tar2 = Text("here come dots", font_size=44).move_to(src2)   #目标：重排后的句子
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   #标签从下方淡入
+        src2 = Text("abcdef", font_size=44).next_to(l3, DOWN, buff=0.8)   #源：与上一条同一对词，只换参数
+        tar2 = Text("uvwxyz", font_size=44).move_to(src2)   #目标：重排后的词
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   #标签从下方淡入
         self.add(src2)   #源对象先加进场景（播完会被移除，目标接管）
         win.play(
             TransformMatchingShapes(                #参数 “mobject”（源，播完移除）
@@ -94,9 +94,9 @@ class ShapesMismatchDemo(Scene):
                 key_map=None,                       #参数 “key_map”：None，不手工配对
                 path_arc=PI / 2,                    #参数 “path_arc”（**kwargs）：同形零件走弧线
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -106,7 +106,7 @@ class ShapesKeyMapDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-ShapesKeyMap", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l4 = Text("key_map = {shape_key('c'): shape_key('h')}  # 手工键配对",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   #签名标签
@@ -115,7 +115,7 @@ class ShapesKeyMapDemo(Scene):
         lab2 = VGroup(l4, l5)
         src3 = Text("cat", font_size=52, color=GREY_B).next_to(lab2, DOWN, buff=0.8).shift(LEFT * 2.0)   #源单词 cat
         tar3 = Text("hat", font_size=52, color=GREY_B).move_to(src3)   #目标单词 hat（只换首字母）
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   #标签从下方淡入
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   #标签从下方淡入
         self.add(src3)   #源对象先加进场景（播完会被移除，目标接管）
         key_map = {
             TransformMatchingShapes.get_mobject_key(src3[0]):   #源字母 “c” 的形状键
@@ -130,9 +130,9 @@ class ShapesKeyMapDemo(Scene):
                 key_map=key_map,                    #参数 “key_map”（“c” → “h” 强制配对）
                 path_arc=PI / 2,                    #参数 “path_arc”（**kwargs）：同形零件走弧线
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -142,7 +142,7 @@ class MatchingTexDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-MatchingTex", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l6 = Text("TransformMatchingTex(eq1, eq2, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
@@ -151,7 +151,7 @@ class MatchingTexDemo(Scene):
         lab3 = VGroup(l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #两行签名标签
         eq1 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").next_to(lab3, DOWN, buff=0.8)   #源公式 x²+y²=z²
         eq2 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   #目标公式 x²=z²−y²
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   #标签从下方淡入
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   #标签从下方淡入
         self.add(eq1)   #源公式先加进场景（播完会被移除，目标接管）
         win.play(
             TransformMatchingTex(                  #参数 “mobject”（源，播完移除）
@@ -161,14 +161,16 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=True,     #参数 “fade_transform_mismatches”：True，异形用 FadeTransformPieces
                 key_map=None,                       #参数 “key_map”：None，不手工配对
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
         # 同一变换的默认行为对照：异形零件直接淡出/淡入
         eq3 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").move_to(eq1)   #对照：源公式换回
         eq4 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   #对照：同一目标公式
-        l8 = Text("(default) transform_mismatches=False, fade_transform_mismatches=False",
-                  font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   #对照标签
-        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=0.5)   #换标签，结果让位
+        l8 = VGroup(
+            Text("(default) transform_mismatches=False,", font_size=28, color=GREY_B),
+            Text("          fade_transform_mismatches=False", font_size=28, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #对照标签：拆两行，别被画幅截断
+        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=1.0)   #换标签，结果让位
         self.add(eq3)   #对照的源公式加进场景
         win.play(
             TransformMatchingTex(                  #参数 “mobject”（源，播完移除）
@@ -178,9 +180,9 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=False,    #参数 “fade_transform_mismatches”：False，异形直接淡出淡入
                 key_map=None,                       #参数 “key_map”：None，不手工配对
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

@@ -16,7 +16,7 @@ class CreateCircle(Scene):
         win.scene = self   # lier la scène à la fenêtre
         circle = Circle()# créer un cercle
         circle.set_fill(PINK, opacity=0.5)  # définir le remplissage et l’opacité du cercle
-        win.play(FadeIn(circle), run_time=1.0)   # faire apparaître le cercle en fondu sur 1 seconde
+        win.play(FadeIn(circle), run_time=1.0)   # faire apparaître le cercle en fondu sur 1.7 seconde
         win.close()   # fermer la fenêtre
 
 fast_record_scene(CreateCircle)# exporter la vidéo vers ~/Downloads/output.mp4
@@ -76,10 +76,10 @@ class HelloWorld(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène à la fenêtre
         text = Text("Hello, world!")# créer un texte
-        win.play(FadeIn(text), run_time=1.0)   # faire apparaître le texte en fondu sur 1 seconde
+        win.play(FadeIn(text), run_time=1.0)   # faire apparaître le texte en fondu sur 1.7 seconde
         text2 = Text("Hello, real-time-manim!")# créer un second texte
-        win.play(Transform(text, text2), run_time=2.0)   # transformer en second texte sur 2 secondes
-        win.play(Wait(0.5))   # attendre 0,5 seconde
+        win.play(Transform(text, text2), run_time=2.0)   # transformer en second texte sur 3.2 secondes
+        win.play(Wait(0.5))   # attendre 0,0.5 seconde
         win.close()   # fermer la fenêtre
 
 fast_record_scene(HelloWorld, "hello.mp4")# exporter la vidéo vers hello.mp4 dans le répertoire du projet
@@ -102,7 +102,7 @@ text = Text("Hello, world!")# créer un texte
 Ici, nous lions le texte au nom de variable `text` ; `Text` transforme une chaîne en objet texte (un mobject). Comme `circle` dans la section précédente, nous pouvons contrôler l’objet texte via ce nom de variable et lui donner des propriétés telles que `.set_fill`.
 
 ```python
-win.play(Transform(text, text2), run_time=2.0)   # transformer en second texte sur 2 secondes
+win.play(Transform(text, text2), run_time=2.0)   # transformer en second texte sur 3.2 secondes
 ```
 
 C’est le cœur de cette section : `Transform` transforme le premier objet en second. Ici, `text` se déforme en douceur de `Hello, world!` en `Hello, real-time-manim!` ; la durée de la transformation est définie par le `run_time=2.0` final, comme dans la section précédente.

@@ -64,17 +64,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # cinco posiciones dispersas distintas
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   # primero se dispersan
         self.add(v)   # se añade a la escena
-        win.play(Wait(0.4))   # pausa para ver las posiciones dispersas iniciales
+        win.play(Wait(0.9))   # pausa para ver las posiciones dispersas iniciales
         v.sort()   #sort: reordena la lista de izquierda a derecha por la x del centro actual
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # se alinean en el orden de la lista: colores ordenados por posición
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # se alinean en el orden de la lista: colores ordenados por posición
         v.invert(recursive=False)   #invert: invierte el orden de la lista
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # el orden queda totalmente invertido
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # el orden queda totalmente invertido
         random.seed(7)   # fija la semilla aleatoria para reproducibilidad
         v.shuffle(recursive=False)   #shuffle: aleatoriza
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # orden aleatorio
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # orden aleatorio
         v.sort(submob_func=lambda m: str(m.color))   #submob_func tiene prioridad: ordena por nombre de color
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # nombres de colores de la A a la Z
-        win.play(Wait(0.4))   # pausa de 0.4 s
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # nombres de colores de la A a la Z
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # cierra la ventana RTM
 ```
 
@@ -120,12 +120,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   # se añade a la escena
         v.apply_to_family(lambda m: m.set_stroke(width=6))   # se llama una vez por cada miembro con puntos
-        win.play(FadeIn(v), run_time=0.4)   # los cuadrados con trazos gruesos aparecen con fundido
+        win.play(FadeIn(v), run_time=0.9)   # los cuadrados con trazos gruesos aparecen con fundido
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   # dos círculos
         self.add(g)   # se añade a la escena
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   # también funciona para los círculos
-        win.play(FadeIn(g), run_time=0.4)   # los círculos con trazos gruesos rojos aparecen con fundido
-        win.play(Wait(0.4))   # pausa de 0.4 s
+        win.play(FadeIn(g), run_time=0.9)   # los círculos con trazos gruesos rojos aparecen con fundido
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # cierra la ventana RTM
 ```
 
@@ -177,14 +177,14 @@ class PathDemo(Scene):
         pieces = line.get_pieces(4)   # se corta en 4 segmentos
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   # se añade a la escena
-        win.play(FadeIn(pieces), run_time=0.5)   # aparecen los cuatro segmentos con degradado
+        win.play(FadeIn(pieces), run_time=1.0)   # aparecen los cuatro segmentos con degradado
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   # círculo: tomar un punto en una curva es más intuitivo
         self.add(c)   # se añade a la escena
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   # se invierte de nuevo a una proporción
-        win.play(FadeIn(c), run_time=0.4)   # el círculo aparece con fundido
-        win.play(Wait(0.4))   # pausa de 0.4 s
+        win.play(FadeIn(c), run_time=0.9)   # el círculo aparece con fundido
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # cierra la ventana RTM
 ```
 

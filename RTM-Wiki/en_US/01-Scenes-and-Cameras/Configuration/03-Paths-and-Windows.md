@@ -94,10 +94,10 @@ class ConfigToRtmDemo(Scene):
             Text("preview  ->  hidden=False", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(title, DOWN, buff=0.7)   # lay out the four rows
         self.add(title)   # put the title into the scene
-        win.play(Write(title), run_time=0.7)   # write the title
+        win.play(Write(title), run_time=1.3)   # write the title
         for row in rows:   # bring the correspondence rows onto the screen one by one
-            win.play(FadeIn(row, shift=UP * 0.15), run_time=0.4)   # fade in one row
-        win.play(Wait(0.5))   # wait for 0.5s
+            win.play(FadeIn(row, shift=UP * 0.15), run_time=0.9)   # fade in one row
+        win.play(Wait(1.6))   # wait for 1.0s
         win.close()   # close the RTM window
 ```
 

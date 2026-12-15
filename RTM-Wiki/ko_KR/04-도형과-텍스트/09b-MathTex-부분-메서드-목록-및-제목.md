@@ -37,7 +37,7 @@ class ColorByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 매님 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("09b-set_color_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         # —— 같은 수식을 세 번 그리며 각각 하나씩 색칠 (매번 "tex / color" 쌍 하나) ——
         pairs = [("x", RED), ("y", GREEN), ("z", BLUE)]   # "tex / color" 매개변수
@@ -46,7 +46,7 @@ class ColorByTexDemo(Scene):
             eq.set_color_by_tex(tex, col)   # "tex = 부분 텍스트 / color = 대상 색상" 매개변수
             eq.move_to([-4.2 + i * 4.2, 0.9, 0])
             cap = Text('set_color_by_tex("%s")' % tex, font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-            win.play(Write(eq), FadeIn(cap), run_time=0.6)   # x를 빨강, y를 초록, z를 파랑 순서로 색칠
+            win.play(Write(eq), FadeIn(cap), run_time=1.2)   # x를 빨강, y를 초록, z를 파랑 순서로 색칠
 
         # —— 한 부분은 다른 수식에서 다른 색으로 칠할 수 있음 ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=52)
@@ -54,8 +54,8 @@ class ColorByTexDemo(Scene):
         eq2.set_color_by_tex("z", PURPLE)   # 다시 보라색
         eq2.move_to([-1.6, -1.7, 0])
         cap2 = Text('x->ORANGE  z->PURPLE', font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # 두 번 연쇄 호출
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # 두 번 연쇄 호출
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -98,22 +98,22 @@ class ColorMapDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 매님 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("09b-set_color_by_tex_to_color_map", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         # —— 메서드 형태: 사전 하나를 한 번에 전달 ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_color_by_tex_to_color_map({"x": RED, "y": GREEN, "z": BLUE})   # "texs_to_color_map" 매개변수
         eq.move_to([0, 0.9, 0])
         cap = Text("set_color_by_tex_to_color_map({...})", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)   # 세 부분 동시에 색칠
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)   # 세 부분 동시에 색칠
 
         # —— 생성 인수 형태: 완전히 동일하며, MathTex(...)에 바로 작성 ——
         eq2 = MathTex("{{a}}^2", "+", "{{b}}^2", "=", "{{c}}^2", font_size=72,
                       tex_to_color_map={"a": ORANGE, "b": TEAL, "c": PURPLE})   # "tex_to_color_map" 매개변수
         eq2.move_to([0, -1.7, 0])
         cap2 = Text("MathTex(..., tex_to_color_map={...})", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # 생성될 때 색칠됨
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # 생성될 때 색칠됨
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -158,22 +158,22 @@ class GetPartDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 매님 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("09b-get_part_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         # —— 가져온 하위 객체는 자체적으로 애니메이션될 수 있음 (여기서는 상자로 표시) ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72).move_to([0, 0.9, 0])
         part = eq.get_part_by_tex("y")   # "tex = 부분 텍스트" 매개변수
         box = Rectangle(width=part.width + 0.3, height=part.height + 0.3,
                         color=YELLOW).move_to(part.get_center())   # "y"만 상자로 표시
-        win.play(Write(eq), run_time=0.6)   # 수식 먼저 쓰기
-        win.play(Create(box), run_time=0.5)   # 가져온 부분에 상자 표시
+        win.play(Write(eq), run_time=1.2)   # 수식 먼저 쓰기
+        win.play(Create(box), run_time=1.0)   # 가져온 부분에 상자 표시
 
         # —— 가져온 부분은 자체적으로 이동할 수도 있음 ——
         eq2 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72).move_to([0, -1.7, 0])
         part2 = eq2.get_part_by_tex("b")
-        win.play(Write(eq2), run_time=0.6)
-        win.play(part2.animate.shift(UP * 1.2), run_time=0.6)   # "b"만 위로 들어 올림
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(eq2), run_time=1.2)
+        win.play(part2.animate.shift(UP * 1.2), run_time=1.2)   # "b"만 위로 들어 올림
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -218,29 +218,29 @@ class OpacityByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 매님 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("09b-set_opacity_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         # —— 불투명도 기본값 0.5; remaining_opacity 없으면 다른 것은 변하지 않음 ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_opacity_by_tex("y")   # "tex" 매개변수만: 기본적으로 opacity=0.5
         eq.move_to([-2.2, 0.9, 0])
         cap = Text("set_opacity_by_tex('y')", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)
 
         # —— 불투명도 명시 + remaining_opacity: 초점은 밝게, 나머지는 어둡게 ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq2.set_opacity_by_tex("y", opacity=1.0, remaining_opacity=0.25)   # "opacity / remaining_opacity" 매개변수
         eq2.move_to([2.2, 0.9, 0])
         cap2 = Text("opacity=1.0 remaining=0.25", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.4)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)
 
         # —— 같은 수식에 두 번 호출: 다른 부분을 차례로 강조 ——
         eq3 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72)
         eq3.set_opacity_by_tex("b", opacity=1.0, remaining_opacity=0.3)
         eq3.move_to([0, -1.7, 0])
         cap3 = Text("highlight 'b'", font_size=18, color=GREY_B).next_to(eq3, DOWN, buff=0.35)
-        win.play(Write(eq3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(eq3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -288,20 +288,20 @@ class PartsDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 매님 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("09b-MathTexPart", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         # —— 하위 객체 반복: 각 MathTexPart는 자체 .tex_string을 보유 ——
         eq = MathTex(r"{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=64)
         eq.move_to([0, 1.4, 0])
-        win.play(Write(eq), run_time=0.8)   # 수식 먼저 쓰기
+        win.play(Write(eq), run_time=1.5)   # 수식 먼저 쓰기
 
         labels = VGroup()   # 각 부분의 tex_string을 아래에 차례로 출력
         for i, part in enumerate(eq.submobjects):
             txt = getattr(part, "tex_string", "(no tex_string)")   # "tex_string" 속성
             labels.add(Text("%d: %s" % (i, txt), font_size=18, color=GREY_B))
         labels.arrange(DOWN, buff=0.08).next_to(eq, DOWN, buff=0.35)
-        win.play(FadeIn(labels), run_time=0.6)   # 부분 텍스트를 하나씩 나열
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(FadeIn(labels), run_time=1.2)   # 부분 텍스트를 하나씩 나열
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -348,13 +348,13 @@ class BulletedListDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 매님 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("09b-BulletedList", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         # —— buff 기본값, dot_scale_factor 기본값 2 ——
         bl = BulletedList("first item", "second item", "third item",
                           font_size=40)   # "*items" 매개변수
         bl.move_to([-3.2, 0.9, 0])
-        win.play(Write(bl), run_time=0.7)   # 기본 간격과 점 크기
+        win.play(Write(bl), run_time=1.3)   # 기본 간격과 점 크기
 
         # —— buff 좁힘 + dot_scale_factor 확대 ——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
@@ -362,20 +362,20 @@ class BulletedListDemo(Scene):
                            dot_scale_factor=4)   # "dot_scale_factor" 매개변수: 점 확대
         bl2.move_to([2.6, 0.9, 0])
         cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
-        win.play(Write(bl2), FadeIn(cap2), run_time=0.7)
+        win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but: "인덱스"로 하나를 제외한 모든 항목을 어둡게 ——
         bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
-        win.play(Write(bl3), run_time=0.6)
+        win.play(Write(bl3), run_time=1.2)
         bl3.fade_all_but(1, opacity=0.25)   # "index_or_string=1" 매개변수: 항목 1만 그대로 유지
         win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.4)
+                 run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   # 매개변수를 2로 변경: 이제 항목 0과 1이 어두워짐
         win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.4)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+                 run_time=0.9)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -427,24 +427,24 @@ class TitleDemo(Scene):
 
         # —— 기본: 화면 너비만큼의 밑줄과 함께 표시 ——
         t1 = Title("Chapter 1")   # "*text_parts" 매개변수
-        win.play(Write(t1), run_time=0.6)   # 기본 밑줄은 화면 너비 전체에 걸침
-        win.play(FadeOut(t1), run_time=0.3)
+        win.play(Write(t1), run_time=1.2)   # 기본 밑줄은 화면 너비 전체에 걸침
+        win.play(FadeOut(t1), run_time=0.8)
 
         # —— match_underline_width_to_text: 밑줄이 텍스트 너비에만 맞춤 ——
         t2 = Title("Chapter 2", match_underline_width_to_text=True)   # "match_underline_width_to_text=True" 매개변수
-        win.play(Write(t2), run_time=0.6)
-        win.play(FadeOut(t2), run_time=0.3)
+        win.play(Write(t2), run_time=1.2)
+        win.play(FadeOut(t2), run_time=0.8)
 
         # —— include_underline=False: 밑줄 없음 ——
         t3 = Title("Chapter 3", include_underline=False)   # "include_underline=False" 매개변수
-        win.play(Write(t3), run_time=0.6)
-        win.play(FadeOut(t3), run_time=0.3)
+        win.play(Write(t3), run_time=1.2)
+        win.play(FadeOut(t3), run_time=0.8)
 
         # —— underline_buff: 밑줄과 텍스트 사이의 간격 ——
         t4 = Title("Chapter 4", match_underline_width_to_text=True,
                    underline_buff=0.55)   # "underline_buff=0.55" 매개변수 (기본값은 MED_SMALL_BUFF)
-        win.play(Write(t4), run_time=0.8)   # 밑줄이 텍스트에서 눈에 띄게 멀리 위치
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(t4), run_time=1.5)   # 밑줄이 텍스트에서 눈에 띄게 멀리 위치
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 ```
 

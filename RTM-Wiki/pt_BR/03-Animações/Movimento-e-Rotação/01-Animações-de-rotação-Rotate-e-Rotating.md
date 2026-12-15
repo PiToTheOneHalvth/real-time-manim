@@ -43,17 +43,17 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         l1 = Text("Rotate(sq, angle=2*PI/3, about_point=PIVOT,", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=smooth)", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # centro de rotação
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # quadrado azul
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.4)   # esmaece o rótulo e as formas
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # esmaece o rótulo e as formas
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # parâmetro "angle / about_point"
-                        run_time=1.6, rate_func=smooth))                        # parâmetro "run_time / rate_func"
-        win.play(Wait(0.6))   # segura para ver o resultado
+                        run_time=2.5, rate_func=smooth))                        # parâmetro "run_time / rate_func"
+        win.play(Wait(1.6))   # segura para ver o resultado
         win.close()   # fecha a janela RTM
 ```
 
@@ -106,16 +106,16 @@ class RotatingAxisDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         l1 = Text("Rotating(arrow, angle=180*DEGREES, axis=IN,", font_size=30, color=GREY_B)
-        l2 = Text("          run_time=1.4, rate_func=linear)", font_size=30, color=GREY_B)
+        l2 = Text("          run_time=2.3, rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura
         arrow = Arrow(ORIGIN, RIGHT * 2.0, buff=0, color=GOLD).shift(DOWN * 1.6)   # seta dourada
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.4)   # esmaece o rótulo e a seta
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.9)   # esmaece o rótulo e a seta
         win.play(Rotating(arrow, angle=180 * DEGREES, axis=IN,   # parâmetro "angle / axis=IN" (giro reverso no quadro 2D)
-                          run_time=1.4, rate_func=linear))       # parâmetro "run_time / rate_func"
-        win.play(Wait(0.6))   # segura para ver o resultado
+                          run_time=2.3, rate_func=linear))       # parâmetro "run_time / rate_func"
+        win.play(Wait(1.6))   # segura para ver o resultado
         win.close()   # fecha a janela RTM
 ```
 
@@ -137,16 +137,16 @@ class RotatingEdgeDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         l1 = Text("Rotating(tri, angle=90*DEGREES, about_edge=UP,", font_size=30, color=GREY_B)
-        l2 = Text("           run_time=1.6, rate_func=rush_into)", font_size=30, color=GREY_B)
+        l2 = Text("           run_time=2.5, rate_func=rush_into)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura
         tri = Triangle(color=TEAL).scale(1.1).set_fill(TEAL, 0.5).shift(DOWN * 2.0)   # triângulo verde-azulado
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.4)   # esmaece o rótulo e o triângulo
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.9)   # esmaece o rótulo e o triângulo
         win.play(Rotating(tri, angle=90 * DEGREES, about_edge=UP,   # parâmetro "about_edge=UP" (a borda superior como dobradiça)
-                          run_time=1.6, rate_func=rush_into))       # parâmetro "run_time / rate_func"
-        win.play(Wait(0.6))   # segura para ver o resultado
+                          run_time=2.5, rate_func=rush_into))       # parâmetro "run_time / rate_func"
+        win.play(Wait(1.6))   # segura para ver o resultado
         win.close()   # fecha a janela RTM
 ```
 

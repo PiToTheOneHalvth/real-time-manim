@@ -58,29 +58,21 @@ class ZoomBase(ZoomedScene):
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         target = make_target()   #要放大的小目標
         self.add(target)   #放進場景（這時小得看不清）
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   #頂部標題顯示當前構造參數
+        corner = self.KW.get("zoomed_display_corner", UP + RIGHT)   #小窗在哪一角
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(
+            DOWN if corner[1] > 0 else UP)   #说明放在小窗的对侧，免得被方格挡字
         self.add(cap)   #放進場景（2D 場景裏文字默認就釘在屏幕上）
         self.activate_zooming(animate=False)   #開啓放大：小窗瞬間出現，不播動畫
         self.zoomed_camera.frame.move_to(target)   #把放大鏡的取景框套到目標上
-        win.play(Wait(0.8))   #停 0.8s 看放大結果
-        win.play(target.animate.shift(RIGHT * 1.2), run_time=1.2)   #目標右移，滑出取景框
-        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=0.8)   #取景框再追過去
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 2.4s 看放大結果
+        win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   #目標右移，滑出取景框
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #取景框再追過去
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
 
 
-class ZoomA(ZoomBase):
-    LABEL = "zoom_factor=0.15 display 3x3 corner=UP+RIGHT"   #默認一檔：框 15% 大小
-    KW = {"zoom_factor": 0.15,
-          "zoomed_display_height": 3, "zoomed_display_width": 3,
-          "zoomed_display_corner": UP + RIGHT}
 
 
-class ZoomB(ZoomBase):
-    LABEL = "zoom_factor=0.08 display 4x2.5 corner=DOWN+LEFT"   #更狠的一檔：框 8% = 放大約 12 倍
-    KW = {"zoom_factor": 0.08,
-          "zoomed_display_height": 2.5, "zoomed_display_width": 4,
-          "zoomed_display_corner": DOWN + LEFT, "zoomed_display_corner_buff": 0.3}
 ```
 
 這段代碼在做什麼：兩段各放一個小到看不清的目標（小字 + 兩個小圓點），`activate_zooming(animate=False)` 讓小窗瞬間出現，再把放大取景框 `move_to` 套到目標上——小窗裏立刻顯示放大的畫面。接着目標右移滑出取景框（小窗裏變空白），取景框再 `animate.move_to` 追過去重新對準。
@@ -138,22 +130,18 @@ class ZoomActivateBase(ZoomedScene):
         self.play = win.play   #animate=True 時 activate_zooming 內部會調 self.play，先接到窗口上
         target = make_target()   #要放大的小目標
         self.add(target)   #放進場景
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   #頂部標題顯示 animate 取值
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   #小窗默认在右上角，说明放底部就不会被挡
         self.add(cap)   #放進場景
         self.activate_zooming(animate=self.ANIMATE)   #False=小窗瞬間出現；True=先“推進鏡頭”再讓小窗彈出
         self.zoomed_camera.frame.move_to(target)   #把放大鏡的取景框套到目標上
-        win.play(Wait(0.8))   #停 0.8s 看放大結果
+        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #目标右移：小窗里的画面跟着动
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #取景框追上去
+        win.play(Wait(1.6))   #停 1.6s 看放大结果
         win.close()   #關閉 RTM 窗口
 
 
-class ZoomNoAnim(ZoomActivateBase):
-    ANIMATE = False   #小窗直接出現
-    LABEL = "activate_zooming(animate=False)"
 
 
-class ZoomAnim(ZoomActivateBase):
-    ANIMATE = True   #播放入場動畫
-    LABEL = "activate_zooming(animate=True)"
 ```
 
 這段代碼在做什麼：基類把 `zoom_factor` 固定在 `0.15`，只讓子類切換 `ANIMATE`。第一段 `animate=False`：小窗一幀出現，直接把取景框套到目標上就開始放大；第二段 `animate=True`：先播"鏡頭推進"（取景框從全屏縮回放大尺寸），再播"小窗彈出"（小窗從角上展開出來），動畫放完才對準目標。
@@ -212,8 +200,8 @@ class ManualZoomDemo(ZoomedScene):
 
         #手動完成 activate_zooming(animate=True) 的三步，節奏自己編排：
         self.renderer.camera.add_image_mobject_from_camera(self.zoomed_display)   #① 把小窗註冊進主相機
-        win.play(self.get_zoom_in_animation(run_time=1.2))   #② “鏡頭推進”：取景框從全屏縮回放大尺寸
-        win.play(self.get_zoomed_display_pop_out_animation(run_time=0.8))   #③ “小窗彈出”：從小窗位置展開
+        win.play(self.get_zoom_in_animation(run_time=2.0))   #② “鏡頭推進”：取景框從全屏縮回放大尺寸
+        win.play(self.get_zoomed_display_pop_out_animation(run_time=1.5))   #③ “小窗彈出”：從小窗位置展開
         self.add_foreground_mobjects(self.zoomed_camera.frame, self.zoomed_display)   #把取景框和小窗蓋到最上層
 
         ratio = self.get_zoom_factor()   #縮放比 = 放大取景框高度 / 小窗高度
@@ -222,7 +210,7 @@ class ManualZoomDemo(ZoomedScene):
                    font_size=28, color=YELLOW).to_edge(UP)
         self.add(cap)   #放進場景
         self.zoomed_camera.frame.move_to(target)   #把放大鏡的取景框套到目標上
-        win.play(Wait(0.8))   #停 0.8s 看放大結果
+        win.play(Wait(1.6))   #停 1.6s 看放大結果
         win.close()   #關閉 RTM 窗口
 ```
 

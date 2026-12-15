@@ -48,21 +48,22 @@ class FadeInDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   #write the title
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
+                  font_size=24, color=GREY_B)
+        l2 = Text("        lag_ratio=0.0, name='FadeIn')",
+                  font_size=24, color=GREY_B)
+        l3 = Text("FadeIn(c, target_position=ORIGIN)", font_size=24, color=GREY_B)
+        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #two-line "FadeIn" signature label
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄 "FadeIn" 시그니처 라벨
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # 데모 객체 "sq"
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # 데모 객체 "ci"
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인
         win.play(
             FadeIn(sq,                               # "*mobjects" 중 하나
                    shift=DOWN,                       # 매개변수 "shift": 아래에서 진입
                    scale=0.5,                        # 매개변수 "scale": 절반 크기에서 전체 크기로 복원
-                   run_time=1.1,                     # 매개변수 "run_time"
+                   run_time=1.8,                     # 매개변수 "run_time"
                    lag_ratio=0.0,                    # 매개변수 "lag_ratio"
                    name="FadeIn(Square)",            # 매개변수 "name"
                    suspend_mobject_updating=True,    # 매개변수 "suspend_mobject_updating"
@@ -70,10 +71,10 @@ class FadeInDemo(Scene):
                    use_override=True),               # 매개변수 "use_override"
             FadeIn(ci,                               # "*mobjects" 중 둘째 (다른 인스턴스)
                    target_position=ORIGIN,           # 매개변수 "target_position": 중앙에서 흘러 들어옴
-                   run_time=1.1),                    # 매개변수 "run_time"
-            run_time=1.1, rate_func=smooth,          # play 수준 "rate_func"
+                   run_time=1.8),                    # 매개변수 "run_time"
+            run_time=1.8, rate_func=smooth,          # play 수준 "rate_func"
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -130,9 +131,9 @@ class FadeOutDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
                   font_size=30, color=GREY_B)
         l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
                   font_size=30, color=GREY_B)
@@ -140,23 +141,23 @@ class FadeOutDemo(Scene):
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # 페이드 아웃할 객체 "sq"
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # 페이드 아웃할 객체 "ci"
         self.add(lab1, sq, ci)   # 데모 객체를 먼저 씬에 정적으로 배치합니다 (이 예제의 주인공은 "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.0)   FadeOut(ci, scale=0.3, ...)",
+        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 교체 라벨 (lab1과 같은 슬롯)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.4)   # 이전 라벨은 페이드 아웃되고 새 라벨이 제자리에서 교체
+        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # 이전 라벨은 페이드 아웃되고 새 라벨이 제자리에서 교체
         win.play(
             FadeOut(sq,                              # "*mobjects" 중 하나
                     shift=UP,                        # 매개변수 "shift": 위로 흘러 나감
-                    run_time=1.0,                    # 매개변수 "run_time"
+                    run_time=1.7,                    # 매개변수 "run_time"
                     lag_ratio=0.0),                  # 매개변수 "lag_ratio"
             FadeOut(ci,                              # "*mobjects" 중 둘째
                     scale=0.3,                       # 매개변수 "scale": 페이드 아웃 중 0.3배로 축소
                     target_position=ORIGIN,          # 매개변수 "target_position": 중앙을 향해 페이드
-                    run_time=1.0,                    # 매개변수 "run_time"
+                    run_time=1.7,                    # 매개변수 "run_time"
                     name="FadeOut(Circle)"),         # 매개변수 "name"
-            run_time=1.0, rate_func=linear,          # play 수준 "rate_func"
+            run_time=1.7, rate_func=linear,          # play 수준 "rate_func"
         )
-        win.play(FadeOut(l3), run_time=0.4)   # 라벨도 페이드 아웃
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(FadeOut(l3), run_time=0.9)   # 라벨도 페이드 아웃
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -189,7 +190,7 @@ class SwapGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         l4 = Text("AnimationGroup(FadeOut(x, shift=UP), FadeIn(y1, y2, shift=UP))",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 조합 시그니처 라벨
@@ -198,17 +199,17 @@ class SwapGroupDemo(Scene):
         ya = Circle(radius=0.5, color=YELLOW).move_to(x)   # 교체될 객체 하나: "x"의 원래 위치에 겹침
         yb = (Triangle(color=GREEN).scale(0.9)
               .next_to(l4, DOWN, buff=0.7).shift(RIGHT * 2.0))   # 교체될 객체 둘
-        win.play(FadeIn(l4, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인
-        win.play(Create(x), run_time=0.7)   # 먼저 교체될 사각형을 그립니다
+        win.play(FadeIn(l4, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인
+        win.play(Create(x), run_time=1.3)   # 먼저 교체될 사각형을 그립니다
         win.play(
             AnimationGroup(
                 FadeOut(x, shift=UP),                # 교체 아웃: 위로 흘러 나감
                 FadeIn(ya, yb, shift=UP),            # 교체 인: 새 객체들이 아래에서 페이드 인
                 lag_ratio=0.0,                       # 매개변수 "lag_ratio": 함께 올라가고 내려감
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.8))   # 0.8초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫습니다
 ```
 

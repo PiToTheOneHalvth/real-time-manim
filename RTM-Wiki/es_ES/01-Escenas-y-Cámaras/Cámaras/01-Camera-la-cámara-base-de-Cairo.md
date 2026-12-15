@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #un cuadrado azul como referencia
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #rótulo en la parte superior
         self.add(sq, cap)   #añade el cuadrado y el rótulo a la escena
-        win.play(FadeIn(sq), run_time=0.5)   #el cuadrado aparece con un fundido: en este punto aún el fondo negro por defecto
-        win.play(Wait(0.4))   #mantiene 0.4s
+        win.play(FadeIn(sq), run_time=1.0)   #el cuadrado aparece con un fundido: en este punto aún el fondo negro por defecto
+        win.play(Wait(0.9))   #mantiene 1.6s
         self.camera.background_color = "#1E3A5F"   #cambia el color de fondo: la asignación surte efecto de inmediato
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #cambia el texto del rótulo por el color de fondo
-        win.play(Wait(0.8))   #mantiene 0.8s para ver el fondo azul marino
+        win.play(Wait(1.5))   #mantiene 2.4s para ver el fondo azul marino
         self.camera.background_opacity = 0.6   #cambia la opacidad del fondo: legible y escribible
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #vuelve a leer la opacidad: la salida es un MP4 opaco
         self.add(info)   #añade la lectura a la escena
-        win.play(Wait(0.8))   #mantiene 0.8s: la imagen no se desvanece
+        win.play(Wait(1.6))   #mantiene 1.6s: la imagen no se desvanece
         win.close()   #cierra la ventana RTM
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #primera lectura: cuadrado True, círculo False
         self.add(near, far, cap, info)   #añade los cuatro objetos a la escena
-        win.play(FadeIn(near), run_time=0.5)   #el cuadrado aparece con un fundido
-        win.play(Wait(0.5))   #mantiene 0.5s
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   #empuja el cuadrado fuera del visor
+        win.play(FadeIn(near), run_time=1.0)   #el cuadrado aparece con un fundido
+        win.play(Wait(1.0))   #mantiene 1.7s
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #empuja el cuadrado fuera del visor
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #segunda lectura: el cuadrado pasa a False
-        win.play(Wait(0.8))   #mantiene 0.8s y termina
+        win.play(Wait(1.6))   #mantiene 1.6s y termina
         win.close()   #cierra la ventana RTM
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #orden z bajo: dibujado encima solo cuando se dibuja puramente en orden de adición
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #rótulo en la parte superior
         self.add(a, b, cap)   #añade a y luego b a la escena
-        win.play(Wait(1.0))   #mantiene 1.0s: azul encima (dibujado ordenado por z_index)
+        win.play(Wait(1.7))   #mantiene 2.6s: azul encima (dibujado ordenado por z_index)
         self.camera.use_z_index = False   #desactiva el orden z: cambia a dibujar en orden de adición
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #cambia el texto del rótulo en consecuencia
-        win.play(Wait(1.0))   #mantiene 1.0s: rojo encima (lo añadido después se dibuja encima)
+        win.play(Wait(1.7))   #mantiene 1.7s: rojo encima (lo añadido después se dibuja encima)
         win.close()   #cierra la ventana RTM
 ```
 

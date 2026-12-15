@@ -43,7 +43,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   # parâmetro "background_line_style": estilo das linhas principais da grade
@@ -51,9 +51,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo de resumo dos parâmetros
-        win.play(Create(plane), run_time=1.2)   # desenha a grade principal + as linhas de subdivisão esmaecidas
-        win.play(FadeIn(lab), run_time=0.3)   # o rótulo de resumo surge com fade
-        win.play(Wait(0.6))   # aguarda 0,6 s
+        win.play(Create(plane), run_time=2.0)   # desenha a grade principal + as linhas de subdivisão esmaecidas
+        win.play(FadeIn(lab), run_time=0.8)   # o rótulo de resumo surge com fade
+        win.play(Wait(1.6))   # aguarda 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -95,7 +95,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   # os parâmetros de intervalo/passo são os mesmos de NumberPlane
@@ -106,11 +106,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   # "get_vector": uma seta da origem até (1,-2)
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo de resumo dos métodos
-        win.play(Create(cplane), run_time=1.0)   # desenha o plano complexo (incluindo os rótulos i)
-        win.play(FadeIn(lab), run_time=0.3)   # o rótulo de resumo surge com fade
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   # o ponto amarelo e o rótulo "2+i" entram
-        win.play(GrowArrow(vec), run_time=0.6)   # a seta verde cresce a partir da origem
-        win.play(Wait(0.6))   # aguarda 0,6 s
+        win.play(Create(cplane), run_time=1.7)   # desenha o plano complexo (incluindo os rótulos i)
+        win.play(FadeIn(lab), run_time=0.8)   # o rótulo de resumo surge com fade
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   # o ponto amarelo e o rótulo "2+i" entram
+        win.play(GrowArrow(vec), run_time=1.2)   # a seta verde cresce a partir da origem
+        win.play(Wait(1.6))   # aguarda 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

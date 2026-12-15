@@ -36,10 +36,10 @@ class SetColorDemo(Scene):
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   # 小さな黄色い四角
         g = Group(sq, kid)   # 小さな四角をサブモブジェクトとしてグループに入れる
         self.add(g)   # シーンに追加
-        win.play(g.animate.set_color(ORANGE), run_time=0.6)   # デフォルト family=True: サブモブジェクトを含むグループ全体を変更
-        win.play(g.animate.set_color(GREEN, family=False), run_time=0.6)   # family=False: グループ自身の属性のみ変更
+        win.play(g.animate.set_color(ORANGE), run_time=1.2)   # デフォルト family=True: サブモブジェクトを含むグループ全体を変更
+        win.play(g.animate.set_color(GREEN, family=False), run_time=1.2)   # family=False: グループ自身の属性のみ変更
         print("sq =", sq.get_color(), "| kid =", kid.get_color())   # サブモブジェクトはオレンジのまま: family=False は下に伝播しない
-        win.play(Wait(0.4))   # 0.4秒待機
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -86,20 +86,20 @@ class GradientDemo(Scene):
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   # 4つの四角の列
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
         self.add(r1)   # シーンに追加
-        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=0.5)   # グループ全体にグラデーション: 4つの四角が順番に中間色を取る
+        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=1.0)   # グループ全体にグラデーション: 4つの四角が順番に中間色を取る
         r2 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   # 2番目の行
         r2.arrange(RIGHT, buff=0.25).shift(UP * 0.7)
         self.add(r2)   # シーンに追加
-        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=0.5)   # サブモブジェクトを直接1つずつ色付け（同等の実装）
+        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=1.0)   # サブモブジェクトを直接1つずつ色付け（同等の実装）
         r3 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   # 3番目の行: 異なるサイズの円
         r3.arrange(RIGHT, buff=0.35).shift(DOWN * 1.0)
         self.add(r3)   # シーンに追加
-        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=0.5)   # 放射状: 中心からの距離で色を決定
+        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=1.0)   # 放射状: 中心からの距離で色を決定
         r4 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   # 4番目の行
         r4.arrange(RIGHT, buff=0.35).shift(DOWN * 2.4)
         self.add(r4)   # シーンに追加
-        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=0.5)   # 上と同じ
-        win.play(Wait(0.4))   # 0.4秒待機
+        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=1.0)   # 上と同じ
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -141,10 +141,10 @@ class FadeDemo(Scene):
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   # 左: 色をブレンド
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   # 右: フェード
         self.add(f1, f2)   # シーンに追加
-        win.play(f1.animate.fade_to(RED, 0.7), run_time=0.6)   # 赤へ70%ブレンド
-        win.play(f2.animate.fade(darkness=0.6), run_time=0.6)   # ベクターオブジェクトを60%フェード
+        win.play(f1.animate.fade_to(RED, 0.7), run_time=1.2)   # 赤へ70%ブレンド
+        win.play(f2.animate.fade(darkness=0.6), run_time=1.2)   # ベクターオブジェクトを60%フェード
         print("f1 =", f1.get_color(), "| f2 =", f2.get_color())   # 色を読み取って確認
-        win.play(Wait(0.4))   # 0.4秒待機
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -185,16 +185,16 @@ class GetMatchDemo(Scene):
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   # 緑の四角
         self.add(a, b)   # シーンに追加
         print("a =", a.get_color())   # 現在の色を読み取る
-        win.play(a.animate.match_color(b), run_time=0.6)   # a の色を b の色に設定
+        win.play(a.animate.match_color(b), run_time=1.2)   # a の色を b の色に設定
         print("after match: a =", a.get_color(), "b =", b.get_color())
         w = Text("color", font_size=38, color=WHITE).shift(DOWN * 1.6)   # 白いテキスト: グリフは個別に着色可能
         w[0:2].set_color(RED)   # 最初の2文字だけを赤く着色
         self.add(w)   # シーンに追加
-        win.play(FadeIn(w), run_time=0.4)   # テキストをフェードイン
-        win.play(Wait(0.5))   # 最初の2文字が赤いのを確認
+        win.play(FadeIn(w), run_time=0.9)   # テキストをフェードイン
+        win.play(Wait(1.0))   # 最初の2文字が赤いのを確認
         w.to_original_color()   # self.color を全体にリセット: グリフの個別色がクリアされる
         print("after reset w =", w.get_color())   # 属性は黒を表示（Text の color デフォルトは黒）
-        win.play(Wait(0.5))   # すべてのグリフが復元されたのを確認
+        win.play(Wait(1.6))   # すべてのグリフが復元されたのを確認
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -236,13 +236,13 @@ class ZIndexDemo(Scene):
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   # 赤い四角
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   # 青い四角
         self.add(zA, zB)   # 後から追加した青が上（同じレベルでは挿入順にフォールバック）
-        win.play(Wait(0.5))   # まずデフォルトの重なりを見る
+        win.play(Wait(1.0))   # まずデフォルトの重なりを見る
         zA.set_z_index(2)   # 赤のレベルを2に設定: すぐに上層へ移動
-        win.play(Wait(0.5))   # 赤が青を覆うのを確認
+        win.play(Wait(1.0))   # 赤が青を覆うのを確認
         zB.set_z(3.0)   # 青にz座標を与える（2Dキャンバスでは位置変化は見えない）
         zB.set_z_index_by_z_Point3D()   # 青のレベル = 中心のz座標 = 3: 再び覆う
         print("z_index:", zA.z_index, zB.z_index)   # 2 3
-        win.play(Wait(0.5))   # 青が赤を覆うのを確認
+        win.play(Wait(1.6))   # 青が赤を覆うのを確認
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -290,18 +290,18 @@ class BgRectDemo(Scene):
         bg.arrange(RIGHT, buff=0)
         self.add(bg)   # 忙しい背景
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   # 白いテキスト
-        txt.add_background_rectangle(color=BLACK, opacity=0.75)   # 後ろに半透明の黒いブロックを配置
+        txt.add_background_rectangle(color=BLACK, opacity=0.95)   # 後ろに半透明の黒いブロックを配置
         self.add(txt)
-        win.play(FadeIn(bg), FadeIn(txt), run_time=0.6)   # 背景とテキストを一緒にフェードイン
+        win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   # 背景とテキストを一緒にフェードイン
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
-        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.7)   # 各文字に独自のブロックを付与
+        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   # 各文字に独自のブロックを付与
         self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
-        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.7)   # 頂点を持つ各メンバーに独自のブロックを付与
+        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   # 頂点を持つ各メンバーに独自のブロックを付与
         self.add(rings)
-        win.play(FadeIn(duo), FadeIn(rings), run_time=0.5)   # 2つのグループをフェードイン
-        win.play(Wait(0.4))   # 0.4秒待機
+        win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   # 2つのグループをフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 

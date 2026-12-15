@@ -60,7 +60,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   # 16進文字列 / 0〜255 int タプル / int
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   # 定義済み色名 / 色名 + "alpha" 引数
@@ -73,9 +73,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   # 各ブロックの下：to_hex() の結果
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   # 下の行が to_hex から来ていることを示す
         self.add(sw, src, hx, hint)   # ブロック、両方のラベル行、ヒントをシーンに追加
-        win.play(FadeIn(sw), run_time=0.6)   # ブロックの行全体がフェードイン
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   # ソース形式と16進結果の行がフェードイン
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(FadeIn(sw), run_time=1.2)   # ブロックの行全体がフェードイン
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   # ソース形式と16進結果の行がフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -133,7 +133,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         base = ManimColor("RED")   # 基本色: 定義済み名 "RED"
         cols = [base.lighter(0.6), base.lighter(0.3), base,   # 白方向へ2段階 + 元の色
@@ -145,9 +145,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   # 各ブロックの上に blend 呼び出しをラベル付け
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   # 「新しいオブジェクトを返す」ことを強調
         self.add(sw, src, note)   # ブロック、ラベル、ノートをシーンに追加
-        win.play(FadeIn(sw), run_time=0.6)   # ブロックの行全体がフェードイン
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   # ラベルとノートがフェードイン
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(FadeIn(sw), run_time=1.2)   # ブロックの行全体がフェードイン
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   # ラベルとノートがフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -187,7 +187,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   # 3つの参照色を6つに展開
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   # 6つの大きなカラーブロック
@@ -202,10 +202,9 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   # 細いランプの上に呼び出しをラベル付け
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   # 2つの行は数だけが異なる
-        self.add(sq6, lab6, sq14, lab14, note)   # 両方のランプとノートをシーンに追加
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   # まず太いランプ
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   # 次に細いランプとノート
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #coarse bar first
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #fine bar and note next
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM ウィンドウを閉じる
 ```
 

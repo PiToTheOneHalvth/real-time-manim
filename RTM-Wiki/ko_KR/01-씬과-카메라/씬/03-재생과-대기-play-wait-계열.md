@@ -103,28 +103,22 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #화면 상단에 현재 형식을 표시해요
         sq = Square(color=BLUE).shift(DOWN)   #정적인 사각형: 대기 중 화면이 정말 움직이지 않음을 명확히 보여줘요
         self.add(tag, sq)   #레이블과 사각형을 씬에 추가해요
-        win.play(FadeIn(sq), run_time=0.3)   #먼저 0.3초 동안 페이드인해요
+        win.play(FadeIn(sq), run_time=0.3)   #먼저 0.8초 동안 페이드인해요
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #RTM 형식: win.play(Wait(초))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #manim 형식: self.play를 통해 전달되며 0.5초 대기해요
+            self.wait(0.5)   #manim 형식: self.play를 통해 전달되며 1.0초 대기해요
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #화면을 정지시키는 일시정지, 0.3초 대기해요
+            self.pause(0.3)   #화면을 정지시키는 일시정지, 0.8초 대기해요
         else:
             self.wait_until(lambda: True, max_time=0.3)   #조건부 대기: 첫 프레임 이후 조건이 참이므로 대기가 즉시 끝나요
         win.close()   #RTM 창을 닫아요
 
 
-class WaitSelf(WaitDemo):
-    FLAVOR = "self_wait"   #self.wait로 전환해요
 
 
-class WaitPause(WaitDemo):
-    FLAVOR = "self_pause"   #self.pause로 전환해요
 
 
-class WaitUntil(WaitDemo):
-    FLAVOR = "wait_until"   #self.wait_until로 전환해요
 ```
 
 이 코드가 하는 일: 화면 상단에 어떤 대기 형식이 사용 중인지 표시하고, 사각형이 0.3초 동안 페이드인한 다음, `FLAVOR`에 따라 네 가지 대기 중 하나를 선택하며, 그동안 화면은 완전히 정지돼요.
@@ -179,16 +173,18 @@ class UpdaterDemo(Scene):
         self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로 먼저 연결해요
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject 수준 updater로 구동되는 사각형
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #씬 수준 updater로 구동되는 사각형
-        self.add(mob, via_scene)   #두 사각형을 화면에 올려요
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #왼쪽 레이블
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #오른쪽 레이블
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
+        self.add(mob, via_scene, lbl1, lbl2)   #label on the right
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject 수준: RTM이 매 프레임 구동, 사각형이 계속 위로 움직여요
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #씬 수준: RTM이 매 프레임 구동해요
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #caption moves with the square
 
         self.add_updater(scene_updater)   #함수를 씬에 등록해요
-        win.play(Wait(0.5))   #0.5초 대기: 파란 사각형이 위로 움직이고 빨간 사각형도 움직여요
+        win.play(Wait(0.5))   #1.0초 대기: 파란 사각형이 위로 움직이고 빨간 사각형도 움직여요
         self.remove_updater(scene_updater)   #씬 수준 updater를 제거해요
         mob.clear_updaters()   #mobject 수준 updater를 제거해요, 파란 사각형이 멈춰요
         win.play(Wait(0.5))   #0.5초 더 대기: 두 사각형 모두 움직이지 않아요

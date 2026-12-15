@@ -93,22 +93,12 @@ class SceneFormDemo(Scene):
         win.close()   # RTMウィンドウを閉じる
 
 
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   # 同じシーン、インスタンス形式に変更
 
 
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   # 同じシーン、引数なし呼び出し可能オブジェクト形式に変更
 
 
-def run_callable():
-    SceneFormCallable().construct()   # 引数なし呼び出し可能オブジェクト形式: 引数を取らない関数で、シーンを最後まで実行する
 
 
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   # クラス: 最も一般的な形式
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   # インスタンス: 自分で構築して渡す
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   # 引数なし呼び出し可能オブジェクト: フロー全体を自分で書く
 ```
 
 このコードの動作：3つのサブクラスはラベルを`scene = class` / `scene = instance` / `scene = callable`に変更するだけで、シーンの内容はまったく同じです。その後3つの`fast_record_scene`呼び出しで**クラス、インスタンス、引数なし呼び出し可能オブジェクト**の3形式で録画し、生成された3つのクリップが動画の3つのパネルに対応します。
@@ -185,13 +175,8 @@ class FpsDemo(Scene):
         win.close()   # RTMウィンドウを閉じる
 
 
-class FpsDemo60(FpsDemo):
-    FPS = 60   # 同じシーン、60 fpsを要求
 
 
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   # fps=30: 30 fpsで出力（フレームグリッドも30に変わる）
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   # fps=60: 同じシーンで114フレーム
 ```
 
 このコードの動作：2つのクリップの唯一の違いは呼び出しの`fps=30` / `fps=60`です（シーンはラベルに数値を表示するだけです）。違いはすべてタイムラインに現れます：30 fpsのクリップは1.90秒で57フレームしかなく、60 fpsのクリップは114フレームで、画面上の動きの速さは同じです。
@@ -286,6 +271,16 @@ class RecordSceneDemo(Scene):
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # ライブ可視ウィンドウ録画: ウィンドウをポップアップし、リアルタイムで実行
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
+    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
+    except FileExistsError as exc:
+        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 このコードの動作：シーン内容は以前と同じです（ラベルは`record_scene = live window`に変更）。しかし録画は`record_scene`を経由します。ウィンドウが実際にポップアップしてアニメーションを最後まで再生するのが見え、コンソールには`[Record] Recording to ... at 60 fps`と表示され、最後に`Captured N frames in X.Xs (... fps), encoding ...`と報告されます。
@@ -294,9 +289,7 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> 注意: ライブ録画の**フレーム数はオフラインレンダリングと一致する保証はありません**。壁時計に従い（ウィンドウの起動・終了時間を含む）、キャプチャ速度もマシン性能に制限されます（このマシンでは約6.5フレーム/秒のキャプチャが計測されました。クリップは実際の長さに合わせて60fpsに再配置されるため、映像はややカクつきますがリズムは正しいです：130フレーム / 2.17秒、オフラインの114フレーム / 1.90秒と比較）。
->
-> フレーム単位で再現可能な出力が必要な場合は`fast_record_scene`を使用してください。
+> 注意: `record_scene` は**フレームごとにキャプチャ**します — レンダースレッドが描画した各フレームで framebuffer を一度読み、そのままエンコーダへ送るため、フレーム数はオフラインレンダリングと一致します（本機での実測: 114 フレーム / 1.90 秒、上のオフラインクリップと同じ長さ）。可視ウィンドウが必要で、リアルタイムに再生されます。フレーム単位で再現可能な出力には `fast_record_scene` を使ってください。
 
 ### エンコーダパラメータ（`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`）
 
@@ -442,17 +435,11 @@ class MLWindowDemo(Scene):
         win.close()   # RTMウィンドウを閉じる
 
 
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   # 1:1に変更: 画面幅はピクセルのアスペクト比に従って8になる（frame_width = 8 * w / h）
-    W, H = 1080, 1080   # 正方形出力: to_edge(UP) / 中央揃え は依然としてManimCEと一致する
 
 
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   # hidden=True: ウィンドウは表示されない（画面に収まらないサイズでは常にこれを使う）
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # 1:1出力: 中央揃え要素の位置はframe_widthが決める
 ```
 
-このコードの動作：`MLWindowDemo`は`MLWindow(1920, 1080)`を、`MLWindowBig`は`MLWindow(1080, 1080)`を要求します。どちらも`hidden=True`（オフラインでフルスピード、ポップアップなし）で、要求したサイズをラベルとして画面に表示します。
+このコードの動作：`MLWindowDemo`は`MLWindow(960, 540)`を、`MLWindowBig`は`MLWindow(1080, 1080)`を要求します。どちらも`hidden=True`（オフラインでフルスピード、ポップアップなし）で、要求したサイズをラベルとして画面に表示します。
 
 960×540（16:9）：
 
@@ -535,7 +522,7 @@ def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
 
 背景色は唯一配線されているconfigキーです。[01-品質と出力](01-品質と出力.md)を参照してください。
 
-クリップ状況：`scene_forms` 342フレーム / 5.70秒、`out_path` 114フレーム / 1.90秒、`fps-30` 57フレーム / 1.90秒（30 fps）、`fps-60` 114フレーム / 1.90秒、`mlwindow-540`と`mlwindow-1080`は各114フレーム / 1.90秒、`record_scene` 130フレーム / 2.17秒。2つのfpsクリップの画面はフレーム単位で揃っており、フレーム数だけが異なります — これがフレームレートが実際に採用されている証拠です。
+クリップ状況：`scene_forms` 342フレーム / 5.70秒、`out_path` 114フレーム / 1.90秒、`fps-30` 57フレーム / 1.90秒（30 fps）、`fps-60` 114フレーム / 1.90秒、`mlwindow-540`と`mlwindow-1080`は各114フレーム / 1.90秒、`record_scene` 114フレーム / 1.90秒。2つのfpsクリップの画面はフレーム単位で揃っており、フレーム数だけが異なります — これがフレームレートが実際に採用されている証拠です。
 
 ---
 

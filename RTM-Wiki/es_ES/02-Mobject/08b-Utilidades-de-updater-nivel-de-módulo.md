@@ -35,8 +35,8 @@ class AlwaysRedrawDemo(Scene):
         self.add(track)   #añadir a la escena
         bead = always_redraw(lambda: Dot(color=RED, radius=0.12).move_to(LEFT * 3.0 + alpha.get_value() * RIGHT))   #redibujar el punto a partir del valor actual en cada fotograma
         self.add(bead)   #añadir a la escena (el valor devuelto es el objeto con su updater adjunto)
-        win.play(alpha.animate.set_value(6.0), run_time=1.0)   #impulsar el tracker: el punto viaja de forma constante por la pista
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(alpha.animate.set_value(6.0), run_time=1.7)   #impulsar el tracker: el punto viaja de forma constante por la pista
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -87,8 +87,8 @@ class AlwaysFnDemo(Scene):
         tag2 = Text("f_always", font_size=24, color=GREEN)   #la etiqueta inferior
         f_always(tag2.next_to, lambda: sq, lambda: DOWN, buff=0.3)   #f_always: los generadores de argumentos se reevalúan en cada fotograma
         self.add(tag2)   #añadir a la escena
-        win.play(sq.animate.shift(RIGHT * 2.5), run_time=0.8)   #las dos etiquetas, una arriba y otra abajo, siguen todo el tiempo
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(sq.animate.shift(RIGHT * 2.5), run_time=1.5)   #las dos etiquetas, una arriba y otra abajo, siguen todo el tiempo
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -142,9 +142,9 @@ class AlwaysShiftRotateDemo(Scene):
         print("assert_is_mobject_method -> None")
         always_shift(tri, direction=RIGHT, rate=1.0)   #traslación constante a la derecha: 1.0 unidad por segundo
         always_rotate(tri, rate=PI / 2)   #autorrotación constante: 90° por segundo
-        win.play(Wait(1.2))   #moverse y rotar a la vez
+        win.play(Wait(2.0))   #moverse y rotar a la vez
         tri.clear_updaters()   #detener ambos updaters a la vez
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -191,13 +191,13 @@ class AnimUpdaterDemo(Scene):
         sq = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + UP * 1.5)   #izquierda: termina tras una vuelta completa
         self.add(sq)   #añadir a la escena
         turn_animation_into_updater(Rotate(sq, angle=TAU), cycle=False, delay=0)   #convertir la animación en updater: avanza con el tiempo de la escena
-        win.play(Wait(0.9))   #verla completar una vuelta completa por sí sola
+        win.play(Wait(1.6))   #verla completar una vuelta completa por sí sola
         sq2 = Square(color=ORANGE, side_length=1.0).shift(RIGHT * 3.5 + UP * 1.5)   #derecha: se repite para siempre
         self.add(sq2)   #añadir a la escena
         cycle_animation(Rotate(sq2, angle=TAU))   #forma abreviada de cycle=True: sigue girando para siempre
-        win.play(Wait(0.9))   #verla seguir girando
+        win.play(Wait(1.6))   #verla seguir girando
         sq2.clear_updaters()   #detenerla
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 

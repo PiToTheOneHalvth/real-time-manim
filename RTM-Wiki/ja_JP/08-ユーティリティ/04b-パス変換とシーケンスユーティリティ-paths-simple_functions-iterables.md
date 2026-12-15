@@ -32,7 +32,7 @@ class PathArcDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #manim ウィンドウ "self" を RTM ウィンドウ "win" にバインド
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         xs0, xs1 = -1.8, 1.8   #3つのレーン共通の開始 x と終了 x (同じ弦の長さ)
         lanes = [
@@ -49,16 +49,16 @@ class PathArcDemo(Scene):
             s1 = Circle(radius=0.12, color=GREY_B, stroke_width=2).move_to([xs1, y, 0])   #終了リング
             dot = Dot([xs0, y, 0], radius=0.14, color=c)   #出発ドット
             target = Dot([xs1, y, 0], radius=0.14, color=c)   #終点のターゲットドット
-            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.4)   #まずレーンの位置を表示
+            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.9)   #まずレーンの位置を表示
             movers.append((dot, target, arc))
-        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.3)   #3つのドットが配置される
+        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.8)   #3つのドットが配置される
         win.play(*[Transform(m, t, path_func=path_along_arc(a) if a else None,
-                             run_time=1.6)
+                             run_time=2.5)
                    for m, t, a in movers])   #1つの弦 × 3つの path_func が同時に開始
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #下部の注釈
-        win.play(FadeIn(note), run_time=0.35)   #注釈がフェードイン
-        win.play(Wait(0.6))   #0.6秒待機
+        win.play(FadeIn(note), run_time=0.8)   #注釈がフェードイン
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTM ウィンドウを閉じる
 ```
 
@@ -123,18 +123,18 @@ class SequenceDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #manim ウィンドウ "self" を RTM ウィンドウ "win" にバインド
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #左側の4点 (不規則な四角形)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
         head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #左図のタイトル
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #4つの頂点
-        win.play(FadeIn(head), FadeIn(dots), run_time=0.5)   #タイトルと頂点をまず配置
+        win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #タイトルと頂点をまず配置
         edges = [Line(a, b, color=BLUE, stroke_width=4)   #隣接ペア: (1,2)(2,3)(3,4)(4,1)
                  for a, b in adjacent_pairs(pts)]   #最後のペア (4,1) は自動的に追加され、四角形が閉じる
         for e in edges:
-            win.play(Create(e), run_time=0.35)   #4本の辺を1本ずつ描画 (4本目は始点に戻る)
+            win.play(Create(e), run_time=0.8)   #4本の辺を1本ずつ描画 (4本目は始点に戻る)
 
         vals = VGroup(
             Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
@@ -142,11 +142,11 @@ class SequenceDemo(Scene):
             Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #右側の3行の値
         vals.move_to([1.9, 0.3, 0])
-        win.play(FadeIn(vals), run_time=0.6)   #3行の値がフェードイン
+        win.play(FadeIn(vals), run_time=1.2)   #3行の値がフェードイン
         note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
                     font_size=17, color=YELLOW).to_edge(DOWN)   #最後の出現を保持する重複除去
-        win.play(FadeIn(note), run_time=0.35)   #下部の注釈がフェードイン
-        win.play(Wait(0.6))   #0.6秒待機
+        win.play(FadeIn(note), run_time=0.8)   #下部の注釈がフェードイン
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTM ウィンドウを閉じる
 ```
 

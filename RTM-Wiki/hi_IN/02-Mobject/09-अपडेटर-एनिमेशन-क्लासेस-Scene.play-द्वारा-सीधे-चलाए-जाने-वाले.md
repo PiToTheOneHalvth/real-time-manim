@@ -26,7 +26,7 @@ def UpdateFromFunc(mobject: Mobject, update_function: Callable[[Mobject], Any],
 
 ```python
 from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT
+    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromFunc
 
@@ -42,10 +42,15 @@ class UpdateFromFuncDemo(Scene):
         def follow(m):   # एनिमेशन के दौरान हर फ़्रेम में कॉल होता है: लेबल को डॉट के ऊपर पिन करें और डॉट का x निर्देशांक दिखाएँ
             m.move_to(dot.get_center() + UP * 1.2)
             m.set_value(round(float(dot.get_x()), 2))
+        cap = Text("no UpdateFromFunc yet: dot moves, readout stays", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #pass 1: deliberately not hooked up; the readout is dead
+        self.add(cap)
+        win.play(dot.animate.shift(RIGHT * 8.0), run_time=2.0)   #dot crosses the screen (label not hooked up yet)
+        cap.become(Text("with UpdateFromFunc: readout refreshes every frame", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=2.0)   #driven every frame for the whole animation
+        win.play(Wait(1.6))   #wait 2.5s
 
-        win.play(dot.animate.shift(RIGHT * 8.0), run_time=1.2)   # डॉट स्क्रीन को पार करता है (लेबल अभी जुड़ा नहीं है)
-        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=1.2)   # पूरे एनिमेशन के दौरान हर फ़्रेम में लेबल को चलाएँ
-        win.play(Wait(0.3))   # 0.3 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -83,7 +88,7 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 
 ```python
 from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT
+    BLUE, RED, RIGHT, UpdateFromAlphaFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
@@ -99,8 +104,8 @@ class UpdateAlphaDemo(Scene):
             m.set_color(interpolate_color(BLUE, RED, alpha))
             m.move_to(start + alpha * RIGHT * 3.0)
 
-        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.0)   # rate_func के बाद alpha 0→1 जाता है
-        win.play(Wait(0.3))   # 0.3 सेकंड रोकें
+        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.7)   # rate_func के बाद alpha 0→1 जाता है
+        win.play(Wait(1.6))   # 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -137,7 +142,7 @@ def MaintainPositionRelativeTo(mobject: Mobject, tracked_mobject: Mobject,
 
 ```python
 from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT
+    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import MaintainPositionRelativeTo
 
@@ -149,8 +154,8 @@ class MaintainDemo(Scene):
         sat = Circle(color=PURPLE, radius=0.35)   # सैटेलाइट
         sat.next_to(ref, UP, buff=0.25)   # पहले इसे संदर्भ के ऊपर स्नैप करें: यही सापेक्ष स्थिति है जिसे बनाए रखना है
         self.add(ref, sat)   # दृश्य में जोड़ें
-        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=1.2)   # सापेक्ष स्थिति बनी रहती है: वे साथ चलते हैं
-        win.play(Wait(0.3))   # 0.3 सेकंड रोकें
+        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=2.0)   # सापेक्ष स्थिति बनी रहती है: वे साथ चलते हैं
+        win.play(Wait(1.6))   # 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

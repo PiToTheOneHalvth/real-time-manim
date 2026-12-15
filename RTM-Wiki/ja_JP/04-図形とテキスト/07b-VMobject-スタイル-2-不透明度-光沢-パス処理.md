@@ -36,7 +36,7 @@ class OpacityDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-set_opacity", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 3 段階の不透明度: 0.25 / 0.6 / 1.0 (呼び出さない場合は 1.0) ——
         for i, op in enumerate([0.25, 0.6, 1.0]):
@@ -44,7 +44,7 @@ class OpacityDemo(Scene):
             sq.move_to([-4.0 + i * 1.8, 1.3, 0])
             sq.set_opacity(op)   # 「opacity」引数: 塗りとストロークが一緒に変化
             cap = Text("opacity=%.2f" % op, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # 1 つずつ描画 + キャプション
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # 1 つずつ描画 + キャプション
 
         # —— family: 同じ VGroup 上で、True はサブモブジェクトも変更、False はコンテナのみ変更 ——
         g1 = VGroup(Square(side_length=0.9, color=GREEN).set_fill(GREEN, 0.9),
@@ -52,15 +52,15 @@ class OpacityDemo(Scene):
         g1.arrange(RIGHT, buff=0.3).move_to([-2.6, -1.4, 0])
         g1.set_opacity(0.3, family=True)   # 「family=True」引数: コンテナとサブモブジェクトが一緒に低下
         cap1 = Text("family=True", font_size=18, color=GREY_B).next_to(g1, DOWN, buff=0.2)
-        win.play(FadeIn(g1), FadeIn(cap1), run_time=0.5)   # 両方のサブモブジェクトがフェード
+        win.play(FadeIn(g1), FadeIn(cap1), run_time=1.0)   # 両方のサブモブジェクトがフェード
 
         g2 = VGroup(Square(side_length=0.9, color=ORANGE).set_fill(ORANGE, 0.9),
                     Circle(radius=0.5, color=ORANGE).set_fill(ORANGE, 0.9))
         g2.arrange(RIGHT, buff=0.3).move_to([2.6, -1.4, 0])
         g2.set_opacity(0.3, family=False)   # 「family=False」引数: コンテナのみが変化
         cap2 = Text("family=False", font_size=18, color=GREY_B).next_to(g2, DOWN, buff=0.2)
-        win.play(FadeIn(g2), FadeIn(cap2), run_time=0.5)   # サブモブジェクトは自身の 0.9 を維持
-        win.play(Wait(0.5))   # 2 つのグループを比較するために待つ
+        win.play(FadeIn(g2), FadeIn(cap2), run_time=1.0)   # サブモブジェクトは自身の 0.9 を維持
+        win.play(Wait(1.6))   # 2 つのグループを比較するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -110,7 +110,7 @@ class SheenDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-set_sheen", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— factor の 3 段階 ——
         for i, f in enumerate([0.0, 0.6, 1.5]):
@@ -118,21 +118,21 @@ class SheenDemo(Scene):
             sq.move_to([-4.0 + i * 1.7, 1.3, 0])
             sq.set_sheen(f, direction=UP)   # 「factor / direction=UP」引数
             cap = Text("factor=%.1f" % f, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # 0 でオフ / 0.6 / 1.5
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # 0 でオフ / 0.6 / 1.5
 
         # —— 方向を RIGHT に切り替え、光沢が左から右へ ——
         sq2 = Square(side_length=1.2, color=TEAL).set_fill(TEAL, 1.0).move_to([1.4, -1.2, 0])
         sq2.set_sheen(1.0, direction=RIGHT)   # 「direction=RIGHT」引数
         cap2 = Text("direction=RIGHT", font_size=18, color=GREY_B).next_to(sq2, DOWN, buff=0.2)
-        win.play(Create(sq2), FadeIn(cap2), run_time=0.5)
+        win.play(Create(sq2), FadeIn(cap2), run_time=1.0)
 
         # —— set_sheen_direction: 方向のみを変更し、強さには最後の factor を再利用 ——
         sq3 = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 1.0).move_to([4.4, -1.2, 0])
         sq3.set_sheen(1.0, direction=UP)   # 最初に UP を使用
         sq3.set_sheen_direction(DOWN)   # その後方向のみを変更（family は既定で True）
         cap3 = Text("set_sheen_direction(DOWN)", font_size=18, color=GREY_B).next_to(sq3, DOWN, buff=0.2)
-        win.play(Create(sq3), FadeIn(cap3), run_time=0.5)
-        win.play(Wait(0.5))   # グラデーションの方向を確認するために待つ
+        win.play(Create(sq3), FadeIn(cap3), run_time=1.0)
+        win.play(Wait(1.6))   # グラデーションの方向を確認するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -176,7 +176,7 @@ class MakeSmoothDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-make_smooth", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         verts = [[-3.2, 1.0, 0], [-1.6, -0.6, 0], [-0.2, 1.2, 0], [1.4, -0.4, 0]]   # ポリラインの頂点
         raw = Polygon(*verts, color=GREY_B, stroke_width=5)   # 未加工（角がある）
@@ -186,9 +186,9 @@ class MakeSmoothDemo(Scene):
         smoothed.shift(DOWN * 1.4)
         cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
         cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
-        win.play(Create(raw), FadeIn(cap1), run_time=0.6)   # まずポリラインを見る
-        win.play(Create(smoothed), FadeIn(cap2), run_time=0.6)   # その後スムージング後の同じパス
-        win.play(Wait(0.5))   # 比較するために待つ
+        win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # まずポリラインを見る
+        win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # その後スムージング後の同じパス
+        win.play(Wait(1.6))   # 比較するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -230,7 +230,7 @@ class MakeJaggedDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-make_jagged", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         circle = Circle(radius=1.2, color=BLUE).set_fill(BLUE, 0.3)   # 円は最初から滑らか
         circle.move_to(LEFT * 2.2 + DOWN * 0.6)
@@ -239,9 +239,9 @@ class MakeJaggedDemo(Scene):
         jagged.move_to(RIGHT * 2.2 + DOWN * 0.6)
         cap1 = Text("Circle (smooth)", font_size=20, color=BLUE).next_to(circle, UP, buff=0.25)
         cap2 = Text("make_jagged()", font_size=20, color=ORANGE).next_to(jagged, UP, buff=0.25)
-        win.play(Create(circle), FadeIn(cap1), run_time=0.6)   # まず円を見る
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # その後同じ半径の「ポリライン円」
-        win.play(Wait(0.5))   # 比較するために待つ
+        win.play(Create(circle), FadeIn(cap1), run_time=1.2)   # まず円を見る
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # その後同じ半径の「ポリライン円」
+        win.play(Wait(1.6))   # 比較するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -287,7 +287,7 @@ class PartialDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-pointwise_become_partial", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 同じ円、[a, b] の区間を 1 つずつトリミング、4 回 ——
         spans = [(0.0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1.0)]   # 「a / b」引数
@@ -298,7 +298,7 @@ class PartialDemo(Scene):
             part.set_stroke(TEAL, 6)
             part.move_to([-4.0 + i * 2.2, 1.2, 0])
             cap = Text("[%.2f, %.2f]" % (a, b), font_size=18, color=GREY_B).next_to(part, DOWN, buff=0.25)
-            win.play(Create(part), FadeIn(cap), run_time=0.45)   # 4 つの四分弧
+            win.play(Create(part), FadeIn(cap), run_time=1.0)   # 4 つの四分弧
 
         # —— [0, 1] はパス全体（ソースオブジェクトと同じ長さ） ——
         src = Circle(radius=0.9, color=GOLD, stroke_width=6)
@@ -306,8 +306,8 @@ class PartialDemo(Scene):
         whole.pointwise_become_partial(src, 0, 1)   # a=0, b=1: パス全体
         whole.set_stroke(GOLD, 6).move_to([-1.0, -1.4, 0])
         cap = Text("[0, 1] = whole path", font_size=18, color=GREY_B).next_to(whole, DOWN, buff=0.25)
-        win.play(Create(whole), FadeIn(cap), run_time=0.5)
-        win.play(Wait(0.5))   # 結果を確認するために待つ
+        win.play(Create(whole), FadeIn(cap), run_time=1.0)
+        win.play(Wait(1.6))   # 結果を確認するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -353,24 +353,24 @@ class GetWidthDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-get_stroke_width", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         ln = Line([-4.4, 1.0, 0], [-0.4, 1.0, 0], color=BLUE, stroke_width=4)   # 初期ストローク幅は 4
         info = Text("get_stroke_width() = %.1f" % ln.get_stroke_width(), font_size=24, color=WHITE)
         info.next_to(ln, DOWN, buff=0.4)
-        win.play(Create(ln), FadeIn(info), run_time=0.5)   # 読み取り値は 4.0
+        win.play(Create(ln), FadeIn(info), run_time=1.0)   # 読み取り値は 4.0
 
         ln.set_stroke(width=14)   # ストローク幅を変更
         info.become(Text("after set_stroke(width=14) = %.1f" % ln.get_stroke_width(),
                          font_size=24, color=WHITE).next_to(ln, DOWN, buff=0.4))
-        win.play(Create(ln), run_time=0.4)   # 線が太くなる
-        win.play(FadeIn(info), run_time=0.3)   # 読み取り値が 14.0 になる
+        win.play(Create(ln), run_time=0.9)   # 線が太くなる
+        win.play(FadeIn(info), run_time=0.8)   # 読み取り値が 14.0 になる
 
         # —— background=True: 「背景ストローク幅」を読み取る（既定で 0、設定されたことがない場合は 0） ——
         info2 = Text("get_stroke_width(background=True) = %.1f" % ln.get_stroke_width(background=True),
                      font_size=24, color=ORANGE).next_to(info, DOWN, buff=0.25)
-        win.play(FadeIn(info2), run_time=0.4)   # 「background=True」引数
-        win.play(Wait(0.5))   # 読み取り値を確認するために待つ
+        win.play(FadeIn(info2), run_time=0.9)   # 「background=True」引数
+        win.play(Wait(1.6))   # 読み取り値を確認するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -414,7 +414,7 @@ class CapStyleDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-set_cap_style", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         from manim import CapStyleType   # 3 つの端点スタイルの列挙型
         styles = [("ROUND", CapStyleType.ROUND), ("BUTT", CapStyleType.BUTT),
@@ -424,8 +424,8 @@ class CapStyleDemo(Scene):
                       color=TEAL, stroke_width=40)   # 太い線でのみ端点が見える
             ln.set_cap_style(style)   # 「cap_style=CapStyleType.%s」引数 % name
             cap = Text("CapStyleType.%s" % name, font_size=20, color=GREY_B).next_to(ln, RIGHT, buff=0.4)
-            win.play(Create(ln), FadeIn(cap), run_time=0.5)   # 3 つの端点が順番に表示される
-        win.play(Wait(0.5))   # 比較するために待つ
+            win.play(Create(ln), FadeIn(cap), run_time=1.0)   # 3 つの端点が順番に表示される
+        win.play(Wait(1.6))   # 比較するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -469,7 +469,7 @@ class AnchorModeDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-change_anchor_mode", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         verts = [[-3.0, 0.8, 0], [-1.4, -0.8, 0], [0.2, 1.0, 0], [1.8, -0.6, 0]]
         smooth = Polygon(*verts, color=GREEN, stroke_width=5)
@@ -480,9 +480,9 @@ class AnchorModeDemo(Scene):
         jagged.shift(DOWN * 1.2 + LEFT * 1.4)
         cap1 = Text('mode="smooth"', font_size=20, color=GREEN).next_to(smooth, RIGHT, buff=0.4)
         cap2 = Text('mode="jagged"', font_size=20, color=ORANGE).next_to(jagged, RIGHT, buff=0.4)
-        win.play(Create(smooth), FadeIn(cap1), run_time=0.6)   # スムーズモード
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # コーナーモード
-        win.play(Wait(0.5))   # 比較するために待つ
+        win.play(Create(smooth), FadeIn(cap1), run_time=1.2)   # スムーズモード
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # コーナーモード
+        win.play(Wait(1.6))   # 比較するために待つ
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -528,33 +528,33 @@ class ApplyFunctionDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("07b-apply_function", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 点ごとの歪み: x を変える正弦波 ——
         wave = lambda p: p + 0.35 * np.sin(p[1] * PI) * RIGHT   # 「function」引数: 点ごとに x を変更
         a = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.6).move_to([-3.6, 1.2, 0])
         a.apply_function(wave)   # 「function」引数
         cap1 = Text("apply_function(wave)", font_size=18, color=GREY_B).next_to(a, DOWN, buff=0.25)
-        win.play(Create(a), FadeIn(cap1), run_time=0.5)   # 正方形が波状の端にねじれる
+        win.play(Create(a), FadeIn(cap1), run_time=1.0)   # 正方形が波状の端にねじれる
 
         # —— すべてを拡大: p * 1.5 ——
         b = Square(side_length=1.2, color=GREEN).set_fill(GREEN, 0.6).move_to([1.2, 1.2, 0])
         b.apply_function(lambda p: p * 1.5)   # 「function」引数: 均一なスケール
         cap2 = Text("function = p * 1.5", font_size=18, color=GREY_B).next_to(b, DOWN, buff=0.25)
-        win.play(Create(b), FadeIn(cap2), run_time=0.5)   # 正方形全体が大きくなる
+        win.play(Create(b), FadeIn(cap2), run_time=1.0)   # 正方形全体が大きくなる
 
         # —— スケール + 平行移動: p * 0.8 + UP * 0.4 ——
         c = Square(side_length=1.2, color=RED).set_fill(RED, 0.6).move_to([1.2, -1.4, 0])
         c.apply_function(lambda p: p * 0.8 + UP * 0.4)   # 「function」引数: スケールして全体を上に移動
-        cap3 = Text("function = p * 0.8 + UP * 0.4", font_size=18, color=GREY_B).next_to(c, DOWN, buff=0.25)
-        win.play(Create(c), FadeIn(cap3), run_time=0.5)   # 縮小して上に移動
+        cap3 = Text("function = p * 0.8 + UP*0.4", font_size=18, color=GREY_B).next_to(c, UP, buff=0.3)   #caption on top; the bottom belongs to the purple square
+        win.play(Create(c), FadeIn(cap3), run_time=1.0)   # 縮小して上に移動
 
         # —— 1 つの座標のみ変更: y を圧縮 ——
         d = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 0.6).move_to([4.2, -1.4, 0])
         d.apply_function(lambda p: p * [1.0, 0.5, 1.0])   # 「function」引数: y のみを圧縮
         cap4 = Text("function = p * [1, 0.5, 1]", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.25)
-        win.play(Create(d), FadeIn(cap4), run_time=0.5)   # 正方形が圧縮される
-        win.play(Wait(0.5))   # 比較するために待つ
+        win.play(Create(d), FadeIn(cap4), run_time=1.0)   # 正方形が圧縮される
+        win.play(Wait(1.6))   # 比較するために待つ
         win.close()   # RTM ウィンドウを閉じる
 ```
 

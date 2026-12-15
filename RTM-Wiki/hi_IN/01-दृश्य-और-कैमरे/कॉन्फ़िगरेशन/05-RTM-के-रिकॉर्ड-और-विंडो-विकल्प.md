@@ -93,22 +93,12 @@ class SceneFormDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 
 
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   # वही दृश्य, इंस्टेंस रूप में बदला गया
 
 
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   # वही दृश्य, बिना-आर्ग्युमेंट कॉलेबल रूप में बदला गया
 
 
-def run_callable():
-    SceneFormCallable().construct()   # बिना-आर्ग्युमेंट कॉलेबल रूप: ऐसा फ़ंक्शन जो कोई आर्ग्युमेंट न ले, दृश्य को पूरा चलाता है
 
 
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   # क्लास: सबसे सामान्य रूप
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   # इंस्टेंस: इसे स्वयं बनाएँ और पास करें
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   # बिना-आर्ग्युमेंट कॉलेबल: पूरा प्रवाह आप लिखते हैं
 ```
 
 यह कोड क्या करता है: तीनों सबक्लास केवल लेबल को `scene = class` / `scene = instance` / `scene = callable` में बदलते हैं, और दृश्य की सामग्री बिल्कुल वही रहती है; फिर तीन `fast_record_scene` कॉल इसे **क्लास, इंस्टेंस, बिना-आर्ग्युमेंट कॉलेबल** तीनों रूपों में रिकॉर्ड करते हैं, और बनी तीन क्लिप वीडियो के तीन पैनल से मेल खाती हैं।
@@ -185,13 +175,8 @@ class FpsDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 
 
-class FpsDemo60(FpsDemo):
-    FPS = 60   # वही दृश्य, 60 fps का अनुरोध करता है
 
 
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   # fps=30: 30 fps पर आउटपुट (फ़्रेम ग्रिड भी 30 हो जाता है)
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   # fps=60: वही दृश्य, 114 फ़्रेम
 ```
 
 यह कोड क्या करता है: दोनों क्लिप में केवल कॉल के `fps=30` / `fps=60` का अंतर है (दृश्य बस संख्या को लेबल पर लिखता है)। पूरा अंतर टाइमलाइन में है: 30 fps वाली 1.90 s क्लिप में केवल 57 फ़्रेम हैं, 60 fps वाली में 114; स्क्रीन पर गति की रफ़्तार एक जैसी है।
@@ -286,6 +271,16 @@ class RecordSceneDemo(Scene):
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # लाइव दृश्यमान-विंडो रिकॉर्डिंग: विंडो खोलें, वास्तविक समय से चलाएँ
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
+    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
+    except FileExistsError as exc:
+        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 यह कोड क्या करता है: दृश्य की सामग्री पहले जैसी ही है (लेबल `record_scene = live window` में बदला गया), लेकिन रिकॉर्डिंग `record_scene` से होती है — आप देखेंगे कि विंडो वास्तव में खुलती है और एनिमेशन अंत तक चलता है, कंसोल `[Record] Recording to ... at 60 fps` प्रिंट करता है, और अंत में `Captured N frames in X.Xs (... fps), encoding ...` रिपोर्ट करता है।
@@ -294,9 +289,7 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> नोट: लाइव रिकॉर्डिंग का **फ़्रेम काउंट ऑफ़लाइन रेंडरिंग से संरेखित होने की गारंटी नहीं है** — यह वॉल क्लॉक से चलता है (विंडो स्टार्टअप/फ़िनिश-अप समय सहित), और कैप्चर गति भी मशीन के प्रदर्शन से सीमित है (इस मशीन पर, लगभग 6.5 फ़्रेम/सेकंड कैप्चर मापा गया; क्लिप को वास्तविक अवधि से 60fps में पुनर्व्यवस्थित किया जाता है, इसलिए चित्र थोड़ा असमान है लेकिन लय सही है: 130 फ़्रेम / 2.17s, ऑफ़लाइन 114 फ़्रेम / 1.90s की तुलना में)।
->
-> फ़्रेम-स्तरीय पुनरुत्पाद्य आउटपुट के लिए `fast_record_scene` उपयोग करें।
+> नोट: `record_scene` **हर फ़्रेम पर कैप्चर** करता है — रेंडर थ्रेड हर खींचे गए फ़्रेम पर framebuffer एक बार पढ़ता है और सीधे एन्कोडर को भेजता है, इसलिए फ़्रेम संख्या ऑफ़लाइन रेंडरिंग से मेल खाती है (इस मशीन पर मापा गया: 114 फ़्रेम / 1.90 सेकंड)। इसे एक दिखाई देने वाली विंडो चाहिए और यह वास्तविक समय में चलता है; फ़्रेम-सटीक, हेडलेस आउटपुट के लिए `fast_record_scene` उपयोग करें।
 
 ### एनकोडर पैरामीटर (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
 
@@ -442,17 +435,11 @@ class MLWindowDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 
 
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   # 1:1 पर बदलें: चित्र की चौड़ाई पिक्सेल अनुपात से 8 हो जाती है (frame_width = 8 * w / h)
-    W, H = 1080, 1080   # वर्गाकार आउटपुट: to_edge(UP) / केंद्र अभी भी ManimCE से मेल खाते हैं
 
 
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   # hidden=True: विंडो कभी नहीं खुलती (स्क्रीन पर न समाने वाले आकार के लिए हमेशा यही)
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # 1:1 आउटपुट: केंद्रित तत्वों की स्थिति frame_width तय करता है
 ```
 
-यह कोड क्या करता है: `MLWindowDemo` `MLWindow(1920, 1080)` माँगता है, `MLWindowBig` `MLWindow(1080, 1080)`; दोनों `hidden=True` हैं (ऑफ़लाइन पूरी गति, कोई पॉपअप नहीं), और लेबल माँगा गया आकार स्क्रीन पर लिखता है।
+यह कोड क्या करता है: `MLWindowDemo` `MLWindow(960, 540)` माँगता है, `MLWindowBig` `MLWindow(1080, 1080)`; दोनों `hidden=True` हैं (ऑफ़लाइन पूरी गति, कोई पॉपअप नहीं), और लेबल माँगा गया आकार स्क्रीन पर लिखता है।
 
 960×540 (16:9):
 
@@ -535,7 +522,7 @@ def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
 
 पृष्ठभूमि रंग ही एकमात्र वायर्ड-अप config कुंजी है, देखें [01-गुणवत्ता और आउटपुट](01-गुणवत्ता-और-आउटपुट.md)।
 
-क्लिप स्थिति: `scene_forms` 342 फ़्रेम / 5.70s, `out_path` 114 फ़्रेम / 1.90s, `fps-30` 57 फ़्रेम / 1.90s (30 fps), `fps-60` 114 फ़्रेम / 1.90s, `mlwindow-540` और `mlwindow-1080` प्रत्येक 114 फ़्रेम / 1.90s; `record_scene` 130 फ़्रेम / 2.17s। दोनों fps क्लिप के चित्र फ़्रेम-दर-फ़्रेम संरेखित हैं, केवल फ़्रेम संख्या अलग है — यही प्रमाण है कि फ़्रेम दर वास्तव में लागू होती है।
+क्लिप स्थिति: `scene_forms` 342 फ़्रेम / 5.70s, `out_path` 114 फ़्रेम / 1.90s, `fps-30` 57 फ़्रेम / 1.90s (30 fps), `fps-60` 114 फ़्रेम / 1.90s, `mlwindow-540` और `mlwindow-1080` प्रत्येक 114 फ़्रेम / 1.90s; `record_scene` 114 फ़्रेम / 1.90s। दोनों fps क्लिप के चित्र फ़्रेम-दर-फ़्रेम संरेखित हैं, केवल फ़्रेम संख्या अलग है — यही प्रमाण है कि फ़्रेम दर वास्तव में लागू होती है।
 
 ---
 

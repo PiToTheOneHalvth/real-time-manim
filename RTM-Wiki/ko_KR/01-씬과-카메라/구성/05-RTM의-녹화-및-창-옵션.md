@@ -93,22 +93,12 @@ class SceneFormDemo(Scene):
         win.close()   # RTM 창 닫기
 
 
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   # 같은 씬을 인스턴스 형태로 변경
 
 
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   # 같은 씬을 인수 없는 호출 가능 객체 형태로 변경
 
 
-def run_callable():
-    SceneFormCallable().construct()   # 인수 없는 호출 가능 객체 형태: 인수를 받지 않는 함수가 씬을 끝까지 실행
 
 
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   # 클래스: 가장 일반적인 형태
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   # 인스턴스: 직접 만들어서 전달
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   # 인수 없는 호출 가능 객체: 전체 흐름을 직접 작성
 ```
 
 이 코드가 하는 일: 세 하위 클래스는 레이블만 `scene = class` / `scene = instance` / `scene = callable`로 바꾸고 씬 내용은 완전히 같아요. 그다음 `fast_record_scene` 호출 세 번으로 **클래스, 인스턴스, 인수 없는 호출 가능 객체** 세 형태로 녹화하고, 만들어진 세 클립이 영상의 세 패널에 대응해요.
@@ -185,13 +175,8 @@ class FpsDemo(Scene):
         win.close()   # RTM 창 닫기
 
 
-class FpsDemo60(FpsDemo):
-    FPS = 60   # 같은 씬, 60 fps 요청
 
 
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   # fps=30: 30 fps로 출력 (프레임 그리드도 30으로 바뀜)
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   # fps=60: 같은 씬, 114프레임
 ```
 
 이 코드가 하는 일: 두 클립은 호출의 `fps=30` / `fps=60`만 다르고(씬은 숫자를 레이블에 표시할 뿐이에요), 차이는 전부 타임라인에 있어요: 30 fps 구간은 1.90 s에 57프레임, 60 fps 구간은 114프레임이며 화면에서 움직임의 속도는 같아요.
@@ -286,6 +271,16 @@ class RecordSceneDemo(Scene):
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # 보이는 창에서 실시간 녹화: 창을 띄우고 실제 시간으로 실행
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
+    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
+    except FileExistsError as exc:
+        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 이 코드가 하는 일: 씬 내용은 이전과 같고(레이블만 `record_scene = live window`로 바뀜), 녹화는 `record_scene`으로 진행해요 — 창이 실제로 뜨고 애니메이션이 끝까지 재생되는 걸 볼 수 있으며, 콘솔에는 `[Record] Recording to ... at 60 fps`가 출력되고, 마지막에 `Captured N frames in X.Xs (... fps), encoding ...`을 보고해요.
@@ -294,9 +289,7 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> 참고: 실시간 녹화의 **프레임 수는 오프라인 렌더링과 정렬된다고 보장할 수 없어요** — 벽시계 시간(창 시작/마무리 시간 포함)을 따르고, 캡처 속도도 기기 성능에 제한돼요(이 기기에서 약 6.5프레임/초로 캡처 측정됨. 클립은 실제 길이에 맞춰 60fps로 재배열되므로 화면이 조금 끊겨 보일 수 있지만 리듬은 맞아요: 130프레임 / 2.17초, 오프라인의 114프레임 / 1.90초와 비교).
->
-> 프레임 단위로 재현 가능한 출력을 원하면 `fast_record_scene`을 쓰세요.
+> 참고: `record_scene`는 **프레임 단위로 캡처**합니다 — 렌더 스레드가 그린 프레임마다 framebuffer를 한 번 읽어 인코더로 바로 보내므로, 프레임 수가 오프라인 렌더링과 일치합니다(이 기기 측정: 114프레임 / 1.90초, 위의 오프라인 클립과 같은 길이). 화면에 보이는 창이 필요하며 실시간으로 재생됩니다. 프레임 정확한 헤드리스 출력에는 `fast_record_scene`을 사용하세요.
 
 ### 인코더 매개변수 (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
 
@@ -442,17 +435,11 @@ class MLWindowDemo(Scene):
         win.close()   # RTM 창 닫기
 
 
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   # 1:1로 교체: 픽셀 종횡비에 따라 화면 너비가 8이 됨(frame_width = 8 * w / h)
-    W, H = 1080, 1080   # 정사각형 출력: to_edge(UP) / 중앙 정렬도 여전히 ManimCE와 일치
 
 
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   # hidden=True: 창이 전혀 뜨지 않음(화면에 들어가지 않는 크기는 항상 이것)
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # 1:1 출력: 중앙 요소 위치는 frame_width가 결정
 ```
 
-이 코드가 하는 일: `MLWindowDemo`는 `MLWindow(1920, 1080)`을, `MLWindowBig`은 `MLWindow(1080, 1080)`을 요청해요; 두 구간 모두 `hidden=True`(오프라인 최대 속도, 팝업 없음)이고 레이블이 요청한 크기를 화면에 적어요.
+이 코드가 하는 일: `MLWindowDemo`는 `MLWindow(960, 540)`을, `MLWindowBig`은 `MLWindow(1080, 1080)`을 요청해요; 두 구간 모두 `hidden=True`(오프라인 최대 속도, 팝업 없음)이고 레이블이 요청한 크기를 화면에 적어요.
 
 960×540(16:9):
 
@@ -536,7 +523,7 @@ def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
 
 배경색은 유일하게 연결된 config 키예요. [01-품질-및-출력](01-품질-및-출력.md)을 참고하세요.
 
-클립 상태: `scene_forms` 342프레임 / 5.70초, `out_path` 114프레임 / 1.90초, `fps-30` 57프레임 / 1.90초(30 fps), `fps-60` 114프레임 / 1.90초, `mlwindow-540`과 `mlwindow-1080`은 각각 114프레임 / 1.90초; `record_scene` 130프레임 / 2.17초. 두 fps 클립의 화면은 프레임 단위로 정렬되어 있고 프레임 수만 다릅니다 — 프레임 레이트가 실제로 반영된다는 증거예요.
+클립 상태: `scene_forms` 342프레임 / 5.70초, `out_path` 114프레임 / 1.90초, `fps-30` 57프레임 / 1.90초(30 fps), `fps-60` 114프레임 / 1.90초, `mlwindow-540`과 `mlwindow-1080`은 각각 114프레임 / 1.90초; `record_scene` 114프레임 / 1.90초. 두 fps 클립의 화면은 프레임 단위로 정렬되어 있고 프레임 수만 다릅니다 — 프레임 레이트가 실제로 반영된다는 증거예요.
 
 ---
 

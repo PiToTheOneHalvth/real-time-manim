@@ -30,23 +30,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   #带网格的坐标系
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   #在 -2、2 处有垂直渐近线；y 先钳到 ±60：极点附近浮点会算出 1e14 巨值，画不出来
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   #在 -2、2 处有垂直渐近线；y 钳到 ±8（再大就顶到画幅边，看不出是“竖线”了）
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #参数说明标签
-        win.play(Create(ax), run_time=0.7)   #画出坐标网格
-        win.play(FadeIn(lab), run_time=0.3)   #说明标签淡入
+        win.play(Create(ax), run_time=1.3)   #画出坐标网格
+        win.play(FadeIn(lab), run_time=0.8)   #说明标签淡入
 
         bad = ax.plot(f, color=RED)   #不标间断点：-2、2 处会被一条竖线“连起来”
-        win.play(Create(bad), run_time=1.0)   #先看错误画法
-        win.play(FadeOut(bad), run_time=0.4)   #撤掉错误画法
+        win.play(Create(bad), run_time=1.7)   #先看错误画法
+        win.play(FadeOut(bad), run_time=0.9)   #撤掉错误画法
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   #参数 “discontinuities”/“dt”：声明间断点与容差
                        color=GREEN, use_smoothing=False)   #参数 “use_smoothing”：陡峭段关平滑更真实
-        win.play(Create(good), run_time=1.2)   #再看正确画法
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Create(good), run_time=2.0)   #再看正确画法
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -56,16 +56,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   #余弦曲线
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   #正弦曲线
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #方法说明标签
-        win.play(Create(g1), run_time=0.9)   #画出余弦曲线
-        win.play(Create(g2), run_time=0.9)   #画出正弦曲线（相差半格相位）
-        win.play(FadeIn(lab), run_time=0.4)   #说明标签淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Create(g1), run_time=1.6)   #画出余弦曲线
+        win.play(Create(g2), run_time=1.6)   #画出正弦曲线（相差半格相位）
+        win.play(FadeIn(lab), run_time=0.9)   #说明标签淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -75,7 +75,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   #正方形取景，李萨如不变形
@@ -84,10 +84,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   #参数 “t_range” 经 **kwargs 传入
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #参数说明标签
-        win.play(Create(ax), run_time=0.6)   #画出坐标系
-        win.play(Create(curve), run_time=1.4)   #画出李萨如曲线
-        win.play(FadeIn(lab), run_time=0.4)   #说明标签淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Create(ax), run_time=1.2)   #画出坐标系
+        win.play(Create(curve), run_time=2.3)   #画出李萨如曲线
+        win.play(FadeIn(lab), run_time=0.9)   #说明标签淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

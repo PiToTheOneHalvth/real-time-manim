@@ -48,21 +48,22 @@ class FadeInDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel herausschreiben
+        win.play(Write(title), run_time=1.0)   #write the title
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
+                  font_size=24, color=GREY_B)
+        l2 = Text("        lag_ratio=0.0, name='FadeIn')",
+                  font_size=24, color=GREY_B)
+        l3 = Text("FadeIn(c, target_position=ORIGIN)", font_size=24, color=GREY_B)
+        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #two-line "FadeIn" signature label
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # zweizeiliges "FadeIn"-Signaturlabel
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # Demo-Objekt "sq"
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # Demo-Objekt "ci"
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # Label blendet von unten ein
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # Label blendet von unten ein
         win.play(
             FadeIn(sq,                               # eines der "*mobjects"
                    shift=DOWN,                       # Parameter "shift": tritt von unten ein
                    scale=0.5,                        # Parameter "scale": wächst von halber Größe auf volle Größe zurück
-                   run_time=1.1,                     # Parameter "run_time"
+                   run_time=1.8,                     # Parameter "run_time"
                    lag_ratio=0.0,                    # Parameter "lag_ratio"
                    name="FadeIn(Square)",            # Parameter "name"
                    suspend_mobject_updating=True,    # Parameter "suspend_mobject_updating"
@@ -70,10 +71,10 @@ class FadeInDemo(Scene):
                    use_override=True),               # Parameter "use_override"
             FadeIn(ci,                               # das zweite der "*mobjects" (eine weitere Instanz)
                    target_position=ORIGIN,           # Parameter "target_position": gleitet aus der Mitte herein
-                   run_time=1.1),                    # Parameter "run_time"
-            run_time=1.1, rate_func=smooth,          # "rate_func" auf play-Ebene
+                   run_time=1.8),                    # Parameter "run_time"
+            run_time=1.8, rate_func=smooth,          # "rate_func" auf play-Ebene
         )
-        win.play(Wait(0.6))   # 0.6s pausieren
+        win.play(Wait(1.6))   # 1.6s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -130,9 +131,9 @@ class FadeOutDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel herausschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel herausschreiben
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
                   font_size=30, color=GREY_B)
         l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
                   font_size=30, color=GREY_B)
@@ -140,23 +141,23 @@ class FadeOutDemo(Scene):
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # das auszublendende Objekt "sq"
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # das auszublendende Objekt "ci"
         self.add(lab1, sq, ci)   # die Demo-Objekte zuerst statisch in die Szene setzen (der Star dieses Beispiels ist "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.0)   FadeOut(ci, scale=0.3, ...)",
+        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # das Austauschlabel (an derselben Stelle wie lab1)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.4)   # das alte Label blendet aus und das neue wird an Ort und Stelle getauscht
+        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # das alte Label blendet aus und das neue wird an Ort und Stelle getauscht
         win.play(
             FadeOut(sq,                              # eines der "*mobjects"
                     shift=UP,                        # Parameter "shift": gleitet nach oben hinaus
-                    run_time=1.0,                    # Parameter "run_time"
+                    run_time=1.7,                    # Parameter "run_time"
                     lag_ratio=0.0),                  # Parameter "lag_ratio"
             FadeOut(ci,                              # das zweite der "*mobjects"
                     scale=0.3,                       # Parameter "scale": schrumpft während des Ausblendens auf das 0.3-Fache
                     target_position=ORIGIN,          # Parameter "target_position": blendet zur Mitte hin aus
-                    run_time=1.0,                    # Parameter "run_time"
+                    run_time=1.7,                    # Parameter "run_time"
                     name="FadeOut(Circle)"),         # Parameter "name"
-            run_time=1.0, rate_func=linear,          # "rate_func" auf play-Ebene
+            run_time=1.7, rate_func=linear,          # "rate_func" auf play-Ebene
         )
-        win.play(FadeOut(l3), run_time=0.4)   # auch das Label blendet aus
-        win.play(Wait(0.6))   # 0.6s pausieren
+        win.play(FadeOut(l3), run_time=0.9)   # auch das Label blendet aus
+        win.play(Wait(1.6))   # 1.6s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -189,7 +190,7 @@ class SwapGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel herausschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel herausschreiben
 
         l4 = Text("AnimationGroup(FadeOut(x, shift=UP), FadeIn(y1, y2, shift=UP))",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # Kombinations-Signaturlabel
@@ -198,17 +199,17 @@ class SwapGroupDemo(Scene):
         ya = Circle(radius=0.5, color=YELLOW).move_to(x)   # Eintausch-Objekt eins: gestapelt an "x"' ursprünglicher Position
         yb = (Triangle(color=GREEN).scale(0.9)
               .next_to(l4, DOWN, buff=0.7).shift(RIGHT * 2.0))   # Eintausch-Objekt zwei
-        win.play(FadeIn(l4, shift=DOWN), run_time=0.4)   # Label blendet von unten ein
-        win.play(Create(x), run_time=0.7)   # zuerst das auszutauschende Quadrat zeichnen
+        win.play(FadeIn(l4, shift=DOWN), run_time=0.9)   # Label blendet von unten ein
+        win.play(Create(x), run_time=1.3)   # zuerst das auszutauschende Quadrat zeichnen
         win.play(
             AnimationGroup(
                 FadeOut(x, shift=UP),                # austauschen: gleitet nach oben hinaus
                 FadeIn(ya, yb, shift=UP),            # eintauschen: die neuen Objekte blenden von unten ein
                 lag_ratio=0.0,                       # Parameter "lag_ratio": steigen und fallen gemeinsam
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.8))   # 0.8s pausieren
+        win.play(Wait(1.6))   # 1.6s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

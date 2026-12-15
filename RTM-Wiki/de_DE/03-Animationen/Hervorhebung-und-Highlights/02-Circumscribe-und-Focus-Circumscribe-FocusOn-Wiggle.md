@@ -136,16 +136,16 @@ class Page_02_Circumscribe_and_Focus(Scene):
 
         title = Text("Circumscribe / FocusOn / Wiggle",
                      font_size=36, color=GREEN).to_edge(UP)   #Der Titel verwendet nur ASCII: der Font-Fallback bleibt in beiden Engines zuverlässig
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         lbl = Text("Circumscribe", font_size=46, color=GREEN).shift(DOWN * 1.6)
 
         # —— Schritt 1: Circumscribe(shape=Rectangle, fade_out=True) ——
         s1a = Text("Circumscribe(lbl, shape=Rectangle, fade_in=False,", font_size=28, color=GREY_B)
         s1b = Text("    fade_out=True, time_width=0.3, buff=SMALL_BUFF,", font_size=28, color=GREY_B)
-        s1c = Text("    color=PURE_YELLOW, run_time=1.6, stroke_width=6)", font_size=28, color=GREY_B)
+        s1c = Text("    color=PURE_YELLOW, run_time=2.5, stroke_width=6)", font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         cs1 = Circumscribe(
             lbl,                                     # Parameter mobject ✓
             shape=Rectangle,                         # Parameter shape=Rectangle (eine Klasse, keine Instanz) ✓
@@ -154,7 +154,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
             time_width=0.3,                          # Parameter time_width=0.3 (hier fade_out=True: der Fade-Zweig ignoriert diesen Parameter)
             buff=SMALL_BUFF,                         # Parameter buff=SMALL_BUFF ✓
             color=PURE_YELLOW,                       # Parameter color=PURE_YELLOW ✓
-            run_time=1.6,                            # Parameter run_time=1.6 ✓ (im Fade-Modus wird sie gleichmäßig auf beide Hälften aufgeteilt)
+            run_time=2.5,                            # Parameter run_time=1.6 ✓ (im Fade-Modus wird sie gleichmäßig auf beide Hälften aufgeteilt)
             stroke_width=6,                          # Parameter stroke_width=6 ✓ (Standard 4)
         )
         # fügt das Label lbl von Hand zur Szene hinzu (.mobject von Circumscribe ist None und trägt keinen Text);
@@ -162,13 +162,13 @@ class Page_02_Circumscribe_and_Focus(Scene):
         # automatisch in die Szene gebracht, sodass das self.add hier zu einem idempotenten Fallback wird; clean_up_from_scene entfernt _frame am Ende weiterhin.
         self.add(lbl, cs1._frame)
         win.play(cs1)
-        win.play(FadeOut(sig1), run_time=0.4)
+        win.play(FadeOut(sig1), run_time=0.9)
 
         # —— Schritt 2: Circumscribe(shape=Circle, fade_in=True) ——
         s2a = Text("Circumscribe(lbl, shape=Circle, fade_in=True,", font_size=30, color=GREY_B)
-        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=1.6)", font_size=30, color=GREY_B)
+        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=2.5)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
         cs2 = Circumscribe(
             lbl,                                     # Parameter mobject ✓
             shape=Circle,                            # Parameter shape=Circle ✓ (Standard Rectangle)
@@ -176,37 +176,37 @@ class Page_02_Circumscribe_and_Focus(Scene):
             buff=0.18,                               # Parameter buff=0.18 ✓ (Standard SMALL_BUFF)
             color=TEAL,                              # Parameter color=TEAL ✓ (Standard PURE_YELLOW)
             stroke_width=6,                          # Parameter stroke_width=6 ✓
-            run_time=1.6,                            # Parameter run_time=1.6 ✓
+            run_time=2.5,                            # Parameter run_time=1.6 ✓
         )
         self.add(cs2._frame)
         win.play(cs2)
-        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.4)
+        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.9)
 
         # —— Schritt 3: FocusOn(focus_point, opacity, color, run_time) ——
         s3a = Text("FocusOn(dot, opacity=0.4,", font_size=32, color=GREY_B)
-        s3b = Text("         color=PURPLE, run_time=1.4)", font_size=32, color=GREY_B)
+        s3b = Text("         color=PURPLE, run_time=2.3)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         dot = Dot(radius=0.1, color=PURPLE).next_to(sig3, DOWN, buff=1.2)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=0.9)
         self.add(dot)
         win.play(
             FocusOn(
                 dot,                                   # Parameter focus_point (übergibt man ein mobject → dessen Zentrum) ✓
                 opacity=0.4,                           # Parameter opacity=0.4 ✓ (Standard 0.2)
                 color=PURPLE,                          # Parameter color=PURPLE ✓ (Standard GREY)
-                run_time=1.4,                          # Parameter run_time=1.4 ✓ (Standard 2)
+                run_time=2.3,                          # Parameter run_time=1.4 ✓ (Standard 2)
             ),
         )
-        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.4)
+        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.9)
 
         # —— Schritt 4: Wiggle(mobject, scale_value, rotation_angle, n_wiggles,
         #                   scale_about_point, rotate_about_point, run_time) ——
         s4a = Text("Wiggle(wig, scale_value=1.35, rotation_angle=0.03*TAU,", font_size=28, color=GREY_B)
         s4b = Text("        n_wiggles=4, scale_about_point=None,", font_size=28, color=GREY_B)
-        s4c = Text("        rotate_about_point=None, run_time=1.6)", font_size=28, color=GREY_B)
+        s4c = Text("        rotate_about_point=None, run_time=2.5)", font_size=28, color=GREY_B)
         sig4 = VGroup(s4a, s4b, s4c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         wig = Text("Wiggle", font_size=52, color=GREEN).next_to(sig4, DOWN, buff=0.9)
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
         self.add(wig)
         win.play(
             Wiggle(
@@ -216,14 +216,19 @@ class Page_02_Circumscribe_and_Focus(Scene):
                 n_wiggles=4,                           # Parameter n_wiggles=4 ✓ (Standard 6)
                 scale_about_point=None,                # Parameter scale_about_point=None ✓ (verwendet das Zentrum des Objekts)
                 rotate_about_point=None,               # Parameter rotate_about_point=None ✓ (verwendet das Zentrum des Objekts)
-                run_time=1.6,                          # Parameter run_time=1.6 ✓ (Standard 2)
+                run_time=2.5,                          # Parameter run_time=1.6 ✓ (Standard 2)
             ),
         )
-        win.play(FadeOut(sig4), FadeOut(wig), run_time=0.45)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig4), FadeOut(wig), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_02_Circumscribe_and_Focus,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Circumscribe-and-Focus.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Was dieser Code tut: Er schreibt den Titel, platziert einen grünen Text „Circumscribe“ und demonstriert dann vier Segmente.

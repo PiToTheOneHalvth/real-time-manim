@@ -56,16 +56,16 @@ class MatrixDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-Matrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         stage = VGroup()   # Matrix + Beschriftung des vorherigen Schritts: vor dem nächsten Schritt ausblenden, damit sich nichts überlappt
         def show(mob, cap, t=0.55):
             nonlocal stage
             grp = VGroup(mob, Text(cap, font_size=18, color=GREY_B).next_to(mob, DOWN, buff=0.35))
             if len(stage):
-                win.play(FadeOut(stage), run_time=0.2)
+                win.play(FadeOut(stage), run_time=0.7)
             win.play(Write(mob), run_time=t)
-            win.play(FadeIn(grp[1]), run_time=0.25)
+            win.play(FadeIn(grp[1]), run_time=0.7)
             stage = grp
 
         # —— Standardparameter: eine 2x2-Ganzzahlmatrix ——
@@ -111,21 +111,21 @@ class MatrixDemo(Scene):
              'bracket_config={"color": ORANGE}')
 
         # —— Methoden: set_column_colors / set_row_colors / add_background_to_entries / get_* ——
-        win.play(FadeOut(stage), run_time=0.25)   # zuerst den Vergleich des vorherigen Schritts entfernen
+        win.play(FadeOut(stage), run_time=0.7)   # zuerst den Vergleich des vorherigen Schritts entfernen
         m = Matrix([[1, 2], [3, 4]], element_to_mobject_config={"font_size": 40})
         m2 = m.copy()
-        win.play(Write(m), run_time=0.5)
+        win.play(Write(m), run_time=1.0)
         m.set_column_colors(RED, BLUE)   # die Methode "set_column_colors(*colors)"
-        win.play(Write(m), run_time=0.3)
-        win.play(FadeOut(m), run_time=0.25)
+        win.play(Write(m), run_time=0.8)
+        win.play(FadeOut(m), run_time=0.7)
         m2.set_row_colors(GREEN, PURPLE)   # die Methode "set_row_colors(*colors)"
         m2.add_background_to_entries()   # die Methode "add_background_to_entries()"
-        win.play(Write(m2), run_time=0.5)   # Zeilenfarben + ein Hintergrundblock pro Zelle
+        win.play(Write(m2), run_time=1.0)   # Zeilenfarben + ein Hintergrundblock pro Zelle
         info = Text("entries=%d rows=%d cols=%d brackets=%d" % (
             len(m2.get_entries()), len(m2.get_rows()), len(m2.get_columns()),
             len(m2.get_brackets())), font_size=20, color=GREY_B).next_to(m2, DOWN, buff=0.4)
-        win.play(FadeIn(info), run_time=0.3)   # die Methoden "get_entries / get_rows / get_columns / get_brackets"
-        win.play(Wait(0.4))   # kurz halten, um das Ergebnis zu sehen
+        win.play(FadeIn(info), run_time=0.8)   # die Methoden "get_entries / get_rows / get_columns / get_brackets"
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -176,34 +176,34 @@ class DecimalMatrixDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-DecimalMatrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Standard: element_to_mobject=DecimalNumber, num_decimal_places=1 in der Konfiguration ——
         d1 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]], element_to_mobject_config={"num_decimal_places": 1, "font_size": 40}).move_to(LEFT * 2.6 + UP * 0.6)
         cap1 = Text("DecimalMatrix([[...]])", font_size=18, color=GREY_B).next_to(d1, DOWN, buff=0.35)
-        win.play(Write(d1), FadeIn(cap1), run_time=0.6)   # standardmäßig 1 Nachkommastelle
+        win.play(Write(d1), FadeIn(cap1), run_time=1.2)   # standardmäßig 1 Nachkommastelle
 
         # —— element_to_mobject_config: auf 3 Nachkommastellen ändern ——
         d2 = DecimalMatrix([[1.2345, 3.4567], [5.6789, 7.891]],
                            element_to_mobject_config={"num_decimal_places": 3, "font_size": 40}).move_to(RIGHT * 2.6 + UP * 0.6)
         cap2 = Text("num_decimal_places=3", font_size=18, color=GREY_B).next_to(d2, DOWN, buff=0.35)
-        win.play(Write(d2), FadeIn(cap2), run_time=0.6)   # 3 Stellen beibehalten
+        win.play(Write(d2), FadeIn(cap2), run_time=1.2)   # 3 Stellen beibehalten
 
         # —— element_to_mobject_config: 0 Nachkommastellen = gerundete Anzeige ——
         d3 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]],
                            element_to_mobject_config={"num_decimal_places": 0, "font_size": 40}).move_to(DOWN * 1.8)
         cap3 = Text("num_decimal_places=0", font_size=18, color=GREY_B).next_to(d3, DOWN, buff=0.35)
-        win.play(Write(d3), FadeIn(cap3), run_time=0.6)   # 0 Stellen = gerundete Anzeige
+        win.play(Write(d3), FadeIn(cap3), run_time=1.2)   # 0 Stellen = gerundete Anzeige
 
         # —— element_to_mobject: die ganze Klasse austauschen (Wechsel zu Integer-Rendering, Elemente werden Ganzzahlen) ——
         # kein Text/MathTex einsetzen: Diese wollen Strings, während die Elemente von DecimalMatrix Gleitkommazahlen sind,
         # daher löst Text(1.2) sofort AttributeError aus (gemessen).
         d4 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]], element_to_mobject=Integer,
                            element_to_mobject_config={"font_size": 40}).move_to(DOWN * 1.8)
-        win.play(FadeOut(d3), FadeOut(cap3), run_time=0.25)
+        win.play(FadeOut(d3), FadeOut(cap3), run_time=0.7)
         cap4 = Text("element_to_mobject=Integer", font_size=18, color=GREY_B).next_to(d4, DOWN, buff=0.35)
-        win.play(Write(d4), FadeIn(cap4), run_time=0.6)   # Wechsel zu Integer-Rendering (entfernt die Nachkommastellen)
-        win.play(Wait(0.4))   # kurz halten, um das Ergebnis zu sehen
+        win.play(Write(d4), FadeIn(cap4), run_time=1.2)   # Wechsel zu Integer-Rendering (entfernt die Nachkommastellen)
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -251,12 +251,12 @@ class IntegerMatrixDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-IntegerMatrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Standard: element_to_mobject=Integer ——
         i1 = IntegerMatrix([[1, 2], [3, 4]], element_to_mobject_config={"font_size": 40}).move_to(LEFT * 2.6 + UP * 0.6)
         cap1 = Text("IntegerMatrix([[...]])", font_size=18, color=GREY_B).next_to(i1, DOWN, buff=0.35)
-        win.play(Write(i1), FadeIn(cap1), run_time=0.6)
+        win.play(Write(i1), FadeIn(cap1), run_time=1.2)
 
         # —— element_to_mobject: Wechsel zu DecimalNumber-Rendering (Elemente werden als Dezimalzahlen gesetzt) ——
         # kein Text/MathTex einsetzen: Diese wollen Strings, während die Matrixelemente Zahlen sind, daher löst Text(1)
@@ -265,14 +265,14 @@ class IntegerMatrixDemo(Scene):
                            element_to_mobject_config={"num_decimal_places": 1, "font_size": 40}
                            ).move_to(RIGHT * 2.6 + UP * 0.6)
         cap2 = Text("element_to_mobject=DecimalNumber", font_size=18, color=GREY_B).next_to(i2, DOWN, buff=0.35)
-        win.play(Write(i2), FadeIn(cap2), run_time=0.6)
+        win.play(Write(i2), FadeIn(cap2), run_time=1.2)
 
         # —— die übrigen Parameter sind dieselben wie bei Matrix: v_buff / h_buff funktionieren ebenfalls ——
         i3 = IntegerMatrix([[1, 2, 3], [4, 5, 6]], v_buff=1.4, h_buff=2.2,
                            element_to_mobject_config={"font_size": 40}).move_to(DOWN * 1.9)
         cap3 = Text("v_buff=1.4  h_buff=2.2", font_size=18, color=GREY_B).next_to(i3, DOWN, buff=0.35)
-        win.play(Write(i3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.4))   # kurz halten, um das Ergebnis zu sehen
+        win.play(Write(i3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -320,7 +320,7 @@ class MobjectMatrixDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-MobjectMatrix", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— das Standard-element_to_mobject ist die Identitätsfunktion: fertige Objekte direkt platzieren ——
         circles = MobjectMatrix([[Circle(radius=0.3, color=TEAL), Square(side_length=0.6, color=GREEN)],
@@ -328,7 +328,7 @@ class MobjectMatrixDemo(Scene):
                                 v_buff=1.0, h_buff=1.6).move_to(UP * 0.8)
         cap1 = Text("MobjectMatrix([[Circle, Square], [Triangle, Dot]])",
                     font_size=18, color=GREY_B).next_to(circles, DOWN, buff=0.35)
-        win.play(Create(circles), FadeIn(cap1), run_time=0.9)
+        win.play(Create(circles), FadeIn(cap1), run_time=1.6)
 
         # —— element_to_mobject: eine Umwandlungsfunktion angeben (hier wird alles um die Hälfte verkleinert) ——
         shrunk = MobjectMatrix([[Circle(radius=0.6, color=BLUE), Square(side_length=1.2, color=GOLD)],
@@ -337,8 +337,8 @@ class MobjectMatrixDemo(Scene):
                                v_buff=1.0, h_buff=1.6).move_to(DOWN * 2.2)
         cap2 = Text("element_to_mobject=lambda m: m.copy().scale(0.5)",
                     font_size=18, color=GREY_B).next_to(shrunk, DOWN, buff=0.3)
-        win.play(Create(shrunk), FadeIn(cap2), run_time=0.9)
-        win.play(Wait(0.5))   # kurz halten, um die beiden Gruppen zu vergleichen
+        win.play(Create(shrunk), FadeIn(cap2), run_time=1.6)
+        win.play(Wait(1.6))   # kurz halten, um die beiden Gruppen zu vergleichen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -387,24 +387,24 @@ class DetTextDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-get_det_text", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         m = Matrix([[1, 2], [3, 4]], element_to_mobject_config={"font_size": 40})
-        win.play(Write(m), run_time=0.5)   # zuerst die Matrix platzieren
+        win.play(Write(m), run_time=1.0)   # zuerst die Matrix platzieren
 
         # —— determinant=None: schreibt nur det(...) ——
-        d0 = get_det_text(m, initial_scale_factor=1.0).next_to(m, DOWN, buff=0.5)   # die Parameter "matrix / initial_scale_factor"
-        win.play(FadeIn(d0), run_time=0.4)
+        d0 = get_det_text(m, initial_scale_factor=1.0)   # the "matrix / initial_scale_factor" parameters
+        win.play(Write(d0), run_time=1.4)   #the matrix sits inside the parens: det( [1 2; 3 4] )
 
         # —— determinant mit Wert: schreibt det(A) = value ——
-        d1 = get_det_text(m, determinant=-2, initial_scale_factor=1.0).next_to(m, DOWN, buff=0.5)   # der Parameter "determinant"
-        win.play(FadeOut(d0), FadeIn(d1), run_time=0.4)
+        d1 = get_det_text(m, determinant=-2, initial_scale_factor=1.0)   # the "determinant" parameter
+        win.play(FadeOut(d0), Write(d1), run_time=1.4)
 
         # —— background_rect=True: hinterlegt diesen Text mit einem schwarzen Hintergrund ——
         d2 = get_det_text(m, determinant=-2, background_rect=True,
-                          initial_scale_factor=1.4).next_to(m, DOWN, buff=0.5)   # die Parameter "background_rect / initial_scale_factor"
-        win.play(FadeOut(d1), FadeIn(d2), run_time=0.5)   # größerer Text mit Hintergrund
-        win.play(Wait(0.5))   # kurz halten, um das Ergebnis zu sehen
+                          initial_scale_factor=1.4)   # the "background_rect / initial_scale_factor" parameters
+        win.play(FadeOut(d1), Write(d2), run_time=1.4)   # larger text with a background
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -450,7 +450,7 @@ class TexStringDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-matrix_to_tex_string", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— nur ein Parameter: die 2D-Daten; gibt einen str zurück (ein reines Array, ohne Klammern) ——
         for i, data in enumerate([np.array([[1, 2], [3, 4]]),
@@ -459,8 +459,8 @@ class TexStringDemo(Scene):
             lbl = Text(s.replace(" ", ""), font_size=20, color=TEAL).move_to([0, 0.9 - i * 1.8, 0])
             cap = Text("matrix_to_tex_string(%d x %d)" % data.shape,
                        font_size=18, color=GREY_B).next_to(lbl, DOWN, buff=0.25)
-            win.play(FadeIn(lbl), FadeIn(cap), run_time=0.5)   # den String direkt auf dem Bildschirm ausgeben
-        win.play(Wait(0.5))   # kurz halten, um das Ergebnis zu sehen
+            win.play(FadeIn(lbl), FadeIn(cap), run_time=1.0)   # den String direkt auf dem Bildschirm ausgeben
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -506,18 +506,18 @@ class TexMobjectDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("13-matrix_to_mobject", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— auch hier ist der einzige Parameter die 2D-Daten; gibt ein MathTex zurück, das direkt auf den Bildschirm kann / Animationen annehmen kann ——
         mob = matrix_to_mobject(np.array([[1, 2], [3, 4]]))   # der Parameter "matrix"
         cap = Text("matrix_to_mobject(np.array([[1,2],[3,4]]))",
                    font_size=18, color=GREY_B).next_to(mob, DOWN, buff=0.4)
-        win.play(Write(mob), FadeIn(cap), run_time=0.7)   # Setzen als reines Array (ohne Klammern)
+        win.play(Write(mob), FadeIn(cap), run_time=1.3)   # Setzen als reines Array (ohne Klammern)
 
         mob2 = matrix_to_mobject(np.array([[1.5, 2.5], [3.5, 4.5]])).next_to(mob, DOWN, buff=1.2)
         cap2 = Text("matrix_to_mobject(2 x 2 floats)", font_size=18, color=GREY_B).next_to(mob2, DOWN, buff=0.4)
-        win.play(Write(mob2), FadeIn(cap2), run_time=0.7)   # Dezimalzahlen werden ebenfalls gesetzt
-        win.play(Wait(0.5))   # kurz halten, um das Ergebnis zu sehen
+        win.play(Write(mob2), FadeIn(cap2), run_time=1.3)   # Dezimalzahlen werden ebenfalls gesetzt
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 ```
 

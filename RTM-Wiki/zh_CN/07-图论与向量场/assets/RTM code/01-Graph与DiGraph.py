@@ -35,10 +35,10 @@ class GraphLayoutDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
         lab = Text('layout="%s"' % self.LAYOUT, font_size=30, color=GREY_B)   #当前布局名
         lab.next_to(title, DOWN, buff=0.35)   #标签放到标题正下方
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   #标签从下方淡入
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
         g = Graph(
             [1, 2, 3, 4, 5, 6],                                        #顶点：任意可哈希值
             [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (1, 4)],  #边：(u, v) 元组
@@ -48,8 +48,9 @@ class GraphLayoutDemo(Scene):
             labels=True,                                               #参数 “labels”
             label_fill_color=BLACK,                                    #参数 “label_fill_color”
         )
-        win.play(Create(g), run_time=1.2)   #逐笔画出整张图
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
+        win.play(Create(g), run_time=2.0)   #逐笔画出整张图
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -69,14 +70,14 @@ class GraphConfigDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
         lab = VGroup(
             Text("vertex_config={radius:0.16, color:YELLOW, 3:{color:RED}}",
                  font_size=26, color=GREY_B),
             Text("edge_config={stroke_width:5, color:BLUE, (1,3):{...:10}}",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   #两行参数摘要
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   #标签从下方淡入
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
         g = Graph(
             [1, 2, 3, 4, 5],                                   #五个顶点
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  #六条边
@@ -89,8 +90,9 @@ class GraphConfigDemo(Scene):
                          (1, 3): {"stroke_width": 10,          #该边单独覆盖
                                   "color": ORANGE}},
         )
-        win.play(Create(g), run_time=1.0)   #逐笔画出整张图
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
+        win.play(Create(g), run_time=1.7)   #逐笔画出整张图
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -102,13 +104,13 @@ class DiGraphTipDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
         lab = Text(
             "tip_config=%s" % ("{tip_length:0.3, tip_width:0.26}"
                                if self.TIP else "{}"),
             font_size=28, color=GREY_B,
         ).next_to(title, DOWN, buff=0.35)   #显示当前箭头尖配置
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   #标签从下方淡入
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
         d = DiGraph(
             [1, 2, 3, 4],                               #顶点
             [(1, 2), (2, 3), (1, 3), (3, 4), (4, 1)],   #有向边：u 指向 v
@@ -118,8 +120,9 @@ class DiGraphTipDemo(Scene):
             edge_config={"color": BLUE_E, "stroke_width": 5,   #公共边样式
                          "tip_config": self.TIP or {}},        #参数 “tip_config”
         )
-        win.play(Create(d), run_time=1.0)   #逐笔画出整张图（箭头随 updater 重定位）
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        d.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
+        win.play(Create(d), run_time=1.7)   #逐笔画出整张图（箭头随 updater 重定位）
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -133,10 +136,10 @@ class FromNetworkxDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
         lab = Text('Graph.from_networkx(nx.wheel_graph(7), layout="spring")',
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   #参数摘要
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   #标签从下方淡入
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
         nxg = nx.wheel_graph(7)   #networkx 的轮状图：中心 0 号 + 外圈 1~6 号
         g = Graph.from_networkx(
             nxg,                                                 #现成的 networkx 图
@@ -144,8 +147,9 @@ class FromNetworkxDemo(Scene):
             labels=True, label_fill_color=BLACK,                #参数 “labels”
             vertex_config={"color": GREEN, "radius": 0.15},      #公共顶点样式
         )
-        win.play(Create(g), run_time=1.2)   #逐笔画出整张图
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
+        win.play(Create(g), run_time=2.0)   #逐笔画出整张图
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

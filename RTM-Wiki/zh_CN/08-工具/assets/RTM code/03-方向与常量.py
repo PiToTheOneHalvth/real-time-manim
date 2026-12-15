@@ -31,20 +31,20 @@ class DirectionDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("03-direction constants", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         origin = Dot(ORIGIN, radius=0.07, color=WHITE)   #原点 ORIGIN
-        win.play(FadeIn(origin), run_time=0.3)   #先把原点亮出来
-        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN, buff=0.2)
-        win.play(FadeIn(lab0), run_time=0.25)   #原点标签
+        win.play(FadeIn(origin), run_time=0.8)   #先把原点亮出来
+        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN + LEFT, buff=0.25)   #往左下让开：四条箭头都从这里出发
+        win.play(FadeIn(lab0), run_time=0.7)   #原点标签
 
         mains = [("RIGHT", RIGHT, BLUE), ("UP", UP, GREEN),   #四个基本方向
                  ("LEFT", LEFT, RED), ("DOWN", DOWN, ORANGE)]
         for nm, d, c in mains:   #按右 → 上 → 左 → 下 依次画箭头
             ar = Arrow(ORIGIN, 2.0 * d, buff=0, color=c, stroke_width=6)   #一单位长的方向箭头
             lb = Text(nm, font_size=20, color=c).next_to(ar.get_end(), d, buff=0.2)   #箭头外侧写常量名
-            win.play(Create(ar), run_time=0.45)   #画箭头
-            win.play(FadeIn(lb), run_time=0.2)   #补上名字
+            win.play(Create(ar), run_time=1.0)   #画箭头
+            win.play(FadeIn(lb), run_time=0.7)   #补上名字
 
         diags = [("UR", UR), ("UL", UL), ("DL", DL), ("DR", DR)]   #四个对角方向
         dgrp = VGroup()
@@ -52,11 +52,11 @@ class DirectionDemo(Scene):
             ar = Arrow(ORIGIN, 1.7 * d, buff=0, color=PURPLE, stroke_width=5)
             lb = Text(nm, font_size=18, color=PURPLE).next_to(ar.get_end(), d, buff=0.18)
             dgrp.add(ar, lb)
-        win.play(FadeIn(dgrp), run_time=0.5)   #对角箭头整组淡入
+        win.play(FadeIn(dgrp), run_time=1.0)   #对角箭头整组淡入
         note = Text("UR = UP + RIGHT   |   IN / OUT = Z axis", font_size=18,
                     color=GREY_B).to_edge(DOWN)   #对角的构造方式与 Z 轴说明
-        win.play(FadeIn(note), run_time=0.35)   #说明淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(FadeIn(note), run_time=0.8)   #说明淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -66,7 +66,7 @@ class CompassMathDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("03-compass_directions", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 左半：compass_directions 把 start_vect 连转 n 次 ——
         c = [-3.6, -0.4, 0]   #左图圆心
@@ -78,8 +78,8 @@ class CompassMathDemo(Scene):
         lab_l.move_to([-3.6, 1.7, 0])   #左图标题
         lab_r = Text("dot[0] = start_vect", font_size=15, color=BLUE)
         lab_r.next_to(ring, DOWN, buff=0.35)   #蓝点就是起点方向
-        win.play(Create(ring), FadeIn(lab_l), run_time=0.5)   #辅助圆与标题
-        win.play(FadeIn(dots), FadeIn(lab_r), run_time=0.5)   #8 个均匀方向点
+        win.play(Create(ring), FadeIn(lab_l), run_time=1.0)   #辅助圆与标题
+        win.play(FadeIn(dots), FadeIn(lab_r), run_time=1.0)   #8 个均匀方向点
         # —— 右半：TAU / PI / DEGREES 三个数学常量 ——
         cc = [3.0, 0.2, 0]   #右图圆心
         full = Arc(radius=1.5, start_angle=0, angle=TAU, arc_center=cc,
@@ -94,11 +94,11 @@ class CompassMathDemo(Scene):
             Text("45 * DEGREES = 0.78540", font_size=17, color=RED),
         ).arrange(DOWN, buff=0.18, aligned_edge=LEFT)   #三行数值与三段弧同色
         vals.move_to([3.0, -2.4, 0])   #放在右图下方
-        win.play(Create(full), run_time=0.7)   #先画一整圈
-        win.play(Create(half), run_time=0.45)   #再叠上半圈
-        win.play(Create(wedge), run_time=0.3)   #最后是 45° 短弧
-        win.play(FadeIn(vals), run_time=0.45)   #三行数值淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Create(full), run_time=1.3)   #先画一整圈
+        win.play(Create(half), run_time=1.0)   #再叠上半圈
+        win.play(Create(wedge), run_time=0.8)   #最后是 45° 短弧
+        win.play(FadeIn(vals), run_time=1.0)   #三行数值淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

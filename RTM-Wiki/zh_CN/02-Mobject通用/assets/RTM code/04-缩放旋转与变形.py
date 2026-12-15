@@ -33,10 +33,10 @@ class ScaleDemo(Scene):
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   #蓝色方块
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   #缩放基准点的标记
         self.add(sq, anchor)   #进场景
-        win.play(sq.animate.scale(1.6), run_time=0.6)   #默认绕自身中心放大
-        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=0.6)   #绕红点缩放：红点位置不变
-        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=0.6)   #绕下边缘缩放：底边不动
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(sq.animate.scale(1.6), run_time=1.2)   #默认绕自身中心放大
+        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=1.2)   #绕红点缩放：红点位置不变
+        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=1.2)   #绕下边缘缩放：底边不动
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -47,11 +47,11 @@ class RotateDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   #长方形：转起来看得清
         self.add(rect)   #进场景
-        win.play(rect.animate.rotate(90 * DEGREES), run_time=0.6)   #绕自身中心转 90°（弧度 = 90*DEGREES）
-        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=0.6)   #绕指定点转
-        win.play(Rotate(rect, angle=180 * DEGREES), run_time=0.8)   #“animate.rotate” 只是插值；连续转要用 Rotate 动画
-        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=0.6)   #绕场景原点 (0, 0, 0) 旋转
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(rect.animate.rotate(90 * DEGREES), run_time=1.2)   #绕自身中心转 90°（弧度 = 90*DEGREES）
+        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=1.2)   #绕指定点转
+        win.play(Rotate(rect, angle=180 * DEGREES), run_time=1.5)   #“animate.rotate” 只是插值；连续转要用 Rotate 动画
+        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=1.2)   #绕场景原点 (0, 0, 0) 旋转
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -62,9 +62,9 @@ class FlipDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   #右高左低的斜线：镜像看得出来
         self.add(s)   #进场景
-        win.play(s.animate.flip(axis=UP), run_time=0.6)   #绕竖直轴转 180° = 左右镜像
-        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=0.6)   #绕水平轴转 180° = 上下镜像，基准点在右
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(s.animate.flip(axis=UP), run_time=1.2)   #绕竖直轴转 180° = 左右镜像
+        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=1.2)   #绕水平轴转 180° = 上下镜像，基准点在右
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -75,10 +75,10 @@ class StretchDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   #紫色方块
         self.add(sq)   #进场景
-        win.play(sq.animate.stretch(2.2, 0), run_time=0.6)   #只拉宽：dim=0
-        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=0.6)   #dim=1 压扁，绕原点
-        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=0.6)   #左端不动向右拉
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(sq.animate.stretch(2.2, 0), run_time=1.2)   #只拉宽：dim=0
+        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=1.2)   #dim=1 压扁，绕原点
+        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=1.2)   #左端不动向右拉
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

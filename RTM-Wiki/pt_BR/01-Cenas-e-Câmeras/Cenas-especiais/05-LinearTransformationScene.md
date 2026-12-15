@@ -40,6 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 class CtorBase(LinearTransformationScene):
     KW = {}            # as subclasses preenchem os parâmetros do construtor a passar para LinearTransformationScene.__init__
     LABEL = ""         # as subclasses preenchem o texto do título deste clipe
+    NOTE = ""          #subclasses fill in what to look at
     TRANSFORM = False  # subclasses com True executam um cisalhamento no final
 
     def __init__(self, **kwargs):
@@ -52,33 +53,22 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # o título superior mostra os parâmetros atuais do construtor
         cap.to_edge(UP)   # move o título para o topo do quadro
         self.add(cap)   # adiciona-o à cena (setup adiciona as grades e os vetores de base automaticamente)
-        win.play(Wait(1.3))   # pausa de 1.3s para ver a montagem padrão
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            self.add(note)
+        win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # um cisalhamento horizontal: só então a opção de fantasma fica visível
-            win.play(Wait(0.6))   # pausa de 0.6s para ver o fantasma
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # um cisalhamento horizontal: só então a opção de fantasma fica visível
+            win.play(Wait(1.6))   # pausa de 1.6s para ver o fantasma
         win.close()   # fecha a janela RTM
 
 
-class LtsPlain(CtorBase):
-    LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   # montagem padrão
-    KW = {}                                          # um dict vazio = padrões do manim
 
 
-class LtsCoords(CtorBase):
-    LABEL = "show_coordinates=True"                 # a grade de fundo mostra os números das marcações
-    KW = {"show_coordinates": True}
 
 
-class LtsBgOff(CtorBase):
-    LABEL = "include_background/foreground_plane=False"   # ambos os planos de grade removidos
-    KW = {"include_background_plane": False,              # desliga o plano de fundo
-          "include_foreground_plane": False}              # desliga o plano de primeiro plano: restam apenas os vetores de base
 
 
-class LtsGhost(CtorBase):
-    LABEL = "leave_ghost_vectors=True"              # mantém o fantasma dos vetores de base após a transformação
-    KW = {"leave_ghost_vectors": True}
-    TRANSFORM = True                                # este clipe reproduz uma transformação
 ```
 
 O que este código faz: a classe base reúne os parâmetros do construtor em um dict `KW` e os passa para `LinearTransformationScene.__init__`, e as quatro subclasses alteram uma etapa cada.
@@ -138,20 +128,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   # adiciona-o à cena
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # cisalhamento horizontal: toda a grade se inclina para cima e para a direita
-        win.play(Wait(0.5))   # pausa de 0.5s
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # cisalhamento horizontal: toda a grade se inclina para cima e para a direita
+        win.play(Wait(1.0))   # pausa de 1.7s
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   # inverte M e a aplica, desfazendo a etapa anterior
-        win.play(Wait(0.5))   # pausa de 0.5s
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # inverte M e a aplica, desfazendo a etapa anterior
+        win.play(Wait(1.0))   # pausa de 1.7s
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   # passa M, aplica sua transposta (um cisalhamento vertical)
-        win.play(Wait(0.5))   # pausa de 0.5s
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # passa M, aplica sua transposta (um cisalhamento vertical)
+        win.play(Wait(1.0))   # pausa de 1.7s
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   # aplica a inversa da transposta, voltando à grade original
-        win.play(Wait(0.6))   # pausa de 0.6s e termina
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # aplica a inversa da transposta, voltando à grade original
+        win.play(Wait(1.6))   # pausa de 1.6s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -220,12 +210,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   # tanh mantém limitado
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   # subdivide o plano primeiro, depois aplica a função
-        win.play(Wait(0.6))   # pausa de 0.6s
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   # subdivide o plano primeiro, depois aplica a função
+        win.play(Wait(1.2))   # pausa de 2.0s
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   # aplica a função a cada ponto diretamente
-        win.play(Wait(0.6))   # pausa de 0.6s e termina
+        self.apply_function(squash, run_time=2.5)   # aplica a função a cada ponto diretamente
+        win.play(Wait(1.6))   # pausa de 1.6s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -305,29 +295,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # o grande título superior (ganha automaticamente uma barra de fundo e entra na camada de primeiro plano)
                        scale_factor=0.9, animate=True)   # com animate=True ele reproduz Write internamente
-        win.play(Wait(0.7))   # pausa de 0.7s
+        win.play(Wait(1.3))   # pausa de 2.1s
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # desenha o quadrado unitário (DrawBorderThenFill)
-        win.play(Wait(0.5))   # pausa de 0.5s
+        win.play(Wait(1.0))   # pausa de 1.7s
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # adiciona um vetor e o registra em moving_vectors
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Wait(1.2))   # pausa de 2.0s
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # escreve as coordenadas como matriz coluna
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Wait(1.2))   # pausa de 2.0s
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # um rótulo reescrito automaticamente em uma transformação
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Wait(1.2))   # pausa de 2.0s
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   # gira 90°: o quadrado fica vertical, o rótulo é reescrito com a matriz
-        win.play(Wait(0.7))   # pausa de 0.7s e termina
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # gira 90°: o quadrado fica vertical, o rótulo é reescrito com a matriz
+        win.play(Wait(1.6))   # pausa de 1.6s e termina
         win.close()   # fecha a janela RTM
 ```
 

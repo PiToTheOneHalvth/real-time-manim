@@ -54,13 +54,16 @@ class CubeDemo(ThreeDScene):
         a = Cube(side_length=2, fill_opacity=0.75, fill_color=BLUE)   # Standardwerte: Kantenlänge 2, durchscheinend blau, keine Kontur
         b = Cube(side_length=1.2, fill_color=GREEN, fill_opacity=1.0, stroke_width=6)   # massiv grün, dickere Kontur
         b.next_to(a, RIGHT, buff=1.2)   # rechts neben dem Standardwürfel platzieren
-        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN)   # Beschriftung unten links
-        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN)   # Beschriftung unten rechts
-        self.add(a, b, tag1, tag2)   # die beiden Würfel und Beschriftungen zur Szene hinzufügen
+        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cubes to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # eine Schrägansicht einstellen
-        win.play(Wait(0.8))   # 0.8s pausieren, um den 3D-Effekt zu sehen
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # eine 90°-Rotation animieren, um die andere Seite zu sehen
-        win.play(Wait(0.4))   # 0.4s pausieren und beenden
+        win.play(Wait(1.5))   # 2.4s pausieren, um den 3D-Effekt zu sehen
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # eine 90°-Rotation animieren, um die andere Seite zu sehen
+        win.play(Wait(1.6))   # 1.6s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -110,13 +113,16 @@ class PrismDemo(ThreeDScene):
         a = Prism(dimensions=[3, 2, 1])   # Standard-Seitenlängen [x, y, z] = [3, 2, 1]
         b = Prism(dimensions=[1, 1, 3], fill_color=RED, fill_opacity=0.6)   # hohes schmales rotes Prisma
         b.next_to(a, RIGHT, buff=1.2)   # rechts neben dem Standardprisma platzieren
-        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN)   # Beschriftung unten links
-        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN)   # Beschriftung unten rechts
-        self.add(a, b, tag1, tag2)   # die beiden Prismen und Beschriftungen zur Szene hinzufügen
+        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two prisms to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # eine Schrägansicht einstellen
-        win.play(Wait(0.8))   # 0.8s pausieren, um den Unterschied der Seitenlängen zu sehen
-        self.move_camera(theta=-150 * DEGREES, run_time=1.4)   # eine 90°-Rotation animieren
-        win.play(Wait(0.4))   # 0.4s pausieren und beenden
+        win.play(Wait(1.5))   # 2.4s pausieren, um den Unterschied der Seitenlängen zu sehen
+        self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # eine 90°-Rotation animieren
+        win.play(Wait(1.6))   # 1.6s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -161,13 +167,18 @@ class Dot3DDemo(ThreeDScene):
         big = Dot3D(2 * UR, radius=0.5, color=RED)   # große rote Kugel, die einen 3D-Punkt markiert
         rough = Dot3D(LEFT * 2.5 + DOWN, radius=0.4, color=GREEN, resolution=(4, 2))   # sehr niedrige Auflösung: scharfe Facetten
         smooth = Dot3D(RIGHT * 2.5 + DOWN, radius=0.4, color=GREEN)   # Standard (8, 8): etwas glatter
-        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN)   # Beschriftung unten links
-        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN)   # Beschriftung unten rechts
-        self.add(big, rough, smooth, tag1, tag2)   # die drei Kugeln und Beschriftungen zur Szene hinzufügen
+        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN, buff=1.0)   #bottom-right label
+        self.add(big, rough, smooth)   #add the three dots to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # eine Schrägansicht einstellen
-        win.play(Wait(0.8))   # 0.8s pausieren, um die Auflösungen zu vergleichen
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # eine 90°-Rotation animieren
-        win.play(Wait(0.4))   # 0.4s pausieren und beenden
+        win.play(Wait(1.5))   #hold 2.4s to compare resolutions
+        win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
+                 smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
+                 run_time=2.0)
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # das RTM-Fenster schließen
 ```
 

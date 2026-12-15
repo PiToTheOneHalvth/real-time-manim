@@ -57,27 +57,27 @@ class AreaDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("06-get_area", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # टिक संख्याओं वाला निर्देशांक तंत्र
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # परवलय
         lab = Text("get_area(x_range=(0,2)) + bounded_graph",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # पैरामीटर सारांश लेबल
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # निर्देशांक तंत्र और लेबल साथ में प्रवेश करते हैं
-        win.play(Create(quad), run_time=0.7)   # परवलय बनाएँ
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # निर्देशांक तंत्र और लेबल साथ में प्रवेश करते हैं
+        win.play(Create(quad), run_time=1.3)   # परवलय बनाएँ
 
         area = ax.get_area(quad, x_range=(0, 2),   # "get_area": वक्र के नीचे से x अक्ष तक का क्षेत्रफल
                            color=(GREEN_B, GREEN_D), opacity=1)   # पैरामीटर "color"/"opacity": एकल रंग, ग्रेडिएंट सूची और अपारदर्शिता
-        win.play(FadeIn(area), run_time=0.6)   # हरा ग्रेडिएंट क्षेत्रफल फ़ेड इन होता है
-        win.play(FadeOut(area), run_time=0.3)   # दो-वक्रों-के-बीच वाले डेमो के लिए जगह बनाने हेतु इसे हटाएँ
+        win.play(FadeIn(area), run_time=1.2)   # हरा ग्रेडिएंट क्षेत्रफल फ़ेड इन होता है
+        win.play(FadeOut(area), run_time=0.8)   # दो-वक्रों-के-बीच वाले डेमो के लिए जगह बनाने हेतु इसे हटाएँ
 
         bound = ax.plot(lambda x: 3, color=RED)   # दूसरा वक्र y=3
         area2 = ax.get_area(quad, x_range=(-1.5, 1.5),   # "get_area" और "bounded_graph": दोनों वक्रों के बीच का क्षेत्रफल
                             bounded_graph=bound, color=(BLUE_C, GREEN), opacity=0.6)
-        win.play(Create(bound), run_time=0.4)   # ऊपरी सीमा रेखा बनाएँ
-        win.play(FadeIn(area2), run_time=0.6)   # दोनों रेखाओं के बीच का क्षेत्रफल फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(bound), run_time=0.9)   # ऊपरी सीमा रेखा बनाएँ
+        win.play(FadeIn(area2), run_time=1.2)   # दोनों रेखाओं के बीच का क्षेत्रफल फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -150,29 +150,29 @@ class RiemannDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("06-get_riemann_rectangles", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # टिक संख्याओं वाला निर्देशांक तंत्र
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # जिस परवलय का सन्निकटन किया जा रहा है
         lab = Text("dx=0.25 left  ->  dx=0.5 center",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # पैरामीटर सारांश लेबल
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # निर्देशांक तंत्र और लेबल साथ में प्रवेश करते हैं
-        win.play(Create(quad), run_time=0.7)   # परवलय बनाएँ
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # निर्देशांक तंत्र और लेबल साथ में प्रवेश करते हैं
+        win.play(Create(quad), run_time=1.3)   # परवलय बनाएँ
 
         rects = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],   # "get_riemann_rectangles": Riemann-योग आयत समूह
                                           dx=0.25,   # पैरामीटर "dx": आयत की चौड़ाई
                                           input_sample_type="left",   # पैरामीटर "input_sample_type": बाएँ-छोर सैंपलिंग
                                           color=YELLOW)   # पैरामीटर "color": एकल-रंग फ़िल (ऋणात्मक क्षेत्रफल का रंग स्वचालित रूप से उलटा हुआ)
-        win.play(FadeIn(rects), run_time=0.6)   # बाएँ-छोर वाले आयत फ़ेड इन होते हैं
-        win.play(FadeOut(rects), run_time=0.3)   # उन्हें हटाएँ और मध्यबिंदु सैंपलिंग पर स्विच करें
+        win.play(FadeIn(rects), run_time=1.2)   # बाएँ-छोर वाले आयत फ़ेड इन होते हैं
+        win.play(FadeOut(rects), run_time=0.8)   # उन्हें हटाएँ और मध्यबिंदु सैंपलिंग पर स्विच करें
 
         rects2 = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],
                                            dx=0.5,   # अधिक चौड़ा, इसलिए आयत कम हैं
                                            input_sample_type="center",   # मध्यबिंदु सैंपलिंग
                                            color=(BLUE, GREEN))   # बहु-रंग सूची: ग्रेडिएंट स्वचालित रूप से बनता है
-        win.play(FadeIn(rects2), run_time=0.6)   # मध्यबिंदु + ग्रेडिएंट वाले आयत फ़ेड इन होते हैं
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(rects2), run_time=1.2)   # मध्यबिंदु + ग्रेडिएंट वाले आयत फ़ेड इन होते हैं
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

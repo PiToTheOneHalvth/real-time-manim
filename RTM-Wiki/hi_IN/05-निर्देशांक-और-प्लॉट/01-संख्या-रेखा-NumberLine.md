@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # पैरामीटर "x_range": डेटा रेंज और step; "length": कुल लंबाई 8
                          include_numbers=True, include_tip=True)   # पैरामीटर "include_numbers"/"include_tip": संख्या लेबल + अंतिम तीर
         dot = Dot(line.n2p(2), color=RED)   # मान 2 को दृश्य बिंदु में बदलने के लिए "n2p" का उपयोग करें (01b देखें)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # पैरामीटर विवरण लेबल
-        win.play(Create(line), run_time=0.8)   # पूरी संख्या रेखा खींचें (टिक्स, संख्याएँ, तीर)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # लाल बिंदु और लेबल फ़ेड इन होते हैं
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # लाल बिंदु को अक्ष के अनुदिश मान -3 तक ले जाएँ
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # फिर मान 3.5 तक (यह टिक्स के बीच भी रुक सकता है)
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(line), run_time=1.5)   # पूरी संख्या रेखा खींचें (टिक्स, संख्याएँ, तीर)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # लाल बिंदु और लेबल फ़ेड इन होते हैं
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # लाल बिंदु को अक्ष के अनुदिश मान -3 तक ले जाएँ
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # फिर मान 3.5 तक (यह टिक्स के बीच भी रुक सकता है)
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         line = UnitInterval(unit_size=10)   # पैरामीटर "unit_size": 0~1 10 Manim इकाइयाँ भरता है
         line.add_numbers()   # 0.1 का step स्वतः एक-दशमलव लेबल देता है, और 0/1 के टिक्स लंबे होते हैं
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # पैरामीटर विवरण लेबल
-        win.play(Create(line), run_time=0.8)   # [0,1] के लिए संख्या रेखा खींचें
-        win.play(FadeIn(lab), run_time=0.4)   # लेबल फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(line), run_time=1.5)   # [0,1] के लिए संख्या रेखा खींचें
+        win.play(FadeIn(lab), run_time=0.9)   # लेबल फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

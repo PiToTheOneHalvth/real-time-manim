@@ -36,14 +36,14 @@ class TableDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-Table", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         stage = VGroup()   # the current section's table + caption: fade out the previous section first so nothing overlaps
         def show(mob, capt, t=0.6):
             nonlocal stage
             c = Text(capt, font_size=18, color=GREY_B).next_to(mob, DOWN, buff=0.3)
             if len(stage):
-                win.play(FadeOut(stage), run_time=0.2)
+                win.play(FadeOut(stage), run_time=0.7)
             win.play(Write(mob), FadeIn(c), run_time=t)
             stage = VGroup(mob, c)
 
@@ -96,7 +96,7 @@ class TableDemo(Scene):
                    include_background_rectangle=True,   # the "include_background_rectangle / background_rectangle_color" parameters
                    background_rectangle_color=GREEN,
                    element_to_mobject=Text, element_to_mobject_config={"font_size": 32}).scale(0.8).move_to([-2.6, 0.2, 0])
-        win.play(FadeOut(stage), run_time=0.2)
+        win.play(FadeOut(stage), run_time=0.7)
         win.play(Write(t7), FadeIn(Text("whole-table bg GREEN", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.3)), run_time=0.6)
 
         # —— methods: reading rows/columns/cells, colouring rows and columns, frame and inner segments, adding a background afterwards ——
@@ -104,18 +104,18 @@ class TableDemo(Scene):
             Text("rows=%d cols=%d entries=%d" % (len(t7.get_rows()), len(t7.get_columns()), len(t7.get_entries())), font_size=18, color=GREY_B),   # the "get_rows / get_columns / get_entries" methods
             Text("h_lines=%d v_lines=%d" % (len(t7.get_horizontal_lines()), len(t7.get_vertical_lines())), font_size=18, color=GREY_B),   # the "get_horizontal_lines / get_vertical_lines" methods
         ).arrange(DOWN, buff=0.12).move_to([2.6, 0.6, 0])
-        win.play(FadeIn(info), run_time=0.5)
+        win.play(FadeIn(info), run_time=1.0)
         c7 = Text("set_column_colors(RED, BLUE)", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.85)
-        win.play(FadeIn(c7), run_time=0.3)
+        win.play(FadeIn(c7), run_time=0.8)
         t7.set_column_colors(RED, BLUE)   # the "set_column_colors(*colors)" method
-        win.play(Write(t7), run_time=0.4)
+        win.play(Write(t7), run_time=0.9)
         c7.become(Text("set_row_colors(ORANGE, PURPLE)", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.85))
         t7.set_row_colors(ORANGE, PURPLE)   # the "set_row_colors(*colors)" method
-        win.play(Write(t7), run_time=0.4)
+        win.play(Write(t7), run_time=0.9)
         c7.become(Text("add_background_to_entries(TEAL)", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.85))
         t7.add_background_to_entries(TEAL)   # the "add_background_to_entries(color)" method
-        win.play(Write(t7), run_time=0.5)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(Write(t7), run_time=1.0)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -125,20 +125,20 @@ class MathTableDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-MathTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— default: cells are rendered with MathTex (LaTeX math mode) ——
         mt = MathTable([[r"x^2", r"\sqrt{y}"], [r"\frac{a}{b}", r"\sum_{i=1}^{n} i"]],
-                       include_outer_lines=True)   # the "table" parameter
+                       include_outer_lines=True, fill_opacity=0)   # the "table" parameter
         mt.scale(0.9).move_to([-3.4, 1.0, 0])
         win.play(Write(mt), FadeIn(Text("MathTable (LaTeX cells)", font_size=18, color=GREY_B).next_to(mt, DOWN, buff=0.35)), run_time=0.8)
 
         # —— element_to_mobject: switch to Text (only meaningful for cells that can be read as text) ——
         mt2 = MathTable([["x", "y"], ["a", "b"]],
                         element_to_mobject=Text,   # the "element_to_mobject" parameter
-                        include_outer_lines=True)
+                        include_outer_lines=True, fill_opacity=0)
         mt2.scale(0.9).move_to([3.0, 1.0, 0])
-        win.play(Write(mt2), FadeIn(Text("element_to_mobject=Text", font_size=18, color=GREY_B).next_to(mt2, DOWN, buff=0.35)), run_time=0.7)
+        win.play(Write(mt2), FadeIn(Text("element_to_mobject=Text", font_size=18, color=GREY_B).next_to(mt2, DOWN, buff=0.35)), run_time=1.3)
 
         # —— the remaining parameters are the same as Table: labels, lines, spacing, background ——
         self.clear()   # clear the stage: take away the previous section's table and caption together
@@ -154,7 +154,7 @@ class MathTableDemo(Scene):
                         entries_background_color=BLUE)
         mt3.scale(0.8).move_to([0, -2.0, 0])
         win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -164,14 +164,14 @@ class MobjectTableDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-MobjectTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— the default element_to_mobject is the identity function: place ready-made objects directly ——
         m1 = MobjectTable([[Circle(radius=0.3, color=BLUE), Square(side_length=0.6, color=GREEN)],
                            [Dot(radius=0.16, color=RED), Star(color=ORANGE).scale(0.35)]],
                           include_outer_lines=True)   # the "table" parameter
         m1.scale(0.9).move_to([-3.4, 1.0, 0])
-        win.play(Create(m1), FadeIn(Text("MobjectTable([[Circle, Square], …])", font_size=18, color=GREY_B).next_to(m1, DOWN, buff=0.35)), run_time=0.9)
+        win.play(Create(m1), FadeIn(Text("MobjectTable([[Circle, Square], …])", font_size=18, color=GREY_B).next_to(m1, DOWN, buff=0.35)), run_time=1.6)
 
         # —— element_to_mobject: a uniform conversion (here every object is shrunk by half) ——
         m2 = MobjectTable([[Circle(radius=0.6, color=TEAL), Square(side_length=1.2, color=GOLD)],
@@ -179,7 +179,7 @@ class MobjectTableDemo(Scene):
                           element_to_mobject=lambda m: m.copy().scale(0.5),   # the "element_to_mobject" parameter
                           include_outer_lines=True, v_buff=1.2, h_buff=1.6)
         m2.scale(0.9).move_to([2.8, 1.0, 0])
-        win.play(Create(m2), FadeIn(Text("element_to_mobject=lambda m: m.copy().scale(0.5)", font_size=18, color=GREY_B).next_to(m2, DOWN, buff=0.35)), run_time=0.9)
+        win.play(Create(m2), FadeIn(Text("element_to_mobject=lambda m: m.copy().scale(0.5)", font_size=18, color=GREY_B).next_to(m2, DOWN, buff=0.35)), run_time=1.6)
 
         # —— shapes + text mixed: one cell an object, one cell text ——
         self.clear()   # clear the stage: take away the previous section's table and caption together
@@ -190,7 +190,7 @@ class MobjectTableDemo(Scene):
                           line_config={"stroke_width": 3, "color": GREY_B})
         m3.scale(0.9).move_to([0, -2.0, 0])
         win.play(Create(m3), FadeIn(Text("shapes and text mixed", font_size=18, color=GREY_B).next_to(m3, DOWN, buff=0.35)), run_time=0.9)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -200,19 +200,19 @@ class IntegerTableDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-IntegerTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— default: cells are rendered with Integer ——
         it = IntegerTable([[1, 2, 3], [4, 5, 6]], include_outer_lines=True)   # the "table" parameter
         it.scale(0.9).move_to([-3.2, 1.0, 0])
-        win.play(Write(it), FadeIn(Text("IntegerTable([[1,2,3],[4,5,6]])", font_size=18, color=GREY_B).next_to(it, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(it), FadeIn(Text("IntegerTable([[1,2,3],[4,5,6]])", font_size=18, color=GREY_B).next_to(it, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject: switch to DecimalNumber (any numeric element is accepted) ——
         it2 = IntegerTable([[7, 8], [9, 10]], element_to_mobject=DecimalNumber,
                            element_to_mobject_config={"num_decimal_places": 0},   # the "element_to_mobject / config" parameters
                            include_outer_lines=True)
         it2.scale(0.9).move_to([2.4, 1.0, 0])
-        win.play(Write(it2), FadeIn(Text("element_to_mobject=DecimalNumber", font_size=18, color=GREY_B).next_to(it2, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(it2), FadeIn(Text("element_to_mobject=DecimalNumber", font_size=18, color=GREY_B).next_to(it2, DOWN, buff=0.35)), run_time=1.5)
 
         # —— the remaining parameters are the same as Table: row and column labels + colour ——
         self.clear()   # clear the stage: take away the previous section's table and caption together
@@ -224,7 +224,7 @@ class IntegerTableDemo(Scene):
                            color=TEAL)
         it3.scale(0.85).move_to([0, -2.0, 0])
         win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -234,7 +234,7 @@ class DecimalTableDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("14-DecimalTable", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— default num_decimal_places=1 ——
         dt = DecimalTable([[1.25, 3.5], [7.75, 9.0]], include_outer_lines=True)   # the "table" parameter
@@ -246,7 +246,7 @@ class DecimalTableDemo(Scene):
                            element_to_mobject_config={"num_decimal_places": 3},   # the "element_to_mobject_config" parameter
                            include_outer_lines=True)
         dt2.scale(0.9).move_to([2.4, 1.0, 0])
-        win.play(Write(dt2), FadeIn(Text("num_decimal_places=3", font_size=18, color=GREY_B).next_to(dt2, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(dt2), FadeIn(Text("num_decimal_places=3", font_size=18, color=GREY_B).next_to(dt2, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject: switch to Integer (any numeric element is accepted; here it rounds) ——
         self.clear()   # clear the stage: take away the previous section's table and caption together
@@ -255,8 +255,8 @@ class DecimalTableDemo(Scene):
                            element_to_mobject_config={"font_size": 40},   # the "element_to_mobject" parameter
                            include_outer_lines=True)
         dt3.scale(0.9).move_to([0, -2.0, 0])
-        win.play(Write(dt3), FadeIn(Text("element_to_mobject=Integer", font_size=18, color=GREY_B).next_to(dt3, DOWN, buff=0.35)), run_time=0.8)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(Write(dt3), FadeIn(Text("element_to_mobject=Integer", font_size=18, color=GREY_B).next_to(dt3, DOWN, buff=0.35)), run_time=1.5)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 

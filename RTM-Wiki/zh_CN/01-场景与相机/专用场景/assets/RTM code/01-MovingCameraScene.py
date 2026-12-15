@@ -40,16 +40,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #创建一个蓝色方块，放在画面左侧
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #创建一个红色方块，放在画面右侧
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   #第一行：当前相机类名
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   #第二行：有没有取景框
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   #第一行：当前相机类名
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   #第二行：有没有取景框
         ).arrange(DOWN, buff=0.1)   #两行文字上下排好
         head.move_to(left)   #把两行文字放进左边方块里，镜头推近时它们也跟着放大
         self.add(left, right, head)   #把三个对象放进场景
-        win.play(FadeIn(left), run_time=0.4)   #淡入左边的方块
+        win.play(FadeIn(left), run_time=0.9)   #淡入左边的方块
         if hasattr(self.camera, "frame"):   #只有 “MovingCamera” 才有 “frame”，普通 “Camera” 走不进这个分支
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   #取景框缩到 4 并移到左边 = 推近
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   #取景框放大到 14 并回中 = 拉回全景
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   #取景框缩到 4 并移到左边 = 推近
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   #取景框放大到 14 并回中 = 拉回全景
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -71,12 +71,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   #准备一个 0~4 的下标列表
         random.shuffle(order)   #洗牌；洗牌结果由构造参数 “random_seed” 决定
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   #五种颜色
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   #按洗牌后的下标创建方块
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   #从左到右排成一行，颜色顺序 = 洗牌顺序
-        self.add(tag, g)   #把标签和这一行方块放进场景
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #按洗牌后的下标创建方块
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #从左到右排成一行，颜色顺序 = 洗牌顺序
+        order_txt = Text("洗牌顺序 = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #把顺序也写出来，一眼能对上
+        self.add(tag, g, order_txt)   #把标签、这一行方块和顺序说明放进场景
         print("random_seed=%d 洗牌顺序 =" % self.SEED, order)   #把顺序打到控制台，方便对照
-        win.play(FadeIn(g), run_time=0.5)   #整行淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(g), run_time=1.0)   #整行淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -91,8 +93,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   #左边的目标
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   #右边的目标
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   #左边的目标
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   #右边的目标
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   #显示当前取景框宽度
 
         def pin(m):   #让标签跟着取景框底部走，并按取景框宽度缩放，屏幕上大小始终不变
@@ -105,17 +107,17 @@ class FrameDemo(MovingCameraScene):
         print("初始 frame：height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   #默认高度 8.0、宽度 14.222
         self.camera.frame.save_state()   #记住当前（全景）状态，供后面 Restore 复原
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   #只改宽度 = 只推拉，画面中心不动
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   #只改中心 = 只摇移，缩放比例不动
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   #只改宽度 = 只推拉，画面中心不动
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   #只改中心 = 只摇移，缩放比例不动
         print("之后 frame：height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   #宽度仍是上面设的值，中心已移到 a
-        win.play(Restore(self.camera.frame), run_time=0.8)   #回到 save_state 时的全景
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Restore(self.camera.frame), run_time=1.5)   #回到 save_state 时的全景
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
 class FrameDemo2(FrameDemo):
-    WIDTH = 2.0   #更近的一档
+    WIDTH = 3.6   #更近的一档（再小目标就出画了）
 
 
 class FrameDemo14(FrameDemo):

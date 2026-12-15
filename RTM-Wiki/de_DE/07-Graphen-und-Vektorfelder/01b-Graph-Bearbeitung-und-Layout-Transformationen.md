@@ -32,19 +32,20 @@ class GetItemDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01b-Graph-getitem", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel ausschreiben
         lab = Text("g[2].animate.shift(...)   g[(1,2)].animate.set_stroke(...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # Signatur-Label
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # das Label von unten einblenden
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # das Label von unten einblenden
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1)],   # vier Knoten auf einem Ring
             layout="circular", layout_scale=2.2,             # kreisförmiges Layout
             labels=True, label_fill_color=BLACK,             # numerische Knoten-Labels
         )
-        win.play(Create(g), run_time=0.8)   # den gesamten Graphen Strich für Strich zeichnen
-        win.play(g[2].animate.shift(UP + LEFT), run_time=0.8)   # Parameter "k": Knoten 2 verschieben; seine Kanten folgen automatisch
-        win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=0.5)   # Parameter "k": die Kante (1,2) verdicken und umfärben
-        win.play(Wait(0.6))   # 0,6 s warten
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.5)   #draw the whole graph
+        win.play(g[2].animate.shift(UP + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
+        win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=1.0)   #param "k": thicken and recolour edge (1,2)
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -99,22 +100,22 @@ class GraphAddDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # die dynamischen Methoden des Graphen spielen Animationen intern erneut ab: "self.play" zuerst mit win.play verbinden
         title = Text("01b-Graph-add", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel ausschreiben
         lab = Text("g.animate.add_edges((1,4), positions=..., labels=True)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # Signatur-Label
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # das Label von unten einblenden
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # das Label von unten einblenden
         g = Graph(
             [1, 2, 3], [(1, 2), (2, 3)],   # mit drei Knoten und zwei Kanten beginnen
             layout="circular", layout_scale=2.0,   # kreisförmiges Layout
             labels=True, label_fill_color=BLACK,   # numerische Knoten-Labels
         )
-        win.play(Create(g), run_time=0.6)   # den Ausgangsgraphen Strich für Strich zeichnen
+        win.play(Create(g), run_time=1.2)   # den Ausgangsgraphen Strich für Strich zeichnen
         win.play(g.animate.add_edges((1, 4), positions={4: [3.2, 1.2, 0]},   # Parameter "*edges" / "positions"
-                                     labels=True), run_time=0.8)   # die neue Kante wächst zusammen mit dem neuen Knoten 4 heraus
+                                     labels=True), run_time=1.5)   # die neue Kante wächst zusammen mit dem neuen Knoten 4 heraus
         win.play(g.animate.add_vertices(5, positions={5: [3.2, -1.4, 0]},   # Parameter "*vertices"
-                                         labels=True), run_time=0.6)   # nur einen einzelnen isolierten Knoten 5 hinzufügen
-        win.play(g.animate.add_edges((4, 5)), run_time=0.5)   # dann die beiden neuen Knoten 4 und 5 verbinden
-        win.play(Wait(0.6))   # 0,6 s warten
+                                         labels=True), run_time=1.2)   # nur einen einzelnen isolierten Knoten 5 hinzufügen
+        win.play(g.animate.add_edges((4, 5)), run_time=1.0)   # dann die beiden neuen Knoten 4 und 5 verbinden
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -163,19 +164,20 @@ class GraphRemoveDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # die dynamischen Methoden des Graphen spielen Animationen intern erneut ab: "self.play" zuerst mit win.play verbinden
         title = Text("01b-Graph-remove", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel ausschreiben
         lab = Text("g.animate.remove_edges((1,3))  then  g.animate.remove_vertices(4)",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # Signatur-Label
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # das Label von unten einblenden
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # das Label von unten einblenden
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1), (1, 3)],   # vier Knoten auf einem Ring plus eine Sehne
             layout="circular", layout_scale=2.2,   # kreisförmiges Layout
             labels=True, label_fill_color=BLACK,   # numerische Knoten-Labels
         )
-        win.play(Create(g), run_time=0.8)   # den gesamten Graphen Strich für Strich zeichnen
-        win.play(g.animate.remove_edges((1, 3)), run_time=0.5)   # Parameter "*edges": nur Kanten entfernen, die Knoten behalten
-        win.play(g.animate.remove_vertices(4), run_time=0.5)   # Parameter "*vertices": den Knoten und seine inzidenten Kanten entfernen
-        win.play(Wait(0.6))   # 0,6 s warten
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.5)   #draw the whole graph
+        win.play(g.animate.remove_edges((1, 3)), run_time=1.0)   #param "*edges": remove edges, keep vertices
+        win.play(g.animate.remove_vertices(4), run_time=1.0)   #param "*vertices": remove vertices and their edges
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -221,26 +223,26 @@ class GraphChangeLayoutDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   # die dynamischen Methoden des Graphen spielen Animationen intern erneut ab: "self.play" zuerst mit win.play verbinden
         title = Text("01b-Graph-change_layout", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   # den Titel ausschreiben
         lab = VGroup(
             Text('g.animate.change_layout("spring", layout_config={"seed":7})',
                  font_size=26, color=GREY_B),
             Text("g.animate.change_layout({1:[-3.2,0,0], ...})  # manual",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # zweizeiliges Signatur-Label
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # das Label von unten einblenden
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # das Label von unten einblenden
         g = Graph(
             [1, 2, 3, 4, 5], [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)],   # fünf Knoten auf einem Ring
             layout="circular", layout_scale=2.2,   # anfängliches kreisförmiges Layout
             labels=True, label_fill_color=BLACK,   # numerische Knoten-Labels
         )
-        win.play(Create(g), run_time=0.6)   # den gesamten Graphen Strich für Strich zeichnen
+        win.play(Create(g), run_time=1.2)   # den gesamten Graphen Strich für Strich zeichnen
         win.play(g.animate.change_layout("spring", layout_config={"seed": 7}),   # Parameter "layout"
-                 run_time=1.0)   # jeder Knoten bewegt sich zum neuen Layout, Kanten folgen
+                 run_time=1.7)   # jeder Knoten bewegt sich zum neuen Layout, Kanten folgen
         win.play(g.animate.change_layout(
             {1: [-3.2, 0, 0], 2: [-1.6, 0, 0], 3: [0, 0, 0],   # ein handgeschriebenes Koordinaten-Dict ist ebenfalls ein gültiges Layout
-             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.0)   # diesmal die fünf Knoten horizontal ausrichten
-        win.play(Wait(0.6))   # 0,6 s warten
+             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.7)   # diesmal die fünf Knoten horizontal ausrichten
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

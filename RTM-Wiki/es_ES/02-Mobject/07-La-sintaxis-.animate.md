@@ -39,13 +39,13 @@ class AnimateBasicDemo(Scene):
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #cuadrado rojo
         self.add(s)   #añadir a la escena
-        win.play(s.animate.shift(RIGHT * 1.6), run_time=0.5)   #el ".animate" más simple: un desplazamiento
-        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=0.6)   #encadenado: una animación en dos pasos
-        win.play(s.animate(run_time=0.8, rate_func=there_and_back).shift(DOWN), run_time=0.8)   #parámetros de play justo después de ".animate"
+        win.play(s.animate.shift(RIGHT * 1.6), run_time=1.0)   #el ".animate" más simple: un desplazamiento
+        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=1.2)   #encadenado: una animación en dos pasos
+        win.play(s.animate(run_time=1.5, rate_func=there_and_back).shift(DOWN), run_time=1.5)   #parámetros de play justo después de ".animate"
         rect = Rectangle(width=2.0, height=1.0, color=ORANGE, fill_opacity=0.6).shift(RIGHT * 3.5)   #rectángulo naranja
         self.add(rect)   #añadir a la escena
-        win.play(rect.animate.set(width=5.0), run_time=0.5)   #set con animate: dimensionar a las dimensiones objetivo
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(rect.animate.set(width=5.0), run_time=1.0)   #set con animate: dimensionar a las dimensiones objetivo
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -100,18 +100,6 @@ class PulseSquare(Square):   #una subclase personalizada: emparejar un método n
         return Transform(self, target, **anim_args)   #devolver la animación: transformar suavemente
 
 
-class OverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #crear una ventana RTM
-        win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
-        ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #izquierda: llamada directamente
-        ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #derecha: llamada a través de animate
-        self.add(ds, ds2)   #añadir a la escena
-        ds.pulse(1.4)   #una llamada directa → pasa por el método normal (crece al instante)
-        win.play(Wait(0.5))   #ver el cambio instantáneo
-        win.play(ds2.animate.pulse(1.4), run_time=0.6)   #una llamada ".animate" → sustituida por la animación devuelta (suave)
-        win.play(Wait(0.4))   #esperar 0.4 s
-        win.close()   #cerrar la ventana RTM
 ```
 
 Qué hace este código: `PulseSquare.pulse(1.4)` normalmente es solo "un `scale` directo" — el bloque de la izquierda se llama directamente y crece en un solo fotograma.
@@ -154,18 +142,6 @@ class FlashSquare(Square):   #solo una clase portadora para el registro
     pass
 
 
-class AddOverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #crear una ventana RTM
-        win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
-        FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   #registrar: FadeIn se convierte en FadeOut
-        print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   #consulta: obtener la función registrada
-        print("override_for(Transform) =", FlashSquare.animation_override_for(Transform))   #nunca registrada: None
-        sq = FlashSquare(color=TEAL, side_length=1.4, fill_opacity=0.7)   #cuadrado turquesa
-        self.add(sq)   #añadir a la escena
-        win.play(FadeIn(sq), run_time=0.6)   #el código dice FadeIn; el registro sustituye por FadeOut (el objeto visible se desvanece en el sitio)
-        win.play(Wait(0.4))   #esperar 0.4 s
-        win.close()   #cerrar la ventana RTM
 ```
 
 Qué hace este código: tres pasos en total.

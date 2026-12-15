@@ -50,9 +50,9 @@ class FrameLayoutDemo(Scene):
         sq = Square(side_length=1.6, color=YELLOW).set_stroke(width=4).shift(LEFT * 1.2)   # Quadrat: Beleg dafür, dass der Frame unverzerrt ist
         circ = Circle(radius=0.8, color=GREEN).shift(RIGHT * 1.2)   # Kreis: wie oben
         self.add(label)   # die Beschriftung in die Szene einfügen
-        win.play(FadeIn(corners), run_time=0.6)   # die roten Punkte an den vier Ecken einblenden
-        win.play(Create(sq), Create(circ), run_time=0.8)   # das Quadrat und den Kreis zeichnen
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(FadeIn(corners), run_time=1.2)   # die roten Punkte an den vier Ecken einblenden
+        win.play(Create(sq), Create(circ), run_time=1.5)   # das Quadrat und den Kreis zeichnen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -95,7 +95,7 @@ class FrameOverrideDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das Manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
-        label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
+        label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=18,
                      color=WHITE).to_edge(UP, buff=0.3)   # die neu geschriebenen Radien auf dem Bildschirm beschriften
         corners = VGroup(*[
             Dot(color=RED, radius=0.1).move_to([sx * (3.555 - 0.25), sy * (2.0 - 0.25), 0])
@@ -103,9 +103,9 @@ class FrameOverrideDemo(Scene):
         sq = Square(side_length=1.6, color=YELLOW).set_stroke(width=4).shift(LEFT * 1.2)   # Quadrat: wie im vorherigen Beispiel
         circ = Circle(radius=0.8, color=GREEN).shift(RIGHT * 1.2)   # Kreis: wie im vorherigen Beispiel
         self.add(label)   # die Beschriftung in die Szene einfügen
-        win.play(FadeIn(corners), run_time=0.6)   # die roten Punkte an den vier Ecken einblenden
-        win.play(Create(sq), Create(circ), run_time=0.8)   # das Quadrat und den Kreis zeichnen
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(FadeIn(corners), run_time=1.2)   # die roten Punkte an den vier Ecken einblenden
+        win.play(Create(sq), Create(circ), run_time=1.5)   # das Quadrat und den Kreis zeichnen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
         config.frame_x_radius, config.frame_y_radius = self._saved   # die Standardwerte wiederherstellen, damit spätere Beispiele nicht beeinflusst werden
 ```
@@ -165,11 +165,11 @@ class EdgePointsDemo(Scene):
         )
         walker = Dot(color=WHITE, radius=0.18).move_to(pts[3])   # Cursor: startet bei "left_side"
         self.add(pts, names, walker)   # die vier Kantenpunkte, die vier Namenszeilen und den Cursor in die Szene einfügen
-        win.play(FadeIn(pts), FadeIn(names), run_time=0.6)   # die vier Kantenpunkte und Namen einblenden
-        win.play(walker.animate.move_to(pts[0]), run_time=0.5)   # der Cursor läuft zu "top"
-        win.play(walker.animate.move_to(pts[1]), run_time=0.5)   # der Cursor läuft zu "right_side"
-        win.play(walker.animate.move_to(pts[2]), run_time=0.5)   # der Cursor läuft zu "bottom"
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(FadeIn(pts), FadeIn(names), run_time=1.2)   # die vier Kantenpunkte und Namen einblenden
+        win.play(walker.animate.move_to(pts[0]), run_time=1.0)   # der Cursor läuft zu "top"
+        win.play(walker.animate.move_to(pts[1]), run_time=1.0)   # der Cursor läuft zu "right_side"
+        win.play(walker.animate.move_to(pts[2]), run_time=1.0)   # der Cursor läuft zu "bottom"
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

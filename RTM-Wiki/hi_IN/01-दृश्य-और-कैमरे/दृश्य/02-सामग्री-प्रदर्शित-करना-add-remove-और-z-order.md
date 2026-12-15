@@ -38,9 +38,9 @@ class AddDemo(Scene):
         self.add(back)   #पहले जोड़े गए नीचे बनाए जाते हैं
         self.add(mid, top)   #बाद वाले उन्हें ढक देते हैं; आप एक साथ कई पास कर सकते हैं
         self.add(Text("add order = paint order", font_size=36, color=WHITE).to_edge(UP))   #सबसे अंत में जोड़ा गया टेक्स्ट सबसे ऊपर है
-        win.play(Wait(0.5))   #कौन किसे ढकता है यह देखने के लिए 0.5s रुकें
-        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=0.5)   #animation द्वारा नया जोड़ा गया ऑब्जेक्ट सीधे सबसे ऊपर चला जाता है
-        win.play(Wait(0.5))   #एक और 0.5s प्रतीक्षा करें
+        win.play(Wait(1.0))   #कौन किसे ढकता है यह देखने के लिए 1.7s रुकें
+        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=1.0)   #animation द्वारा नया जोड़ा गया ऑब्जेक्ट सीधे सबसे ऊपर चला जाता है
+        win.play(Wait(1.6))   #एक और 1.6s प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -77,9 +77,9 @@ class RemoveDemo(Scene):
         back = Square(color=BLUE, side_length=2.5)   #ढका हुआ वर्ग
         front = Circle(color=RED, radius=1.6)   #ऊपर का वृत्त
         self.add(back, front)   #वृत्त को वर्ग के ऊपर रखकर स्क्रीन पर लाएँ
-        win.play(Wait(0.5))   #पहले स्पष्ट देखें कि "वृत्त वर्ग को ढकता है"
+        win.play(Wait(1.0))   #पहले स्पष्ट देखें कि "वृत्त वर्ग को ढकता है"
         self.remove(front)   #वृत्त को स्क्रीन से हटाएँ, नीचे का वर्ग दिखाई देने लगेगा
-        win.play(Wait(0.5))   #प्रभाव देखने के लिए एक और 0.5s प्रतीक्षा करें
+        win.play(Wait(1.6))   #प्रभाव देखने के लिए एक और 1.6s प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -116,10 +116,10 @@ class ClearDemo(Scene):
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #एक वर्ग लगाएँ
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #एक वृत्त लगाएँ
         self.add(Text("before clear", font_size=40, color=YELLOW).to_edge(UP))   #एक शीर्षक जोड़ें
-        win.play(Wait(0.5))   #पहले देखें स्क्रीन पर क्या है
+        win.play(Wait(1.0))   #पहले देखें स्क्रीन पर क्या है
         self.clear()   #एक-की-से-साफ़: mobjects और foreground_mobjects दोनों स्क्रीन से हट जाते हैं
         self.add(Text("after clear", font_size=40, color=GREEN).to_edge(UP))   #नया शीर्षक लगाएँ
-        win.play(Wait(0.5))   #स्क्रीन पर केवल नया शीर्षक बचा है
+        win.play(Wait(1.6))   #स्क्रीन पर केवल नया शीर्षक बचा है
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -162,20 +162,20 @@ class ZorderDemo(Scene):
         red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #बाद में जोड़ा गया लाल वर्ग, नीले को ढकता हुआ
         title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #ऊपर रखने वाला शीर्षक
         self.add(blue, red)   #लाल ऊपर, नीला नीचे
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_front(blue)   #नीले वर्ग को सबसे ऊपर ले जाएँ
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_back(blue)   #नीले वर्ग को वापस सबसे नीचे धकेलें
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.add(title)   #पहले शीर्षक को सामान्य ऑब्जेक्ट के रूप में स्क्रीन पर रखें
-        sweep = Circle(color=GREEN, radius=2.8, fill_opacity=1).shift(LEFT * 9 + UP * 3.5)   #एक ठोस बड़ा वृत्त जो शीर्षक के ऊपर से गुज़रेगा
+        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #एक ठोस बड़ा वृत्त जो शीर्षक के ऊपर से गुज़रेगा
         self.add(sweep)   #बाद में जोड़ा गया वृत्त, शीर्षक को ढकता हुआ
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=0.8)   #बड़ा वृत्त ऊपर से गुज़रता है और शीर्षक को ढक देता है
+        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #बड़ा वृत्त ऊपर से गुज़रता है और शीर्षक को ढक देता है
         self.add_foreground_mobject(title)   #शीर्षक को foreground के रूप में पंजीकृत करें: यह सीधे सबसे ऊपर तैर जाता है
-        win.play(Wait(0.5))   #0.5s रुकें: शीर्षक वृत्त को ढकता है
+        win.play(Wait(1.0))   #1.7s रुकें: शीर्षक वृत्त को ढकता है
         self.remove_foreground_mobject(title)   #foreground अपंजीकृत करें; लेकिन शीर्षक add द्वारा पहले ही सूची के अंत में चला गया था, इसलिए यह अब भी सबसे ऊपर है
         self.bring_to_back(title)   #नीचे लाने के लिए इसे स्वयं वापस धकेलना होगा
-        win.play(Wait(0.5))   #0.5s रुकें: शीर्षक फिर से वृत्त से ढका है
+        win.play(Wait(1.6))   #1.6s रुकें: शीर्षक फिर से वृत्त से ढका है
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -225,10 +225,10 @@ class ReplaceDemo(Scene):
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #पास का लाल बिंदु, नियंत्रण के रूप में
         self.add(tri, dot)   #दोनों ऑब्जेक्ट्स स्क्रीन पर रखें
         print("before replace: top-level = %d" % len(self.get_top_level_mobjects()))   #query उपयोगिता get_top_level_mobjects
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.replace(tri, Square(color=ORANGE, side_length=1.8).shift(LEFT * 2.5))   #त्रिभुज को उसी स्थान पर वर्ग से बदलें
         print("after replace: top-level = %d" % len(self.get_top_level_mobjects()))   #गणना अपरिवर्तित; यह केवल उसी स्थान पर बदला गया है
-        win.play(Wait(0.5))
+        win.play(Wait(1.6))
         win.close()   #RTM विंडो बंद करें
 ```
 

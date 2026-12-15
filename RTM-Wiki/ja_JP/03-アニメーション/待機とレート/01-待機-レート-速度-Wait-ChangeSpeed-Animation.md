@@ -46,16 +46,16 @@ class WaitDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimシーンを "win" という名前のRTMウィンドウにバインド
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
-        lab = Text("win.play(Wait(1.0))   # run_time=1.0s",
+        lab = Text("win.play(Wait(1.7))   # run_time=1.7s",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # 待機中の青い四角形
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # 待機中のヒントテキスト
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.4)   # ラベルと四角形がフェードイン
-        win.play(Wait(1.0))   # 引数 "run_time": 何もせず1秒待機
-        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.4)   # グループ全体がフェードアウトして終了
-        win.play(Wait(0.6))   # 0.6秒ポーズ
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # ラベルと四角形がフェードイン
+        win.play(Wait(1.7))   # 引数 "run_time": 何もせず1秒待機
+        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # グループ全体がフェードアウトして終了
+        win.play(Wait(1.6))   # 1.6秒ポーズ
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -103,7 +103,7 @@ class ChangeSpeedDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimシーンを "win" という名前のRTMウィンドウにバインド
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         lab3 = Text("ChangeSpeed(AnimationGroup(a.shift, b.shift),",
                     font_size=30, color=GREY_B)
@@ -114,14 +114,14 @@ class ChangeSpeedDemo(Scene):
         b = Dot(radius=0.14, color=BLUE).move_to(RIGHT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.4)   # ラベルと2つの衝突するドットがフェードイン
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.9)   # ラベルと2つの衝突するドットがフェードイン
         win.play(ChangeSpeed(
-            AnimationGroup(a.animate(run_time=1).shift(RIGHT * 6.4),
-                           b.animate(run_time=1).shift(LEFT * 6.4)),
+            AnimationGroup(a.animate(run_time=1.7).shift(RIGHT * 6.4),
+                           b.animate(run_time=1.7).shift(LEFT * 6.4)),
             speedinfo={0.3: 1, 0.5: 0.25, 1: 2},   # 引数 "speedinfo": 最初の30%は通常速度、中間は0.25倍、最後は2倍
             rate_func=linear,                      # 引数 "rate_func"
             affects_speed_updaters=True))          # 引数 "affects_speed_updaters"
-        win.play(Wait(0.6))   # 0.6秒ポーズ
+        win.play(Wait(1.6))   # 1.6秒ポーズ
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -145,22 +145,22 @@ class ChangeSpeedUpdaterDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimシーンを "win" という名前のRTMウィンドウにバインド
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         lab5 = Text("ChangeSpeed.add_updater(m, fn)  +  ChangeSpeed(",
                     font_size=30, color=GREY_B)
-        lab6 = Text("    Wait(1.6), speedinfo={0.3:1, 0.55:0.15, 1:1})",
+        lab6 = Text("    Wait(2.5), speedinfo={0.3:1, 0.55:0.15, 1:1})",
                     font_size=30, color=GREY_B)
         lab = VGroup(lab5, lab6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行のシグネチャラベル
         m = Dot(radius=0.14, color=YELLOW).move_to(LEFT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.4)   # ラベルとトラックがフェードイン
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.9)   # ラベルとトラックがフェードイン
         ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))   # 引数 "ChangeSpeed.add_updater": 速度変更対応アップデータを取り付ける
-        win.play(ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # 引数 "speedinfo": 中間で0.15倍のスローモーション
+        win.play(ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # 引数 "speedinfo": 中間で0.15倍のスローモーション
                              affects_speed_updaters=True))
         m.clear_updaters()   # アップデータを取り外す
-        win.play(Wait(0.6))   # 0.6秒ポーズ
+        win.play(Wait(1.6))   # 1.6秒ポーズ
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -216,14 +216,14 @@ class AnimationDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimシーンを "win" という名前のRTMウィンドウにバインド
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
-        lab = Text("Animation(sq, run_time=1.2, rate_func=linear)  # placeholder",
+        lab = Text("Animation(sq, run_time=2.0, rate_func=linear)  # placeholder",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
         sq = Square(side_length=1.3, color=GREEN).set_fill(GREEN, 0.5).next_to(lab, DOWN, buff=0.6)   # プレースホルダーとして静止する緑の四角形
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.4)   # ラベルと四角形がフェードイン
-        win.play(Animation(sq, run_time=1.2, rate_func=linear))   # 引数 "mobject" / "run_time" / "rate_func": 1.2秒を占有
-        win.play(Wait(0.6))   # 0.6秒ポーズ
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.9)   # ラベルと四角形がフェードイン
+        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # 引数 "mobject" / "run_time" / "rate_func": 2.0秒を占有
+        win.play(Wait(1.6))   # 1.6秒ポーズ
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -253,14 +253,14 @@ class RateFuncDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimシーンを "win" という名前のRTMウィンドウにバインド
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         cols = [RED, BLUE, GREEN, ORANGE]
         names1 = ["linear", "smooth", "rush_into", "rush_from"]
         funcs1 = [linear, smooth, rush_into, rush_from]
-        lab1 = Text("dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)",
+        lab1 = Text("dot.animate(run_time=2.9, rate_func=F).shift(RIGHT*6.4)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         tracks = VGroup()
         labels1 = VGroup()
         dots1 = []
@@ -271,11 +271,11 @@ class RateFuncDemo(Scene):
             trk.set_stroke(opacity=0.4)
             tracks.add(trk)
             dots1.append(Dot(radius=0.12, color=cols[i]).move_to(trk.get_start()))
-        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.4)   # 4つのトラックが所定の位置に
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.9)   # 4つのトラックが所定の位置に
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs1)])   # 引数 "rate_func" x4: 同時に実行して位置を引き離す
-        win.play(Wait(0.4))   # 結果を見るために一時停止
-        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.3)   # ラベルを入れ替える
+        win.play(Wait(0.9))   # 結果を見るために一時停止
+        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.8)   # ラベルを入れ替える
         for d in dots1:   # アニメーションなしでスタート地点に戻す: 属性を直接変更
             d.move_to(LEFT * 3.2 + UP * d.get_center()[1])
         names2 = ["there_and_back", "exponential_decay", "squish(.35,.65)", "wiggle"]
@@ -285,10 +285,10 @@ class RateFuncDemo(Scene):
             labels2.add(Text(nm, font_size=26, color=cols[i]).move_to(LEFT * 5.6 + UP * (0.55 - i * 1.15)))
         lab2 = Text("reset: 4 more rate_funcs (round-trip / overshoot)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 2番目のバッチのシグネチャラベル
-        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.3)   # 2番目のバッチのラベルがフェードイン
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.8)   # 2番目のバッチのラベルがフェードイン
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs2)])   # 引数 "rate_func" x4: 往復 / 減衰 / スクイッシュ / ウィグル
-        win.play(Wait(0.6))   # 0.6秒ポーズ
+        win.play(Wait(1.6))   # 1.6秒ポーズ
         win.close()   # RTMウィンドウを閉じる
 ```
 

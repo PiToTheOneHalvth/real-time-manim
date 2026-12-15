@@ -64,17 +64,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # пять различных разбросанных позиций
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   # сначала разбросать их
         self.add(v)   # добавить в сцену
-        win.play(Wait(0.4))   # пауза, чтобы увидеть начальные разбросанные позиции
+        win.play(Wait(0.9))   # пауза, чтобы увидеть начальные разбросанные позиции
         v.sort()   #sort: переупорядочить список слева направо по текущей координате x центра
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # выстроить их в порядке списка: цвета упорядочены по позиции
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # выстроить их в порядке списка: цвета упорядочены по позиции
         v.invert(recursive=False)   #invert: обратить порядок списка
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # порядок полностью обращён
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # порядок полностью обращён
         random.seed(7)   # зафиксировать случайное зерно для воспроизводимости
         v.shuffle(recursive=False)   #shuffle: перемешать случайно
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # случайный порядок
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # случайный порядок
         v.sort(submob_func=lambda m: str(m.color))   #submob_func имеет приоритет: сортировка по имени цвета
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # имена цветов от A до Z
-        win.play(Wait(0.4))   # пауза 0,4 с
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # имена цветов от A до Z
+        win.play(Wait(1.6))   # пауза 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -120,12 +120,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   # добавить в сцену
         v.apply_to_family(lambda m: m.set_stroke(width=6))   # вызывается один раз для каждого члена с точками
-        win.play(FadeIn(v), run_time=0.4)   # квадраты с толстой обводкой появляются
+        win.play(FadeIn(v), run_time=0.9)   # квадраты с толстой обводкой появляются
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   # два круга
         self.add(g)   # добавить в сцену
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   # работает и для кругов
-        win.play(FadeIn(g), run_time=0.4)   # круги с красной толстой обводкой появляются
-        win.play(Wait(0.4))   # пауза 0,4 с
+        win.play(FadeIn(g), run_time=0.9)   # круги с красной толстой обводкой появляются
+        win.play(Wait(1.6))   # пауза 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -174,17 +174,17 @@ class PathDemo(Scene):
         p = line.point_from_proportion(0.25)   # 25% вдоль пути
         self.add(Dot(color=RED, radius=0.09).move_to(p))   # отметить точкой
         print("point_from_proportion(0.25) =", p.round(2))
-        pieces = line.get_pieces(4)   # разрезать на 4 сегмента
+        pieces = line.get_pieces(4)   # разрезать на 5.5 сегмента
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   # добавить в сцену
-        win.play(FadeIn(pieces), run_time=0.5)   # появляются четыре градиентных сегмента
+        win.play(FadeIn(pieces), run_time=1.0)   # появляются четыре градиентных сегмента
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   # круг: брать точку на кривой интуитивнее
         self.add(c)   # добавить в сцену
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   # обратно к доле
-        win.play(FadeIn(c), run_time=0.4)   # круг появляется
-        win.play(Wait(0.4))   # пауза 0,4 с
+        win.play(FadeIn(c), run_time=0.9)   # круг появляется
+        win.play(Wait(1.6))   # пауза 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 

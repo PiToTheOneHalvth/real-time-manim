@@ -46,28 +46,28 @@ class TypstDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.4)   #寫出標題
+        win.play(Write(title), run_time=0.9)   #寫出標題
 
         # —— 默認：font_size=48、居中；Typst 語法（$...$ 裏是數學）——
         t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   #參數 “typst_code / font_size”
-        win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=0.7)
+        win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width：整體顏色與描邊 ——
         t2 = Typst("bold text #text(fill: red)[red]", font_size=40,
                    color=TEAL, stroke_width=1).move_to([0, -0.2, 0])   #參數 “color / stroke_width”
-        win.play(Write(t2), FadeIn(cap("color=TEAL, stroke_width=1", t2)), run_time=0.7)
+        win.play(Write(t2), FadeIn(cap("color=TEAL, stroke_width=1", t2)), run_time=1.3)
 
         # —— typst_preamble：給整塊代碼加前置定義（這裏定義顏色）——
         t3 = Typst("#let hot = rgb(\"#ff6600\")\nA #text(fill: hot)[hot] word",
                    font_size=36, typst_preamble='#set text(size: 12pt)')   #參數 “typst_preamble”
         t3.move_to([0, -1.8, 0])
-        win.play(Write(t3), FadeIn(cap("typst_preamble 前置定義", t3)), run_time=0.7)
+        win.play(Write(t3), FadeIn(cap("typst_preamble 前置定義", t3)), run_time=1.3)
 
         # —— should_center / height：不居中、按高度縮放 ——
         t4 = Typst("H", font_size=72, should_center=False, height=1.2)   #參數 “should_center / height”
         t4.move_to([4.6, 1.4, 0])
-        win.play(Write(t4), FadeIn(cap("height=1.2", t4)), run_time=0.6)
-        win.play(Wait(0.5))   #停留看結果
+        win.play(Write(t4), FadeIn(cap("height=1.2", t4)), run_time=1.2)
+        win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
 
 
@@ -116,23 +116,23 @@ class TypstMathDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.4)   #寫出標題
+        win.play(Write(title), run_time=0.9)   #寫出標題
 
         # —— 默認：直接寫表達式（會自動包進 $ ... $）——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   #參數 “math_expression”
-        win.play(Write(m1), FadeIn(cap("TypstMath(求和公式)", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("TypstMath(求和公式)", m1)), run_time=1.5)
 
         # —— 其餘參數透傳給 Typst：color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,
                        color=ORANGE).move_to([0, -0.4, 0])   #參數 “**kwargs（color）”
-        win.play(Write(m2), FadeIn(cap("color=ORANGE", m2)), run_time=0.8)
+        win.play(Write(m2), FadeIn(cap("color=ORANGE", m2)), run_time=1.5)
 
         # —— 分式/根號/矩陣 ——
         m3 = TypstMath("mat(1, 2; 3, 4)", font_size=40).move_to([-3.4, -2.2, 0])
         m4 = TypstMath("sqrt(2) approx 1.414", font_size=40).move_to([2.6, -2.2, 0])
-        win.play(Write(m3), FadeIn(cap("mat(1, 2; 3, 4)", m3)), run_time=0.7)
-        win.play(Write(m4), FadeIn(cap("sqrt(2)", m4)), run_time=0.7)
-        win.play(Wait(0.5))   #停留看結果
+        win.play(Write(m3), FadeIn(cap("mat(1, 2; 3, 4)", m3)), run_time=1.3)
+        win.play(Write(m4), FadeIn(cap("sqrt(2)", m4)), run_time=1.3)
+        win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
 
 
@@ -181,21 +181,21 @@ class AutoRouteDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("10-Typst 自動路由", font_size=30, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.4)   #寫出標題
+        win.play(Write(title), run_time=0.9)   #寫出標題
 
         # —— MathTex 照常寫 LaTeX，RTM 內部轉成 Typst 排版（無需本機 LaTeX）——
         mt = MathTex(r"\frac{a}{b} + \sqrt{x}").move_to([0, 1.0, 0])   #參數 “MathTex（自動路由）”
-        win.play(Write(mt), FadeIn(cap("MathTex(\\frac{a}{b}+\\sqrt{x})", mt)), run_time=0.8)
+        win.play(Write(mt), FadeIn(cap("MathTex(\\frac{a}{b}+\\sqrt{x})", mt)), run_time=1.5)
 
         # —— 同一公式用 TypstMath 寫，形狀與位置一致 ——
         tm = TypstMath("a/b + sqrt(x)", font_size=48).move_to([0, -0.6, 0])
-        win.play(Write(tm), FadeIn(cap("TypstMath(a/b + sqrt(x))", tm)), run_time=0.8)
+        win.play(Write(tm), FadeIn(cap("TypstMath(a/b + sqrt(x))", tm)), run_time=1.5)
 
         # —— MathTex 的片段上色等接口照常可用 ——
         mt2 = MathTex(r"E = mc^2").move_to([0, -2.2, 0])
         mt2[0].set_color(YELLOW)
-        win.play(Write(mt2), FadeIn(cap("MathTex 片段上色照常", mt2)), run_time=0.8)
-        win.play(Wait(0.5))   #停留看結果
+        win.play(Write(mt2), FadeIn(cap("MathTex 片段上色照常", mt2)), run_time=1.5)
+        win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
 ```
 

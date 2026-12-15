@@ -60,7 +60,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   # chaîne hexadécimale / tuple d’int 0-255 / int
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   # nom de couleur prédéfini / nom de couleur + paramètre "alpha"
@@ -73,9 +73,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   # sous chaque bloc : le résultat de to_hex()
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   # noter que la ligne du bas provient de to_hex
         self.add(sw, src, hx, hint)   # ajouter les blocs, les deux lignes d’étiquettes et l’indication à la scène
-        win.play(FadeIn(sw), run_time=0.6)   # toute la rangée de blocs apparaît en fondu
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   # les lignes forme source et résultat hex apparaissent en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(FadeIn(sw), run_time=1.2)   # toute la rangée de blocs apparaît en fondu
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   # les lignes forme source et résultat hex apparaissent en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -133,7 +133,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         base = ManimColor("RED")   # couleur de base : nom prédéfini "RED"
         cols = [base.lighter(0.6), base.lighter(0.3), base,   # deux paliers vers le blanc + l’original
@@ -145,9 +145,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   # étiqueter l’appel de mélange au-dessus de chaque bloc
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   # souligner « renvoie un nouvel objet »
         self.add(sw, src, note)   # ajouter les blocs, les étiquettes et la note à la scène
-        win.play(FadeIn(sw), run_time=0.6)   # toute la rangée de blocs apparaît en fondu
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   # les étiquettes et la note apparaissent en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(FadeIn(sw), run_time=1.2)   # toute la rangée de blocs apparaît en fondu
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   # les étiquettes et la note apparaissent en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -187,7 +187,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   # développer trois couleurs de référence en 6
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   # 6 grands blocs de couleur
@@ -202,10 +202,9 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   # étiqueter l’appel au-dessus de la rampe fine
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   # les deux lignes ne diffèrent que par le nombre
-        self.add(sq6, lab6, sq14, lab14, note)   # ajouter les deux rampes et la note à la scène
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   # rampe épaisse d’abord
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   # puis la rampe fine et la note
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #coarse bar first
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #fine bar and note next
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fermer la fenêtre RTM
 ```
 

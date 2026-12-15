@@ -127,7 +127,7 @@ class Page_01_Transform_Core(Scene):
         win.scene = self                          # параметр win.scene
 
         title = Text("Transform core · turn A into B", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. Transform: все документированные параметры переданы явно; исходный объект и цель различаются по форме / положению / цвету ---
         lab1 = VGroup(
@@ -137,8 +137,8 @@ class Page_01_Transform_Core(Scene):
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq = Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         circ = Circle(radius=0.8, color=GREEN).set_fill(GREEN, 0.6).move_to(RIGHT * 2.8 + DOWN * 0.4)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         win.play(                                                    # интерполяция точечного множества плюс дуговой путь
             Transform(sq, circ,                                     # параметры mobject / target_mobject ✓
                       path_func=None,                               # параметр path_func=None ✓ (на следующем шаге подставляется пользовательская функция)
@@ -146,53 +146,60 @@ class Page_01_Transform_Core(Scene):
                       path_arc_axis=OUT,                            # параметр path_arc_axis ✓ (в 2D всегда ось z)
                       path_arc_centers=None,                        # параметр path_arc_centers ✓ (см. «Не продемонстрировано»)
                       replace_mobject_with_target_in_scene=False,   # параметр ✓ (по умолчанию; по завершении исходный объект остаётся в сцене)
-                      run_time=1.5),                                # параметр run_time / **kwargs ✓
-            run_time=1.5,
+                      run_time=2.4),                                # параметр run_time / **kwargs ✓
+            run_time=2.4,
         )
-        win.play(FadeOut(VGroup(lab1, sq)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab1, sq)), run_time=1.0)
 
         # --- 2. path_func у Transform: пользовательский путь интерполяции ---
         lab2 = VGroup(
             Text("Transform(sq2, tri, path_func=arc_up,", font_size=30, color=GREY_B),
-            Text("                      run_time=1.3)", font_size=30, color=GREY_B),
+            Text("                      run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq2 = Square(side_length=1.2, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         tri = Triangle(color=RED).scale(0.8).set_fill(RED, 0.6).move_to(RIGHT * 3.2 + DOWN * 1.2)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Create(sq2), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Create(sq2), run_time=1.0)
         win.play(                                     # интерполированные точки поднимаются по дуге вдоль пользовательского пути, затем возвращаются вниз
-            Transform(sq2, tri, path_func=arc_up, run_time=1.3),
-            run_time=1.3,
+            Transform(sq2, tri, path_func=arc_up, run_time=2.1),
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(lab2, sq2)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab2, sq2)), run_time=1.0)
 
         # --- 3. ReplacementTransform: по завершении исходный объект исчезает, а цель занимает сцену ---
         lab3 = VGroup(
             Text("ReplacementTransform(left, right,", font_size=30, color=GREY_B),
-            Text("                     run_time=1.2)", font_size=30, color=GREY_B),
+            Text("                     run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         left = Text("left", font_size=44, color=BLUE).move_to(LEFT * 3.2 + DOWN * 1.2)
         right = Text("right", font_size=44, color=GREEN).move_to(RIGHT * 3.2 + DOWN * 1.2)
         self.add(left)                              # сначала добавить исходный объект в сцену
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(ReplacementTransform(left, right, run_time=1.2), run_time=1.2)
-        win.play(FadeOut(VGroup(lab3, right)), run_time=0.5)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(ReplacementTransform(left, right, run_time=2.0), run_time=2.0)
+        win.play(FadeOut(VGroup(lab3, right)), run_time=1.0)
 
         # --- 4. MoveToTarget: сначала вызовите generate_target(), чтобы настроить .target, затем воспроизводите ---
         lab4 = VGroup(
             Text("sq3.generate_target(); sq3.target.shift(", font_size=30, color=GREY_B),
             Text("  RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)", font_size=30, color=GREY_B),
-            Text("MoveToTarget(sq3, run_time=1.3)", font_size=30, color=GREY_B),
+            Text("MoveToTarget(sq3, run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq3 = Square(side_length=0.9, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.4 + DOWN * 1.4)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
-        win.play(Create(sq3), run_time=0.5)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
+        win.play(Create(sq3), run_time=1.0)
         sq3.generate_target()                       # параметр mobject.target ✓ (сначала настроить целевое состояние)
         sq3.target.shift(RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)
-        win.play(MoveToTarget(sq3, run_time=1.3), run_time=1.3)
+        win.play(MoveToTarget(sq3, run_time=2.1), run_time=2.1)
 
-        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=1.2)
         win.close()                                 # параметр win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_01_Transform_Core,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Transform-Core.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 «Что делает этот код»: четыре сегмента.

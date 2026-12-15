@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # низкое разрешение: снижает время рендеринга, при этом грани остаются читаемыми
         self.add(surf)   # добавить поверхность в сцену
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # задать наклонный вид
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть синий шахматный узор по умолчанию
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть синий шахматный узор по умолчанию
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # метод: перекрасить шахматный узор на месте
-        win.play(Wait(0.6))   # пауза 0.6 с, чтобы увидеть новые цвета
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # анимировать поворот на 90°
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        win.play(Wait(1.2))   # пауза 1.2 с, чтобы увидеть новые цвета
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # анимировать поворот на 90°
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_range вырезает верхнюю полусферу
         half.set_color(RED)   # перекраска: параметр "color=" у подкласса Surface не действует; вызывайте set_color после создания
         half.shift(RIGHT * 2.5)   # разместить справа
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # подпись слева снизу
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # подпись справа снизу
-        self.add(full, half, tag1, tag2)   # добавить обе сферы и подписи в сцену
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # задать наклонный вид
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть форму сферического сегмента
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # анимировать поворот на 90°
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть форму сферического сегмента
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # анимировать поворот на 90°
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_range вырезает половину трубки
         half.set_color(GREEN)   # перекраска: параметр "color=" у подкласса Surface не действует; вызывайте set_color после создания
         half.shift(RIGHT * 2.5)   # разместить справа
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # подпись слева снизу
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # подпись справа снизу
-        self.add(full, half, tag1, tag2)   # добавить оба тора и подписи в сцену
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # задать наклонный вид
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть сечение полутрубки
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # анимировать поворот на 90°
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть сечение полутрубки
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # анимировать поворот на 90°
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 

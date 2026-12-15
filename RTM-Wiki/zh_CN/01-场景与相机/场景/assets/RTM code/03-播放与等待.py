@@ -88,13 +88,15 @@ class UpdaterDemo(Scene):
         self.play = win.play   #场景方法内部会调 self.play，先接上
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject 级 updater 驱动的方块
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #场景级 updater 驱动的方块
-        self.add(mob, via_scene)   #两个方块上屏
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #左边的说明
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #右边的说明
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #左边的说明
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #右边的说明
+        self.add(mob, via_scene, lbl1, lbl2)   #两个方块和说明一起上屏
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject 级：RTM 每帧驱动，方块持续上移
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #说明跟着方块走，免得方块把自己的说明盖住
 
         def scene_updater(dt):   #场景级：RTM 每帧驱动
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #说明跟着方块走
 
         self.add_updater(scene_updater)   #把函数登记到场景上
         win.play(Wait(0.5))   #等 0.5s：蓝方块上移，红方块也上移

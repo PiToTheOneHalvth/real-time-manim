@@ -48,7 +48,7 @@ class AnimationGroupDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-AnimationGroup", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         l1 = Text("AnimationGroup(sq.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
@@ -57,7 +57,7 @@ class AnimationGroupDemo(Scene):
         sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 2.1)   #紅色方塊
         ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 2.1)   #藍色圓
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 2.1)   #綠色三角
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.4)   #標籤與圖形淡入
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #標籤與圖形淡入
         ag = AnimationGroup(                                      #參數 “*animations”（3 個 .animate 構建器）
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -65,9 +65,9 @@ class AnimationGroupDemo(Scene):
             lag_ratio=0.5,                                        #參數 “lag_ratio”（紅→藍→綠依次啓動）
             rate_func=linear,                                     #參數 “rate_func”（組級）
         )
-        ag.run_time = 1.8                                         #參數 “run_time”（屬性賦值整體拉伸到 1.8s）
+        ag.run_time = 1.8                                         #參數 “run_time”（屬性賦值整體拉伸到 2.9s）
         win.play(ag)   #三個動作依次啓動
-        win.play(Wait(0.6))   #停留看結果
+        win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -117,21 +117,21 @@ class LaggedStartDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-LaggedStart", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         l1 = Text("LaggedStart(*[FadeIn(d, shift=DOWN) for d in dots],", font_size=30, color=GREY_B)
-        l2 = Text("            lag_ratio=0.3, run_time=1.6)", font_size=30, color=GREY_B)
+        l2 = Text("            lag_ratio=0.3, run_time=2.5)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #簽名標籤
         cols = [RED, YELLOW, GREEN, BLUE, PURPLE]   #5 個軌道的顏色
         dots = VGroup(*[Dot(radius=0.18, color=c).shift(LEFT * 4.4 + RIGHT * 2.2 * i + DOWN * 1.8)   #5 個彩色點
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(sig, shift=DOWN), run_time=0.4)   #標籤淡入
+        win.play(FadeIn(sig, shift=DOWN), run_time=0.9)   #標籤淡入
         win.play(LaggedStart(                                    #參數 “*animations”（5 個不同顏色的 FadeIn）
             *[FadeIn(d, shift=DOWN) for d in dots],
             lag_ratio=0.3,                                       #參數 “lag_ratio”（流水式錯峯）
-            run_time=1.6,                                        #參數 “run_time”
+            run_time=2.5,                                        #參數 “run_time”
         ))
-        win.play(Wait(0.6))   #停留看結果
+        win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -176,22 +176,22 @@ class LaggedStartMapDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-LaggedStartMap", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         l1 = Text("LaggedStartMap(ApplyMethod, words,", font_size=30, color=GREY_B)
         l2 = Text("   lambda m: (m.set_color, YELLOW),", font_size=30, color=GREY_B)
-        l3 = Text("   lag_ratio=0.15, run_time=2.0, rate_func=there_and_back)", font_size=28, color=GREY_B)
+        l3 = Text("   lag_ratio=0.15, run_time=3.2, rate_func=there_and_back)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #簽名標籤
         words = Text("manim", font_size=64, color=GREY_B).shift(DOWN * 1.9)   #被逐字染色的詞
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.4)   #標籤與詞淡入
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.9)   #標籤與詞淡入
         win.play(LaggedStartMap(                                 #參數 “animation_class / mobject / arg_creator”
             ApplyMethod, words,
             lambda m: (m.set_color, YELLOW),                     #參數 “arg_creator”（submob -> 參數元組）
             lag_ratio=0.15,                                      #參數 “lag_ratio”
-            run_time=2.0,                                        #參數 “run_time”
+            run_time=3.2,                                        #參數 “run_time”
             rate_func=there_and_back,                            #參數 “**kwargs”（透傳給每個子動畫）
         ))
-        win.play(Wait(0.6))   #停留看結果
+        win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
 ```
 

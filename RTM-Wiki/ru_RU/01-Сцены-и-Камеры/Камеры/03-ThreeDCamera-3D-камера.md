@@ -60,51 +60,15 @@ class CtorAngleDemo(ThreeDScene):
         self.camera.add_fixed_in_frame_mobjects(cap)   #закрепить заголовок на экране, чтобы он не поворачивался вместе с камерой
         cap.to_edge(UP)   #переместить заголовок к верхнему краю изображения
         self.add(axes, cube, cap)   #добавить оси, куб и заголовок в сцену
-        win.play(FadeIn(cube), run_time=0.5)   #куб появляется с растворением: вид уже наклонён
-        win.play(Wait(1.2))   #держать 1.2 с: начальный вид из параметров конструктора применяется сразу
+        win.play(FadeIn(cube), run_time=1.0)   #куб появляется с растворением: вид уже наклонён
+        win.play(Wait(2.0))   #держать 2.0 с: начальный вид из параметров конструктора применяется сразу
         win.close()   #закрыть окно RTM
 
 
-class CtorLightDemo(ThreeDScene):
-    def __init__(self, **kwargs):
         #также передать "light_source_start_point" в конструктор через partial: свет переворачивается на верхне-правую-переднюю сторону
-        super().__init__(camera_class=partial(
-            ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   #создать окно RTM
-        win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
-        self.play = win.play   #метод сцены внутренне вызывает self.play, поэтому сначала подключите его к окну
-        axes = ThreeDAxes()   #стандартные 3D-оси
-        cube = Cube(side_length=1.5).set_color(BLUE)   #синий куб для ориентира
-        cap = Text("ctor light=9U+7R+10O", font_size=30, color=YELLOW)   #заголовок вверху
-        self.camera.add_fixed_in_frame_mobjects(cap)   #закрепить заголовок на экране
-        cap.to_edge(UP)   #переместить заголовок к верхнему краю изображения
-        self.add(axes, cube, cap)   #добавить оси, куб и заголовок в сцену
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #явно вернуть вид к углу предыдущего сегмента, чтобы сравнить только освещение
-        win.play(FadeIn(cube), run_time=0.5)   #куб появляется с растворением: его светлые/тёмные грани противоположны предыдущему сегменту
-        win.play(Wait(1.0))   #держать 1.0 с
-        win.close()   #закрыть окно RTM
 
 
-class CtorShadingDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #создать окно RTM
-        win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
-        self.play = win.play   #метод сцены внутренне вызывает self.play, поэтому сначала подключите его к окну
-        axes = ThreeDAxes()   #стандартные 3D-оси
-        cube = Cube(side_length=1.5).set_color(BLUE)   #синий куб для ориентира
-        cap = Text("should_apply_shading=True", font_size=30, color=YELLOW)   #заголовок вверху
-        self.camera.add_fixed_in_frame_mobjects(cap)   #закрепить заголовок на экране
-        cap.to_edge(UP)   #переместить заголовок к верхнему краю изображения
-        self.add(axes, cube, cap)   #добавить оси, куб и заголовок в сцену
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #явно задать вид
-        win.play(FadeIn(cube), run_time=0.5)   #куб появляется с растворением: грани имеют разную яркость
-        win.play(Wait(0.7))   #держать 0.7 с
-        self.camera.should_apply_shading = False   #отключить затенение: все грани становятся одного цвета
-        cap.become(Text("should_apply_shading=False", font_size=30, color=YELLOW).to_edge(UP))   #соответственно заменить текст заголовка
-        win.play(Wait(1.0))   #держать 1.0 с, чтобы увидеть однотонный цвет
-        win.close()   #закрыть окно RTM
+
 ```
 
 Что делает этот код: три контрастных сегмента.
@@ -173,54 +137,18 @@ class ViewZoomDemo(ThreeDScene):
         cam.add_fixed_in_frame_mobjects(info)   #закрепить показания на экране тоже
         self.add(axes, cube, cap, info)   #добавить оси, куб, заголовок и показания в сцену
         self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #явно задать вид
-        win.play(FadeIn(cube), run_time=0.5)   #куб появляется с растворением
+        win.play(FadeIn(cube), run_time=1.0)   #куб появляется с растворением
         cam.set_focal_distance(18.0)   #изменить фокусное расстояние: применяется сразу
         cam.set_zoom(1.15)   #изменить масштаб: применяется сразу
         info.become(Text("phi=%.2f theta=%.2f gamma=%.2f zoom=%.2f focal=%.1f" % (
             cam.get_phi(), cam.get_theta(), cam.get_gamma(), cam.get_zoom(), cam.get_focal_distance()),
             font_size=24, color=WHITE).next_to(cap, DOWN))   #обновить показания
-        win.play(Wait(1.2))   #держать 1.2 с, чтобы увидеть приближённую картинку
+        win.play(Wait(2.0))   #держать 2.0 с, чтобы увидеть приближённую картинку
         win.close()   #закрыть окно RTM
 
 
-class ViewTrackerDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #создать окно RTM
-        win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
-        self.play = win.play   #метод сцены внутренне вызывает self.play, поэтому сначала подключите его к окну
-        cam = self.camera   #встроенная ThreeDCamera сцены ThreeDScene
-        axes = ThreeDAxes()   #стандартные 3D-оси
-        cube = Cube(side_length=1.5).set_color(BLUE)   #синий куб для ориентира
-        cap = Text("get_value_trackers()[1].animate.set_value(-1.2)", font_size=26, color=YELLOW)   #заголовок вверху
-        cam.add_fixed_in_frame_mobjects(cap)   #закрепить заголовок на экране
-        cap.to_edge(UP)   #переместить заголовок к верхнему краю изображения
-        self.add(axes, cube, cap)   #добавить оси, куб и заголовок в сцену
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #явно задать вид
-        trackers = cam.get_value_trackers()   #5 ValueTracker: phi, theta, focal_distance, gamma, zoom
-        win.play(FadeIn(cube), run_time=0.5)   #куб появляется с растворением
-        win.play(trackers[1].animate.set_value(-1.2), run_time=1.0)   #анимировать трекер theta: камера совершает облёт
-        win.play(Wait(0.6))   #держать 0.6 с и завершить
-        win.close()   #закрыть окно RTM
 
 
-class ViewAngleDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #создать окно RTM
-        win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
-        self.play = win.play   #метод сцены внутренне вызывает self.play, поэтому сначала подключите его к окну
-        cam = self.camera   #встроенная ThreeDCamera сцены ThreeDScene
-        axes = ThreeDAxes()   #стандартные 3D-оси
-        cube = Cube(side_length=1.5).set_color(BLUE)   #синий куб для ориентира
-        cap = Text("set_phi(0.6) / set_gamma(0.25)", font_size=28, color=YELLOW)   #заголовок вверху
-        cam.add_fixed_in_frame_mobjects(cap)   #закрепить заголовок на экране
-        cap.to_edge(UP)   #переместить заголовок к верхнему краю изображения
-        self.add(axes, cube, cap)   #добавить оси, куб и заголовок в сцену
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #явно задать вид
-        win.play(FadeIn(cube), run_time=0.5)   #куб появляется с растворением
-        cam.set_phi(0.6)   #изменить полярный угол: применяется сразу, более пологий вид сверху
-        cam.set_gamma(0.25)   #изменить угол крена: применяется сразу, картинка вращается вокруг оси вида
-        win.play(Wait(1.2))   #держать 1.2 с, чтобы увидеть вид после скачка
-        win.close()   #закрыть окно RTM
 ```
 
 Что делает этот код: каждый сегмент демонстрирует один из способов использования.
@@ -282,13 +210,13 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #метка: зафиксирована только ориентация, положение остаётся в 3D-пространстве
         self.add(axes, cube, tag, title)   #добавить четыре объекта в сцену: add_fixed_* камеры только регистрирует режим отрисовки, но не добавляет объект за вас
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #явно задать вид
-        win.play(Wait(0.8))   #держать 0.8 с, чтобы увидеть положение двух объектов
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   #облёт на 90°: заголовок не сдвигается, метка движется вместе с кубом по картинке
-        win.play(Wait(0.4))   #держать 0.4 с
+        win.play(Wait(1.5))   #держать 1.5 с, чтобы увидеть положение двух объектов
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #облёт на 90°: заголовок не сдвигается, метка движется вместе с кубом по картинке
+        win.play(Wait(0.9))   #держать 0.9 с
         cam.remove_fixed_in_frame_mobjects(title)   #отменить закрепление на экране
         cam.remove_fixed_orientation_mobjects(tag)   #отменить фиксацию ориентации
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   #ещё один облёт: оба объекта становятся обычными 3D-объектами
-        win.play(Wait(0.4))   #держать 0.4 с и завершить
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #ещё один облёт: оба объекта становятся обычными 3D-объектами
+        win.play(Wait(1.6))   #держать 1.6 с и завершить
         win.close()   #закрыть окно RTM
 ```
 
@@ -347,31 +275,10 @@ class ProjectDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN)   #вывести результат проекции на экран
         cam.add_fixed_in_frame_mobjects(info)   #закрепить показания на экране
         self.add(info)   #добавить показания в сцену
-        win.play(Wait(1.2))   #держать 1.2 с, чтобы увидеть значения проекции
+        win.play(Wait(2.0))   #держать 2.0 с, чтобы увидеть значения проекции
         win.close()   #закрыть окно RTM
 
 
-class ExponentialDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #создать окно RTM
-        win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
-        self.play = win.play   #метод сцены внутренне вызывает self.play, поэтому сначала подключите его к окну
-        cam = self.camera   #встроенная ThreeDCamera сцены ThreeDScene
-        axes = ThreeDAxes()   #стандартные 3D-оси
-        near = Cube(side_length=1.2).set_color(BLUE)   #ближний куб
-        far = Cube(side_length=1.2).set_color(GREEN).shift(DOWN * 2.5 + RIGHT * 2.5)   #дальний куб
-        cap = Text("exponential_projection=False", font_size=28, color=YELLOW)   #заголовок вверху
-        cam.add_fixed_in_frame_mobjects(cap)   #закрепить заголовок на экране
-        cap.to_edge(UP)   #переместить заголовок к верхнему краю изображения
-        self.add(axes, near, far, cap)   #добавить оси, два куба и заголовок в сцену
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #явно задать вид
-        cam.set_focal_distance(6.0)   #уменьшить фокусное расстояние: перспектива сильнее, поэтому разница между двумя проекциями заметнее
-        win.play(FadeIn(near, far), run_time=0.5)   #два куба появляются с растворением
-        win.play(Wait(0.8))   #держать 0.8 с, чтобы увидеть обычную проекцию
-        cam.exponential_projection = True   #переключиться на экспоненциальную проекцию: дальние объекты больше не увеличиваются чрезмерно
-        cap.become(Text("exponential_projection=True", font_size=28, color=YELLOW).to_edge(UP))   #соответственно заменить текст заголовка
-        win.play(Wait(1.0))   #держать 1.0 с для сравнения
-        win.close()   #закрыть окно RTM
 ```
 
 Что делает этот код: сегмент 1 проецирует начало координат и два единичных вектора `RIGHT` и `UP` в экранные координаты и выводит их — обратите внимание, что проекция вычисляется для **текущего вида**, поэтому спрашивать имеет смысл только после установки наклонного вида.

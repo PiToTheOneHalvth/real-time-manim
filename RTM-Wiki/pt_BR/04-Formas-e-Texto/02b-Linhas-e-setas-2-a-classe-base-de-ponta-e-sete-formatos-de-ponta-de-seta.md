@@ -57,42 +57,42 @@ class TipsBaseDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02b-add_tip / get_tip / tip_length", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— linhas não têm ponta por padrão; add_tip() instala uma na hora ——
         ln1 = Line([-5.5, 2.0, 0], [0.5, 2.0, 0], color=BLUE, stroke_width=7)   # Line não tem ponta por padrão
         c1 = Text("Line (no tip yet)", font_size=22, color=GREY_B).next_to(ln1, DOWN, buff=0.15)
-        win.play(Create(ln1), FadeIn(c1), run_time=0.6)   # desenha a linha nua + legenda
+        win.play(Create(ln1), FadeIn(c1), run_time=1.2)   # desenha a linha nua + legenda
 
         # —— tip_length é informado na construção; get_tip() obtém o objeto de ponta de volta ——
         ln2 = Line([-5.5, 0.75, 0], [0.5, 0.75, 0], color=RED, stroke_width=7, tip_length=0.6)   # informa tip_length na construção
         c2 = Text("tip_length=0.6 + add_tip() + get_tip()", font_size=20, color=GREY_B)
         c2.next_to(ln2, DOWN, buff=0.15)   # a legenda fica abaixo
-        win.play(Create(ln2), run_time=0.5)   # desenha a linha nua primeiro
-        win.play(ln2.animate.add_tip(), run_time=0.5)   # instala a ponta com tip_length=0.6
+        win.play(Create(ln2), run_time=1.0)   # desenha a linha nua primeiro
+        win.play(ln2.animate.add_tip(), run_time=1.0)   # instala a ponta com tip_length=0.6
         tip = ln2.get_tip()   # obtém de volta a ponta recém-instalada (get_tip não recebe argumentos)
-        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.4)   # colore a ponta de amarelo para provar que foi obtida
+        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.9)   # colore a ponta de amarelo para provar que foi obtida
 
         # —— at_start: instala a ponta na extremidade inicial ——
         ln3 = Line([-5.5, -0.5, 0], [0.5, -0.5, 0], color=GREEN, stroke_width=7)   # o início fica à esquerda
         c3 = Text("add_tip(at_start=True)", font_size=22, color=GREY_B).next_to(ln3, DOWN, buff=0.15)
-        win.play(Create(ln3), run_time=0.4)   # desenha a linha nua primeiro
-        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=0.5)   # instala a ponta na extremidade esquerda
+        win.play(Create(ln3), run_time=0.9)   # desenha a linha nua primeiro
+        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=1.0)   # instala a ponta na extremidade esquerda
 
         # —— tip=: informa diretamente uma instância de ponta pronta ——
         ln4 = Line([-5.5, -1.75, 0], [0.5, -1.75, 0], color=TEAL, stroke_width=7)   # prestes a instalar uma ponta quadrada
         c4 = Text("add_tip(tip=ArrowSquareTip(...))", font_size=18, color=GREY_B)
         c4.next_to(ln4, DOWN, buff=0.15)   # a legenda fica abaixo
-        win.play(Create(ln4), run_time=0.4)   # desenha a linha nua primeiro
-        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=0.5)   # instala a instância pronta da ponta quadrada
+        win.play(Create(ln4), run_time=0.9)   # desenha a linha nua primeiro
+        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=1.0)   # instala a instância pronta da ponta quadrada
 
         # —— qualquer arco também pode receber uma ponta (uma cabeça de seta na cauda do arco) ——
         arc = Arc(radius=1.1, start_angle=-PI / 4, angle=PI / 2, color=YELLOW, stroke_width=7)
         arc.shift([4.6, 1.0, 0])   # um arco no canto superior direito
         c5 = Text("arc.add_tip(tip_length=0.3)", font_size=22, color=GREY_B).move_to([4.6, -0.6, 0])
-        win.play(Create(arc), run_time=0.5)   # desenha o arco primeiro
-        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=0.5)   # instala uma ponta na cauda do arco + legenda
-        win.play(Wait(0.6))   # pausa de 0,6 s
+        win.play(Create(arc), run_time=1.0)   # desenha o arco primeiro
+        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=1.0)   # instala uma ponta na cauda do arco + legenda
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -153,7 +153,7 @@ class TipShapesDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02b-7 tip shapes (tip_shape=...)", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         names = ["StealthTip", "ArrowTriangleTip", "ArrowTriangleFilledTip",
                  "ArrowCircleTip", "ArrowCircleFilledTip",
@@ -166,8 +166,8 @@ class TipShapesDemo(Scene):
             a = Arrow([-5.2, y, 0], [2.2, y, 0], buff=0, stroke_width=6,
                       tip_shape=shape)   # tip_shape recebe uma "classe", sem parênteses
             lab = Text(name, font_size=22, color=GREY_B).next_to(a, RIGHT, buff=0.3)
-            win.play(Create(a), FadeIn(lab), run_time=0.45)   # desenha a seta + a legenda com o nome da classe
-        win.play(Wait(0.6))   # pausa de 0,6 s
+            win.play(Create(a), FadeIn(lab), run_time=1.0)   # desenha a seta + a legenda com o nome da classe
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

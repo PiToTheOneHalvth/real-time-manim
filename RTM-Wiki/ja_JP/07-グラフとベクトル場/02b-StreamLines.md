@@ -52,10 +52,10 @@ class StreamLinesCreateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02b-StreamLines-create", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
         lab = Text("sl.create(run_time=..., lag_ratio=...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # シグネチャラベル
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 場の関数
         sl = StreamLines(
             func,                                   # 引数 "func"
@@ -65,8 +65,8 @@ class StreamLinesCreateDemo(Scene):
             max_anchors_per_line=15,                # アンカーを間引く: 構築が速くなり、線が滑らかに
             virtual_time=1,                         # 引数 "virtual_time": シミュレートする軌跡の持続時間
         )
-        win.play(sl.create(run_time=1.4), run_time=1.4)   # ランダムな順序で線を1本ずつ描画
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(sl.create(run_time=2.3), run_time=2.3)   # ランダムな順序で線を1本ずつ描画
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -97,10 +97,10 @@ class StreamLinesFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02b-StreamLines-flow", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
         lab = Text("start_animation(flow_speed=1.5, time_width=0.5) ... end_animation()",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # シグネチャラベル
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 場の関数
         sl = StreamLines(
             func,                                   # 引数 "func"
@@ -110,11 +110,11 @@ class StreamLinesFlowDemo(Scene):
             max_anchors_per_line=15,                # アンカーを間引く
             virtual_time=1,                         # 引数 "virtual_time"
         )
-        win.play(sl.create(run_time=0.8), run_time=0.8)   # まず流線を描画
+        win.play(sl.create(run_time=1.5), run_time=1.5)   # まず流線を描画
         self.add(sl)   # "sl"自体をシーンに追加: アップデータはsl上にあり、追加しないと場全体が真っ黒になる
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   # 引数 "flow_speed" / "time_width"
-        win.play(Wait(2.0))   # 光点が線に沿って2秒間流れ続ける
-        win.play(sl.end_animation(), run_time=0.6)   # 連続アニメーションをスムーズに終了
+        win.play(Wait(3.2))   # 光点が線に沿って2秒間流れ続ける
+        win.play(sl.end_animation(), run_time=1.2)   # 連続アニメーションをスムーズに終了
         win.close()   # RTMウィンドウを閉じる
 ```
 

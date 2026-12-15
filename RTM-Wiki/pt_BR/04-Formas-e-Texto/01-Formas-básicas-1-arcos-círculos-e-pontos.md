@@ -56,7 +56,7 @@ class ArcDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Arc family", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Arc: radius / start_angle / angle / arc_center ——
         arc = Arc(radius=1.2, start_angle=0, angle=PI, color=BLUE, stroke_width=8,
@@ -64,8 +64,8 @@ class ArcDemo(Scene):
         cdot = Dot([-4.6, -1.0, 0], radius=0.06, color=YELLOW)   # ponto do centro = arc_center
         l1 = Text("Arc(angle=PI)", font_size=24, color=GREY_B)   # rótulo do arco
         l1.next_to(arc, DOWN, buff=0.3)   # posiciona logo abaixo do arco
-        win.play(Create(arc), FadeIn(cdot), run_time=0.8)   # desenha o arco e marca o centro com um ponto
-        win.play(FadeIn(l1), run_time=0.3)   # surge o rótulo
+        win.play(Create(arc), FadeIn(cdot), run_time=1.5)   # desenha o arco e marca o centro com um ponto
+        win.play(FadeIn(l1), run_time=0.8)   # surge o rótulo
 
         # —— ArcBetweenPoints: angle controla a direção e o tamanho da curvatura ——
         ab1 = ArcBetweenPoints([-1.7, -0.3, 0], [1.7, -0.3, 0], angle=PI / 2,
@@ -74,8 +74,8 @@ class ArcDemo(Scene):
                                color=ORANGE, stroke_width=8)   # ângulo negativo (horário): arqueia para cima formando uma colina
         lu = Text("angle=+PI/2", font_size=24, color=GREY_B).next_to(ab1, UP, buff=0.15)
         ld = Text("angle=-PI/2", font_size=24, color=GREY_B).next_to(ab2, DOWN, buff=0.15)
-        win.play(Create(ab1), FadeIn(lu), run_time=0.7)   # arco de ângulo positivo + rótulo superior
-        win.play(Create(ab2), FadeIn(ld), run_time=0.7)   # arco de ângulo negativo + rótulo inferior
+        win.play(Create(ab1), FadeIn(lu), run_time=1.3)   # arco de ângulo positivo + rótulo superior
+        win.play(Create(ab2), FadeIn(ld), run_time=1.3)   # arco de ângulo negativo + rótulo inferior
 
         # —— TangentialArc: arco de canto para duas linhas que se intersectam (corner escolhe o quadrante) ——
         ln1 = DashedLine([3.1, -1.0, 0], [6.1, -1.0, 0], color=GREY_B)   # linha horizontal que participa da interseção
@@ -83,9 +83,9 @@ class ArcDemo(Scene):
         ta = TangentialArc(ln1, ln2, radius=0.9, corner=(1, 1), color=TEAL)   # arco de canto na interseção
         lt = Text("TangentialArc(corner=(1,1))", font_size=22, color=GREY_B)
         lt.next_to(ln1, DOWN, buff=0.25)   # posiciona abaixo da linha tracejada horizontal para não sobrepor as linhas auxiliares
-        win.play(Create(ln1), Create(ln2), run_time=0.6)   # desenha primeiro as duas linhas auxiliares
-        win.play(Create(ta), FadeIn(lt), run_time=0.7)   # depois o arco de canto + rótulo
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Create(ln1), Create(ln2), run_time=1.2)   # desenha primeiro as duas linhas auxiliares
+        win.play(Create(ta), FadeIn(lt), run_time=1.3)   # depois o arco de canto + rótulo
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -134,24 +134,24 @@ class CurvedArrowDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-CurvedArrow / CurvedDoubleArrow", font_size=32, color=YELLOW)
         title.to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ca1 = CurvedArrow([-3.2, 1.4, 0], [3.2, 1.4, 0], color=BLUE, stroke_width=6)   # angle padrão=TAU/4: mergulha formando um vale
         l1 = Text("CurvedArrow (default angle)", font_size=24, color=GREY_B)
         l1.next_to(ca1, UP, buff=0.1)   # coloca o rótulo acima da seta
-        win.play(Create(ca1), FadeIn(l1), run_time=0.8)   # desenha a seta curva com curvatura padrão
+        win.play(Create(ca1), FadeIn(l1), run_time=1.5)   # desenha a seta curva com curvatura padrão
 
         ca2 = CurvedArrow([-3.2, -0.4, 0], [3.2, -0.4, 0], angle=-TAU / 4,
                           color=GREEN, stroke_width=6)   # ângulo negativo: a curvatura inverte (arqueia para cima formando uma colina)
         l2 = Text("CurvedArrow(angle=-TAU/4)", font_size=24, color=GREY_B)
         l2.next_to(ca2, DOWN, buff=0.15)   # coloca o rótulo abaixo (a curva é alta no meio e baixa nas pontas)
-        win.play(Create(ca2), FadeIn(l2), run_time=0.8)   # desenha a seta curva com curvatura invertida
+        win.play(Create(ca2), FadeIn(l2), run_time=1.5)   # desenha a seta curva com curvatura invertida
 
         cda = CurvedDoubleArrow([-3.2, -2.3, 0], [3.2, -2.3, 0], color=RED, stroke_width=6)   # uma ponta em cada extremidade
         l3 = Text("CurvedDoubleArrow", font_size=24, color=GREY_B)
         l3.next_to(cda, UP, buff=0.2)   # coloca o rótulo dentro do vale (o lado côncavo, para permanecer na tela)
-        win.play(Create(cda), FadeIn(l3), run_time=0.8)   # desenha a seta curva de duas pontas
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Create(cda), FadeIn(l3), run_time=1.5)   # desenha a seta curva de duas pontas
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -203,7 +203,7 @@ class CircleDotDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Circle / Dot", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Circle.surround(): escala um círculo até ele envolver qualquer objeto ——
         sq = Square(side_length=1.3, color=GREEN, fill_opacity=0.4).shift(LEFT * 4.2)   # o quadrado a ser envolvido
@@ -211,17 +211,17 @@ class CircleDotDemo(Scene):
         l1 = Text("Circle.surround()", font_size=24, color=GREY_B)
         l1.next_to(sq, DOWN, buff=0.5)   # coloca o rótulo abaixo do quadrado
         self.add(sq)   # primeiro adiciona o quadrado à cena de forma estática
-        win.play(FadeIn(cir), run_time=0.5)   # primeiro mostra o círculo pequeno que não envolve nada
-        win.play(cir.animate.surround(sq), run_time=0.8)   # o círculo se move e escala até envolver exatamente o quadrado (margem de 1.2x)
-        win.play(FadeIn(l1), run_time=0.3)   # surge o rótulo
+        win.play(FadeIn(cir), run_time=1.0)   # primeiro mostra o círculo pequeno que não envolve nada
+        win.play(cir.animate.surround(sq), run_time=1.5)   # o círculo se move e escala até envolver exatamente o quadrado (margem de 1.2x)
+        win.play(FadeIn(l1), run_time=0.8)   # surge o rótulo
         pdot = Dot(cir.point_at_angle(45 * DEGREES), radius=0.07, color=YELLOW)   # pega um ponto a 45° no círculo
-        win.play(FadeIn(pdot), run_time=0.3)   # marca esse ponto no círculo
+        win.play(FadeIn(pdot), run_time=0.8)   # marca esse ponto no círculo
 
         # —— Padrões de Circle: radius=None significa 1, color=RED ——
         red_c = Circle().shift(RIGHT * 3.0)   # padrão: raio 1, contorno vermelho
         l2 = Text("Circle() default: r=1, RED", font_size=24, color=GREY_B)
         l2.next_to(red_c, DOWN, buff=0.35)   # coloca o rótulo abaixo do círculo vermelho
-        win.play(Create(red_c), FadeIn(l2), run_time=0.7)   # desenha o círculo vermelho padrão
+        win.play(Create(red_c), FadeIn(l2), run_time=1.3)   # desenha o círculo vermelho padrão
 
         # —— Dot: point / radius / color / fill_opacity ——
         d1 = Dot(point=[0.6, -2.5, 0])   # padrão: raio 0.08, preenchido de branco
@@ -229,9 +229,9 @@ class CircleDotDemo(Scene):
         d3 = Dot(point=[3.8, -2.5, 0], radius=0.12, color=TEAL, fill_opacity=0.5)   # um ponto azul-petróleo semitransparente
         l3 = Text("Dot(radius=...)", font_size=24, color=GREY_B)
         l3.next_to(d2, DOWN, buff=0.4)   # coloca o rótulo abaixo do ponto do meio (longe do rótulo do círculo vermelho)
-        win.play(FadeIn(d1), FadeIn(d2), FadeIn(d3), run_time=0.5)   # surge os três pontos juntos
-        win.play(FadeIn(l3), run_time=0.3)   # surge o rótulo
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(FadeIn(d1), FadeIn(d2), FadeIn(d3), run_time=1.0)   # surge os três pontos juntos
+        win.play(FadeIn(l3), run_time=0.8)   # surge o rótulo
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 

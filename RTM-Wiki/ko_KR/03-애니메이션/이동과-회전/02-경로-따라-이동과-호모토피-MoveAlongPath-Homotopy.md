@@ -39,16 +39,16 @@ class MoveAlongPathDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 이름의 RTM 창에 바인딩합니다.
         title = Text("02-MoveAlongPath", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
-        sig = Text("MoveAlongPath(dot, path, run_time=2.0, rate_func=linear)",
+        sig = Text("MoveAlongPath(dot, path, run_time=3.2, rate_func=linear)",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         path = Circle(radius=1.9, color=GREY_B).shift(DOWN * 0.9)   # 회색 원형 경로
         dot = Dot(radius=0.14, color=ORANGE).move_to(path.point_from_proportion(0.0))   # 시작점에 있는 주황색 점
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(dot), run_time=0.4)   # 라벨과 점을 페이드 인합니다
-        win.play(Create(path, run_time=0.8, rate_func=linear))   # 경로를 그립니다(궤적이 보이도록)
-        win.play(MoveAlongPath(dot, path, run_time=2.0, rate_func=linear))   # 매개변수 "path / run_time / rate_func"
-        win.play(Wait(0.6))   # 결과를 보기 위해 잠시 유지합니다
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(dot), run_time=0.9)   # 라벨과 점을 페이드 인합니다
+        win.play(Create(path, run_time=1.5, rate_func=linear))   # 경로를 그립니다(궤적이 보이도록)
+        win.play(MoveAlongPath(dot, path, run_time=3.2, rate_func=linear))   # 매개변수 "path / run_time / rate_func"
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -97,18 +97,18 @@ class HomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 이름의 RTM 창에 바인딩합니다.
         title = Text("02-Homotopy", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
-        sig = Text("Homotopy(wave, rect, run_time=2.0, rate_func=linear)",
+        sig = Text("Homotopy(wave, rect, run_time=3.2, rate_func=linear)",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         rect = Rectangle(width=4.4, height=1.6, color=YELLOW).set_fill(YELLOW, 0.35).shift(DOWN * 1.2)   # 노란 사각형
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(rect), run_time=0.4)   # 라벨과 사각형을 페이드 인합니다
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(rect), run_time=0.9)   # 라벨과 사각형을 페이드 인합니다
 
         def wave(x, y, z, t):   # 매개변수 "homotopy": (x, y, z, t) -> (x', y', z')
             return (x, y + 0.45 * np.sin(2.2 * x + 2.0 * np.pi * t), z)
 
-        win.play(Homotopy(wave, rect, run_time=2.0, rate_func=linear))   # 매개변수 "homotopy / run_time / rate_func"
-        win.play(Wait(0.6))   # 결과를 보기 위해 잠시 유지합니다
+        win.play(Homotopy(wave, rect, run_time=3.2, rate_func=linear))   # 매개변수 "homotopy / run_time / rate_func"
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 ```
 

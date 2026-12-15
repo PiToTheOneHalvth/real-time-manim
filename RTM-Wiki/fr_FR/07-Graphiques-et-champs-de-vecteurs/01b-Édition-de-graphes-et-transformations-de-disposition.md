@@ -32,19 +32,20 @@ class GetItemDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01b-Graph-getitem", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
         lab = Text("g[2].animate.shift(...)   g[(1,2)].animate.set_stroke(...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # étiquette de signature
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu depuis le bas
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1)],   # quatre sommets sur un anneau
             layout="circular", layout_scale=2.2,             # disposition circulaire
             labels=True, label_fill_color=BLACK,             # étiquettes numériques des sommets
         )
-        win.play(Create(g), run_time=0.8)   # dessine tout le graphe trait par trait
-        win.play(g[2].animate.shift(UP + LEFT), run_time=0.8)   # paramètre "k" : déplace le sommet 2 ; ses arêtes suivent automatiquement
-        win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=0.5)   # paramètre "k" : épaissit et recolore l'arête (1,2)
-        win.play(Wait(0.6))   # attend 0,6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.5)   #draw the whole graph
+        win.play(g[2].animate.shift(UP + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
+        win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=1.0)   #param "k": thicken and recolour edge (1,2)
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -99,22 +100,22 @@ class GraphAddDemo(Scene):
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # les méthodes dynamiques du graphe rejouent les animations en interne : reliez "self.play" à win.play au préalable
         title = Text("01b-Graph-add", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
         lab = Text("g.animate.add_edges((1,4), positions=..., labels=True)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # étiquette de signature
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu depuis le bas
         g = Graph(
             [1, 2, 3], [(1, 2), (2, 3)],   # commence avec trois sommets et deux arêtes
             layout="circular", layout_scale=2.0,   # disposition circulaire
             labels=True, label_fill_color=BLACK,   # étiquettes numériques des sommets
         )
-        win.play(Create(g), run_time=0.6)   # dessine le graphe initial trait par trait
+        win.play(Create(g), run_time=1.2)   # dessine le graphe initial trait par trait
         win.play(g.animate.add_edges((1, 4), positions={4: [3.2, 1.2, 0]},   # paramètres "*edges" / "positions"
-                                     labels=True), run_time=0.8)   # la nouvelle arête pousse en même temps que le nouveau sommet 4
+                                     labels=True), run_time=1.5)   # la nouvelle arête pousse en même temps que le nouveau sommet 4
         win.play(g.animate.add_vertices(5, positions={5: [3.2, -1.4, 0]},   # paramètre "*vertices"
-                                         labels=True), run_time=0.6)   # ajoute uniquement un sommet isolé 5
-        win.play(g.animate.add_edges((4, 5)), run_time=0.5)   # relie ensuite les deux nouveaux sommets 4 et 5
-        win.play(Wait(0.6))   # attend 0,6 s
+                                         labels=True), run_time=1.2)   # ajoute uniquement un sommet isolé 5
+        win.play(g.animate.add_edges((4, 5)), run_time=1.0)   # relie ensuite les deux nouveaux sommets 4 et 5
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -163,19 +164,20 @@ class GraphRemoveDemo(Scene):
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # les méthodes dynamiques du graphe rejouent les animations en interne : reliez "self.play" à win.play au préalable
         title = Text("01b-Graph-remove", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
         lab = Text("g.animate.remove_edges((1,3))  then  g.animate.remove_vertices(4)",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # étiquette de signature
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu depuis le bas
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1), (1, 3)],   # quatre sommets sur un anneau plus une corde
             layout="circular", layout_scale=2.2,   # disposition circulaire
             labels=True, label_fill_color=BLACK,   # étiquettes numériques des sommets
         )
-        win.play(Create(g), run_time=0.8)   # dessine tout le graphe trait par trait
-        win.play(g.animate.remove_edges((1, 3)), run_time=0.5)   # paramètre "*edges" : supprime seulement les arêtes, conserve les sommets
-        win.play(g.animate.remove_vertices(4), run_time=0.5)   # paramètre "*vertices" : supprime le sommet et ses arêtes incidentes
-        win.play(Wait(0.6))   # attend 0,6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.5)   #draw the whole graph
+        win.play(g.animate.remove_edges((1, 3)), run_time=1.0)   #param "*edges": remove edges, keep vertices
+        win.play(g.animate.remove_vertices(4), run_time=1.0)   #param "*vertices": remove vertices and their edges
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -221,26 +223,26 @@ class GraphChangeLayoutDemo(Scene):
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   # les méthodes dynamiques du graphe rejouent les animations en interne : reliez "self.play" à win.play au préalable
         title = Text("01b-Graph-change_layout", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
         lab = VGroup(
             Text('g.animate.change_layout("spring", layout_config={"seed":7})',
                  font_size=26, color=GREY_B),
             Text("g.animate.change_layout({1:[-3.2,0,0], ...})  # manual",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # étiquette de signature sur deux lignes
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu depuis le bas
         g = Graph(
             [1, 2, 3, 4, 5], [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)],   # cinq sommets sur un anneau
             layout="circular", layout_scale=2.2,   # disposition circulaire initiale
             labels=True, label_fill_color=BLACK,   # étiquettes numériques des sommets
         )
-        win.play(Create(g), run_time=0.6)   # dessine tout le graphe trait par trait
+        win.play(Create(g), run_time=1.2)   # dessine tout le graphe trait par trait
         win.play(g.animate.change_layout("spring", layout_config={"seed": 7}),   # paramètre "layout"
-                 run_time=1.0)   # chaque sommet se déplace vers la nouvelle disposition, les arêtes suivent
+                 run_time=1.7)   # chaque sommet se déplace vers la nouvelle disposition, les arêtes suivent
         win.play(g.animate.change_layout(
             {1: [-3.2, 0, 0], 2: [-1.6, 0, 0], 3: [0, 0, 0],   # un dictionnaire de coordonnées écrit à la main est aussi une disposition valide
-             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.0)   # cette fois, aligne les cinq sommets horizontalement
-        win.play(Wait(0.6))   # attend 0,6 s
+             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.7)   # cette fois, aligne les cinq sommets horizontalement
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

@@ -66,27 +66,21 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # die Gitterebene mit Create zeichnen
         self.plane = plane   # get_vector / add_vector lesen beide self.plane, daher von Hand anhängen
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.2))   # 0,6 s pausieren
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # das Gitter entfernen
         self.add_axes(animate=True, color=WHITE)   # die Achsen mit Create zeichnen
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(Wait(0.9))   # 0,5.5 s pausieren
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # i_hat / j_hat auf den Bildschirm bringen, in der Konturstärke des Konstruktors
-        win.play(Wait(0.8))   # 0,8 s pausieren und beenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 
 
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   # Standard-Konturstärke
-    TAG = "6.0"
 
 
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   # eine Stufe dünner
-    TAG = "2.0"
 ```
 
 Was dieser Code tut: Der erste Clip (Konturstärke 6.0) verwendet `add_plane(animate=True)`, um das Gitter mit `Create` zu zeichnen, und hängt es von Hand an `self.plane`; nachdem das Gitter entfernt wurde, zeichnet er mit `add_axes(animate=True, color=WHITE)` die Achsen und bringt schließlich die Standard-`i_hat`/`j_hat` auf den Bildschirm — die Dicke der Basisvektoren ist der Konstruktorparameter. Der zweite Clip ist bis auf die Konturstärke `2.0` Wort für Wort gleich, und beide Clips werden für den Vergleich zu einem Video zusammengefügt.
@@ -137,12 +131,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # den Vektor aus Koordinaten bauen, mit GrowArrow eintreten
-        win.play(Wait(0.8))   # 0,8 s pausieren
+        win.play(Wait(1.5))   # 0,8 s pausieren
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # nur den Arrow bauen: nicht zur Szene hinzugefügt, nicht registriert
         self.add(arrow)   # selbst entscheiden, wann er hinzugefügt wird
-        win.play(Wait(0.8))   # 0,8 s pausieren und beenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -200,18 +194,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # die Spaltenmatrix [2, 1] schreiben und in der Vordergrundebene registrieren
-        win.play(Wait(0.8))   # 0,8 s pausieren
+        win.play(Wait(1.5))   # 0,8 s pausieren
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # neben dem Vektor eine Beschriftung mit Write schreiben; ein einzelnes Zeichen wird als Pfeilbuchstabe v gesetzt
-        win.play(Wait(0.8))   # 0,8 s pausieren
+        win.play(Wait(1.5))   # 0,8 s pausieren
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # baut nur die Beschriftung, spielt keine Animation ab; alle Parameter sind hier
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # selbst zur Szene hinzufügen
-        win.play(Wait(0.8))   # 0,8 s pausieren und beenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -270,14 +264,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # Standard: i_hat grün (X_COLOR), j_hat rot (Y_COLOR)
         labels = self.get_basis_vector_labels()   # die MathTex-Beschriftungen für i_hat / j_hat
         self.add(basis, labels)   # beide zusammen zur Szene hinzufügen
-        win.play(Wait(0.9))   # 0,9 s pausieren
+        win.play(Wait(1.6))   # 0,9 s pausieren
 
         self.remove(basis, labels)   # die Basisvektoren in Standardfarbe entfernen
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # manims Standard-GREEN / RED einsetzen (verschieden von den Standardwerten)
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # die Beschriftungen wiederverwenden, nur die Farben haben sich geändert
-        win.play(Wait(0.9))   # 0,9 s pausieren und beenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -325,14 +319,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # zur Szene hinzufügen
         plane = self.add_plane(animate=False)   # das Gitter direkt auf den Bildschirm bringen
         self.plane = plane   # nichts mit den Vektoren zu tun, nur ein Hintergrund
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.7s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # Zerlegung Vektor zu Koordinaten, am Ende zurückgesetzt
-        win.play(Wait(0.5))   # 0,5 s pausieren
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # Dezimalzahlen bekommen Dezimal-Beschriftungen
-        win.play(Wait(0.5))   # 0,5 s pausieren und beenden
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # das RTM-Fenster schließen
 ```
 

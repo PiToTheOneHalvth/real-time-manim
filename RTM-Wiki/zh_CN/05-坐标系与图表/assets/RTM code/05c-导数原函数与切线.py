@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene, Axes, NumberPlane, Dot, Line, Text, PI,
-    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, UP, DOWN, UR, DL, DR,
+    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, TEAL, UP, DOWN, UR, DL, DR,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -30,26 +30,31 @@ class TakePointDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("05c-input_to_graph", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         ax = NumberPlane(x_range=[-2, 5, 1], y_range=[-1, 7, 1],   #带网格的坐标系
                          background_line_style={"stroke_opacity": 0.4})   #网格线压暗免得抢戏
         curve = ax.plot(lambda x: x**2, color=PURPLE_B)   #抛物线 y=x²
         lab = Text("i2gp(x) -> screen point   i2gc(x) -> data coords",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #方法说明标签
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   #坐标系与标签一起出场
-        win.play(Create(curve), run_time=0.8)   #画出抛物线
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   #坐标系与标签一起出场
+        win.play(Create(curve), run_time=1.5)   #画出抛物线
 
-        pos = ax.input_to_graph_point(x=PI, graph=curve)   #“input_to_graph_point”（别名 i2gp）：x 处的屏幕点
+        x0 = 1.6   #取 x=1.6：PI 处 y≈9.87 已经超出 y_range，点会飘到画幅外
+        pos = ax.input_to_graph_point(x=x0, graph=curve)   #“input_to_graph_point”（别名 i2gp）：x 处的屏幕点
         dot = Dot(pos, color=YELLOW)   #拿到屏幕点后直接放 Dot
-        tag = Text("i2gp(PI)", font_size=24, color=YELLOW).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(tag), run_time=0.4)   #黄点与标签淡入
+        tag = Text("i2gp(%.1f)" % x0, font_size=24, color=YELLOW).next_to(dot, UR, buff=0.2)
+        slope = 2 * x0   #f(x)=x² 的导数，用来画这条切线
+        tan = Line(ax.c2p(x0 - 0.7, x0**2 - 0.7 * slope),
+                   ax.c2p(x0 + 0.7, x0**2 + 0.7 * slope),
+                   color=TEAL)   #切线：与曲线在该点相切
+        win.play(FadeIn(dot), FadeIn(tag), Create(tan), run_time=0.9)   #黄点、标签与切线淡入
 
         coords = ax.input_to_graph_coords(x=2.0, graph=curve)   #“input_to_graph_coords”（别名 i2gc）：x 处的数据坐标
         tag2 = Text("i2gc(2.0)=(%.1f, %.1f)" % coords,   #把回读到的数据坐标显示出来
                     font_size=24, color=GREEN).next_to(ax.c2p(2, 4), DR, buff=0.3)
-        win.play(FadeIn(tag2), run_time=0.4)   #数据坐标回读淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(FadeIn(tag2), run_time=0.9)   #数据坐标回读淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -59,23 +64,23 @@ class DerivativeDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("05c-derivative_antiderivative", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         ax = Axes(x_range=[-1, 2.5, 1], y_range=[-2, 7, 1],
                   x_length=9, y_length=5.5)   #取景包住三条曲线
         c1 = ax.plot(lambda x: x**2, color=PURPLE_B)   #原曲线 y=x²
         lab = Text("f=x^2   f'=2x   F=x^3/3 (y_intercept=0)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #方法说明标签
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   #坐标系与标签一起出场
-        win.play(Create(c1), run_time=0.7)   #画出原曲线
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   #坐标系与标签一起出场
+        win.play(Create(c1), run_time=1.3)   #画出原曲线
 
         c2 = ax.plot_derivative_graph(c1, color=GREEN)   #“plot_derivative_graph”：数值求导，画出 2x
-        win.play(Create(c2), run_time=0.7)   #画出导函数（过原点的直线）
+        win.play(Create(c2), run_time=1.3)   #画出导函数（过原点的直线）
 
         c3 = ax.plot_antiderivative_graph(c1, y_intercept=0,   #“plot_antiderivative_graph”：梯形法从 0 积到 x
                                            color=ORANGE)   #参数 “y_intercept”：积分常数（y 轴截距）
-        win.play(Create(c3), run_time=0.9)   #画出原函数 x³/3
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Create(c3), run_time=1.6)   #画出原函数 x³/3
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -85,7 +90,7 @@ class TangentDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("05c-slope_of_tangent", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   #缓坡抛物线取景
@@ -93,10 +98,10 @@ class TangentDemo(Scene):
         curve = ax.plot(f, color=PURPLE_B)   #原曲线
         lab = Text("slope_of_tangent(x) + angle_of_tangent(x)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #方法说明标签
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   #坐标系与标签一起出场
-        win.play(Create(curve), run_time=0.8)   #画出曲线
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   #坐标系与标签一起出场
+        win.play(Create(curve), run_time=1.5)   #画出曲线
 
-        for x0, side in ((-2, DL), (0, UP), (2, DR)):   #在三个位置画切线
+        for i, x0 in enumerate((-2, 0, 2)):   #在三个位置画切线
             s = ax.slope_of_tangent(x=x0, graph=curve)   #“slope_of_tangent”：数值求切线斜率
             ang = ax.angle_of_tangent(x=x0, graph=curve)   #“angle_of_tangent”：切线与 x 轴夹角（弧度）
             p = ax.c2p(x0, f(x0))   #切点
@@ -104,10 +109,10 @@ class TangentDemo(Scene):
             pa = ax.c2p(x0 - half, f(x0) + s * (-half))   #按斜率外推两端点
             pb = ax.c2p(x0 + half, f(x0) + s * half)
             tline = Line(pa, pb, color=GREEN)   #切线段
-            tag = Text("x=%+d  slope=%.1f  ang=%.2frad" % (x0, s, ang),   #斜率与夹角一起显示
-                       font_size=20, color=GREY_B).next_to(p, side, buff=0.25)
-            win.play(Create(tline), FadeIn(tag), run_time=0.5)   #切线与读数出场
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+            tag = Text("x=%+d  slope=%.1f  ang=%.2f rad" % (x0, s, ang),   #斜率与夹角一起显示
+                       font_size=22, color=GREY_B).move_to([4.9, 2.2 - i * 0.8, 0])   #读数排到右侧空白处，不压曲线
+            win.play(Create(tline), FadeIn(tag), run_time=1.0)   #切线与读数出场
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

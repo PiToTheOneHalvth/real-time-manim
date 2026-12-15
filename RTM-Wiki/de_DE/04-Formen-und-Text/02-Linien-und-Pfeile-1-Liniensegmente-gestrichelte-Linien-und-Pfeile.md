@@ -71,38 +71,38 @@ class LinesDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02-Line / DashedLine / TangentLine / Elbow", font_size=28, color=YELLOW)
         title.to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Line: start und end + path_arc biegt die "gerade Linie" ——
         ln = Line([-5.6, 2.2, 0], [0.4, 2.2, 0], stroke_width=6, color=YELLOW)   # standardmäßig path_arc=0: gerade
         c1 = Text("Line(start, end)", font_size=22, color=GREY_B).next_to(ln, DOWN, buff=0.15)
-        win.play(Create(ln), FadeIn(c1), run_time=0.6)   # die gerade Linie + Beschriftung zeichnen
+        win.play(Create(ln), FadeIn(c1), run_time=1.2)   # die gerade Linie + Beschriftung zeichnen
 
         ln2 = Line([-5.6, 0.9, 0], [0.4, 0.9, 0], path_arc=0.6, stroke_width=6, color=ORANGE)   # dieselben Endpunkte, path_arc≠0 biegt sie zu einem Bogen
         c2 = Text("Line(path_arc=0.6)", font_size=22, color=GREY_B).next_to(ln2, DOWN, buff=0.15)
-        win.play(Create(ln2), FadeIn(c2), run_time=0.6)   # den Bogen + Beschriftung zeichnen
+        win.play(Create(ln2), FadeIn(c2), run_time=1.2)   # den Bogen + Beschriftung zeichnen
 
         # —— DashedLine: dash_length / dashed_ratio ——
         dl = DashedLine([-5.6, -0.7, 0], [0.4, -0.7, 0], dash_length=0.15,
                        dashed_ratio=0.55, color=TEAL, stroke_width=5)   # Strich 0.15, durchgezogener Anteil 0.55
         c3 = Text("DashedLine(dash_length=0.15)", font_size=22, color=GREY_B).next_to(dl, DOWN, buff=0.15)
-        win.play(Create(dl), FadeIn(c3), run_time=0.6)   # die gestrichelte Linie + Beschriftung zeichnen
+        win.play(Create(dl), FadeIn(c3), run_time=1.2)   # die gestrichelte Linie + Beschriftung zeichnen
 
         # —— TangentLine: die Tangente an die Kurve bei alpha ——
         arc = Arc(radius=1.0, start_angle=-PI / 3, angle=2 * PI / 3, color=BLUE, stroke_width=6)
         arc.shift([4.6, 1.9, 0])   # einen Bogen oben rechts platzieren
         tl = TangentLine(arc, 0.5, length=2.4, color=RED, stroke_width=6)   # die Tangente am Mittelpunkt des Bogens (alpha=0.5)
         c4 = Text("TangentLine(arc, 0.5)", font_size=22, color=GREY_B).move_to([4.6, 0.3, 0])   # unterhalb der Tangente
-        win.play(Create(arc), run_time=0.5)   # zuerst den Bogen zeichnen
-        win.play(Create(tl), FadeIn(c4), run_time=0.6)   # dann die Tangente + Beschriftung
+        win.play(Create(arc), run_time=1.0)   # zuerst den Bogen zeichnen
+        win.play(Create(tl), FadeIn(c4), run_time=1.2)   # dann die Tangente + Beschriftung
 
         # —— Elbow: eine rechtwinklige Ecke (angle dreht die Richtung) ——
         e1 = Elbow(width=0.5, angle=0, color=GREEN, stroke_width=6).shift([3.8, -1.9, 0])   # ursprüngliche Ausrichtung
         e2 = Elbow(width=0.5, angle=PI / 2, color=GREEN, stroke_width=6).shift([5.4, -1.9, 0])   # um 90° gedreht
         c5 = Text("Elbow(angle=0 / PI/2)", font_size=22, color=GREY_B).move_to([4.6, -2.9, 0])
-        win.play(FadeIn(e1), FadeIn(e2), run_time=0.5)   # beide Ecken erscheinen gemeinsam
-        win.play(FadeIn(c5), run_time=0.3)   # die Beschriftung einblenden
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(FadeIn(e1), FadeIn(e2), run_time=1.0)   # beide Ecken erscheinen gemeinsam
+        win.play(FadeIn(c5), run_time=0.8)   # die Beschriftung einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -168,33 +168,33 @@ class ArrowsDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02-Arrow / Vector / DoubleArrow", font_size=30, color=YELLOW)
         title.to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Arrow: Die Verhältnisse werden automatisch gesteuert, eine kurze Linie wirkt nie kopflastig ——
         a1 = Arrow([-5.6, 2.0, 0], [0.6, 2.0, 0], color=BLUE, buff=0)   # normale Länge
         c1 = Text("Arrow(start, end, buff=0)", font_size=22, color=GREY_B).next_to(a1, DOWN, buff=0.15)
-        win.play(Create(a1), FadeIn(c1), run_time=0.7)   # den normalen Pfeil + Beschriftung zeichnen
+        win.play(Create(a1), FadeIn(c1), run_time=1.3)   # den normalen Pfeil + Beschriftung zeichnen
 
         a2 = Arrow([-5.6, 0.6, 0], [-2.4, 0.6, 0], color=RED, buff=0, stroke_width=14)   # kurz und dick: Das Spitzenverhältnis wird automatisch begrenzt
         c2 = Text("short arrow + stroke_width=14", font_size=22, color=GREY_B).next_to(a2, DOWN, buff=0.15)
-        win.play(Create(a2), FadeIn(c2), run_time=0.7)   # den kurzen dicken Pfeil + Beschriftung zeichnen
+        win.play(Create(a2), FadeIn(c2), run_time=1.3)   # den kurzen dicken Pfeil + Beschriftung zeichnen
 
         # —— DoubleArrow: eine Spitze an beiden Enden ——
         da = DoubleArrow([3.4, 2.0, 0], [6.6, 2.0, 0], color=PURPLE, buff=0)   # doppelköpfig (eine Maßlinie, nach rechts verschoben, um Platz für die Koordinatenbeschriftung zu schaffen)
         c3 = Text("DoubleArrow", font_size=22, color=GREY_B).next_to(da, DOWN, buff=0.15)
-        win.play(Create(da), FadeIn(c3), run_time=0.7)   # den doppelköpfigen Pfeil + Beschriftung zeichnen
+        win.play(Create(da), FadeIn(c3), run_time=1.3)   # den doppelköpfigen Pfeil + Beschriftung zeichnen
 
         # —— Vector: beginnt im Ursprung + coordinate_label beschriftet die Koordinaten ——
         v = Vector([2.4, 1.4, 0], color=GREEN).shift([-4.8, -1.7, 0])   # Richtungsvektor (vom "Ursprung" in Richtung direction)
         c4 = Text("Vector([2.4, 1.4])", font_size=22, color=GREY_B).move_to([-4.4, -3.0, 0])
-        win.play(Create(v), FadeIn(c4), run_time=0.7)   # den Vektor + Beschriftung zeichnen
+        win.play(Create(v), FadeIn(c4), run_time=1.3)   # den Vektor + Beschriftung zeichnen
 
         v2 = Vector([2, 1, 0], color=TEAL)   # im Ursprung platzieren: coordinate_label rundet die Weltkoordinaten des Endpunkts
         lab = v2.coordinate_label(color=WHITE).next_to(v2.get_end(), UR, buff=0.2)   # (2, 1) neben dem Endpunkt beschriften
         c5 = Text("coordinate_label()", font_size=22, color=GREY_B).move_to([1.4, -0.9, 0])
-        win.play(Create(v2), run_time=0.5)   # den Vektor zeichnen
-        win.play(FadeIn(lab), FadeIn(c5), run_time=0.5)   # die Koordinatenbeschriftung + Beschriftung
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Create(v2), run_time=1.0)   # den Vektor zeichnen
+        win.play(FadeIn(lab), FadeIn(c5), run_time=1.0)   # die Koordinatenbeschriftung + Beschriftung
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

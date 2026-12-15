@@ -41,7 +41,7 @@ class PlayDemo(Scene):
         win.play(a.animate.shift(RIGHT * 1.2), run_time=self.RUN_TIME, rate_func=linear)   #".animate" builder + linear rate
         win.play(a.animate.shift(LEFT * 1.2), run_time=self.RUN_TIME)   #default smooth rate: slow at both ends, fast in the middle
         win.play(Write(Text("win.play", font_size=42, color=YELLOW).to_edge(DOWN)), run_time=self.RUN_TIME)   #Write writing animation
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(Wait(0.4))   #wait 0.9s
         win.close()   #close the RTM window
 
 
@@ -56,13 +56,13 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #show the current form at the top of the screen
         sq = Square(color=BLUE).shift(DOWN)   #a static square, to make it clear the picture really doesn't move during the wait
         self.add(tag, sq)   #add the label and the square to the scene
-        win.play(FadeIn(sq), run_time=0.3)   #fade in for 0.3s first
+        win.play(FadeIn(sq), run_time=0.3)   #fade in for 0.8s first
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #RTM form: win.play(Wait(seconds))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #manim form: forwarded through self.play, waits 0.5s
+            self.wait(0.5)   #manim form: forwarded through self.play, waits 1.0s
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #a pause that freezes the picture, waits 0.3s
+            self.pause(0.3)   #a pause that freezes the picture, waits 0.8s
         else:
             self.wait_until(lambda: True, max_time=0.3)   #conditional wait; the condition is true after the first frame, so the wait ends immediately
         win.close()   #close the RTM window
@@ -88,19 +88,21 @@ class UpdaterDemo(Scene):
         self.play = win.play   #a scene method calls self.play internally, so wire it up first
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #a square driven by a mobject-level updater
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #a square driven by a scene-level updater
-        self.add(mob, via_scene)   #put both squares on screen
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #label on the left
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #label on the right
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
+        self.add(mob, via_scene, lbl1, lbl2)   #label on the right
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject level: RTM drives it every frame, the square keeps moving up
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #scene level: RTM drives it every frame
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #caption moves with the square
 
         self.add_updater(scene_updater)   #register the function on the scene
-        win.play(Wait(0.5))   #wait 0.5s: the blue square moves up and the red square too
+        win.play(Wait(0.5))   #wait 1.0s: the blue square moves up and the red square too
         self.remove_updater(scene_updater)   #remove the scene-level updater
         mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
-        win.play(Wait(0.5))   #wait another 0.5s: neither square moves
+        win.play(Wait(0.5))   #wait another 1.0s: neither square moves
         win.close()   #close the RTM window
 
 

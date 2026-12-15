@@ -61,34 +61,21 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #MovingCameraScene 自帶的可移動相機
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #左邊的目標
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #右邊的目標
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #取景框的高和寬（放在畫面裏側：推近後貼邊會出畫）
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #取景框的高和宽（用数学排版，乘号才好看；放画面里侧，推近后贴边会出画）
         self.add(a, b, info)   #把兩個方塊和讀數放進場景
-        win.play(FadeIn(a, b), run_time=0.5)   #兩個方塊淡入：此刻還是默認畫幅
-        win.play(Wait(0.4))   #停 0.4s
+        win.play(FadeIn(a, b), run_time=1.0)   #兩個方塊淡入：此刻還是默認畫幅
+        win.play(Wait(0.9))   #停 1.6s
         cam.frame_height = self.HEIGHT   #改高度
         cam.frame_width = self.HEIGHT * 16 / 9   #寬度按 16:9 跟着改：成對賦值才是等比縮放
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #讀數刷新
-        win.play(Wait(1.0))   #停 1.0s 看清放大後的畫面
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #读数刷新
+        win.play(Wait(1.7))   #停 1.7s 看清放大后的画面
         win.close()   #關閉 RTM 窗口
 
 
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        cam = self.camera   #MovingCameraScene 自帶的可移動相機
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #左邊的目標
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #右邊的目標
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #取景框中心
-        self.add(a, b, info)   #把兩個方塊和讀數放進場景
-        win.play(FadeIn(a, b), run_time=0.5)   #兩個方塊淡入
-        win.play(Wait(0.4))   #停 0.4s
-        cam.frame_center = b   #把取景框中心挪到紅方塊上（也接受座標數組）
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #讀數刷新
-        win.play(Wait(1.0))   #停 1.0s：鏡頭搖到右邊
-        win.close()   #關閉 RTM 窗口
 ```
 
 這段代碼在做什麼：第一段先按默認畫幅（`8.00 × 14.22`）顯示兩個相距 5 單位的方塊，然後把 `frame_height` 設成 4.0、`frame_width` 按 16:9 配成 7.11——兩個都賦值才是一次乾淨的等比放大，畫面瞬間變成 2 倍近景，讀數同步刷新。
@@ -141,41 +128,13 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #下方的小點
         )   #三個對象一組
         self.add(group)   #把三個對象放進場景
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #帶動畫地推近，恰好框住三個對象
-        win.play(Wait(0.6))   #停 0.6s
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #帶動畫地推近，恰好框住三個對象
+        win.play(Wait(1.6))   #停 1.6s
         win.close()   #關閉 RTM 窗口
 
 
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        cam = self.camera   #MovingCameraScene 自帶的可移動相機
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #左邊的方塊
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #右邊的圓
-            Dot(color=YELLOW).shift(DOWN * 2),   #下方的小點
-        )   #三個對象一組
-        self.add(group)   #把三個對象放進場景
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False：立即生效，畫面直接跳過去
-        win.play(Wait(1.0))   #停 1.0s
-        win.close()   #關閉 RTM 窗口
 
 
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        cam = self.camera   #MovingCameraScene 自帶的可移動相機
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #很靠左的方塊
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #右邊的圓
-        self.add(sq, circ)   #把方塊和圓放進場景
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #先推近圓圈：方塊出畫
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #方塊在畫面外，被忽略：鏡頭不動
-        win.play(Wait(0.5))   #停 0.5s
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #不加限制：方塊也算上，鏡頭拉遠
-        win.play(Wait(0.5))   #停 0.5s 收工
-        win.close()   #關閉 RTM 窗口
 ```
 
 這段代碼在做什麼：視頻依次是三段。

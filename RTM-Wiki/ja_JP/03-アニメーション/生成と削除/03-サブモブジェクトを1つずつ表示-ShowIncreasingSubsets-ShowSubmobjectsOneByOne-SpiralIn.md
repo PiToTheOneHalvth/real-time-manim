@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # 1つずつ表示される4つの図形
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         self.add(g1)   # サブモブジェクトは構築時にset_opacity(0)に設定されるため、先にシーンに追加
         win.play(
             ShowIncreasingSubsets(                  # 引数 "group"
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # 引数 "suspend_mobject_updating"
                 int_func=np.floor,                  # 引数 "int_func": 表示数を丸める
                 reverse_rate_function=False,        # 引数 "reverse_rate_function"
-                run_time=2.0,                       # 引数 "run_time"
+                run_time=3.2,                       # 引数 "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # 順番に点滅する4つの図形
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         self.add(g2)   # 構築時に0に設定されるため、先にシーンに追加
         win.play(
             ShowSubmobjectsOneByOne(                # 引数 "group"
                 g2,
                 int_func=np.ceil,                   # 引数 "int_func": 丸め関数
-                run_time=2.0,                       # 引数 "run_time"
+                run_time=3.2,                       # 引数 "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行のシグネチャラベル
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # 螺旋に沿って飛び込む4つの図形
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         # 事前に追加しない: SpiralInは構築時にサブモブジェクトを螺旋の開始位置へ移動させ、イントロデューサーとしてシーンに入る
         win.play(
             SpiralIn(g3,                            # 引数 "shapes"
                      scale_factor=6,                # 引数 "scale_factor": 非デフォルト8
                      fade_in_fraction=0.3,          # 引数 "fade_in_fraction"
-                     run_time=1.8),                 # 引数 "run_time"
-            run_time=1.8,
+                     run_time=2.9),                 # 引数 "run_time"
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 

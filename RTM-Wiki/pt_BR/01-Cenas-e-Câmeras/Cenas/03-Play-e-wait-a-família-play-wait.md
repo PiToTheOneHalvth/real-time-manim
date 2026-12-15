@@ -47,7 +47,7 @@ class PlayDemo(Scene):
         win.play(a.animate.shift(RIGHT * 1.2), run_time=self.RUN_TIME, rate_func=linear)   #construtor ".animate" + taxa linear
         win.play(a.animate.shift(LEFT * 1.2), run_time=self.RUN_TIME)   #taxa suave padrão: lenta nas pontas, rápida no meio
         win.play(Write(Text("win.play", font_size=42, color=YELLOW).to_edge(DOWN)), run_time=self.RUN_TIME)   #animação de escrita Write
-        win.play(Wait(0.4))   #espera 0,4 s
+        win.play(Wait(0.4))   #espera 0,0.4 s
         win.close()   #fecha a janela RTM
 ```
 
@@ -103,28 +103,22 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #mostra a forma atual no topo da tela
         sq = Square(color=BLUE).shift(DOWN)   #um quadrado estático, para deixar claro que a imagem realmente não se move durante a espera
         self.add(tag, sq)   #adiciona o rótulo e o quadrado à cena
-        win.play(FadeIn(sq), run_time=0.3)   #fade in de 0,3 s primeiro
+        win.play(FadeIn(sq), run_time=0.3)   #fade in de 0,4.6 s primeiro
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #forma RTM: win.play(Wait(segundos))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #forma manim: encaminhada por self.play, espera 0,5 s
+            self.wait(0.5)   #forma manim: encaminhada por self.play, espera 0,7.0 s
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #uma pausa que congela a imagem, espera 0,3 s
+            self.pause(0.3)   #uma pausa que congela a imagem, espera 0,4.6 s
         else:
             self.wait_until(lambda: True, max_time=0.3)   #espera condicional; a condição é verdadeira após o primeiro quadro, então a espera termina imediatamente
         win.close()   #fecha a janela RTM
 
 
-class WaitSelf(WaitDemo):
-    FLAVOR = "self_wait"   #muda para self.wait
 
 
-class WaitPause(WaitDemo):
-    FLAVOR = "self_pause"   #muda para self.pause
 
 
-class WaitUntil(WaitDemo):
-    FLAVOR = "wait_until"   #muda para self.wait_until
 ```
 
 O que este código faz: o topo da tela mostra qual forma de espera está em uso, o quadrado faz fade in por 0,3 segundos, depois uma das quatro esperas é escolhida por `FLAVOR`, durante a qual a imagem fica completamente congelada.
@@ -179,19 +173,21 @@ class UpdaterDemo(Scene):
         self.play = win.play   #um método da cena chama self.play internamente, então faça a ligação primeiro
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #um quadrado movido por um updater de nível de mobject
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #um quadrado movido por um updater de nível de cena
-        self.add(mob, via_scene)   #coloca ambos os quadrados na tela
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #rótulo à esquerda
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #rótulo à direita
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
+        self.add(mob, via_scene, lbl1, lbl2)   #label on the right
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #nível de mobject: o RTM o aciona a cada quadro, o quadrado continua subindo
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #nível de cena: o RTM o aciona a cada quadro
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #caption moves with the square
 
         self.add_updater(scene_updater)   #registra a função na cena
-        win.play(Wait(0.5))   #espera 0,5 s: o quadrado azul sobe e o vermelho também
+        win.play(Wait(0.5))   #espera 0,7.0 s: o quadrado azul sobe e o vermelho também
         self.remove_updater(scene_updater)   #remove o updater de nível de cena
         mob.clear_updaters()   #remove o updater de nível de mobject, o quadrado azul para
-        win.play(Wait(0.5))   #espera mais 0,5 s: nenhum quadrado se move
+        win.play(Wait(0.5))   #espera mais 0,0.5 s: nenhum quadrado se move
         win.close()   #fecha a janela RTM
 ```
 

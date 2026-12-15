@@ -57,42 +57,42 @@ class TipsBaseDemo(Scene):
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02b-add_tip / get_tip / tip_length", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— las líneas no tienen punta por defecto; add_tip() instala una en el sitio ——
         ln1 = Line([-5.5, 2.0, 0], [0.5, 2.0, 0], color=BLUE, stroke_width=7)   # Line no tiene punta por defecto
         c1 = Text("Line (no tip yet)", font_size=22, color=GREY_B).next_to(ln1, DOWN, buff=0.15)
-        win.play(Create(ln1), FadeIn(c1), run_time=0.6)   # dibujar la línea simple + el rótulo
+        win.play(Create(ln1), FadeIn(c1), run_time=1.2)   # dibujar la línea simple + el rótulo
 
         # —— tip_length se da en la construcción; get_tip() recupera el objeto punta ——
         ln2 = Line([-5.5, 0.75, 0], [0.5, 0.75, 0], color=RED, stroke_width=7, tip_length=0.6)   # dar tip_length en la construcción
         c2 = Text("tip_length=0.6 + add_tip() + get_tip()", font_size=20, color=GREY_B)
         c2.next_to(ln2, DOWN, buff=0.15)   # el rótulo está debajo
-        win.play(Create(ln2), run_time=0.5)   # dibujar primero la línea simple
-        win.play(ln2.animate.add_tip(), run_time=0.5)   # instalar la punta con tip_length=0.6
+        win.play(Create(ln2), run_time=1.0)   # dibujar primero la línea simple
+        win.play(ln2.animate.add_tip(), run_time=1.0)   # instalar la punta con tip_length=0.6
         tip = ln2.get_tip()   # recuperar la punta recién instalada (get_tip no recibe argumentos)
-        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.4)   # colorear la punta de amarillo para demostrar que se recuperó
+        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.9)   # colorear la punta de amarillo para demostrar que se recuperó
 
         # —— at_start: instalar la punta en el extremo inicial ——
         ln3 = Line([-5.5, -0.5, 0], [0.5, -0.5, 0], color=GREEN, stroke_width=7)   # el inicio está a la izquierda
         c3 = Text("add_tip(at_start=True)", font_size=22, color=GREY_B).next_to(ln3, DOWN, buff=0.15)
-        win.play(Create(ln3), run_time=0.4)   # dibujar primero la línea simple
-        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=0.5)   # instalar la punta en el extremo izquierdo
+        win.play(Create(ln3), run_time=0.9)   # dibujar primero la línea simple
+        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=1.0)   # instalar la punta en el extremo izquierdo
 
         # —— tip=: pasar directamente una instancia de punta ya creada ——
         ln4 = Line([-5.5, -1.75, 0], [0.5, -1.75, 0], color=TEAL, stroke_width=7)   # a punto de instalar una punta cuadrada
         c4 = Text("add_tip(tip=ArrowSquareTip(...))", font_size=18, color=GREY_B)
         c4.next_to(ln4, DOWN, buff=0.15)   # el rótulo está debajo
-        win.play(Create(ln4), run_time=0.4)   # dibujar primero la línea simple
-        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=0.5)   # instalar la instancia de punta cuadrada ya creada
+        win.play(Create(ln4), run_time=0.9)   # dibujar primero la línea simple
+        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=1.0)   # instalar la instancia de punta cuadrada ya creada
 
         # —— cualquier arco también puede recibir una punta (una punta de flecha en la cola del arco) ——
         arc = Arc(radius=1.1, start_angle=-PI / 4, angle=PI / 2, color=YELLOW, stroke_width=7)
         arc.shift([4.6, 1.0, 0])   # un arco en la parte superior derecha
         c5 = Text("arc.add_tip(tip_length=0.3)", font_size=22, color=GREY_B).move_to([4.6, -0.6, 0])
-        win.play(Create(arc), run_time=0.5)   # dibujar primero el arco
-        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=0.5)   # instalar una punta en la cola del arco + rótulo
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Create(arc), run_time=1.0)   # dibujar primero el arco
+        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=1.0)   # instalar una punta en la cola del arco + rótulo
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -153,7 +153,7 @@ class TipShapesDemo(Scene):
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02b-7 tip shapes (tip_shape=...)", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         names = ["StealthTip", "ArrowTriangleTip", "ArrowTriangleFilledTip",
                  "ArrowCircleTip", "ArrowCircleFilledTip",
@@ -166,8 +166,8 @@ class TipShapesDemo(Scene):
             a = Arrow([-5.2, y, 0], [2.2, y, 0], buff=0, stroke_width=6,
                       tip_shape=shape)   # tip_shape recibe una "clase", sin paréntesis
             lab = Text(name, font_size=22, color=GREY_B).next_to(a, RIGHT, buff=0.3)
-            win.play(Create(a), FadeIn(lab), run_time=0.45)   # dibujar la flecha + el rótulo con el nombre de la clase
-        win.play(Wait(0.6))   # pausar 0.6 s
+            win.play(Create(a), FadeIn(lab), run_time=1.0)   # dibujar la flecha + el rótulo con el nombre de la clase
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

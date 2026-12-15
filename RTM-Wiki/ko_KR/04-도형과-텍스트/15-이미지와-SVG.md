@@ -46,39 +46,39 @@ class ImageDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("15-ImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
         photo = os.path.join(ASSETS, "demo_photo.png")   # "filename_or_array" 매개변수: 이미지 경로
 
         # —— 기본값: scale_to_resolution=1080 ——
-        a = ImageMobject(photo).scale(1.1).move_to([-4.4, 0.9, 0])
+        a = ImageMobject(photo).scale_to_fit_width(3.6).move_to([-4.4, 0.9, 0])
         cap = Text("default", font_size=18, color=GREY_B).next_to(a, DOWN, buff=0.3)
-        win.play(FadeIn(a), FadeIn(cap), run_time=0.5)
+        win.play(FadeIn(a), FadeIn(cap), run_time=1.0)
 
         # —— scale_to_resolution 낮춤 + NEAREST 리샘플링: 픽셀화 ——
         b = ImageMobject(photo, scale_to_resolution=120)   # "scale_to_resolution" 매개변수
         b.set_resampling_algorithm(Image.Resampling.NEAREST)   # "set_resampling_algorithm" 메서드
-        b.scale(1.1).move_to([0, 0.9, 0])
+        b.scale_to_fit_width(3.6).move_to([0, 0.9, 0])
         cap2 = Text("scale_to_resolution=120 + NEAREST", font_size=18, color=GREY_B).next_to(b, DOWN, buff=0.3)
-        win.play(FadeIn(b), FadeIn(cap2), run_time=0.5)
+        win.play(FadeIn(b), FadeIn(cap2), run_time=1.0)
 
         # —— invert=True: 색상 반전 ——
-        c = ImageMobject(photo, invert=True).scale(1.1).move_to([4.4, 0.9, 0])   # "invert" 매개변수
+        c = ImageMobject(photo, invert=True).scale_to_fit_width(3.6).move_to([4.4, 0.9, 0])   # the "invert" parameter
         cap3 = Text("invert=True", font_size=18, color=GREY_B).next_to(c, DOWN, buff=0.3)
-        win.play(FadeIn(c), FadeIn(cap3), run_time=0.5)
+        win.play(FadeIn(c), FadeIn(cap3), run_time=1.0)
 
         # —— set_opacity + image_mode: 다른 하나 위에 반투명하게 오버레이 ——
-        d = ImageMobject(photo, image_mode="RGB").scale(1.1).move_to([-1.4, -1.9, 0])   # "image_mode" 매개변수
-        e = ImageMobject(photo).scale(1.1).move_to([-0.2, -1.9, 0])   # 아래에 깔리는 것
+        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(3.0).move_to([-1.4, -1.9, 0])   # the "image_mode" parameter
+        e = ImageMobject(photo).scale_to_fit_width(3.0).move_to([-0.2, -1.9, 0])   # the one underneath
         d.set_opacity(0.5)   # "set_opacity(alpha)" 메서드
         cap4 = Text("set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.3)
-        win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=0.6)
+        win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=1.2)
 
         # —— get_pixel_array: 픽셀 배열의 모양을 읽어 출력 ——
         arr = d.get_pixel_array()   # "get_pixel_array()" 메서드
         cap5 = Text("pixel_array %s %s" % (arr.shape, arr.dtype),
                     font_size=18, color=GREY_B).next_to(e, DOWN, buff=1.0)
-        win.play(FadeIn(cap5), run_time=0.4)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 유지
+        win.play(FadeIn(cap5), run_time=0.9)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지
         win.close()   # RTM 창 닫기
 
 
@@ -132,27 +132,27 @@ class ImageFromCameraDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("15-ImageMobjectFromCamera", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 먼저 씬에 몇 개의 객체를 배치한 후, 카메라로 "사진"을 찍습니다 ——
         sq = Square(side_length=1.5, color=BLUE).move_to([-2.4, 1.4, 0])
         tri = Triangle(color=GREEN).scale(0.9).move_to([0.4, 1.4, 0])
         dot = Dot([2.6, 1.4, 0], color=ORANGE, radius=0.35)
-        win.play(Create(sq), Create(tri), FadeIn(dot), run_time=0.5)
+        win.play(Create(sq), Create(tri), FadeIn(dot), run_time=1.0)
         self.camera.capture_mobject(VGroup(sq, tri, dot))   # 이 세 객체를 카메라의 픽셀 배열에 그림
 
         # —— default_display_frame_config: 생성 시 프레임 스타일 지정 ——
         img = ImageMobjectFromCamera(self.camera,
                                      default_display_frame_config={"stroke_width": 6, "stroke_color": YELLOW, "buff": 0})   # "camera / default_display_frame_config" 매개변수
         img.set(height=2.4).move_to([-3.6, -1.3, 0])
-        win.play(FadeIn(img), run_time=0.7)   # 프레임이 두꺼운 노란색입니다
+        win.play(FadeIn(img), run_time=1.3)   # 프레임이 두꺼운 노란색입니다
 
         # —— add_display_frame: 프레임을 나중에 추가(스타일 덮어쓰기 가능) ——
         img2 = ImageMobjectFromCamera(self.camera)   # "camera" 매개변수
         img2.set(height=2.4).move_to([0.8, -1.3, 0])
         img2.add_display_frame(stroke_color=TEAL, buff=0.1)   # "add_display_frame(**kwargs)" 메서드
-        win.play(FadeIn(img2), run_time=0.7)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 유지
+        win.play(FadeIn(img2), run_time=1.3)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지
         win.close()   # RTM 창 닫기
 
 
@@ -201,29 +201,29 @@ class AbstractImageDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("15-AbstractImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
         photo = os.path.join(ASSETS, "demo_photo.png")
 
         # —— 추상 기본 클래스는 직접 생성하지 않습니다: 구체 인스턴스를 가져와 메서드를 사용합니다 ——
         img = ImageMobject(photo, scale_to_resolution=200, pixel_array_dtype="uint8")   # "scale_to_resolution / pixel_array_dtype" 매개변수
         img.set_resampling_algorithm(Image.Resampling.NEAREST)   # "set_resampling_algorithm" 메서드
-        img.scale(1.3).move_to([-3.4, 0.4, 0])
+        img.scale_to_fit_width(4.6).move_to([-3.4, 0.4, 0])   #fit to width: native width is pixels/100; scale(1.3) floods the screen
         arr = img.get_pixel_array()   # "get_pixel_array()" 메서드
         cap = Text("dtype=%s shape=%s" % (arr.dtype, arr.shape),
                    font_size=18, color=GREY_B).next_to(img, DOWN, buff=0.35)
-        win.play(FadeIn(img), FadeIn(cap), run_time=0.6)
+        win.play(FadeIn(img), FadeIn(cap), run_time=1.2)
 
         # —— set_color: 전체에 색조를 입힙니다 ——
         img.set_color(RED)   # "set_color(color)" 메서드
         cap2 = Text("set_color(RED)", font_size=18, color=GREY_B).next_to(cap, DOWN, buff=0.2)
-        win.play(FadeIn(cap2), run_time=0.4)
+        win.play(FadeIn(cap2), run_time=0.9)
 
         # —— 리샘플링 알고리즘만 다른 같은 이미지(BICUBIC): 가장자리가 더 부드럽습니다 ——
         img2 = ImageMobject(photo, scale_to_resolution=200, resampling_algorithm=Image.Resampling.BICUBIC)   # "resampling_algorithm" 매개변수
         img2.set(height=img.height).move_to([2.6, 0.4, 0])
         cap3 = Text("resampling=BICUBIC", font_size=18, color=GREY_B).next_to(img2, DOWN, buff=0.35)
-        win.play(FadeIn(img2), FadeIn(cap3), run_time=0.5)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 유지
+        win.play(FadeIn(img2), FadeIn(cap3), run_time=1.0)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지
         win.close()   # RTM 창 닫기
 
 
@@ -287,24 +287,24 @@ class SVGDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("15-SVGMobject", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
         icon_path = os.path.join(ASSETS, "demo_icon.svg")   # "file_name" 매개변수
 
         # —— 기본값: height=2, should_center=True ——
         i1 = SVGMobject(icon_path).move_to([-5.4, 0.9, 0])
-        win.play(FadeIn(i1), FadeIn(Text("default", font_size=18, color=GREY_B).next_to(i1, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i1), FadeIn(Text("default", font_size=18, color=GREY_B).next_to(i1, DOWN, buff=0.2)), run_time=1.0)
 
         # —— height / color: 높이만 바꾸고 색상을 통일합니다 ——
         i2 = SVGMobject(icon_path, height=1.1, color=WHITE).move_to([-2.8, 0.9, 0])   # "height / color" 매개변수
-        win.play(FadeIn(i2), FadeIn(Text("height=1.1 color=WHITE", font_size=18, color=GREY_B).next_to(i2, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i2), FadeIn(Text("height=1.1 color=WHITE", font_size=18, color=GREY_B).next_to(i2, DOWN, buff=0.2)), run_time=1.0)
 
         # —— width: 너비 기준 스케일 (height와 width 중 하나 선택) ——
         i3 = SVGMobject(icon_path, width=2.2).move_to([0.2, 0.9, 0])   # "width" 매개변수
-        win.play(FadeIn(i3), FadeIn(Text("width=2.2", font_size=18, color=GREY_B).next_to(i3, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i3), FadeIn(Text("width=2.2", font_size=18, color=GREY_B).next_to(i3, DOWN, buff=0.2)), run_time=1.0)
 
         # —— should_center=False: 더 이상 중앙에 없음(원점은 파일의 원점 유지) ——
         i4 = SVGMobject(icon_path, height=1.1, should_center=False).move_to([2.6, 0.9, 0])   # "should_center" 매개변수
-        win.play(FadeIn(i4), FadeIn(Text("should_center=False", font_size=18, color=GREY_B).next_to(i4, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i4), FadeIn(Text("should_center=False", font_size=18, color=GREY_B).next_to(i4, DOWN, buff=0.2)), run_time=1.0)
 
         # —— 채우기/획 세트 + 불투명도 ——
         i5 = SVGMobject(icon_path, height=1.5, opacity=0.6, fill_color=TEAL, fill_opacity=0.8,
@@ -326,7 +326,7 @@ class SVGDemo(Scene):
         i7[0].set_color(PURPLE)   # 첫 번째 경로(별)
         i7[1].set_color(GREEN)   # 두 번째 경로(원)
         win.play(FadeIn(i7), FadeIn(Text("i7[0] / i7[1] recoloured", font_size=18, color=GREY_B).next_to(i7, DOWN, buff=0.2)), run_time=0.6)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 유지
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지
         win.close()   # RTM 창 닫기
 
 
@@ -384,32 +384,32 @@ class SVGPathDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("15-VMobjectFromSVGPath", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— path_obj는 이미 파싱된 svgelements.Path여야 합니다(문자열을 직접 전달하면 예외 발생) ——
         tri = VMobjectFromSVGPath(se.Path("M 0 0 L 2 0 L 2 2 Z"), color=TEAL).move_to([-4.4, 1.0, 0])   # "path_obj" 매개변수
-        win.play(Create(tri), FadeIn(Text("se.Path(\"M 0 0 L 2 0 L 2 2 Z\")", font_size=18, color=GREY_B).next_to(tri, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(tri), FadeIn(Text("se.Path(\"M 0 0 L 2 0 L 2 2 Z\")", font_size=18, color=GREY_B).next_to(tri, DOWN, buff=0.25)), run_time=1.2)
 
         # —— long_lines: 곧은 선분을 얼마나 길게 분할할지 ——
         curve = VMobjectFromSVGPath(se.Path("M 0 0 C 1 0 2 1 2 2 L 5 2 Z"),
                                     long_lines=True, color=GOLD).move_to([-0.9, 1.0, 0])   # "long_lines" 매개변수
-        win.play(Create(curve), FadeIn(Text("long_lines=True", font_size=18, color=GREY_B).next_to(curve, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(curve), FadeIn(Text("long_lines=True", font_size=18, color=GREY_B).next_to(curve, DOWN, buff=0.25)), run_time=1.2)
 
         # —— should_subdivide_sharp_curves: 날카로운 모서리에서 분할 ——
         sharp = VMobjectFromSVGPath(se.Path("M 0 0 L 2 0 L 2 2 L 0 2 Z"),
                                     should_subdivide_sharp_curves=True, color=ORANGE).move_to([2.8, 1.0, 0])   # "should_subdivide_sharp_curves" 매개변수
-        win.play(Create(sharp), FadeIn(Text("should_subdivide_sharp_curves=True", font_size=18, color=GREY_B).next_to(sharp, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(sharp), FadeIn(Text("should_subdivide_sharp_curves=True", font_size=18, color=GREY_B).next_to(sharp, DOWN, buff=0.25)), run_time=1.2)
 
         # —— should_remove_null_curves: 길이가 0인 선분 제거 ——
         nulls = VMobjectFromSVGPath(se.Path("M 0 0 L 0 0 L 2 0 L 2 0 L 2 2 Z"),
                                     should_remove_null_curves=True, color=PURPLE).move_to([-3.0, -2.0, 0])   # "should_remove_null_curves" 매개변수
-        win.play(Create(nulls), FadeIn(Text("should_remove_null_curves=True", font_size=18, color=GREY_B).next_to(nulls, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(nulls), FadeIn(Text("should_remove_null_curves=True", font_size=18, color=GREY_B).next_to(nulls, DOWN, buff=0.25)), run_time=1.2)
 
         # —— SVG 파일에서 복사해 온 d도 같은 방식으로 사용할 수 있습니다 ——
         star = VMobjectFromSVGPath(se.Path("M 60 8 L 74 45 L 114 45 L 82 68 L 94 106 L 60 82 L 26 106 L 38 68 L 6 45 L 46 45 Z"),
                                    color=YELLOW).scale(0.02).move_to([1.2, -2.0, 0])
         win.play(Create(star), FadeIn(Text("d copied from demo_icon.svg", font_size=18, color=GREY_B).next_to(star, DOWN, buff=0.25)), run_time=0.6)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 유지
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지
         win.close()   # RTM 창 닫기
 ```
 

@@ -40,6 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 class CtorBase(LinearTransformationScene):
     KW = {}            # subclasses fill in the constructor parameters to pass to LinearTransformationScene.__init__
     LABEL = ""         # subclasses fill in this clip's title text
+    NOTE = ""          #subclasses fill in what to look at
     TRANSFORM = False  # subclasses with True play one shear at the end
 
     def __init__(self, **kwargs):
@@ -52,33 +53,14 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # top title shows the current constructor parameters
         cap.to_edge(UP)   # move the title to the top of the frame
         self.add(cap)   # add it to the scene (setup adds the grids and basis vectors automatically)
-        win.play(Wait(1.3))   # pause 1.3s to see the default staging
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            self.add(note)
+        win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # one horizontal shear: only then is the ghost switch visible
-            win.play(Wait(0.6))   # pause 0.6s to see the ghost
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # one horizontal shear: only then is the ghost switch visible
+            win.play(Wait(1.6))   # pause 1.2s to see the ghost
         win.close()   # close the RTM window
-
-
-class LtsPlain(CtorBase):
-    LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   # default staging
-    KW = {}                                          # an empty dict = manim's defaults
-
-
-class LtsCoords(CtorBase):
-    LABEL = "show_coordinates=True"                 # the background grid shows tick numbers
-    KW = {"show_coordinates": True}
-
-
-class LtsBgOff(CtorBase):
-    LABEL = "include_background/foreground_plane=False"   # both grid planes gone
-    KW = {"include_background_plane": False,              # switch off the background plane
-          "include_foreground_plane": False}              # switch off the foreground plane: only the basis vectors remain
-
-
-class LtsGhost(CtorBase):
-    LABEL = "leave_ghost_vectors=True"              # keep the basis vectors' ghost after the transform
-    KW = {"leave_ghost_vectors": True}
-    TRANSFORM = True                                # this clip plays one transform
 ```
 
 What this code does: the base class collects the constructor parameters into a `KW` dict and passes them to `LinearTransformationScene.__init__`, and the four subclasses each change one step.
@@ -138,20 +120,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   # add it to the scene
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # horizontal shear: the whole grid leans up and to the right
-        win.play(Wait(0.5))   # pause 0.5s
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # horizontal shear: the whole grid leans up and to the right
+        win.play(Wait(1.0))   # pause 1.0s
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   # invert M and apply it, undoing the previous step
-        win.play(Wait(0.5))   # pause 0.5s
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # invert M and apply it, undoing the previous step
+        win.play(Wait(1.0))   # pause 1.0s
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   # pass M, apply its transpose (a vertical shear)
-        win.play(Wait(0.5))   # pause 0.5s
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # pass M, apply its transpose (a vertical shear)
+        win.play(Wait(1.0))   # pause 1.0s
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   # apply the inverse transpose, back to the original grid
-        win.play(Wait(0.6))   # pause 0.6s and finish
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # apply the inverse transpose, back to the original grid
+        win.play(Wait(1.6))   # pause 1.2s and finish
         win.close()   # close the RTM window
 ```
 
@@ -220,12 +202,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   # tanh keeps it bounded
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   # subdivide the plane first, then apply the function
-        win.play(Wait(0.6))   # pause 0.6s
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   # subdivide the plane first, then apply the function
+        win.play(Wait(1.2))   # pause 1.2s
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   # apply the function to every point directly
-        win.play(Wait(0.6))   # pause 0.6s and finish
+        self.apply_function(squash, run_time=2.5)   # apply the function to every point directly
+        win.play(Wait(1.6))   # pause 1.2s and finish
         win.close()   # close the RTM window
 ```
 
@@ -305,29 +287,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # the big top title (automatically gets a background bar and joins the foreground layer)
                        scale_factor=0.9, animate=True)   # with animate=True it plays Write internally
-        win.play(Wait(0.7))   # pause 0.7s
+        win.play(Wait(1.3))   # pause 1.3s
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # draw the unit square (DrawBorderThenFill)
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(Wait(1.0))   # pause 1.0s
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # add a vector and register it in moving_vectors
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.2))   # pause 1.2s
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # write the column-matrix coordinates
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.2))   # pause 1.2s
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # a label rewritten automatically on a transform
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.2))   # pause 1.2s
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   # rotate 90°: the square turns vertical, the label is rewritten with the matrix
-        win.play(Wait(0.7))   # pause 0.7s and finish
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # rotate 90°: the square turns vertical, the label is rewritten with the matrix
+        win.play(Wait(1.6))   # pause 1.3s and finish
         win.close()   # close the RTM window
 ```
 

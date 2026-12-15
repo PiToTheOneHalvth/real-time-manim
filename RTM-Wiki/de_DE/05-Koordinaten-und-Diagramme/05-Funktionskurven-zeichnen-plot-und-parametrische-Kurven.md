@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene „self“ an das RTM-Fenster „win“ binden
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # Koordinatensystem mit Gitter
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # vertikale Asymptoten bei -2 und 2; y zuerst auf ±60 begrenzen: nahe den Polen erzeugt Gleitkomma riesige Werte von 1e14, die nicht gezeichnet werden können
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # vertikale Asymptoten bei -2 und 2; y zuerst auf ±60 begrenzen: nahe den Polen erzeugt Gleitkomma riesige Werte von 1e14, die nicht gezeichnet werden können
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Parameterübersicht
-        win.play(Create(ax), run_time=0.7)   # das Koordinatengitter zeichnen
-        win.play(FadeIn(lab), run_time=0.3)   # die Übersichtsbeschriftung wird eingeblendet
+        win.play(Create(ax), run_time=1.3)   # das Koordinatengitter zeichnen
+        win.play(FadeIn(lab), run_time=0.8)   # die Übersichtsbeschriftung wird eingeblendet
 
         bad = ax.plot(f, color=RED)   # keine Unstetigkeitsstellen deklariert: bei -2 und 2 „verbindet“ eine vertikale Linie die Punkte
-        win.play(Create(bad), run_time=1.0)   # zuerst die falsche Darstellung ansehen
-        win.play(FadeOut(bad), run_time=0.4)   # die falsche Darstellung entfernen
+        win.play(Create(bad), run_time=1.7)   # zuerst die falsche Darstellung ansehen
+        win.play(FadeOut(bad), run_time=0.9)   # die falsche Darstellung entfernen
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # Parameter „discontinuities“/„dt“: Unstetigkeitsstellen und Toleranz angeben
                        color=GREEN, use_smoothing=False)   # Parameter „use_smoothing“: Glättung an steilen Abschnitten auszuschalten ist wahrheitsgetreuer
-        win.play(Create(good), run_time=1.2)   # jetzt die richtige Darstellung ansehen
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(good), run_time=2.0)   # jetzt die richtige Darstellung ansehen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene „self“ an das RTM-Fenster „win“ binden
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # Kosinuskurve
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # Sinuskurve
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Methodenübersicht
-        win.play(Create(g1), run_time=0.9)   # die Kosinuskurve zeichnen
-        win.play(Create(g2), run_time=0.9)   # die Sinuskurve zeichnen (um eine halbe Gitterzelle phasenverschoben)
-        win.play(FadeIn(lab), run_time=0.4)   # die Übersichtsbeschriftung wird eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(g1), run_time=1.6)   # die Kosinuskurve zeichnen
+        win.play(Create(g2), run_time=1.6)   # die Sinuskurve zeichnen (um eine halbe Gitterzelle phasenverschoben)
+        win.play(FadeIn(lab), run_time=0.9)   # die Übersichtsbeschriftung wird eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene „self“ an das RTM-Fenster „win“ binden
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # quadratische Rahmung, damit die Lissajous-Figur nicht verzerrt wird
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # der Parameter „t_range“ wird über **kwargs übergeben
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Parameterübersicht
-        win.play(Create(ax), run_time=0.6)   # das Koordinatensystem zeichnen
-        win.play(Create(curve), run_time=1.4)   # die Lissajous-Kurve zeichnen
-        win.play(FadeIn(lab), run_time=0.4)   # die Übersichtsbeschriftung wird eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(ax), run_time=1.2)   # das Koordinatensystem zeichnen
+        win.play(Create(curve), run_time=2.3)   # die Lissajous-Kurve zeichnen
+        win.play(FadeIn(lab), run_time=0.9)   # die Übersichtsbeschriftung wird eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

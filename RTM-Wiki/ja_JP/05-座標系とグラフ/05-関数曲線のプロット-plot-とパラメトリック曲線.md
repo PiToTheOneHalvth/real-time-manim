@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # グリッド付き座標系
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # -2と2に垂直漸近線。先にyを±60にクランプ: 極付近では浮動小数点により描画できない1e14という巨大な値が生じる
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # -2と2に垂直漸近線。先にyを±60にクランプ: 極付近では浮動小数点により描画できない1e14という巨大な値が生じる
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # パラメータ要約ラベル
-        win.play(Create(ax), run_time=0.7)   # 座標グリッドを描画
-        win.play(FadeIn(lab), run_time=0.3)   # 要約ラベルがフェードイン
+        win.play(Create(ax), run_time=1.3)   # 座標グリッドを描画
+        win.play(FadeIn(lab), run_time=0.8)   # 要約ラベルがフェードイン
 
         bad = ax.plot(f, color=RED)   # 不連続点を宣言していない: -2と2で縦線が「つながってしまう」
-        win.play(Create(bad), run_time=1.0)   # まず誤った方法を確認
-        win.play(FadeOut(bad), run_time=0.4)   # 誤った方法を削除
+        win.play(Create(bad), run_time=1.7)   # まず誤った方法を確認
+        win.play(FadeOut(bad), run_time=0.9)   # 誤った方法を削除
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # 引数 "discontinuities" / "dt": 不連続点と許容値を宣言
                        color=GREEN, use_smoothing=False)   # 引数 "use_smoothing": 急峻な区間でスムージングをオフにするとより正確
-        win.play(Create(good), run_time=1.2)   # 次に正しい方法を確認
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(Create(good), run_time=2.0)   # 次に正しい方法を確認
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # コサイン曲線
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # サイン曲線
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # メソッド要約ラベル
-        win.play(Create(g1), run_time=0.9)   # コサイン曲線を描画
-        win.play(Create(g2), run_time=0.9)   # サイン曲線を描画（グリッド半セル分ずれている）
-        win.play(FadeIn(lab), run_time=0.4)   # 要約ラベルがフェードイン
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(Create(g1), run_time=1.6)   # コサイン曲線を描画
+        win.play(Create(g2), run_time=1.6)   # サイン曲線を描画（グリッド半セル分ずれている）
+        win.play(FadeIn(lab), run_time=0.9)   # 要約ラベルがフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # 正方形の枠取りにすることでリサジュー図形が歪まない
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # 引数 "t_range" は **kwargs を通じて渡される
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # パラメータ要約ラベル
-        win.play(Create(ax), run_time=0.6)   # 座標系を描画
-        win.play(Create(curve), run_time=1.4)   # リサジュー曲線を描画
-        win.play(FadeIn(lab), run_time=0.4)   # 要約ラベルがフェードイン
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(Create(ax), run_time=1.2)   # 座標系を描画
+        win.play(Create(curve), run_time=2.3)   # リサジュー曲線を描画
+        win.play(FadeIn(lab), run_time=0.9)   # 要約ラベルがフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 

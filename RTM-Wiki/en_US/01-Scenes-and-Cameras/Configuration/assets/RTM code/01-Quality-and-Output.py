@@ -33,9 +33,9 @@ class BackgroundColorDemo(Scene):
                      color=self.TXT).to_edge(UP)   # show the current background colour on screen
         sq = Square(side_length=2.0, color=WHITE).set_fill(WHITE, 0.8).set_stroke(width=4)   # white square: contrast against the background
         self.add(label)   # put the label into the scene
-        win.play(Create(sq), run_time=0.8)   # draw the white square
-        win.play(sq.animate.scale(1.25), run_time=0.6)   # scale the square up a little
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Create(sq), run_time=1.5)   # draw the white square
+        win.play(sq.animate.scale(1.25), run_time=1.2)   # scale the square up a little
+        win.play(Wait(1.6))   # wait for 1.0s
         win.close()   # close the RTM window
 
 

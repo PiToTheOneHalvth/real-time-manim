@@ -39,10 +39,10 @@ class Line3DDemo(ThreeDScene):
         perp = Line3D.perpendicular_to(line, point=[2, -2, 0.75], length=3)   # a segment through the given point, perpendicular to the main segment
         self.add(para, perp)   # first add the two reference segments to the scene
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Create(line), run_time=0.8)   # draw the main segment piece by piece
-        win.play(Wait(0.5))   # pause 0.5s to see the parallel/perpendicular relation
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Create(line), run_time=1.5)   # draw the main segment piece by piece
+        win.play(Wait(1.0))   # pause 1.0s to see the parallel/perpendicular relation
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 
 
@@ -59,13 +59,16 @@ class Arrow3DDemo(ThreeDScene):
                     thickness=0.08, height=0.6, base_radius=0.18)
         tip = Text("tip=(%.1f, %.1f, %.1f)" % tuple(a.get_end()),   # format the arrow-tip coordinates into a label
                    font_size=24, color=GREY_B).next_to(a.get_end(), UR, buff=0.2)   # place it next to the arrow tip
-        self.add_fixed_orientation_mobjects(tip)   # lock orientation only: the text faces the camera but stays in 3D space
-        self.add(a, b, tip)   # add the two arrows and the label to the scene
+        self.add_fixed_in_frame_mobjects(tip)   #pin labels to the screen: no tilt, never hidden by solids
+        tip.move_to([0, -3.1, 0])   #bottom centre
+        self.add(a, b)   #add the two arrows to the scene
+        self.add_fixed_in_frame_mobjects(tip)   #pin labels to the screen: no tilt, never hidden by solids
+        tip.move_to([0, -3.1, 0])   #bottom centre
         print("arrow tip:", a.get_end())   # also print a copy to the console
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the two arrows
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the two arrows
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 
 
@@ -82,13 +85,16 @@ class ConeDemo(ThreeDScene):
         b = Cone(base_radius=1, height=2, u_min=0.5, v_range=(0, PI))   # truncated top + only half a turn
         b.set_color(GREEN)   # recolor: the "color=" parameter of a Surface subclass has no effect; call set_color after construction
         b.shift(RIGHT * 2.5)   # place it on the right
-        tag1 = Text("show_base=True", font_size=24, color=GREY_B).next_to(a, DOWN)   # bottom-left label
-        tag2 = Text("u_min=0.5 v_range=(0,PI)", font_size=24, color=GREY_B).next_to(b, DOWN)   # bottom-right label
-        self.add(a, b, tag1, tag2)   # add the two cones and labels to the scene
+        tag1 = Text("show_base=True", font_size=24, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("u_min=0.5 v_range=(0,PI)", font_size=24, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cones to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the shape difference
-        self.move_camera(theta=-120 * DEGREES, run_time=1.2)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the shape difference
+        self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 
 
@@ -106,13 +112,16 @@ class CylinderDemo(ThreeDScene):
                      direction=RIGHT)   # make the central axis horizontal
         b.set_color(RED)   # recolor: the "color=" parameter of a Surface subclass has no effect; call set_color after construction
         b.shift(RIGHT * 2.5 + UP * 0.4)   # place it on the right, a bit higher
-        tag1 = Text("show_ends=True", font_size=24, color=GREY_B).next_to(a, DOWN)   # bottom-left label
-        tag2 = Text("half + no ends + direction", font_size=24, color=GREY_B).next_to(b, DOWN)   # bottom-right label
-        self.add(a, b, tag1, tag2)   # add the two cylinders and labels to the scene
+        tag1 = Text("show_ends=True", font_size=24, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("half + no ends + direction", font_size=24, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cylinders to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the shape difference
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the shape difference
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 
 

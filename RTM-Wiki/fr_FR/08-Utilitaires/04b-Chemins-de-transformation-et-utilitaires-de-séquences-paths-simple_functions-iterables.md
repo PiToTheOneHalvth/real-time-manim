@@ -32,7 +32,7 @@ class PathArcDemo(Scene):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         xs0, xs1 = -1.8, 1.8   #x de début et de fin partagés des trois voies (même longueur de corde)
         lanes = [
@@ -49,16 +49,16 @@ class PathArcDemo(Scene):
             s1 = Circle(radius=0.12, color=GREY_B, stroke_width=2).move_to([xs1, y, 0])   #anneau d'arrivée
             dot = Dot([xs0, y, 0], radius=0.14, color=c)   #point de départ
             target = Dot([xs1, y, 0], radius=0.14, color=c)   #point cible à l'arrivée
-            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.4)   #positions des voies d'abord
+            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.9)   #positions des voies d'abord
             movers.append((dot, target, arc))
-        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.3)   #les trois points prennent position
+        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.8)   #les trois points prennent position
         win.play(*[Transform(m, t, path_func=path_along_arc(a) if a else None,
-                             run_time=1.6)
+                             run_time=2.5)
                    for m, t, a in movers])   #une corde × trois path_funcs démarrant ensemble
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #note du bas
-        win.play(FadeIn(note), run_time=0.35)   #la note apparaît en fondu
-        win.play(Wait(0.6))   #attendre 0,6 s
+        win.play(FadeIn(note), run_time=0.8)   #la note apparaît en fondu
+        win.play(Wait(1.6))   #attendre 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -123,18 +123,18 @@ class SequenceDemo(Scene):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #quatre points à gauche (un quadrilatère irrégulier)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
         head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #titre de la figure de gauche
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #quatre sommets
-        win.play(FadeIn(head), FadeIn(dots), run_time=0.5)   #le titre et les sommets se placent d'abord
+        win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #le titre et les sommets se placent d'abord
         edges = [Line(a, b, color=BLUE, stroke_width=4)   #paires adjacentes : (1,2)(2,3)(3,4)(4,1)
                  for a, b in adjacent_pairs(pts)]   #la dernière paire (4,1) est ajoutée automatiquement, fermant le quadrilatère
         for e in edges:
-            win.play(Create(e), run_time=0.35)   #dessine les quatre arêtes une à une (la quatrième revient au départ)
+            win.play(Create(e), run_time=0.8)   #dessine les quatre arêtes une à une (la quatrième revient au départ)
 
         vals = VGroup(
             Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
@@ -142,11 +142,11 @@ class SequenceDemo(Scene):
             Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #trois lignes de valeurs à droite
         vals.move_to([1.9, 0.3, 0])
-        win.play(FadeIn(vals), run_time=0.6)   #les trois lignes de valeurs apparaissent en fondu
+        win.play(FadeIn(vals), run_time=1.2)   #les trois lignes de valeurs apparaissent en fondu
         note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
                     font_size=17, color=YELLOW).to_edge(DOWN)   #dédoublonnage en conservant la dernière occurrence
-        win.play(FadeIn(note), run_time=0.35)   #la note du bas apparaît en fondu
-        win.play(Wait(0.6))   #attendre 0,6 s
+        win.play(FadeIn(note), run_time=0.8)   #la note du bas apparaît en fondu
+        win.play(Wait(1.6))   #attendre 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 

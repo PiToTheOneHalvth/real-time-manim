@@ -58,29 +58,21 @@ class ZoomBase(ZoomedScene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         target = make_target()   # das kleine Ziel, in das hineingezoomt wird
         self.add(target)   # zur Szene hinzufügen (es ist hier zu klein, um es zu lesen)
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # der obere Titel zeigt die aktuellen Konstruktorparameter
+        corner = self.KW.get("zoomed_display_corner", UP + RIGHT)   #which corner the zoom window sits in
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(
+            DOWN if corner[1] > 0 else UP)   #caption on the opposite side from the zoom window
         self.add(cap)   # zur Szene hinzufügen (in einer 2D-Szene wird Text standardmäßig an den Bildschirm geheftet)
         self.activate_zooming(animate=False)   # Zoomen einschalten: das kleine Fenster erscheint sofort, ohne Animation
         self.zoomed_camera.frame.move_to(target)   # den Sichtrahmen der Lupe über das Ziel legen
-        win.play(Wait(0.8))   # 0.8s pausieren, um das gezoomte Ergebnis zu sehen
-        win.play(target.animate.shift(RIGHT * 1.2), run_time=1.2)   # das Ziel nach rechts, aus dem Sichtrahmen heraus, bewegen
-        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=0.8)   # der Sichtrahmen folgt ihm
-        win.play(Wait(0.4))   # 0.4s pausieren und abschließen
+        win.play(Wait(1.5))   # 2.4s pausieren, um das gezoomte Ergebnis zu sehen
+        win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   # das Ziel nach rechts, aus dem Sichtrahmen heraus, bewegen
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   # der Sichtrahmen folgt ihm
+        win.play(Wait(1.6))   # 1.6s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 
 
-class ZoomA(ZoomBase):
-    LABEL = "zoom_factor=0.15 display 3x3 corner=UP+RIGHT"   # die Standardstufe: Rahmen bei 15%
-    KW = {"zoom_factor": 0.15,
-          "zoomed_display_height": 3, "zoomed_display_width": 3,
-          "zoomed_display_corner": UP + RIGHT}
 
 
-class ZoomB(ZoomBase):
-    LABEL = "zoom_factor=0.08 display 4x2.5 corner=DOWN+LEFT"   # die härtere Stufe: Rahmen bei 8% = etwa 12-facher Zoom
-    KW = {"zoom_factor": 0.08,
-          "zoomed_display_height": 2.5, "zoomed_display_width": 4,
-          "zoomed_display_corner": DOWN + LEFT, "zoomed_display_corner_buff": 0.3}
 ```
 
 Was dieser Code tut: Jeder Clip platziert ein Ziel, das zu klein zum Lesen ist (kleiner Text + zwei kleine Punkte), `activate_zooming(animate=False)` lässt das kleine Fenster sofort erscheinen, und dann bewegt sich der Zoom-Sichtrahmen mit `move_to` über das Ziel – das kleine Fenster zeigt unmittelbar das gezoomte Bild. Anschließend bewegt sich das Ziel nach rechts aus dem Sichtrahmen heraus (das Fenster wird leer), und der Sichtrahmen folgt mit `animate.move_to`, um sich wieder auszurichten.
@@ -138,22 +130,18 @@ class ZoomActivateBase(ZoomedScene):
         self.play = win.play   # bei animate=True ruft activate_zooming intern self.play auf, also zuerst an das Fenster anbinden
         target = make_target()   # das kleine Ziel, in das hineingezoomt wird
         self.add(target)   # zur Szene hinzufügen
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # der obere Titel zeigt den Wert von animate
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   # top title shows the value of animate
         self.add(cap)   # zur Szene hinzufügen
         self.activate_zooming(animate=self.ANIMATE)   # False = das kleine Fenster erscheint sofort; True = zuerst die Kamera hineinfahren, dann das Fenster herausploppen lassen
         self.zoomed_camera.frame.move_to(target)   # den Sichtrahmen der Lupe über das Ziel legen
-        win.play(Wait(0.8))   # 0.8s pausieren, um das gezoomte Ergebnis zu sehen
+        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #target moves right: the zoom window follows
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #the frame follows
+        win.play(Wait(1.6))   #hold 1.6s to view the zoomed result
         win.close()   # das RTM-Fenster schließen
 
 
-class ZoomNoAnim(ZoomActivateBase):
-    ANIMATE = False   # das kleine Fenster erscheint direkt
-    LABEL = "activate_zooming(animate=False)"
 
 
-class ZoomAnim(ZoomActivateBase):
-    ANIMATE = True   # die Eingangsanimationen abspielen
-    LABEL = "activate_zooming(animate=True)"
 ```
 
 Was dieser Code tut: Die Basisklasse legt `zoom_factor` auf `0.15` fest und lässt nur die Unterklassen `ANIMATE` umschalten. Im ersten Clip `animate=False`: Das kleine Fenster erscheint in einem Frame und der Sichtrahmen geht direkt auf das Ziel und beginnt zu zoomen; im zweiten `animate=True`: Es spielt zuerst „Kamera fährt hinein“ (der Sichtrahmen schrumpft vom Vollbild auf die Zoom-Größe), dann „kleines Fenster ploppt heraus“ (das Fenster entfaltet sich aus der Ecke), und erst nach Abschluss der Animationen richtet es sich auf das Ziel aus.
@@ -212,8 +200,8 @@ class ManualZoomDemo(ZoomedScene):
 
         # die drei Schritte von activate_zooming(animate=True) von Hand ausführen und selbst takten:
         self.renderer.camera.add_image_mobject_from_camera(self.zoomed_display)   # (1) das kleine Fenster in der Hauptkamera registrieren
-        win.play(self.get_zoom_in_animation(run_time=1.2))   # (2) "Kamera fährt hinein": der Sichtrahmen schrumpft vom Vollbild auf die Zoom-Größe
-        win.play(self.get_zoomed_display_pop_out_animation(run_time=0.8))   # (3) "kleines Fenster ploppt heraus": es entfaltet sich aus der Fensterposition
+        win.play(self.get_zoom_in_animation(run_time=2.0))   # (2) "Kamera fährt hinein": der Sichtrahmen schrumpft vom Vollbild auf die Zoom-Größe
+        win.play(self.get_zoomed_display_pop_out_animation(run_time=1.5))   # (3) "kleines Fenster ploppt heraus": es entfaltet sich aus der Fensterposition
         self.add_foreground_mobjects(self.zoomed_camera.frame, self.zoomed_display)   # Sichtrahmen und kleines Fenster nach oben legen
 
         ratio = self.get_zoom_factor()   # Zoom-Verhältnis = Höhe des Zoom-Sichtrahmens / Höhe des kleinen Fensters
@@ -222,7 +210,7 @@ class ManualZoomDemo(ZoomedScene):
                    font_size=28, color=YELLOW).to_edge(UP)
         self.add(cap)   # zur Szene hinzufügen
         self.zoomed_camera.frame.move_to(target)   # den Sichtrahmen der Lupe über das Ziel legen
-        win.play(Wait(0.8))   # 0.8s pausieren, um das gezoomte Ergebnis zu sehen
+        win.play(Wait(1.6))   # 1.6s pausieren, um das gezoomte Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 ```
 

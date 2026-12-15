@@ -60,7 +60,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel schreiben
+        win.play(Write(title), run_time=1.0)   #den Titel schreiben
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   #Hex-String / 0-255-int-Tupel / int
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   #vordefinierter Farbname / Farbname + "alpha"-Parameter
@@ -73,9 +73,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   #unter jedem Block: das Ergebnis von to_hex()
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   #Hinweis, dass die untere Reihe von to_hex stammt
         self.add(sw, src, hx, hint)   #die Blöcke, beide Label-Reihen und den Hinweis zur Szene hinzufügen
-        win.play(FadeIn(sw), run_time=0.6)   #die ganze Blockreihe wird eingeblendet
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   #Quellform- und Hex-Ergebnis-Reihe werden eingeblendet
-        win.play(Wait(0.6))   #0.6s warten
+        win.play(FadeIn(sw), run_time=1.2)   #die ganze Blockreihe wird eingeblendet
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   #Quellform- und Hex-Ergebnis-Reihe werden eingeblendet
+        win.play(Wait(1.6))   #1.6s warten
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -133,7 +133,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel schreiben
+        win.play(Write(title), run_time=1.0)   #den Titel schreiben
 
         base = ManimColor("RED")   #Basisfarbe: vordefinierter Name "RED"
         cols = [base.lighter(0.6), base.lighter(0.3), base,   #zwei Stufen in Richtung Weiß + Original
@@ -145,9 +145,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   #den blend-Aufruf über jedem Block beschriften
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   #"gibt ein neues Objekt zurück" betonen
         self.add(sw, src, note)   #die Blöcke, Labels und den Hinweis zur Szene hinzufügen
-        win.play(FadeIn(sw), run_time=0.6)   #die ganze Blockreihe wird eingeblendet
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   #Labels und Hinweis werden eingeblendet
-        win.play(Wait(0.6))   #0.6s warten
+        win.play(FadeIn(sw), run_time=1.2)   #die ganze Blockreihe wird eingeblendet
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   #Labels und Hinweis werden eingeblendet
+        win.play(Wait(1.6))   #1.6s warten
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -187,7 +187,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel schreiben
+        win.play(Write(title), run_time=1.0)   #den Titel schreiben
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   #drei Referenzfarben zu 6 expandieren
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   #6 große Farbblöcke
@@ -202,10 +202,9 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   #den Aufruf über dem dünnen Verlauf beschriften
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   #die beiden Reihen unterscheiden sich nur in der Anzahl
-        self.add(sq6, lab6, sq14, lab14, note)   #beide Verläufe und den Hinweis zur Szene hinzufügen
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   #zuerst der dicke Verlauf
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   #dann der dünne Verlauf und der Hinweis
-        win.play(Wait(0.6))   #0.6s warten
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #coarse bar first
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #fine bar and note next
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   #das RTM-Fenster schließen
 ```
 

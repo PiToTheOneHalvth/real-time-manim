@@ -47,16 +47,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # синий квадрат слева от кадра
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # красный квадрат справа от кадра
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   # строка 1: имя текущего класса камеры
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   # строка 2: есть ли кадр обзора
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # строка 1: имя текущего класса камеры
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # строка 2: есть ли кадр обзора
         ).arrange(DOWN, buff=0.1)   # расположить две строки вертикально
         head.move_to(left)   # поместить две строки внутрь левого квадрата; они тоже увеличиваются при приближении камеры
         self.add(left, right, head)   # добавить три объекта в сцену
-        win.play(FadeIn(left), run_time=0.4)   # проявить левый квадрат
+        win.play(FadeIn(left), run_time=0.9)   # проявить левый квадрат
         if hasattr(self.camera, "frame"):   # только у "MovingCamera" есть "frame"; обычная "Camera" никогда не заходит в эту ветку
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   # уменьшить кадр до 4 и сдвинуть влево = приближение
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   # увеличить кадр до 14 и вернуть в центр = обратное отдаление
-        win.play(Wait(0.5))   # подождать 0.5 с
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # уменьшить кадр до 4 и сдвинуть влево = приближение
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # увеличить кадр до 14 и вернуть в центр = обратное отдаление
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -96,12 +96,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   # подготовить список индексов 0~4
         random.shuffle(order)   # перемешать; результат определяется параметром конструктора "random_seed"
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   # пять цветов
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   # построить квадраты по перемешанным индексам
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   # один ряд слева направо; порядок цветов = порядок перемешивания
-        self.add(tag, g)   # добавить метку и ряд квадратов в сцену
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #create squares in shuffled order
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #lay out left to right; colour order = shuffled order
+        order_txt = Text("shuffle order = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #print the order too, so it is easy to compare
+        self.add(tag, g, order_txt)   #add the label, the row of squares and the order note
         print("random_seed=%d shuffled order =" % self.SEED, order)   # вывести порядок в консоль для сравнения
-        win.play(FadeIn(g), run_time=0.5)   # проявить весь ряд
-        win.play(Wait(0.5))   # подождать 0.5 с
+        win.play(FadeIn(g), run_time=1.0)   # проявить весь ряд
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -150,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # левая цель
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # правая цель
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # левая цель
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # правая цель
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # показать текущую ширину кадра обзора
 
         def pin(m):   # удерживать метку у нижнего края кадра обзора и масштабировать её вместе с шириной кадра, чтобы её экранный размер не менялся
@@ -164,12 +166,12 @@ class FrameDemo(MovingCameraScene):
         print("initial frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # по умолчанию height 8.0, width 14.222
         self.camera.frame.save_state()   # запомнить текущее (полное) состояние, чтобы Restore мог позже его вернуть
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   # изменить только width = только масштаб, центр кадра не двигается
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   # изменить только центр = только панорамирование, масштаб не меняется
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   # изменить только width = только масштаб, центр кадра не двигается
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   # изменить только центр = только панорамирование, масштаб не меняется
         print("after frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # ширина всё ещё равна заданному выше значению, центр переместился к a
-        win.play(Restore(self.camera.frame), run_time=0.8)   # вернуться к полному виду из save_state
-        win.play(Wait(0.5))   # подождать 0.5 с
+        win.play(Restore(self.camera.frame), run_time=1.5)   # вернуться к полному виду из save_state
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 

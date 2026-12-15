@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # système de coordonnées sans flèches
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # noms des axes
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # étiquette de description de la méthode
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # le système de coordonnées et les étiquettes apparaissent ensemble
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # le système de coordonnées et les étiquettes apparaissent ensemble
 
         p = ax.c2p(2, 1.5)   # "c2p" : coordonnées de données -> coordonnées écran, la seule manière correcte de placer des éléments
         dot = Dot(p, color=GREEN)   # un point vert au résultat de c2p
         coords = ax.p2c(p)   # "p2c" : coordonnées écran -> coordonnées de données (l'inverse de c2p)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # affiche le résultat de la relecture à l'écran
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # le point vert et le texte de relecture apparaissent en fondu
-        win.play(Wait(0.6))   # pause de 0,6 s pour voir le résultat de la relecture
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # le point vert et le texte de relecture apparaissent en fondu
+        win.play(Wait(1.2))   # pause de 0,6 s pour voir le résultat de la relecture
 
         q = ax @ (1, -2)   # la forme "@" : équivalent à ax.c2p(1, -2)
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # auto-vérification aller-retour : p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # un point jaune au résultat de @
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # le point jaune et l'étiquette apparaissent en fondu
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # le point jaune et l'étiquette apparaissent en fondu
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # conversion par lots : passer deux tableaux de même longueur pour calculer 3 points en une fois
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # trois points bleus placés sur la diagonale
-        win.play(FadeIn(dots3), run_time=0.4)   # les trois points bleus apparaissent en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(FadeIn(dots3), run_time=0.9)   # les trois points bleus apparaissent en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

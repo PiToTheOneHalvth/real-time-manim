@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # sistema de coordenadas com grade
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # assíntotas verticais em -2 e 2; limite y a ±60 antes: perto dos polos o ponto flutuante produz valores enormes de 1e14 que não podem ser desenhados
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # assíntotas verticais em -2 e 2; limite y a ±60 antes: perto dos polos o ponto flutuante produz valores enormes de 1e14 que não podem ser desenhados
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo com o resumo dos parâmetros
-        win.play(Create(ax), run_time=0.7)   # desenha a grade de coordenadas
-        win.play(FadeIn(lab), run_time=0.3)   # o rótulo de resumo aparece com fade in
+        win.play(Create(ax), run_time=1.3)   # desenha a grade de coordenadas
+        win.play(FadeIn(lab), run_time=0.8)   # o rótulo de resumo aparece com fade in
 
         bad = ax.plot(f, color=RED)   # sem pontos de descontinuidade declarados: em -2 e 2 uma linha vertical "os emenda"
-        win.play(Create(bad), run_time=1.0)   # veja primeiro o jeito errado
-        win.play(FadeOut(bad), run_time=0.4)   # remove o jeito errado
+        win.play(Create(bad), run_time=1.7)   # veja primeiro o jeito errado
+        win.play(FadeOut(bad), run_time=0.9)   # remove o jeito errado
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # parâmetros "discontinuities"/"dt": declare os pontos de descontinuidade e a tolerância
                        color=GREEN, use_smoothing=False)   # parâmetro "use_smoothing": desligar a suavização em trechos íngremes é mais fiel
-        win.play(Create(good), run_time=1.2)   # agora veja o jeito certo
-        win.play(Wait(0.6))   # aguarda 0,6 s
+        win.play(Create(good), run_time=2.0)   # agora veja o jeito certo
+        win.play(Wait(1.6))   # aguarda 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # curva do cosseno
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # curva do seno
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo com o resumo do método
-        win.play(Create(g1), run_time=0.9)   # desenha a curva do cosseno
-        win.play(Create(g2), run_time=0.9)   # desenha a curva do seno (defasada em meia célula da grade)
-        win.play(FadeIn(lab), run_time=0.4)   # o rótulo de resumo aparece com fade in
-        win.play(Wait(0.6))   # aguarda 0,6 s
+        win.play(Create(g1), run_time=1.6)   # desenha a curva do cosseno
+        win.play(Create(g2), run_time=1.6)   # desenha a curva do seno (defasada em meia célula da grade)
+        win.play(FadeIn(lab), run_time=0.9)   # o rótulo de resumo aparece com fade in
+        win.play(Wait(1.6))   # aguarda 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # enquadramento quadrado, para a figura de Lissajous não ser distorcida
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # o parâmetro "t_range" é passado via **kwargs
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo com o resumo dos parâmetros
-        win.play(Create(ax), run_time=0.6)   # desenha o sistema de coordenadas
-        win.play(Create(curve), run_time=1.4)   # desenha a curva de Lissajous
-        win.play(FadeIn(lab), run_time=0.4)   # o rótulo de resumo aparece com fade in
-        win.play(Wait(0.6))   # aguarda 0,6 s
+        win.play(Create(ax), run_time=1.2)   # desenha o sistema de coordenadas
+        win.play(Create(curve), run_time=2.3)   # desenha a curva de Lissajous
+        win.play(FadeIn(lab), run_time=0.9)   # o rótulo de resumo aparece com fade in
+        win.play(Wait(1.6))   # aguarda 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

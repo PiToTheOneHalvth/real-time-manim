@@ -34,7 +34,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM (по умолчанию 1920×1080@60; через w, h, fps= можно выбрать другие)
         win.scene = self   # привязать сцену к окну (обязательно)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # плавно показать круг за 1 секунду
+        win.play(FadeIn(circle), run_time=1.0)   # плавно показать круг за 1.7 секунду
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # сдвинуть круг вправо
         win.play(Wait(0.5))   # подождать 0.5 секунды
         win.close()   # закрыть окно (обязательно, иначе видео не попадёт на диск)

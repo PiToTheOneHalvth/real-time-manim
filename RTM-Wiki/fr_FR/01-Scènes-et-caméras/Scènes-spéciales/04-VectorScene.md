@@ -66,27 +66,21 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # dessine le plan quadrillé avec Create
         self.plane = plane   # get_vector / add_vector lisent tous deux self.plane, donc attachez-le à la main
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.2))   # pause de 0,6 s
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # retire la grille
         self.add_axes(animate=True, color=WHITE)   # dessine les axes avec Create
-        win.play(Wait(0.4))   # pause de 0,4 s
+        win.play(Wait(0.9))   # pause de 0,5.5 s
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # affiche i_hat / j_hat à l'écran, à la largeur de contour du constructeur
-        win.play(Wait(0.8))   # pause de 0,8 s et termine
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 
 
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   # largeur de contour par défaut
-    TAG = "6.0"
 
 
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   # un cran plus fin
-    TAG = "2.0"
 ```
 
 Ce que fait ce code : le premier extrait (largeur de contour 6.0) utilise `add_plane(animate=True)` pour `Create` la grille et l'attache à la main à `self.plane`, puis, après avoir retiré la grille, dessine les axes avec `add_axes(animate=True, color=WHITE)`, et enfin affiche les `i_hat`/`j_hat` par défaut — l'épaisseur des vecteurs de base est le paramètre du constructeur. Le second extrait est identique mot pour mot, à part la largeur de contour qui vaut `2.0`, et les deux extraits sont assemblés en une seule vidéo pour comparaison.
@@ -137,12 +131,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # construit le vecteur à partir des coordonnées, en entrant avec GrowArrow
-        win.play(Wait(0.8))   # pause de 0,8 s
+        win.play(Wait(1.5))   # pause de 0,8 s
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # construit seulement l'Arrow : non ajouté à la scène, non enregistré
         self.add(arrow)   # décidez vous-même quand l'ajouter
-        win.play(Wait(0.8))   # pause de 0,8 s et termine
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -200,18 +194,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # écrit la matrice colonne [2, 1] et l'enregistre dans la couche de premier plan
-        win.play(Wait(0.8))   # pause de 0,8 s
+        win.play(Wait(1.5))   # pause de 0,8 s
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # écrit une étiquette à côté du vecteur avec Write ; un caractère unique est composé comme la lettre fléchée v
-        win.play(Wait(0.8))   # pause de 0,8 s
+        win.play(Wait(1.5))   # pause de 0,8 s
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # construit seulement l'étiquette, ne joue aucune animation ; tous les paramètres sont ici
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # ajoutez-la vous-même à la scène
-        win.play(Wait(0.8))   # pause de 0,8 s et termine
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -270,14 +264,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # par défaut : i_hat vert (X_COLOR), j_hat rouge (Y_COLOR)
         labels = self.get_basis_vector_labels()   # les étiquettes MathTex pour i_hat / j_hat
         self.add(basis, labels)   # les ajoute ensemble à la scène
-        win.play(Wait(0.9))   # pause de 0,9 s
+        win.play(Wait(1.6))   # pause de 0,9 s
 
         self.remove(basis, labels)   # retire les vecteurs de base aux couleurs par défaut
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # remplace par les GREEN / RED standard de manim (différents des valeurs par défaut)
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # réutilise les étiquettes, seules les couleurs ont changé
-        win.play(Wait(0.9))   # pause de 0,9 s et termine
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -325,14 +319,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # l'ajoute à la scène
         plane = self.add_plane(animate=False)   # affiche la grille directement à l'écran
         self.plane = plane   # sans rapport avec les vecteurs, juste un arrière-plan
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.7s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # décomposition vecteur-vers-coordonnées, restaurée à la fin
-        win.play(Wait(0.5))   # pause de 0,5 s
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # les décimales obtiennent des étiquettes décimales
-        win.play(Wait(0.5))   # pause de 0,5 s et termine
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # ferme la fenêtre RTM
 ```
 

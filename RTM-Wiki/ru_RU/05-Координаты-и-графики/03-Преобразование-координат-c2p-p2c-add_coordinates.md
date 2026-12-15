@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # система координат без стрелок
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # названия осей
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # подпись с описанием метода
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # система координат и подписи появляются вместе
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # система координат и подписи появляются вместе
 
         p = ax.c2p(2, 1.5)   # "c2p": координаты данных -> экранные координаты, единственный правильный способ размещения элементов
         dot = Dot(p, color=GREEN)   # зелёная точка в результате c2p
         coords = ax.p2c(p)   # "p2c": экранные координаты -> координаты данных (обратное к c2p)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # показать результат обратного чтения на экране
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # зелёная точка и текст обратного чтения появляются
-        win.play(Wait(0.6))   # пауза 0.6 с, чтобы увидеть результат обратного чтения
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # зелёная точка и текст обратного чтения появляются
+        win.play(Wait(1.2))   # пауза 1.2 с, чтобы увидеть результат обратного чтения
 
         q = ax @ (1, -2)   # форма "@": эквивалентна ax.c2p(1, -2)
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # самопроверка кругового преобразования: p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # жёлтая точка в результате @
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # жёлтая точка и подпись появляются
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # жёлтая точка и подпись появляются
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # пакетное преобразование: передать два массива одинаковой длины, чтобы вычислить 3 точки за один раз
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # три синие точки, размещённые по диагонали
-        win.play(FadeIn(dots3), run_time=0.4)   # три синие точки появляются
-        win.play(Wait(0.6))   # подождать 0.6 с
+        win.play(FadeIn(dots3), run_time=0.9)   # три синие точки появляются
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 

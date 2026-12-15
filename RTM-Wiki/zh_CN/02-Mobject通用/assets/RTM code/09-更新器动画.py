@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Circle, Dot, DecimalNumber,
-    BLUE, RED, GREEN, YELLOW, PURPLE, WHITE,
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
     UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -39,9 +39,14 @@ class UpdateFromFuncDemo(Scene):
             m.move_to(dot.get_center() + UP * 1.2)
             m.set_value(round(float(dot.get_x()), 2))
 
-        win.play(dot.animate.shift(RIGHT * 8.0), run_time=1.2)   #点横穿画面（标签还没挂）
-        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=1.2)   #动画的整个时长里每帧驱动标签
-        win.play(Wait(0.3))   #进行 0.3s 的等待
+        cap = Text("还没挂 UpdateFromFunc：点动，读数不动", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #第一段：刻意不挂，读数是死的
+        self.add(cap)
+        win.play(dot.animate.shift(RIGHT * 8.0), run_time=2.0)   #点横穿画面（标签还没挂）
+        cap.become(Text("挂上 UpdateFromFunc：动画期间每帧刷新读数", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=2.0)   #动画的整个时长里每帧驱动标签
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -58,8 +63,8 @@ class UpdateAlphaDemo(Scene):
             m.set_color(interpolate_color(BLUE, RED, alpha))
             m.move_to(start + alpha * RIGHT * 3.0)
 
-        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.0)   #alpha 经 rate_func 处理后 0→1
-        win.play(Wait(0.3))   #进行 0.3s 的等待
+        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.7)   #alpha 经 rate_func 处理后 0→1
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -72,8 +77,8 @@ class MaintainDemo(Scene):
         sat = Circle(color=PURPLE, radius=0.35)   #卫星
         sat.next_to(ref, UP, buff=0.25)   #先贴在参照上方：这就是要保持的相对位置
         self.add(ref, sat)   #进场景
-        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=1.2)   #相对位置不变：一起走
-        win.play(Wait(0.3))   #进行 0.3s 的等待
+        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=2.0)   #相对位置不变：一起走
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

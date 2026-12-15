@@ -40,10 +40,10 @@ class Line3DDemo(ThreeDScene):
         perp = Line3D.perpendicular_to(line, point=[2, -2, 0.75], length=3)   # um segmento que passa pelo ponto dado, perpendicular ao segmento principal
         self.add(para, perp)   # primeiro adiciona os dois segmentos de referência à cena
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma visão oblíqua
-        win.play(Create(line), run_time=0.8)   # desenha o segmento principal peça por peça
-        win.play(Wait(0.5))   # pausa de 0,5 s para ver a relação paralelo/perpendicular
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # anima uma órbita de 90°
-        win.play(Wait(0.4))   # pausa de 0,4 s e termina
+        win.play(Create(line), run_time=1.5)   # desenha o segmento principal peça por peça
+        win.play(Wait(1.0))   # pausa de 0,7.0 s para ver a relação paralelo/perpendicular
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
+        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -102,13 +102,16 @@ class Arrow3DDemo(ThreeDScene):
                     thickness=0.08, height=0.6, base_radius=0.18)
         tip = Text("tip=(%.1f, %.1f, %.1f)" % tuple(a.get_end()),   # formata as coordenadas da ponta da seta em um rótulo
                    font_size=24, color=GREY_B).next_to(a.get_end(), UR, buff=0.2)   # posiciona-o ao lado da ponta da seta
-        self.add_fixed_orientation_mobjects(tip)   # trava apenas a orientação: o texto fica voltado para a câmera, mas permanece no espaço 3D
-        self.add(a, b, tip)   # adiciona as duas setas e o rótulo à cena
+        self.add_fixed_in_frame_mobjects(tip)   #pin labels to the screen: no tilt, never hidden by solids
+        tip.move_to([0, -3.1, 0])   #bottom centre
+        self.add(a, b)   #add the two arrows to the scene
+        self.add_fixed_in_frame_mobjects(tip)   #pin labels to the screen: no tilt, never hidden by solids
+        tip.move_to([0, -3.1, 0])   #bottom centre
         print("arrow tip:", a.get_end())   # também imprime uma cópia no console
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(0.8))   # pausa de 0,8 s para ver as duas setas
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # anima uma órbita de 90°
-        win.play(Wait(0.4))   # pausa de 0,4 s e termina
+        win.play(Wait(1.5))   # pausa de 0,8 s para ver as duas setas
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
+        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -163,13 +166,16 @@ class ConeDemo(ThreeDScene):
         b = Cone(base_radius=1, height=2, u_min=0.5, v_range=(0, PI))   # topo truncado + apenas meia volta
         b.set_color(GREEN)   # recolore: o parâmetro "color=" de uma subclasse de Surface não tem efeito; chame set_color após a construção
         b.shift(RIGHT * 2.5)   # posiciona-o à direita
-        tag1 = Text("show_base=True", font_size=24, color=GREY_B).next_to(a, DOWN)   # rótulo inferior esquerdo
-        tag2 = Text("u_min=0.5 v_range=(0,PI)", font_size=24, color=GREY_B).next_to(b, DOWN)   # rótulo inferior direito
-        self.add(a, b, tag1, tag2)   # adiciona os dois cones e rótulos à cena
+        tag1 = Text("show_base=True", font_size=24, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("u_min=0.5 v_range=(0,PI)", font_size=24, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cones to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(0.8))   # pausa de 0,8 s para ver a diferença de forma
-        self.move_camera(theta=-120 * DEGREES, run_time=1.2)   # anima uma órbita de 90°
-        win.play(Wait(0.4))   # pausa de 0,4 s e termina
+        win.play(Wait(1.5))   # pausa de 0,8 s para ver a diferença de forma
+        self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
+        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -230,13 +236,16 @@ class CylinderDemo(ThreeDScene):
                      direction=RIGHT)   # torna o eixo central horizontal
         b.set_color(RED)   # recolore: o parâmetro "color=" de uma subclasse de Surface não tem efeito; chame set_color após a construção
         b.shift(RIGHT * 2.5 + UP * 0.4)   # posiciona-o à direita, um pouco mais alto
-        tag1 = Text("show_ends=True", font_size=24, color=GREY_B).next_to(a, DOWN)   # rótulo inferior esquerdo
-        tag2 = Text("half + no ends + direction", font_size=24, color=GREY_B).next_to(b, DOWN)   # rótulo inferior direito
-        self.add(a, b, tag1, tag2)   # adiciona os dois cilindros e rótulos à cena
+        tag1 = Text("show_ends=True", font_size=24, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("half + no ends + direction", font_size=24, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cylinders to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(0.8))   # pausa de 0,8 s para ver a diferença de forma
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # anima uma órbita de 90°
-        win.play(Wait(0.4))   # pausa de 0,4 s e termina
+        win.play(Wait(1.5))   # pausa de 0,8 s para ver a diferença de forma
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
+        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 

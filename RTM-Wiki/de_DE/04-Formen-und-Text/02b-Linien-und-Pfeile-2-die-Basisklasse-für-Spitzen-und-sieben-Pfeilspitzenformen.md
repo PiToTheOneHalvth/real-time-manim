@@ -57,42 +57,42 @@ class TipsBaseDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02b-add_tip / get_tip / tip_length", font_size=30, color=YELLOW)
         title.to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Linien haben standardmäßig keine Spitze, add_tip() installiert eine an Ort und Stelle ——
         ln1 = Line([-5.5, 2.0, 0], [0.5, 2.0, 0], color=BLUE, stroke_width=7)   # Line hat standardmäßig keine Spitze
         c1 = Text("Line (no tip yet)", font_size=22, color=GREY_B).next_to(ln1, DOWN, buff=0.15)
-        win.play(Create(ln1), FadeIn(c1), run_time=0.6)   # die nackte Linie + Beschriftung zeichnen
+        win.play(Create(ln1), FadeIn(c1), run_time=1.2)   # die nackte Linie + Beschriftung zeichnen
 
         # —— tip_length wird bei der Konstruktion angegeben; get_tip() holt das Spitzenobjekt zurück ——
         ln2 = Line([-5.5, 0.75, 0], [0.5, 0.75, 0], color=RED, stroke_width=7, tip_length=0.6)   # tip_length bei der Konstruktion angeben
         c2 = Text("tip_length=0.6 + add_tip() + get_tip()", font_size=20, color=GREY_B)
         c2.next_to(ln2, DOWN, buff=0.15)   # die Beschriftung befindet sich darunter
-        win.play(Create(ln2), run_time=0.5)   # zuerst die nackte Linie zeichnen
-        win.play(ln2.animate.add_tip(), run_time=0.5)   # die Spitze mit tip_length=0.6 installieren
+        win.play(Create(ln2), run_time=1.0)   # zuerst die nackte Linie zeichnen
+        win.play(ln2.animate.add_tip(), run_time=1.0)   # die Spitze mit tip_length=0.6 installieren
         tip = ln2.get_tip()   # die gerade installierte Spitze zurückholen (get_tip nimmt keine Argumente)
-        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.4)   # die Spitze gelb färben, um zu zeigen, dass sie abgerufen wurde
+        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.9)   # die Spitze gelb färben, um zu zeigen, dass sie abgerufen wurde
 
         # —— at_start: die Spitze am Anfang installieren ——
         ln3 = Line([-5.5, -0.5, 0], [0.5, -0.5, 0], color=GREEN, stroke_width=7)   # der Anfang liegt links
         c3 = Text("add_tip(at_start=True)", font_size=22, color=GREY_B).next_to(ln3, DOWN, buff=0.15)
-        win.play(Create(ln3), run_time=0.4)   # zuerst die nackte Linie zeichnen
-        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=0.5)   # die Spitze am linken Ende installieren
+        win.play(Create(ln3), run_time=0.9)   # zuerst die nackte Linie zeichnen
+        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=1.0)   # die Spitze am linken Ende installieren
 
         # —— tip=: eine fertige Spitzeninstanz direkt übergeben ——
         ln4 = Line([-5.5, -1.75, 0], [0.5, -1.75, 0], color=TEAL, stroke_width=7)   # gleich wird eine quadratische Spitze installiert
         c4 = Text("add_tip(tip=ArrowSquareTip(...))", font_size=18, color=GREY_B)
         c4.next_to(ln4, DOWN, buff=0.15)   # die Beschriftung befindet sich darunter
-        win.play(Create(ln4), run_time=0.4)   # zuerst die nackte Linie zeichnen
-        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=0.5)   # die fertige quadratische Spitzeninstanz installieren
+        win.play(Create(ln4), run_time=0.9)   # zuerst die nackte Linie zeichnen
+        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=1.0)   # die fertige quadratische Spitzeninstanz installieren
 
         # —— jeder Bogen kann ebenfalls eine Spitze aufnehmen (eine Pfeilspitze am Ende des Bogens) ——
         arc = Arc(radius=1.1, start_angle=-PI / 4, angle=PI / 2, color=YELLOW, stroke_width=7)
         arc.shift([4.6, 1.0, 0])   # ein Bogen oben rechts
         c5 = Text("arc.add_tip(tip_length=0.3)", font_size=22, color=GREY_B).move_to([4.6, -0.6, 0])
-        win.play(Create(arc), run_time=0.5)   # zuerst den Bogen zeichnen
-        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=0.5)   # eine Spitze am Ende des Bogens installieren + Beschriftung
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Create(arc), run_time=1.0)   # zuerst den Bogen zeichnen
+        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=1.0)   # eine Spitze am Ende des Bogens installieren + Beschriftung
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -153,7 +153,7 @@ class TipShapesDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("02b-7 tip shapes (tip_shape=...)", font_size=30, color=YELLOW)
         title.to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         names = ["StealthTip", "ArrowTriangleTip", "ArrowTriangleFilledTip",
                  "ArrowCircleTip", "ArrowCircleFilledTip",
@@ -166,8 +166,8 @@ class TipShapesDemo(Scene):
             a = Arrow([-5.2, y, 0], [2.2, y, 0], buff=0, stroke_width=6,
                       tip_shape=shape)   # tip_shape nimmt eine "Klasse", ohne Klammern
             lab = Text(name, font_size=22, color=GREY_B).next_to(a, RIGHT, buff=0.3)
-            win.play(Create(a), FadeIn(lab), run_time=0.45)   # den Pfeil + die Beschriftung mit dem Klassennamen zeichnen
-        win.play(Wait(0.6))   # 0,6 s pausieren
+            win.play(Create(a), FadeIn(lab), run_time=1.0)   # den Pfeil + die Beschriftung mit dem Klassennamen zeichnen
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

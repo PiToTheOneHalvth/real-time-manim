@@ -16,7 +16,7 @@ class CreateCircle(Scene):
         win.scene = self   # vincular la escena a la ventana
         circle = Circle()# crear un círculo
         circle.set_fill(PINK, opacity=0.5)  # establecer el relleno y la opacidad del círculo
-        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer el círculo con un fundido en 1 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer el círculo con un fundido en 1.7 segundo
         win.close()   # cerrar la ventana
 
 fast_record_scene(CreateCircle)# exportar el vídeo a ~/Downloads/output.mp4
@@ -76,9 +76,9 @@ class HelloWorld(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena a la ventana
         text = Text("Hello, world!")# crear un texto
-        win.play(FadeIn(text), run_time=1.0)   # hacer aparecer el texto con un fundido en 1 segundo
+        win.play(FadeIn(text), run_time=1.0)   # hacer aparecer el texto con un fundido en 1.7 segundo
         text2 = Text("Hello, real-time-manim!")# crear un segundo texto
-        win.play(Transform(text, text2), run_time=2.0)   # transformar en el segundo texto en 2 segundos
+        win.play(Transform(text, text2), run_time=2.0)   # transformar en el segundo texto en 3.2 segundos
         win.play(Wait(0.5))   # esperar 0.5 segundos
         win.close()   # cerrar la ventana
 
@@ -102,7 +102,7 @@ text = Text("Hello, world!")# crear un texto
 Aquí vinculamos el texto al nombre de variable `text`; `Text` convierte una cadena en un objeto de texto (un mobject). Al igual que `circle` en la sección anterior, podemos controlar el objeto de texto a través de este nombre de variable y darle propiedades como `.set_fill`.
 
 ```python
-win.play(Transform(text, text2), run_time=2.0)   # transformar en el segundo texto en 2 segundos
+win.play(Transform(text, text2), run_time=2.0)   # transformar en el segundo texto en 3.2 segundos
 ```
 
 Este es el núcleo de esta sección: `Transform` transforma el primer objeto en el segundo. Aquí `text` se deforma suavemente de `Hello, world!` a `Hello, real-time-manim!`; la duración de la transformación se establece con el parámetro final `run_time=2.0`, igual que en la sección anterior.

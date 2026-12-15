@@ -46,12 +46,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # recolor the 3rd face (a side face)
         pyramid.graph[4].set_color(RED)   # color the apex vertex
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # confirm the structure on the console
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   # add the pyramid and the label to the scene
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the colored face and vertex
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   # drag the apex: the updater deforms the whole solid
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the colored face and vertex
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # drag the apex: the updater deforms the whole solid
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 
@@ -108,12 +106,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   # take the octahedron to demo attribute access
         octa.graph[0].set_color(RED)   # color one vertex (graph is the vertex Graph)
         octa.faces[2].set_color(YELLOW)   # color one face (faces is the face VGroup)
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   # add the four solids and the label to the scene
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #add the four solids to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the four solids
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the four solids
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 
@@ -158,11 +158,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   # automatically compute the convex hull as a polyhedron
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   # mark the original points with small red spheres
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   # add the hull, points and label to the scene
+        self.add(hull, dots)   #add the hull and its points to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the hull envelope
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the hull envelope
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 

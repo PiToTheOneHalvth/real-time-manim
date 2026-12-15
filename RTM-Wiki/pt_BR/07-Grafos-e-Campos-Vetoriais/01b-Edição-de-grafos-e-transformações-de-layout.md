@@ -32,19 +32,20 @@ class GetItemDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01b-Graph-getitem", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
         lab = Text("g[2].animate.shift(...)   g[(1,2)].animate.set_stroke(...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # rótulo da assinatura
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # o rótulo surge com fade vindo de baixo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1)],   # quatro vértices em um anel
             layout="circular", layout_scale=2.2,             # layout circular
             labels=True, label_fill_color=BLACK,             # rótulos numéricos dos vértices
         )
-        win.play(Create(g), run_time=0.8)   # desenha o grafo inteiro traço a traço
-        win.play(g[2].animate.shift(UP + LEFT), run_time=0.8)   # parâmetro "k": move o vértice 2; suas arestas acompanham automaticamente
-        win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=0.5)   # parâmetro "k": engrossa e recolore a aresta (1,2)
-        win.play(Wait(0.6))   # espera 0,6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.5)   #draw the whole graph
+        win.play(g[2].animate.shift(UP + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
+        win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=1.0)   #param "k": thicken and recolour edge (1,2)
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -99,22 +100,22 @@ class GraphAddDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos dinâmicos do grafo reproduzem animações internamente: conecte "self.play" a win.play antes
         title = Text("01b-Graph-add", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
         lab = Text("g.animate.add_edges((1,4), positions=..., labels=True)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # rótulo da assinatura
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # o rótulo surge com fade vindo de baixo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         g = Graph(
             [1, 2, 3], [(1, 2), (2, 3)],   # começa com três vértices e duas arestas
             layout="circular", layout_scale=2.0,   # layout circular
             labels=True, label_fill_color=BLACK,   # rótulos numéricos dos vértices
         )
-        win.play(Create(g), run_time=0.6)   # desenha o grafo inicial traço a traço
+        win.play(Create(g), run_time=1.2)   # desenha o grafo inicial traço a traço
         win.play(g.animate.add_edges((1, 4), positions={4: [3.2, 1.2, 0]},   # parâmetros "*edges" / "positions"
-                                     labels=True), run_time=0.8)   # a nova aresta cresce junto com o novo vértice 4
+                                     labels=True), run_time=1.5)   # a nova aresta cresce junto com o novo vértice 4
         win.play(g.animate.add_vertices(5, positions={5: [3.2, -1.4, 0]},   # parâmetro "*vertices"
-                                         labels=True), run_time=0.6)   # adiciona apenas um único vértice isolado 5
-        win.play(g.animate.add_edges((4, 5)), run_time=0.5)   # em seguida conecta os dois novos vértices 4 e 5
-        win.play(Wait(0.6))   # espera 0,6 s
+                                         labels=True), run_time=1.2)   # adiciona apenas um único vértice isolado 5
+        win.play(g.animate.add_edges((4, 5)), run_time=1.0)   # em seguida conecta os dois novos vértices 4 e 5
+        win.play(Wait(1.6))   # espera 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -163,19 +164,20 @@ class GraphRemoveDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos dinâmicos do grafo reproduzem animações internamente: conecte "self.play" a win.play antes
         title = Text("01b-Graph-remove", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
         lab = Text("g.animate.remove_edges((1,3))  then  g.animate.remove_vertices(4)",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # rótulo da assinatura
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # o rótulo surge com fade vindo de baixo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1), (1, 3)],   # quatro vértices em um anel mais uma corda
             layout="circular", layout_scale=2.2,   # layout circular
             labels=True, label_fill_color=BLACK,   # rótulos numéricos dos vértices
         )
-        win.play(Create(g), run_time=0.8)   # desenha o grafo inteiro traço a traço
-        win.play(g.animate.remove_edges((1, 3)), run_time=0.5)   # parâmetro "*edges": remove apenas arestas, mantém os vértices
-        win.play(g.animate.remove_vertices(4), run_time=0.5)   # parâmetro "*vertices": remove o vértice e suas arestas incidentes
-        win.play(Wait(0.6))   # espera 0,6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.5)   #draw the whole graph
+        win.play(g.animate.remove_edges((1, 3)), run_time=1.0)   #param "*edges": remove edges, keep vertices
+        win.play(g.animate.remove_vertices(4), run_time=1.0)   #param "*vertices": remove vertices and their edges
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -221,26 +223,26 @@ class GraphChangeLayoutDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   # os métodos dinâmicos do grafo reproduzem animações internamente: conecte "self.play" a win.play antes
         title = Text("01b-Graph-change_layout", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
         lab = VGroup(
             Text('g.animate.change_layout("spring", layout_config={"seed":7})',
                  font_size=26, color=GREY_B),
             Text("g.animate.change_layout({1:[-3.2,0,0], ...})  # manual",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # rótulo da assinatura em duas linhas
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # o rótulo surge com fade vindo de baixo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         g = Graph(
             [1, 2, 3, 4, 5], [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)],   # cinco vértices em um anel
             layout="circular", layout_scale=2.2,   # layout circular inicial
             labels=True, label_fill_color=BLACK,   # rótulos numéricos dos vértices
         )
-        win.play(Create(g), run_time=0.6)   # desenha o grafo inteiro traço a traço
+        win.play(Create(g), run_time=1.2)   # desenha o grafo inteiro traço a traço
         win.play(g.animate.change_layout("spring", layout_config={"seed": 7}),   # parâmetro "layout"
-                 run_time=1.0)   # cada vértice se move para o novo layout, as arestas acompanham
+                 run_time=1.7)   # cada vértice se move para o novo layout, as arestas acompanham
         win.play(g.animate.change_layout(
             {1: [-3.2, 0, 0], 2: [-1.6, 0, 0], 3: [0, 0, 0],   # um dicionário de coordenadas escrito à mão também é um layout válido
-             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.0)   # desta vez alinha os cinco vértices horizontalmente
-        win.play(Wait(0.6))   # espera 0,6 s
+             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.7)   # desta vez alinha os cinco vértices horizontalmente
+        win.play(Wait(1.6))   # espera 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

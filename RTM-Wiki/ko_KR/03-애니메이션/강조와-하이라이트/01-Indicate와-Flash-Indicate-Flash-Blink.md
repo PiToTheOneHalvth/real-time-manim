@@ -124,14 +124,14 @@ class Page_01_Indicate_and_Flash(Scene):
 
         title = Text("Indicate / Flash / Blink",
                      font_size=38, color=GREEN).to_edge(UP)   # 제목은 ASCII만 사용: 두 엔진 모두에서 폰트 폴백이 안정적으로 유지됩니다
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— 1단계: Indicate(mobject, scale_factor, color, rate_func, **kwargs) ——
         s1a = Text("Indicate(sq, scale_factor=1.6,", font_size=32, color=GREY_B)
         s1b = Text("          color=RED, rate_func=there_and_back)", font_size=32, color=GREY_B)
         sig1 = VGroup(s1a, s1b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.5).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             Indicate(
                 sq,                                      # 매개변수 mobject ✓
@@ -139,9 +139,9 @@ class Page_01_Indicate_and_Flash(Scene):
                 color=RED,                               # 매개변수 color=RED ✓ (기본값 PURE_YELLOW)
                 rate_func=there_and_back,                # 매개변수 rate_func ✓ (명시적: 갔다가 돌아옴)
             ),
-            run_time=1.4,                                # 매개변수 **kwargs(run_time): 플레이 레벨에서 덮어씀 ✓
+            run_time=2.3,                                # 매개변수 **kwargs(run_time): 플레이 레벨에서 덮어씀 ✓
         )
-        win.play(FadeOut(sig1), FadeOut(sq), run_time=0.45)
+        win.play(FadeOut(sig1), FadeOut(sq), run_time=1.0)
 
         # —— 2단계: Flash(point, line_length, num_lines, flash_radius,
         #                   line_stroke_width, color, time_width, run_time, **kwargs) ——
@@ -150,7 +150,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s2c = Text("        color=RED, time_width=1.5, rate_func=rush_from)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         dot = Dot(radius=0.12, color=DARK_GRAY).next_to(sig2, DOWN, buff=1.0)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         win.play(
             Flash(
                 dot,                                     # 매개변수 point (mobject 전달 → 중심 자동 사용) ✓
@@ -160,19 +160,19 @@ class Page_01_Indicate_and_Flash(Scene):
                 line_stroke_width=5,                     # 매개변수 line_stroke_width=5 ✓ (기본값 3)
                 color=RED,                               # 매개변수 color=RED ✓ (기본값 PURE_YELLOW)
                 time_width=1.5,                          # 매개변수 time_width=1.5 ✓ (기본값 1)
-                run_time=1.2,                            # 매개변수 run_time=1.2 ✓ (기본값 1.0)
+                run_time=2.0,                            # 매개변수 run_time=1.2 ✓ (기본값 1.0)
                 rate_func=rush_from,                     # 매개변수 **kwargs → 각 선의 ShowPassingFlash로 전달 ✓
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(FadeOut(sig2), FadeOut(dot), run_time=0.45)
+        win.play(FadeOut(sig2), FadeOut(dot), run_time=1.0)
 
         # —— 3단계: Blink(mobject, time_on, time_off, blinks, hide_at_end, **kwargs) ——
         s3a = Text("Blink(txt, time_on=0.35, time_off=0.25,", font_size=32, color=GREY_B)
         s3b = Text("        blinks=3, hide_at_end=True)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         txt = Text("Blinking", font_size=48, color=GREEN).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
         self.add(txt)                                  # Blink는 객체를 도입하지 않습니다: 먼저 씬에 추가하지 않으면 깜빡일 수 없습니다
         win.play(
             Blink(
@@ -183,10 +183,15 @@ class Page_01_Indicate_and_Flash(Scene):
                 hide_at_end=True,                        # 매개변수 hide_at_end=True ✓ (기본값 False: 끝나면 숨겨진 상태 유지)
             ),
         )
-        win.play(FadeOut(sig3), run_time=0.45)
+        win.play(FadeOut(sig3), run_time=1.0)
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01_Indicate_and_Flash,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Indicate-and-Flash.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: RTM 창을 열고, 씬을 바인딩하고, 먼저 제목을 써 내려간 뒤, 세 개의 세그먼트를 시연합니다.

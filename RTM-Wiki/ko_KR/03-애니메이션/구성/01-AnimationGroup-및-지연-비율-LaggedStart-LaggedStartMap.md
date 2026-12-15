@@ -47,7 +47,7 @@ class AnimationGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-AnimationGroup", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("AnimationGroup(sq.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
@@ -56,7 +56,7 @@ class AnimationGroupDemo(Scene):
         sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 2.1)   # 빨간 사각형
         ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 2.1)   # 파란 원
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 2.1)   # 초록 삼각형
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.4)   # 라벨과 도형 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   # 라벨과 도형 페이드 인
         ag = AnimationGroup(                                      # param "*animations" (3개의 .animate 빌더)
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -64,9 +64,9 @@ class AnimationGroupDemo(Scene):
             lag_ratio=0.5,                                        # param "lag_ratio" (빨강 → 파랑 → 초록 순차 시작)
             rate_func=linear,                                     # param "rate_func" (그룹 수준)
         )
-        ag.run_time = 1.8                                         # param "run_time" (속성 할당으로 전체 축이 1.8초로 늘어남)
+        ag.run_time = 1.8                                         # param "run_time" (속성 할당으로 전체 축이 2.9초로 늘어남)
         win.play(ag)   # 세 동작이 순차적으로 시작
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -112,21 +112,21 @@ class LaggedStartDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-LaggedStart", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("LaggedStart(*[FadeIn(d, shift=DOWN) for d in dots],", font_size=30, color=GREY_B)
-        l2 = Text("            lag_ratio=0.3, run_time=1.6)", font_size=30, color=GREY_B)
+        l2 = Text("            lag_ratio=0.3, run_time=2.5)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         cols = [RED, YELLOW, GREEN, BLUE, PURPLE]   # 5개 레인의 색상
         dots = VGroup(*[Dot(radius=0.18, color=c).shift(LEFT * 4.4 + RIGHT * 2.2 * i + DOWN * 1.8)   # 5개의 색 점
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(sig, shift=DOWN), run_time=0.4)   # 라벨 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), run_time=0.9)   # 라벨 페이드 인
         win.play(LaggedStart(                                    # param "*animations" (서로 다른 색의 5개 FadeIn)
             *[FadeIn(d, shift=DOWN) for d in dots],
             lag_ratio=0.3,                                       # param "lag_ratio" (스트리밍 스태거)
-            run_time=1.6,                                        # param "run_time"
+            run_time=2.5,                                        # param "run_time"
         ))
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -169,22 +169,22 @@ class LaggedStartMapDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-LaggedStartMap", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("LaggedStartMap(ApplyMethod, words,", font_size=30, color=GREY_B)
         l2 = Text("   lambda m: (m.set_color, YELLOW),", font_size=30, color=GREY_B)
-        l3 = Text("   lag_ratio=0.15, run_time=2.0, rate_func=there_and_back)", font_size=28, color=GREY_B)
+        l3 = Text("   lag_ratio=0.15, run_time=3.2, rate_func=there_and_back)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         words = Text("manim", font_size=64, color=GREY_B).shift(DOWN * 1.9)   # 글자별로 칠해질 단어
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.4)   # 라벨과 단어 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.9)   # 라벨과 단어 페이드 인
         win.play(LaggedStartMap(                                 # param "animation_class / mobject / arg_creator"
             ApplyMethod, words,
             lambda m: (m.set_color, YELLOW),                     # param "arg_creator" (submob -> 인자 튜플)
             lag_ratio=0.15,                                      # param "lag_ratio"
-            run_time=2.0,                                        # param "run_time"
+            run_time=3.2,                                        # param "run_time"
             rate_func=there_and_back,                            # param "**kwargs" (각 자식 애니메이션에 전달됨)
         ))
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 

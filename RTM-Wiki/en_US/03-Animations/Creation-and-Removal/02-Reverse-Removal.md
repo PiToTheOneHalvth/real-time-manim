@@ -42,26 +42,26 @@ class UncreateDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Uncreate", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         l1 = Text("Uncreate(mobject, reverse_rate_function=True, remover=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         lag_ratio=1.0, run_time=1.2, rate_func=smooth)",
+        l2 = Text("         lag_ratio=1.0, run_time=2.0, rate_func=smooth)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # two-line "Uncreate" signature label
         sq = Square(side_length=1.6, color=BLUE).next_to(lab1, DOWN, buff=0.6)   # the blue square to draw first and erase later
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # label fades in from below
-        win.play(Create(sq, run_time=1.0), run_time=1.0)   # draw the square first
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # label fades in from below
+        win.play(Create(sq, run_time=1.7), run_time=1.7)   # draw the square first
         win.play(
             Uncreate(sq,                            # parameter "mobject"
                      reverse_rate_function=True,    # parameter "reverse_rate_function": play backwards
                      remover=True,                  # parameter "remover": removed from the scene once erased
                      lag_ratio=1.0,                 # parameter "lag_ratio"
-                     run_time=1.2,                  # parameter "run_time"
+                     run_time=2.0,                  # parameter "run_time"
                      rate_func=smooth),             # parameter "rate_func"
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.6))   # pause 1.2s
         win.close()   # close the RTM window
 ```
 
@@ -108,25 +108,25 @@ class UnwriteDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Unwrite", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         l3 = Text("Unwrite(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.4, lag_ratio=0.2)",
+        l4 = Text("        run_time=2.3, lag_ratio=0.2)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # two-line "Unwrite" signature label
         txt = Text("Goodbye Manim", font_size=44, color=GREEN).next_to(lab2, DOWN, buff=0.6)   # the text to write first and erase later
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # label fades in from below
-        win.play(Write(txt, rate_func=linear, run_time=1.0), run_time=1.0)   # write the text first
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # label fades in from below
+        win.play(Write(txt, rate_func=linear, run_time=1.7), run_time=1.7)   # write the text first
         win.play(
             Unwrite(txt,                            # parameter "vmobject"
                     rate_func=linear,               # parameter "rate_func": constant-speed erasing by hand
                     reverse=False,                  # parameter "reverse": non-default, erase from the start
-                    run_time=1.4,                   # parameter "run_time"
+                    run_time=2.3,                   # parameter "run_time"
                     lag_ratio=0.2),                 # parameter "lag_ratio"
-            run_time=1.4,
+            run_time=2.3,
         )
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.6))   # pause 1.2s
         win.close()   # close the RTM window
 ```
 
@@ -169,7 +169,7 @@ class AddDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Add", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         l5 = Text("Add(*mobjects, run_time=0.0 instant / 0.5 hold) in Succession",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # signature label
@@ -178,16 +178,16 @@ class AddDemo(Scene):
         dot_a = Circle(radius=0.16, color=GREEN).move_to(rect.get_left() + RIGHT * 0.7)   # the first dot to be added
         dot_b = Circle(radius=0.16, color=RED).move_to(rect.get_center() + RIGHT * 0.7)   # the second dot to be added
         dot_c = Circle(radius=0.16, color=BLUE).move_to(rect.get_right() + LEFT * 0.7)   # added in the same group as "dot_b"
-        win.play(FadeIn(l5, shift=DOWN), run_time=0.4)   # label fades in from below
-        win.play(Create(rect, run_time=0.8), run_time=0.8)   # draw the yellow box
+        win.play(FadeIn(l5, shift=DOWN), run_time=0.9)   # label fades in from below
+        win.play(Create(rect, run_time=1.5), run_time=1.5)   # draw the yellow box
         win.play(
             Succession(
                 Add(dot_a, run_time=0.0),           # parameter "run_time=0.0": added instantly
-                Wait(0.4),                          # 0.4s gap
-                Add(dot_b, dot_c, run_time=0.5),    # more than 1 is wrapped into a Group; run_time=0.5 holds for half a second
+                Wait(0.9),                          # 0.9s gap
+                Add(dot_b, dot_c, run_time=1.0),    # more than 1 is wrapped into a Group; run_time=0.5 holds for half a second
             ),
         )
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.6))   # pause 1.2s
         win.close()   # close the RTM window
 ```
 

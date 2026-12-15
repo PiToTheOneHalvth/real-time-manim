@@ -35,21 +35,21 @@ class TexDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09-Tex", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— default: write formulas in $...$ inside body text; font_size controls the overall size ——
         t1 = Tex(r"The area is $A = \pi r^2$.", font_size=40).move_to([0, 1.5, 0])   # the "*tex_strings / font_size" parameters
-        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=0.7)
+        win.play(Write(t1), FadeIn(cap("Tex(...font_size=40)", t1)), run_time=1.3)
 
         # —— color: the overall colour (body text and formulas change together) ——
         t2 = Tex(r"$E = mc^2$", font_size=48, color=TEAL).move_to([0, 0.2, 0])   # the "color" parameter
-        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=0.7)
+        win.play(Write(t2), FadeIn(cap("color=TEAL", t2)), run_time=1.3)
 
         # —— tex_environment: switch to a maths environment (document by default) ——
         t3 = Tex(r"a + b = c", font_size=36,
                  tex_environment="align*").move_to([0, -1.4, 0])   # the "tex_environment" parameter
-        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=0.7)
-        win.play(Wait(0.5))   # hold to see the result
+        win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=1.3)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -59,11 +59,11 @@ class MathTexDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09-MathTex", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— default: each positional argument is one part; a single string may contain several $...$ ——
         m1 = MathTex(r"x^2 + y^2 = z^2", font_size=48).move_to([0, 1.4, 0])   # the "*tex_strings" parameter
-        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("MathTex(r\"x^2 + y^2 = z^2\")", m1)), run_time=1.5)
 
         # —— explicit parts: each part is its own unit, handy for colouring one later ——
         m2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=48).move_to([0, 0.0, 0])   # the "{{ }}" part splitting
@@ -75,8 +75,8 @@ class MathTexDemo(Scene):
         # —— color / font_size: the overall style ——
         m3 = MathTex(r"\int_0^1 x^2\,dx = \frac{1}{3}", font_size=44,
                      color=ORANGE).move_to([0, -1.6, 0])   # the "color / font_size" parameters
-        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=0.8)
-        win.play(Wait(0.5))   # hold to see the result
+        win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=1.5)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -86,7 +86,7 @@ class SingleStringDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("09-SingleStringMathTex", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— takes a single string only: no part splitting, the lightest formula object ——
         s1 = SingleStringMathTex(r"\sum_{i=1}^{n} i = \frac{n(n+1)}{2}",
@@ -100,8 +100,8 @@ class SingleStringDemo(Scene):
 
         # —— change font_size once more to see the scaling ——
         s3 = SingleStringMathTex(r"f(x) = e^{-x^2}", font_size=64).move_to([0, -2.2, 0])
-        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=0.8)
-        win.play(Wait(0.5))   # hold to see the result
+        win.play(Write(s3), FadeIn(cap("font_size=64", s3)), run_time=1.5)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 

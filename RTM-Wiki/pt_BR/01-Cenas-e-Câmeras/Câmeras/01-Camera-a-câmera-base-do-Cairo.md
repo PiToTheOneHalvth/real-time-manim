@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #um quadrado azul como referência
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #legenda no topo
         self.add(sq, cap)   #adiciona o quadrado e a legenda à cena
-        win.play(FadeIn(sq), run_time=0.5)   #o quadrado surge com fade: neste momento ainda o fundo preto padrão
-        win.play(Wait(0.4))   #segura 0.4s
+        win.play(FadeIn(sq), run_time=1.0)   #o quadrado surge com fade: neste momento ainda o fundo preto padrão
+        win.play(Wait(0.9))   #segura 1.6s
         self.camera.background_color = "#1E3A5F"   #muda a cor de fundo: a atribuição tem efeito imediato
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #troca o texto da legenda pela cor de fundo
-        win.play(Wait(0.8))   #segura 0.8s para ver o fundo azul-marinho
+        win.play(Wait(1.5))   #segura 2.4s para ver o fundo azul-marinho
         self.camera.background_opacity = 0.6   #muda a opacidade do fundo: legível e gravável
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #lê a opacidade de volta: a saída é um MP4 opaco
         self.add(info)   #adiciona a leitura à cena
-        win.play(Wait(0.8))   #segura 0.8s: o quadro não desbota
+        win.play(Wait(1.6))   #segura 1.6s: o quadro não desbota
         win.close()   #fecha a janela do RTM
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #primeiro conjunto de leituras: quadrado True, círculo False
         self.add(near, far, cap, info)   #adiciona os quatro objetos à cena
-        win.play(FadeIn(near), run_time=0.5)   #o quadrado surge com fade
-        win.play(Wait(0.5))   #segura 0.5s
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   #empurra o quadrado para fora do visor
+        win.play(FadeIn(near), run_time=1.0)   #o quadrado surge com fade
+        win.play(Wait(1.0))   #segura 1.7s
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #empurra o quadrado para fora do visor
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #segundo conjunto de leituras: o quadrado passa a False
-        win.play(Wait(0.8))   #segura 0.8s e encerra
+        win.play(Wait(1.6))   #segura 1.6s e encerra
         win.close()   #fecha a janela do RTM
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #ordem z baixa: desenhado por cima apenas quando desenhando puramente na ordem de adição
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #legenda no topo
         self.add(a, b, cap)   #adiciona a depois b à cena
-        win.play(Wait(1.0))   #segura 1.0s: azul por cima (desenhado ordenado por z_index)
+        win.play(Wait(1.7))   #segura 2.6s: azul por cima (desenhado ordenado por z_index)
         self.camera.use_z_index = False   #desliga a ordem z: muda para desenhar na ordem de adição
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #troca o texto da legenda de acordo
-        win.play(Wait(1.0))   #segura 1.0s: vermelho por cima (adições posteriores desenhadas por cima)
+        win.play(Wait(1.7))   #segura 1.7s: vermelho por cima (adições posteriores desenhadas por cima)
         win.close()   #fecha a janela do RTM
 ```
 

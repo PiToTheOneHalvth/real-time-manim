@@ -47,16 +47,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # blue square on the left of the frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # red square on the right of the frame
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   # line 1: the current camera class name
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   # line 2: is there a view frame
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # line 1: the current camera class name
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # line 2: is there a view frame
         ).arrange(DOWN, buff=0.1)   # stack the two lines vertically
         head.move_to(left)   # put the two lines inside the left square; they scale up too when the camera zooms in
         self.add(left, right, head)   # add the three objects to the scene
-        win.play(FadeIn(left), run_time=0.4)   # fade in the left square
+        win.play(FadeIn(left), run_time=0.9)   # fade in the left square
         if hasattr(self.camera, "frame"):   # only "MovingCamera" has "frame"; a plain "Camera" never enters this branch
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   # shrink the frame to 4 and move it left = zoom in
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   # grow the frame to 14 and recentre = zoom back out
-        win.play(Wait(0.5))   # wait 0.5s
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # shrink the frame to 4 and move it left = zoom in
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # grow the frame to 14 and recentre = zoom back out
+        win.play(Wait(1.6))   # wait 1.0s
         win.close()   # close the RTM window
 ```
 
@@ -96,12 +96,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   # prepare an index list 0~4
         random.shuffle(order)   # shuffle; the result is decided by the constructor parameter "random_seed"
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   # five colors
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   # build squares from the shuffled indices
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   # one row from left to right; color order = shuffle order
-        self.add(tag, g)   # add the label and the row of squares to the scene
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #create squares in shuffled order
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #lay out left to right; colour order = shuffled order
+        order_txt = Text("shuffle order = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #print the order too, so it is easy to compare
+        self.add(tag, g, order_txt)   #add the label, the row of squares and the order note
         print("random_seed=%d shuffled order =" % self.SEED, order)   # print the order to the console for comparison
-        win.play(FadeIn(g), run_time=0.5)   # fade in the whole row
-        win.play(Wait(0.5))   # wait 0.5s
+        win.play(FadeIn(g), run_time=1.0)   # fade in the whole row
+        win.play(Wait(1.6))   # wait 1.0s
         win.close()   # close the RTM window
 ```
 
@@ -150,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # the left target
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # the right target
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # the left target
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # the right target
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # show the current view-frame width
 
         def pin(m):   # keep the label at the bottom of the view frame and scale it with the frame width, so its on-screen size never changes
@@ -164,12 +166,12 @@ class FrameDemo(MovingCameraScene):
         print("initial frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # default height 8.0, width 14.222
         self.camera.frame.save_state()   # remember the current (full-view) state so Restore can bring it back later
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   # change only the width = zoom only, the frame centre does not move
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   # change only the centre = pan only, the zoom does not change
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   # change only the width = zoom only, the frame centre does not move
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   # change only the centre = pan only, the zoom does not change
         print("after frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # the width is still the value set above, the centre has moved to a
-        win.play(Restore(self.camera.frame), run_time=0.8)   # back to the full view from save_state
-        win.play(Wait(0.5))   # wait 0.5s
+        win.play(Restore(self.camera.frame), run_time=1.5)   # back to the full view from save_state
+        win.play(Wait(1.6))   # wait 1.0s
         win.close()   # close the RTM window
 ```
 

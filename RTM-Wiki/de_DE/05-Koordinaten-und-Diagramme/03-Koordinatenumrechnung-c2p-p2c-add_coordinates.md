@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # Koordinatensystem ohne Pfeile
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # Achsennamen
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # Label für die Methodenbeschreibung
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # das Koordinatensystem und die Beschriftungen erscheinen zusammen
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # das Koordinatensystem und die Beschriftungen erscheinen zusammen
 
         p = ax.c2p(2, 1.5)   # "c2p": Datenkoordinaten -> Bildschirmkoordinaten, der einzig korrekte Weg, Elemente zu platzieren
         dot = Dot(p, color=GREEN)   # ein grüner Punkt am c2p-Ergebnis
         coords = ax.p2c(p)   # "p2c": Bildschirmkoordinaten -> Datenkoordinaten (die Umkehrung von c2p)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # das Rückleseergebnis auf dem Bildschirm anzeigen
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # der grüne Punkt und der Rücklesetext werden eingeblendet
-        win.play(Wait(0.6))   # 0,6 s pausieren, um das Rückleseergebnis zu sehen
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # der grüne Punkt und der Rücklesetext werden eingeblendet
+        win.play(Wait(1.2))   # 0,6 s pausieren, um das Rückleseergebnis zu sehen
 
         q = ax @ (1, -2)   # die "@"-Form: äquivalent zu ax.c2p(1, -2)
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # Selbstprüfung des Hin- und Rückwegs: p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # ein gelber Punkt am @-Ergebnis
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # der gelbe Punkt und die Beschriftung werden eingeblendet
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # der gelbe Punkt und die Beschriftung werden eingeblendet
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # Batch-Konvertierung: zwei gleich lange Arrays übergeben, um 3 Punkte auf einmal zu berechnen
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # drei blaue Punkte auf der Diagonale platziert
-        win.play(FadeIn(dots3), run_time=0.4)   # die drei blauen Punkte werden eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(FadeIn(dots3), run_time=0.9)   # die drei blauen Punkte werden eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

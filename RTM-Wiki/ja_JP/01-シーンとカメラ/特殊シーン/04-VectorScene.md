@@ -66,27 +66,21 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # Create でグリッド平面を描画
         self.plane = plane   # get_vector / add_vector は self.plane を読むので、手動で掛ける
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(Wait(1.2))   # 1.2秒待機
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # グリッドを取り除く
         self.add_axes(animate=True, color=WHITE)   # Create で軸を描画
-        win.play(Wait(0.4))   # 0.4秒待機
+        win.play(Wait(0.9))   # 0.9秒待機
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # i_hat / j_hat を画面上に置く（コンストラクタのストローク幅で）
-        win.play(Wait(0.8))   # 0.8秒待機して終了
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTM ウィンドウを閉じる
 
 
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   # 既定のストローク幅
-    TAG = "6.0"
 
 
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   # 一段細くする
-    TAG = "2.0"
 ```
 
 このコードの動作: 最初のクリップ（ストローク幅 6.0）は `add_plane(animate=True)` でグリッドを `Create` し、手動で `self.plane` に掛ける。次にグリッドを取り除いた後、`add_axes(animate=True, color=WHITE)` で軸を描き、最後に既定の `i_hat`/`j_hat` を画面に置く。基底ベクトルの太さはコンストラクタ引数で決まる。2番目のクリップはストローク幅が `2.0` である点以外は一字一句同じで、比較のために2つのクリップが1つの動画に結合される。
@@ -137,12 +131,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # 座標からベクトルを構築し、GrowArrow で登場
-        win.play(Wait(0.8))   # 0.8秒待機
+        win.play(Wait(1.5))   # 1.5秒待機
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # Arrow を構築するだけで、シーンに追加されず、登録もされない
         self.add(arrow)   # いつ追加するかは自分で決める
-        win.play(Wait(0.8))   # 0.8秒待機して終了
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -200,18 +194,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # 列行列 [2, 1] を書き、前景レイヤーに登録
-        win.play(Wait(0.8))   # 0.8秒待機
+        win.play(Wait(1.5))   # 1.5秒待機
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # Write でベクトルの横にラベルを書く。1文字は矢印文字 v として組版される
-        win.play(Wait(0.8))   # 0.8秒待機
+        win.play(Wait(1.5))   # 1.5秒待機
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # ラベルを構築するだけでアニメーションは再生しない。すべての引数がここにある
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # 自分でシーンに追加する
-        win.play(Wait(0.8))   # 0.8秒待機して終了
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -270,14 +264,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # 既定: i_hat は緑（X_COLOR）、j_hat は赤（Y_COLOR）
         labels = self.get_basis_vector_labels()   # i_hat / j_hat 用の MathTex ラベル
         self.add(basis, labels)   # まとめてシーンに追加
-        win.play(Wait(0.9))   # 0.9秒待機
+        win.play(Wait(1.6))   # 1.6秒待機
 
         self.remove(basis, labels)   # 既定色の基底ベクトルを取り除く
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # manim の標準 GREEN / RED に交換する（既定値とは異なる）
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # ラベルは再利用。色だけが変わった
-        win.play(Wait(0.9))   # 0.9秒待機して終了
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -325,14 +319,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # シーンに追加
         plane = self.add_plane(animate=False)   # グリッドを直接画面に置く
         self.plane = plane   # ベクトルとは無関係。背景として使うだけ
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.7s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # ベクトルから座標への分解。最後に復元される
-        win.play(Wait(0.5))   # 0.5秒待機
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # 小数は小数ラベルになる
-        win.play(Wait(0.5))   # 0.5秒待機して終了
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # RTM ウィンドウを閉じる
 ```
 

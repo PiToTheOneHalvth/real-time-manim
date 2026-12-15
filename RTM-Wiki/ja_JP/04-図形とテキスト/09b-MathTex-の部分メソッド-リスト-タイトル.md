@@ -37,7 +37,7 @@ class ColorByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("09b-set_color_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 同じ数式、3 つのそれぞれを 1 回ずつ色付け（毎回 1 つの "tex / color" ペア）——
         pairs = [("x", RED), ("y", GREEN), ("z", BLUE)]   # "tex / color" パラメータ
@@ -46,7 +46,7 @@ class ColorByTexDemo(Scene):
             eq.set_color_by_tex(tex, col)   # "tex = 部分テキスト / color = 対象色" パラメータ
             eq.move_to([-4.2 + i * 4.2, 0.9, 0])
             cap = Text('set_color_by_tex("%s")' % tex, font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-            win.play(Write(eq), FadeIn(cap), run_time=0.6)   # x を赤、y を緑、z を青に順番に色付け
+            win.play(Write(eq), FadeIn(cap), run_time=1.2)   # x を赤、y を緑、z を青に順番に色付け
 
         # —— 一部は異なる数式で異なる色にできる ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=52)
@@ -54,8 +54,8 @@ class ColorByTexDemo(Scene):
         eq2.set_color_by_tex("z", PURPLE)   # もう一度、パープル
         eq2.move_to([-1.6, -1.7, 0])
         cap2 = Text('x->ORANGE  z->PURPLE', font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # 2 回連鎖
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # 2 回連鎖
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -98,22 +98,22 @@ class ColorMapDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("09b-set_color_by_tex_to_color_map", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— メソッド形式：一度に 1 つの辞書を渡す ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_color_by_tex_to_color_map({"x": RED, "y": GREEN, "z": BLUE})   # "texs_to_color_map" パラメータ
         eq.move_to([0, 0.9, 0])
         cap = Text("set_color_by_tex_to_color_map({...})", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)   # 3 つの部分を一度に色付け
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)   # 3 つの部分を一度に色付け
 
         # —— 構築引数形式：完全に同等、MathTex(...) に書くだけ ——
         eq2 = MathTex("{{a}}^2", "+", "{{b}}^2", "=", "{{c}}^2", font_size=72,
                       tex_to_color_map={"a": ORANGE, "b": TEAL, "c": PURPLE})   # "tex_to_color_map" パラメータ
         eq2.move_to([0, -1.7, 0])
         cap2 = Text("MathTex(..., tex_to_color_map={...})", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # 構築時点で色付けされる
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # 構築時点で色付けされる
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -158,22 +158,22 @@ class GetPartDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("09b-get_part_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 取得したサブオブジェクトは単独でアニメーション可能（ここではボックス化）——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72).move_to([0, 0.9, 0])
         part = eq.get_part_by_tex("y")   # "tex = 部分テキスト" パラメータ
         box = Rectangle(width=part.width + 0.3, height=part.height + 0.3,
                         color=YELLOW).move_to(part.get_center())   # "y" だけをボックス化
-        win.play(Write(eq), run_time=0.6)   # 最初に数式を書く
-        win.play(Create(box), run_time=0.5)   # 取得した部分をボックス化
+        win.play(Write(eq), run_time=1.2)   # 最初に数式を書く
+        win.play(Create(box), run_time=1.0)   # 取得した部分をボックス化
 
         # —— 取得した部分は単独で移動も可能 ——
         eq2 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72).move_to([0, -1.7, 0])
         part2 = eq2.get_part_by_tex("b")
-        win.play(Write(eq2), run_time=0.6)
-        win.play(part2.animate.shift(UP * 1.2), run_time=0.6)   # "b" を単独で持ち上げる
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(eq2), run_time=1.2)
+        win.play(part2.animate.shift(UP * 1.2), run_time=1.2)   # "b" を単独で持ち上げる
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -218,29 +218,29 @@ class OpacityByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("09b-set_opacity_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 不透明度はデフォルトで 0.5。remaining_opacity を指定しないと他は変わらない ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_opacity_by_tex("y")   # "tex" パラメータのみ：デフォルトで opacity=0.5
         eq.move_to([-2.2, 0.9, 0])
         cap = Text("set_opacity_by_tex('y')", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)
 
         # —— opacity を明示 + remaining_opacity：フォーカスを明るく、残りを暗く ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq2.set_opacity_by_tex("y", opacity=1.0, remaining_opacity=0.25)   # "opacity / remaining_opacity" パラメータ
         eq2.move_to([2.2, 0.9, 0])
         cap2 = Text("opacity=1.0 remaining=0.25", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.4)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)
 
         # —— 同じ数式に対して 2 回呼び出し：異なる部分を順番に強調 ——
         eq3 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72)
         eq3.set_opacity_by_tex("b", opacity=1.0, remaining_opacity=0.3)
         eq3.move_to([0, -1.7, 0])
         cap3 = Text("highlight 'b'", font_size=18, color=GREY_B).next_to(eq3, DOWN, buff=0.35)
-        win.play(Write(eq3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(eq3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -288,20 +288,20 @@ class PartsDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("09b-MathTexPart", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— サブオブジェクトの反復処理：各 MathTexPart は独自の .tex_string を持つ ——
         eq = MathTex(r"{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=64)
         eq.move_to([0, 1.4, 0])
-        win.play(Write(eq), run_time=0.8)   # 最初に数式を書く
+        win.play(Write(eq), run_time=1.5)   # 最初に数式を書く
 
         labels = VGroup()   # 各部分の tex_string を下に順番に表示
         for i, part in enumerate(eq.submobjects):
             txt = getattr(part, "tex_string", "(no tex_string)")   # "tex_string" 属性
             labels.add(Text("%d: %s" % (i, txt), font_size=18, color=GREY_B))
         labels.arrange(DOWN, buff=0.08).next_to(eq, DOWN, buff=0.35)
-        win.play(FadeIn(labels), run_time=0.6)   # 部分テキストを 1 つずつリスト表示
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(FadeIn(labels), run_time=1.2)   # 部分テキストを 1 つずつリスト表示
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -348,13 +348,13 @@ class BulletedListDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("09b-BulletedList", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— buff はデフォルト、dot_scale_factor はデフォルトの 2 ——
         bl = BulletedList("first item", "second item", "third item",
                           font_size=40)   # "*items" パラメータ
         bl.move_to([-3.2, 0.9, 0])
-        win.play(Write(bl), run_time=0.7)   # デフォルトの間隔とドットサイズ
+        win.play(Write(bl), run_time=1.3)   # デフォルトの間隔とドットサイズ
 
         # —— buff を狭く + dot_scale_factor を拡大 ——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
@@ -362,20 +362,20 @@ class BulletedListDemo(Scene):
                            dot_scale_factor=4)   # "dot_scale_factor" パラメータ：ドットの拡大
         bl2.move_to([2.6, 0.9, 0])
         cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
-        win.play(Write(bl2), FadeIn(cap2), run_time=0.7)
+        win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but：1 つを除く全項目を "index" で暗くする ——
         bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
-        win.play(Write(bl3), run_time=0.6)
+        win.play(Write(bl3), run_time=1.2)
         bl3.fade_all_but(1, opacity=0.25)   # "index_or_string=1" パラメータ：項目 1 のみそのまま
         win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.4)
+                 run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   # パラメータを 2 に切り替え：項目 0 と 1 を暗くする
         win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.4)
-        win.play(Wait(0.5))   # 結果を見るために保持
+                 run_time=0.9)
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -427,24 +427,24 @@ class TitleDemo(Scene):
 
         # —— デフォルト：画面幅いっぱいの下線付き ——
         t1 = Title("Chapter 1")   # "*text_parts" パラメータ
-        win.play(Write(t1), run_time=0.6)   # デフォルトの下線は画面幅いっぱいに広がる
-        win.play(FadeOut(t1), run_time=0.3)
+        win.play(Write(t1), run_time=1.2)   # デフォルトの下線は画面幅いっぱいに広がる
+        win.play(FadeOut(t1), run_time=0.8)
 
         # —— match_underline_width_to_text：下線はテキスト幅のみ ——
         t2 = Title("Chapter 2", match_underline_width_to_text=True)   # "match_underline_width_to_text=True" パラメータ
-        win.play(Write(t2), run_time=0.6)
-        win.play(FadeOut(t2), run_time=0.3)
+        win.play(Write(t2), run_time=1.2)
+        win.play(FadeOut(t2), run_time=0.8)
 
         # —— include_underline=False：下線なし ——
         t3 = Title("Chapter 3", include_underline=False)   # "include_underline=False" パラメータ
-        win.play(Write(t3), run_time=0.6)
-        win.play(FadeOut(t3), run_time=0.3)
+        win.play(Write(t3), run_time=1.2)
+        win.play(FadeOut(t3), run_time=0.8)
 
         # —— underline_buff：下線とテキストの間隔 ——
         t4 = Title("Chapter 4", match_underline_width_to_text=True,
                    underline_buff=0.55)   # "underline_buff=0.55" パラメータ（デフォルトは MED_SMALL_BUFF）
-        win.play(Write(t4), run_time=0.8)   # 下線がテキストから明確に離れて見える
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Write(t4), run_time=1.5)   # 下線がテキストから明確に離れて見える
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 ```
 

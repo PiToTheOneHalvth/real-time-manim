@@ -44,19 +44,19 @@ class BroadcastDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("03-Broadcast", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l1 = Text("Broadcast(ring, focal_point=ORIGIN, n_mobs=6,", font_size=30, color=GREY_B)
         l2 = Text("           initial_opacity=1.0, final_opacity=0.0, initial_width=0.2,", font_size=28, color=GREY_B)
-        l3 = Text("           lag_ratio=0.3, run_time=2.4)", font_size=30, color=GREY_B)
+        l3 = Text("           lag_ratio=0.3, run_time=3.7)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         focal = Dot(point=DOWN * 1.4, radius=0.07, color=TEAL_A)   # centre d'émission
         ring = Circle(radius=2.0, color=TEAL_A).move_to(focal)   # l'anneau diffusé
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(focal), run_time=0.4)   # fait apparaître l'étiquette et le point focal
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(focal), run_time=0.9)   # fait apparaître l'étiquette et le point focal
         win.play(Broadcast(ring, focal_point=focal.get_center(), n_mobs=6,   # paramètre "focal_point / n_mobs"
                            initial_opacity=1.0, final_opacity=0.0, initial_width=0.2,   # paramètre "opacity / initial_width"
-                           lag_ratio=0.3, run_time=2.4))   # paramètre "lag_ratio / run_time"
-        win.play(Wait(0.6))   # maintient pour voir le résultat
+                           lag_ratio=0.3, run_time=3.7))   # paramètre "lag_ratio / run_time"
+        win.play(Wait(1.6))   # maintient pour voir le résultat
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -82,19 +82,19 @@ class BroadcastTunedDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("03-BroadcastTuned", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l1 = Text("Broadcast(ring, focal_point=SPOT, n_mobs=4,", font_size=30, color=GREY_B)
         l2 = Text("           initial_opacity=0.9, final_opacity=0.4, initial_width=0.5,", font_size=28, color=GREY_B)
-        l3 = Text("           lag_ratio=0.5, run_time=2.2, rate_func=smooth)", font_size=30, color=GREY_B)
+        l3 = Text("           lag_ratio=0.5, run_time=3.4, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         spot = Dot(point=LEFT * 2.6 + DOWN * 1.4, radius=0.09, color=GREY_B)   # le nouveau centre d'émission
         ring = Circle(radius=1.5, color=TEAL_A).move_to(spot)   # un anneau plus petit
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(spot), run_time=0.4)   # fait apparaître l'étiquette et le point focal
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(spot), run_time=0.9)   # fait apparaître l'étiquette et le point focal
         win.play(Broadcast(ring, focal_point=spot.get_center(), n_mobs=4,   # paramètre "n_mobs=4" (moins d'anneaux)
                            initial_opacity=0.9, final_opacity=0.4, initial_width=0.5,   # paramètre "opacity / initial_width" (fin semi-transparente)
-                           lag_ratio=0.5, run_time=2.2, rate_func=smooth))   # paramètre "lag_ratio / rate_func"
-        win.play(Wait(0.6))   # maintient pour voir le résultat
+                           lag_ratio=0.5, run_time=3.4, rate_func=smooth))   # paramètre "lag_ratio / rate_func"
+        win.play(Wait(1.6))   # maintient pour voir le résultat
         win.close()   # ferme la fenêtre RTM
 ```
 

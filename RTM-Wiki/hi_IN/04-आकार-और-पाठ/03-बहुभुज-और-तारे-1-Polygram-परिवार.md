@@ -48,34 +48,34 @@ class PolygonsDemo(Scene):
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— Polygram: शीर्षों का एक समूह = एक स्थितीय आर्ग्युमेंट, उलझा क्रम स्वयं को काट सकता है ——
         pb = Polygram([[-5.6, 2.0, 0], [-2.6, 0.8, 0], [-3.6, 2.0, 0], [-4.6, 0.8, 0]],
                       color=TEAL, stroke_width=5)   # शीर्ष "ऊपर-बाएँ → नीचे-दाएँ → ऊपर-दाएँ → नीचे-बाएँ" क्रम में इंटरलीव्ड
         cap1 = Text("Polygram (crossed order)", font_size=20, color=GREY_B).move_to([-4.6, 0.4, 0])
-        win.play(Create(pb), FadeIn(cap1), run_time=0.7)   # बो टाई + कैप्शन बनाएँ
+        win.play(Create(pb), FadeIn(cap1), run_time=1.3)   # बो टाई + कैप्शन बनाएँ
 
         # —— Polygon: शीर्ष क्रम में जोड़ता है, बंद करता है, और भरा जा सकता है ——
         pg = Polygon([-1.6, 2.0, 0], [1.6, 2.0, 0], [0.9, 0.7, 0], [-0.7, 0.7, 0],
                      color=GREEN, fill_opacity=0.55, stroke_width=5)   # चार शीर्षों वाला अनियमित चतुर्भुज
         cap2 = Text("Polygon(*vertices)", font_size=20, color=GREY_B).move_to([0, 0.4, 0])
-        win.play(Create(pg), FadeIn(cap2), run_time=0.7)   # चतुर्भुज + कैप्शन बनाएँ
+        win.play(Create(pg), FadeIn(cap2), run_time=1.3)   # चतुर्भुज + कैप्शन बनाएँ
 
         # —— Triangle: एक समबाहु त्रिभुज (n=3 का विशेष रूप) ——
         tri = Triangle(radius=1.2, color=BLUE, fill_opacity=0.55).shift([4.6, 1.5, 0])   # समबाहु त्रिभुज
         cap3 = Text("Triangle()", font_size=20, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(tri), FadeIn(cap3), run_time=0.6)   # त्रिभुज + कैप्शन बनाएँ
+        win.play(Create(tri), FadeIn(cap3), run_time=1.2)   # त्रिभुज + कैप्शन बनाएँ
 
         # —— RegularPolygon: n बदलते ही आकार बदल जाता है ——
         r4 = RegularPolygon(n=4, radius=1.1, color=PURPLE, fill_opacity=0.55).shift([-4.6, -1.5, 0])   # n=4
         r6 = RegularPolygon(n=6, radius=1.1, color=ORANGE, fill_opacity=0.55).shift([0, -1.5, 0])   # n=6
         r8 = RegularPolygon(n=8, radius=1.1, color=BLUE, fill_opacity=0.55).shift([4.6, -1.5, 0])   # n=8
         cap4 = Text("RegularPolygon(n=4 / 6 / 8)", font_size=22, color=GREY_B).move_to([0, -2.8, 0])
-        win.play(Create(r4), run_time=0.45)   # n=4 बनाएँ
-        win.play(Create(r6), run_time=0.45)   # n=6 बनाएँ
-        win.play(Create(r8), FadeIn(cap4), run_time=0.45)   # n=8 + कैप्शन बनाएँ
-        win.play(Wait(0.6))   # 0.6 सेकंड रोकें
+        win.play(Create(r4), run_time=1.0)   # n=4 बनाएँ
+        win.play(Create(r6), run_time=1.0)   # n=6 बनाएँ
+        win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # n=8 + कैप्शन बनाएँ
+        win.play(Wait(1.6))   # 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -139,43 +139,43 @@ class StarsRoundDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
-                     font_size=24, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+                     font_size=22, color=YELLOW).to_edge(UP, buff=0.2)   # page title
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— पहली पंक्ति: तीन तारे ——
-        s5 = Star(n=5, outer_radius=1.5, inner_radius=0.6, color=GOLD, fill_opacity=0.9)
-        s5.shift([-4.7, 1.5, 0])   # हाथ से दी गई भीतरी त्रिज्या वाला पेंटाग्राम
-        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, 0.4, 0])
-        win.play(Create(s5), FadeIn(cap1), run_time=0.6)   # सुनहरा पेंटाग्राम + कैप्शन बनाएँ
+        s5 = Star(n=5, outer_radius=1.1, inner_radius=0.45, color=GOLD, fill_opacity=0.9)
+        s5.shift([-4.7, 1.3, 0])   # हाथ से दी गई भीतरी त्रिज्या वाला पेंटाग्राम
+        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, -0.05, 0])
+        win.play(Create(s5), FadeIn(cap1), run_time=1.2)   # सुनहरा पेंटाग्राम + कैप्शन बनाएँ
 
-        rp = RegularPolygram(5, density=2, radius=1.4, color=TEAL, stroke_width=5)
-        rp.shift([-0.6, 1.5, 0])   # पेंटाग्राम आधार कक्षा: हर दूसरे बिंदु को जोड़ें (क्रॉसिंग रेखाएँ अंतर्निहित)
-        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, 0.4, 0])
-        win.play(Create(rp), FadeIn(cap2), run_time=0.6)   # पेंटाग्राम वायरफ़्रेम + कैप्शन बनाएँ
+        rp = RegularPolygram(5, density=2, radius=1.1, color=TEAL, stroke_width=5)
+        rp.shift([-0.6, 1.3, 0])   # पेंटाग्राम आधार कक्षा: हर दूसरे बिंदु को जोड़ें (क्रॉसिंग रेखाएँ अंतर्निहित)
+        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, -0.05, 0])
+        win.play(Create(rp), FadeIn(cap2), run_time=1.2)   # पेंटाग्राम वायरफ़्रेम + कैप्शन बनाएँ
 
-        s7 = Star(n=7, outer_radius=1.4, density=3, color=BLUE, fill_opacity=0.6)
-        s7.shift([4.6, 1.5, 0])   # सात-नोकीय तारा: inner_radius को density पर व्युत्पन्न करने के लिए छोड़ा गया
-        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(s7), FadeIn(cap3), run_time=0.6)   # सात-नोकीय तारा + कैप्शन बनाएँ
+        s7 = Star(n=7, outer_radius=1.1, density=3, color=BLUE, fill_opacity=0.6)
+        s7.shift([4.6, 1.3, 0])   # सात-नोकीय तारा: inner_radius को density पर व्युत्पन्न करने के लिए छोड़ा गया
+        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, -0.05, 0])
+        win.play(Create(s7), FadeIn(cap3), run_time=1.2)   # सात-नोकीय तारा + कैप्शन बनाएँ
 
         # —— दूसरी पंक्ति: समान समलंब, केवल कोने की त्रिज्या में भिन्न ——
         t1 = Polygon([-5.9, -0.7, 0], [-3.3, -0.7, 0], [-3.7, -2.5, 0], [-5.5, -2.5, 0],
                      color=ORANGE, fill_opacity=0.55).round_corners(0.15)   # हल्की गोलाई
         cap4 = Text("round_corners(0.15)", font_size=19, color=GREY_B).move_to([-4.6, -2.85, 0])
-        win.play(Create(t1), FadeIn(cap4), run_time=0.6)   # हल्के गोल समलंब + कैप्शन बनाएँ
+        win.play(Create(t1), FadeIn(cap4), run_time=1.2)   # हल्के गोल समलंब + कैप्शन बनाएँ
 
         t2 = Polygon([-2.7, -0.7, 0], [-0.1, -0.7, 0], [-0.5, -2.5, 0], [-2.3, -2.5, 0],
                      color=PURPLE, fill_opacity=0.55).round_corners(0.55)   # भारी गोलाई
         cap5 = Text("round_corners(0.55)", font_size=19, color=GREY_B).move_to([-1.4, -2.85, 0])
-        win.play(Create(t2), FadeIn(cap5), run_time=0.6)   # भारी गोल समलंब + कैप्शन बनाएँ
+        win.play(Create(t2), FadeIn(cap5), run_time=1.2)   # भारी गोल समलंब + कैप्शन बनाएँ
 
         # —— get_vertices(): प्रत्येक शीर्ष को चिह्नित करें ——
         hexa = RegularPolygon(n=6, radius=1.1, color=BLUE, fill_opacity=0.3).shift([4.6, -1.6, 0])   # एक खाली षट्भुज
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in hexa.get_vertices()])   # शीर्षों पर पीले बिंदु रखें
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
-        win.play(Create(hexa), run_time=0.5)   # पहले षट्भुज बनाएँ
-        win.play(FadeIn(dots), FadeIn(cap6), run_time=0.5)   # पीले शीर्ष बिंदु + कैप्शन
-        win.play(Wait(0.6))   # 0.6 सेकंड रोकें
+        win.play(Create(hexa), run_time=1.0)   # पहले षट्भुज बनाएँ
+        win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # पीले शीर्ष बिंदु + कैप्शन
+        win.play(Wait(1.6))   # 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

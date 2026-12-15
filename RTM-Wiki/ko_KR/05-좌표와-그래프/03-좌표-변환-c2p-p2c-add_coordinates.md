@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # 화살표가 없는 좌표계
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # 축 이름
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # 메서드 설명 레이블
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # 좌표계와 레이블이 함께 나타납니다
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # 좌표계와 레이블이 함께 나타납니다
 
         p = ax.c2p(2, 1.5)   # "c2p": 데이터 좌표 -> 화면 좌표, 요소를 배치하는 유일하게 올바른 방법
         dot = Dot(p, color=GREEN)   # c2p 결과 위치의 초록 점
         coords = ax.p2c(p)   # "p2c": 화면 좌표 -> 데이터 좌표 (c2p의 역변환)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # 화면에 읽어낸 결과를 표시합니다
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # 초록 점과 읽어낸 텍스트가 페이드 인됩니다
-        win.play(Wait(0.6))   # 읽어낸 결과를 보기 위해 0.6초 일시정지합니다
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # 초록 점과 읽어낸 텍스트가 페이드 인됩니다
+        win.play(Wait(1.2))   # 읽어낸 결과를 보기 위해 1.2초 일시정지합니다
 
         q = ax @ (1, -2)   # "@" 형식: ax.c2p(1, -2)와 동일합니다
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # 왕복 자체 점검: p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # @ 결과 위치의 노란 점
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # 노란 점과 레이블이 페이드 인됩니다
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # 노란 점과 레이블이 페이드 인됩니다
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # 배치 변환: 길이가 같은 두 배열을 전달하여 한 번에 3개의 점을 계산합니다
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # 대각선 위에 배치된 파란 점 세 개
-        win.play(FadeIn(dots3), run_time=0.4)   # 파란 점 세 개가 페이드 인됩니다
-        win.play(Wait(0.6))   # 0.6초 기다립니다
+        win.play(FadeIn(dots3), run_time=0.9)   # 파란 점 세 개가 페이드 인됩니다
+        win.play(Wait(1.6))   # 1.6초 기다립니다
         win.close()   # RTM 창을 닫습니다
 ```
 

@@ -45,28 +45,28 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" con la ventana RTM llamada "win"
         title = Text("04-rotate_vector", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         o = Dot(ORIGIN, radius=0.06, color=WHITE)   #origen de coordenadas
         v0 = Vector(2.4 * RIGHT, color=GREY_B)   #vector base: RIGHT mismo
         l0 = Text("RIGHT", font_size=18, color=GREY_B).next_to(v0.get_end(), DOWN, buff=0.2)
-        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=0.7)   #dibujar primero la flecha base
+        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=1.3)   #dibujar primero la flecha base
 
         v45 = Vector(2.4 * rotate_vector(RIGHT, PI / 4), color=YELLOW)   #rotar 45° en sentido antihorario alrededor del eje predeterminado OUT
         a45 = Arc(radius=1.2, start_angle=0, angle=PI / 4, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=5)   #arco de 0 → 45°
-        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).move_to([1.3, 1.9, 0])   #etiqueta de 45° (colocada fuera del arco)
-        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=0.7)   #el resultado de rotar 45°
+        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).next_to(v45.get_end(), UR, buff=0.25)   #45° label (placed outside the arc)
+        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=1.3)   #el resultado de rotar 45°
 
         v90 = Vector(2.4 * rotate_vector(RIGHT, PI / 2), color=GREEN)   #rotar 90°: RIGHT pasa a ser exactamente UP
         a90 = Arc(radius=1.7, start_angle=0, angle=PI / 2, arc_center=ORIGIN,
                   color=GREEN, stroke_width=4)   #arco de 0 → 90° (un barrido mayor)
-        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).move_to([2.1, 0.8, 0])   #etiqueta de 90°
-        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=0.7)   #el resultado de rotar 90°
+        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).next_to(v90.get_end(), UP, buff=0.2)   #90° label
+        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=1.3)   #el resultado de rotar 90°
         note = Text("rotate_vector(v, angle, axis=OUT) returns a new vector",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #nota inferior: el vector original no cambia
-        win.play(FadeIn(note), run_time=0.35)   #la nota aparece con fundido
-        win.play(Wait(0.6))   #esperar 0.6 s
+        win.play(FadeIn(note), run_time=0.8)   #la nota aparece con fundido
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -106,7 +106,7 @@ class AngleCentroidDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" con la ventana RTM llamada "win"
         title = Text("04-angle_centroid", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         a = Vector([2.6, 0.9, 0], color=RED)   #vector 1
         b = Vector([1.1, 2.4, 0], color=BLUE)   #vector 2
@@ -116,10 +116,10 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #sus ángulos polares, usados para colocar el arco
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #arco entre las dos flechas
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.05, 0.45, 0])   #valor del ángulo
-        win.play(Create(a), FadeIn(la), run_time=0.5)   #dibujar v1 primero
-        win.play(Create(b), FadeIn(lb), run_time=0.5)   #luego dibujar v2
-        win.play(Create(arc), FadeIn(lt), run_time=0.5)   #medir el ángulo
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #valor del ángulo
+        win.play(Create(a), FadeIn(la), run_time=1.0)   #dibujar v1 primero
+        win.play(Create(b), FadeIn(lb), run_time=1.0)   #luego dibujar v2
+        win.play(Create(arc), FadeIn(lt), run_time=1.0)   #medir el ángulo
 
         pts = [np.array([-3.1, -1.0, 0]), np.array([-1.2, -2.0, 0]),   #cuatro puntos abajo a la izquierda (un cuadrilátero irregular)
                np.array([-0.7, 0.5, 0]), np.array([-2.9, 1.3, 0])]
@@ -131,12 +131,12 @@ class AngleCentroidDemo(Scene):
         mid = midpoint(pts[0], pts[1])   #punto medio del borde inferior
         mdot = Dot(mid, radius=0.09, color=GREEN)
         lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
-        win.play(Create(quad), FadeIn(pdots), run_time=0.7)   #el cuadrilátero irregular
-        win.play(FadeIn(star), FadeIn(lc), run_time=0.4)   #marcador del centroide
-        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.4)   #marcador del punto medio
+        win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #el cuadrilátero irregular
+        win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #marcador del centroide
+        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #marcador del punto medio
         note = Text("angle_between_vectors -> [0, PI]", font_size=18, color=YELLOW).to_edge(DOWN)
-        win.play(FadeIn(note), run_time=0.35)   #la nota inferior aparece con fundido
-        win.play(Wait(0.6))   #esperar 0.6 s
+        win.play(FadeIn(note), run_time=0.8)   #la nota inferior aparece con fundido
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -173,7 +173,7 @@ class PolygonDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana de manim llamada "self" con la ventana RTM llamada "win"
         title = Text("04-shoelace_regular_vertices", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         verts, sa = regular_vertices(5, radius=1.4, start_angle=PI / 2)   #vértices de un pentágono regular de radio 1.4 + ángulo inicial
         poly = Polygon(*verts, color=PURPLE, fill_opacity=0.3, stroke_width=5).shift([-2.3, -0.4, 0])   #mitad izquierda: pentágono regular
@@ -185,8 +185,8 @@ class PolygonDemo(Scene):
         dire = shoelace_direction(np.array(verts))   #sentido de giro: "CW" o "CCW"
         la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #valor del área
         ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #dirección
-        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=0.9)   #aparece el pentágono completo
-        win.play(FadeIn(la), FadeIn(ld), run_time=0.5)   #las líneas de área y dirección
+        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #aparece el pentágono completo
+        win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #las líneas de área y dirección
 
         sq = [np.array([1.0, -1.0, 0]), np.array([1.0, 1.0, 0]),   #mitad derecha: un cuadrado ordenado en sentido horario
               np.array([3.0, 1.0, 0]), np.array([3.0, -1.0, 0])]   #(abajo a la izquierda → arriba a la izquierda → arriba a la derecha → abajo a la derecha)
@@ -197,11 +197,11 @@ class PolygonDemo(Scene):
         sdir = shoelace_direction(np.array(sq))
         lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
         lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
-        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=0.7)   #el cuadrado en sentido horario
-        win.play(FadeIn(lsa), FadeIn(lsd), run_time=0.5)   #su área y dirección
+        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #el cuadrado en sentido horario
+        win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #su área y dirección
         note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #nota inferior: debe estar cerrado, debe ser np.array
-        win.play(FadeIn(note), run_time=0.35)   #nota inferior: debe estar cerrado, debe ser np.array
-        win.play(Wait(0.6))   #esperar 0.6 s
+        win.play(FadeIn(note), run_time=0.8)   #nota inferior: debe estar cerrado, debe ser np.array
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 

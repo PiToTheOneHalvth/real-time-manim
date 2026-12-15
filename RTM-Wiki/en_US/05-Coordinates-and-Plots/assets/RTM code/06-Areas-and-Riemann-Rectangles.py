@@ -30,27 +30,27 @@ class AreaDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("06-get_area", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # coordinate system with tick numbers
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # the parabola
         lab = Text("get_area(x_range=(0,2)) + bounded_graph",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter summary label
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # the coordinate system and the label enter together
-        win.play(Create(quad), run_time=0.7)   # draw the parabola
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # the coordinate system and the label enter together
+        win.play(Create(quad), run_time=1.3)   # draw the parabola
 
         area = ax.get_area(quad, x_range=(0, 2),   # "get_area": the area from under the curve to the x axis
                            color=(GREEN_B, GREEN_D), opacity=1)   # parameters "color"/"opacity": single colour, gradient list and opacity
-        win.play(FadeIn(area), run_time=0.6)   # the green gradient area fades in
-        win.play(FadeOut(area), run_time=0.3)   # remove it to make room for the between-two-curves demo
+        win.play(FadeIn(area), run_time=1.2)   # the green gradient area fades in
+        win.play(FadeOut(area), run_time=0.8)   # remove it to make room for the between-two-curves demo
 
         bound = ax.plot(lambda x: 3, color=RED)   # the second curve y=3
         area2 = ax.get_area(quad, x_range=(-1.5, 1.5),   # "get_area" plus "bounded_graph": the area between the two curves
                             bounded_graph=bound, color=(BLUE_C, GREEN), opacity=0.6)
-        win.play(Create(bound), run_time=0.4)   # draw the upper boundary line
-        win.play(FadeIn(area2), run_time=0.6)   # the area between the two lines fades in
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(bound), run_time=0.9)   # draw the upper boundary line
+        win.play(FadeIn(area2), run_time=1.2)   # the area between the two lines fades in
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 
@@ -60,29 +60,29 @@ class RiemannDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("06-get_riemann_rectangles", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # coordinate system with tick numbers
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # the parabola being approximated
         lab = Text("dx=0.25 left  ->  dx=0.5 center",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter summary label
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # the coordinate system and the label enter together
-        win.play(Create(quad), run_time=0.7)   # draw the parabola
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # the coordinate system and the label enter together
+        win.play(Create(quad), run_time=1.3)   # draw the parabola
 
         rects = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],   # "get_riemann_rectangles": the Riemann-sum rectangle group
                                           dx=0.25,   # parameter "dx": rectangle width
                                           input_sample_type="left",   # parameter "input_sample_type": left-endpoint sampling
                                           color=YELLOW)   # parameter "color": single-colour fill (negative area colour-inverted automatically)
-        win.play(FadeIn(rects), run_time=0.6)   # the left-endpoint rectangles fade in
-        win.play(FadeOut(rects), run_time=0.3)   # remove them and switch to midpoint sampling
+        win.play(FadeIn(rects), run_time=1.2)   # the left-endpoint rectangles fade in
+        win.play(FadeOut(rects), run_time=0.8)   # remove them and switch to midpoint sampling
 
         rects2 = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],
                                            dx=0.5,   # wider, so there are fewer rectangles
                                            input_sample_type="center",   # midpoint sampling
                                            color=(BLUE, GREEN))   # multi-colour list: a gradient is made automatically
-        win.play(FadeIn(rects2), run_time=0.6)   # the midpoint + gradient rectangles fade in
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(FadeIn(rects2), run_time=1.2)   # the midpoint + gradient rectangles fade in
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 

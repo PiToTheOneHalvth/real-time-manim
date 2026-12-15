@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   # die Ereignisraum-Box
         poly.divide_vertically(   # "divide_vertically": vertikal anhand einer Wahrscheinlichkeitsliste aufteilen
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   # Parameter "colors": Farbschema (ein Gradient wird automatisch angewendet)
             vect=RIGHT)   # Parameter "vect": Aufteilungsrichtung
         poly.add_title("Sample space")   # "add_title": Titel über der Box
-        win.play(Create(poly), run_time=0.8)   # die Box und die aufgeteilten Blöcke zeichnen
-        win.play(Wait(0.5))   # 0.5 s warten
+        win.play(Create(poly), run_time=1.5)   # die Box und die aufgeteilten Blöcke zeichnen
+        win.play(Wait(1.0))   # 1.0 s warten
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   # eine Klammer links an Block 0 anbringen
         t0 = b0.get_text("0.37")   # "get_text": die Beschriftung neben der Klammer
         b2 = Brace(poly.vertical_parts[2], RIGHT)   # eine rechts am rechtesten Block anbringen
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   # die beiden Beschriftungen werden nacheinander eingeblendet
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   # 0.6 s warten
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   # die beiden Beschriftungen werden nacheinander eingeblendet
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   # 1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   # ein flacherer Ereignisraum
         grid.divide_horizontally(   # "divide_horizontally": horizontal anhand einer Wahrscheinlichkeitsliste aufteilen
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   # Parameter "vect": Aufteilungsrichtung
         grid.add_title("horizontal division")   # der Titel nennt die Aufteilungsmethode (kein `_` in das Tex setzen)
-        win.play(Create(grid), run_time=0.8)   # die drei Blöcke zeichnen
-        win.play(Wait(0.5))   # 0.5 s warten
+        win.play(Create(grid), run_time=1.5)   # die drei Blöcke zeichnen
+        win.play(Wait(1.0))   # 1.0 s warten
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   # eine Klammer links an jeder Zeile
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   # die drei Klammern werden gemeinsam eingeblendet
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   # die drei Beschriftungen werden gemeinsam eingeblendet
-        win.play(Wait(0.6))   # 0.6 s warten
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   # die drei Klammern werden gemeinsam eingeblendet
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   # die drei Beschriftungen werden gemeinsam eingeblendet
+        win.play(Wait(1.6))   # 1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

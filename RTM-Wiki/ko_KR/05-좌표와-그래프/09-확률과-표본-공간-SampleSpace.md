@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   # 표본 공간 상자
         poly.divide_vertically(   # "divide_vertically": 확률 목록에 따라 세로로 분할
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   # 매개변수 "colors": 색 구성표 (자동으로 그라데이션 적용)
             vect=RIGHT)   # 매개변수 "vect": 분할 방향
         poly.add_title("Sample space")   # "add_title": 상자 위 제목
-        win.play(Create(poly), run_time=0.8)   # 상자와 분할 블록 그리기
-        win.play(Wait(0.5))   # 0.5초 대기
+        win.play(Create(poly), run_time=1.5)   # 상자와 분할 블록 그리기
+        win.play(Wait(1.0))   # 1.0초 대기
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   # 블록 0 왼쪽에 중괄호 부착
         t0 = b0.get_text("0.37")   # "get_text": 중괄호 옆 라벨
         b2 = Brace(poly.vertical_parts[2], RIGHT)   # 가장 오른쪽 블록의 오른쪽에 부착
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   # 두 라벨이 하나씩 페이드 인
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   # 두 라벨이 하나씩 페이드 인
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   # 더 납작한 표본 공간
         grid.divide_horizontally(   # "divide_horizontally": 확률 목록에 따라 가로로 분할
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   # 매개변수 "vect": 분할 방향
         grid.add_title("horizontal division")   # 제목은 분할 방법을 나타냄 (Tex에 `_`를 넣지 마세요)
-        win.play(Create(grid), run_time=0.8)   # 세 블록 그리기
-        win.play(Wait(0.5))   # 0.5초 대기
+        win.play(Create(grid), run_time=1.5)   # 세 블록 그리기
+        win.play(Wait(1.0))   # 1.0초 대기
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   # 각 행 왼쪽에 중괄호 하나씩
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   # 세 중괄호 함께 페이드 인
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   # 세 라벨 함께 페이드 인
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   # 세 중괄호 함께 페이드 인
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   # 세 라벨 함께 페이드 인
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 

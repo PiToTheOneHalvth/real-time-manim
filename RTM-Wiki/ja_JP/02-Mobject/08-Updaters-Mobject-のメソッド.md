@@ -34,7 +34,7 @@ class AddUpdaterDemo(Scene):
         win.scene = self   #「self」という名前のmanimウィンドウを「win」という名前のRTMウィンドウにバインド
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #青い正方形
         self.add(sq)   #シーンに追加（アップデータを持つオブジェクトは駆動されるためにシーン内にある必要がある）
-        spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #時間ベース f(mob, dt): 1秒あたり90°回転
+        spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #時間ベース f(mob, dt): 1.7秒あたり90°回転
         sq.add_updater(spin)   #アップデータをアタッチ
         lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #読み出しラベル
         val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #非時間ベース f(mob): 毎フレーム正方形のバウンディングボックス幅を読み取る
@@ -42,9 +42,9 @@ class AddUpdaterDemo(Scene):
         lbl.add_updater(val)   #既定ではリスト末尾に追加
         lbl.add_updater(pos, index=0, call_updater=True)   #先頭に挿入し、アタッチ時に一度だけ即座に実行
         self.add(lbl)   #ラベルをシーンに追加
-        win.play(Wait(1.0))   #1秒ホールド：正方形は回転を続け、数値は更新され続ける
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #アニメーション中もアップデータは駆動し続ける
-        win.play(Wait(0.4))   #0.4秒待機
+        win.play(Wait(1.7))   #1.7秒ホールド：正方形は回転を続け、数値は更新され続ける
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #アニメーション中もアップデータは駆動し続ける
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -92,14 +92,14 @@ class RemoveClearDemo(Scene):
         sq.add_updater(spin)   #アタッチ
         self.add(sq)   #シーンに追加
         print("updaters after attach =", len(sq.get_updaters()))   #1
-        win.play(Wait(0.6))   #回転し始める
+        win.play(Wait(1.2))   #回転し始める
         sq.remove_updater(spin)   #同じ関数オブジェクトによって削除
         print("updaters after remove =", len(sq.get_updaters()))   #0
-        sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #別の匿名関数をアタッチ：1秒あたり1落下
-        win.play(Wait(0.5))   #落下する
+        sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #別の匿名関数をアタッチ：1.7秒あたり1落下
+        win.play(Wait(1.0))   #落下する
         sq.clear_updaters()   #すべてのアップデータをクリア（再帰的）
         print("updaters after clear =", len(sq.get_updaters()))   #0
-        win.play(Wait(0.4))   #0.4秒待機
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -140,15 +140,15 @@ class SuspendDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前のmanimウィンドウを「win」という名前のRTMウィンドウにバインド
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #赤い正方形
-        sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #1秒あたり120°回転
+        sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #1.7秒あたり120°回転
         self.add(sq)   #シーンに追加
-        win.play(Wait(0.5))   #回転し始める
+        win.play(Wait(1.0))   #回転し始める
         sq.suspend_updating(recursive=True)   #一時停止：関数はまだリストにあるが実行されない
-        win.play(Wait(0.5))   #回転が止まる
+        win.play(Wait(1.0))   #回転が止まる
         sq.resume_updating(recursive=True)   #再開：dt=0で一度だけ即座に実行
-        win.play(Wait(0.3))   #再び回転する
+        win.play(Wait(0.8))   #再び回転する
         sq.update(dt=0, recursive=True)   #手動で一度トリガー（レンダーループ外でのみ必要）
-        win.play(Wait(0.3))   #0.3秒待機
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -197,8 +197,8 @@ class AlwaysDemo(Scene):
         tag = Text("tag", font_size=28, color=YELLOW)   #追従ラベル
         tag.always.next_to(sq, UP, buff=0.3)   #糖衣構文：add_updater(..., call_updater=True)と同等
         self.add(tag)   #シーンに追加
-        win.play(sq.animate.shift(RIGHT * 2.5), run_time=0.8)   #ラベルはずっと追従する
-        win.play(Wait(0.4))   #0.4秒待機
+        win.play(sq.animate.shift(RIGHT * 2.5), run_time=1.5)   #ラベルはずっと追従する
+        win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -249,7 +249,7 @@ class QueryMatchDemo(Scene):
         d2.match_updaters(sq)   #sqのアップデータリストをコピー（sq自身のもののみ）
         self.add(d2)   #シーンに追加
         print("d2 updaters =", len(d2.get_updaters()))   #1
-        win.play(Wait(0.8))   #両方とも回転している
+        win.play(Wait(1.6))   #両方とも回転している
         win.close()   #RTMウィンドウを閉じる
 ```
 

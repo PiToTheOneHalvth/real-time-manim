@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という Manim シーンを "win" という RTM ウィンドウにバインド
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # 矢印なしの座標系
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # 軸名
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # メソッド説明ラベル
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # 座標系とラベルが一緒に表示される
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # 座標系とラベルが一緒に表示される
 
         p = ax.c2p(2, 1.5)   # "c2p": データ座標 -> 画面座標。要素を配置する唯一の正しい方法
         dot = Dot(p, color=GREEN)   # c2p の結果位置に緑の点
         coords = ax.p2c(p)   # "p2c": 画面座標 -> データ座標 (c2p の逆変換)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # 読み戻し結果を画面に表示
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # 緑の点と読み戻しテキストがフェードイン
-        win.play(Wait(0.6))   # 0.6秒停止して読み戻し結果を確認
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # 緑の点と読み戻しテキストがフェードイン
+        win.play(Wait(1.2))   # 1.2秒停止して読み戻し結果を確認
 
         q = ax @ (1, -2)   # "@" 形式: ax.c2p(1, -2) と等価
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # 往復自己チェック: p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # @ の結果位置に黄色の点
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # 黄色の点とラベルがフェードイン
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # 黄色の点とラベルがフェードイン
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # バッチ変換: 同じ長さの2つの配列を渡して一度に3点を計算
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # 対角線上に配置された3つの青い点
-        win.play(FadeIn(dots3), run_time=0.4)   # 3つの青い点がフェードイン
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(FadeIn(dots3), run_time=0.9)   # 3つの青い点がフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 

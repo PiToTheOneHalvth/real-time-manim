@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # die vier Formen, die nacheinander enthüllt werden
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # Label blendet von unten ein
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # Label blendet von unten ein
         self.add(g1)   # die Submobjects werden bei der Konstruktion auf set_opacity(0) gesetzt, daher zuerst zur Szene hinzufügen
         win.play(
             ShowIncreasingSubsets(                  # Parameter "group"
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # Parameter "suspend_mobject_updating"
                 int_func=np.floor,                  # Parameter "int_func": die Anzahl enthüllter runden
                 reverse_rate_function=False,        # Parameter "reverse_rate_function"
-                run_time=2.0,                       # Parameter "run_time"
+                run_time=3.2,                       # Parameter "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # Signatur-Label
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # die vier Formen, die abwechselnd aufblinken
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # Label blendet von unten ein
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # Label blendet von unten ein
         self.add(g2)   # bei der Konstruktion auf 0 gesetzt, daher zuerst zur Szene hinzufügen
         win.play(
             ShowSubmobjectsOneByOne(                # Parameter "group"
                 g2,
                 int_func=np.ceil,                   # Parameter "int_func": die Rundungsfunktion
-                run_time=2.0,                       # Parameter "run_time"
+                run_time=3.2,                       # Parameter "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # zweizeiliges Signatur-Label
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # die vier Formen, die entlang einer Spirale einfliegen
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # Label blendet von unten ein
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # Label blendet von unten ein
         # nicht vorab hinzufügen: SpiralIn verschiebt die Submobjects bei der Konstruktion an den Start der Spirale und tritt als Introducer in die Szene ein
         win.play(
             SpiralIn(g3,                            # Parameter "shapes"
                      scale_factor=6,                # Parameter "scale_factor": nicht der Standardwert 8
                      fade_in_fraction=0.3,          # Parameter "fade_in_fraction"
-                     run_time=1.8),                 # Parameter "run_time"
-            run_time=1.8,
+                     run_time=2.9),                 # Parameter "run_time"
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

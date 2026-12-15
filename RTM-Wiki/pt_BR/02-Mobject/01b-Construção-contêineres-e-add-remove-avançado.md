@@ -44,9 +44,10 @@ class FamilyDemo(Scene):
         print("get_family =", len(outer.get_family()), [type(m).__name__ for m in outer.get_family()])   # self + all descendants
         print("family_members_with_points =", [type(m).__name__ for m in outer.family_members_with_points()])   # only those owning vertices
         print("split =", [type(m).__name__ for m in outer.split()])   # self (if it has points) + direct children
+        win.play(FadeIn(outer), run_time=1.0)   #fade the whole tree in, so something moves
         for i, m in enumerate(outer.family_members_with_points()):   # the objects shift/scale actually act on
-            m.set_color([ORANGE, YELLOW, PURPLE][i])   # color them one by one: only the three squares get colored
-        win.play(Wait(0.6))   # pause 0.6s
+            win.play(m.animate.set_color([ORANGE, YELLOW, PURPLE][i]), run_time=0.9)   # color them one by one: only the three squares get colored
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
@@ -98,8 +99,8 @@ class PointsDemo(Scene):
         print("empty Group: has_points =", g.has_points(), "has_no_points =", g.has_no_points(), "get_num_points =", g.get_num_points())   # all "empty"
         print("Square: has_points =", sq.has_points(), "get_num_points =", sq.get_num_points())   # the square owns vertices
         print("Text itself get_num_points =", txt.get_num_points(), "| glyphs =", [m.get_num_points() for m in txt.submobjects])   # the points are in the glyphs
-        win.play(FadeIn(sq), FadeIn(txt), run_time=0.5)   # fade in both objects
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(FadeIn(sq), FadeIn(txt), run_time=1.0)   # fade in both objects
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
@@ -138,14 +139,14 @@ class SetDemo(Scene):
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   # a rectangle
         self.add(rect)   # add it to the scene
-        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=0.7)   # "set" with animate: change several attributes at once
+        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=1.3)   # "set" with animate: change several attributes at once
         rect.set(fill_opacity=1.0)   # without "animate" the change is instant
         print("rect.width =", rect.width, "| rect.color =", rect.color)   # verify by reading the attributes back
         with warnings.catch_warnings(record=True) as w:   # the legacy get_foo / set_foo emits a warning
             warnings.simplefilter("always")
             rect.set_width(4.0)   # legacy style: works but emits a DeprecationWarning
             print("legacy warning =", [str(x.message)[:24] for x in w])   # peek at the warning text
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
@@ -189,8 +190,8 @@ class SetDefaultDemo(Scene):
         trio.arrange(RIGHT, buff=0.8)   # line them up so the size difference is plain
         self.add(trio)   # add them to the scene
         print("side length:", before.width, after.width, back.width)   # 2.0 1.0 2.0
-        win.play(FadeIn(trio), run_time=0.6)   # fade in the whole group
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(FadeIn(trio), run_time=1.2)   # fade in the whole group
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
@@ -233,22 +234,6 @@ class WideCircle(Circle):   # custom subclass: change the shape in a constructio
         self.stretch(1.6, 0)   # then stretch it horizontally into a "wide ellipse"
 
 
-class HooksDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # create an RTM window
-        win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
-        wc = WideCircle(radius=0.9, color=GREEN)   # custom subclass: stretched after generation
-        c = Circle(radius=0.9, color=BLUE)   # a plain circle for comparison
-        duo = VGroup(wc, c)   # the two circles as one group
-        duo.arrange(DOWN, buff=0.6)   # stack them vertically
-        self.add(duo)   # add them to the scene
-        win.play(FadeIn(duo), run_time=0.5)   # fade in: the wide ellipse is on top
-        c.reset_points()   # clear all vertices: the circle disappears
-        win.play(Wait(0.5))   # pause 0.5s to see it disappear
-        c.generate_points()   # regenerate the shape: the default circle reappears at the origin
-        c.init_colors()   # re-initialize the style from "color"
-        win.play(Wait(0.5))   # pause 0.5s to see the result
-        win.close()   # close the RTM window
 ```
 
 O que este código faz: o `WideCircle` customizado sobrescreve `generate_points`, gerando o círculo padrão primeiro e depois esticando-o 1,6× na horizontal, então o de cima na tela é uma elipse larga e o círculo comum de baixo é a comparação. Os três hooks são então chamados no círculo comum em ordem:

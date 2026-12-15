@@ -33,7 +33,7 @@ class ColorInterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         title = Text("01b-interpolate", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #schreibt den Titel
+        win.play(Write(title), run_time=1.0)   #schreibt den Titel
 
         cols = [RED.interpolate(BLUE, i / 8) for i in range(9)]   #alpha gleichmäßig in 9 Schritte von 0 bis 1 aufgeteilt
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 Farbblöcke
@@ -47,9 +47,9 @@ class ColorInterpolateDemo(Scene):
         lm.next_to(sq[4], DOWN, buff=0.55)   #der mittlere Block = dasselbe Ergebnis wie die Funktionsform
         self.add(lab, l0, l1, lm)   #fügt die Beschriftungen zuerst zur Szene hinzu (die Blöcke werden später einzeln eingeblendet)
         for m in sq:   #Block für Block mit steigendem alpha einblenden, damit die Farbänderung sichtbar ist
-            win.play(FadeIn(m), run_time=0.12)
-        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=0.5)   #die drei Beschriftungen werden eingeblendet
-        win.play(Wait(0.6))   #0,6 s warten
+            win.play(FadeIn(m), run_time=0.4)
+        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=1.0)   #die drei Beschriftungen werden eingeblendet
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #schließt das RTM-Fenster
 ```
 
@@ -126,7 +126,7 @@ class ColorHelpersDemo(Scene):
         win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster namens "self" an das RTM-Fenster namens "win"
         title = Text("01b-ColorHelpers", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #schreibt den Titel
+        win.play(Write(title), run_time=1.0)   #schreibt den Titel
 
         random.seed(7)   #fixiert den Zufalls-Seed, damit jeder Lauf (auf beiden Engines) dieselben Farben zeichnet
         # —— Zeile 1: drei Farbauswahlfunktionen ——
@@ -156,10 +156,10 @@ class ColorHelpersDemo(Scene):
         ltx = Text("light bg -> black text", font_size=20,
                    color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #wählt schwarzen Text auf dem hellen Panel
         self.add(gt, gh, mt)   #Beschriftungen kommen zuerst hinein
-        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=0.6)   #Blöcke und Beschriftungen von Zeile 1
-        win.play(FadeIn(msw), FadeIn(mt), run_time=0.6)   #Blöcke und Beschriftungen von Zeile 2
-        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=0.6)   #Kontrastpanels von Zeile 3
-        win.play(Wait(0.6))   #0,6 s warten
+        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #Blöcke und Beschriftungen von Zeile 1
+        win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #Blöcke und Beschriftungen von Zeile 2
+        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=1.2)   #Kontrastpanels von Zeile 3
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #schließt das RTM-Fenster
 ```
 

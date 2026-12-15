@@ -43,7 +43,7 @@ class AxesCtorDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02-Axes", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribe el título
+        win.play(Write(title), run_time=1.0)   # escribe el título
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],   # parámetros "x_range"/"y_range": rango de datos y paso de las marcas
                   x_length=8, y_length=5,                   # parámetros "x_length"/"y_length": longitud física en pantalla
@@ -53,10 +53,10 @@ class AxesCtorDemo(Scene):
         curve = ax.plot(lambda x: 0.5 * x**2, color=BLUE)   # dibuja una parábola de paso (véase la página 05 para los parámetros)
         lab = Text("x_range=[-4,4,1]  y_range=[-3,3,1]  tips=False",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # etiqueta descriptiva de los parámetros
-        win.play(Create(ax), run_time=1.0)   # dibuja el sistema de coordenadas (incluidos los números de marca)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # aparecen con fundido los nombres de los ejes y la etiqueta descriptiva
-        win.play(Create(curve), run_time=1.0)   # dibuja la parábola
-        win.play(Wait(0.6))   # espera 0.6 s
+        win.play(Create(ax), run_time=1.7)   # dibuja el sistema de coordenadas (incluidos los números de marca)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # aparecen con fundido los nombres de los ejes y la etiqueta descriptiva
+        win.play(Create(curve), run_time=1.7)   # dibuja la parábola
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # cierra la ventana RTM
 ```
 
@@ -107,16 +107,16 @@ class AxesAddCoordDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02-add_coordinates", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribe el título
+        win.play(Write(title), run_time=1.0)   # escribe el título
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1], x_length=9, y_length=5)   # tips=True por defecto (flechas en los extremos de los ejes)
         ax.add_coordinates({1: "Mon", 2: "Tue"}, [-2, 0, 2])   # "add_coordinates": eje x dict valor->etiqueta, eje y lista muestra solo los valores dados
         labels = ax.get_axis_labels("x", "y")   # nombres de los ejes
         lab = Text("add_coordinates({1:Mon,2:Tue}, [-2,0,2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # etiqueta descriptiva de los parámetros
-        win.play(Create(ax), run_time=0.9)   # dibuja el sistema de coordenadas (incluidas las flechas y las etiquetas personalizadas)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # aparecen con fundido los nombres de los ejes y la etiqueta descriptiva
-        win.play(Wait(0.6))   # espera 0.6 s
+        win.play(Create(ax), run_time=1.6)   # dibuja el sistema de coordenadas (incluidas las flechas y las etiquetas personalizadas)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # aparecen con fundido los nombres de los ejes y la etiqueta descriptiva
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # cierra la ventana RTM
 ```
 

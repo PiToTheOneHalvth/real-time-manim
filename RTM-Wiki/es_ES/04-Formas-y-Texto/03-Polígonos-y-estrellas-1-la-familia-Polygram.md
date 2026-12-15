@@ -48,34 +48,34 @@ class PolygonsDemo(Scene):
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— Polygram: un grupo de vértices = un argumento posicional, un orden desordenado puede autointersectarse ——
         pb = Polygram([[-5.6, 2.0, 0], [-2.6, 0.8, 0], [-3.6, 2.0, 0], [-4.6, 0.8, 0]],
                       color=TEAL, stroke_width=5)   # vértices intercalados "arriba-izquierda → abajo-derecha → arriba-derecha → abajo-izquierda"
         cap1 = Text("Polygram (crossed order)", font_size=20, color=GREY_B).move_to([-4.6, 0.4, 0])
-        win.play(Create(pb), FadeIn(cap1), run_time=0.7)   # dibujar el lazo + leyenda
+        win.play(Create(pb), FadeIn(cap1), run_time=1.3)   # dibujar el lazo + leyenda
 
         # —— Polygon: une en el orden de los vértices, cierra y puede rellenarse ——
         pg = Polygon([-1.6, 2.0, 0], [1.6, 2.0, 0], [0.9, 0.7, 0], [-0.7, 0.7, 0],
                      color=GREEN, fill_opacity=0.55, stroke_width=5)   # un cuadrilátero irregular con cuatro vértices
         cap2 = Text("Polygon(*vertices)", font_size=20, color=GREY_B).move_to([0, 0.4, 0])
-        win.play(Create(pg), FadeIn(cap2), run_time=0.7)   # dibujar el cuadrilátero + leyenda
+        win.play(Create(pg), FadeIn(cap2), run_time=1.3)   # dibujar el cuadrilátero + leyenda
 
         # —— Triangle: un triángulo equilátero (la especialización n=3) ——
         tri = Triangle(radius=1.2, color=BLUE, fill_opacity=0.55).shift([4.6, 1.5, 0])   # triángulo equilátero
         cap3 = Text("Triangle()", font_size=20, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(tri), FadeIn(cap3), run_time=0.6)   # dibujar el triángulo + leyenda
+        win.play(Create(tri), FadeIn(cap3), run_time=1.2)   # dibujar el triángulo + leyenda
 
         # —— RegularPolygon: la forma cambia en cuanto cambia n ——
         r4 = RegularPolygon(n=4, radius=1.1, color=PURPLE, fill_opacity=0.55).shift([-4.6, -1.5, 0])   # n=4
         r6 = RegularPolygon(n=6, radius=1.1, color=ORANGE, fill_opacity=0.55).shift([0, -1.5, 0])   # n=6
         r8 = RegularPolygon(n=8, radius=1.1, color=BLUE, fill_opacity=0.55).shift([4.6, -1.5, 0])   # n=8
         cap4 = Text("RegularPolygon(n=4 / 6 / 8)", font_size=22, color=GREY_B).move_to([0, -2.8, 0])
-        win.play(Create(r4), run_time=0.45)   # dibujar n=4
-        win.play(Create(r6), run_time=0.45)   # dibujar n=6
-        win.play(Create(r8), FadeIn(cap4), run_time=0.45)   # dibujar n=8 + leyenda
-        win.play(Wait(0.6))   # pausa de 0.6 s
+        win.play(Create(r4), run_time=1.0)   # dibujar n=4
+        win.play(Create(r6), run_time=1.0)   # dibujar n=6
+        win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # dibujar n=8 + leyenda
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -139,43 +139,43 @@ class StarsRoundDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
-                     font_size=24, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+                     font_size=22, color=YELLOW).to_edge(UP, buff=0.2)   # page title
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— Primera fila: tres estrellas ——
-        s5 = Star(n=5, outer_radius=1.5, inner_radius=0.6, color=GOLD, fill_opacity=0.9)
-        s5.shift([-4.7, 1.5, 0])   # un pentagrama con radio interior dado manualmente
-        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, 0.4, 0])
-        win.play(Create(s5), FadeIn(cap1), run_time=0.6)   # dibujar el pentagrama dorado + leyenda
+        s5 = Star(n=5, outer_radius=1.1, inner_radius=0.45, color=GOLD, fill_opacity=0.9)
+        s5.shift([-4.7, 1.3, 0])   # un pentagrama con radio interior dado manualmente
+        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, -0.05, 0])
+        win.play(Create(s5), FadeIn(cap1), run_time=1.2)   # dibujar el pentagrama dorado + leyenda
 
-        rp = RegularPolygram(5, density=2, radius=1.4, color=TEAL, stroke_width=5)
-        rp.shift([-0.6, 1.5, 0])   # la clase base del pentagrama: unir cada dos puntos (líneas cruzadas incorporadas)
-        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, 0.4, 0])
-        win.play(Create(rp), FadeIn(cap2), run_time=0.6)   # dibujar la estructura de líneas del pentagrama + leyenda
+        rp = RegularPolygram(5, density=2, radius=1.1, color=TEAL, stroke_width=5)
+        rp.shift([-0.6, 1.3, 0])   # la clase base del pentagrama: unir cada dos puntos (líneas cruzadas incorporadas)
+        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, -0.05, 0])
+        win.play(Create(rp), FadeIn(cap2), run_time=1.2)   # dibujar la estructura de líneas del pentagrama + leyenda
 
-        s7 = Star(n=7, outer_radius=1.4, density=3, color=BLUE, fill_opacity=0.6)
-        s7.shift([4.6, 1.5, 0])   # estrella de siete puntas: inner_radius dejado a density para derivarlo
-        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(s7), FadeIn(cap3), run_time=0.6)   # dibujar la estrella de siete puntas + leyenda
+        s7 = Star(n=7, outer_radius=1.1, density=3, color=BLUE, fill_opacity=0.6)
+        s7.shift([4.6, 1.3, 0])   # estrella de siete puntas: inner_radius dejado a density para derivarlo
+        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, -0.05, 0])
+        win.play(Create(s7), FadeIn(cap3), run_time=1.2)   # dibujar la estrella de siete puntas + leyenda
 
         # —— Segunda fila: trapecios idénticos, que difieren solo en el radio de las esquinas ——
         t1 = Polygon([-5.9, -0.7, 0], [-3.3, -0.7, 0], [-3.7, -2.5, 0], [-5.5, -2.5, 0],
                      color=ORANGE, fill_opacity=0.55).round_corners(0.15)   # redondeo ligero
         cap4 = Text("round_corners(0.15)", font_size=19, color=GREY_B).move_to([-4.6, -2.85, 0])
-        win.play(Create(t1), FadeIn(cap4), run_time=0.6)   # dibujar el trapecio ligeramente redondeado + leyenda
+        win.play(Create(t1), FadeIn(cap4), run_time=1.2)   # dibujar el trapecio ligeramente redondeado + leyenda
 
         t2 = Polygon([-2.7, -0.7, 0], [-0.1, -0.7, 0], [-0.5, -2.5, 0], [-2.3, -2.5, 0],
                      color=PURPLE, fill_opacity=0.55).round_corners(0.55)   # redondeo fuerte
         cap5 = Text("round_corners(0.55)", font_size=19, color=GREY_B).move_to([-1.4, -2.85, 0])
-        win.play(Create(t2), FadeIn(cap5), run_time=0.6)   # dibujar el trapecio fuertemente redondeado + leyenda
+        win.play(Create(t2), FadeIn(cap5), run_time=1.2)   # dibujar el trapecio fuertemente redondeado + leyenda
 
         # —— get_vertices(): marcar cada vértice ——
         hexa = RegularPolygon(n=6, radius=1.1, color=BLUE, fill_opacity=0.3).shift([4.6, -1.6, 0])   # un hexágono vacío
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in hexa.get_vertices()])   # colocar puntos amarillos en los vértices
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
-        win.play(Create(hexa), run_time=0.5)   # dibujar primero el hexágono
-        win.play(FadeIn(dots), FadeIn(cap6), run_time=0.5)   # los puntos amarillos de los vértices + leyenda
-        win.play(Wait(0.6))   # pausa de 0.6 s
+        win.play(Create(hexa), run_time=1.0)   # dibujar primero el hexágono
+        win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # los puntos amarillos de los vértices + leyenda
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

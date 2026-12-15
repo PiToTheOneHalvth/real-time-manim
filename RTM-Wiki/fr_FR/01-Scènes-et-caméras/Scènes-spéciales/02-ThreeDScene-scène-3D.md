@@ -53,65 +53,20 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   # déplace le titre en haut de l'image
         self.add(axes, cube, cap)   # ajoute les axes, le cube et le titre à la scène
         say(cap, "default phi=0° theta=0°")   # rien de passé : le départ est la vue de face
-        win.play(FadeIn(cube), run_time=0.5)   # fait apparaître le cube en fondu
-        win.play(Wait(1.4))   # pause de 1,4 s pour voir la vue par défaut
+        win.play(FadeIn(cube), run_time=1.0)   # fait apparaître le cube en fondu
+        win.play(Wait(2.3))   # pause de 1,5.5 s pour voir la vue par défaut
         self.set_to_default_angled_camera_orientation()   # applique la vue inclinée par défaut stockée {phi:70°, theta:-135°}
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # saute à la vue oblique classique de manim
+        win.play(Wait(2.5))   # saute à la vue oblique classique de manim
         win.close()   # ferme la fenêtre RTM
 
 
-class CtorAngled(ThreeDScene):
-    def __init__(self, **kwargs):
         # le paramètre de constructeur est seulement stocké dans self.default_angled_camera_orientation_kwargs ; personne ne l'utilise de lui-même
-        super().__init__(
-            default_angled_camera_orientation_kwargs=
-            {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
-        win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
-        self.play = win.play   # les méthodes de la scène appellent self.play en interne, donc reliez-le d'abord à la fenêtre
-        axes = ThreeDAxes()   # axes 3D par défaut
-        cube = Cube(side_length=1.5).set_color(BLUE)   # un cube bleu comme référence
-        cap = Text("", font_size=30, color=YELLOW)   # texte de légende du haut (contenu échangé plus tard)
-        self.add_fixed_in_frame_mobjects(cap)   # épingle le titre à l'écran
-        cap.to_edge(UP)   # déplace le titre en haut de l'image
-        self.add(axes, cube, cap)   # ajoute les axes, le cube et le titre à la scène
-        say(cap, "ctor kwarg stored ... view unchanged")   # un paramètre de constructeur a été passé, mais personne ne le lit
-        win.play(FadeIn(cube), run_time=0.5)   # fait apparaître le cube en fondu
-        win.play(Wait(1.4))   # toujours la vue de face : passer le paramètre seul n'a aucun effet
-        self.set_to_default_angled_camera_orientation()   # seule l'appel de cette méthode le lit et l'applique
-        say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # cette fois il saute au phi=60° theta=-45° personnalisé
-        win.close()   # ferme la fenêtre RTM
 
 
-class CtorAmbient(ThreeDScene):
-    def __init__(self, **kwargs):
+
         # ce paramètre de constructeur est de même seulement stocké dans self.ambient_camera_rotation ; personne dans la bibliothèque ne le lit (en amont c'est ainsi)
-        super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
-    def construct(self):
-        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
-        win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
-        self.play = win.play   # les méthodes de la scène appellent self.play en interne, donc reliez-le d'abord à la fenêtre
-        axes = ThreeDAxes()   # axes 3D par défaut
-        cube = Cube(side_length=1.5).set_color(BLUE)   # un cube bleu comme référence
-        cap = Text("", font_size=30, color=YELLOW)   # texte de légende du haut (contenu échangé plus tard)
-        self.add_fixed_in_frame_mobjects(cap)   # épingle le titre à l'écran
-        cap.to_edge(UP)   # déplace le titre en haut de l'image
-        self.add(axes, cube, cap)   # ajoute les axes, le cube et le titre à la scène
-        self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   # fixe d'abord une vue oblique pour pouvoir distinguer si elle tourne
-        say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   # fait apparaître le cube en fondu
-        win.play(Wait(1.5))   # l'image ne bouge pas : personne ne lit ce paramètre
-        self.begin_ambient_camera_rotation(rate=0.15)   # la rotation ambiante ne fonctionne que par la méthode
-        say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   # maintenant elle commence à tourner
-        self.stop_ambient_camera_rotation()   # arrête
-        win.play(Wait(0.3))   # pause de 0,3 s et termine
-        win.close()   # ferme la fenêtre RTM
 ```
 
 Ce que fait ce code : trois clips à la suite, tous consacrés aux paramètres du constructeur.
@@ -176,28 +131,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # saute instantanément à une nouvelle vue, sans animation
+        win.play(Wait(1.5))   #hold 2.4s to see the result
+        say(cap, "move_camera phi=70° theta=-45°")
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
         win.play(Wait(0.8))   # pause de 0,8 s pour voir le résultat
 
-        say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   # anime l'orbite vers le nouveau phi/theta
-        win.play(Wait(0.3))   # pause de 0,3 s
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   # fait rouler l'image de 25° autour de l'axe de vue
-        win.play(Wait(0.3))   # pause de 0,3 s
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # fait rouler l'image de 25° autour de l'axe de vue
+        win.play(Wait(0.8))   # pause de 0,4.6 s
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   # zoome avant à 1,8x
-        win.play(Wait(0.3))   # pause de 0,3 s
+        self.move_camera(zoom=1.8, run_time=1.5)   # zoome avant à 1,8x
+        win.play(Wait(0.8))   # pause de 0,4.6 s
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   # déplace le centre de l'image sur le cube
-        win.play(Wait(0.6))   # pause de 0,6 s
+        self.move_camera(frame_center=cube, run_time=1.5)   # déplace le centre de l'image sur le cube
+        win.play(Wait(1.2))   # pause de 0,6 s
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # réinitialise phi/theta/gamma/zoom en une étape
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   # pause de 0,5 s et termine
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -260,19 +215,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   # orbite régulièrement autour de l'axe vertical, 0,15 radian par seconde
-        win.play(Wait(1.6))   # continue d'attendre pendant qu'elle tourne, pour que l'image continue de tourner
+        win.play(Wait(2.5))   # continue d'attendre pendant qu'elle tourne, pour que l'image continue de tourner
         self.stop_ambient_camera_rotation()   # arrête (about doit correspondre à celui passé à begin)
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   # bascule sur une rotation autour de la direction de l'angle polaire
-        win.play(Wait(1.6))   # continue d'attendre pendant qu'elle tourne
+        win.play(Wait(2.5))   # continue d'attendre pendant qu'elle tourne
         self.stop_ambient_camera_rotation(about="phi")   # arrête
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   # oscille légèrement autour de la vue courante pour une sensation de profondeur
+        win.play(Wait(2.5))   #keep waiting while it wobbles
+        self.stop_3dillusion_camera_rotation()   #stop
         win.play(Wait(1.6))   # continue d'attendre pendant qu'elle oscille
-        self.stop_3dillusion_camera_rotation()   # arrête
-        win.play(Wait(0.3))   # pause de 0,3 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -328,16 +283,24 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # étiquette : orientation seule verrouillée, position toujours dans l'espace 3D
         self.add(axes, cube, tag)   # ajoute les axes, le cube et l'étiquette à la scène (le titre est déjà épinglé)
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # fixe une vue oblique
-        win.play(Wait(0.8))   # pause de 0,8 s pour voir la position des deux objets
+        win.play(Wait(1.5))   # pause de 0,8 s pour voir la position des deux objets
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # orbite de 90° : le titre ne bouge pas, l'étiquette se déplace avec le cube dans l'image
-        win.play(Wait(0.4))   # pause de 0,4 s
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # orbite de 90° : le titre ne bouge pas, l'étiquette se déplace avec le cube dans l'image
+        win.play(Wait(0.9))   # pause de 0,5.5 s
 
         self.remove_fixed_in_frame_mobjects(title)   # libère l'épinglage à l'écran
         self.remove_fixed_orientation_mobjects(tag)   # libère le verrou d'orientation
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # orbite encore : les deux objets redeviennent des objets 3D ordinaires et s'inclinent avec la vue
-        win.play(Wait(0.4))   # pause de 0,4 s et termine
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # orbite encore : les deux objets redeviennent des objets 3D ordinaires et s'inclinent avec la vue
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
+AXIS_CFG = {
+    "num_axis_pieces": 1,
+    "axis_config": {
+        "unit_size": 2,
+        "numbers_with_elongated_ticks": [0, 1, 2],
+        "stroke_width": 2,
+    },
+}
 ```
 
 Ce que fait ce code : il fixe d'abord une vue oblique pour voir l'état initial des deux objets — le titre jaune collé en haut de l'écran, l'étiquette verte suspendue au-dessus du cube dans l'espace 3D.
@@ -442,9 +405,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # ajoute les axes, la sphère et le titre à la scène
         self.set_camera_to_default_position()   # revient à default_angled_camera_position (phi=70° theta=-110°)
         print("default view:", self.get_default_camera_position())   # affiche la vue par défaut dans la console
-        win.play(Wait(0.8))   # pause de 0,8 s pour voir la vue oblique par défaut
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   # orbite pour montrer la sensation de profondeur
-        win.play(Wait(0.4))   # pause de 0,4 s et termine
+        win.play(Wait(1.5))   # pause de 0,8 s pour voir la vue oblique par défaut
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # orbite pour montrer la sensation de profondeur
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 

@@ -52,10 +52,10 @@ class StreamLinesCreateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("02b-StreamLines-create", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 써서 표시
+        win.play(Write(title), run_time=1.0)   # 제목을 써서 표시
         lab = Text("sl.create(run_time=..., lag_ratio=...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # 시그니처 레이블
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # 레이블이 아래에서 페이드인
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # 레이블이 아래에서 페이드인
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 장 함수
         sl = StreamLines(
             func,                                   # 매개변수 "func"
@@ -65,8 +65,8 @@ class StreamLinesCreateDemo(Scene):
             max_anchors_per_line=15,                # 앵커 데시메이션: 생성이 빨라지고 선이 매끄러워짐
             virtual_time=1,                         # 매개변수 "virtual_time": 시뮬레이션 궤적 지속 시간
         )
-        win.play(sl.create(run_time=1.4), run_time=1.4)   # 선을 무작위 순서로 하나씩 그리기
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(sl.create(run_time=2.3), run_time=2.3)   # 선을 무작위 순서로 하나씩 그리기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -97,10 +97,10 @@ class StreamLinesFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("02b-StreamLines-flow", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 써서 표시
+        win.play(Write(title), run_time=1.0)   # 제목을 써서 표시
         lab = Text("start_animation(flow_speed=1.5, time_width=0.5) ... end_animation()",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # 시그니처 레이블
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # 레이블이 아래에서 페이드인
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # 레이블이 아래에서 페이드인
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 장 함수
         sl = StreamLines(
             func,                                   # 매개변수 "func"
@@ -110,11 +110,11 @@ class StreamLinesFlowDemo(Scene):
             max_anchors_per_line=15,                # 앵커 데시메이션
             virtual_time=1,                         # 매개변수 "virtual_time"
         )
-        win.play(sl.create(run_time=0.8), run_time=0.8)   # 유선을 먼저 그리기
+        win.play(sl.create(run_time=1.5), run_time=1.5)   # 유선을 먼저 그리기
         self.add(sl)   # "sl" 자체를 씬에 추가: updater가 sl에 있으므로 add 없이는 장 전체가 검게 됨
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   # 매개변수 "flow_speed" / "time_width"
-        win.play(Wait(2.0))   # 빛점이 2초 동안 선을 따라 계속 흐름
-        win.play(sl.end_animation(), run_time=0.6)   # 연속 애니메이션을 부드럽게 종료
+        win.play(Wait(3.2))   # 빛점이 3.2초 동안 선을 따라 계속 흐름
+        win.play(sl.end_animation(), run_time=1.2)   # 연속 애니메이션을 부드럽게 종료
         win.close()   # RTM 창 닫기
 ```
 

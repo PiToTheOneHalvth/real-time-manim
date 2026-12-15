@@ -53,65 +53,20 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   # タイトルをフレーム上部に移動
         self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
         say(cap, "default phi=0° theta=0°")   # 何も渡さない: 開始は正面ビュー
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体をフェードイン
-        win.play(Wait(1.4))   # 1.4秒待機してデフォルトビューを確認
+        win.play(FadeIn(cube), run_time=1.0)   # 立方体をフェードイン
+        win.play(Wait(2.3))   # 2.3秒待機してデフォルトビューを確認
         self.set_to_default_angled_camera_orientation()   # 保存されたデフォルト斜めビュー {phi:70°, theta:-135°} を適用
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # manimの古典的な斜めビューにジャンプ
+        win.play(Wait(2.5))   # manimの古典的な斜めビューにジャンプ
         win.close()   # RTMウィンドウを閉じる
 
 
-class CtorAngled(ThreeDScene):
-    def __init__(self, **kwargs):
         # コンストラクタ引数は self.default_angled_camera_orientation_kwargs に保存されるだけで、それ自体では誰も使用しない
-        super().__init__(
-            default_angled_camera_orientation_kwargs=
-            {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
-        win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
-        self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
-        axes = ThreeDAxes()   # デフォルトの3D軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 参照用の青い立方体
-        cap = Text("", font_size=30, color=YELLOW)   # 上部キャプションテキスト（後で内容を切り替える）
-        self.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定
-        cap.to_edge(UP)   # タイトルをフレーム上部に移動
-        self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
-        say(cap, "ctor kwarg stored ... view unchanged")   # コンストラクタ引数を渡したが、誰も読み出さない
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体をフェードイン
-        win.play(Wait(1.4))   # まだ正面ビュー: 引数を渡すだけでは効果がない
-        self.set_to_default_angled_camera_orientation()   # このメソッドを呼んで初めて読み出されて適用される
-        say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # 今回はカスタムの phi=60° theta=-45° にジャンプ
-        win.close()   # RTMウィンドウを閉じる
 
 
-class CtorAmbient(ThreeDScene):
-    def __init__(self, **kwargs):
+
         # このコンストラクタ引数も同様に self.ambient_camera_rotation に保存されるだけで、ライブラリの誰も読み出さない（アップストリームがそうなっている）
-        super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTMウィンドウを作成
-        win.scene = self   # このmanimシーン "self" をRTMウィンドウ "win" にバインド
-        self.play = win.play   # シーンメソッドは内部で self.play を呼ぶため、先にウィンドウに接続する
-        axes = ThreeDAxes()   # デフォルトの3D軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 参照用の青い立方体
-        cap = Text("", font_size=30, color=YELLOW)   # 上部キャプションテキスト（後で内容を切り替える）
-        self.add_fixed_in_frame_mobjects(cap)   # タイトルを画面に固定
-        cap.to_edge(UP)   # タイトルをフレーム上部に移動
-        self.add(axes, cube, cap)   # 軸、立方体、タイトルをシーンに追加
-        self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   # 回転するか分かるように、まず斜めビューを設定
-        say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   # 立方体をフェードイン
-        win.play(Wait(1.5))   # フレームは動かない: 誰もこの引数を読まない
-        self.begin_ambient_camera_rotation(rate=0.15)   # アンビエント回転はメソッド経由でのみ機能する
-        say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   # これで回転し始める
-        self.stop_ambient_camera_rotation()   # 停止
-        win.play(Wait(0.3))   # 0.3秒待機して終了
-        win.close()   # RTMウィンドウを閉じる
 ```
 
 このコードの動作: 3つのクリップが連続し、すべてコンストラクタ引数に関するものです。
@@ -176,28 +131,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # 新しいビューに即座にジャンプ、アニメーションなし
-        win.play(Wait(0.8))   # 0.8秒待機して結果を確認
-
+        win.play(Wait(1.5))   #hold 2.4s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   # 新しい phi/theta への軌道移動をアニメーション化
-        win.play(Wait(0.3))   # 0.3秒待機
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
+        win.play(Wait(0.8))   # 1.5秒待機して結果を確認
+
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   # ビュー軸周りにフレームを25°ロール
-        win.play(Wait(0.3))   # 0.3秒待機
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # ビュー軸周りにフレームを25°ロール
+        win.play(Wait(0.8))   # 0.8秒待機
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   # 1.8倍にズームイン
-        win.play(Wait(0.3))   # 0.3秒待機
+        self.move_camera(zoom=1.8, run_time=1.5)   # 1.8倍にズームイン
+        win.play(Wait(0.8))   # 0.8秒待機
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   # フレーム中心を立方体に移動
-        win.play(Wait(0.6))   # 0.6秒待機
+        self.move_camera(frame_center=cube, run_time=1.5)   # フレーム中心を立方体に移動
+        win.play(Wait(1.2))   # 1.2秒待機
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # phi/theta/gamma/zoom を1ステップでリセット
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   # 0.5秒待機して終了
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -260,19 +215,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   # 垂直軸周りに毎秒0.15ラジアンで一定回転
-        win.play(Wait(1.6))   # 回転中も待機し続けることで、フレームが回転し続ける
+        win.play(Wait(2.5))   # 回転中も待機し続けることで、フレームが回転し続ける
         self.stop_ambient_camera_rotation()   # 停止（about は begin に渡したものと一致させる）
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   # 極角方向の回転に切り替え
-        win.play(Wait(1.6))   # 回転中も待機し続ける
+        win.play(Wait(2.5))   # 回転中も待機し続ける
         self.stop_ambient_camera_rotation(about="phi")   # 停止
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   # 現在のビュー周りにわずかに揺らして奥行き感を出す
+        win.play(Wait(2.5))   #keep waiting while it wobbles
+        self.stop_3dillusion_camera_rotation()   #stop
         win.play(Wait(1.6))   # 揺れている間も待機し続ける
-        self.stop_3dillusion_camera_rotation()   # 停止
-        win.play(Wait(0.3))   # 0.3秒待機して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -328,16 +283,24 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # ラベル: 向きのみロック、位置は3D空間のまま
         self.add(axes, cube, tag)   # 軸、立方体、ラベルをシーンに追加（タイトルは既に固定済み）
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # 斜めビューを設定
-        win.play(Wait(0.8))   # 0.8秒待機して2つのオブジェクトの位置を確認
+        win.play(Wait(1.5))   # 1.5秒待機して2つのオブジェクトの位置を確認
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # 90°周回: タイトルは動かず、ラベルは立方体とともにフレーム内で移動
-        win.play(Wait(0.4))   # 0.4秒待機
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # 90°周回: タイトルは動かず、ラベルは立方体とともにフレーム内で移動
+        win.play(Wait(0.9))   # 0.9秒待機
 
         self.remove_fixed_in_frame_mobjects(title)   # 画面固定を解除
         self.remove_fixed_orientation_mobjects(tag)   # 向きロックを解除
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # もう一度周回: 両方のオブジェクトが通常の3Dオブジェクトになり、ビューとともに傾く
-        win.play(Wait(0.4))   # 0.4秒待機して終了
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # もう一度周回: 両方のオブジェクトが通常の3Dオブジェクトになり、ビューとともに傾く
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
+AXIS_CFG = {
+    "num_axis_pieces": 1,
+    "axis_config": {
+        "unit_size": 2,
+        "numbers_with_elongated_ticks": [0, 1, 2],
+        "stroke_width": 2,
+    },
+}
 ```
 
 このコードの動作: まず斜めビューを設定して2つのオブジェクトの初期状態を確認します — 黄色いタイトルは画面上部に固定され、緑のラベルは3D空間で立方体の上にぶら下がっています。
@@ -442,9 +405,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # 軸、球、タイトルをシーンに追加
         self.set_camera_to_default_position()   # default_angled_camera_position (phi=70° theta=-110°) に戻す
         print("default view:", self.get_default_camera_position())   # デフォルトビューをコンソールに出力
-        win.play(Wait(0.8))   # 0.8秒待機してデフォルトの斜めビューを確認
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   # 周回して奥行き感を示す
-        win.play(Wait(0.4))   # 0.4秒待機して終了
+        win.play(Wait(1.5))   # 1.5秒待機してデフォルトの斜めビューを確認
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # 周回して奥行き感を示す
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 

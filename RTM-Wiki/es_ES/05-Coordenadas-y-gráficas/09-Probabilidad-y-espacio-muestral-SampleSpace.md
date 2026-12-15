@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   #crea una ventana RTM
         win.scene = self   #vincula la ventana de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribe el título
+        win.play(Write(title), run_time=1.0)   #escribe el título
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   #la caja de espacio muestral
         poly.divide_vertically(   #"divide_vertically": divide verticalmente mediante una lista de probabilidades
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   #parámetro "colors": esquema de colores (se aplica un degradado automáticamente)
             vect=RIGHT)   #parámetro "vect": dirección de la división
         poly.add_title("Sample space")   #"add_title": título encima de la caja
-        win.play(Create(poly), run_time=0.8)   #dibuja la caja y los bloques divididos
-        win.play(Wait(0.5))   #espera 0,5 s
+        win.play(Create(poly), run_time=1.5)   #dibuja la caja y los bloques divididos
+        win.play(Wait(1.0))   #espera 0,7.0 s
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #coloca una llave a la izquierda del bloque 0
         t0 = b0.get_text("0.37")   #"get_text": la etiqueta junto a la llave
         b2 = Brace(poly.vertical_parts[2], RIGHT)   #coloca una a la derecha del bloque más a la derecha
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   #las dos etiquetas aparecen una tras otra
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   #espera 0,6 s
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   #las dos etiquetas aparecen una tras otra
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   #espera 0,1.6 s
         win.close()   #cierra la ventana RTM
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   #crea una ventana RTM
         win.scene = self   #vincula la ventana de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribe el título
+        win.play(Write(title), run_time=1.0)   #escribe el título
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   #un espacio muestral más plano
         grid.divide_horizontally(   #"divide_horizontally": divide horizontalmente mediante una lista de probabilidades
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   #parámetro "vect": dirección de la división
         grid.add_title("horizontal division")   #el título indica el método de división (no ponga `_` en el Tex)
-        win.play(Create(grid), run_time=0.8)   #dibuja los tres bloques
-        win.play(Wait(0.5))   #espera 0,5 s
+        win.play(Create(grid), run_time=1.5)   #dibuja los tres bloques
+        win.play(Wait(1.0))   #espera 0,7.0 s
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #una llave a la izquierda de cada fila
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   #las tres llaves aparecen a la vez
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   #las tres etiquetas aparecen a la vez
-        win.play(Wait(0.6))   #espera 0,6 s
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   #las tres llaves aparecen a la vez
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   #las tres etiquetas aparecen a la vez
+        win.play(Wait(1.6))   #espera 0,1.6 s
         win.close()   #cierra la ventana RTM
 ```
 

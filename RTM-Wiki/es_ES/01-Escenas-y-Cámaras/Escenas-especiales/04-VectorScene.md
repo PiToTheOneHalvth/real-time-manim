@@ -66,27 +66,21 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # dibuja el plano de cuadrícula con Create
         self.plane = plane   # get_vector / add_vector leen self.plane, así que cuélguelo a mano
-        win.play(Wait(0.6))   # pausa de 0.6 s
+        win.play(Wait(1.2))   # pausa de 1.2 s
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # retira la cuadrícula
         self.add_axes(animate=True, color=WHITE)   # dibuja los ejes con Create
-        win.play(Wait(0.4))   # pausa de 0.4 s
+        win.play(Wait(0.9))   # pausa de 0.9 s
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # pone i_hat / j_hat en pantalla, con el grosor del constructor
-        win.play(Wait(0.8))   # pausa de 0.8 s y fin
+        win.play(Wait(1.6))   # pausa de 1.6 s y fin
         win.close()   # cierra la ventana RTM
 
 
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   # grosor de trazo por defecto
-    TAG = "6.0"
 
 
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   # un paso más fino
-    TAG = "2.0"
 ```
 
 Qué hace este código: el primer clip (grosor de trazo 6.0) usa `add_plane(animate=True)` para hacer `Create` de la cuadrícula y la cuelga en `self.plane` a mano; después, tras retirar la cuadrícula, dibuja los ejes con `add_axes(animate=True, color=WHITE)` y por último pone en pantalla los `i_hat`/`j_hat` por defecto — el grosor de los vectores base es el parámetro del constructor. El segundo clip es palabra por palabra igual salvo que el grosor de trazo es `2.0`, y ambos clips se unen en un solo vídeo para compararlos.
@@ -137,12 +131,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # construye el vector a partir de coordenadas y lo hace entrar con GrowArrow
-        win.play(Wait(0.8))   # pausa de 0.8 s
+        win.play(Wait(1.5))   # pausa de 1.5 s
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # solo construye el Arrow: no se añade a la escena ni se registra
         self.add(arrow)   # decida usted mismo cuándo añadirlo
-        win.play(Wait(0.8))   # pausa de 0.8 s y fin
+        win.play(Wait(1.6))   # pausa de 1.6 s y fin
         win.close()   # cierra la ventana RTM
 ```
 
@@ -200,18 +194,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # escribe la matriz columna [2, 1] y la registra en la capa de primer plano
-        win.play(Wait(0.8))   # pausa de 0.8 s
+        win.play(Wait(1.5))   # pausa de 1.5 s
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # escribe con Write una etiqueta junto al vector; un solo carácter se compone como la letra con flecha v
-        win.play(Wait(0.8))   # pausa de 0.8 s
+        win.play(Wait(1.5))   # pausa de 1.5 s
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # solo construye la etiqueta, no reproduce animación; aquí están todos los parámetros
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # añádala usted mismo a la escena
-        win.play(Wait(0.8))   # pausa de 0.8 s y fin
+        win.play(Wait(1.6))   # pausa de 1.6 s y fin
         win.close()   # cierra la ventana RTM
 ```
 
@@ -270,14 +264,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # por defecto: i_hat verde (X_COLOR), j_hat rojo (Y_COLOR)
         labels = self.get_basis_vector_labels()   # las etiquetas MathTex para i_hat / j_hat
         self.add(basis, labels)   # los añade juntos a la escena
-        win.play(Wait(0.9))   # pausa de 0.9 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
 
         self.remove(basis, labels)   # retira los vectores base de color por defecto
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # cambia al GREEN / RED estándar de manim (distintos de los valores por defecto)
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # reutiliza las etiquetas, solo han cambiado los colores
-        win.play(Wait(0.9))   # pausa de 0.9 s y fin
+        win.play(Wait(1.6))   # pausa de 1.6 s y fin
         win.close()   # cierra la ventana RTM
 ```
 
@@ -325,14 +319,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # lo añade a la escena
         plane = self.add_plane(animate=False)   # pone la cuadrícula en pantalla directamente
         self.plane = plane   # no tiene nada que ver con los vectores, es solo un fondo
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.7s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # descomposición vector → coordenadas, restaurada al final
-        win.play(Wait(0.5))   # pausa de 0.5 s
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # los decimales reciben etiquetas decimales
-        win.play(Wait(0.5))   # pausa de 0.5 s y fin
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # cierra la ventana RTM
 ```
 

@@ -87,7 +87,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成（デフォルト 1920×1080@60。w、h、fps= で別の値も選べます）
         win.scene = self   # シーンをウィンドウにバインド（必須）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.0)   # 1秒かけて正方形を描画
+        win.play(Create(sq), run_time=1.0)   # 1.7秒かけて正方形を描画
         win.play(Wait(0.5))   # 0.5秒待つ
         win.close()   # ウィンドウを閉じる（必須。これがないと何もフラッシュされない）
 

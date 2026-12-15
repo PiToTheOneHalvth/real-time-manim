@@ -48,7 +48,7 @@ class AnimationGroupDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-AnimationGroup", font_size=34, color=YELLOW).to_edge(UP)   #पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         l1 = Text("AnimationGroup(sq.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
@@ -57,7 +57,7 @@ class AnimationGroupDemo(Scene):
         sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 2.1)   #लाल वर्ग
         ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 2.1)   #नीला वृत्त
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 2.1)   #हरा त्रिभुज
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.4)   #लेबल और आकृतियाँ फ़ेड इन होती हैं
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #लेबल और आकृतियाँ फ़ेड इन होती हैं
         ag = AnimationGroup(                                      #पैरामीटर "*animations" (3 .animate builders)
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -65,9 +65,9 @@ class AnimationGroupDemo(Scene):
             lag_ratio=0.5,                                        #पैरामीटर "lag_ratio" (लाल → नीला → हरा बारी-बारी से शुरू)
             rate_func=linear,                                     #पैरामीटर "rate_func" (group-स्तरीय)
         )
-        ag.run_time = 1.8                                         #पैरामीटर "run_time" (attribute assignment पूरे अक्ष को 1.8s तक खींचता है)
+        ag.run_time = 1.8                                         #पैरामीटर "run_time" (attribute assignment पूरे अक्ष को 2.9s तक खींचता है)
         win.play(ag)   #तीनों क्रियाएँ बारी-बारी से शुरू होती हैं
-        win.play(Wait(0.6))   #परिणाम देखने के लिए रुकें
+        win.play(Wait(1.6))   #परिणाम देखने के लिए रुकें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -117,21 +117,21 @@ class LaggedStartDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-LaggedStart", font_size=34, color=YELLOW).to_edge(UP)   #पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         l1 = Text("LaggedStart(*[FadeIn(d, shift=DOWN) for d in dots],", font_size=30, color=GREY_B)
-        l2 = Text("            lag_ratio=0.3, run_time=1.6)", font_size=30, color=GREY_B)
+        l2 = Text("            lag_ratio=0.3, run_time=2.5)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #signature लेबल
         cols = [RED, YELLOW, GREEN, BLUE, PURPLE]   #5 पंक्तियों के रंग
         dots = VGroup(*[Dot(radius=0.18, color=c).shift(LEFT * 4.4 + RIGHT * 2.2 * i + DOWN * 1.8)   #5 रंगीन बिंदु
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(sig, shift=DOWN), run_time=0.4)   #लेबल फ़ेड इन होते हैं
+        win.play(FadeIn(sig, shift=DOWN), run_time=0.9)   #लेबल फ़ेड इन होते हैं
         win.play(LaggedStart(                                    #पैरामीटर "*animations" (अलग-अलग रंगों के 5 FadeIn)
             *[FadeIn(d, shift=DOWN) for d in dots],
             lag_ratio=0.3,                                       #पैरामीटर "lag_ratio" (streaming stagger)
-            run_time=1.6,                                        #पैरामीटर "run_time"
+            run_time=2.5,                                        #पैरामीटर "run_time"
         ))
-        win.play(Wait(0.6))   #परिणाम देखने के लिए रुकें
+        win.play(Wait(1.6))   #परिणाम देखने के लिए रुकें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -176,22 +176,22 @@ class LaggedStartMapDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-LaggedStartMap", font_size=34, color=YELLOW).to_edge(UP)   #पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         l1 = Text("LaggedStartMap(ApplyMethod, words,", font_size=30, color=GREY_B)
         l2 = Text("   lambda m: (m.set_color, YELLOW),", font_size=30, color=GREY_B)
-        l3 = Text("   lag_ratio=0.15, run_time=2.0, rate_func=there_and_back)", font_size=28, color=GREY_B)
+        l3 = Text("   lag_ratio=0.15, run_time=3.2, rate_func=there_and_back)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #signature लेबल
         words = Text("manim", font_size=64, color=GREY_B).shift(DOWN * 1.9)   #अक्षर-दर-अक्षर रंगा जाने वाला शब्द
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.4)   #लेबल और शब्द फ़ेड इन होते हैं
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.9)   #लेबल और शब्द फ़ेड इन होते हैं
         win.play(LaggedStartMap(                                 #पैरामीटर "animation_class / mobject / arg_creator"
             ApplyMethod, words,
             lambda m: (m.set_color, YELLOW),                     #पैरामीटर "arg_creator" (submob -> argument tuple)
             lag_ratio=0.15,                                      #पैरामीटर "lag_ratio"
-            run_time=2.0,                                        #पैरामीटर "run_time"
+            run_time=3.2,                                        #पैरामीटर "run_time"
             rate_func=there_and_back,                            #पैरामीटर "**kwargs" (प्रत्येक child animation को पास)
         ))
-        win.play(Wait(0.6))   #परिणाम देखने के लिए रुकें
+        win.play(Wait(1.6))   #परिणाम देखने के लिए रुकें
         win.close()   #RTM विंडो बंद करें
 ```
 

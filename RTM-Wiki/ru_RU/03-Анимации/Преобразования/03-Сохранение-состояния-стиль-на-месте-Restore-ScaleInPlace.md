@@ -58,6 +58,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
+    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace отсутствуют в списке экспорта RTM; импортируйте их из real_time_manim вместе с поставляемым ManimCE; проверено и работает
 from real_time_manim import Restore, ScaleInPlace
@@ -78,7 +79,7 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.scene = self                          # параметр win.scene
 
         title = Text("Saving state / in-place style", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. save_state() + .animate, чтобы всё испортить ---
         lab1 = VGroup(
@@ -86,33 +87,40 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
             Text("sq.animate.set_color(PURPLE).scale(1.8)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq = Square(side_length=1.4, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 3.2 + DOWN * 1.2)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         sq.save_state()                            # параметр save_state() ✓ (предварительное условие для Restore)
-        win.play(sq.animate.set_color(PURPLE).scale(1.8), run_time=1.1)   # параметр .animate ✓
-        win.play(FadeOut(lab1), run_time=0.45)
+        win.play(sq.animate.set_color(PURPLE).scale(1.8), run_time=1.8)   # параметр .animate ✓
+        win.play(FadeOut(lab1), run_time=1.0)
 
         # --- 2. Restore: возврат к последнему save_state() ---
-        lab2 = Text("Restore(sq, run_time=1.2, rate_func=smooth)",
+        lab2 = Text("Restore(sq, run_time=2.0, rate_func=smooth)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Restore(sq, run_time=1.2, rate_func=smooth), run_time=1.2)   # параметр Restore(mobject) ✓
-        win.play(FadeOut(VGroup(lab2, sq)), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Restore(sq, run_time=2.0, rate_func=smooth), run_time=2.0)   # параметр Restore(mobject) ✓
+        win.play(FadeOut(VGroup(lab2, sq)), run_time=1.0)
 
         # --- 3. ScaleInPlace: масштабирование на месте, коэффициент читается явно ---
         lab3 = VGroup(
-            Text("ScaleInPlace(txt, 1.8, run_time=1.0)", font_size=30, color=GREY_B),
-            Text("ScaleInPlace(txt, 0.6, run_time=1.0)", font_size=30, color=GREY_B),
+            Text("ScaleInPlace(txt, 1.8, run_time=1.7)", font_size=30, color=GREY_B),
+            Text("ScaleInPlace(txt, 0.6, run_time=1.7)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         txt = Text("ScaleInPlace", font_size=40, color=GREEN).move_to(DOWN * 1.3)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(Write(txt), run_time=0.6)
-        win.play(ScaleInPlace(txt, 1.8, run_time=1.0, rate_func=smooth), run_time=1.0)   # параметр scale_factor=1.8 ✓
-        win.play(ScaleInPlace(txt, 0.6, run_time=1.0, rate_func=smooth), run_time=1.0)   # параметр scale_factor=0.6 ✓
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(Write(txt), run_time=1.2)
+        win.play(ScaleInPlace(txt, 1.8, run_time=1.7, rate_func=smooth), run_time=1.7)   # параметр scale_factor=1.8 ✓
+        win.play(ScaleInPlace(txt, 0.6, run_time=1.7, rate_func=smooth), run_time=1.7)   # параметр scale_factor=0.6 ✓
 
-        win.play(Wait(0.5))
-        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=0.6)
+        win.play(Wait(1.0))
+        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # параметр win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_03_Saving_State_and_Style_Transform,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 Что делает этот код: сначала создаётся синий квадрат и вызывается `save_state()`, пока он ещё «нормальный»; затем с помощью `.animate` он становится фиолетовым и увеличивается в 1.8 раза (фаза порчи); после чего один вызов `Restore(sq)` возвращает квадрату его сохранённые размер, цвет и позицию. В третьем фрагменте используется `ScaleInPlace` на зелёном тексте: сначала он увеличивается в 1.8 раза, а затем уменьшается до 0.6 — коэффициент записывается прямо в аргумент, так что целевой размер вычислять вручную не нужно.

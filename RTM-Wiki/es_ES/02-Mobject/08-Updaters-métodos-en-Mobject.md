@@ -42,9 +42,9 @@ class AddUpdaterDemo(Scene):
         lbl.add_updater(val)   #se añade al final de la lista por defecto
         lbl.add_updater(pos, index=0, call_updater=True)   #insertar al principio y ejecutar una vez inmediatamente al adjuntar
         self.add(lbl)   #añadir la etiqueta a la escena
-        win.play(Wait(1.0))   #mantener 1 segundo: el cuadrado sigue girando y el número sigue actualizándose
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #los updaters siguen actuando durante la animación
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(Wait(1.7))   #mantener 1.7 segundo: el cuadrado sigue girando y el número sigue actualizándose
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #los updaters siguen actuando durante la animación
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -92,14 +92,14 @@ class RemoveClearDemo(Scene):
         sq.add_updater(spin)   #adjuntar
         self.add(sq)   #añadir a la escena
         print("updaters after attach =", len(sq.get_updaters()))   #1
-        win.play(Wait(0.6))   #empieza a girar
+        win.play(Wait(1.2))   #empieza a girar
         sq.remove_updater(spin)   #eliminar usando el mismo objeto de función
         print("updaters after remove =", len(sq.get_updaters()))   #0
         sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #adjuntar otra función anónima: caer 1 por segundo
-        win.play(Wait(0.5))   #cae
+        win.play(Wait(1.0))   #cae
         sq.clear_updaters()   #limpiar todos los updaters (recursivo)
         print("updaters after clear =", len(sq.get_updaters()))   #0
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -142,13 +142,13 @@ class SuspendDemo(Scene):
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #cuadrado rojo
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #girar 120° por segundo
         self.add(sq)   #añadir a la escena
-        win.play(Wait(0.5))   #empieza a girar
+        win.play(Wait(1.0))   #empieza a girar
         sq.suspend_updating(recursive=True)   #pausar: la función sigue en la lista, simplemente no se ejecuta
-        win.play(Wait(0.5))   #deja de girar
+        win.play(Wait(1.0))   #deja de girar
         sq.resume_updating(recursive=True)   #reanudar: ejecutar una vez de inmediato con dt=0
-        win.play(Wait(0.3))   #vuelve a girar
+        win.play(Wait(0.8))   #vuelve a girar
         sq.update(dt=0, recursive=True)   #disparar una vez a mano (solo necesario fuera del bucle de renderizado)
-        win.play(Wait(0.3))   #esperar 0.3 s
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -197,8 +197,8 @@ class AlwaysDemo(Scene):
         tag = Text("tag", font_size=28, color=YELLOW)   #la etiqueta que sigue
         tag.always.next_to(sq, UP, buff=0.3)   #azúcar sintáctico: equivalente a add_updater(..., call_updater=True)
         self.add(tag)   #añadir a la escena
-        win.play(sq.animate.shift(RIGHT * 2.5), run_time=0.8)   #la etiqueta sigue todo el tiempo
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(sq.animate.shift(RIGHT * 2.5), run_time=1.5)   #la etiqueta sigue todo el tiempo
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -249,7 +249,7 @@ class QueryMatchDemo(Scene):
         d2.match_updaters(sq)   #copiar la lista de updaters de sq (solo la propia de sq)
         self.add(d2)   #añadir a la escena
         print("d2 updaters =", len(d2.get_updaters()))   #1
-        win.play(Wait(0.8))   #ambos están girando
+        win.play(Wait(1.6))   #ambos están girando
         win.close()   #cerrar la ventana RTM
 ```
 

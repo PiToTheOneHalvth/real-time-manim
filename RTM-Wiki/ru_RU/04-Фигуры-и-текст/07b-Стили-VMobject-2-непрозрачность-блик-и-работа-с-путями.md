@@ -36,7 +36,7 @@ class OpacityDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-set_opacity", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         # —— три уровня непрозрачности: 0.25 / 0.6 / 1.0 (1.0, если не вызывать) ——
         for i, op in enumerate([0.25, 0.6, 1.0]):
@@ -44,7 +44,7 @@ class OpacityDemo(Scene):
             sq.move_to([-4.0 + i * 1.8, 1.3, 0])
             sq.set_opacity(op)   # параметр "opacity": заливка и обводка меняются вместе
             cap = Text("opacity=%.2f" % op, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # рисуем по одному + подпись
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # рисуем по одному + подпись
 
         # —— family: на одном и том же VGroup True изменяет и субмобъекты, False — только контейнер ——
         g1 = VGroup(Square(side_length=0.9, color=GREEN).set_fill(GREEN, 0.9),
@@ -52,15 +52,15 @@ class OpacityDemo(Scene):
         g1.arrange(RIGHT, buff=0.3).move_to([-2.6, -1.4, 0])
         g1.set_opacity(0.3, family=True)   # параметр "family=True": контейнер и субмобъекты становятся прозрачнее вместе
         cap1 = Text("family=True", font_size=18, color=GREY_B).next_to(g1, DOWN, buff=0.2)
-        win.play(FadeIn(g1), FadeIn(cap1), run_time=0.5)   # оба субмобъекта становятся прозрачнее
+        win.play(FadeIn(g1), FadeIn(cap1), run_time=1.0)   # оба субмобъекта становятся прозрачнее
 
         g2 = VGroup(Square(side_length=0.9, color=ORANGE).set_fill(ORANGE, 0.9),
                     Circle(radius=0.5, color=ORANGE).set_fill(ORANGE, 0.9))
         g2.arrange(RIGHT, buff=0.3).move_to([2.6, -1.4, 0])
         g2.set_opacity(0.3, family=False)   # параметр "family=False": изменяется только контейнер
         cap2 = Text("family=False", font_size=18, color=GREY_B).next_to(g2, DOWN, buff=0.2)
-        win.play(FadeIn(g2), FadeIn(cap2), run_time=0.5)   # субмобъекты сохраняют свои 0.9
-        win.play(Wait(0.5))   # пауза для сравнения двух групп
+        win.play(FadeIn(g2), FadeIn(cap2), run_time=1.0)   # субмобъекты сохраняют свои 0.9
+        win.play(Wait(1.6))   # пауза для сравнения двух групп
         win.close()   # закрываем окно RTM
 
 
@@ -110,7 +110,7 @@ class SheenDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-set_sheen", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         # —— три уровня factor ——
         for i, f in enumerate([0.0, 0.6, 1.5]):
@@ -118,21 +118,21 @@ class SheenDemo(Scene):
             sq.move_to([-4.0 + i * 1.7, 1.3, 0])
             sq.set_sheen(f, direction=UP)   # параметры "factor / direction=UP"
             cap = Text("factor=%.1f" % f, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # 0 отключает / 0.6 / 1.5
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # 0 отключает / 0.6 / 1.5
 
         # —— направление переключено на RIGHT, поэтому блик идёт слева направо ——
         sq2 = Square(side_length=1.2, color=TEAL).set_fill(TEAL, 1.0).move_to([1.4, -1.2, 0])
         sq2.set_sheen(1.0, direction=RIGHT)   # параметр "direction=RIGHT"
         cap2 = Text("direction=RIGHT", font_size=18, color=GREY_B).next_to(sq2, DOWN, buff=0.2)
-        win.play(Create(sq2), FadeIn(cap2), run_time=0.5)
+        win.play(Create(sq2), FadeIn(cap2), run_time=1.0)
 
         # —— set_sheen_direction: изменяет только направление, используя последний factor для силы ——
         sq3 = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 1.0).move_to([4.4, -1.2, 0])
         sq3.set_sheen(1.0, direction=UP)   # сначала используем UP
         sq3.set_sheen_direction(DOWN)   # затем меняем только направление (family по умолчанию True)
         cap3 = Text("set_sheen_direction(DOWN)", font_size=18, color=GREY_B).next_to(sq3, DOWN, buff=0.2)
-        win.play(Create(sq3), FadeIn(cap3), run_time=0.5)
-        win.play(Wait(0.5))   # пауза, чтобы увидеть направление градиента
+        win.play(Create(sq3), FadeIn(cap3), run_time=1.0)
+        win.play(Wait(1.6))   # пауза, чтобы увидеть направление градиента
         win.close()   # закрываем окно RTM
 
 
@@ -176,7 +176,7 @@ class MakeSmoothDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-make_smooth", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         verts = [[-3.2, 1.0, 0], [-1.6, -0.6, 0], [-0.2, 1.2, 0], [1.4, -0.4, 0]]   # вершины ломаной
         raw = Polygon(*verts, color=GREY_B, stroke_width=5)   # нетронутая (с углами)
@@ -186,9 +186,9 @@ class MakeSmoothDemo(Scene):
         smoothed.shift(DOWN * 1.4)
         cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
         cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
-        win.play(Create(raw), FadeIn(cap1), run_time=0.6)   # сначала смотрим на ломаную
-        win.play(Create(smoothed), FadeIn(cap2), run_time=0.6)   # затем тот же путь после сглаживания
-        win.play(Wait(0.5))   # пауза для сравнения
+        win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # сначала смотрим на ломаную
+        win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # затем тот же путь после сглаживания
+        win.play(Wait(1.6))   # пауза для сравнения
         win.close()   # закрываем окно RTM
 
 
@@ -230,7 +230,7 @@ class MakeJaggedDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-make_jagged", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         circle = Circle(radius=1.2, color=BLUE).set_fill(BLUE, 0.3)   # круг изначально гладкий
         circle.move_to(LEFT * 2.2 + DOWN * 0.6)
@@ -239,9 +239,9 @@ class MakeJaggedDemo(Scene):
         jagged.move_to(RIGHT * 2.2 + DOWN * 0.6)
         cap1 = Text("Circle (smooth)", font_size=20, color=BLUE).next_to(circle, UP, buff=0.25)
         cap2 = Text("make_jagged()", font_size=20, color=ORANGE).next_to(jagged, UP, buff=0.25)
-        win.play(Create(circle), FadeIn(cap1), run_time=0.6)   # сначала смотрим на круг
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # затем «полигональный круг» того же радиуса
-        win.play(Wait(0.5))   # пауза для сравнения
+        win.play(Create(circle), FadeIn(cap1), run_time=1.2)   # сначала смотрим на круг
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # затем «полигональный круг» того же радиуса
+        win.play(Wait(1.6))   # пауза для сравнения
         win.close()   # закрываем окно RTM
 
 
@@ -287,7 +287,7 @@ class PartialDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-pointwise_become_partial", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         # —— один и тот же круг, обрезаем по одному участку [a, b] за раз, четыре раза ——
         spans = [(0.0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1.0)]   # параметры "a / b"
@@ -298,7 +298,7 @@ class PartialDemo(Scene):
             part.set_stroke(TEAL, 6)
             part.move_to([-4.0 + i * 2.2, 1.2, 0])
             cap = Text("[%.2f, %.2f]" % (a, b), font_size=18, color=GREY_B).next_to(part, DOWN, buff=0.25)
-            win.play(Create(part), FadeIn(cap), run_time=0.45)   # четыре четвертных дуги
+            win.play(Create(part), FadeIn(cap), run_time=1.0)   # четыре четвертных дуги
 
         # —— [0, 1] — это весь путь (та же длина, что и у исходного объекта) ——
         src = Circle(radius=0.9, color=GOLD, stroke_width=6)
@@ -306,8 +306,8 @@ class PartialDemo(Scene):
         whole.pointwise_become_partial(src, 0, 1)   # a=0, b=1: весь путь
         whole.set_stroke(GOLD, 6).move_to([-1.0, -1.4, 0])
         cap = Text("[0, 1] = whole path", font_size=18, color=GREY_B).next_to(whole, DOWN, buff=0.25)
-        win.play(Create(whole), FadeIn(cap), run_time=0.5)
-        win.play(Wait(0.5))   # пауза, чтобы увидеть результат
+        win.play(Create(whole), FadeIn(cap), run_time=1.0)
+        win.play(Wait(1.6))   # пауза, чтобы увидеть результат
         win.close()   # закрываем окно RTM
 
 
@@ -353,24 +353,24 @@ class GetWidthDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-get_stroke_width", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         ln = Line([-4.4, 1.0, 0], [-0.4, 1.0, 0], color=BLUE, stroke_width=4)   # начальная ширина обводки равна 4
         info = Text("get_stroke_width() = %.1f" % ln.get_stroke_width(), font_size=24, color=WHITE)
         info.next_to(ln, DOWN, buff=0.4)
-        win.play(Create(ln), FadeIn(info), run_time=0.5)   # показание 4.0
+        win.play(Create(ln), FadeIn(info), run_time=1.0)   # показание 4.0
 
         ln.set_stroke(width=14)   # меняем ширину обводки
         info.become(Text("after set_stroke(width=14) = %.1f" % ln.get_stroke_width(),
                          font_size=24, color=WHITE).next_to(ln, DOWN, buff=0.4))
-        win.play(Create(ln), run_time=0.4)   # линия становится толще
-        win.play(FadeIn(info), run_time=0.3)   # показание становится 14.0
+        win.play(Create(ln), run_time=0.9)   # линия становится толще
+        win.play(FadeIn(info), run_time=0.8)   # показание становится 14.0
 
         # —— background=True: читает «ширину фоновой обводки» (0 по умолчанию и 0, если она никогда не задавалась) ——
         info2 = Text("get_stroke_width(background=True) = %.1f" % ln.get_stroke_width(background=True),
                      font_size=24, color=ORANGE).next_to(info, DOWN, buff=0.25)
-        win.play(FadeIn(info2), run_time=0.4)   # параметр "background=True"
-        win.play(Wait(0.5))   # пауза, чтобы увидеть показания
+        win.play(FadeIn(info2), run_time=0.9)   # параметр "background=True"
+        win.play(Wait(1.6))   # пауза, чтобы увидеть показания
         win.close()   # закрываем окно RTM
 
 
@@ -414,7 +414,7 @@ class CapStyleDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-set_cap_style", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         from manim import CapStyleType   # перечисление трёх стилей концов
         styles = [("ROUND", CapStyleType.ROUND), ("BUTT", CapStyleType.BUTT),
@@ -424,8 +424,8 @@ class CapStyleDemo(Scene):
                       color=TEAL, stroke_width=40)   # только на толстой линии концы становятся видимыми
             ln.set_cap_style(style)   # параметр "cap_style=CapStyleType.%s" % name
             cap = Text("CapStyleType.%s" % name, font_size=20, color=GREY_B).next_to(ln, RIGHT, buff=0.4)
-            win.play(Create(ln), FadeIn(cap), run_time=0.5)   # три конца появляются по очереди
-        win.play(Wait(0.5))   # пауза для сравнения
+            win.play(Create(ln), FadeIn(cap), run_time=1.0)   # три конца появляются по очереди
+        win.play(Wait(1.6))   # пауза для сравнения
         win.close()   # закрываем окно RTM
 
 
@@ -469,7 +469,7 @@ class AnchorModeDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-change_anchor_mode", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         verts = [[-3.0, 0.8, 0], [-1.4, -0.8, 0], [0.2, 1.0, 0], [1.8, -0.6, 0]]
         smooth = Polygon(*verts, color=GREEN, stroke_width=5)
@@ -480,9 +480,9 @@ class AnchorModeDemo(Scene):
         jagged.shift(DOWN * 1.2 + LEFT * 1.4)
         cap1 = Text('mode="smooth"', font_size=20, color=GREEN).next_to(smooth, RIGHT, buff=0.4)
         cap2 = Text('mode="jagged"', font_size=20, color=ORANGE).next_to(jagged, RIGHT, buff=0.4)
-        win.play(Create(smooth), FadeIn(cap1), run_time=0.6)   # гладкий режим
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # угловой режим
-        win.play(Wait(0.5))   # пауза для сравнения
+        win.play(Create(smooth), FadeIn(cap1), run_time=1.2)   # гладкий режим
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # угловой режим
+        win.play(Wait(1.6))   # пауза для сравнения
         win.close()   # закрываем окно RTM
 
 
@@ -528,33 +528,33 @@ class ApplyFunctionDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("07b-apply_function", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # пишем заголовок
+        win.play(Write(title), run_time=1.0)   # пишем заголовок
 
         # —— поточечное искажение: синусоида, меняющая x ——
         wave = lambda p: p + 0.35 * np.sin(p[1] * PI) * RIGHT   # параметр "function": меняем x поточечно
         a = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.6).move_to([-3.6, 1.2, 0])
         a.apply_function(wave)   # параметр "function"
         cap1 = Text("apply_function(wave)", font_size=18, color=GREY_B).next_to(a, DOWN, buff=0.25)
-        win.play(Create(a), FadeIn(cap1), run_time=0.5)   # квадрат искривляется в волнистый край
+        win.play(Create(a), FadeIn(cap1), run_time=1.0)   # квадрат искривляется в волнистый край
 
         # —— масштабируем всё: p * 1.5 ——
         b = Square(side_length=1.2, color=GREEN).set_fill(GREEN, 0.6).move_to([1.2, 1.2, 0])
         b.apply_function(lambda p: p * 1.5)   # параметр "function": равномерное масштабирование
         cap2 = Text("function = p * 1.5", font_size=18, color=GREY_B).next_to(b, DOWN, buff=0.25)
-        win.play(Create(b), FadeIn(cap2), run_time=0.5)   # весь квадрат увеличивается
+        win.play(Create(b), FadeIn(cap2), run_time=1.0)   # весь квадрат увеличивается
 
         # —— масштаб + перенос: p * 0.8 + UP * 0.4 ——
         c = Square(side_length=1.2, color=RED).set_fill(RED, 0.6).move_to([1.2, -1.4, 0])
         c.apply_function(lambda p: p * 0.8 + UP * 0.4)   # параметр "function": масштабируем, затем сдвигаем всё вверх
-        cap3 = Text("function = p * 0.8 + UP * 0.4", font_size=18, color=GREY_B).next_to(c, DOWN, buff=0.25)
-        win.play(Create(c), FadeIn(cap3), run_time=0.5)   # уменьшен и сдвинут вверх
+        cap3 = Text("function = p * 0.8 + UP*0.4", font_size=18, color=GREY_B).next_to(c, UP, buff=0.3)   #caption on top; the bottom belongs to the purple square
+        win.play(Create(c), FadeIn(cap3), run_time=1.0)   # уменьшен и сдвинут вверх
 
         # —— меняем только одну координату: сжимаем y ——
         d = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 0.6).move_to([4.2, -1.4, 0])
         d.apply_function(lambda p: p * [1.0, 0.5, 1.0])   # параметр "function": сжимаем только y
         cap4 = Text("function = p * [1, 0.5, 1]", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.25)
-        win.play(Create(d), FadeIn(cap4), run_time=0.5)   # квадрат сжат
-        win.play(Wait(0.5))   # пауза для сравнения
+        win.play(Create(d), FadeIn(cap4), run_time=1.0)   # квадрат сжат
+        win.play(Wait(1.6))   # пауза для сравнения
         win.close()   # закрываем окно RTM
 ```
 

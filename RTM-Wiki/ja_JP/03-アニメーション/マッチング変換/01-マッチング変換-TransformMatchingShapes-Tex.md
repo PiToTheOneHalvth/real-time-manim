@@ -15,7 +15,7 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 
 **形状**でマッチングします。両側のポイントを持つすべてのサブオブジェクトを取得し、それらを正規化し(原点に移動し、高さを1に設定し、座標を小数点以下3桁に保つ)、ハッシュ化します。等しいハッシュは「同じ形状」としてカウントされ、互いに変換されます。マッチしないソースパーツはフェードアウトし、ターゲットパーツはフェードインします。
 
-典型的な使用例は、`Text("the morse code")` → `Text("here come dots")` のような文字の並べ替えです。
+典型的な使用例は、`Text("abcdef")` → `Text("uvwxyz")` のような文字の並べ替えです。
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 
 #### サンプル: デフォルトの同一形状マッチング(円弧に沿った path_arc)
 
-`the morse code` が `here come dots` に並べ替えられます。デフォルトパラメータでは、同一形状の文字は円弧に沿って入れ替わり、異なる形状のパーツはフェードアウトし、新しい文字がフェードインします。
+`abcdef` が `uvwxyz` に並べ替えられます。デフォルトパラメータでは、同一形状の文字は円弧に沿って入れ替わり、異なる形状のパーツはフェードアウトし、新しい文字がフェードインします。
 
 ```python
 from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
@@ -41,16 +41,16 @@ class ShapesDefaultDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("01-ShapesDefault", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l1 = Text("TransformMatchingShapes(src, tar, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
         l2 = Text("    fade_transform_mismatches=False, key_map=None, path_arc=PI/2)",
                   font_size=28, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行のシグネチャラベル
-        src = Text("the morse code", font_size=44).next_to(lab1, DOWN, buff=0.8)   # ソース: 並べ替える文
-        tar = Text("here come dots", font_size=44).move_to(src)   # ターゲット: 並べ替え後の文
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        src = Text("abcdef", font_size=44).next_to(lab1, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar = Text("uvwxyz", font_size=44).move_to(src)   # target: the rearranged sentence
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         self.add(src)   # まずソースをシーンに追加(終了時に削除され、ターゲットが引き継ぐ)
         win.play(
             TransformMatchingShapes(                # パラメータ "mobject" (ソース、終了時に削除)
@@ -61,9 +61,9 @@ class ShapesDefaultDemo(Scene):
                 key_map=None,                       # パラメータ "key_map": None、手動ペアリングなし
                 path_arc=PI / 2,                    # パラメータ "path_arc" (**kwargs): 同一形状パーツは円弧に沿って移動
             ),
-            run_time=2.6,
+            run_time=4.0,
         )
-        win.play(Wait(0.6))   # 0.6秒一時停止
+        win.play(Wait(1.6))   # 1.6秒一時停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -84,13 +84,13 @@ class ShapesMismatchDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("01-ShapesMismatch", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l3 = Text("TransformMatchingShapes(src, tar, transform_mismatches=True, ...)",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
-        src2 = Text("the morse code", font_size=44).next_to(l3, DOWN, buff=0.8)   # ソース: 並べ替える文
-        tar2 = Text("here come dots", font_size=44).move_to(src2)   # ターゲット: 並べ替え後の文
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        src2 = Text("abcdef", font_size=44).next_to(l3, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar2 = Text("uvwxyz", font_size=44).move_to(src2)   # target: the rearranged sentence
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         self.add(src2)   # まずソースをシーンに追加(終了時に削除され、ターゲットが引き継ぐ)
         win.play(
             TransformMatchingShapes(                # パラメータ "mobject" (ソース、終了時に削除)
@@ -101,9 +101,9 @@ class ShapesMismatchDemo(Scene):
                 key_map=None,                       # パラメータ "key_map": None、手動ペアリングなし
                 path_arc=PI / 2,                    # パラメータ "path_arc" (**kwargs): 同一形状パーツは円弧に沿って移動
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6秒一時停止
+        win.play(Wait(1.6))   # 1.6秒一時停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -124,7 +124,7 @@ class ShapesKeyMapDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("01-ShapesKeyMap", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l4 = Text("key_map = {shape_key('c'): shape_key('h')}  # manual key pairing",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
@@ -133,7 +133,7 @@ class ShapesKeyMapDemo(Scene):
         lab2 = VGroup(l4, l5)
         src3 = Text("cat", font_size=52, color=GREY_B).next_to(lab2, DOWN, buff=0.8).shift(LEFT * 2.0)   # ソースの単語 cat
         tar3 = Text("hat", font_size=52, color=GREY_B).move_to(src3)   # ターゲットの単語 hat (最初の文字だけが変わる)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         self.add(src3)   # まずソースをシーンに追加(終了時に削除され、ターゲットが引き継ぐ)
         key_map = {
             TransformMatchingShapes.get_mobject_key(src3[0]):   # ソース文字 "c" の形状キー
@@ -148,9 +148,9 @@ class ShapesKeyMapDemo(Scene):
                 key_map=key_map,                    # パラメータ "key_map" ("c" -> "h" の強制ペアリング)
                 path_arc=PI / 2,                    # パラメータ "path_arc" (**kwargs): 同一形状パーツは円弧に沿って移動
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6秒一時停止
+        win.play(Wait(1.6))   # 1.6秒一時停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -192,7 +192,7 @@ class MatchingTexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン "self" をRTMウィンドウ "win" にバインド
         title = Text("01-MatchingTex", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l6 = Text("TransformMatchingTex(eq1, eq2, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
@@ -201,7 +201,7 @@ class MatchingTexDemo(Scene):
         lab3 = VGroup(l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行のシグネチャラベル
         eq1 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").next_to(lab3, DOWN, buff=0.8)   # ソースの数式 x²+y²=z²
         eq2 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # ターゲットの数式 x²=z²−y²
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         self.add(eq1)   # まずソースの数式をシーンに追加(終了時に削除され、ターゲットが引き継ぐ)
         win.play(
             TransformMatchingTex(                  # パラメータ "mobject" (ソース、終了時に削除)
@@ -211,14 +211,16 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=True,     # パラメータ "fade_transform_mismatches": True、異なる形状のパーツは FadeTransformPieces を使用
                 key_map=None,                       # パラメータ "key_map": None、手動ペアリングなし
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
         # 同じ変換のデフォルト動作との比較: 異なる形状のパーツは直接フェードアウト/フェードイン
         eq3 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").move_to(eq1)   # 比較: ソースの数式を戻す
         eq4 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # 比較: 同じターゲットの数式
-        l8 = Text("(default) transform_mismatches=False, fade_transform_mismatches=False",
-                  font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 比較ラベル
-        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=0.5)   # ラベルを入れ替え、結果をどかす
+        l8 = VGroup(
+            Text("(default) transform_mismatches=False,", font_size=28, color=GREY_B),
+            Text("          fade_transform_mismatches=False", font_size=28, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #comparison label: two lines so it is not clipped
+        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=1.0)   #swap labels; the result makes room
         self.add(eq3)   # 比較用のソース数式をシーンに追加
         win.play(
             TransformMatchingTex(                  # パラメータ "mobject" (ソース、終了時に削除)
@@ -228,9 +230,9 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=False,    # パラメータ "fade_transform_mismatches": False、異なる形状のパーツは直接フェードアウト/フェードイン
                 key_map=None,                       # パラメータ "key_map": None、手動ペアリングなし
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6秒一時停止
+        win.play(Wait(1.6))   # 1.6秒一時停止
         win.close()   # RTMウィンドウを閉じる
 ```
 

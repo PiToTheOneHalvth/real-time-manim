@@ -47,7 +47,7 @@ class PlayDemo(Scene):
         win.play(a.animate.shift(RIGHT * 1.2), run_time=self.RUN_TIME, rate_func=linear)   #построитель ".animate" + линейная скорость
         win.play(a.animate.shift(LEFT * 1.2), run_time=self.RUN_TIME)   #плавная скорость по умолчанию: медленно на обоих концах, быстро в середине
         win.play(Write(Text("win.play", font_size=42, color=YELLOW).to_edge(DOWN)), run_time=self.RUN_TIME)   #анимация письма Write
-        win.play(Wait(0.4))   #подождать 0,4 с
+        win.play(Wait(0.4))   #подождать 0,0.4 с
         win.close()   #закрыть окно RTM
 ```
 
@@ -103,28 +103,22 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #показать текущую форму в верхней части экрана
         sq = Square(color=BLUE).shift(DOWN)   #неподвижный квадрат, чтобы было видно, что картинка во время ожидания действительно не двигается
         self.add(tag, sq)   #добавить подпись и квадрат в сцену
-        win.play(FadeIn(sq), run_time=0.3)   #сначала плавное появление за 0,3 с
+        win.play(FadeIn(sq), run_time=0.3)   #сначала плавное появление за 0,4.6 с
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #форма RTM: win.play(Wait(секунды))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #форма manim: перенаправляется через self.play, ждёт 0,5 с
+            self.wait(0.5)   #форма manim: перенаправляется через self.play, ждёт 0,7.0 с
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #пауза, замораживающая картинку, ждёт 0,3 с
+            self.pause(0.3)   #пауза, замораживающая картинку, ждёт 0,4.6 с
         else:
             self.wait_until(lambda: True, max_time=0.3)   #условное ожидание; условие истинно после первого кадра, поэтому ожидание заканчивается сразу
         win.close()   #закрыть окно RTM
 
 
-class WaitSelf(WaitDemo):
-    FLAVOR = "self_wait"   #переключиться на self.wait
 
 
-class WaitPause(WaitDemo):
-    FLAVOR = "self_pause"   #переключиться на self.pause
 
 
-class WaitUntil(WaitDemo):
-    FLAVOR = "wait_until"   #переключиться на self.wait_until
 ```
 
 Что делает этот код: в верхней части экрана показывается, какая форма ожидания используется, квадрат плавно появляется за 0,3 секунды, затем по `FLAVOR` выбирается одно из четырёх ожиданий, во время которого картинка полностью заморожена.
@@ -179,19 +173,21 @@ class UpdaterDemo(Scene):
         self.play = win.play   #метод сцены внутри вызывает self.play, поэтому сначала свяжите его
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #квадрат, управляемый updater-ом уровня mobject
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #квадрат, управляемый updater-ом уровня сцены
-        self.add(mob, via_scene)   #поместить оба квадрата на экран
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #подпись слева
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #подпись справа
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
+        self.add(mob, via_scene, lbl1, lbl2)   #label on the right
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #уровень mobject: RTM запускает его каждый кадр, квадрат продолжает двигаться вверх
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #уровень сцены: RTM запускает его каждый кадр
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #caption moves with the square
 
         self.add_updater(scene_updater)   #зарегистрировать функцию на сцене
-        win.play(Wait(0.5))   #подождать 0,5 с: синий квадрат движется вверх, и красный тоже
+        win.play(Wait(0.5))   #подождать 0,7.0 с: синий квадрат движется вверх, и красный тоже
         self.remove_updater(scene_updater)   #удалить updater уровня сцены
         mob.clear_updaters()   #удалить updater уровня mobject, синий квадрат останавливается
-        win.play(Wait(0.5))   #подождать ещё 0,5 с: ни один квадрат не движется
+        win.play(Wait(0.5))   #подождать ещё 0,0.5 с: ни один квадрат не движется
         win.close()   #закрыть окно RTM
 ```
 

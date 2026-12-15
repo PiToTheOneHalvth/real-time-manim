@@ -40,6 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 class CtorBase(LinearTransformationScene):
     KW = {}            # Unterklassen füllen hier die Konstruktorparameter ein, die an LinearTransformationScene.__init__ übergeben werden
     LABEL = ""         # Unterklassen füllen hier den Titeltext dieses Clips ein
+    NOTE = ""          #subclasses fill in what to look at
     TRANSFORM = False  # Unterklassen mit True spielen am Ende eine Scherung ab
 
     def __init__(self, **kwargs):
@@ -52,33 +53,22 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # die obere Überschrift zeigt die aktuellen Konstruktorparameter
         cap.to_edge(UP)   # die Überschrift an den oberen Rand des Frames verschieben
         self.add(cap)   # sie zur Szene hinzufügen (setup fügt Gitter und Basisvektoren automatisch hinzu)
-        win.play(Wait(1.3))   # 1,3 s pausieren, um die Standardinszenierung zu sehen
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            self.add(note)
+        win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # eine horizontale Scherung: erst dann ist der Geist-Schalter sichtbar
-            win.play(Wait(0.6))   # 0,6 s pausieren, um den Geist zu sehen
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # eine horizontale Scherung: erst dann ist der Geist-Schalter sichtbar
+            win.play(Wait(1.6))   # 0,1.6 s pausieren, um den Geist zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
-class LtsPlain(CtorBase):
-    LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   # Standardinszenierung
-    KW = {}                                          # ein leeres dict = manims Standardwerte
 
 
-class LtsCoords(CtorBase):
-    LABEL = "show_coordinates=True"                 # das Hintergrundgitter zeigt Skalenbeschriftungen
-    KW = {"show_coordinates": True}
 
 
-class LtsBgOff(CtorBase):
-    LABEL = "include_background/foreground_plane=False"   # beide Gitterebenen weg
-    KW = {"include_background_plane": False,              # die Hintergrundebene ausschalten
-          "include_foreground_plane": False}              # die Vordergrundebene ausschalten: nur die Basisvektoren bleiben übrig
 
 
-class LtsGhost(CtorBase):
-    LABEL = "leave_ghost_vectors=True"              # den Geist der Basisvektoren nach der Transformation behalten
-    KW = {"leave_ghost_vectors": True}
-    TRANSFORM = True                                # dieser Clip spielt eine Transformation ab
 ```
 
 Was dieser Code tut: Die Basisklasse sammelt die Konstruktorparameter in einem `KW`-dict und übergibt sie an `LinearTransformationScene.__init__`, und die vier Unterklassen ändern jeweils einen Schritt.
@@ -138,20 +128,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   # sie zur Szene hinzufügen
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # horizontale Scherung: das ganze Gitter neigt sich nach oben rechts
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # horizontale Scherung: das ganze Gitter neigt sich nach oben rechts
+        win.play(Wait(1.0))   # 0,7.0 s pausieren
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   # M invertieren und anwenden, wodurch der vorherige Schritt rückgängig gemacht wird
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # M invertieren und anwenden, wodurch der vorherige Schritt rückgängig gemacht wird
+        win.play(Wait(1.0))   # 0,7.0 s pausieren
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   # M übergeben, die Transponierte anwenden (eine vertikale Scherung)
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # M übergeben, die Transponierte anwenden (eine vertikale Scherung)
+        win.play(Wait(1.0))   # 0,7.0 s pausieren
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   # die inverse Transponierte anwenden, zurück zum ursprünglichen Gitter
-        win.play(Wait(0.6))   # 0,6 s pausieren und beenden
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # die inverse Transponierte anwenden, zurück zum ursprünglichen Gitter
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -220,12 +210,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   # tanh hält es beschränkt
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   # zuerst die Ebene unterteilen, dann die Funktion anwenden
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   # zuerst die Ebene unterteilen, dann die Funktion anwenden
+        win.play(Wait(1.2))   # 0,6 s pausieren
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   # die Funktion direkt auf jeden Punkt anwenden
-        win.play(Wait(0.6))   # 0,6 s pausieren und beenden
+        self.apply_function(squash, run_time=2.5)   # die Funktion direkt auf jeden Punkt anwenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -305,29 +295,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # der große obere Titel (erhält automatisch einen Hintergrundbalken und tritt der Vordergrundebene bei)
                        scale_factor=0.9, animate=True)   # mit animate=True wird intern Write abgespielt
-        win.play(Wait(0.7))   # 0,7 s pausieren
+        win.play(Wait(1.3))   # 0,7 s pausieren
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # das Einheitsquadrat zeichnen (DrawBorderThenFill)
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(Wait(1.0))   # 0,7.0 s pausieren
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # einen Vektor hinzufügen und in moving_vectors registrieren
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.2))   # 0,6 s pausieren
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # die Spaltenmatrix-Koordinaten schreiben
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.2))   # 0,6 s pausieren
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # eine bei einer Transformation automatisch umgeschriebene Beschriftung
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.2))   # 0,6 s pausieren
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   # um 90° drehen: das Quadrat wird vertikal, die Beschriftung wird mit der Matrix umgeschrieben
-        win.play(Wait(0.7))   # 0,7 s pausieren und beenden
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # um 90° drehen: das Quadrat wird vertikal, die Beschriftung wird mit der Matrix umgeschrieben
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # das RTM-Fenster schließen
 ```
 

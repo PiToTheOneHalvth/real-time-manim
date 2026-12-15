@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # baja resolución: reduce el tiempo de renderizado y las caras siguen legibles
         self.add(surf)   # añade la superficie a la escena
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # fija una vista oblicua
-        win.play(Wait(0.8))   # pausa 0.8 s para ver el damero azul por defecto
+        win.play(Wait(1.5))   # pausa 1.5 s para ver el damero azul por defecto
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # método: recolorea el damero en el sitio
-        win.play(Wait(0.6))   # pausa 0.6 s para ver los nuevos colores
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # anima una órbita de 90°
-        win.play(Wait(0.4))   # pausa 0.4 s y termina
+        win.play(Wait(1.2))   # pausa 1.2 s para ver los nuevos colores
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # anima una órbita de 90°
+        win.play(Wait(1.6))   # pausa 1.6 s y termina
         win.close()   # cierra la ventana RTM
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_range recorta el hemisferio superior
         half.set_color(RED)   # recolorea: el parámetro "color=" de una subclase de Surface no tiene efecto; llame a set_color tras la construcción
         half.shift(RIGHT * 2.5)   # la coloca a la derecha
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # etiqueta inferior izquierda
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # etiqueta inferior derecha
-        self.add(full, half, tag1, tag2)   # añade las dos esferas y las etiquetas a la escena
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # fija una vista oblicua
-        win.play(Wait(0.8))   # pausa 0.8 s para ver la forma del casquete esférico
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # anima una órbita de 90°
-        win.play(Wait(0.4))   # pausa 0.4 s y termina
+        win.play(Wait(1.5))   # pausa 1.5 s para ver la forma del casquete esférico
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima una órbita de 90°
+        win.play(Wait(1.6))   # pausa 1.6 s y termina
         win.close()   # cierra la ventana RTM
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_range recorta la mitad del tubo
         half.set_color(GREEN)   # recolorea: el parámetro "color=" de una subclase de Surface no tiene efecto; llame a set_color tras la construcción
         half.shift(RIGHT * 2.5)   # lo coloca a la derecha
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # etiqueta inferior izquierda
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # etiqueta inferior derecha
-        self.add(full, half, tag1, tag2)   # añade los dos toros y las etiquetas a la escena
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # fija una vista oblicua
-        win.play(Wait(0.8))   # pausa 0.8 s para ver la sección transversal del medio tubo
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # anima una órbita de 90°
-        win.play(Wait(0.4))   # pausa 0.4 s y termina
+        win.play(Wait(1.5))   # pausa 1.5 s para ver la sección transversal del medio tubo
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima una órbita de 90°
+        win.play(Wait(1.6))   # pausa 1.6 s y termina
         win.close()   # cierra la ventana RTM
 ```
 

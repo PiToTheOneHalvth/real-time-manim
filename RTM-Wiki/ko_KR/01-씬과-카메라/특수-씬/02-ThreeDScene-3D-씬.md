@@ -53,65 +53,20 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   # 제목을 프레임 상단으로 옮겨요
         self.add(axes, cube, cap)   # 축, 큐브, 제목을 씬에 추가해요
         say(cap, "default phi=0° theta=0°")   # 아무것도 넘기지 않음: 시작은 정면 뷰
-        win.play(FadeIn(cube), run_time=0.5)   # 큐브를 페이드인해요
-        win.play(Wait(1.4))   # 기본 뷰를 보기 위해 1.4초 멈춰요
+        win.play(FadeIn(cube), run_time=1.0)   # 큐브를 페이드인해요
+        win.play(Wait(2.3))   # 기본 뷰를 보기 위해 2.3초 멈춰요
         self.set_to_default_angled_camera_orientation()   # 저장된 기본 앵글 뷰 {phi:70°, theta:-135°}를 적용해요
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # manim의 고전적인 사선 뷰로 점프해요
+        win.play(Wait(2.5))   # manim의 고전적인 사선 뷰로 점프해요
         win.close()   # RTM 창을 닫아요
 
 
-class CtorAngled(ThreeDScene):
-    def __init__(self, **kwargs):
         # 생성자 매개변수는 self.default_angled_camera_orientation_kwargs에 저장될 뿐, 저절로 쓰이지는 않아요
-        super().__init__(
-            default_angled_camera_orientation_kwargs=
-            {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
-        win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
-        self.play = win.play   # 씬 메서드들은 내부에서 self.play를 호출하므로 먼저 창에 연결해요
-        axes = ThreeDAxes()   # 기본 3D 축
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 기준이 될 파란 큐브
-        cap = Text("", font_size=30, color=YELLOW)   # 상단 캡션 텍스트(내용은 나중에 교체)
-        self.add_fixed_in_frame_mobjects(cap)   # 제목을 화면에 고정해요
-        cap.to_edge(UP)   # 제목을 프레임 상단으로 옮겨요
-        self.add(axes, cube, cap)   # 축, 큐브, 제목을 씬에 추가해요
-        say(cap, "ctor kwarg stored ... view unchanged")   # 생성자 매개변수를 넘겼지만 아무도 읽지 않아요
-        win.play(FadeIn(cube), run_time=0.5)   # 큐브를 페이드인해요
-        win.play(Wait(1.4))   # 여전히 정면 뷰: 매개변수만 넘기는 것은 효과가 없어요
-        self.set_to_default_angled_camera_orientation()   # 이 메서드를 호출해야만 읽고 적용해요
-        say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # 이번에는 커스텀 phi=60° theta=-45°로 점프해요
-        win.close()   # RTM 창을 닫아요
 
 
-class CtorAmbient(ThreeDScene):
-    def __init__(self, **kwargs):
+
         # 이 생성자 매개변수도 self.ambient_camera_rotation에 저장만 되고, 라이브러리 어디에서도 읽지 않아요(업스트림이 이래요)
-        super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTM 창을 만들어요
-        win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 연결해요
-        self.play = win.play   # 씬 메서드들은 내부에서 self.play를 호출하므로 먼저 창에 연결해요
-        axes = ThreeDAxes()   # 기본 3D 축
-        cube = Cube(side_length=1.5).set_color(BLUE)   # 기준이 될 파란 큐브
-        cap = Text("", font_size=30, color=YELLOW)   # 상단 캡션 텍스트(내용은 나중에 교체)
-        self.add_fixed_in_frame_mobjects(cap)   # 제목을 화면에 고정해요
-        cap.to_edge(UP)   # 제목을 프레임 상단으로 옮겨요
-        self.add(axes, cube, cap)   # 축, 큐브, 제목을 씬에 추가해요
-        self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   # 회전하는지 구분할 수 있도록 먼저 사선 뷰를 설정해요
-        say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   # 큐브를 페이드인해요
-        win.play(Wait(1.5))   # 프레임이 꿈쩍하지 않아요: 아무도 이 매개변수를 읽지 않아요
-        self.begin_ambient_camera_rotation(rate=0.15)   # 주변 회전은 메서드를 통해서만 동작해요
-        say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   # 이제 돌기 시작해요
-        self.stop_ambient_camera_rotation()   # 정지해요
-        win.play(Wait(0.3))   # 0.3초 멈추고 마무리해요
-        win.close()   # RTM 창을 닫아요
 ```
 
 이 코드가 하는 일: 생성자 매개변수에 관한 세 개의 클립을 연달아 보여줘요.
@@ -176,28 +131,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # 애니메이션 없이 새 뷰로 즉시 점프해요
-        win.play(Wait(0.8))   # 결과를 보기 위해 0.8초 멈춰요
-
+        win.play(Wait(1.5))   #hold 2.4s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   # 새 phi/theta로 궤도를 애니메이션해요
-        win.play(Wait(0.3))   # 0.3초 멈춰요
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
+        win.play(Wait(0.8))   # 결과를 보기 위해 1.5초 멈춰요
+
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   # 뷰 축을 중심으로 프레임을 25° 롤해요
-        win.play(Wait(0.3))   # 0.3초 멈춰요
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # 뷰 축을 중심으로 프레임을 25° 롤해요
+        win.play(Wait(0.8))   # 0.8초 멈춰요
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   # 1.8배로 확대해요
-        win.play(Wait(0.3))   # 0.3초 멈춰요
+        self.move_camera(zoom=1.8, run_time=1.5)   # 1.8배로 확대해요
+        win.play(Wait(0.8))   # 0.8초 멈춰요
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   # 프레임 중심을 큐브 위로 옮겨요
-        win.play(Wait(0.6))   # 0.6초 멈춰요
+        self.move_camera(frame_center=cube, run_time=1.5)   # 프레임 중심을 큐브 위로 옮겨요
+        win.play(Wait(1.2))   # 1.2초 멈춰요
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # phi/theta/gamma/zoom을 한 번에 초기화해요
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   # 0.5초 멈추고 마무리해요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -260,19 +215,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   # 수직축을 중심으로 초당 0.15라디안씩 일정하게 궤도 회전해요
-        win.play(Wait(1.6))   # 도는 동안 계속 기다려야 프레임이 계속 회전해요
+        win.play(Wait(2.5))   # 도는 동안 계속 기다려야 프레임이 계속 회전해요
         self.stop_ambient_camera_rotation()   # 정지해요(about은 begin에 넘긴 것과 같아야 해요)
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   # 극각 방향 회전으로 전환해요
-        win.play(Wait(1.6))   # 도는 동안 계속 기다려요
+        win.play(Wait(2.5))   # 도는 동안 계속 기다려요
         self.stop_ambient_camera_rotation(about="phi")   # 정지해요
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   # 깊이감을 위해 현재 뷰 주변에서 살짝 흔들어요
+        win.play(Wait(2.5))   #keep waiting while it wobbles
+        self.stop_3dillusion_camera_rotation()   #stop
         win.play(Wait(1.6))   # 흔들리는 동안 계속 기다려요
-        self.stop_3dillusion_camera_rotation()   # 정지해요
-        win.play(Wait(0.3))   # 0.3초 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -328,16 +283,24 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # 라벨: 방향만 잠그고 위치는 여전히 3D 공간에 있어요
         self.add(axes, cube, tag)   # 축, 큐브, 라벨을 씬에 추가해요(제목은 이미 고정됨)
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # 사선 뷰를 설정해요
-        win.play(Wait(0.8))   # 두 객체의 위치를 보기 위해 0.8초 멈춰요
+        win.play(Wait(1.5))   # 두 객체의 위치를 보기 위해 1.5초 멈춰요
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # 90° 궤도 회전: 제목은 꿈쩍하지 않고, 라벨은 큐브와 함께 프레임 안에서 움직여요
-        win.play(Wait(0.4))   # 0.4초 멈춰요
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # 90° 궤도 회전: 제목은 꿈쩍하지 않고, 라벨은 큐브와 함께 프레임 안에서 움직여요
+        win.play(Wait(0.9))   # 0.9초 멈춰요
 
         self.remove_fixed_in_frame_mobjects(title)   # 화면 고정을 해제해요
         self.remove_fixed_orientation_mobjects(tag)   # 방향 잠금을 해제해요
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # 한 번 더 궤도 회전: 두 객체 모두 평범한 3D 객체가 되어 뷰와 함께 기울어요
-        win.play(Wait(0.4))   # 0.4초 멈추고 마무리해요
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # 한 번 더 궤도 회전: 두 객체 모두 평범한 3D 객체가 되어 뷰와 함께 기울어요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
+AXIS_CFG = {
+    "num_axis_pieces": 1,
+    "axis_config": {
+        "unit_size": 2,
+        "numbers_with_elongated_ticks": [0, 1, 2],
+        "stroke_width": 2,
+    },
+}
 ```
 
 이 코드가 하는 일: 먼저 사선 뷰를 설정해 두 객체의 초기 상태를 보여줘요 — 노란 제목은 화면 상단에 붙어 있고, 초록 라벨은 3D 공간에서 큐브 위에 매달려 있어요.
@@ -442,9 +405,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # 축, 구, 제목을 씬에 추가해요
         self.set_camera_to_default_position()   # default_angled_camera_position(phi=70° theta=-110°)으로 돌아가요
         print("default view:", self.get_default_camera_position())   # 기본 뷰를 콘솔에 출력해요
-        win.play(Wait(0.8))   # 기본 사선 뷰를 보기 위해 0.8초 멈춰요
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   # 깊이감을 보여주도록 궤도 회전해요
-        win.play(Wait(0.4))   # 0.4초 멈추고 마무리해요
+        win.play(Wait(1.5))   # 기본 사선 뷰를 보기 위해 1.5초 멈춰요
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # 깊이감을 보여주도록 궤도 회전해요
+        win.play(Wait(1.6))   # 1.6초 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 

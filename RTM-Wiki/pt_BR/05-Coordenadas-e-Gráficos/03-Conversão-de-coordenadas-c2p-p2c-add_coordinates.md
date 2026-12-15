@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # sistema de coordenadas sem setas
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # nomes dos eixos
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # rótulo de descrição do método
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # o sistema de coordenadas e os rótulos aparecem juntos
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # o sistema de coordenadas e os rótulos aparecem juntos
 
         p = ax.c2p(2, 1.5)   # "c2p": coordenadas de dados -> coordenadas de tela, a única forma correta de posicionar elementos
         dot = Dot(p, color=GREEN)   # um ponto verde no resultado de c2p
         coords = ax.p2c(p)   # "p2c": coordenadas de tela -> coordenadas de dados (o inverso de c2p)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # mostra o resultado da leitura de volta na tela
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # o ponto verde e o texto de leitura aparecem com fade in
-        win.play(Wait(0.6))   # pausa de 0.6s para ver o resultado da leitura de volta
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # o ponto verde e o texto de leitura aparecem com fade in
+        win.play(Wait(1.2))   # pausa de 2.0s para ver o resultado da leitura de volta
 
         q = ax @ (1, -2)   # a forma "@": equivalente a ax.c2p(1, -2)
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # autoverificação de ida e volta: p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # um ponto amarelo no resultado de @
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # o ponto amarelo e o rótulo aparecem com fade in
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # o ponto amarelo e o rótulo aparecem com fade in
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # conversão em lote: passe dois arrays de mesmo comprimento para calcular 3 pontos de uma vez
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # três pontos azuis posicionados na diagonal
-        win.play(FadeIn(dots3), run_time=0.4)   # os três pontos azuis aparecem com fade in
-        win.play(Wait(0.6))   # aguarda 0.6 s
+        win.play(FadeIn(dots3), run_time=0.9)   # os três pontos azuis aparecem com fade in
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

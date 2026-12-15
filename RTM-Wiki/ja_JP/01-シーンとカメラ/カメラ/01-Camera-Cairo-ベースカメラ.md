@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   # 参照用の青い正方形
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   # 上部にキャプション
         self.add(sq, cap)   # 正方形とキャプションをシーンに追加
-        win.play(FadeIn(sq), run_time=0.5)   # 正方形がフェードイン: この時点ではまだデフォルトの黒背景
-        win.play(Wait(0.4))   # 0.4秒保持
+        win.play(FadeIn(sq), run_time=1.0)   # 正方形がフェードイン: この時点ではまだデフォルトの黒背景
+        win.play(Wait(0.9))   # 0.9秒保持
         self.camera.background_color = "#1E3A5F"   # 背景色を変更: 割り当ては即座に反映
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   # キャプションを背景色に合わせて置換
-        win.play(Wait(0.8))   # 0.8秒保持して紺色の背景を確認
+        win.play(Wait(1.5))   # 1.5秒保持して紺色の背景を確認
         self.camera.background_opacity = 0.6   # 背景不透明度を変更: 読み書き可能
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   # 不透明度を読み取る: 出力は不透明な MP4
         self.add(info)   # 読み取り値をシーンに追加
-        win.play(Wait(0.8))   # 0.8秒保持: 画面はフェードしない
+        win.play(Wait(1.6))   # 1.6秒保持: 画面はフェードしない
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   # 最初の読み取り: 正方形 True、円 False
         self.add(near, far, cap, info)   # 4つのオブジェクトをシーンに追加
-        win.play(FadeIn(near), run_time=0.5)   # 正方形がフェードイン
-        win.play(Wait(0.5))   # 0.5秒保持
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   # 正方形をビューファインダー外に押し出す
+        win.play(FadeIn(near), run_time=1.0)   # 正方形がフェードイン
+        win.play(Wait(1.0))   # 1.0秒保持
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   # 正方形をビューファインダー外に押し出す
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   # 2回目の読み取り: 正方形は False に変わる
-        win.play(Wait(0.8))   # 0.8秒保持して終了
+        win.play(Wait(1.6))   # 1.6秒保持して終了
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   # 低い z 順序: 追加順のみで描画するときに上になる
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   # 上部にキャプション
         self.add(a, b, cap)   # a と b をシーンに追加
-        win.play(Wait(1.0))   # 1.0秒保持: 青が上 (z_index でソートして描画)
+        win.play(Wait(1.7))   # 1.7秒保持: 青が上 (z_index でソートして描画)
         self.camera.use_z_index = False   # z 順序をオフ: 追加順で描画に切り替え
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   # キャプションを更新
-        win.play(Wait(1.0))   # 1.0秒保持: 赤が上 (後から追加したものが上)
+        win.play(Wait(1.7))   # 1.7秒保持: 赤が上 (後から追加したものが上)
         win.close()   # RTM ウィンドウを閉じる
 ```
 

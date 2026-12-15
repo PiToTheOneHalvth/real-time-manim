@@ -47,7 +47,7 @@ class BraceDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("16-Brace", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— direction: ブレースがオブジェクトのどの側にあるか ——
         group = VGroup()
@@ -57,16 +57,16 @@ class BraceDemo(Scene):
             lbl = br.get_text(name, buff=0.06)   # "get_text" メソッド: kwargs は put_at_tip (つまり next_to の buff) にのみ渡される
             lbl.scale(0.55).set_color(GREY_B)   # Tex のフォントサイズ/色は後で設定する必要がある (get_text はそれらの kwargs を受け取らない)
             group.add(sq, br, lbl)
-            win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=0.45)   # 4方向が次々に現れる
-        win.play(FadeOut(group), run_time=0.3)
+            win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   # 4方向が次々に現れる
+        win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness: オブジェクトからの間隔、角の鋭さ ——
         sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   # "buff / sharpness" パラメータ
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   # "get_text" メソッド
         lbl2.scale(0.6).set_color(GREY_B)
-        win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=0.6)
-        win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.25)
+        win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
+        win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
         # —— stroke_width / fill_opacity / background_stroke_width / background_stroke_color ——
         ln = Line(LEFT * 2.2, RIGHT * 2.2, color=BLUE)
@@ -74,24 +74,24 @@ class BraceDemo(Scene):
                     background_stroke_width=10, background_stroke_color=RED)   # "stroke_width / fill_opacity / background_*" パラメータ
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   # "get_text" メソッド (Tex は数学モード: 文字列にアンダースコアを入れない)
         lbl3.scale(0.5).set_color(GREY_B)
-        win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=0.7)
-        win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.25)
+        win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
+        win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— methods: get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   # "get_tex" メソッド: MathTex ラベルに切り替える
         lbl4.scale(0.7).set_color(TEAL)
-        win.play(FadeIn(lbl4), run_time=0.4)
+        win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   # "get_tip()" メソッド: 先端の座標を取得
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   # "get_direction()" メソッド: 向きベクトルを取得
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
                    font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
-        win.play(FadeIn(dot), FadeIn(cap), run_time=0.4)
-        win.play(FadeOut(lbl4), run_time=0.25)   # 先端のラベルと get_tex のラベルは位置が重なる; 先に古い方を取り除く
+        win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
+        win.play(FadeOut(lbl4), run_time=0.7)   # 先端のラベルと get_tex のラベルは位置が重なる; 先に古い方を取り除く
         tag = Text("put_at_tip", font_size=22, color=PURPLE)
         br3.put_at_tip(tag)   # "put_at_tip(mob)" メソッド: オブジェクトを先端に配置
-        win.play(FadeIn(tag), run_time=0.4)
-        win.play(Wait(0.4))   # 結果を見るために少し止める
+        win.play(FadeIn(tag), run_time=0.9)
+        win.play(Wait(1.6))   # 結果を見るために少し止める
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -148,29 +148,29 @@ class BraceTextDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("16-BraceText", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 既定: label_constructor=Text、ブレースは下側 ——
         sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
         bt = BraceText(sq, "square", font_size=28)   # "obj / text" パラメータ
-        win.play(Create(sq), GrowFromCenter(bt), run_time=0.6)   # テキストは自動的に先端のすぐ外側に配置される
+        win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   # テキストは自動的に先端のすぐ外側に配置される
 
         # —— label_constructor: ラベルを MathTex に切り替える ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([0.6, 0.9, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   # "label_constructor" パラメータ
-        win.play(Create(sq2), GrowFromCenter(bt2), run_time=0.6)
+        win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config: 方向、間隔、ブレースのスタイル ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.4, -1.6, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   # "brace_direction / buff / brace_config" パラメータ
-        win.play(Create(sq3), GrowFromCenter(bt3), run_time=0.7)
+        win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— ブレースを上に、より大きなフォントで ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([2.8, -2.2, 0])
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
         bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   # "font_size" パラメータ
-        win.play(Create(sq4), GrowFromCenter(bt4), run_time=0.7)
-        win.play(Wait(0.5))   # 結果を見るために少し止める
+        win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
+        win.play(Wait(1.6))   # 結果を見るために少し止める
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -227,29 +227,29 @@ class BraceLabelDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("16-BraceLabel", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 既定: label_constructor=MathTex ——
         sq = Square(side_length=2.0, color=BLUE).move_to([0, 0.6, 0])
         bl = BraceLabel(sq, r"2 \times 2")   # "obj / text" パラメータ
-        win.play(Create(sq), bl.creation_anim(), run_time=0.6)   # "creation_anim" メソッド
+        win.play(Create(sq), bl.creation_anim(), run_time=1.2)   # "creation_anim" メソッド
 
         # —— change_label: ラベルテキストを入れ替える ——
         old_label = bl.label   # 登場アニメーションは古いラベルをシーンに別々に追加する: ラベル変更時にはそれも取り除く
         bl.change_label(r"\sqrt{2}")   # "change_label(*text)" メソッド
-        win.play(FadeOut(old_label), FadeIn(bl.label), run_time=0.5)
+        win.play(FadeOut(old_label), FadeIn(bl.label), run_time=1.0)
 
         # —— shift_brace: ブレースを反対側に移動 (テキストも追従) ——
         bl2 = BraceLabel(sq, "LEFT", brace_direction=LEFT, font_size=30,
                          brace_config={"color": TEAL})   # "brace_direction / font_size / brace_config" パラメータ
         bl.shift_brace(sq)   # "shift_brace(obj)" メソッド: オブジェクトに再アタッチ
-        win.play(GrowFromCenter(bl2), run_time=0.6)   # 比較用に左側にもう1つ
+        win.play(GrowFromCenter(bl2), run_time=1.2)   # 比較用に左側にもう1つ
 
         # —— change_brace_label: オブジェクトとラベルを変更 ——
         sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   # "change_brace_label(obj, *text)" メソッド
-        win.play(Create(sq2), run_time=0.5)
-        win.play(Wait(0.5))   # 結果を見るために少し止める
+        win.play(Create(sq2), run_time=1.0)
+        win.play(Wait(1.6))   # 結果を見るために少し止める
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -301,7 +301,7 @@ class BraceBetweenDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("16-BraceBetweenPoints", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— direction=DOWN: 2つの水平な点の下に ——
         a, b = LEFT * 4.0 + UP * 1.4, RIGHT * 1.0 + UP * 1.4
@@ -310,16 +310,16 @@ class BraceBetweenDemo(Scene):
         bb = BraceBetweenPoints(a, b, direction=DOWN, color=GREEN)   # "point_1 / point_2 / direction" パラメータ
         lbl = bb.get_text("distance")   # "get_text" メソッド
         lbl.scale(0.6).set_color(GREY_B)
-        win.play(FadeIn(d1), FadeIn(d2), GrowFromCenter(bb), FadeIn(lbl), run_time=0.7)
+        win.play(FadeIn(d1), FadeIn(d2), GrowFromCenter(bb), FadeIn(lbl), run_time=1.3)
 
         # —— direction=UP: 同じ2点の上に ——
         bb2 = BraceBetweenPoints(a, b, direction=UP, color=ORANGE)   # パラメータを UP に切り替え
-        win.play(GrowFromCenter(bb2), run_time=0.5)
+        win.play(GrowFromCenter(bb2), run_time=1.0)
 
         # —— get_tex: 数式をラベルとして使用; 同じオブジェクトにラベルを付けるだけでよい ——
         lbl2 = bb2.get_tex(r"\Delta x")   # "get_tex" メソッド
         lbl2.scale(0.7).set_color(TEAL)
-        win.play(FadeIn(lbl2), run_time=0.5)
+        win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— 2つの垂直な点 + LEFT 方向 ——
         c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
@@ -327,8 +327,8 @@ class BraceBetweenDemo(Scene):
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)
         win.play(FadeIn(Dot(c, color=YELLOW)), FadeIn(Dot(d, color=YELLOW)),
-                 GrowFromCenter(bb3), FadeIn(lbl3), run_time=0.7)
-        win.play(Wait(0.5))   # 結果を見るために少し止める
+                 GrowFromCenter(bb3), FadeIn(lbl3), run_time=1.3)
+        win.play(Wait(1.6))   # 結果を見るために少し止める
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -379,29 +379,29 @@ class ArcBraceDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("16-ArcBrace", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 弧にブレースを追加: direction=RIGHT ——
         arc = Arc(radius=1.4, start_angle=0, angle=90 * DEGREES, color=BLUE).move_to([-3.2, 0.4, 0])
         ab = ArcBrace(arc, direction=RIGHT, color=ORANGE)   # "arc / direction" パラメータ
-        win.play(Create(arc), GrowFromCenter(ab), run_time=0.7)
+        win.play(Create(arc), GrowFromCenter(ab), run_time=1.3)
 
         # —— direction=LEFT: 弧の反対側に振れる ——
         ab2 = ArcBrace(arc, direction=LEFT, color=TEAL)   # パラメータを LEFT に切り替え
-        win.play(GrowFromCenter(ab2), run_time=0.5)
+        win.play(GrowFromCenter(ab2), run_time=1.0)
 
         # —— 独自の弧: より大きな弧 + ラベル ——
         arc2 = Arc(radius=1.4, start_angle=90 * DEGREES, angle=90 * DEGREES, color=GREEN).move_to([3.2, 0.4, 0])
         ab3 = ArcBrace(arc2, direction=RIGHT, color=PURPLE)
         lbl = ab3.get_text("90 deg")   # "get_text" メソッド
         lbl.scale(0.6).set_color(GREY_B)
-        win.play(Create(arc2), GrowFromCenter(ab3), FadeIn(lbl), run_time=0.7)
+        win.play(Create(arc2), GrowFromCenter(ab3), FadeIn(lbl), run_time=1.3)
 
         # —— arc=None: 既定では単位円 ——
         ab4 = ArcBrace(direction=RIGHT, color=RED).move_to([0, -2.2, 0])   # "arc=None" パラメータ
         cap = Text("arc=None (unit circle)", font_size=20, color=GREY_B).next_to(ab4, DOWN, buff=0.35)
-        win.play(GrowFromCenter(ab4), FadeIn(cap), run_time=0.7)
-        win.play(Wait(0.5))   # 結果を見るために少し止める
+        win.play(GrowFromCenter(ab4), FadeIn(cap), run_time=1.3)
+        win.play(Wait(1.6))   # 結果を見るために少し止める
         win.close()   # RTM ウィンドウを閉じる
 ```
 

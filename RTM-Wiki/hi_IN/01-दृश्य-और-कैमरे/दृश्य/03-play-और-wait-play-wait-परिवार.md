@@ -103,28 +103,22 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #स्क्रीन के शीर्ष पर वर्तमान रूप दिखाएँ
         sq = Square(color=BLUE).shift(DOWN)   #एक स्थिर वर्ग, ताकि स्पष्ट हो कि प्रतीक्षा के दौरान चित्र वास्तव में नहीं हिलता
         self.add(tag, sq)   #लेबल और वर्ग को scene में जोड़ें
-        win.play(FadeIn(sq), run_time=0.3)   #पहले 0.3 सेकंड के लिए फ़ेड इन
+        win.play(FadeIn(sq), run_time=0.3)   #पहले 0.8 सेकंड के लिए फ़ेड इन
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #RTM रूप: win.play(Wait(seconds))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #manim रूप: self.play के माध्यम से अग्रेषित, 0.5 सेकंड प्रतीक्षा
+            self.wait(0.5)   #manim रूप: self.play के माध्यम से अग्रेषित, 1.0 सेकंड प्रतीक्षा
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #चित्र को स्थिर करने वाला pause, 0.3 सेकंड प्रतीक्षा
+            self.pause(0.3)   #चित्र को स्थिर करने वाला pause, 0.8 सेकंड प्रतीक्षा
         else:
             self.wait_until(lambda: True, max_time=0.3)   #सशर्त प्रतीक्षा; पहले फ़्रेम के बाद कंडीशन सत्य है, इसलिए प्रतीक्षा तुरंत समाप्त हो जाती है
         win.close()   #RTM विंडो बंद करें
 
 
-class WaitSelf(WaitDemo):
-    FLAVOR = "self_wait"   #self.wait पर स्विच करें
 
 
-class WaitPause(WaitDemo):
-    FLAVOR = "self_pause"   #self.pause पर स्विच करें
 
 
-class WaitUntil(WaitDemo):
-    FLAVOR = "wait_until"   #self.wait_until पर स्विच करें
 ```
 
 यह कोड क्या करता है: स्क्रीन के शीर्ष पर दिखता है कि कौन-सा प्रतीक्षा रूप उपयोग में है, वर्ग 0.3 सेकंड के लिए फ़ेड इन होता है, फिर `FLAVOR` द्वारा चार प्रतीक्षाओं में से एक चुनी जाती है, जिसके दौरान चित्र पूरी तरह स्थिर रहता है।
@@ -179,16 +173,18 @@ class UpdaterDemo(Scene):
         self.play = win.play   #एक scene मेथड आंतरिक रूप से self.play कॉल करता है, इसलिए पहले इसे जोड़ें
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject-स्तरीय updater द्वारा चलाया जाने वाला वर्ग
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #scene-स्तरीय updater द्वारा चलाया जाने वाला वर्ग
-        self.add(mob, via_scene)   #दोनों वर्ग स्क्रीन पर रखें
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #बाईं ओर लेबल
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #दाईं ओर लेबल
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
+        self.add(mob, via_scene, lbl1, lbl2)   #label on the right
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject स्तर: RTM इसे प्रत्येक फ़्रेम पर चलाता है, वर्ग ऊपर चलता रहता है
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #scene स्तर: RTM इसे प्रत्येक फ़्रेम पर चलाता है
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #caption moves with the square
 
         self.add_updater(scene_updater)   #फ़ंक्शन को scene पर पंजीकृत करें
-        win.play(Wait(0.5))   #0.5 सेकंड प्रतीक्षा: नीला वर्ग ऊपर चलता है और लाल वर्ग भी
+        win.play(Wait(0.5))   #1.0 सेकंड प्रतीक्षा: नीला वर्ग ऊपर चलता है और लाल वर्ग भी
         self.remove_updater(scene_updater)   #scene-स्तरीय updater हटाएँ
         mob.clear_updaters()   #mobject-स्तरीय updater हटाएँ, नीला वर्ग रुक जाता है
         win.play(Wait(0.5))   #और 0.5 सेकंड प्रतीक्षा: कोई भी वर्ग नहीं हिलता

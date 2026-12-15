@@ -56,7 +56,7 @@ class GuideLinesDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("02b-guide-lines", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # un système de coordonnées avec les nombres des graduations
@@ -68,13 +68,13 @@ class GuideLinesDemo(Scene):
             1, ax.c2p(3, -2), line_func=Line, color=GREEN)   # tirer une ligne pleine depuis l'axe des y (index=1) jusqu'au point
         lab = Text("vertical / lines_to_point / from_axis(1, Line)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette de description de la méthode
-        win.play(Create(ax), run_time=0.8)   # dessiner le système de coordonnées
-        win.play(FadeIn(lab), run_time=0.3)   # l'étiquette de description apparaît en fondu
-        win.play(FadeIn(dot), run_time=0.3)   # le point cible apparaît en fondu
-        win.play(Create(vline), run_time=0.6)   # la ligne verticale bleue en pointillés s'étend de l'axe des x jusqu'au point
-        win.play(Create(both), run_time=0.6)   # les lignes de repère horizontale et verticale grises
-        win.play(Create(solid), run_time=0.6)   # la ligne pleine verte relie l'axe des y au point
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(Create(ax), run_time=1.5)   # dessiner le système de coordonnées
+        win.play(FadeIn(lab), run_time=0.8)   # l'étiquette de description apparaît en fondu
+        win.play(FadeIn(dot), run_time=0.8)   # le point cible apparaît en fondu
+        win.play(Create(vline), run_time=1.2)   # la ligne verticale bleue en pointillés s'étend de l'axe des x jusqu'au point
+        win.play(Create(both), run_time=1.2)   # les lignes de repère horizontale et verticale grises
+        win.play(Create(solid), run_time=1.2)   # la ligne pleine verte relie l'axe des y au point
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -125,7 +125,7 @@ class LineGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("02b-plot_line_graph", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ax = Axes(x_range=[0, 5, 1], y_range=[0, 5, 1],
                   x_length=8, y_length=5).add_coordinates()   # un système de coordonnées du premier quadrant
@@ -134,11 +134,11 @@ class LineGraphDemo(Scene):
                                 line_color=GOLD_E, stroke_width=4)   # paramètres « line_color »/« stroke_width » : couleur et épaisseur de trait de la polyligne
         lab = Text("plot_line_graph(x=[0,1.5,2.8,4], y=[1,3,4,2.5])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette de description des paramètres
-        win.play(Create(ax), run_time=0.7)   # dessiner le système de coordonnées
-        win.play(FadeIn(lab), run_time=0.3)   # l'étiquette de description apparaît en fondu
-        win.play(Create(lg["line_graph"]), run_time=1.0)   # la polyligne elle-même (la clé « line_graph » du VDict retourné)
-        win.play(FadeIn(lg["vertex_dots"]), run_time=0.5)   # les points aux sommets (la clé « vertex_dots »)
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(Create(ax), run_time=1.3)   # dessiner le système de coordonnées
+        win.play(FadeIn(lab), run_time=0.8)   # l'étiquette de description apparaît en fondu
+        win.play(Create(lg["line_graph"]), run_time=1.7)   # la polyligne elle-même (la clé « line_graph » du VDict retourné)
+        win.play(FadeIn(lg["vertex_dots"]), run_time=1.0)   # les points aux sommets (la clé « vertex_dots »)
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

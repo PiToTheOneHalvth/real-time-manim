@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # as quatro formas reveladas uma a uma
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # o rótulo aparece de baixo
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # o rótulo aparece de baixo
         self.add(g1)   # os submobjects recebem set_opacity(0) na construção, então adicione à cena primeiro
         win.play(
             ShowIncreasingSubsets(                  # parâmetro "group"
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # parâmetro "suspend_mobject_updating"
                 int_func=np.floor,                  # parâmetro "int_func": arredonda o número revelado
                 reverse_rate_function=False,        # parâmetro "reverse_rate_function"
-                run_time=2.0,                       # parâmetro "run_time"
+                run_time=3.2,                       # parâmetro "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pausa 0.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # rótulo de assinatura
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # as quatro formas piscando alternadamente
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # o rótulo aparece de baixo
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # o rótulo aparece de baixo
         self.add(g2)   # definido como 0 na construção, então adicione à cena primeiro
         win.play(
             ShowSubmobjectsOneByOne(                # parâmetro "group"
                 g2,
                 int_func=np.ceil,                   # parâmetro "int_func": a função de arredondamento
-                run_time=2.0,                       # parâmetro "run_time"
+                run_time=3.2,                       # parâmetro "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pausa 0.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo de assinatura em duas linhas
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # as quatro formas voando em uma espiral
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # o rótulo aparece de baixo
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # o rótulo aparece de baixo
         # não adicione antecipadamente: SpiralIn move os submobjects para o início da espiral na construção e entra na cena como introducer
         win.play(
             SpiralIn(g3,                            # parâmetro "shapes"
                      scale_factor=6,                # parâmetro "scale_factor": não padrão (padrão 8)
                      fade_in_fraction=0.3,          # parâmetro "fade_in_fraction"
-                     run_time=1.8),                 # parâmetro "run_time"
-            run_time=1.8,
+                     run_time=2.9),                 # parâmetro "run_time"
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # pausa 0.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 

@@ -58,29 +58,21 @@ class ZoomBase(ZoomedScene):
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         target = make_target()   # the small target to zoom in on
         self.add(target)   # add it to the scene (it is too small to read here)
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # top title shows the current constructor parameters
+        corner = self.KW.get("zoomed_display_corner", UP + RIGHT)   #which corner the zoom window sits in
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(
+            DOWN if corner[1] > 0 else UP)   #caption on the opposite side from the zoom window
         self.add(cap)   # add it to the scene (in a 2D scene text is pinned to the screen by default)
         self.activate_zooming(animate=False)   # switch zooming on: the small window appears instantly, no animation
         self.zoomed_camera.frame.move_to(target)   # put the magnifier's view frame over the target
-        win.play(Wait(0.8))   # pause 0.8s to see the zoomed result
-        win.play(target.animate.shift(RIGHT * 1.2), run_time=1.2)   # move the target right, out of the view frame
-        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=0.8)   # the view frame follows it
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 2.4s to see the zoomed result
+        win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   # move the target right, out of the view frame
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   # the view frame follows it
+        win.play(Wait(1.6))   # pause 1.6s and finish
         win.close()   # close the RTM window
 
 
-class ZoomA(ZoomBase):
-    LABEL = "zoom_factor=0.15 display 3x3 corner=UP+RIGHT"   # the default step: frame at 15%
-    KW = {"zoom_factor": 0.15,
-          "zoomed_display_height": 3, "zoomed_display_width": 3,
-          "zoomed_display_corner": UP + RIGHT}
 
 
-class ZoomB(ZoomBase):
-    LABEL = "zoom_factor=0.08 display 4x2.5 corner=DOWN+LEFT"   # the harsher step: frame at 8% = about 12x zoom
-    KW = {"zoom_factor": 0.08,
-          "zoomed_display_height": 2.5, "zoomed_display_width": 4,
-          "zoomed_display_corner": DOWN + LEFT, "zoomed_display_corner_buff": 0.3}
 ```
 
 Что делает этот код: каждый клип размещает цель, слишком мелкую для чтения (небольшой текст + две маленькие точки), `activate_zooming(animate=False)` заставляет небольшое окно появиться мгновенно, а затем кадр вида увеличения через `move_to` перемещается на цель — небольшое окно сразу показывает увеличенную картинку. Затем цель уходит вправо за пределы кадра вида (окно становится пустым), а кадр вида перемещается за ней через `animate.move_to`, чтобы снова совместиться.
@@ -138,22 +130,18 @@ class ZoomActivateBase(ZoomedScene):
         self.play = win.play   # with animate=True, activate_zooming calls self.play internally, so wire it to the window first
         target = make_target()   # the small target to zoom in on
         self.add(target)   # add it to the scene
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # top title shows the value of animate
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   # top title shows the value of animate
         self.add(cap)   # add it to the scene
         self.activate_zooming(animate=self.ANIMATE)   # False = the small window appears instantly; True = push the camera in first, then pop the window out
         self.zoomed_camera.frame.move_to(target)   # put the magnifier's view frame over the target
-        win.play(Wait(0.8))   # pause 0.8s to see the zoomed result
+        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #target moves right: the zoom window follows
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #the frame follows
+        win.play(Wait(1.6))   #hold 1.6s to view the zoomed result
         win.close()   # close the RTM window
 
 
-class ZoomNoAnim(ZoomActivateBase):
-    ANIMATE = False   # the small window appears directly
-    LABEL = "activate_zooming(animate=False)"
 
 
-class ZoomAnim(ZoomActivateBase):
-    ANIMATE = True   # play the entrance animations
-    LABEL = "activate_zooming(animate=True)"
 ```
 
 Что делает этот код: базовый класс фиксирует `zoom_factor` на `0.15` и позволяет подклассам менять только `ANIMATE`. В первом клипе `animate=False`: небольшое окно появляется за один кадр, кадр вида сразу попадает на цель и начинает увеличивать; во втором `animate=True`: сначала проигрывается «камера наезжает» (кадр вида сжимается с полного экрана до размера увеличения), затем «небольшое окно выскакивает» (окно разворачивается из угла), и только после завершения анимаций оно совмещается с целью.
@@ -212,8 +200,8 @@ class ManualZoomDemo(ZoomedScene):
 
         # do the three steps of activate_zooming(animate=True) by hand, pacing them yourself:
         self.renderer.camera.add_image_mobject_from_camera(self.zoomed_display)   # (1) register the small window into the main camera
-        win.play(self.get_zoom_in_animation(run_time=1.2))   # (2) "camera pushes in": the view frame shrinks from full screen to the zoom size
-        win.play(self.get_zoomed_display_pop_out_animation(run_time=0.8))   # (3) "small window pops out": it unfolds from the window's position
+        win.play(self.get_zoom_in_animation(run_time=2.0))   # (2) "camera pushes in": the view frame shrinks from full screen to the zoom size
+        win.play(self.get_zoomed_display_pop_out_animation(run_time=1.5))   # (3) "small window pops out": it unfolds from the window's position
         self.add_foreground_mobjects(self.zoomed_camera.frame, self.zoomed_display)   # put the view frame and the small window on top
 
         ratio = self.get_zoom_factor()   # zoom ratio = zoom view-frame height / small-window height
@@ -222,7 +210,7 @@ class ManualZoomDemo(ZoomedScene):
                    font_size=28, color=YELLOW).to_edge(UP)
         self.add(cap)   # add it to the scene
         self.zoomed_camera.frame.move_to(target)   # put the magnifier's view frame over the target
-        win.play(Wait(0.8))   # pause 0.8s to see the zoomed result
+        win.play(Wait(1.6))   # pause 1.6s to see the zoomed result
         win.close()   # close the RTM window
 ```
 

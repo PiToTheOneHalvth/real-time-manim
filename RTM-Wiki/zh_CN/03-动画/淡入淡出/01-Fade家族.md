@@ -48,21 +48,22 @@ class FadeInDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #两行 “FadeIn” 签名标签
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
+                  font_size=24, color=GREY_B)
+        l2 = Text("        lag_ratio=0.0, name='FadeIn')",
+                  font_size=24, color=GREY_B)
+        l3 = Text("FadeIn(c, target_position=ORIGIN)", font_size=24, color=GREY_B)
+        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #两行 “FadeIn” 签名标签
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   #演示对象 “sq”
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   #演示对象 “ci”
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   #标签从下方淡入
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   #标签从下方淡入
         win.play(
             FadeIn(sq,                               #“*mobjects” 之一
                    shift=DOWN,                       #参数 “shift”：从下方进入
                    scale=0.5,                        #参数 “scale”：从半大长回原大
-                   run_time=1.1,                     #参数 “run_time”
+                   run_time=1.8,                     #参数 “run_time”
                    lag_ratio=0.0,                    #参数 “lag_ratio”
                    name="FadeIn(Square)",            #参数 “name”
                    suspend_mobject_updating=True,    #参数 “suspend_mobject_updating”
@@ -70,10 +71,10 @@ class FadeInDemo(Scene):
                    use_override=True),               #参数 “use_override”
             FadeIn(ci,                               #“*mobjects” 之二（另一实例）
                    target_position=ORIGIN,           #参数 “target_position”：从中心飘来
-                   run_time=1.1),                    #参数 “run_time”
-            run_time=1.1, rate_func=smooth,          #play 级 “rate_func”
+                   run_time=1.8),                    #参数 “run_time”
+            run_time=1.8, rate_func=smooth,          #play 级 “rate_func”
         )
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 ```
 
@@ -130,9 +131,9 @@ class FadeOutDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
                   font_size=30, color=GREY_B)
         l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
                   font_size=30, color=GREY_B)
@@ -140,23 +141,23 @@ class FadeOutDemo(Scene):
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   #待淡出的对象 “sq”
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   #待淡出的对象 “ci”
         self.add(lab1, sq, ci)   #演示对象先静态进场景（本样例的主角是 “FadeOut”）
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.0)   FadeOut(ci, scale=0.3, ...)",
+        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   #换行标签（与 lab1 同槽位）
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.4)   #旧标签淡出、新标签就地换上
+        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   #旧标签淡出、新标签就地换上
         win.play(
             FadeOut(sq,                              #“*mobjects” 之一
                     shift=UP,                        #参数 “shift”：朝上飘出
-                    run_time=1.0,                    #参数 “run_time”
+                    run_time=1.7,                    #参数 “run_time”
                     lag_ratio=0.0),                  #参数 “lag_ratio”
             FadeOut(ci,                              #“*mobjects” 之二
                     scale=0.3,                       #参数 “scale”：淡出时缩到 0.3 倍
                     target_position=ORIGIN,          #参数 “target_position”：朝中心淡走
-                    run_time=1.0,                    #参数 “run_time”
+                    run_time=1.7,                    #参数 “run_time”
                     name="FadeOut(Circle)"),         #参数 “name”
-            run_time=1.0, rate_func=linear,          #play 级 “rate_func”
+            run_time=1.7, rate_func=linear,          #play 级 “rate_func”
         )
-        win.play(FadeOut(l3), run_time=0.4)   #标签也淡出
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(FadeOut(l3), run_time=0.9)   #标签也淡出
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 ```
 
@@ -189,7 +190,7 @@ class SwapGroupDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l4 = Text("AnimationGroup(FadeOut(x, shift=UP), FadeIn(y1, y2, shift=UP))",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   #组合签名标签
@@ -198,17 +199,17 @@ class SwapGroupDemo(Scene):
         ya = Circle(radius=0.5, color=YELLOW).move_to(x)   #换上对象一：叠在 “x” 原位
         yb = (Triangle(color=GREEN).scale(0.9)
               .next_to(l4, DOWN, buff=0.7).shift(RIGHT * 2.0))   #换上对象二
-        win.play(FadeIn(l4, shift=DOWN), run_time=0.4)   #标签从下方淡入
-        win.play(Create(x), run_time=0.7)   #先画出要被换下的方块
+        win.play(FadeIn(l4, shift=DOWN), run_time=0.9)   #标签从下方淡入
+        win.play(Create(x), run_time=1.3)   #先画出要被换下的方块
         win.play(
             AnimationGroup(
                 FadeOut(x, shift=UP),                #换下：朝上飘出
                 FadeIn(ya, yb, shift=UP),            #换上：新对象从下方淡入
                 lag_ratio=0.0,                       #参数 “lag_ratio”：同起同落
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.8))   #进行 0.8s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 ```
 

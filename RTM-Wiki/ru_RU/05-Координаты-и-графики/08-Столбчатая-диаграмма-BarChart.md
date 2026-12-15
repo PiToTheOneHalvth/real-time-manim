@@ -63,7 +63,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #вывести заголовок
+        win.play(Write(title), run_time=1.0)   #вывести заголовок
 
         chart = BarChart(values=[-4, 6, -2, 3],   #параметр "values": может быть отрицательным; отрицательные столбцы автоматически направляются вниз
                          bar_names=["one", "two", "three", "four"],   #параметр "bar_names": подписи оси x
@@ -71,9 +71,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #длина обеих осей на экране
                          x_axis_config={"font_size": 24})   #передаётся в Axes: размер шрифта делений оси x
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": подписи значений над столбцами (только возвращает; добавьте их сами)
-        win.play(FadeIn(chart), run_time=0.8)   #вся система координат и столбцы проявляются
-        win.play(FadeIn(labels), run_time=0.4)   #подписи значений проявляются
-        win.play(Wait(0.8))   #ждать 0.8 с
+        win.play(FadeIn(chart), run_time=1.5)   #вся система координат и столбцы проявляются
+        win.play(FadeIn(labels), run_time=0.9)   #подписи значений проявляются
+        win.play(Wait(1.6))   #ждать 1.6 с
         win.close()   #закрыть окно RTM
 ```
 
@@ -105,7 +105,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #вывести заголовок
+        win.play(Write(title), run_time=1.0)   #вывести заголовок
 
         chart = BarChart(values=[3, 4, 2],   #начальные высоты столбцов
                          bar_names=["A", "B", "C"],
@@ -114,12 +114,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #разместить подпись под заголовком
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #система координат и подпись появляются вместе
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #система координат и подпись появляются вместе
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #"change_bar_values": изменить высоты столбцов на месте
-                 run_time=1.0)   #плавный переход через .animate
+                 run_time=1.7)   #плавный переход через .animate
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #изменить их снова
-        win.play(Wait(0.6))   #ждать 0.6 с
+                 run_time=1.7)   #изменить их снова
+        win.play(Wait(1.6))   #ждать 1.6 с
         win.close()   #закрыть окно RTM
 ```
 

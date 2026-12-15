@@ -32,13 +32,13 @@ class AnimateBasicDemo(Scene):
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #red square
         self.add(s)   #add to the scene
-        win.play(s.animate.shift(RIGHT * 1.6), run_time=0.5)   #the plainest ".animate": a shift
-        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=0.6)   #chained: one animation in two steps
-        win.play(s.animate(run_time=0.8, rate_func=there_and_back).shift(DOWN), run_time=0.8)   #play parameters right after ".animate"
+        win.play(s.animate.shift(RIGHT * 1.6), run_time=1.0)   #the plainest ".animate": a shift
+        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=1.2)   #chained: one animation in two steps
+        win.play(s.animate(run_time=1.5, rate_func=there_and_back).shift(DOWN), run_time=1.5)   #play parameters right after ".animate"
         rect = Rectangle(width=2.0, height=1.0, color=ORANGE, fill_opacity=0.6).shift(RIGHT * 3.5)   #orange rectangle
         self.add(rect)   #add to the scene
-        win.play(rect.animate.set(width=5.0), run_time=0.5)   #set with animate: size to the target dimensions
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(rect.animate.set(width=5.0), run_time=1.0)   #set with animate: size to the target dimensions
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 
 
@@ -63,9 +63,9 @@ class OverrideDemo(Scene):
         ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #right: called through animate
         self.add(ds, ds2)   #add to the scene
         ds.pulse(1.4)   #a direct call → goes through the plain method (grows instantly)
-        win.play(Wait(0.5))   #see the instant change
-        win.play(ds2.animate.pulse(1.4), run_time=0.6)   #an ".animate" call → replaced by the returned animation (smooth)
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(Wait(1.0))   #see the instant change
+        win.play(ds2.animate.pulse(1.4), run_time=1.2)   #an ".animate" call → replaced by the returned animation (smooth)
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 
 
@@ -83,8 +83,8 @@ class AddOverrideDemo(Scene):
         print("override_for(Transform) =", FlashSquare.animation_override_for(Transform))   #never registered: None
         sq = FlashSquare(color=TEAL, side_length=1.4, fill_opacity=0.7)   #teal square
         self.add(sq)   #add to the scene
-        win.play(FadeIn(sq), run_time=0.6)   #the code says FadeIn; the registry swaps in FadeOut (the visible object fades out on the spot)
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(FadeIn(sq), run_time=1.2)   #the code says FadeIn; the registry swaps in FadeOut (the visible object fades out on the spot)
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 
 

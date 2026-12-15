@@ -57,27 +57,27 @@ class AreaDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("06-get_area", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # sistema de coordenadas com marcações numéricas
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # a parábola
         lab = Text("get_area(x_range=(0,2)) + bounded_graph",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo resumindo os parâmetros
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # o sistema de coordenadas e o rótulo entram juntos
-        win.play(Create(quad), run_time=0.7)   # desenha a parábola
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # o sistema de coordenadas e o rótulo entram juntos
+        win.play(Create(quad), run_time=1.3)   # desenha a parábola
 
         area = ax.get_area(quad, x_range=(0, 2),   # "get_area": a área sob a curva até o eixo x
                            color=(GREEN_B, GREEN_D), opacity=1)   # parâmetros "color"/"opacity": cor única, lista de gradiente e opacidade
-        win.play(FadeIn(area), run_time=0.6)   # a área com gradiente verde entra com fade
-        win.play(FadeOut(area), run_time=0.3)   # remove-a para abrir espaço para a demonstração entre duas curvas
+        win.play(FadeIn(area), run_time=1.2)   # a área com gradiente verde entra com fade
+        win.play(FadeOut(area), run_time=0.8)   # remove-a para abrir espaço para a demonstração entre duas curvas
 
         bound = ax.plot(lambda x: 3, color=RED)   # a segunda curva y=3
         area2 = ax.get_area(quad, x_range=(-1.5, 1.5),   # "get_area" mais "bounded_graph": a área entre as duas curvas
                             bounded_graph=bound, color=(BLUE_C, GREEN), opacity=0.6)
-        win.play(Create(bound), run_time=0.4)   # desenha a linha de limite superior
-        win.play(FadeIn(area2), run_time=0.6)   # a área entre as duas linhas entra com fade
-        win.play(Wait(0.6))   # aguarda 0.6 s
+        win.play(Create(bound), run_time=0.9)   # desenha a linha de limite superior
+        win.play(FadeIn(area2), run_time=1.2)   # a área entre as duas linhas entra com fade
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -150,29 +150,29 @@ class RiemannDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("06-get_riemann_rectangles", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # sistema de coordenadas com marcações numéricas
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # a parábola sendo aproximada
         lab = Text("dx=0.25 left  ->  dx=0.5 center",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo resumindo os parâmetros
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # o sistema de coordenadas e o rótulo entram juntos
-        win.play(Create(quad), run_time=0.7)   # desenha a parábola
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # o sistema de coordenadas e o rótulo entram juntos
+        win.play(Create(quad), run_time=1.3)   # desenha a parábola
 
         rects = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],   # "get_riemann_rectangles": o grupo de retângulos da soma de Riemann
                                           dx=0.25,   # parâmetro "dx": largura do retângulo
                                           input_sample_type="left",   # parâmetro "input_sample_type": amostragem pela extremidade esquerda
                                           color=YELLOW)   # parâmetro "color": preenchimento com cor única (área negativa com cor invertida automaticamente)
-        win.play(FadeIn(rects), run_time=0.6)   # os retângulos de extremidade esquerda entram com fade
-        win.play(FadeOut(rects), run_time=0.3)   # remove-os e muda para a amostragem pelo ponto médio
+        win.play(FadeIn(rects), run_time=1.2)   # os retângulos de extremidade esquerda entram com fade
+        win.play(FadeOut(rects), run_time=0.8)   # remove-os e muda para a amostragem pelo ponto médio
 
         rects2 = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],
                                            dx=0.5,   # mais largos, então há menos retângulos
                                            input_sample_type="center",   # amostragem pelo ponto médio
                                            color=(BLUE, GREEN))   # lista multicolorida: um gradiente é criado automaticamente
-        win.play(FadeIn(rects2), run_time=0.6)   # os retângulos de ponto médio + gradiente entram com fade
-        win.play(Wait(0.6))   # aguarda 0.6 s
+        win.play(FadeIn(rects2), run_time=1.2)   # os retângulos de ponto médio + gradiente entram com fade
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

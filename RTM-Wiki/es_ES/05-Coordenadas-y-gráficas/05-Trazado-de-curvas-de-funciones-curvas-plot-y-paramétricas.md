@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # sistema de coordenadas con una cuadrícula
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # asíntotas verticales en -2 y 2; acotar primero y a ±60: cerca de los polos la coma flotante produce valores enormes del orden de 1e14 que no se pueden dibujar
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # asíntotas verticales en -2 y 2; acotar primero y a ±60: cerca de los polos la coma flotante produce valores enormes del orden de 1e14 que no se pueden dibujar
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # etiqueta resumen de parámetros
-        win.play(Create(ax), run_time=0.7)   # dibujar la cuadrícula de coordenadas
-        win.play(FadeIn(lab), run_time=0.3)   # la etiqueta resumen aparece con un fundido
+        win.play(Create(ax), run_time=1.3)   # dibujar la cuadrícula de coordenadas
+        win.play(FadeIn(lab), run_time=0.8)   # la etiqueta resumen aparece con un fundido
 
         bad = ax.plot(f, color=RED)   # sin puntos de discontinuidad declarados: en -2 y 2 una línea vertical «los une»
-        win.play(Create(bad), run_time=1.0)   # ver primero la forma incorrecta
-        win.play(FadeOut(bad), run_time=0.4)   # quitar la forma incorrecta
+        win.play(Create(bad), run_time=1.7)   # ver primero la forma incorrecta
+        win.play(FadeOut(bad), run_time=0.9)   # quitar la forma incorrecta
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # parámetros "discontinuities"/"dt": declarar los puntos de discontinuidad y la tolerancia
                        color=GREEN, use_smoothing=False)   # parámetro "use_smoothing": desactivar el suavizado en tramos empinados es más fiel
-        win.play(Create(good), run_time=1.2)   # ahora ver la forma correcta
-        win.play(Wait(0.6))   # esperar 0,6 s
+        win.play(Create(good), run_time=2.0)   # ahora ver la forma correcta
+        win.play(Wait(1.6))   # esperar 0,1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # curva del coseno
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # curva del seno
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # etiqueta resumen del método
-        win.play(Create(g1), run_time=0.9)   # dibujar la curva del coseno
-        win.play(Create(g2), run_time=0.9)   # dibujar la curva del seno (desfasada media celda de la cuadrícula)
-        win.play(FadeIn(lab), run_time=0.4)   # la etiqueta resumen aparece con un fundido
-        win.play(Wait(0.6))   # esperar 0,6 s
+        win.play(Create(g1), run_time=1.6)   # dibujar la curva del coseno
+        win.play(Create(g2), run_time=1.6)   # dibujar la curva del seno (desfasada media celda de la cuadrícula)
+        win.play(FadeIn(lab), run_time=0.9)   # la etiqueta resumen aparece con un fundido
+        win.play(Wait(1.6))   # esperar 0,1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # encuadre cuadrado, para que la figura de Lissajous no se deforme
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # el parámetro "t_range" se pasa a través de **kwargs
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # etiqueta resumen de parámetros
-        win.play(Create(ax), run_time=0.6)   # dibujar el sistema de coordenadas
-        win.play(Create(curve), run_time=1.4)   # dibujar la curva de Lissajous
-        win.play(FadeIn(lab), run_time=0.4)   # la etiqueta resumen aparece con un fundido
-        win.play(Wait(0.6))   # esperar 0,6 s
+        win.play(Create(ax), run_time=1.2)   # dibujar el sistema de coordenadas
+        win.play(Create(curve), run_time=2.3)   # dibujar la curva de Lissajous
+        win.play(FadeIn(lab), run_time=0.9)   # la etiqueta resumen aparece con un fundido
+        win.play(Wait(1.6))   # esperar 0,1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

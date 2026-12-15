@@ -33,10 +33,10 @@ class ShiftDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6)   #蓝色方块
         self.add(sq)   #进场景
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #沿一个向量平移：向右 2
-        win.play(sq.animate.shift(UP * 1.2, LEFT * 4.0), run_time=0.6)   #传多个向量：内部求和，走向左 4、向上 1.2
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #沿一个向量平移：向右 2
+        win.play(sq.animate.shift(UP * 1.2, LEFT * 4.0), run_time=1.2)   #传多个向量：内部求和，走向左 4、向上 1.2
         sq.shift(DOWN * 2.4, RIGHT * 1.2)   #不加 “animate” 是瞬间平移：下 2.4 + 右 1.2
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -49,10 +49,10 @@ class MoveToDemo(Scene):
         dot.move_to(LEFT * 3.0 + UP * 1.6)   #把目标点放到画面左上
         sq = Square(color=RED, side_length=1.2, fill_opacity=0.6)   #要移动的方块
         self.add(dot, sq)   #都进场景
-        win.play(sq.animate.move_to(dot), run_time=0.6)   #默认中心对中心
-        win.play(sq.animate.move_to(RIGHT * 3.0 + UP * 1.6, aligned_edge=UR), run_time=0.6)   #用自己右上角对到目标点
-        win.play(sq.animate.move_to(RIGHT * 3.0 + DOWN * 1.8, coor_mask=np.array([1, 0, 0])), run_time=0.6)   #只对齐 x，y 保持不动
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(sq.animate.move_to(dot), run_time=1.2)   #默认中心对中心
+        win.play(sq.animate.move_to(RIGHT * 3.0 + UP * 1.6, aligned_edge=UR), run_time=1.2)   #用自己右上角对到目标点
+        win.play(sq.animate.move_to(RIGHT * 3.0 + DOWN * 1.8, coor_mask=np.array([1, 0, 0])), run_time=1.2)   #只对齐 x，y 保持不动
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -70,8 +70,8 @@ class NextToDemo(Scene):
         duo.arrange(DOWN, buff=0.2)   #上下排好
         duo.next_to(box, LEFT, buff=0.3, submobject_to_align=duo[1])   #用自己第二个子对象去对齐
         self.add(right, up, low, duo)   #四个邻居进场景
-        win.play(FadeIn(right), FadeIn(up), run_time=0.5)   #右侧、上方的邻居淡入
-        win.play(FadeIn(low), FadeIn(duo), run_time=0.5)   #下对齐的、左侧的一组淡入
+        win.play(FadeIn(right), FadeIn(up), run_time=1.0)   #右侧、上方的邻居淡入
+        win.play(FadeIn(low), FadeIn(duo), run_time=1.0)   #下对齐的、左侧的一组淡入
         ref = VGroup(Square(color=TEAL, side_length=0.6), Square(color=TEAL, side_length=0.6))   #参照组：两个子对象
         ref.arrange(RIGHT, buff=0.2).shift(DOWN * 2.3)   #放到底部
         self.add(ref)   #进场景
@@ -79,8 +79,8 @@ class NextToDemo(Scene):
         tag.arrange(RIGHT, buff=0.1)   #排成一行
         tag.next_to(ref, UP, buff=0.25, index_of_submobject_to_align=1)   #自己和参照物都用第 2 个子对象对齐
         self.add(tag)   #进场景
-        win.play(FadeIn(ref), FadeIn(tag), run_time=0.5)   #参照组与标记淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(ref), FadeIn(tag), run_time=1.0)   #参照组与标记淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -101,8 +101,8 @@ class EdgeCornerDemo(Scene):
         side.to_edge(LEFT, buff=0.3)   #贴左边：y 坐标不受影响
         corner.to_corner(UR, buff=0.5)   #贴右上角，留白 0.5
         self.add(top, bottom, side, corner)   #都进场景
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=0.6)   #四个方块淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   #四个方块淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -114,14 +114,14 @@ class CenterAlignDemo(Scene):
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   #蓝色方块
         sq.shift(LEFT * 3.2 + UP * 1.4)   #先挪到左上
         self.add(sq)   #进场景
-        win.play(sq.animate.center(), run_time=0.6)   #center：回到原点 (0, 0, 0)
+        win.play(sq.animate.center(), run_time=1.2)   #center：回到原点 (0, 0, 0)
         big = Square(color=RED, side_length=2.0, fill_opacity=0.4)   #参照大方块
         big.shift(RIGHT * 3.2)   #放右边
         small = Square(color=YELLOW, side_length=1.0)   #待对齐的小方块
         small.shift(RIGHT * 3.2 + UP * 1.8)   #先放高一点
         self.add(big, small)   #进场景
-        win.play(small.animate.align_to(big, UP), run_time=0.6)   #align_to：上边缘齐平，x 不动
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(small.animate.align_to(big, UP), run_time=1.2)   #align_to：上边缘齐平，x 不动
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

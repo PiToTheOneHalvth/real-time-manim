@@ -40,6 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 class CtorBase(LinearTransformationScene):
     KW = {}            # सबक्लास यहाँ LinearTransformationScene.__init__ को पास करने के लिए कंस्ट्रक्टर पैरामीटर भरते हैं
     LABEL = ""         # सबक्लास यहाँ इस क्लिप का शीर्षक टेक्स्ट भरते हैं
+    NOTE = ""          #subclasses fill in what to look at
     TRANSFORM = False  # True वाले सबक्लास अंत में एक शियर चलाते हैं
 
     def __init__(self, **kwargs):
@@ -52,33 +53,22 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # शीर्ष शीर्षक वर्तमान कंस्ट्रक्टर पैरामीटर दिखाता है
         cap.to_edge(UP)   # शीर्षक को फ़्रेम के ऊपर ले जाएँ
         self.add(cap)   # इसे दृश्य में जोड़ें (setup ग्रिड और आधार सदिश स्वतः जोड़ता है)
-        win.play(Wait(1.3))   # डिफ़ॉल्ट स्टेजिंग देखने के लिए 1.3s रोकें
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            self.add(note)
+        win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # एक क्षैतिज शियर: तभी घोस्ट स्विच दिखता है
-            win.play(Wait(0.6))   # घोस्ट देखने के लिए 0.6s रोकें
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # एक क्षैतिज शियर: तभी घोस्ट स्विच दिखता है
+            win.play(Wait(1.6))   # घोस्ट देखने के लिए 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 
 
-class LtsPlain(CtorBase):
-    LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   # डिफ़ॉल्ट स्टेजिंग
-    KW = {}                                          # खाली dict = manim के डिफ़ॉल्ट
 
 
-class LtsCoords(CtorBase):
-    LABEL = "show_coordinates=True"                 # बैकग्राउंड ग्रिड टिक संख्याएँ दिखाती है
-    KW = {"show_coordinates": True}
 
 
-class LtsBgOff(CtorBase):
-    LABEL = "include_background/foreground_plane=False"   # दोनों ग्रिड तल गए
-    KW = {"include_background_plane": False,              # बैकग्राउंड तल बंद करें
-          "include_foreground_plane": False}              # फ़ोरग्राउंड तल बंद करें: केवल आधार सदिश शेष
 
 
-class LtsGhost(CtorBase):
-    LABEL = "leave_ghost_vectors=True"              # रूपांतरण के बाद आधार सदिशों का घोस्ट रखें
-    KW = {"leave_ghost_vectors": True}
-    TRANSFORM = True                                # यह क्लिप एक रूपांतरण चलाती है
 ```
 
 यह कोड क्या करता है: बेस क्लास कंस्ट्रक्टर पैरामीटर को एक `KW` dict में एकत्र करके `LinearTransformationScene.__init__` को पास करती है, और चारों सबक्लास प्रत्येक एक चरण बदलते हैं।
@@ -138,20 +128,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   # इसे दृश्य में जोड़ें
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # क्षैतिज शियर: पूरी ग्रिड ऊपर और दाएँ झुकती है
-        win.play(Wait(0.5))   # 0.5s रोकें
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # क्षैतिज शियर: पूरी ग्रिड ऊपर और दाएँ झुकती है
+        win.play(Wait(1.0))   # 1.7s रोकें
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   # M का व्युत्क्रम लागू करें, पिछला चरण पूर्ववत होता है
-        win.play(Wait(0.5))   # 0.5s रोकें
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # M का व्युत्क्रम लागू करें, पिछला चरण पूर्ववत होता है
+        win.play(Wait(1.0))   # 1.7s रोकें
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   # M पास करें, इसका परिवर्त लागू होता है (ऊर्ध्वाधर शियर)
-        win.play(Wait(0.5))   # 0.5s रोकें
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # M पास करें, इसका परिवर्त लागू होता है (ऊर्ध्वाधर शियर)
+        win.play(Wait(1.0))   # 1.7s रोकें
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   # inverse transpose लागू करें, मूल ग्रिड पर वापस
-        win.play(Wait(0.6))   # 0.6s रोकें और समाप्त करें
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # inverse transpose लागू करें, मूल ग्रिड पर वापस
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -220,12 +210,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   # tanh इसे सीमित रखता है
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   # पहले तल को उपविभाजित करें, फिर फ़ंक्शन लागू करें
-        win.play(Wait(0.6))   # 0.6s रोकें
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   # पहले तल को उपविभाजित करें, फिर फ़ंक्शन लागू करें
+        win.play(Wait(1.2))   # 2.0s रोकें
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   # फ़ंक्शन को सीधे हर बिंदु पर लागू करें
-        win.play(Wait(0.6))   # 0.6s रोकें और समाप्त करें
+        self.apply_function(squash, run_time=2.5)   # फ़ंक्शन को सीधे हर बिंदु पर लागू करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -305,29 +295,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # बड़ा शीर्ष शीर्षक (स्वतः बैकग्राउंड बार पाता है और फ़ोरग्राउंड लेयर में शामिल होता है)
                        scale_factor=0.9, animate=True)   # animate=True के साथ यह आंतरिक रूप से Write चलाता है
-        win.play(Wait(0.7))   # 0.7s रोकें
+        win.play(Wait(1.3))   # 2.1s रोकें
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # इकाई वर्ग बनाएँ (DrawBorderThenFill)
-        win.play(Wait(0.5))   # 0.5s रोकें
+        win.play(Wait(1.0))   # 1.7s रोकें
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # एक सदिश जोड़ें और इसे moving_vectors में पंजीकृत करें
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.2))   # 2.0s रोकें
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # कॉलम-मैट्रिक्स निर्देशांक लिखें
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.2))   # 2.0s रोकें
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # रूपांतरण पर स्वतः पुनर्लिखित होने वाला लेबल
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.2))   # 2.0s रोकें
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   # 90° घुमाएँ: वर्ग ऊर्ध्वाधर हो जाता है, लेबल मैट्रिक्स के साथ पुनर्लिखित होता है
-        win.play(Wait(0.7))   # 0.7s रोकें और समाप्त करें
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # 90° घुमाएँ: वर्ग ऊर्ध्वाधर हो जाता है, लेबल मैट्रिक्स के साथ पुनर्लिखित होता है
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 

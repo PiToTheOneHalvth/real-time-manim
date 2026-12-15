@@ -45,28 +45,28 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         title = Text("04-rotate_vector", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखें
 
         o = Dot(ORIGIN, radius=0.06, color=WHITE)   #निर्देशांक मूल बिंदु
         v0 = Vector(2.4 * RIGHT, color=GREY_B)   #आधार सदिश: RIGHT स्वयं
         l0 = Text("RIGHT", font_size=18, color=GREY_B).next_to(v0.get_end(), DOWN, buff=0.2)
-        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=0.7)   #पहले आधार तीर बनाएँ
+        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=1.3)   #पहले आधार तीर बनाएँ
 
         v45 = Vector(2.4 * rotate_vector(RIGHT, PI / 4), color=YELLOW)   #डिफ़ॉल्ट अक्ष OUT के चारों ओर 45° CCW घुमाएँ
         a45 = Arc(radius=1.2, start_angle=0, angle=PI / 4, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=5)   #0 → 45° तक चाप
-        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).move_to([1.3, 1.9, 0])   #45° लेबल (चाप के बाहर रखा गया)
-        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=0.7)   #45° घुमाने का परिणाम
+        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).next_to(v45.get_end(), UR, buff=0.25)   #45° label (placed outside the arc)
+        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=1.3)   #45° घुमाने का परिणाम
 
         v90 = Vector(2.4 * rotate_vector(RIGHT, PI / 2), color=GREEN)   #90° घुमाएँ: RIGHT ठीक UP बन जाता है
         a90 = Arc(radius=1.7, start_angle=0, angle=PI / 2, arc_center=ORIGIN,
                   color=GREEN, stroke_width=4)   #0 → 90° तक चाप (बड़ा कोणीय विस्तार)
-        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).move_to([2.1, 0.8, 0])   #90° लेबल
-        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=0.7)   #90° घुमाने का परिणाम
+        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).next_to(v90.get_end(), UP, buff=0.2)   #90° label
+        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=1.3)   #90° घुमाने का परिणाम
         note = Text("rotate_vector(v, angle, axis=OUT) returns a new vector",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #नीचे नोट: मूल सदिश अपरिवर्तित रहता है
-        win.play(FadeIn(note), run_time=0.35)   #नोट फ़ेड-इन होता है
-        win.play(Wait(0.6))   #0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(note), run_time=0.8)   #नोट फ़ेड-इन होता है
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -106,7 +106,7 @@ class AngleCentroidDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         title = Text("04-angle_centroid", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखें
 
         a = Vector([2.6, 0.9, 0], color=RED)   #सदिश 1
         b = Vector([1.1, 2.4, 0], color=BLUE)   #सदिश 2
@@ -116,10 +116,10 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #उनके ध्रुवीय कोण, चाप रखने के लिए उपयोग किए गए
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #दो तीरों के बीच चाप
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.05, 0.45, 0])   #कोण मान
-        win.play(Create(a), FadeIn(la), run_time=0.5)   #पहले v1 बनाएँ
-        win.play(Create(b), FadeIn(lb), run_time=0.5)   #फिर v2 बनाएँ
-        win.play(Create(arc), FadeIn(lt), run_time=0.5)   #कोण मापें
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #कोण मान
+        win.play(Create(a), FadeIn(la), run_time=1.0)   #पहले v1 बनाएँ
+        win.play(Create(b), FadeIn(lb), run_time=1.0)   #फिर v2 बनाएँ
+        win.play(Create(arc), FadeIn(lt), run_time=1.0)   #कोण मापें
 
         pts = [np.array([-3.1, -1.0, 0]), np.array([-1.2, -2.0, 0]),   #चार निचले-बाएँ बिंदु (एक अनियमित चतुर्भुज)
                np.array([-0.7, 0.5, 0]), np.array([-2.9, 1.3, 0])]
@@ -131,12 +131,12 @@ class AngleCentroidDemo(Scene):
         mid = midpoint(pts[0], pts[1])   #निचले किनारे का मध्यबिंदु
         mdot = Dot(mid, radius=0.09, color=GREEN)
         lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
-        win.play(Create(quad), FadeIn(pdots), run_time=0.7)   #अनियमित चतुर्भुज
-        win.play(FadeIn(star), FadeIn(lc), run_time=0.4)   #केन्द्रक चिह्न
-        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.4)   #मध्यबिंदु चिह्न
+        win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #अनियमित चतुर्भुज
+        win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #केन्द्रक चिह्न
+        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #मध्यबिंदु चिह्न
         note = Text("angle_between_vectors -> [0, PI]", font_size=18, color=YELLOW).to_edge(DOWN)
-        win.play(FadeIn(note), run_time=0.35)   #नीचे नोट फ़ेड-इन होता है
-        win.play(Wait(0.6))   #0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(note), run_time=0.8)   #नीचे नोट फ़ेड-इन होता है
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -173,7 +173,7 @@ class PolygonDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         title = Text("04-shoelace_regular_vertices", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखें
 
         verts, sa = regular_vertices(5, radius=1.4, start_angle=PI / 2)   #त्रिज्या-1.4 वाले सम पंचभुज के शीर्ष + प्रारंभ कोण
         poly = Polygon(*verts, color=PURPLE, fill_opacity=0.3, stroke_width=5).shift([-2.3, -0.4, 0])   #बायाँ आधा: सम पंचभुज
@@ -185,8 +185,8 @@ class PolygonDemo(Scene):
         dire = shoelace_direction(np.array(verts))   #घुमाव दिशा: "CW" या "CCW"
         la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #क्षेत्रफल मान
         ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #दिशा
-        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=0.9)   #पूरा पंचभुज दिखाई देता है
-        win.play(FadeIn(la), FadeIn(ld), run_time=0.5)   #क्षेत्रफल और दिशा पंक्तियाँ
+        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #पूरा पंचभुज दिखाई देता है
+        win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #क्षेत्रफल और दिशा पंक्तियाँ
 
         sq = [np.array([1.0, -1.0, 0]), np.array([1.0, 1.0, 0]),   #दायाँ आधा: दक्षिणावर्त क्रम वाला वर्ग
               np.array([3.0, 1.0, 0]), np.array([3.0, -1.0, 0])]   #(निचला-बायाँ → ऊपरी-बायाँ → ऊपरी-दायाँ → निचला-दायाँ)
@@ -197,11 +197,11 @@ class PolygonDemo(Scene):
         sdir = shoelace_direction(np.array(sq))
         lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
         lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
-        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=0.7)   #दक्षिणावर्त वर्ग
-        win.play(FadeIn(lsa), FadeIn(lsd), run_time=0.5)   #इसका क्षेत्रफल और दिशा
+        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #दक्षिणावर्त वर्ग
+        win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #इसका क्षेत्रफल और दिशा
         note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #नीचे नोट: बंद होना चाहिए, np.array होना चाहिए
-        win.play(FadeIn(note), run_time=0.35)   #नीचे नोट: बंद होना चाहिए, np.array होना चाहिए
-        win.play(Wait(0.6))   #0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(note), run_time=0.8)   #नीचे नोट: बंद होना चाहिए, np.array होना चाहिए
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 

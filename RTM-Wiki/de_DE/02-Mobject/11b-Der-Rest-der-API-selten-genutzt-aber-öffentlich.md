@@ -64,17 +64,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # fünf verschiedene verstreute Positionen
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   # zuerst verstreuen
         self.add(v)   # zur Szene hinzufügen
-        win.play(Wait(0.4))   # pausieren, um die anfänglichen verstreuten Positionen zu sehen
+        win.play(Wait(0.9))   # pausieren, um die anfänglichen verstreuten Positionen zu sehen
         v.sort()   #sort: ordnet die Liste von links nach rechts nach der aktuellen Mittelpunkt-x um
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # in Listenreihenfolge ausrichten: Farben nach Position geordnet
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # in Listenreihenfolge ausrichten: Farben nach Position geordnet
         v.invert(recursive=False)   #invert: kehrt die Listenreihenfolge um
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # die Reihenfolge ist vollständig umgedreht
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # die Reihenfolge ist vollständig umgedreht
         random.seed(7)   # Zufallsseed fixieren für Reproduzierbarkeit
         v.shuffle(recursive=False)   #shuffle: randomisieren
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # zufällige Reihenfolge
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # zufällige Reihenfolge
         v.sort(submob_func=lambda m: str(m.color))   #submob_func hat Vorrang: nach Farbnamen sortieren
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # Farbnamen von A bis Z
-        win.play(Wait(0.4))   # 0.4s pausieren
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # Farbnamen von A bis Z
+        win.play(Wait(1.6))   # 1.6s pausieren
         win.close()   # RTM-Fenster schließen
 ```
 
@@ -120,12 +120,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   # zur Szene hinzufügen
         v.apply_to_family(lambda m: m.set_stroke(width=6))   # wird einmal für jedes Mitglied mit Punkten aufgerufen
-        win.play(FadeIn(v), run_time=0.4)   # Quadrate mit dicken Konturen blenden ein
+        win.play(FadeIn(v), run_time=0.9)   # Quadrate mit dicken Konturen blenden ein
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   # zwei Kreise
         self.add(g)   # zur Szene hinzufügen
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   # funktioniert auch für die Kreise
-        win.play(FadeIn(g), run_time=0.4)   # Kreise mit roten dicken Konturen blenden ein
-        win.play(Wait(0.4))   # 0.4s pausieren
+        win.play(FadeIn(g), run_time=0.9)   # Kreise mit roten dicken Konturen blenden ein
+        win.play(Wait(1.6))   # 1.6s pausieren
         win.close()   # RTM-Fenster schließen
 ```
 
@@ -177,14 +177,14 @@ class PathDemo(Scene):
         pieces = line.get_pieces(4)   # in 4 Segmente schneiden
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   # zur Szene hinzufügen
-        win.play(FadeIn(pieces), run_time=0.5)   # die vier Gradientensegmente erscheinen
+        win.play(FadeIn(pieces), run_time=1.0)   # die vier Gradientensegmente erscheinen
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   # Kreis: einen Punkt auf einer Kurve abzugreifen ist intuitiver
         self.add(c)   # zur Szene hinzufügen
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   # zurück in eine Proportion invertieren
-        win.play(FadeIn(c), run_time=0.4)   # der Kreis blendet ein
-        win.play(Wait(0.4))   # 0.4s pausieren
+        win.play(FadeIn(c), run_time=0.9)   # der Kreis blendet ein
+        win.play(Wait(1.6))   # 1.6s pausieren
         win.close()   # RTM-Fenster schließen
 ```
 

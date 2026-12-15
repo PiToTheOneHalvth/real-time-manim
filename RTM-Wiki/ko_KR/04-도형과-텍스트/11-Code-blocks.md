@@ -47,19 +47,21 @@ class CodeDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("11-Code", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— code_string + language: 기본 tab_width=4, 줄 번호 켜짐, 사각형 배경 ——
         c1 = Code(code_string="def f(x):\n    return x ** 2\n\nprint(f(3))",
                   language="python")   # "code_string / language" 매개변수
         c1.scale(0.75).move_to([0, 0.9, 0])
-        win.play(Write(c1), FadeIn(cap('language="python"', c1)), run_time=0.8)
+        win.play(Write(c1), FadeIn(cap('language="python"', c1)), run_time=1.5)
 
         # —— tab_width / add_line_numbers / line_numbers_from ——
         c2 = Code(code_string="a = 1\nif a:\n\tprint(a)",
                   language="python", tab_width=8,   # "tab_width" 매개변수
                   add_line_numbers=True, line_numbers_from=10)   # "add_line_numbers / line_numbers_from" 매개변수
         c2.scale(0.75).move_to([-3.6, -1.9, 0])
+        cap2 = Text("tab_width=8, numbering from 10", font_size=18, color=GREY_B).next_to(c2, UP, buff=0.3)
+        win.play(Write(c2), FadeIn(cap2), run_time=1.3)
         win.play(Write(c2), FadeIn(cap("tab_width=8, line numbers from 10", c2)), run_time=0.7)
 
         # —— background="window" + formatter_style: 창 스타일 배경과 색 구성표 ——
@@ -67,7 +69,8 @@ class CodeDemo(Scene):
                   language="python", background="window",   # "background" 매개변수
                   formatter_style="monokai")   # "formatter_style" 매개변수
         c3.scale(0.75).move_to([3.4, -1.9, 0])
-        win.play(Write(c3), FadeIn(cap('background="window", style="monokai"', c3)), run_time=0.7)
+        cap3 = Text('background="window"', font_size=18, color=GREY_B).next_to(c3, DOWN, buff=0.3)
+        win.play(Write(c3), FadeIn(cap3), run_time=1.3)
 
         # —— background_config / paragraph_config: 스타일 전달 ——
         c4 = Code(code_string="s = 'hi'",
@@ -75,8 +78,8 @@ class CodeDemo(Scene):
                   background_config={"stroke_color": TEAL, "fill_opacity": 0.3},   # "background_config" 매개변수
                   paragraph_config={"font": "monospace"})   # "paragraph_config" 매개변수
         c4.scale(0.75).move_to([0, -3.2, 0])
-        win.play(Write(c4), run_time=0.6)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(c4), run_time=1.2)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -126,22 +129,22 @@ class StylesDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("11-Code.get_styles_list", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         styles = Code.get_styles_list()   # "get_styles_list()" 메서드: 사용 가능한 모든 색 구성표 이름 반환
         # —— 처음 여섯 이름을 하나씩 화면에 표시(일반적인 몇 개보다 훨씬 많다는 것을 보여줌) ——
         names = VGroup(*[Text(s, font_size=22, color=GREY_B) for s in styles[:6]])
         names.arrange(DOWN, buff=0.18).move_to([-4.2, 0.4, 0])
         cnt = Text("%d styles" % len(styles), font_size=24, color=TEAL).next_to(names, DOWN, buff=0.4)
-        win.play(FadeIn(names), FadeIn(cnt), run_time=0.7)
+        win.play(FadeIn(names), FadeIn(cnt), run_time=1.3)
 
         # —— 동일한 코드 블록을 세 가지 스타일로, 차이를 한눈에 확인 ——
         for i, style in enumerate(("vim", "monokai", "friendly")):
             code = Code(code_string="def f(x):\n    return x ** 2",
                         language="python", formatter_style=style)   # "formatter_style" 매개변수
             code.scale(0.6).move_to([0.6 + (i % 2) * 3.2, 0.9 - i * 1.9, 0])
-            win.play(Write(code), FadeIn(cap(style, code, buff=0.2, size=16)), run_time=0.6)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+            win.play(Write(code), FadeIn(cap(style, code, buff=0.2, size=16)), run_time=1.2)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 ```
 

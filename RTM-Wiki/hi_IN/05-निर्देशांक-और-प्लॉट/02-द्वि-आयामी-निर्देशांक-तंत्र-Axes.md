@@ -43,7 +43,7 @@ class AxesCtorDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-Axes", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],   # पैरामीटर "x_range"/"y_range": डेटा परास और टिक चरण
                   x_length=8, y_length=5,                   # पैरामीटर "x_length"/"y_length": स्क्रीन पर भौतिक लंबाई
@@ -53,10 +53,10 @@ class AxesCtorDemo(Scene):
         curve = ax.plot(lambda x: 0.5 * x**2, color=BLUE)   # साथ में एक परवलय खींचें (पैरामीटर के लिए पृष्ठ 05 देखें)
         lab = Text("x_range=[-4,4,1]  y_range=[-3,3,1]  tips=False",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # पैरामीटर विवरण लेबल
-        win.play(Create(ax), run_time=1.0)   # निर्देशांक तंत्र खींचें (टिक संख्याओं सहित)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # अक्ष नाम और विवरण लेबल फ़ेड इन होते हैं
-        win.play(Create(curve), run_time=1.0)   # परवलय खींचें
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(ax), run_time=1.7)   # निर्देशांक तंत्र खींचें (टिक संख्याओं सहित)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # अक्ष नाम और विवरण लेबल फ़ेड इन होते हैं
+        win.play(Create(curve), run_time=1.7)   # परवलय खींचें
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -107,16 +107,16 @@ class AxesAddCoordDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-add_coordinates", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1], x_length=9, y_length=5)   # डिफ़ॉल्ट tips=True (अक्ष-सिरों पर तीर)
         ax.add_coordinates({1: "Mon", 2: "Tue"}, [-2, 0, 2])   # "add_coordinates": x अक्ष dict मान->लेबल, y अक्ष list केवल दिए गए मान दिखाता है
         labels = ax.get_axis_labels("x", "y")   # अक्ष नाम
         lab = Text("add_coordinates({1:Mon,2:Tue}, [-2,0,2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # पैरामीटर विवरण लेबल
-        win.play(Create(ax), run_time=0.9)   # निर्देशांक तंत्र खींचें (तीरों और कस्टम लेबल सहित)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # अक्ष नाम और विवरण लेबल फ़ेड इन होते हैं
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(ax), run_time=1.6)   # निर्देशांक तंत्र खींचें (तीरों और कस्टम लेबल सहित)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # अक्ष नाम और विवरण लेबल फ़ेड इन होते हैं
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

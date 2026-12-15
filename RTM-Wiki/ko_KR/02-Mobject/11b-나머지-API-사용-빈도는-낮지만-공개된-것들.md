@@ -64,17 +64,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # 서로 다른 다섯 개의 흩어진 위치
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   # 먼저 흩어 놓기
         self.add(v)   # 씬에 추가
-        win.play(Wait(0.4))   # 초기 흩어진 위치를 보기 위해 잠시 멈춤
+        win.play(Wait(0.9))   # 초기 흩어진 위치를 보기 위해 잠시 멈춤
         v.sort()   # sort: 현재 중심 x 기준 왼쪽에서 오른쪽으로 리스트 재정렬
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # 리스트 순서대로 늘어놓기: 위치 순서대로 색상 정렬
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # 리스트 순서대로 늘어놓기: 위치 순서대로 색상 정렬
         v.invert(recursive=False)   # invert: 리스트 순서 뒤집기
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # 순서가 완전히 반전됨
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # 순서가 완전히 반전됨
         random.seed(7)   # 재현성을 위해 난수 시드 고정
         v.shuffle(recursive=False)   # shuffle: 무작위화
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # 무작위 순서
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # 무작위 순서
         v.sort(submob_func=lambda m: str(m.color))   # submob_func가 우선: 색상 이름으로 정렬
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # 색상 이름 A부터 Z까지
-        win.play(Wait(0.4))   # 0.4초 멈춤
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # 색상 이름 A부터 Z까지
+        win.play(Wait(1.6))   # 1.6초 멈춤
         win.close()   # RTM 창 닫기
 ```
 
@@ -120,12 +120,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   # 씬에 추가
         v.apply_to_family(lambda m: m.set_stroke(width=6))   # 점을 가진 모든 멤버에 대해 한 번씩 호출
-        win.play(FadeIn(v), run_time=0.4)   # 두꺼운 획을 가진 사각형들이 페이드 인
+        win.play(FadeIn(v), run_time=0.9)   # 두꺼운 획을 가진 사각형들이 페이드 인
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   # 두 개의 원
         self.add(g)   # 씬에 추가
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   # 원에도 작동
-        win.play(FadeIn(g), run_time=0.4)   # 빨간 두꺼운 획을 가진 원들이 페이드 인
-        win.play(Wait(0.4))   # 0.4초 멈춤
+        win.play(FadeIn(g), run_time=0.9)   # 빨간 두꺼운 획을 가진 원들이 페이드 인
+        win.play(Wait(1.6))   # 1.6초 멈춤
         win.close()   # RTM 창 닫기
 ```
 
@@ -177,14 +177,14 @@ class PathDemo(Scene):
         pieces = line.get_pieces(4)   # 4개의 세그먼트로 자르기
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   # 씬에 추가
-        win.play(FadeIn(pieces), run_time=0.5)   # 네 개의 그라데이션 세그먼트가 나타남
+        win.play(FadeIn(pieces), run_time=1.0)   # 네 개의 그라데이션 세그먼트가 나타남
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   # 원: 곡선 위의 점 취하기가 더 직관적
         self.add(c)   # 씬에 추가
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   # 비율로 역산
-        win.play(FadeIn(c), run_time=0.4)   # 원이 페이드 인
-        win.play(Wait(0.4))   # 0.4초 멈춤
+        win.play(FadeIn(c), run_time=0.9)   # 원이 페이드 인
+        win.play(Wait(1.6))   # 1.6초 멈춤
         win.close()   # RTM 창 닫기
 ```
 

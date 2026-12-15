@@ -31,7 +31,7 @@ class RateMotionDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela do manim chamada "self" à janela RTM chamada "win"
         title = Text("02-rate_func on a shift", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         names = ["linear", "smooth", "rush_into", "there_and_back"]   #uma taxa por faixa
         funcs = [linear, smooth, rush_into, there_and_back]
@@ -60,11 +60,11 @@ class RateMotionDemo(Scene):
             lanes += [box, lab, curve, trk]
             dots.append((dot, y, f))
         note = Text("same shift, only rate_func differs", font_size=19, color=YELLOW).to_edge(DOWN)   #nota inferior
-        win.play(FadeIn(VGroup(*lanes)), FadeIn(note), run_time=0.5)   #as quatro faixas e a nota se acomodam
+        win.play(FadeIn(VGroup(*lanes)), FadeIn(note), run_time=1.0)   #as quatro faixas e a nota se acomodam
         self.add(*[d for d, _, _ in dots])   #adiciona os quatro pontos à cena (todos partem da extremidade esquerda da trilha)
-        win.play(*[d.animate(run_time=1.6, rate_func=f).move_to([xs1, y, 0])
+        win.play(*[d.animate(run_time=2.5, rate_func=f).move_to([xs1, y, 0])
                    for d, y, f in dots])   #o parâmetro "rate_func": um movimento × quatro taxas partindo juntas
-        win.play(Wait(0.6))   #espera 0,6 s
+        win.play(Wait(1.6))   #espera 0,1.6 s
         win.close()   #fecha a janela RTM
 ```
 
@@ -116,7 +116,7 @@ class RateCurveCommonDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela do manim chamada "self" à janela RTM chamada "win"
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #área do gráfico: t da esquerda para a direita, f(t) de baixo para cima
         lo, hi = -0.05, 1.05   #intervalo vertical de exibição (margem de 5% em cada extremidade)
@@ -139,7 +139,7 @@ class RateCurveCommonDemo(Scene):
         l0 = Text("0", font_size=18, color=GREY_B).next_to([x0, y0, 0], DOWN, buff=0.15)   #marca da origem
         l1t = Text("1", font_size=18, color=GREY_B).next_to([x1, y0, 0], DOWN, buff=0.15)   #marca de t=1
         l1f = Text("1", font_size=18, color=GREY_B).next_to([x0, y1, 0], LEFT, buff=0.15)   #marca de f(t)=1
-        win.play(FadeIn(VGroup(xax, yax, lt, lf, l0, l1t, l1f)), run_time=0.4)   #primeiro posiciona os eixos
+        win.play(FadeIn(VGroup(xax, yax, lt, lf, l0, l1t, l1f)), run_time=0.9)   #primeiro posiciona os eixos
 
         names = ["linear", "smooth", "rush_into", "rush_from"]   #quatro rate functions comuns
         funcs = [linear, smooth, rush_into, rush_from]
@@ -147,9 +147,9 @@ class RateCurveCommonDemo(Scene):
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #a i-ésima curva
             lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #legenda da mesma cor à direita
-            win.play(Create(g), run_time=0.6)   #desenha cada curva por vez
-            win.play(FadeIn(lab), run_time=0.2)   #depois adiciona seu nome
-        win.play(Wait(0.6))   #espera 0,6 s
+            win.play(Create(g), run_time=1.2)   #desenha cada curva por vez
+            win.play(FadeIn(lab), run_time=0.7)   #depois adiciona seu nome
+        win.play(Wait(1.6))   #espera 0,1.6 s
         win.close()   #fecha a janela RTM
 ```
 
@@ -192,7 +192,7 @@ Este grupo ultrapassa 0-1, então o intervalo do eixo y é ampliado para −1,1-
 
 ```python
 from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, RED, \
-    YELLOW, TEAL, PURPLE, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create
+    YELLOW, TEAL, PURPLE, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create, rate_functions
 from real_time_manim import rate_functions
 from real_time_manim import lingering, smooth, squish_rate_func, \
     wiggle
@@ -203,7 +203,7 @@ class RateCurveFactoryDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela do manim chamada "self" à janela RTM chamada "win"
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #área do gráfico
         lo, hi = -1.1, 1.4   #este grupo ultrapassa 0-1 (o wiggle oscila, o ease puxa para trás), então amplie o intervalo
@@ -229,7 +229,7 @@ class RateCurveFactoryDemo(Scene):
         ticks = VGroup(*[Text(v, font_size=17, color=GREY_B).next_to([x0, ypos(float(v)), 0], LEFT, buff=0.15)
                          for v in ("1", "0", "-1")])   #três marcas do eixo y: 1 no topo, 0 no meio, -1 na base
         l1t = Text("1", font_size=18, color=GREY_B).next_to([x1, y0, 0], DOWN, buff=0.15)   #marca de t=1
-        win.play(FadeIn(VGroup(xax, yax, lt, lf, ticks, l1t)), run_time=0.4)   #primeiro posiciona os eixos
+        win.play(FadeIn(VGroup(xax, yax, lt, lf, ticks, l1t)), run_time=0.9)   #primeiro posiciona os eixos
 
         names = ["squish(smooth, .2, .8)", "wiggle(t, 3)", "lingering", "ease_out_bounce"]   #quatro rate functions "decoradas"
         funcs = [squish_rate_func(smooth, 0.2, 0.8), lambda t: wiggle(t, 3),
@@ -238,9 +238,9 @@ class RateCurveFactoryDemo(Scene):
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #a i-ésima curva
             lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #legenda da mesma cor à direita
-            win.play(Create(g), run_time=0.6)   #desenha cada curva por vez
-            win.play(FadeIn(lab), run_time=0.2)   #depois adiciona seu nome
-        win.play(Wait(0.6))   #espera 0,6 s
+            win.play(Create(g), run_time=1.2)   #desenha cada curva por vez
+            win.play(FadeIn(lab), run_time=0.7)   #depois adiciona seu nome
+        win.play(Wait(1.6))   #espera 0,1.6 s
         win.close()   #fecha a janela RTM
 ```
 

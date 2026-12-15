@@ -136,16 +136,16 @@ class Page_02_Circumscribe_and_Focus(Scene):
 
         title = Text("Circumscribe / FocusOn / Wiggle",
                      font_size=36, color=GREEN).to_edge(UP)   # 제목은 ASCII만 사용: 두 엔진 모두에서 폰트 폴백이 안정적으로 유지됩니다
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         lbl = Text("Circumscribe", font_size=46, color=GREEN).shift(DOWN * 1.6)
 
         # —— 1단계: Circumscribe(shape=Rectangle, fade_out=True) ——
         s1a = Text("Circumscribe(lbl, shape=Rectangle, fade_in=False,", font_size=28, color=GREY_B)
         s1b = Text("    fade_out=True, time_width=0.3, buff=SMALL_BUFF,", font_size=28, color=GREY_B)
-        s1c = Text("    color=PURE_YELLOW, run_time=1.6, stroke_width=6)", font_size=28, color=GREY_B)
+        s1c = Text("    color=PURE_YELLOW, run_time=2.5, stroke_width=6)", font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         cs1 = Circumscribe(
             lbl,                                     # 매개변수 mobject ✓
             shape=Rectangle,                         # 매개변수 shape=Rectangle (인스턴스가 아닌 클래스) ✓
@@ -154,7 +154,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
             time_width=0.3,                          # 매개변수 time_width=0.3 (여기서 fade_out=True: 페이드 분기는 이 매개변수를 무시합니다)
             buff=SMALL_BUFF,                         # 매개변수 buff=SMALL_BUFF ✓
             color=PURE_YELLOW,                       # 매개변수 color=PURE_YELLOW ✓
-            run_time=1.6,                            # 매개변수 run_time=1.6 ✓ (페이드 모드는 두 절반으로 균등하게 나눕니다)
+            run_time=2.5,                            # 매개변수 run_time=1.6 ✓ (페이드 모드는 두 절반으로 균등하게 나눕니다)
             stroke_width=6,                          # 매개변수 stroke_width=6 ✓ (기본값 4)
         )
         # 레이블 lbl을 수동으로 씬에 추가합니다 (Circumscribe의 .mobject는 None이며 텍스트를 포함하지 않습니다);
@@ -162,13 +162,13 @@ class Page_02_Circumscribe_and_Focus(Scene):
         # 그래서 여기 self.add는 멱등 폴백이 됩니다; clean_up_from_scene은 완료 시 여전히 _frame을 제거합니다.
         self.add(lbl, cs1._frame)
         win.play(cs1)
-        win.play(FadeOut(sig1), run_time=0.4)
+        win.play(FadeOut(sig1), run_time=0.9)
 
         # —— 2단계: Circumscribe(shape=Circle, fade_in=True) ——
         s2a = Text("Circumscribe(lbl, shape=Circle, fade_in=True,", font_size=30, color=GREY_B)
-        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=1.6)", font_size=30, color=GREY_B)
+        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=2.5)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
         cs2 = Circumscribe(
             lbl,                                     # 매개변수 mobject ✓
             shape=Circle,                            # 매개변수 shape=Circle ✓ (기본값 Rectangle)
@@ -176,37 +176,37 @@ class Page_02_Circumscribe_and_Focus(Scene):
             buff=0.18,                               # 매개변수 buff=0.18 ✓ (기본값 SMALL_BUFF)
             color=TEAL,                              # 매개변수 color=TEAL ✓ (기본값 PURE_YELLOW)
             stroke_width=6,                          # 매개변수 stroke_width=6 ✓
-            run_time=1.6,                            # 매개변수 run_time=1.6 ✓
+            run_time=2.5,                            # 매개변수 run_time=1.6 ✓
         )
         self.add(cs2._frame)
         win.play(cs2)
-        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.4)
+        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.9)
 
         # —— 3단계: FocusOn(focus_point, opacity, color, run_time) ——
         s3a = Text("FocusOn(dot, opacity=0.4,", font_size=32, color=GREY_B)
-        s3b = Text("         color=PURPLE, run_time=1.4)", font_size=32, color=GREY_B)
+        s3b = Text("         color=PURPLE, run_time=2.3)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         dot = Dot(radius=0.1, color=PURPLE).next_to(sig3, DOWN, buff=1.2)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=0.9)
         self.add(dot)
         win.play(
             FocusOn(
                 dot,                                   # 매개변수 focus_point (mobject 전달 → 중심 사용) ✓
                 opacity=0.4,                           # 매개변수 opacity=0.4 ✓ (기본값 0.2)
                 color=PURPLE,                          # 매개변수 color=PURPLE ✓ (기본값 GREY)
-                run_time=1.4,                          # 매개변수 run_time=1.4 ✓ (기본값 2)
+                run_time=2.3,                          # 매개변수 run_time=1.4 ✓ (기본값 2)
             ),
         )
-        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.4)
+        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.9)
 
         # —— 4단계: Wiggle(mobject, scale_value, rotation_angle, n_wiggles,
         #                   scale_about_point, rotate_about_point, run_time) ——
         s4a = Text("Wiggle(wig, scale_value=1.35, rotation_angle=0.03*TAU,", font_size=28, color=GREY_B)
         s4b = Text("        n_wiggles=4, scale_about_point=None,", font_size=28, color=GREY_B)
-        s4c = Text("        rotate_about_point=None, run_time=1.6)", font_size=28, color=GREY_B)
+        s4c = Text("        rotate_about_point=None, run_time=2.5)", font_size=28, color=GREY_B)
         sig4 = VGroup(s4a, s4b, s4c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         wig = Text("Wiggle", font_size=52, color=GREEN).next_to(sig4, DOWN, buff=0.9)
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
         self.add(wig)
         win.play(
             Wiggle(
@@ -216,14 +216,19 @@ class Page_02_Circumscribe_and_Focus(Scene):
                 n_wiggles=4,                           # 매개변수 n_wiggles=4 ✓ (기본값 6)
                 scale_about_point=None,                # 매개변수 scale_about_point=None ✓ (객체 중심 사용)
                 rotate_about_point=None,               # 매개변수 rotate_about_point=None ✓ (객체 중심 사용)
-                run_time=1.6,                          # 매개변수 run_time=1.6 ✓ (기본값 2)
+                run_time=2.5,                          # 매개변수 run_time=1.6 ✓ (기본값 2)
             ),
         )
-        win.play(FadeOut(sig4), FadeOut(wig), run_time=0.45)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig4), FadeOut(wig), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_02_Circumscribe_and_Focus,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Circumscribe-and-Focus.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: 제목을 쓰고, 초록색 "Circumscribe" 텍스트를 배치한 다음 네 개의 세그먼트를 시연합니다.

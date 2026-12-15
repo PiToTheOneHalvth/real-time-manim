@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #a blue square as a reference
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #caption at the top
         self.add(sq, cap)   #add the square and the caption to the scene
-        win.play(FadeIn(sq), run_time=0.5)   #the square fades in: at this point still the default black background
-        win.play(Wait(0.4))   #hold 0.4s
+        win.play(FadeIn(sq), run_time=1.0)   #the square fades in: at this point still the default black background
+        win.play(Wait(0.9))   #hold 1.6s
         self.camera.background_color = "#1E3A5F"   #change the background color: the assignment takes effect immediately
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #swap the caption text for the background color
-        win.play(Wait(0.8))   #hold 0.8s to see the navy background
+        win.play(Wait(1.5))   #hold 2.4s to see the navy background
         self.camera.background_opacity = 0.6   #change the background opacity: readable and writable
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #read the opacity back: the output is an opaque MP4
         self.add(info)   #add the reading to the scene
-        win.play(Wait(0.8))   #hold 0.8s: the picture does not fade
+        win.play(Wait(1.6))   #hold 1.6s: the picture does not fade
         win.close()   #close the RTM window
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #first set of readings: square True, circle False
         self.add(near, far, cap, info)   #add the four objects to the scene
-        win.play(FadeIn(near), run_time=0.5)   #the square fades in
-        win.play(Wait(0.5))   #hold 0.5s
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   #push the square out of the viewfinder
+        win.play(FadeIn(near), run_time=1.0)   #the square fades in
+        win.play(Wait(1.0))   #hold 1.7s
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #push the square out of the viewfinder
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #second set of readings: the square becomes False
-        win.play(Wait(0.8))   #hold 0.8s and wrap up
+        win.play(Wait(1.6))   #hold 1.6s and wrap up
         win.close()   #close the RTM window
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #low z-order: drawn on top only when drawing purely in add order
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #caption at the top
         self.add(a, b, cap)   #add a then b to the scene
-        win.play(Wait(1.0))   #hold 1.0s: blue on top (drawn sorted by z_index)
+        win.play(Wait(1.7))   #hold 2.6s: blue on top (drawn sorted by z_index)
         self.camera.use_z_index = False   #turn z-order off: switch to drawing in add order
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #swap the caption text accordingly
-        win.play(Wait(1.0))   #hold 1.0s: red on top (later additions drawn on top)
+        win.play(Wait(1.7))   #hold 1.7s: red on top (later additions drawn on top)
         win.close()   #close the RTM window
 ```
 

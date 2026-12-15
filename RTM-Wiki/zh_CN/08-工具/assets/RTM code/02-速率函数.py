@@ -36,7 +36,7 @@ class RateCurveCommonDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #绘图区：横 t 从左到右、纵 f(t) 从下到上
         lo, hi = -0.05, 1.05   #纵轴显示范围（上下各留 5% 余量）
@@ -59,7 +59,7 @@ class RateCurveCommonDemo(Scene):
         l0 = Text("0", font_size=18, color=GREY_B).next_to([x0, y0, 0], DOWN, buff=0.15)   #原点刻度
         l1t = Text("1", font_size=18, color=GREY_B).next_to([x1, y0, 0], DOWN, buff=0.15)   #t=1 刻度
         l1f = Text("1", font_size=18, color=GREY_B).next_to([x0, y1, 0], LEFT, buff=0.15)   #f(t)=1 刻度
-        win.play(FadeIn(VGroup(xax, yax, lt, lf, l0, l1t, l1f)), run_time=0.4)   #坐标轴先就位
+        win.play(FadeIn(VGroup(xax, yax, lt, lf, l0, l1t, l1f)), run_time=0.9)   #坐标轴先就位
 
         names = ["linear", "smooth", "rush_into", "rush_from"]   #四条常用速率函数
         funcs = [linear, smooth, rush_into, rush_from]
@@ -67,9 +67,9 @@ class RateCurveCommonDemo(Scene):
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #第 i 条曲线
             lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #右侧同色图例
-            win.play(Create(g), run_time=0.6)   #逐条把曲线画出来
-            win.play(FadeIn(lab), run_time=0.2)   #补上它的名字
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+            win.play(Create(g), run_time=1.2)   #逐条把曲线画出来
+            win.play(FadeIn(lab), run_time=0.7)   #补上它的名字
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -79,7 +79,7 @@ class RateCurveFactoryDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #绘图区
         lo, hi = -1.1, 1.4   #这一组会冲出 0~1（wiggle 来回摆、ease 有回拉），范围放宽
@@ -105,7 +105,7 @@ class RateCurveFactoryDemo(Scene):
         ticks = VGroup(*[Text(v, font_size=17, color=GREY_B).next_to([x0, ypos(float(v)), 0], LEFT, buff=0.15)
                          for v in ("1", "0", "-1")])   #纵轴三个刻度：上 1、中 0、下 -1
         l1t = Text("1", font_size=18, color=GREY_B).next_to([x1, y0, 0], DOWN, buff=0.15)   #t=1 刻度
-        win.play(FadeIn(VGroup(xax, yax, lt, lf, ticks, l1t)), run_time=0.4)   #坐标轴先就位
+        win.play(FadeIn(VGroup(xax, yax, lt, lf, ticks, l1t)), run_time=0.9)   #坐标轴先就位
 
         names = ["squish(smooth, .2, .8)", "wiggle(t, 3)", "lingering", "ease_out_bounce"]   #四种“带花样”的速率函数
         funcs = [squish_rate_func(smooth, 0.2, 0.8), lambda t: wiggle(t, 3),
@@ -114,9 +114,9 @@ class RateCurveFactoryDemo(Scene):
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #第 i 条曲线
             lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #右侧同色图例
-            win.play(Create(g), run_time=0.6)   #逐条把曲线画出来
-            win.play(FadeIn(lab), run_time=0.2)   #补上它的名字
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+            win.play(Create(g), run_time=1.2)   #逐条把曲线画出来
+            win.play(FadeIn(lab), run_time=0.7)   #补上它的名字
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -126,7 +126,7 @@ class RateMotionDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02-rate_func on a shift", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         names = ["linear", "smooth", "rush_into", "there_and_back"]   #四条泳道各配一种速率
         funcs = [linear, smooth, rush_into, there_and_back]
@@ -155,11 +155,11 @@ class RateMotionDemo(Scene):
             lanes += [box, lab, curve, trk]
             dots.append((dot, y, f))
         note = Text("same shift, only rate_func differs", font_size=19, color=YELLOW).to_edge(DOWN)   #底部说明
-        win.play(FadeIn(VGroup(*lanes)), FadeIn(note), run_time=0.5)   #四条泳道与说明就位
+        win.play(FadeIn(VGroup(*lanes)), FadeIn(note), run_time=1.0)   #四条泳道与说明就位
         self.add(*[d for d, _, _ in dots])   #把四个点加进场景（起点都在轨道左端）
-        win.play(*[d.animate(run_time=1.6, rate_func=f).move_to([xs1, y, 0])
+        win.play(*[d.animate(run_time=2.5, rate_func=f).move_to([xs1, y, 0])
                    for d, y, f in dots])   #参数 “rate_func”：同一条位移 × 四种速率同时起跑
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

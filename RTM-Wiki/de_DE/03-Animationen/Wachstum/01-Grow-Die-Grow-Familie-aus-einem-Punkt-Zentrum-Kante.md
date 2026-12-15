@@ -99,68 +99,68 @@ class Page_01_The_Grow_Family(Scene):
         win.scene = self
 
         title = Text("Grow family: Point / Center / Edge", font_size=44, color=YELLOW).to_edge(UP)
-        win.play(Write(title, run_time=0.8), run_time=0.8)
+        win.play(Write(title, run_time=1.5), run_time=1.5)
 
         # --- 1. GrowFromPoint: aus einem gegebenen Punkt wachsen (point kann eine Koordinate oder ein mobject sein) ---
-        l1 = Text("GrowFromPoint(mobject, point, point_color, run_time=1.3)",
+        l1 = Text("GrowFromPoint(mobject, point, point_color, run_time=2.1)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=1.4, color=BLUE).next_to(l1, DOWN, buff=0.7).shift(LEFT * 2.6)
         anchor = Dot(radius=0.1, color=GREY_B).next_to(l1, DOWN, buff=0.7).shift(RIGHT * 1.4)
         tri = Triangle(color=RED).scale(0.8).next_to(l1, DOWN, buff=0.7).shift(RIGHT * 3.4)
-        win.play(FadeIn(VGroup(l1, anchor), shift=DOWN), run_time=0.4)
+        win.play(FadeIn(VGroup(l1, anchor), shift=DOWN), run_time=0.9)
         win.play(
             GrowFromPoint(                          # Parameter mobject=sq
                 sq,
                 ORIGIN,                              # Parameter point=ORIGIN (eine Koordinate als Ursprung)
                 point_color=RED,                     # Parameter point_color=RED (der Ursprung ist rot)
-                run_time=1.3,                        # Parameter **kwargs(run_time)
+                run_time=2.1,                        # Parameter **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
         win.play(
             GrowFromPoint(                          # Parameter mobject=tri
                 tri,
                 anchor,                              # Parameter point=ein anderes mobject (dessen Zentrum wird verwendet)
                 point_color=BLUE,                    # Parameter point_color=BLUE
-                run_time=1.3,                        # Parameter **kwargs(run_time)
+                run_time=2.1,                        # Parameter **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(l1, sq, anchor, tri)), run_time=0.5)
+        win.play(FadeOut(VGroup(l1, sq, anchor, tri)), run_time=1.0)
 
         # --- 2. GrowFromCenter: aus dem eigenen Zentrum des Objekts wachsen ---
-        l2 = Text("GrowFromCenter(mobject, point_color=GREEN, run_time=1.3)",
+        l2 = Text("GrowFromCenter(mobject, point_color=GREEN, run_time=2.1)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         ci = Circle(radius=0.85, color=GREEN).next_to(l2, DOWN, buff=0.7)
-        win.play(FadeIn(l2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l2, shift=DOWN), run_time=0.9)
         win.play(
             GrowFromCenter(                         # Parameter mobject
                 ci,                                 # (point wird automatisch aus dem eigenen Zentrum geliefert)
                 point_color=GREEN,                  # Parameter point_color=GREEN
-                run_time=1.3,                       # Parameter **kwargs(run_time)
+                run_time=2.1,                       # Parameter **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(l2, ci)), run_time=0.5)
+        win.play(FadeOut(VGroup(l2, ci)), run_time=1.0)
 
         # --- 3. GrowFromEdge: aus einer Kante der Bounding-Box herauswachsen ---
         l3 = Text("GrowFromEdge(mobject, edge=RIGHT, point_color=ORANGE)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         rect = (Rectangle(width=3.4, height=1.1, color=ORANGE)
                 .next_to(l3, DOWN, buff=0.8))
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)
         win.play(
             GrowFromEdge(                           # Parameter mobject
                 rect,
                 RIGHT,                              # Parameter edge=RIGHT (wächst aus der rechten Kante heraus)
                 point_color=ORANGE,                 # Parameter point_color=ORANGE
-                run_time=1.3,                       # Parameter **kwargs(run_time)
+                run_time=2.1,                       # Parameter **kwargs(run_time)
             ),
-            run_time=1.3,
+            run_time=2.1,
         )
 
-        win.play(Wait(0.5))
-        win.play(FadeOut(VGroup(l3, rect)), run_time=0.6)
+        win.play(Wait(1.0))
+        win.play(FadeOut(VGroup(l3, rect)), run_time=1.2)
         win.close()
 
 

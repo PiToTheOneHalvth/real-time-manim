@@ -50,9 +50,9 @@ class FrameLayoutDemo(Scene):
         sq = Square(side_length=1.6, color=YELLOW).set_stroke(width=4).shift(LEFT * 1.2)   # quadrado: prova de que o quadro não está distorcido
         circ = Circle(radius=0.8, color=GREEN).shift(RIGHT * 1.2)   # círculo: o mesmo que acima
         self.add(label)   # coloca o rótulo na cena
-        win.play(FadeIn(corners), run_time=0.6)   # faz aparecer os pontos vermelhos nos quatro cantos
-        win.play(Create(sq), Create(circ), run_time=0.8)   # desenha o quadrado e o círculo
-        win.play(Wait(0.5))   # espera 0.5s
+        win.play(FadeIn(corners), run_time=1.2)   # faz aparecer os pontos vermelhos nos quatro cantos
+        win.play(Create(sq), Create(circ), run_time=1.5)   # desenha o quadrado e o círculo
+        win.play(Wait(1.6))   # espera 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -95,7 +95,7 @@ class FrameOverrideDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
-        label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
+        label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=18,
                      color=WHITE).to_edge(UP, buff=0.3)   # rotula os raios reescritos na tela
         corners = VGroup(*[
             Dot(color=RED, radius=0.1).move_to([sx * (3.555 - 0.25), sy * (2.0 - 0.25), 0])
@@ -103,9 +103,9 @@ class FrameOverrideDemo(Scene):
         sq = Square(side_length=1.6, color=YELLOW).set_stroke(width=4).shift(LEFT * 1.2)   # quadrado: igual ao exemplo anterior
         circ = Circle(radius=0.8, color=GREEN).shift(RIGHT * 1.2)   # círculo: igual ao exemplo anterior
         self.add(label)   # coloca o rótulo na cena
-        win.play(FadeIn(corners), run_time=0.6)   # faz aparecer os pontos vermelhos nos quatro cantos
-        win.play(Create(sq), Create(circ), run_time=0.8)   # desenha o quadrado e o círculo
-        win.play(Wait(0.5))   # espera 0.5s
+        win.play(FadeIn(corners), run_time=1.2)   # faz aparecer os pontos vermelhos nos quatro cantos
+        win.play(Create(sq), Create(circ), run_time=1.5)   # desenha o quadrado e o círculo
+        win.play(Wait(1.6))   # espera 1.6s
         win.close()   # fecha a janela RTM
         config.frame_x_radius, config.frame_y_radius = self._saved   # restaura os padrões para não afetar os exemplos seguintes
 ```
@@ -165,11 +165,11 @@ class EdgePointsDemo(Scene):
         )
         walker = Dot(color=WHITE, radius=0.18).move_to(pts[3])   # cursor: começa em "left_side"
         self.add(pts, names, walker)   # coloca os quatro pontos de borda, as quatro linhas de nome e o cursor na cena
-        win.play(FadeIn(pts), FadeIn(names), run_time=0.6)   # faz aparecer os quatro pontos de borda e os nomes
-        win.play(walker.animate.move_to(pts[0]), run_time=0.5)   # o cursor vai até "top"
-        win.play(walker.animate.move_to(pts[1]), run_time=0.5)   # o cursor vai até "right_side"
-        win.play(walker.animate.move_to(pts[2]), run_time=0.5)   # o cursor vai até "bottom"
-        win.play(Wait(0.5))   # espera 0.5s
+        win.play(FadeIn(pts), FadeIn(names), run_time=1.2)   # faz aparecer os quatro pontos de borda e os nomes
+        win.play(walker.animate.move_to(pts[0]), run_time=1.0)   # o cursor vai até "top"
+        win.play(walker.animate.move_to(pts[1]), run_time=1.0)   # o cursor vai até "right_side"
+        win.play(walker.animate.move_to(pts[2]), run_time=1.0)   # o cursor vai até "bottom"
+        win.play(Wait(1.6))   # espera 1.6s
         win.close()   # fecha a janela RTM
 ```
 

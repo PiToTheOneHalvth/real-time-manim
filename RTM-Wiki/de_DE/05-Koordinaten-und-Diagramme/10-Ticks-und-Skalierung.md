@@ -63,7 +63,7 @@ class LogBaseDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # das manim-Fenster "self" an das RTM-Fenster "win" binden
         title = Text("10-LogBase", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         ax = Axes(x_range=[0, 10, 1], y_range=[-2, 6, 1], tips=False,   # Datenbereich beider Achsen
                   axis_config={"include_numbers": True},   # beide Achsen tragen Tick-Zahlen
@@ -73,9 +73,9 @@ class LogBaseDemo(Scene):
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   # die Beschriftung unter dem Titel platzieren
-        win.play(Create(ax), FadeIn(lab), run_time=0.8)   # die Achsen und die Beschriftung erscheinen zusammen
-        win.play(Create(graph), run_time=0.8)   # die Kurve zeichnen
-        win.play(Wait(0.8))   # 0,8 s warten
+        win.play(Create(ax), FadeIn(lab), run_time=1.5)   # die Achsen und die Beschriftung erscheinen zusammen
+        win.play(Create(graph), run_time=1.5)   # die Kurve zeichnen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -109,19 +109,19 @@ class LinearBaseDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # das manim-Fenster "self" an das RTM-Fenster "win" binden
         title = Text("10-LinearBase", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         base = NumberLine(x_range=[0, 6, 1], length=9,   # Standardskala: LinearBase(scale_factor=1.0)
                           include_numbers=True).shift(UP * 0.9 + LEFT * 0.6)
         wide = NumberLine(x_range=[0, 6, 1], length=9,   # Parameter "scale_factor": alle Ticks mit 1.5 multiplizieren
-                          scaling=LinearBase(scale_factor=1.5),
-                          include_numbers=True).shift(DOWN * 0.9)
+                          scaling=LinearBase(scale_factor=1.5)).shift(DOWN * 0.9)
+        wide.add_numbers(num_decimal_places=1)   #tick values are 1.5 / 3 / 4.5...; labels need one decimal
         la = Text("LinearBase(scale_factor=1.0)  # default", font_size=22,
                   color=GREY_B).next_to(base, UP, buff=0.25)
         lb = Text("LinearBase(scale_factor=1.5)", font_size=22,
                   color=GREY_B).next_to(wide, DOWN, buff=0.25)
-        win.play(Create(base), Create(wide), FadeIn(la), FadeIn(lb), run_time=0.8)   # die beiden Zahlenachsen erscheinen zusammen
-        win.play(Wait(0.8))   # 0,8 s warten
+        win.play(Create(base), Create(wide), FadeIn(la), FadeIn(lb), run_time=1.5)   # die beiden Zahlenachsen erscheinen zusammen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

@@ -35,16 +35,16 @@ class MatrixDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-Matrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         stage = VGroup()   #上一步的矩阵+字幕：换步时先淡出，避免叠图叠字
         def show(mob, cap, t=0.55):
             nonlocal stage
             grp = VGroup(mob, Text(cap, font_size=18, color=GREY_B).next_to(mob, DOWN, buff=0.35))
             if len(stage):
-                win.play(FadeOut(stage), run_time=0.2)
+                win.play(FadeOut(stage), run_time=0.7)
             win.play(Write(mob), run_time=t)
-            win.play(FadeIn(grp[1]), run_time=0.25)
+            win.play(FadeIn(grp[1]), run_time=0.7)
             stage = grp
 
         # —— 默认参数：2x2 整数矩阵 ——
@@ -90,21 +90,21 @@ class MatrixDemo(Scene):
              'bracket_config={"color": ORANGE}')
 
         # —— 方法：set_column_colors / set_row_colors / add_background_to_entries / get_* ——
-        win.play(FadeOut(stage), run_time=0.25)   #先清掉上一步的对比图
+        win.play(FadeOut(stage), run_time=0.7)   #先清掉上一步的对比图
         m = Matrix([[1, 2], [3, 4]], element_to_mobject_config={"font_size": 40})
         m2 = m.copy()
-        win.play(Write(m), run_time=0.5)
+        win.play(Write(m), run_time=1.0)
         m.set_column_colors(RED, BLUE)   #方法 “set_column_colors(*colors)”
-        win.play(Write(m), run_time=0.3)
-        win.play(FadeOut(m), run_time=0.25)
+        win.play(Write(m), run_time=0.8)
+        win.play(FadeOut(m), run_time=0.7)
         m2.set_row_colors(GREEN, PURPLE)   #方法 “set_row_colors(*colors)”
         m2.add_background_to_entries()   #方法 “add_background_to_entries()”
-        win.play(Write(m2), run_time=0.5)   #行色 + 每格背景块
+        win.play(Write(m2), run_time=1.0)   #行色 + 每格背景块
         info = Text("entries=%d rows=%d cols=%d brackets=%d" % (
             len(m2.get_entries()), len(m2.get_rows()), len(m2.get_columns()),
             len(m2.get_brackets())), font_size=20, color=GREY_B).next_to(m2, DOWN, buff=0.4)
-        win.play(FadeIn(info), run_time=0.3)   #方法 “get_entries / get_rows / get_columns / get_brackets”
-        win.play(Wait(0.4))   #停留看结果
+        win.play(FadeIn(info), run_time=0.8)   #方法 “get_entries / get_rows / get_columns / get_brackets”
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -114,34 +114,34 @@ class DecimalMatrixDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-DecimalMatrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 默认：element_to_mobject=DecimalNumber，config 里 num_decimal_places=1 ——
         d1 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]], element_to_mobject_config={"num_decimal_places": 1, "font_size": 40}).move_to(LEFT * 2.6 + UP * 0.6)
         cap1 = Text("DecimalMatrix([[...]])", font_size=18, color=GREY_B).next_to(d1, DOWN, buff=0.35)
-        win.play(Write(d1), FadeIn(cap1), run_time=0.6)   #默认 1 位小数
+        win.play(Write(d1), FadeIn(cap1), run_time=1.2)   #默认 1 位小数
 
         # —— element_to_mobject_config：改成 3 位小数 ——
         d2 = DecimalMatrix([[1.2345, 3.4567], [5.6789, 7.891]],
                            element_to_mobject_config={"num_decimal_places": 3, "font_size": 40}).move_to(RIGHT * 2.6 + UP * 0.6)
         cap2 = Text("num_decimal_places=3", font_size=18, color=GREY_B).next_to(d2, DOWN, buff=0.35)
-        win.play(Write(d2), FadeIn(cap2), run_time=0.6)   #保留 3 位
+        win.play(Write(d2), FadeIn(cap2), run_time=1.2)   #保留 3 位
 
         # —— element_to_mobject_config：0 位小数 = 取整显示 ——
         d3 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]],
                            element_to_mobject_config={"num_decimal_places": 0, "font_size": 40}).move_to(DOWN * 1.8)
         cap3 = Text("num_decimal_places=0", font_size=18, color=GREY_B).next_to(d3, DOWN, buff=0.35)
-        win.play(Write(d3), FadeIn(cap3), run_time=0.6)   #0 位小数 = 取整显示
+        win.play(Write(d3), FadeIn(cap3), run_time=1.2)   #0 位小数 = 取整显示
 
         # —— element_to_mobject：整类换掉（换 Integer 渲染，元素变整数）——
         # 注意别换 Text/MathTex：它们要字符串，而 DecimalMatrix 的元素是浮点数，
         # Text(1.2) 会直接抛 AttributeError（实测）。
         d4 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]], element_to_mobject=Integer,
                            element_to_mobject_config={"font_size": 40}).move_to(DOWN * 1.8)
-        win.play(FadeOut(d3), FadeOut(cap3), run_time=0.25)
+        win.play(FadeOut(d3), FadeOut(cap3), run_time=0.7)
         cap4 = Text("element_to_mobject=Integer", font_size=18, color=GREY_B).next_to(d4, DOWN, buff=0.35)
-        win.play(Write(d4), FadeIn(cap4), run_time=0.6)   #换成 Integer 渲染（抹掉小数）
-        win.play(Wait(0.4))   #停留看结果
+        win.play(Write(d4), FadeIn(cap4), run_time=1.2)   #换成 Integer 渲染（抹掉小数）
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -151,12 +151,12 @@ class IntegerMatrixDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-IntegerMatrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 默认：element_to_mobject=Integer ——
         i1 = IntegerMatrix([[1, 2], [3, 4]], element_to_mobject_config={"font_size": 40}).move_to(LEFT * 2.6 + UP * 0.6)
         cap1 = Text("IntegerMatrix([[...]])", font_size=18, color=GREY_B).next_to(i1, DOWN, buff=0.35)
-        win.play(Write(i1), FadeIn(cap1), run_time=0.6)
+        win.play(Write(i1), FadeIn(cap1), run_time=1.2)
 
         # —— element_to_mobject：换成 DecimalNumber 渲染（元素按小数排版）——
         # 别换成 Text/MathTex：它们要字符串，而矩阵元素是数字，Text(1) 会抛
@@ -165,14 +165,14 @@ class IntegerMatrixDemo(Scene):
                            element_to_mobject_config={"num_decimal_places": 1, "font_size": 40}
                            ).move_to(RIGHT * 2.6 + UP * 0.6)
         cap2 = Text("element_to_mobject=DecimalNumber", font_size=18, color=GREY_B).next_to(i2, DOWN, buff=0.35)
-        win.play(Write(i2), FadeIn(cap2), run_time=0.6)
+        win.play(Write(i2), FadeIn(cap2), run_time=1.2)
 
         # —— 其余参数与 Matrix 相同：v_buff / h_buff 也能用 ——
         i3 = IntegerMatrix([[1, 2, 3], [4, 5, 6]], v_buff=1.4, h_buff=2.2,
                            element_to_mobject_config={"font_size": 40}).move_to(DOWN * 1.9)
         cap3 = Text("v_buff=1.4  h_buff=2.2", font_size=18, color=GREY_B).next_to(i3, DOWN, buff=0.35)
-        win.play(Write(i3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.4))   #停留看结果
+        win.play(Write(i3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -182,7 +182,7 @@ class MobjectMatrixDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-MobjectMatrix", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 默认 element_to_mobject 是恒等函数：直接摆现成对象 ——
         circles = MobjectMatrix([[Circle(radius=0.3, color=TEAL), Square(side_length=0.6, color=GREEN)],
@@ -190,7 +190,7 @@ class MobjectMatrixDemo(Scene):
                                 v_buff=1.0, h_buff=1.6).move_to(UP * 0.8)
         cap1 = Text("MobjectMatrix([[Circle, Square], [Triangle, Dot]])",
                     font_size=18, color=GREY_B).next_to(circles, DOWN, buff=0.35)
-        win.play(Create(circles), FadeIn(cap1), run_time=0.9)
+        win.play(Create(circles), FadeIn(cap1), run_time=1.6)
 
         # —— element_to_mobject：给一个转换函数（这里统一缩小一半）——
         shrunk = MobjectMatrix([[Circle(radius=0.6, color=BLUE), Square(side_length=1.2, color=GOLD)],
@@ -199,8 +199,8 @@ class MobjectMatrixDemo(Scene):
                                v_buff=1.0, h_buff=1.6).move_to(DOWN * 2.2)
         cap2 = Text("element_to_mobject=lambda m: m.copy().scale(0.5)",
                     font_size=18, color=GREY_B).next_to(shrunk, DOWN, buff=0.3)
-        win.play(Create(shrunk), FadeIn(cap2), run_time=0.9)
-        win.play(Wait(0.5))   #停留对比两组
+        win.play(Create(shrunk), FadeIn(cap2), run_time=1.6)
+        win.play(Wait(1.6))   #停留对比两组
         win.close()   #关闭 RTM 窗口
 
 
@@ -210,34 +210,33 @@ class DetTextDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-get_det_text", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         m = Matrix([[1, 2], [3, 4]], element_to_mobject_config={"font_size": 40})
-        win.play(Write(m), run_time=0.5)   #先放矩阵
+        win.play(Write(m), run_time=1.0)   #先放矩阵
 
-        # —— determinant=None：只写 det(...) ——
-        d0 = get_det_text(m, initial_scale_factor=1.0).next_to(m, DOWN, buff=0.5)   #参数 “matrix / initial_scale_factor”
-        win.play(FadeIn(d0), run_time=0.4)
+        # —— determinant=None：只给 det( ) 外壳 —— 括号是按矩阵高度撑开的，围着矩阵放
+        d0 = get_det_text(m, initial_scale_factor=1.0)   #参数 “matrix / initial_scale_factor”
+        win.play(Write(d0), run_time=1.4)   #矩阵就在括号里：det( [1 2; 3 4] )
 
-        # —— determinant 给数值：写出 det(A) = 值 ——
-        d1 = get_det_text(m, determinant=-2, initial_scale_factor=1.0).next_to(m, DOWN, buff=0.5)   #参数 “determinant”
-        win.play(FadeOut(d0), FadeIn(d1), run_time=0.4)
+        # —— determinant 给数值：右边接上 = 值 ——
+        d1 = get_det_text(m, determinant=-2, initial_scale_factor=1.0)   #参数 “determinant”
+        win.play(FadeOut(d0), Write(d1), run_time=1.4)
 
-        # —— background_rect=True：给这段文字垫黑底 ——
+        # —— background_rect=True：给 “det” 垫一块底 ——
         d2 = get_det_text(m, determinant=-2, background_rect=True,
-                          initial_scale_factor=1.4).next_to(m, DOWN, buff=0.5)   #参数 “background_rect / initial_scale_factor”
-        win.play(FadeOut(d1), FadeIn(d2), run_time=0.5)   #字更大且带底色
-        win.play(Wait(0.5))   #停留看结果
+                          initial_scale_factor=1.4)   #参数 “background_rect / initial_scale_factor”
+        win.play(FadeOut(d1), Write(d2), run_time=1.4)   #字更大且带底色
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
-# ===== 样例 6：matrix_to_tex_string —— 转成 LaTeX 字符串 ===================
 class TexStringDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-matrix_to_tex_string", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 参数只有一个：二维数据；返回 str（不带括号的裸数组）——
         for i, data in enumerate([np.array([[1, 2], [3, 4]]),
@@ -246,8 +245,8 @@ class TexStringDemo(Scene):
             lbl = Text(s.replace(" ", ""), font_size=20, color=TEAL).move_to([0, 0.9 - i * 1.8, 0])
             cap = Text("matrix_to_tex_string(%d x %d)" % data.shape,
                        font_size=18, color=GREY_B).next_to(lbl, DOWN, buff=0.25)
-            win.play(FadeIn(lbl), FadeIn(cap), run_time=0.5)   #直接把字符串打在屏幕上
-        win.play(Wait(0.5))   #停留看结果
+            win.play(FadeIn(lbl), FadeIn(cap), run_time=1.0)   #直接把字符串打在屏幕上
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -257,18 +256,18 @@ class TexMobjectDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("13-matrix_to_mobject", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 参数同样只有二维数据；返回 MathTex，可直接上屏/加动画 ——
         mob = matrix_to_mobject(np.array([[1, 2], [3, 4]]))   #参数 “matrix”
         cap = Text("matrix_to_mobject(np.array([[1,2],[3,4]]))",
                    font_size=18, color=GREY_B).next_to(mob, DOWN, buff=0.4)
-        win.play(Write(mob), FadeIn(cap), run_time=0.7)   #裸数组排版（无括号）
+        win.play(Write(mob), FadeIn(cap), run_time=1.3)   #裸数组排版（无括号）
 
         mob2 = matrix_to_mobject(np.array([[1.5, 2.5], [3.5, 4.5]])).next_to(mob, DOWN, buff=1.2)
         cap2 = Text("matrix_to_mobject(2 x 2 floats)", font_size=18, color=GREY_B).next_to(mob2, DOWN, buff=0.4)
-        win.play(Write(mob2), FadeIn(cap2), run_time=0.7)   #小数也能排
-        win.play(Wait(0.5))   #停留看结果
+        win.play(Write(mob2), FadeIn(cap2), run_time=1.3)   #小数也能排
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 

@@ -60,7 +60,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   #hex string / 0-255 int tuple / int
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   #predefined color name / color name + "alpha" param
@@ -73,9 +73,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   #below each block: the to_hex() result
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   #note that the bottom row comes from to_hex
         self.add(sw, src, hx, hint)   #add the blocks, both label rows and the hint to the scene
-        win.play(FadeIn(sw), run_time=0.6)   #the whole row of blocks fades in
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   #source-form and hex-result rows fade in
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(sw), run_time=1.2)   #the whole row of blocks fades in
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   #source-form and hex-result rows fade in
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 
@@ -133,7 +133,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         base = ManimColor("RED")   #base color: predefined name "RED"
         cols = [base.lighter(0.6), base.lighter(0.3), base,   #two steps toward white + original
@@ -145,9 +145,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   #label the blend call above each block
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   #emphasize "returns a new object"
         self.add(sw, src, note)   #add the blocks, labels and note to the scene
-        win.play(FadeIn(sw), run_time=0.6)   #the whole row of blocks fades in
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   #labels and note fade in
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(sw), run_time=1.2)   #the whole row of blocks fades in
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   #labels and note fade in
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 
@@ -187,7 +187,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   #expand three reference colors into 6
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   #6 large color blocks
@@ -202,10 +202,9 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   #label the call above the thin ramp
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   #the two rows differ only in count
-        self.add(sq6, lab6, sq14, lab14, note)   #add both ramps and the note to the scene
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   #thick ramp first
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   #then the thin ramp and the note
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #coarse bar first
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #fine bar and note next
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   #close the RTM window
 ```
 

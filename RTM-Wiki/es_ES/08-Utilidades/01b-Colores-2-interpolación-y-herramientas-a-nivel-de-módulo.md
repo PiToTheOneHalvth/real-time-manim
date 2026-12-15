@@ -33,7 +33,7 @@ class ColorInterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01b-interpolate", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         cols = [RED.interpolate(BLUE, i / 8) for i in range(9)]   #alpha dividido uniformemente en 9 pasos de 0 a 1
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 bloques de color
@@ -47,9 +47,9 @@ class ColorInterpolateDemo(Scene):
         lm.next_to(sq[4], DOWN, buff=0.55)   #el bloque central = el mismo resultado que la forma de función
         self.add(lab, l0, l1, lm)   #añadir las etiquetas a la escena primero (los bloques aparecen uno a uno después)
         for m in sq:   #aparecer bloque por bloque con alpha creciente para que el cambio de color sea visible
-            win.play(FadeIn(m), run_time=0.12)
-        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=0.5)   #las tres etiquetas aparecen
-        win.play(Wait(0.6))   #esperar 0,6 s
+            win.play(FadeIn(m), run_time=0.4)
+        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=1.0)   #las tres etiquetas aparecen
+        win.play(Wait(1.6))   #esperar 0,1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -126,7 +126,7 @@ class ColorHelpersDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01b-ColorHelpers", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         random.seed(7)   #fijar la semilla aleatoria para que cada ejecución (en cualquier motor) dibuje los mismos colores
         # —— fila 1: tres funciones de selección de color ——
@@ -156,10 +156,10 @@ class ColorHelpersDemo(Scene):
         ltx = Text("light bg -> black text", font_size=20,
                    color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #elige texto negro sobre el panel claro
         self.add(gt, gh, mt)   #las etiquetas entran primero
-        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=0.6)   #bloques y etiquetas de la fila 1
-        win.play(FadeIn(msw), FadeIn(mt), run_time=0.6)   #bloques y etiquetas de la fila 2
-        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=0.6)   #paneles de contraste de la fila 3
-        win.play(Wait(0.6))   #esperar 0,6 s
+        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #bloques y etiquetas de la fila 1
+        win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #bloques y etiquetas de la fila 2
+        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=1.2)   #paneles de contraste de la fila 3
+        win.play(Wait(1.6))   #esperar 0,1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 

@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #un carré bleu comme référence
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #légende en haut
         self.add(sq, cap)   #ajoute le carré et la légende à la scène
-        win.play(FadeIn(sq), run_time=0.5)   #le carré apparaît en fondu : à ce stade, l’arrière-plan est encore le noir par défaut
-        win.play(Wait(0.4))   #maintient 0.4 s
+        win.play(FadeIn(sq), run_time=1.0)   #le carré apparaît en fondu : à ce stade, l’arrière-plan est encore le noir par défaut
+        win.play(Wait(0.9))   #maintient 0.9 s
         self.camera.background_color = "#1E3A5F"   #change la couleur d’arrière-plan : l’affectation prend effet immédiatement
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #remplace le texte de la légende par la couleur d’arrière-plan
-        win.play(Wait(0.8))   #maintient 0.8 s pour voir l’arrière-plan bleu marine
+        win.play(Wait(1.5))   #maintient 1.5 s pour voir l’arrière-plan bleu marine
         self.camera.background_opacity = 0.6   #change l’opacité d’arrière-plan : lisible et modifiable
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #relit l’opacité : la sortie est un MP4 opaque
         self.add(info)   #ajoute la lecture à la scène
-        win.play(Wait(0.8))   #maintient 0.8 s : l’image ne s’estompe pas
+        win.play(Wait(1.6))   #maintient 1.6 s : l’image ne s’estompe pas
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #première série de lectures : carré True, cercle False
         self.add(near, far, cap, info)   #ajoute les quatre objets à la scène
-        win.play(FadeIn(near), run_time=0.5)   #le carré apparaît en fondu
-        win.play(Wait(0.5))   #maintient 0.5 s
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   #pousse le carré hors du viseur
+        win.play(FadeIn(near), run_time=1.0)   #le carré apparaît en fondu
+        win.play(Wait(1.0))   #maintient 1.0 s
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #pousse le carré hors du viseur
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #deuxième série de lectures : le carré devient False
-        win.play(Wait(0.8))   #maintient 0.8 s et termine
+        win.play(Wait(1.6))   #maintient 1.6 s et termine
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #ordre z faible : dessiné au-dessus uniquement en dessin selon l’ordre d’ajout
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #légende en haut
         self.add(a, b, cap)   #ajoute a puis b à la scène
-        win.play(Wait(1.0))   #maintient 1.0 s : bleu au-dessus (dessin trié par z_index)
+        win.play(Wait(1.7))   #maintient 1.7 s : bleu au-dessus (dessin trié par z_index)
         self.camera.use_z_index = False   #désactive l’ordre z : passe au dessin selon l’ordre d’ajout
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #remplace le texte de la légende en conséquence
-        win.play(Wait(1.0))   #maintient 1.0 s : rouge au-dessus (les ajouts plus récents sont dessinés au-dessus)
+        win.play(Wait(1.7))   #maintient 1.7 s : rouge au-dessus (les ajouts plus récents sont dessinés au-dessus)
         win.close()   #ferme la fenêtre RTM
 ```
 

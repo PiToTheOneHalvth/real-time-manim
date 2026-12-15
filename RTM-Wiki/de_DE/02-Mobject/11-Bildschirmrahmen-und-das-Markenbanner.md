@@ -37,10 +37,10 @@ class ScreenRectDemo(Scene):
         s2 = ScreenRectangle(height=2.6, color=GREEN).next_to(s1, RIGHT, buff=0.5)   # ein Vergleichsobjekt rechts
         self.add(s1, s2)   # zur Szene hinzufügen
         print("s1 width, height =", round(s1.width, 2), round(s1.height, 2))   #16:9
-        win.play(FadeIn(s1), FadeIn(s2), run_time=0.5)   # einblenden
+        win.play(FadeIn(s1), FadeIn(s2), run_time=1.0)   # einblenden
         s2.aspect_ratio = 1.0   # zusätzliche Lese-/Schreib-Eigenschaft: wird zum Quadrat, Höhe unverändert (wirkt sofort)
         print("s2 after =", round(s2.aspect_ratio, 2), round(s2.width, 2), round(s2.height, 2))   #1.0 2.6 2.6
-        win.play(Wait(0.5))   # pausieren, um das Ergebnis zu sehen
+        win.play(Wait(1.6))   # pausieren, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -82,13 +82,13 @@ class FullScreenDemo(Scene):
         txt = Text("SCENE", font_size=48, color=WHITE)   # weißer Text
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   # blaues Quadrat
         self.add(txt, sq)   # zur Szene hinzufügen
-        win.play(FadeIn(txt), FadeIn(sq), run_time=0.4)   # den Inhalt einblenden
+        win.play(FadeIn(txt), FadeIn(sq), run_time=0.9)   # den Inhalt einblenden
         mask = FullScreenRectangle(fill_opacity=0.7, color=BLACK)   # eine den gesamten Bildschirm abdeckende Abdunkelungsmaske
         self.add(mask)   # zur Szene hinzufügen
-        win.play(FadeIn(mask), run_time=0.5)   # die Maske blendet ein: der gesamte Bildschirm wird abgedunkelt
-        win.play(Wait(0.4))   # pausieren, um den Maskeneffekt zu sehen
+        win.play(FadeIn(mask), run_time=1.0)   # die Maske blendet ein: der gesamte Bildschirm wird abgedunkelt
+        win.play(Wait(0.9))   # pausieren, um den Maskeneffekt zu sehen
         self.remove(mask)   # die Maske entfernen
-        win.play(Wait(0.3))   # 0,3 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -138,14 +138,17 @@ class BannerDemo(Scene):
         banner.to_edge(DOWN, buff=0.8)   # an den unteren Rand setzen
         print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # häufige Attribute
         self.add(banner)   # zur Szene hinzufügen
-        win.play(banner.create(run_time=1.2))   # Logo-Form dreht sich hinein + Buchstabe M blendet ein
-        win.play(banner.expand(run_time=1.0, direction="center"))   # zum vollständigen "manim"-Banner expandieren
+        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
+                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
+        self.add(cap)
+        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
+        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
         try:
             banner.expand(direction="up")   # eine unzulässige Richtung löst ValueError aus
         except ValueError as exc:
             print("expand illegal direction ->", str(exc)[:50])
         print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim wird erst nach dem Expandieren eingehängt
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

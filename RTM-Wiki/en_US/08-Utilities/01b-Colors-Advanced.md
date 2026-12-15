@@ -33,7 +33,7 @@ class ColorInterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01b-interpolate", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         cols = [RED.interpolate(BLUE, i / 8) for i in range(9)]   #alpha evenly divided into 9 steps from 0 to 1
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 color blocks
@@ -47,9 +47,9 @@ class ColorInterpolateDemo(Scene):
         lm.next_to(sq[4], DOWN, buff=0.55)   #the middle block = the same result as the function form
         self.add(lab, l0, l1, lm)   #add the labels to the scene first (the blocks fade in one by one later)
         for m in sq:   #fade in block by block in increasing alpha so the color change is visible
-            win.play(FadeIn(m), run_time=0.12)
-        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=0.5)   #the three labels fade in
-        win.play(Wait(0.6))   #wait 0.6s
+            win.play(FadeIn(m), run_time=0.4)
+        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=1.0)   #the three labels fade in
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 
@@ -126,7 +126,7 @@ class ColorHelpersDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("01b-ColorHelpers", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         random.seed(7)   #pin the random seed so every run (on either engine) draws the same colors
         # —— row 1: three color-picking functions ——
@@ -156,10 +156,10 @@ class ColorHelpersDemo(Scene):
         ltx = Text("light bg -> black text", font_size=20,
                    color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #picks black text on the light panel
         self.add(gt, gh, mt)   #labels go in first
-        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=0.6)   #row 1 blocks and labels
-        win.play(FadeIn(msw), FadeIn(mt), run_time=0.6)   #row 2 blocks and labels
-        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=0.6)   #row 3 contrast panels
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #row 1 blocks and labels
+        win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #row 2 blocks and labels
+        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=1.2)   #row 3 contrast panels
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 

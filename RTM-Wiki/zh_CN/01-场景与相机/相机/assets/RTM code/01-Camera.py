@@ -32,15 +32,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #一个蓝色方块当参照物
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #顶部说明
         self.add(sq, cap)   #把方块和说明放进场景
-        win.play(FadeIn(sq), run_time=0.5)   #方块淡入：此刻还是默认的黑背景
-        win.play(Wait(0.4))   #停 0.4s
+        win.play(FadeIn(sq), run_time=1.0)   #方块淡入：此刻还是默认的黑背景
+        win.play(Wait(0.9))   #停 0.9s
         self.camera.background_color = "#1E3A5F"   #改背景色：赋值立即生效
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #说明文字换成背景色
-        win.play(Wait(0.8))   #停 0.8s 看清深蓝背景
+        win.play(Wait(1.5))   #停 1.5s 看清深蓝背景
         self.camera.background_opacity = 0.6   #改背景不透明度：可读可写
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #读回透明度：出片是不透明的 MP4
         self.add(info)   #把读数放进场景
-        win.play(Wait(0.8))   #停 0.8s：画面不会变淡
+        win.play(Wait(1.6))   #停 1.6s：画面不会变淡
         win.close()   #关闭 RTM 窗口
 
 
@@ -55,12 +55,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #第一组读数：方块 True、圆 False
         self.add(near, far, cap, info)   #把四个对象放进场景
-        win.play(FadeIn(near), run_time=0.5)   #方块淡入
-        win.play(Wait(0.5))   #停 0.5s
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   #把方块推出取景框
+        win.play(FadeIn(near), run_time=1.0)   #方块淡入
+        win.play(Wait(1.0))   #停 1.0s
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #把方块推出取景框
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #第二组读数：方块变 False
-        win.play(Wait(0.8))   #停 0.8s 收工
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 
@@ -75,10 +75,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #z 序低：只按添加顺序绘制时反而在上面
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #顶部说明
         self.add(a, b, cap)   #先 a 后 b 放进场景
-        win.play(Wait(1.0))   #停 1.0s：蓝色在上（按 z_index 排序绘制）
+        win.play(Wait(1.7))   #停 1.7s：蓝色在上（按 z_index 排序绘制）
         self.camera.use_z_index = False   #关掉 z 序：改成按添加顺序绘制
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #说明文字跟着换
-        win.play(Wait(1.0))   #停 1.0s：红色在上（后加的画在上面）
+        win.play(Wait(1.7))   #停 1.7s：红色在上（后加的画在上面）
         win.close()   #关闭 RTM 窗口
 
 

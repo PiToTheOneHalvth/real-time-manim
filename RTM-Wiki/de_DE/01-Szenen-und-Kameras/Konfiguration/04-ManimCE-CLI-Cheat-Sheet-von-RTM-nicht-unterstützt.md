@@ -105,7 +105,7 @@ class QualityTiersDemo(Scene):
         self.add(rows)   # die fünf Qualitätsstufen in die Szene setzen
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   # die fünf Qualitätsstufen einblenden
         win.play(Write(note), run_time=0.7)   ##RTMs Standardausgabe schreiben
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Wait(0.5))   # 0,0.5 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -142,7 +142,7 @@ class CliEquivDemo(Scene):
         win.play(FadeIn(cli, shift=UP * 0.2), run_time=0.6)   # zuerst die Kommandozeile
         win.play(FadeIn(same), run_time=0.4)   # dann der Hinweis in der Mitte
         win.play(FadeIn(call, shift=DOWN * 0.2), run_time=0.6)   # schließlich der RTM-Aufruf
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Wait(0.5))   # 0,0.5 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

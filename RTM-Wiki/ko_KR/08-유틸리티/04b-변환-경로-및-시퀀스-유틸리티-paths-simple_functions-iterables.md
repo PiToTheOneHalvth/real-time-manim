@@ -32,7 +32,7 @@ class PathArcDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #manim 창 "self"를 RTM 창 "win"에 바인딩
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   #페이지 제목
-        win.play(Write(title), run_time=0.5)   #제목 쓰기
+        win.play(Write(title), run_time=1.0)   #제목 쓰기
 
         xs0, xs1 = -1.8, 1.8   #세 레인의 공유 시작/끝 x (동일한 현 길이)
         lanes = [
@@ -49,16 +49,16 @@ class PathArcDemo(Scene):
             s1 = Circle(radius=0.12, color=GREY_B, stroke_width=2).move_to([xs1, y, 0])   #끝 링
             dot = Dot([xs0, y, 0], radius=0.14, color=c)   #출발 점
             target = Dot([xs1, y, 0], radius=0.14, color=c)   #끝의 목표 점
-            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.4)   #먼저 레인 위치 표시
+            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.9)   #먼저 레인 위치 표시
             movers.append((dot, target, arc))
-        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.3)   #세 점이 자리 잡음
+        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.8)   #세 점이 자리 잡음
         win.play(*[Transform(m, t, path_func=path_along_arc(a) if a else None,
-                             run_time=1.6)
+                             run_time=2.5)
                    for m, t, a in movers])   #하나의 현 × 세 가지 path_func 동시 시작
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #하단 노트
-        win.play(FadeIn(note), run_time=0.35)   #노트 페이드 인
-        win.play(Wait(0.6))   #0.6초 대기
+        win.play(FadeIn(note), run_time=0.8)   #노트 페이드 인
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 창 닫기
 ```
 
@@ -123,18 +123,18 @@ class SequenceDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #manim 창 "self"를 RTM 창 "win"에 바인딩
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   #페이지 제목
-        win.play(Write(title), run_time=0.5)   #제목 쓰기
+        win.play(Write(title), run_time=1.0)   #제목 쓰기
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #왼쪽의 네 점 (불규칙 사각형)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
         head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #왼쪽 그림 제목
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #네 꼭짓점
-        win.play(FadeIn(head), FadeIn(dots), run_time=0.5)   #제목과 꼭짓점 먼저 표시
+        win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #제목과 꼭짓점 먼저 표시
         edges = [Line(a, b, color=BLUE, stroke_width=4)   #인접 쌍: (1,2)(2,3)(3,4)(4,1)
                  for a, b in adjacent_pairs(pts)]   #마지막 쌍 (4,1)이 자동 추가되어 사각형을 닫음
         for e in edges:
-            win.play(Create(e), run_time=0.35)   #네 변을 하나씩 그림 (네 번째는 시작점으로 돌아감)
+            win.play(Create(e), run_time=0.8)   #네 변을 하나씩 그림 (네 번째는 시작점으로 돌아감)
 
         vals = VGroup(
             Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
@@ -142,11 +142,11 @@ class SequenceDemo(Scene):
             Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #오른쪽의 세 값 줄
         vals.move_to([1.9, 0.3, 0])
-        win.play(FadeIn(vals), run_time=0.6)   #세 값 줄 페이드 인
+        win.play(FadeIn(vals), run_time=1.2)   #세 값 줄 페이드 인
         note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
                     font_size=17, color=YELLOW).to_edge(DOWN)   #마지막 발생 유지 중복 제거
-        win.play(FadeIn(note), run_time=0.35)   #하단 노트 페이드 인
-        win.play(Wait(0.6))   #0.6초 대기
+        win.play(FadeIn(note), run_time=0.8)   #하단 노트 페이드 인
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 창 닫기
 ```
 

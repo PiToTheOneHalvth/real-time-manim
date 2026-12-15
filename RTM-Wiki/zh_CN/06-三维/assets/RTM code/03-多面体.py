@@ -44,12 +44,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   #取正八面体演示访问
         octa.graph[0].set_color(RED)   #给一个顶点上色（graph 是顶点 Graph）
         octa.faces[2].set_color(YELLOW)   #给一个面上色（faces 是面片 VGroup）
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   #把四个立体和标签放进场景
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #把四个立体放进场景
+        self.add_fixed_in_frame_mobjects(tag)   #标签钉在屏幕上：不随相机转，也不会被立体挡住
+        tag.move_to([0, -3.1, 0])   #底部居中
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   #摆好斜视角
-        win.play(Wait(0.8))   #停 0.8s 看清四个立体
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   #带动画环绕 90°
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 1.5s 看清四个立体
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   #带动画环绕 90°
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 
@@ -70,12 +72,14 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   #给第 3 个面（侧面）换个颜色
         pyramid.graph[4].set_color(RED)   #给锥顶顶点上色
         print("面片数：", len(pyramid.faces), "顶点数：", len(pyramid.graph))   #控制台确认结构
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   #把棱锥和标签放进场景
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)   #把棱锥放进场景
+        self.add_fixed_in_frame_mobjects(tag)   #标签钉在屏幕上：不随相机转，也不会被立体挡住
+        tag.move_to([0, -3.1, 0])   #底部居中
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   #摆好斜视角
-        win.play(Wait(0.8))   #停 0.8s 看清上色的面和顶点
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   #拖动锥顶：updater 带动整个立体形变
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 1.5s 看清上色的面和顶点
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   #拖动锥顶：updater 带动整个立体形变
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 
@@ -92,11 +96,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   #自动求凸包成多面体
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   #原始点用小红球标出
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   #把凸包、点和标签放进场景
+        self.add(hull, dots)   #把凸包、点放进场景
+        self.add_fixed_in_frame_mobjects(tag)   #标签钉在屏幕上：不随相机转，也不会被立体挡住
+        tag.move_to([0, -3.1, 0])   #底部居中
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   #摆好斜视角
-        win.play(Wait(0.8))   #停 0.8s 看清凸包包络
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   #带动画环绕 90°
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 1.5s 看清凸包包络
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   #带动画环绕 90°
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 

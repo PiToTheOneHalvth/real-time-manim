@@ -57,6 +57,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
+    FadeToColor, ShrinkToCenter,
 )
 # ShrinkToCenter / FadeToColor ne figurent pas dans la liste d'export de RTM ; importez-les depuis real_time_manim avec le ManimCE fourni ; testé et fonctionnel
 from real_time_manim import FadeToColor, ShrinkToCenter
@@ -76,32 +77,39 @@ class Page_03b_Shrink_and_Recolor(Scene):
         win.scene = self                          # paramètre win.scene
 
         title = Text("ShrinkToCenter / FadeToColor", font_size=40, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. ShrinkToCenter : réduire à 0, en s'effondrant vers le centre ---
-        lab1 = Text("ShrinkToCenter(word, run_time=1.4, rate_func=smooth)",
+        lab1 = Text("ShrinkToCenter(word, run_time=2.3, rate_func=smooth)",
                     font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)
         word = Text("Bye", font_size=48, color=YELLOW).move_to(LEFT * 2.0 + DOWN * 1.4)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Write(word), run_time=0.8)
-        win.play(ShrinkToCenter(word, run_time=1.4, rate_func=smooth), run_time=1.4)   # paramètre ShrinkToCenter ✓
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Write(word), run_time=1.5)
+        win.play(ShrinkToCenter(word, run_time=2.3, rate_func=smooth), run_time=2.3)   # paramètre ShrinkToCenter ✓
         self.remove(word)      # remarque : ShrinkToCenter n'est pas un suppresseur ; une fois terminé, l'objet est toujours dans la scène (simplement invisible)
-        win.play(FadeOut(lab1), run_time=0.45)
+        win.play(FadeOut(lab1), run_time=1.0)
 
         # --- 2. FadeToColor : faire passer la couleur en fondu vers une couleur donnée (avec deux couleurs cibles différentes) ---
         lab2 = VGroup(
-            Text("FadeToColor(msg, RED, run_time=1.2)", font_size=30, color=GREY_B),
-            Text("FadeToColor(msg, YELLOW, run_time=1.2)", font_size=30, color=GREY_B),
+            Text("FadeToColor(msg, RED, run_time=2.0)", font_size=30, color=GREY_B),
+            Text("FadeToColor(msg, YELLOW, run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         msg = Text("Hello World!", font_size=44, color=WHITE).move_to(DOWN * 1.6)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Write(msg), run_time=0.8)
-        win.play(FadeToColor(msg, RED, run_time=1.2, rate_func=smooth), run_time=1.2)      # paramètre color=RED ✓
-        win.play(FadeToColor(msg, YELLOW, run_time=1.2, rate_func=smooth), run_time=1.2)   # paramètre color=YELLOW ✓
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Write(msg), run_time=1.5)
+        win.play(FadeToColor(msg, RED, run_time=2.0, rate_func=smooth), run_time=2.0)      # paramètre color=RED ✓
+        win.play(FadeToColor(msg, YELLOW, run_time=2.0, rate_func=smooth), run_time=2.0)   # paramètre color=YELLOW ✓
 
-        win.play(Wait(0.4))
-        win.play(FadeOut(VGroup(title, lab2, msg)), run_time=0.6)
+        win.play(Wait(0.9))
+        win.play(FadeOut(VGroup(title, lab2, msg)), run_time=1.2)
         win.close()                                 # paramètre win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_03b_Shrink_and_Recolor,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "03b-Shrink-and-Recolor.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 Ce que fait ce code : le premier segment écrit `Bye`, puis joue `ShrinkToCenter` — le texte est réduit à 0 autour de son propre centre et disparaît ; la ligne `self.remove(word)` qui suit illustre le fait que « ce n'est pas un suppresseur » : sans cette ligne, l'objet resterait dans la scène en occupant de la place.

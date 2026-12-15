@@ -40,20 +40,20 @@ class DirectionDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("03-direction constants", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         origin = Dot(ORIGIN, radius=0.07, color=WHITE)   # origine ORIGIN
-        win.play(FadeIn(origin), run_time=0.3)   # affiche d'abord l'origine
-        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN, buff=0.2)
-        win.play(FadeIn(lab0), run_time=0.25)   # étiquette de l'origine
+        win.play(FadeIn(origin), run_time=0.8)   # affiche d'abord l'origine
+        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN + LEFT, buff=0.25)   #nudge down-left: all four arrows start here
+        win.play(FadeIn(lab0), run_time=0.7)   # étiquette de l'origine
 
         mains = [("RIGHT", RIGHT, BLUE), ("UP", UP, GREEN),   # quatre directions cardinales
                  ("LEFT", LEFT, RED), ("DOWN", DOWN, ORANGE)]
         for nm, d, c in mains:   # dessine les flèches droite → haut → gauche → bas à tour de rôle
             ar = Arrow(ORIGIN, 2.0 * d, buff=0, color=c, stroke_width=6)   # flèche de direction d'une unité de long
             lb = Text(nm, font_size=20, color=c).next_to(ar.get_end(), d, buff=0.2)   # écrit le nom de la constante à l'extérieur de la flèche
-            win.play(Create(ar), run_time=0.45)   # dessine la flèche
-            win.play(FadeIn(lb), run_time=0.2)   # ajoute ensuite son nom
+            win.play(Create(ar), run_time=1.0)   # dessine la flèche
+            win.play(FadeIn(lb), run_time=0.7)   # ajoute ensuite son nom
 
         diags = [("UR", UR), ("UL", UL), ("DL", DL), ("DR", DR)]   # quatre directions diagonales
         dgrp = VGroup()
@@ -61,11 +61,11 @@ class DirectionDemo(Scene):
             ar = Arrow(ORIGIN, 1.7 * d, buff=0, color=PURPLE, stroke_width=5)
             lb = Text(nm, font_size=18, color=PURPLE).next_to(ar.get_end(), d, buff=0.18)
             dgrp.add(ar, lb)
-        win.play(FadeIn(dgrp), run_time=0.5)   # tout le groupe de flèches diagonales apparaît en fondu
+        win.play(FadeIn(dgrp), run_time=1.0)   # tout le groupe de flèches diagonales apparaît en fondu
         note = Text("UR = UP + RIGHT   |   IN / OUT = Z axis", font_size=18,
                     color=GREY_B).to_edge(DOWN)   # remarque sur la construction des diagonales et l'axe Z
-        win.play(FadeIn(note), run_time=0.35)   # la remarque apparaît en fondu
-        win.play(Wait(0.6))   # attend 0.6 s
+        win.play(FadeIn(note), run_time=0.8)   # la remarque apparaît en fondu
+        win.play(Wait(1.6))   # attend 1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -100,7 +100,7 @@ class CompassMathDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("03-compass_directions", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         # —— moitié gauche : compass_directions fait tourner start_vect n fois ——
         c = [-3.6, -0.4, 0]   # centre de la figure de gauche
@@ -112,8 +112,8 @@ class CompassMathDemo(Scene):
         lab_l.move_to([-3.6, 1.7, 0])   # titre de la figure de gauche
         lab_r = Text("dot[0] = start_vect", font_size=15, color=BLUE)
         lab_r.next_to(ring, DOWN, buff=0.35)   # le point bleu est la direction de départ
-        win.play(Create(ring), FadeIn(lab_l), run_time=0.5)   # cercle auxiliaire et titre
-        win.play(FadeIn(dots), FadeIn(lab_r), run_time=0.5)   # 8 points de direction régulièrement espacés
+        win.play(Create(ring), FadeIn(lab_l), run_time=1.0)   # cercle auxiliaire et titre
+        win.play(FadeIn(dots), FadeIn(lab_r), run_time=1.0)   # 8 points de direction régulièrement espacés
         # —— moitié droite : les trois constantes mathématiques TAU / PI / DEGREES ——
         cc = [3.0, 0.2, 0]   # centre de la figure de droite
         full = Arc(radius=1.5, start_angle=0, angle=TAU, arc_center=cc,
@@ -128,11 +128,11 @@ class CompassMathDemo(Scene):
             Text("45 * DEGREES = 0.78540", font_size=17, color=RED),
         ).arrange(DOWN, buff=0.18, aligned_edge=LEFT)   # trois lignes de valeurs, mêmes couleurs que les trois arcs
         vals.move_to([3.0, -2.4, 0])   # placées sous la figure de droite
-        win.play(Create(full), run_time=0.7)   # dessine d'abord le tour complet
-        win.play(Create(half), run_time=0.45)   # superpose ensuite le demi-tour
-        win.play(Create(wedge), run_time=0.3)   # enfin l'arc de 45°
-        win.play(FadeIn(vals), run_time=0.45)   # les trois lignes de valeurs apparaissent en fondu
-        win.play(Wait(0.6))   # attend 0.6 s
+        win.play(Create(full), run_time=1.3)   # dessine d'abord le tour complet
+        win.play(Create(half), run_time=1.0)   # superpose ensuite le demi-tour
+        win.play(Create(wedge), run_time=0.8)   # enfin l'arc de 45°
+        win.play(FadeIn(vals), run_time=1.0)   # les trois lignes de valeurs apparaissent en fondu
+        win.play(Wait(1.6))   # attend 1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

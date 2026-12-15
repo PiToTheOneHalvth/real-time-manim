@@ -39,13 +39,13 @@ class AnimateBasicDemo(Scene):
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #लाल वर्ग
         self.add(s)   #दृश्य में जोड़ें
-        win.play(s.animate.shift(RIGHT * 1.6), run_time=0.5)   #सबसे सादा ".animate": एक शिफ़्ट
-        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=0.6)   #चेन किया गया: दो चरणों में एक एनिमेशन
-        win.play(s.animate(run_time=0.8, rate_func=there_and_back).shift(DOWN), run_time=0.8)   #play पैरामीटर ".animate" के ठीक बाद
+        win.play(s.animate.shift(RIGHT * 1.6), run_time=1.0)   #सबसे सादा ".animate": एक शिफ़्ट
+        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=1.2)   #चेन किया गया: दो चरणों में एक एनिमेशन
+        win.play(s.animate(run_time=1.5, rate_func=there_and_back).shift(DOWN), run_time=1.5)   #play पैरामीटर ".animate" के ठीक बाद
         rect = Rectangle(width=2.0, height=1.0, color=ORANGE, fill_opacity=0.6).shift(RIGHT * 3.5)   #नारंगी आयत
         self.add(rect)   #दृश्य में जोड़ें
-        win.play(rect.animate.set(width=5.0), run_time=0.5)   #animate के साथ set: लक्ष्य आयामों तक आकार
-        win.play(Wait(0.4))   #0.4s प्रतीक्षा करें
+        win.play(rect.animate.set(width=5.0), run_time=1.0)   #animate के साथ set: लक्ष्य आयामों तक आकार
+        win.play(Wait(1.6))   #1.6s प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -100,18 +100,6 @@ class PulseSquare(Square):   #एक कस्टम सबक्लास: स�
         return Transform(self, target, **anim_args)   #एनिमेशन लौटाएँ: सहज रूप से रूपांतरित करें
 
 
-class OverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
-        ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #बायाँ: सीधे कॉल किया गया
-        ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #दायाँ: animate के माध्यम से कॉल किया गया
-        self.add(ds, ds2)   #दृश्य में जोड़ें
-        ds.pulse(1.4)   #सीधा कॉल → सादे मेथड से गुज़रता है (तुरंत बड़ा होता है)
-        win.play(Wait(0.5))   #तुरंत हुआ बदलाव देखें
-        win.play(ds2.animate.pulse(1.4), run_time=0.6)   #".animate" कॉल → लौटाए गए एनिमेशन से बदल जाता है (सहज)
-        win.play(Wait(0.4))   #0.4s प्रतीक्षा करें
-        win.close()   #RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: `PulseSquare.pulse(1.4)` सामान्य रूप से बस "सीधा `scale`" है — बायाँ ब्लॉक सीधे कॉल होता है और एक ही फ़्रेम में बड़ा हो जाता है।
@@ -154,18 +142,6 @@ class FlashSquare(Square):   #रजिस्ट्री के लिए ब�
     pass
 
 
-class AddOverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
-        FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   #रजिस्टर करें: FadeIn बन जाए FadeOut
-        print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   #लुकअप: रजिस्टर्ड फ़ंक्शन प्राप्त करें
-        print("override_for(Transform) =", FlashSquare.animation_override_for(Transform))   #कभी रजिस्टर नहीं हुआ: None
-        sq = FlashSquare(color=TEAL, side_length=1.4, fill_opacity=0.7)   #टील वर्ग
-        self.add(sq)   #दृश्य में जोड़ें
-        win.play(FadeIn(sq), run_time=0.6)   #कोड FadeIn कहता है; रजिस्ट्री FadeOut बदल देती है (दिखने वाली वस्तु उसी स्थान पर फ़ेड आउट होती है)
-        win.play(Wait(0.4))   #0.4s प्रतीक्षा करें
-        win.close()   #RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: कुल तीन चरण।

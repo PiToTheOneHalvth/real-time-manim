@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # система координат с сеткой
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # вертикальные асимптоты в -2 и 2; сначала ограничить y до ±60: вблизи полюсов числа с плавающей точкой дают огромные значения порядка 1e14, которые невозможно нарисовать
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # вертикальные асимптоты в -2 и 2; сначала ограничить y до ±60: вблизи полюсов числа с плавающей точкой дают огромные значения порядка 1e14, которые невозможно нарисовать
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # метка с кратким описанием параметров
-        win.play(Create(ax), run_time=0.7)   # нарисовать координатную сетку
-        win.play(FadeIn(lab), run_time=0.3)   # метка с описанием появляется
+        win.play(Create(ax), run_time=1.3)   # нарисовать координатную сетку
+        win.play(FadeIn(lab), run_time=0.8)   # метка с описанием появляется
 
         bad = ax.plot(f, color=RED)   # точки разрыва не объявлены: в -2 и 2 вертикальная линия «соединяет» их
-        win.play(Create(bad), run_time=1.0)   # сначала посмотрим на неправильный вариант
-        win.play(FadeOut(bad), run_time=0.4)   # убрать неправильный вариант
+        win.play(Create(bad), run_time=1.7)   # сначала посмотрим на неправильный вариант
+        win.play(FadeOut(bad), run_time=0.9)   # убрать неправильный вариант
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # параметры "discontinuities"/"dt": объявить точки разрыва и допуск
                        color=GREEN, use_smoothing=False)   # параметр "use_smoothing": отключение сглаживания на крутых участках даёт более правдивый результат
-        win.play(Create(good), run_time=1.2)   # теперь посмотрим на правильный вариант
-        win.play(Wait(0.6))   # подождать 0.6 с
+        win.play(Create(good), run_time=2.0)   # теперь посмотрим на правильный вариант
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # кривая косинуса
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # кривая синуса
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # метка с кратким описанием метода
-        win.play(Create(g1), run_time=0.9)   # нарисовать кривую косинуса
-        win.play(Create(g2), run_time=0.9)   # нарисовать кривую синуса (сдвиг по фазе на полклетки)
-        win.play(FadeIn(lab), run_time=0.4)   # метка с описанием появляется
-        win.play(Wait(0.6))   # подождать 0.6 с
+        win.play(Create(g1), run_time=1.6)   # нарисовать кривую косинуса
+        win.play(Create(g2), run_time=1.6)   # нарисовать кривую синуса (сдвиг по фазе на полклетки)
+        win.play(FadeIn(lab), run_time=0.9)   # метка с описанием появляется
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # квадратная рамка, чтобы фигура Лиссажу не искажалась
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # параметр "t_range" передаётся через **kwargs
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # метка с кратким описанием параметров
-        win.play(Create(ax), run_time=0.6)   # нарисовать систему координат
-        win.play(Create(curve), run_time=1.4)   # нарисовать кривую Лиссажу
-        win.play(FadeIn(lab), run_time=0.4)   # метка с описанием появляется
-        win.play(Wait(0.6))   # подождать 0.6 с
+        win.play(Create(ax), run_time=1.2)   # нарисовать систему координат
+        win.play(Create(curve), run_time=2.3)   # нарисовать кривую Лиссажу
+        win.play(FadeIn(lab), run_time=0.9)   # метка с описанием появляется
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 

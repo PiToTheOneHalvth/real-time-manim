@@ -7,9 +7,9 @@
         ✓ **kwargs 转发：run_time / path_arc / rate_func
     ApplyFunction(function, mobject, **kwargs)
         ✓ function=lambda m: m.scale(0.6).set_color(RED)（副本 -> 新对象）
-    ApplyPointwiseFunction(function, mobject, run_time=3.0, **kwargs)
+    ApplyPointwiseFunction(function, mobject, run_time=4.6, **kwargs)
         ✓ function=lambda p: p + 0.5 * sin(p[1] * 2) * RIGHT（每个点各走各的，方块变波浪）
-        ✓ run_time=1.5（显式覆盖默认 3.0）
+        ✓ run_time=2.4（显式覆盖默认 3.0）
 
 不演示：无 —— 本页三个类的全部可视参数均已显式演示。
 
@@ -58,62 +58,62 @@ class Page_02_方法与函数驱动(Scene):
         win.scene = self                          # 参数 win.scene
 
         title = Text("方法 / 函数驱动的变换", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         m = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 4.0 + DOWN * 1.2)
 
         # —— ① ApplyMethod：绑定方法 + 位置参数 + **kwargs ——
         lab1 = VGroup(
             Text("ApplyMethod(m.shift, RIGHT * 4.5,", font_size=30, color=GREY_B),
-            Text("            run_time=1.1, path_arc=0.6)", font_size=30, color=GREY_B),
+            Text("            run_time=1.8, path_arc=0.6)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(m), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(m), run_time=1.0)
         win.play(                                   # 「调用某个方法」变成动画
             ApplyMethod(m.shift, RIGHT * 4.5,       # 参数 method + *args ✓（绑定方法 + 位置参数）
-                        run_time=1.1,               # 参数 run_time ✓
+                        run_time=1.8,               # 参数 run_time ✓
                         path_arc=0.6,               # 参数 path_arc ✓（**kwargs 转发给 Transform）
                         rate_func=smooth),          # 参数 rate_func ✓
-            run_time=1.1,
+            run_time=1.8,
         )
-        win.play(FadeOut(lab1), run_time=0.45)
+        win.play(FadeOut(lab1), run_time=1.0)
 
         # —— ② ApplyMethod：*args 末位的 dict 会被当作方法的关键字参数 ——
         lab2 = Text("ApplyMethod(m.scale, 1.5, {'about_edge': UP})",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
         win.play(                                   # 顶边不动地放大（about_edge=UP 只在副本上生效）
-            ApplyMethod(m.scale, 1.5, {'about_edge': UP}, run_time=1.0),
-            run_time=1.0,
+            ApplyMethod(m.scale, 1.5, {'about_edge': UP}, run_time=1.7),
+            run_time=1.7,
         )
-        win.play(FadeOut(lab2), run_time=0.45)
+        win.play(FadeOut(lab2), run_time=1.0)
 
         # —— ③ ApplyPointwiseFunction：每个点各走各的 ——
         lab3 = VGroup(
             Text("ApplyPointwiseFunction(lambda p: p +", font_size=30, color=GREY_B),
             Text("  0.5 * np.sin(p[1] * 2) * RIGHT, m,", font_size=30, color=GREY_B),
-            Text("  run_time=1.5)", font_size=30, color=GREY_B),
+            Text("  run_time=2.4)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
         win.play(                                   # 每个点按自己的 y 坐标横向偏移 -> 方块变波浪
             ApplyPointwiseFunction(lambda p: p + 0.5 * np.sin(p[1] * 2) * RIGHT, m,
-                                   run_time=1.5),    # 参数 run_time ✓（默认 3.0）
-            run_time=1.5,
+                                   run_time=2.4),    # 参数 run_time ✓（默认 3.0）
+            run_time=2.4,
         )
-        win.play(FadeOut(lab3), run_time=0.45)
+        win.play(FadeOut(lab3), run_time=1.0)
 
         # —— ④ ApplyFunction：任意纯函数（副本 -> 新对象）——
         lab4 = VGroup(
             Text("ApplyFunction(lambda m: m.scale(0.6)", font_size=30, color=GREY_B),
-            Text("  .set_color(GREEN), m, run_time=1.1)", font_size=30, color=GREY_B),
+            Text("  .set_color(GREEN), m, run_time=1.8)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
         win.play(                                   # 纯函数：接收副本并返回新对象
-            ApplyFunction(lambda m: m.scale(0.6).set_color(GREEN), m, run_time=1.1),
-            run_time=1.1,
+            ApplyFunction(lambda m: m.scale(0.6).set_color(GREEN), m, run_time=1.8),
+            run_time=1.8,
         )
 
-        win.play(FadeOut(VGroup(title, lab4, m)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab4, m)), run_time=1.2)
         win.close()                                 # 参数 win.close()
 
 

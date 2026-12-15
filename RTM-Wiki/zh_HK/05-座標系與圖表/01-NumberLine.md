@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   #參數 “x_range”：數據範圍與步長；“length”：總長 8
                          include_numbers=True, include_tip=True)   #參數 “include_numbers”/“include_tip”：數字標籤 + 末端箭頭
         dot = Dot(line.n2p(2), color=RED)   #用 “n2p” 把數值 2 換成場景點（見 01b）
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   #參數説明標籤
-        win.play(Create(line), run_time=0.8)   #畫出整條數軸（含刻度、數字、箭頭）
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   #紅點與標籤淡入
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   #紅點沿軸移到數值 -3
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   #再移到數值 3.5（刻度之間也能停）
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Create(line), run_time=1.5)   #畫出整條數軸（含刻度、數字、箭頭）
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   #紅點與標籤淡入
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   #紅點沿軸移到數值 -3
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   #再移到數值 3.5（刻度之間也能停）
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         line = UnitInterval(unit_size=10)   #參數 “unit_size”：0~1 鋪滿 10 個 Manim 單位
         line.add_numbers()   #步長 0.1 自動出一位小數標籤，0/1 處刻度加長
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   #參數説明標籤
-        win.play(Create(line), run_time=0.8)   #畫出 [0,1] 專用數軸
-        win.play(FadeIn(lab), run_time=0.4)   #標籤淡入
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Create(line), run_time=1.5)   #畫出 [0,1] 專用數軸
+        win.play(FadeIn(lab), run_time=0.9)   #標籤淡入
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 

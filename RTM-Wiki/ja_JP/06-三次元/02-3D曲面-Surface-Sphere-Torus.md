@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # 低解像度：面が読みやすいままレンダリング時間を抑える
         self.add(surf)   # 曲面をシーンに追加
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # 斜めの視点を設定
-        win.play(Wait(0.8))   # デフォルトの青いチェッカーボードを見るために0.8秒待機
+        win.play(Wait(1.5))   # デフォルトの青いチェッカーボードを見るために0.8秒待機
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # メソッド：チェッカーボードをその場で再着色
-        win.play(Wait(0.6))   # 新しい色を見るために0.6秒待機
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # 90°の回転をアニメーション
-        win.play(Wait(0.4))   # 0.4秒待機して終了
+        win.play(Wait(1.2))   # 新しい色を見るために0.6秒待機
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # 90°の回転をアニメーション
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_rangeが上半球を切り取る
         half.set_color(RED)   # 再着色：Surfaceサブクラスの "color=" パラメータは効果がありません。構築後にset_colorを呼び出します
         half.shift(RIGHT * 2.5)   # 右側に配置
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # 左下のラベル
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # 右下のラベル
-        self.add(full, half, tag1, tag2)   # 2つの球体とラベルをシーンに追加
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 斜めの視点を設定
-        win.play(Wait(0.8))   # 球冠の形状を見るために0.8秒待機
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90°の回転をアニメーション
-        win.play(Wait(0.4))   # 0.4秒待機して終了
+        win.play(Wait(1.5))   # 球冠の形状を見るために0.8秒待機
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90°の回転をアニメーション
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_rangeがチューブの半分を切り取る
         half.set_color(GREEN)   # 再着色：Surfaceサブクラスの "color=" パラメータは効果がありません。構築後にset_colorを呼び出します
         half.shift(RIGHT * 2.5)   # 右側に配置
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # 左下のラベル
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # 右下のラベル
-        self.add(full, half, tag1, tag2)   # 2つのトーラスとラベルをシーンに追加
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # 斜めの視点を設定
-        win.play(Wait(0.8))   # ハーフチューブの断面を見るために0.8秒待機
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90°の回転をアニメーション
-        win.play(Wait(0.4))   # 0.4秒待機して終了
+        win.play(Wait(1.5))   # ハーフチューブの断面を見るために0.8秒待機
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90°の回転をアニメーション
+        win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 

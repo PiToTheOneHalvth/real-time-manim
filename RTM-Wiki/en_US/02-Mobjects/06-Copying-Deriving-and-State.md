@@ -36,9 +36,9 @@ class CopyDemo(Scene):
         twin = sq.copy()   #deep copy: an independent copy that does not enter the scene automatically
         twin.set_color(RED).shift(RIGHT * 2.0)   #recolor the copy and move it away: independent of the original
         self.add(twin)   #add the copy to the scene
-        win.play(FadeIn(twin), run_time=0.5)   #fade the copy in
-        win.play(sq.animate.set_color(GREEN), run_time=0.5)   #recolor the original: the copy does not move at all
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(FadeIn(twin), run_time=1.0)   #fade the copy in
+        win.play(sq.animate.set_color(GREEN), run_time=1.0)   #recolor the original: the copy does not move at all
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -85,13 +85,13 @@ class BecomeDemo(Scene):
         circ = Circle(radius=0.9, color=ORANGE, fill_opacity=0.7)   #circle
         self.add(circ)   #add to the scene
         rect = Rectangle(width=3.0, height=1.4, color=PURPLE, fill_opacity=0.7).shift(RIGHT * 3.2)   #the target rectangle is on the right
-        win.play(circ.animate.become(rect), run_time=0.6)   #shape and position both turn into the target's
+        win.play(circ.animate.become(rect), run_time=1.2)   #shape and position both turn into the target's
         print("after become: width =", round(circ.width, 2), "position =", circ.get_center().round(2))   #3.0, it has moved to the right
         dot = Circle(radius=0.3, color=TEAL).shift(LEFT * 3.2)   #the target small circle is on the left
         win.play(circ.animate.become(dot, match_center=True, stretch=True),
-                 run_time=0.5)   #stretch pulls the target to its own 3.0×1.4 (small circle → ellipse), match_center keeps the position put
+                 run_time=1.0)   #stretch pulls the target to its own 3.0×1.4 (small circle → ellipse), match_center keeps the position put
         print("after stretch+center:", round(circ.width, 2), round(circ.height, 2), circ.get_center().round(2))   #3.0 1.4, position unchanged
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -134,9 +134,9 @@ class SaveRestoreDemo(Scene):
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.7).shift(LEFT * 3.0)   #blue square
         self.add(sq)   #add to the scene
         sq.save_state()   #save position/size/color/structure into saved_state
-        win.play(sq.animate.scale(1.8).set_color(GREEN).shift(RIGHT * 3.0), run_time=0.7)   #scale up, turn green, move right
-        win.play(sq.animate.restore(), run_time=0.6)   #restore to the state at save time
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(sq.animate.scale(1.8).set_color(GREEN).shift(RIGHT * 3.0), run_time=1.3)   #scale up, turn green, move right
+        win.play(sq.animate.restore(), run_time=1.2)   #restore to the state at save time
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -175,8 +175,8 @@ class TargetDemo(Scene):
         self.add(sq)   #add to the scene
         sq.generate_target(use_deepcopy=False)   #generate the self.target snapshot (the object itself does not disappear)
         sq.target.shift(RIGHT * 3.0).scale(1.6).set_color(TEAL)   #arrange the target shape on the snapshot
-        win.play(MoveToTarget(sq), run_time=0.7)   #animate the object to the target shape
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(MoveToTarget(sq), run_time=1.3)   #animate the object to the target shape
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -216,13 +216,13 @@ class InterpolateDemo(Scene):
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=GREEN, side_length=1.2)   #green square
         self.add(sq)   #add to the scene
-        win.play(Wait(0.4))   #see the start state
+        win.play(Wait(0.9))   #see the start state
         s1 = sq.copy()   #start state
         s2 = sq.copy().shift(RIGHT * 2.5).scale(1.5).rotate(PI / 4)   #end state
         sq.interpolate(s1, s2, 0.5, path_func=straight_path())   #take the interpolated state at alpha=0.5 directly (instantly)
-        win.play(Wait(0.5))   #see the mid state
-        win.play(sq.animate.become(s2), run_time=0.4)   #then animate to the end state for comparison
-        win.play(Wait(0.3))   #wait 0.3s
+        win.play(Wait(1.0))   #see the mid state
+        win.play(sq.animate.become(s2), run_time=0.9)   #then animate to the end state for comparison
+        win.play(Wait(1.6))   #wait 0.8s
         win.close()   #close the RTM window
 ```
 
@@ -270,13 +270,13 @@ class MatchSizeDemo(Scene):
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.0)   #the proportional comparison
         m2 = Square(color=RED, side_length=1.8).shift(LEFT * 1.0)   #the stretched comparison
         self.add(ref, m1, m2)   #add to the scene
-        win.play(m1.animate.match_width(ref), run_time=0.5)   #scale proportionally to the reference's width
+        win.play(m1.animate.match_width(ref), run_time=1.0)   #scale proportionally to the reference's width
         print("after match_width:", round(m1.width, 2), round(m1.height, 2))   #2.6 2.6
-        win.play(m2.animate.match_dim_size(ref, 1, stretch=True), run_time=0.5)   #match_dim_size: dim=1, squash only this dimension
+        win.play(m2.animate.match_dim_size(ref, 1, stretch=True), run_time=1.0)   #match_dim_size: dim=1, squash only this dimension
         print("after match_dim_size:", round(m2.width, 2), round(m2.height, 2))   #1.8 1.0
         m2.match_depth(ref)   #match_depth: a safe no-op for flat objects (all dimension lengths are 0)
         print("after match_depth:", round(m2.width, 2), round(m2.height, 2))   #unchanged
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -327,16 +327,15 @@ class MatchPosDemo(Scene):
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + DOWN * 1.5)   #the x-alignment comparison
         m2 = Square(color=RED, side_length=1.0).shift(LEFT * 1.5 + DOWN * 1.5)   #the y-edge-alignment comparison
         self.add(ref, m1, m2)   #add to the scene
-        win.play(m1.animate.match_x(ref), run_time=0.5)   #match_x: align x to the reference's centre
-        win.play(m2.animate.match_coord(ref, 1, direction=DOWN), run_time=0.5)   #match_coord: dim=1, align by the bottom edge
+        win.play(m1.animate.match_x(ref), run_time=1.0)   #match_x: align x to the reference's centre
+        win.play(m2.animate.match_coord(ref, 1, direction=DOWN), run_time=1.0)   #match_coord: dim=1, align by the bottom edge
         print("ref centre =", ref.get_center().round(2), "| m1 centre =", m1.get_center().round(2))   #x is the same
         mp = Circle(color=TEAL, radius=0.4).shift(LEFT * 3.5 + UP * 1.5)   #the circle to be reshaped
-        self.add(mp)   #add to the scene
-        win.play(mp.animate.match_points(ref), run_time=0.5)   #match_points: copy the reference's vertices outright (shape and size both change)
+        win.play(FadeIn(mp), mp.animate.match_points(ref), run_time=1.0)   #fade in first, then copy the points -- don't let it pop in
         print("after match_points width =", round(mp.width, 2))   #1.6, matching the reference
         mp.align_points(ref)   #align_points: align the vertex counts (a prerequisite of interpolation)
         print("points after align_points =", mp.get_num_points(), ref.get_num_points())   #both the same
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 

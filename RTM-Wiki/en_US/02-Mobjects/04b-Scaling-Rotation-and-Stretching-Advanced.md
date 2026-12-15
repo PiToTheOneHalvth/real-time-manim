@@ -34,11 +34,11 @@ class RescaleDemo(Scene):
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.5)   #a 1×1 square
         self.add(sq)   #add to the scene
-        win.play(sq.animate.rescale_to_fit(4.0, 0), run_time=0.6)   #set width to 4.0: stretch=False, proportional
+        win.play(sq.animate.rescale_to_fit(4.0, 0), run_time=1.2)   #set width to 4.0: stretch=False, proportional
         print("after proportional: width =", round(sq.width, 2), "height =", round(sq.height, 2))   #4.0 4.0
-        win.play(sq.animate.rescale_to_fit(1.0, 1, stretch=True), run_time=0.6)   #force height to 1.0: squash only this dimension
+        win.play(sq.animate.rescale_to_fit(1.0, 1, stretch=True), run_time=1.2)   #force height to 1.0: squash only this dimension
         print("after stretch: width =", round(sq.width, 2), "height =", round(sq.height, 2))   #4.0 1.0
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -81,13 +81,17 @@ class FitDemo(Scene):
         b = Rectangle(width=1.0, height=1.0, color=RED, fill_opacity=0.4)   #right: the pair that distorts
         b.shift(RIGHT * 4.0 + UP * 1.4)
         self.add(a, b)   #add to the scene
-        win.play(a.animate.scale_to_fit_width(3.0), run_time=0.6)   #proportional: width 3 makes the height 3 too
+        cap = Text("scale_to_fit_width(3.0) -> uniform, height becomes 3", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #left: uniform scale
+        self.add(cap)
+        win.play(a.animate.scale_to_fit_width(3.0), run_time=1.2)   #uniform: width 3 makes height 3
+        win.play(Wait(0.6))   #pause: it is 3×3 now
+        cap.become(Text("scale_to_fit_height(1.0) -> uniform, width returns to 1", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
         a.scale_to_fit_height(1.0)   #proportional: set height to 1, width comes back to 1 as well
         print("after scale_to_fit:", round(a.width, 2), round(a.height, 2))   #1.0 1.0
-        win.play(b.animate.stretch_to_fit_width(3.0), run_time=0.6)   #stretch the width only, height unchanged
         b.stretch_to_fit_height(1.0)   #squash the height only
         print("after stretch_to_fit:", round(b.width, 2), round(b.height, 2))   #3.0 1.0
-        win.play(Wait(0.4))   #wait 0.4s
         win.close()   #close the RTM window
 ```
 
@@ -126,9 +130,9 @@ class PoseDemo(Scene):
         flat = Triangle(color=GREY, fill_opacity=0.3).shift(RIGHT * 3.2)   #the unposed reference
         self.add(tri, flat)   #add to the scene
         print("before pose: width =", round(tri.width, 2))   #width before posing
-        win.play(tri.animate.pose_at_angle(), run_time=0.7)   #equivalent to rotate(TAU/14, RIGHT + UP)
+        win.play(tri.animate.pose_at_angle(), run_time=1.3)   #equivalent to rotate(TAU/14, RIGHT + UP)
         print("after pose: width =", round(tri.width, 2), "height =", round(tri.height, 2))   #smaller after the oblique projection
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -176,26 +180,26 @@ class ApplyDemo(Scene):
         c1 = Circle(radius=0.8, color=BLUE, fill_opacity=0.4)   #first circle: deform at the origin first
         self.add(c1)   #add to the scene
         win.play(c1.animate.apply_function(
-            lambda p: np.array([p[0], p[1] + 0.55 * p[0], p[2]])), run_time=0.6)   #per-point mapping: y rises with x = a shear
-        win.play(c1.animate.move_to(LEFT * 4.2 + UP * 1.4), run_time=0.4)   #after deforming, move it to the upper left
+            lambda p: np.array([p[0], p[1] + 0.55 * p[0], p[2]])), run_time=1.2)   #per-point mapping: y rises with x = a shear
+        win.play(c1.animate.move_to(LEFT * 4.2 + UP * 1.4), run_time=0.9)   #after deforming, move it to the upper left
         c2 = Circle(radius=0.8, color=RED, fill_opacity=0.4)   #second circle: also at the origin first
         self.add(c2)   #add to the scene
         win.play(c2.animate.apply_matrix(
-            np.array([[1.0, 0.45, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])), run_time=0.6)   #linear transform: shear
-        win.play(c2.animate.move_to(UP * 1.4), run_time=0.4)   #after deforming, move it to the top centre
+            np.array([[1.0, 0.45, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])), run_time=1.2)   #linear transform: shear
+        win.play(c2.animate.move_to(UP * 1.4), run_time=0.9)   #after deforming, move it to the top centre
         c3 = Circle(radius=0.8, color=GREEN, fill_opacity=0.4)   #third circle: also at the origin first
         self.add(c3)   #add to the scene
         win.play(c3.animate.apply_complex_function(
-            lambda z: np.exp(z) * 0.5), run_time=0.6)   #complex mapping: the circle becomes a bean shape
-        win.play(c3.animate.move_to(RIGHT * 4.2 + UP * 1.4), run_time=0.4)   #after deforming, move it to the upper right
+            lambda z: np.exp(z) * 0.5), run_time=1.2)   #complex mapping: the circle becomes a bean shape
+        win.play(c3.animate.move_to(RIGHT * 4.2 + UP * 1.4), run_time=0.9)   #after deforming, move it to the upper right
         d1 = Dot(color=YELLOW, radius=0.13).shift(LEFT * 3.0 + DOWN * 1.6)   #a dot whose centre alone moves
         self.add(d1)   #add to the scene
-        win.play(d1.animate.apply_function_to_position(lambda p: p + RIGHT * 1.6), run_time=0.5)   #move only its own centre
+        win.play(d1.animate.apply_function_to_position(lambda p: p + RIGHT * 1.6), run_time=1.0)   #move only its own centre
         pair = VGroup(Dot(color=TEAL, radius=0.13), Dot(color=TEAL, radius=0.13))   #two submobjects
         pair.arrange(RIGHT, buff=0.4).shift(RIGHT * 1.2 + DOWN * 1.6)
         self.add(pair)   #add to the scene
-        win.play(pair.animate.apply_function_to_submobject_positions(lambda p: p + UP * 0.8), run_time=0.5)   #shift each submobject's centre by its own amount
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(pair.animate.apply_function_to_submobject_positions(lambda p: p + UP * 0.8), run_time=1.0)   #shift each submobject's centre by its own amount
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -246,10 +250,10 @@ class PointsFuncDemo(Scene):
         ln.shift(UP * 1.5)
         self.add(ln)   #add to the scene
         win.play(ln.animate.apply_points_function_about_point(
-            lambda pts: pts * 1.6, about_point=ln.get_center()), run_time=0.6)   #process points in bulk: scale 1.6 about the centre
+            lambda pts: pts * 1.6, about_point=ln.get_center()), run_time=1.2)   #process points in bulk: scale 1.6 about the centre
         win.play(ln.animate.apply_points_function_about_point(
-            lambda pts: pts + np.array([0.0, -1.4, 0.0]), about_point=ORIGIN), run_time=0.6)   #bulk translate: shift the whole thing down
-        win.play(Wait(0.4))   #wait 0.4s
+            lambda pts: pts + np.array([0.0, -1.4, 0.0]), about_point=ORIGIN), run_time=1.2)   #bulk translate: shift the whole thing down
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 ```
 
@@ -289,11 +293,11 @@ class RepeatRevDemo(Scene):
         mark = Dot(color=RED, radius=0.09).move_to(arc.point_from_proportion(0.25))   #a marker at 25% of the path
         self.add(arc, mark)   #add to the scene
         arc.reverse_points()   #reverse the path direction: start and end swap (the arc's appearance is unchanged)
-        win.play(mark.animate.move_to(arc.point_from_proportion(0.25)), run_time=0.5)   #the 25% point jumps to the other end with the direction
+        win.play(mark.animate.move_to(arc.point_from_proportion(0.25)), run_time=1.0)   #the 25% point jumps to the other end with the direction
         print("points before repeat =", len(arc.points))   #the point count after the reversal
         arc.repeat(2)   #repeat the vertex sequence twice: the appearance is unchanged
         print("points after repeat =", len(arc.points))   #doubled
-        win.play(Wait(0.5))   #wait 0.5s
+        win.play(Wait(1.6))   #wait 1.0s
         win.close()   #close the RTM window
 ```
 

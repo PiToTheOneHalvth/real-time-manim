@@ -43,17 +43,17 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("Rotate(sq, angle=2*PI/3, about_point=PIVOT,", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=smooth)", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # घूर्णन केंद्र
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # नीला वर्ग
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.4)   # लेबल और आकृतियों को फ़ेड इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # लेबल और आकृतियों को फ़ेड इन करें
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # पैरामीटर "angle / about_point"
-                        run_time=1.6, rate_func=smooth))                        # पैरामीटर "run_time / rate_func"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रोकें
+                        run_time=2.5, rate_func=smooth))                        # पैरामीटर "run_time / rate_func"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -106,16 +106,16 @@ class RotatingAxisDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("Rotating(arrow, angle=180*DEGREES, axis=IN,", font_size=30, color=GREY_B)
-        l2 = Text("          run_time=1.4, rate_func=linear)", font_size=30, color=GREY_B)
+        l2 = Text("          run_time=2.3, rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         arrow = Arrow(ORIGIN, RIGHT * 2.0, buff=0, color=GOLD).shift(DOWN * 1.6)   # सुनहरा तीर
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.4)   # लेबल और तीर को फ़ेड इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.9)   # लेबल और तीर को फ़ेड इन करें
         win.play(Rotating(arrow, angle=180 * DEGREES, axis=IN,   # पैरामीटर "angle / axis=IN" (2D फ़्रेम में उल्टा घुमाव)
-                          run_time=1.4, rate_func=linear))       # पैरामीटर "run_time / rate_func"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रोकें
+                          run_time=2.3, rate_func=linear))       # पैरामीटर "run_time / rate_func"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -137,16 +137,16 @@ class RotatingEdgeDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("Rotating(tri, angle=90*DEGREES, about_edge=UP,", font_size=30, color=GREY_B)
-        l2 = Text("           run_time=1.6, rate_func=rush_into)", font_size=30, color=GREY_B)
+        l2 = Text("           run_time=2.5, rate_func=rush_into)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         tri = Triangle(color=TEAL).scale(1.1).set_fill(TEAL, 0.5).shift(DOWN * 2.0)   # टील त्रिभुज
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.4)   # लेबल और त्रिभुज को फ़ेड इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.9)   # लेबल और त्रिभुज को फ़ेड इन करें
         win.play(Rotating(tri, angle=90 * DEGREES, about_edge=UP,   # पैरामीटर "about_edge=UP" (ऊपरी किनारा बतौर कब्जा)
-                          run_time=1.6, rate_func=rush_into))       # पैरामीटर "run_time / rate_func"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रोकें
+                          run_time=2.5, rate_func=rush_into))       # पैरामीटर "run_time / rate_func"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

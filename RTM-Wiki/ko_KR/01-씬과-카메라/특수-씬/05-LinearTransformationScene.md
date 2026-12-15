@@ -40,6 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 class CtorBase(LinearTransformationScene):
     KW = {}            # 서브클래스가 LinearTransformationScene.__init__에 전달할 생성자 매개변수를 채워요
     LABEL = ""         # 서브클래스가 이 클립의 제목 텍스트를 채워요
+    NOTE = ""          #subclasses fill in what to look at
     TRANSFORM = False  # True인 서브클래스는 끝에서 전단을 한 번 재생해요
 
     def __init__(self, **kwargs):
@@ -52,33 +53,22 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # 상단 제목에 현재 생성자 매개변수를 표시해요
         cap.to_edge(UP)   # 제목을 프레임 상단으로 옮겨요
         self.add(cap)   # 씬에 추가해요(setup이 그리드와 기저 벡터를 자동으로 추가해요)
-        win.play(Wait(1.3))   # 기본 구성을 보기 위해 1.3초 일시정지해요
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            self.add(note)
+        win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # 가로 전단 한 번: 그래야 고스트 스위치가 보여요
-            win.play(Wait(0.6))   # 고스트를 보기 위해 0.6초 일시정지해요
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # 가로 전단 한 번: 그래야 고스트 스위치가 보여요
+            win.play(Wait(1.6))   # 고스트를 보기 위해 1.6초 일시정지해요
         win.close()   # RTM 창을 닫아요
 
 
-class LtsPlain(CtorBase):
-    LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   # 기본 구성
-    KW = {}                                          # 빈 딕셔너리 = manim 기본값
 
 
-class LtsCoords(CtorBase):
-    LABEL = "show_coordinates=True"                 # 배경 그리드에 눈금 숫자를 표시해요
-    KW = {"show_coordinates": True}
 
 
-class LtsBgOff(CtorBase):
-    LABEL = "include_background/foreground_plane=False"   # 두 그리드 평면 모두 제거
-    KW = {"include_background_plane": False,              # 배경 평면 끄기
-          "include_foreground_plane": False}              # 전경 평면 끄기: 기저 벡터만 남아요
 
 
-class LtsGhost(CtorBase):
-    LABEL = "leave_ghost_vectors=True"              # 변환 후 기저 벡터의 고스트 유지
-    KW = {"leave_ghost_vectors": True}
-    TRANSFORM = True                                # 이 클립은 변환을 한 번 재생해요
 ```
 
 이 코드가 하는 일: 기본 클래스가 생성자 매개변수를 `KW` 딕셔너리로 모아 `LinearTransformationScene.__init__`에 전달하고, 네 서브클래스가 각각 한 단계씩 바꿔요.
@@ -138,20 +128,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   # 씬에 추가해요
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # 가로 전단: 그리드 전체가 위쪽과 오른쪽으로 기울어요
-        win.play(Wait(0.5))   # 0.5초 일시정지
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # 가로 전단: 그리드 전체가 위쪽과 오른쪽으로 기울어요
+        win.play(Wait(1.0))   # 1.0초 일시정지
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   # M의 역행렬을 적용해 이전 단계를 되돌려요
-        win.play(Wait(0.5))   # 0.5초 일시정지
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # M의 역행렬을 적용해 이전 단계를 되돌려요
+        win.play(Wait(1.0))   # 1.0초 일시정지
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   # M을 전달하고 그 전치(세로 전단)를 적용해요
-        win.play(Wait(0.5))   # 0.5초 일시정지
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # M을 전달하고 그 전치(세로 전단)를 적용해요
+        win.play(Wait(1.0))   # 1.0초 일시정지
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   # 역전치를 적용해 원래 그리드로 돌아가요
-        win.play(Wait(0.6))   # 0.6초 일시정지하고 마무리해요
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # 역전치를 적용해 원래 그리드로 돌아가요
+        win.play(Wait(1.6))   # 1.6초 일시정지하고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -220,12 +210,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   # tanh가 값을 유계로 유지해요
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   # 평면을 먼저 세분화한 뒤 함수를 적용해요
-        win.play(Wait(0.6))   # 0.6초 일시정지
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   # 평면을 먼저 세분화한 뒤 함수를 적용해요
+        win.play(Wait(1.2))   # 1.2초 일시정지
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   # 모든 점에 함수를 직접 적용해요
-        win.play(Wait(0.6))   # 0.6초 일시정지하고 마무리해요
+        self.apply_function(squash, run_time=2.5)   # 모든 점에 함수를 직접 적용해요
+        win.play(Wait(1.6))   # 1.6초 일시정지하고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -305,29 +295,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # 상단의 큰 제목(자동으로 배경 막대가 생기고 전경 레이어에 들어가요)
                        scale_factor=0.9, animate=True)   # animate=True이면 내부적으로 Write를 재생해요
-        win.play(Wait(0.7))   # 0.7초 일시정지
+        win.play(Wait(1.3))   # 1.3초 일시정지
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # 단위 정사각형 그리기(DrawBorderThenFill)
-        win.play(Wait(0.5))   # 0.5초 일시정지
+        win.play(Wait(1.0))   # 1.0초 일시정지
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # 벡터를 추가하고 moving_vectors에 등록해요
-        win.play(Wait(0.6))   # 0.6초 일시정지
+        win.play(Wait(1.2))   # 1.2초 일시정지
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # 열 행렬 좌표를 작성해요
-        win.play(Wait(0.6))   # 0.6초 일시정지
+        win.play(Wait(1.2))   # 1.2초 일시정지
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # 변환 시 자동으로 재작성되는 레이블
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   # 0.6초 일시정지
+        win.play(Wait(1.2))   # 1.2초 일시정지
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   # 90° 회전: 정사각형이 세로로 서고 레이블이 행렬로 다시 작성돼요
-        win.play(Wait(0.7))   # 0.7초 일시정지하고 마무리해요
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # 90° 회전: 정사각형이 세로로 서고 레이블이 행렬로 다시 작성돼요
+        win.play(Wait(1.6))   # 1.6초 일시정지하고 마무리해요
         win.close()   # RTM 창을 닫아요
 ```
 

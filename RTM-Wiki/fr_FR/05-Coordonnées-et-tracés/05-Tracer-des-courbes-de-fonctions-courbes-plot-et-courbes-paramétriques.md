@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # système de coordonnées avec grille
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # asymptotes verticales en -2 et 2 ; borner d’abord y à ±60 : près des pôles, les flottants produisent des valeurs énormes de l’ordre de 1e14 impossibles à tracer
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # asymptotes verticales en -2 et 2 ; borner d’abord y à ±60 : près des pôles, les flottants produisent des valeurs énormes de l’ordre de 1e14 impossibles à tracer
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
-        win.play(Create(ax), run_time=0.7)   # tracer la grille de coordonnées
-        win.play(FadeIn(lab), run_time=0.3)   # l’étiquette récapitulative apparaît en fondu
+        win.play(Create(ax), run_time=1.3)   # tracer la grille de coordonnées
+        win.play(FadeIn(lab), run_time=0.8)   # l’étiquette récapitulative apparaît en fondu
 
         bad = ax.plot(f, color=RED)   # aucun point de discontinuité déclaré : en -2 et 2, une ligne verticale les « relie »
-        win.play(Create(bad), run_time=1.0)   # voir d’abord la mauvaise façon
-        win.play(FadeOut(bad), run_time=0.4)   # retirer la mauvaise façon
+        win.play(Create(bad), run_time=1.7)   # voir d’abord la mauvaise façon
+        win.play(FadeOut(bad), run_time=0.9)   # retirer la mauvaise façon
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # paramètres « discontinuities »/« dt » : déclarer les points de discontinuité et la tolérance
                        color=GREEN, use_smoothing=False)   # paramètre « use_smoothing » : désactiver le lissage sur les portions raides est plus fidèle
-        win.play(Create(good), run_time=1.2)   # voir maintenant la bonne façon
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(Create(good), run_time=2.0)   # voir maintenant la bonne façon
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # courbe de cosinus
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # courbe de sinus
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative de la méthode
-        win.play(Create(g1), run_time=0.9)   # tracer la courbe de cosinus
-        win.play(Create(g2), run_time=0.9)   # tracer la courbe de sinus (déphasée d’une demi-cellule de grille)
-        win.play(FadeIn(lab), run_time=0.4)   # l’étiquette récapitulative apparaît en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(Create(g1), run_time=1.6)   # tracer la courbe de cosinus
+        win.play(Create(g2), run_time=1.6)   # tracer la courbe de sinus (déphasée d’une demi-cellule de grille)
+        win.play(FadeIn(lab), run_time=0.9)   # l’étiquette récapitulative apparaît en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # cadrage carré, pour que la figure de Lissajous ne soit pas déformée
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # le paramètre « t_range » est transmis via **kwargs
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
-        win.play(Create(ax), run_time=0.6)   # tracer le système de coordonnées
-        win.play(Create(curve), run_time=1.4)   # tracer la courbe de Lissajous
-        win.play(FadeIn(lab), run_time=0.4)   # l’étiquette récapitulative apparaît en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(Create(ax), run_time=1.2)   # tracer le système de coordonnées
+        win.play(Create(curve), run_time=2.3)   # tracer la courbe de Lissajous
+        win.play(FadeIn(lab), run_time=0.9)   # l’étiquette récapitulative apparaît en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

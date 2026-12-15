@@ -113,7 +113,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 
         title = Text("TypeWithCursor / UntypeWithCursor",
                      font_size=34, color=GREEN).to_edge(UP)   # 제목은 ASCII만 사용: 두 엔진 모두에서 폰트 폴백이 안정적으로 유지돼요
-        win.play(Write(title), run_time=0.85)
+        win.play(Write(title), run_time=1.5)
 
         # —— 1단계: TypeWithCursor(text, cursor, buff, keep_cursor_y,
         #                           leave_cursor_on, time_per_char, ...) ——
@@ -127,7 +127,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
         txt01 = Text("Inserting", color=PURPLE, font_size=52).next_to(sig1, DOWN, buff=0.6)
         cur01 = Rectangle(color=RED, fill_color=RED, fill_opacity=1,   # 커서 색상: 커서 생성 시 설정돼요
                           height=1.0, width=0.14).move_to(txt01[0])
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             TypeWithCursor(
                 txt01,                                # 매개변수 text ✓
@@ -139,7 +139,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
                 reverse_rate_function=False,          # 매개변수 reverse_rate_function=False ✓
                 introducer=True,                      # 매개변수 introducer=True ✓ (재생 전에 씬에 추가됨)
             ),
-            Wait(1.6),                                # 자동 run_time(=0.14*9=1.26초)보다 약간 길어서 마지막 프레임이 alpha 1에 도달하도록 해요
+            Wait(2.5),                                # 자동 run_time(=0.14*9=1.26초)보다 약간 길어서 마지막 프레임이 alpha 1에 도달하도록 해요
         )
         win.play(                                     # 페이지 예제: 타이핑 후 커서를 두 번 깜빡여요
             Blink(
@@ -148,9 +148,9 @@ class Page_01b_Typing_with_a_Cursor(Scene):
                 time_off=0.3,                         # 매개변수 time_off=0.3 ✓
                 blinks=2,                             # 매개변수 blinks=2 ✓
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(FadeOut(sig1), FadeOut(txt01), FadeOut(cur01), run_time=0.5)
+        win.play(FadeOut(sig1), FadeOut(txt01), FadeOut(cur01), run_time=1.0)
 
         # —— 2단계: UntypeWithCursor(text, cursor, ..., reverse_rate_function=True,
         #                             introducer=False, remover=True) ——
@@ -164,7 +164,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
         txt02 = Text("Deleting", color=PURPLE, font_size=52).next_to(sig2, DOWN, buff=0.6)
         cur02 = Rectangle(color=RED, fill_color=RED, fill_opacity=1,
                           height=1.0, width=0.14).move_to(txt02[0])
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         self.add(txt02, cur02)                        # 매개변수 introducer=False → 먼저 수동으로 씬에 추가돼요
         win.play(
             UntypeWithCursor(
@@ -178,13 +178,18 @@ class Page_01b_Typing_with_a_Cursor(Scene):
                 introducer=False,                     # 매개변수 introducer=False ✓ (부모의 True와 다름)
                 remover=True,                         # 매개변수 remover=True ✓ (완료 시 씬에서 제거됨)
             ),
-            Wait(1.6),                                # 위와 동일: 마지막 프레임이 alpha 1에 도달하도록 재생 시간을 늘려요
+            Wait(2.5),                                # 위와 동일: 마지막 프레임이 alpha 1에 도달하도록 재생 시간을 늘려요
         )
-        win.play(FadeOut(sig2), run_time=0.5)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig2), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01b_Typing_with_a_Cursor,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Typing-with-a-Cursor.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: 두 개의 세그먼트로, 하나는 정방향 타이핑이고 다른 하나는 역방향 삭제예요.

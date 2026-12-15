@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # 引数 "x_range": データ範囲とステップ; "length": 全長 8
                          include_numbers=True, include_tip=True)   # 引数 "include_numbers"/"include_tip": 数値ラベル + 端の矢印
         dot = Dot(line.n2p(2), color=RED)   # "n2p" を使って値 2 をシーン内の点に変換 (01b 参照)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # 引数説明ラベル
-        win.play(Create(line), run_time=0.8)   # 数直線全体を描画 (目盛り、数値、矢印)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # 赤い点とラベルがフェードイン
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # 赤い点を軸に沿って値 -3 に移動
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # 次に値 3.5 へ (目盛りの間でも止まれる)
-        win.play(Wait(0.6))   # 0.6 秒待機
+        win.play(Create(line), run_time=1.5)   # 数直線全体を描画 (目盛り、数値、矢印)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # 赤い点とラベルがフェードイン
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # 赤い点を軸に沿って値 -3 に移動
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # 次に値 3.5 へ (目盛りの間でも止まれる)
+        win.play(Wait(1.6))   # 1.6 秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         line = UnitInterval(unit_size=10)   # 引数 "unit_size": 0~1 が 10 Manim 単位を埋める
         line.add_numbers()   # 0.1 ステップにより自動的に小数点以下1桁のラベルが付き、0/1 の目盛りは長く表示される
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # 引数説明ラベル
-        win.play(Create(line), run_time=0.8)   # [0,1] の数直線を描画
-        win.play(FadeIn(lab), run_time=0.4)   # ラベルがフェードイン
-        win.play(Wait(0.6))   # 0.6 秒待機
+        win.play(Create(line), run_time=1.5)   # [0,1] の数直線を描画
+        win.play(FadeIn(lab), run_time=0.9)   # ラベルがフェードイン
+        win.play(Wait(1.6))   # 1.6 秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 

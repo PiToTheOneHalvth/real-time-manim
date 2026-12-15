@@ -48,7 +48,7 @@ class AnimationGroupDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-AnimationGroup", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         l1 = Text("AnimationGroup(sq.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
@@ -57,7 +57,7 @@ class AnimationGroupDemo(Scene):
         sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 2.1)   #cuadrado rojo
         ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 2.1)   #círculo azul
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 2.1)   #triángulo verde
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.4)   #las etiquetas y las formas aparecen con fundido
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #las etiquetas y las formas aparecen con fundido
         ag = AnimationGroup(                                      #parámetro "*animations" (3 constructores .animate)
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -65,9 +65,9 @@ class AnimationGroupDemo(Scene):
             lag_ratio=0.5,                                        #parámetro "lag_ratio" (rojo → azul → verde comienzan por turnos)
             rate_func=linear,                                     #parámetro "rate_func" (a nivel de grupo)
         )
-        ag.run_time = 1.8                                         #parámetro "run_time" (la asignación de atributo estira todo el eje a 1.8 s)
+        ag.run_time = 1.8                                         #parámetro "run_time" (la asignación de atributo estira todo el eje a 2.9 s)
         win.play(ag)   #las tres acciones comienzan por turnos
-        win.play(Wait(0.6))   #mantener para ver el resultado
+        win.play(Wait(1.6))   #mantener para ver el resultado
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -117,21 +117,21 @@ class LaggedStartDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-LaggedStart", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         l1 = Text("LaggedStart(*[FadeIn(d, shift=DOWN) for d in dots],", font_size=30, color=GREY_B)
-        l2 = Text("            lag_ratio=0.3, run_time=1.6)", font_size=30, color=GREY_B)
+        l2 = Text("            lag_ratio=0.3, run_time=2.5)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #etiquetas de firma
         cols = [RED, YELLOW, GREEN, BLUE, PURPLE]   #colores de los 5 carriles
         dots = VGroup(*[Dot(radius=0.18, color=c).shift(LEFT * 4.4 + RIGHT * 2.2 * i + DOWN * 1.8)   #5 puntos de colores
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(sig, shift=DOWN), run_time=0.4)   #las etiquetas aparecen con fundido
+        win.play(FadeIn(sig, shift=DOWN), run_time=0.9)   #las etiquetas aparecen con fundido
         win.play(LaggedStart(                                    #parámetro "*animations" (5 FadeIn de distintos colores)
             *[FadeIn(d, shift=DOWN) for d in dots],
             lag_ratio=0.3,                                       #parámetro "lag_ratio" (escalonado en flujo)
-            run_time=1.6,                                        #parámetro "run_time"
+            run_time=2.5,                                        #parámetro "run_time"
         ))
-        win.play(Wait(0.6))   #mantener para ver el resultado
+        win.play(Wait(1.6))   #mantener para ver el resultado
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -176,22 +176,22 @@ class LaggedStartMapDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la ventana manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-LaggedStartMap", font_size=34, color=YELLOW).to_edge(UP)   #título de la página
-        win.play(Write(title), run_time=0.5)   #escribir el título
+        win.play(Write(title), run_time=1.0)   #escribir el título
 
         l1 = Text("LaggedStartMap(ApplyMethod, words,", font_size=30, color=GREY_B)
         l2 = Text("   lambda m: (m.set_color, YELLOW),", font_size=30, color=GREY_B)
-        l3 = Text("   lag_ratio=0.15, run_time=2.0, rate_func=there_and_back)", font_size=28, color=GREY_B)
+        l3 = Text("   lag_ratio=0.15, run_time=3.2, rate_func=there_and_back)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #etiquetas de firma
         words = Text("manim", font_size=64, color=GREY_B).shift(DOWN * 1.9)   #la palabra teñida letra a letra
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.4)   #las etiquetas y la palabra aparecen con fundido
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.9)   #las etiquetas y la palabra aparecen con fundido
         win.play(LaggedStartMap(                                 #parámetro "animation_class / mobject / arg_creator"
             ApplyMethod, words,
             lambda m: (m.set_color, YELLOW),                     #parámetro "arg_creator" (submob -> tupla de argumentos)
             lag_ratio=0.15,                                      #parámetro "lag_ratio"
-            run_time=2.0,                                        #parámetro "run_time"
+            run_time=3.2,                                        #parámetro "run_time"
             rate_func=there_and_back,                            #parámetro "**kwargs" (se pasa a cada animación hija)
         ))
-        win.play(Wait(0.6))   #mantener para ver el resultado
+        win.play(Wait(1.6))   #mantener para ver el resultado
         win.close()   #cerrar la ventana RTM
 ```
 

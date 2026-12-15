@@ -47,7 +47,7 @@ class BraceDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-Brace", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— direction: en qué lado del objeto está la llave ——
         group = VGroup()
@@ -57,16 +57,16 @@ class BraceDemo(Scene):
             lbl = br.get_text(name, buff=0.06)   # el método "get_text": los kwargs solo van a put_at_tip (es decir, al buff de next_to)
             lbl.scale(0.55).set_color(GREY_B)   # el tamaño de fuente/color de un Tex debe configurarse después (get_text no acepta esos kwargs)
             group.add(sq, br, lbl)
-            win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=0.45)   # las cuatro direcciones aparecen una tras otra
-        win.play(FadeOut(group), run_time=0.3)
+            win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   # las cuatro direcciones aparecen una tras otra
+        win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness: separación respecto al objeto, agudeza de la esquina ——
         sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   # los parámetros "buff / sharpness"
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   # el método "get_text"
         lbl2.scale(0.6).set_color(GREY_B)
-        win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=0.6)
-        win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.25)
+        win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
+        win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
         # —— stroke_width / fill_opacity / background_stroke_width / background_stroke_color ——
         ln = Line(LEFT * 2.2, RIGHT * 2.2, color=BLUE)
@@ -74,24 +74,24 @@ class BraceDemo(Scene):
                     background_stroke_width=10, background_stroke_color=RED)   # los parámetros "stroke_width / fill_opacity / background_*"
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   # el método "get_text" (Tex está en modo matemático: no se deben poner guiones bajos en la cadena)
         lbl3.scale(0.5).set_color(GREY_B)
-        win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=0.7)
-        win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.25)
+        win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
+        win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— métodos: get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   # el método "get_tex": cambiar a una etiqueta MathTex
         lbl4.scale(0.7).set_color(TEAL)
-        win.play(FadeIn(lbl4), run_time=0.4)
+        win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   # el método "get_tip()": obtener las coordenadas de la punta
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   # el método "get_direction()": obtener el vector de orientación
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
                    font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
-        win.play(FadeIn(dot), FadeIn(cap), run_time=0.4)
-        win.play(FadeOut(lbl4), run_time=0.25)   # la etiqueta de la punta y la etiqueta de get_tex comparten posición; quite primero la antigua
+        win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
+        win.play(FadeOut(lbl4), run_time=0.7)   # la etiqueta de la punta y la etiqueta de get_tex comparten posición; quite primero la antigua
         tag = Text("put_at_tip", font_size=22, color=PURPLE)
         br3.put_at_tip(tag)   # el método "put_at_tip(mob)": colocar el objeto en la punta
-        win.play(FadeIn(tag), run_time=0.4)
-        win.play(Wait(0.4))   # mantener para ver el resultado
+        win.play(FadeIn(tag), run_time=0.9)
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -148,29 +148,29 @@ class BraceTextDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-BraceText", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— predeterminado: label_constructor=Text, la llave debajo ——
         sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
         bt = BraceText(sq, "square", font_size=28)   # los parámetros "obj / text"
-        win.play(Create(sq), GrowFromCenter(bt), run_time=0.6)   # el texto se coloca automáticamente justo fuera de la punta
+        win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   # el texto se coloca automáticamente justo fuera de la punta
 
         # —— label_constructor: cambiar la etiqueta a MathTex ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([0.6, 0.9, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   # el parámetro "label_constructor"
-        win.play(Create(sq2), GrowFromCenter(bt2), run_time=0.6)
+        win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config: dirección, separación, estilo de la llave ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.4, -1.6, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   # los parámetros "brace_direction / buff / brace_config"
-        win.play(Create(sq3), GrowFromCenter(bt3), run_time=0.7)
+        win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— la llave encima, con una fuente más grande ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([2.8, -2.2, 0])
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
         bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   # el parámetro "font_size"
-        win.play(Create(sq4), GrowFromCenter(bt4), run_time=0.7)
-        win.play(Wait(0.5))   # mantener para ver el resultado
+        win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -227,29 +227,29 @@ class BraceLabelDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-BraceLabel", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— predeterminado: label_constructor=MathTex ——
         sq = Square(side_length=2.0, color=BLUE).move_to([0, 0.6, 0])
         bl = BraceLabel(sq, r"2 \times 2")   # los parámetros "obj / text"
-        win.play(Create(sq), bl.creation_anim(), run_time=0.6)   # el método "creation_anim"
+        win.play(Create(sq), bl.creation_anim(), run_time=1.2)   # el método "creation_anim"
 
         # —— change_label: sustituir el texto de la etiqueta ——
         old_label = bl.label   # la animación de entrada añade la etiqueta antigua a la escena por separado: quítela también al cambiar la etiqueta
         bl.change_label(r"\sqrt{2}")   # el método "change_label(*text)"
-        win.play(FadeOut(old_label), FadeIn(bl.label), run_time=0.5)
+        win.play(FadeOut(old_label), FadeIn(bl.label), run_time=1.0)
 
         # —— shift_brace: mover la llave al otro lado (el texto la sigue) ——
         bl2 = BraceLabel(sq, "LEFT", brace_direction=LEFT, font_size=30,
                          brace_config={"color": TEAL})   # los parámetros "brace_direction / font_size / brace_config"
         bl.shift_brace(sq)   # el método "shift_brace(obj)": volver a adjuntar al objeto
-        win.play(GrowFromCenter(bl2), run_time=0.6)   # una más a la izquierda para comparar
+        win.play(GrowFromCenter(bl2), run_time=1.2)   # una más a la izquierda para comparar
 
         # —— change_brace_label: cambiar el objeto + la etiqueta ——
         sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   # el método "change_brace_label(obj, *text)"
-        win.play(Create(sq2), run_time=0.5)
-        win.play(Wait(0.5))   # mantener para ver el resultado
+        win.play(Create(sq2), run_time=1.0)
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -301,7 +301,7 @@ class BraceBetweenDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-BraceBetweenPoints", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— direction=DOWN: debajo de dos puntos horizontales ——
         a, b = LEFT * 4.0 + UP * 1.4, RIGHT * 1.0 + UP * 1.4
@@ -310,16 +310,16 @@ class BraceBetweenDemo(Scene):
         bb = BraceBetweenPoints(a, b, direction=DOWN, color=GREEN)   # los parámetros "point_1 / point_2 / direction"
         lbl = bb.get_text("distance")   # el método "get_text"
         lbl.scale(0.6).set_color(GREY_B)
-        win.play(FadeIn(d1), FadeIn(d2), GrowFromCenter(bb), FadeIn(lbl), run_time=0.7)
+        win.play(FadeIn(d1), FadeIn(d2), GrowFromCenter(bb), FadeIn(lbl), run_time=1.3)
 
         # —— direction=UP: encima del mismo par de puntos ——
         bb2 = BraceBetweenPoints(a, b, direction=UP, color=ORANGE)   # el parámetro cambiado a UP
-        win.play(GrowFromCenter(bb2), run_time=0.5)
+        win.play(GrowFromCenter(bb2), run_time=1.0)
 
         # —— get_tex: usar una fórmula como etiqueta; el mismo objeto puede simplemente recibir una etiqueta ——
         lbl2 = bb2.get_tex(r"\Delta x")   # el método "get_tex"
         lbl2.scale(0.7).set_color(TEAL)
-        win.play(FadeIn(lbl2), run_time=0.5)
+        win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— dos puntos verticales + una dirección LEFT ——
         c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
@@ -327,8 +327,8 @@ class BraceBetweenDemo(Scene):
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)
         win.play(FadeIn(Dot(c, color=YELLOW)), FadeIn(Dot(d, color=YELLOW)),
-                 GrowFromCenter(bb3), FadeIn(lbl3), run_time=0.7)
-        win.play(Wait(0.5))   # mantener para ver el resultado
+                 GrowFromCenter(bb3), FadeIn(lbl3), run_time=1.3)
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -379,29 +379,29 @@ class ArcBraceDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("16-ArcBrace", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— añadir una llave a un arco: direction=RIGHT ——
         arc = Arc(radius=1.4, start_angle=0, angle=90 * DEGREES, color=BLUE).move_to([-3.2, 0.4, 0])
         ab = ArcBrace(arc, direction=RIGHT, color=ORANGE)   # los parámetros "arc / direction"
-        win.play(Create(arc), GrowFromCenter(ab), run_time=0.7)
+        win.play(Create(arc), GrowFromCenter(ab), run_time=1.3)
 
         # —— direction=LEFT: se desplaza al otro lado del arco ——
         ab2 = ArcBrace(arc, direction=LEFT, color=TEAL)   # el parámetro cambiado a LEFT
-        win.play(GrowFromCenter(ab2), run_time=0.5)
+        win.play(GrowFromCenter(ab2), run_time=1.0)
 
         # —— con su propio arco: un arco más grande + una etiqueta ——
         arc2 = Arc(radius=1.4, start_angle=90 * DEGREES, angle=90 * DEGREES, color=GREEN).move_to([3.2, 0.4, 0])
         ab3 = ArcBrace(arc2, direction=RIGHT, color=PURPLE)
         lbl = ab3.get_text("90 deg")   # el método "get_text"
         lbl.scale(0.6).set_color(GREY_B)
-        win.play(Create(arc2), GrowFromCenter(ab3), FadeIn(lbl), run_time=0.7)
+        win.play(Create(arc2), GrowFromCenter(ab3), FadeIn(lbl), run_time=1.3)
 
         # —— arc=None: la circunferencia unitaria por defecto ——
         ab4 = ArcBrace(direction=RIGHT, color=RED).move_to([0, -2.2, 0])   # el parámetro "arc=None"
         cap = Text("arc=None (unit circle)", font_size=20, color=GREY_B).next_to(ab4, DOWN, buff=0.35)
-        win.play(GrowFromCenter(ab4), FadeIn(cap), run_time=0.7)
-        win.play(Wait(0.5))   # mantener para ver el resultado
+        win.play(GrowFromCenter(ab4), FadeIn(cap), run_time=1.3)
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 ```
 

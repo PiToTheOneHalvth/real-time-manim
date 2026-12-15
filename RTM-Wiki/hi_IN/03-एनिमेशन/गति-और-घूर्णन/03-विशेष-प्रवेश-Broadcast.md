@@ -44,19 +44,19 @@ class BroadcastDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("03-Broadcast", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("Broadcast(ring, focal_point=ORIGIN, n_mobs=6,", font_size=30, color=GREY_B)
         l2 = Text("           initial_opacity=1.0, final_opacity=0.0, initial_width=0.2,", font_size=28, color=GREY_B)
-        l3 = Text("           lag_ratio=0.3, run_time=2.4)", font_size=30, color=GREY_B)
+        l3 = Text("           lag_ratio=0.3, run_time=3.7)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         focal = Dot(point=DOWN * 1.4, radius=0.07, color=TEAL_A)   # उत्सर्जन केंद्र
         ring = Circle(radius=2.0, color=TEAL_A).move_to(focal)   # वह छल्ला जिसे ब्रॉडकास्ट किया जा रहा है
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(focal), run_time=0.4)   # लेबल और केंद्र-बिंदु को फ़ेड-इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(focal), run_time=0.9)   # लेबल और केंद्र-बिंदु को फ़ेड-इन करें
         win.play(Broadcast(ring, focal_point=focal.get_center(), n_mobs=6,   # पैरामीटर "focal_point / n_mobs"
                            initial_opacity=1.0, final_opacity=0.0, initial_width=0.2,   # पैरामीटर "opacity / initial_width"
-                           lag_ratio=0.3, run_time=2.4))   # पैरामीटर "lag_ratio / run_time"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रुकें
+                           lag_ratio=0.3, run_time=3.7))   # पैरामीटर "lag_ratio / run_time"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -82,19 +82,19 @@ class BroadcastTunedDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("03-BroadcastTuned", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("Broadcast(ring, focal_point=SPOT, n_mobs=4,", font_size=30, color=GREY_B)
         l2 = Text("           initial_opacity=0.9, final_opacity=0.4, initial_width=0.5,", font_size=28, color=GREY_B)
-        l3 = Text("           lag_ratio=0.5, run_time=2.2, rate_func=smooth)", font_size=30, color=GREY_B)
+        l3 = Text("           lag_ratio=0.5, run_time=3.4, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         spot = Dot(point=LEFT * 2.6 + DOWN * 1.4, radius=0.09, color=GREY_B)   # नया उत्सर्जन केंद्र
         ring = Circle(radius=1.5, color=TEAL_A).move_to(spot)   # एक छोटा छल्ला
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(spot), run_time=0.4)   # लेबल और केंद्र-बिंदु को फ़ेड-इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(spot), run_time=0.9)   # लेबल और केंद्र-बिंदु को फ़ेड-इन करें
         win.play(Broadcast(ring, focal_point=spot.get_center(), n_mobs=4,   # पैरामीटर "n_mobs=4" (कम छल्ले)
                            initial_opacity=0.9, final_opacity=0.4, initial_width=0.5,   # पैरामीटर "opacity / initial_width" (अर्ध-पारदर्शी अंत)
-                           lag_ratio=0.5, run_time=2.2, rate_func=smooth))   # पैरामीटर "lag_ratio / rate_func"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रुकें
+                           lag_ratio=0.5, run_time=3.4, rate_func=smooth))   # पैरामीटर "lag_ratio / rate_func"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 

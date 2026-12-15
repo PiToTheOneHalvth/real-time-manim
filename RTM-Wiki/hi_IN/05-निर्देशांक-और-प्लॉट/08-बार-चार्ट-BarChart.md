@@ -63,7 +63,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         chart = BarChart(values=[-4, 6, -2, 3],   #पैरामीटर "values": ऋणात्मक हो सकता है; ऋणात्मक बार्स स्वचालित रूप से नीचे इंगित होते हैं
                          bar_names=["one", "two", "three", "four"],   #पैरामीटर "bar_names": x-अक्ष लेबल
@@ -71,9 +71,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #दोनों अक्षों की स्क्रीन पर लंबाई
                          x_axis_config={"font_size": 24})   #Axes को अग्रेषित: x-अक्ष टिक फ़ॉन्ट आकार
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": बार के शीर्ष पर मान लेबल (केवल लौटाता है; स्वयं जोड़ें)
-        win.play(FadeIn(chart), run_time=0.8)   #पूरा निर्देशांक तंत्र और बार्स फ़ेड इन होते हैं
-        win.play(FadeIn(labels), run_time=0.4)   #मान लेबल फ़ेड इन होते हैं
-        win.play(Wait(0.8))   #0.8 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(chart), run_time=1.5)   #पूरा निर्देशांक तंत्र और बार्स फ़ेड इन होते हैं
+        win.play(FadeIn(labels), run_time=0.9)   #मान लेबल फ़ेड इन होते हैं
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -105,7 +105,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         chart = BarChart(values=[3, 4, 2],   #प्रारंभिक बार ऊँचाइयाँ
                          bar_names=["A", "B", "C"],
@@ -114,12 +114,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #कैप्शन को शीर्षक के नीचे रखें
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #निर्देशांक तंत्र और कैप्शन साथ में प्रकट होते हैं
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #निर्देशांक तंत्र और कैप्शन साथ में प्रकट होते हैं
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #"change_bar_values": बार की ऊँचाइयाँ उसी स्थान पर बदलें
-                 run_time=1.0)   #.animate के माध्यम से सहज संक्रमण
+                 run_time=1.7)   #.animate के माध्यम से सहज संक्रमण
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #उन्हें फिर से बदलें
-        win.play(Wait(0.6))   #0.6 सेकंड प्रतीक्षा करें
+                 run_time=1.7)   #उन्हें फिर से बदलें
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 

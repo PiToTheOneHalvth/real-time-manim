@@ -66,27 +66,21 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # нарисовать сеточную плоскость с помощью Create
         self.plane = plane   # get_vector / add_vector обе читают self.plane, поэтому прикрепите её вручную
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.2))   # пауза 1.2 с
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # убрать сетку
         self.add_axes(animate=True, color=WHITE)   # нарисовать оси с помощью Create
-        win.play(Wait(0.4))   # пауза 0.4 с
+        win.play(Wait(0.9))   # пауза 0.9 с
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # вывести i_hat / j_hat на экран с толщиной обводки из конструктора
-        win.play(Wait(0.8))   # пауза 0.8 с и завершение
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 
 
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   # толщина обводки по умолчанию
-    TAG = "6.0"
 
 
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   # на одну ступень тоньше
-    TAG = "2.0"
 ```
 
 Что делает этот код: в первом клипе (толщина обводки 6.0) используется `add_plane(animate=True)` для `Create` сетки, и она вручную прикрепляется к `self.plane`; затем после удаления сетки оси рисуются через `add_axes(animate=True, color=WHITE)`, и в конце на экран выводятся стандартные `i_hat`/`j_hat` — толщина базисных векторов задаётся параметром конструктора. Второй клип дословно такой же, только толщина обводки равна `2.0`, и два клипа склеены в одно видео для сравнения.
@@ -137,12 +131,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # построить вектор из координат, вход с помощью GrowArrow
-        win.play(Wait(0.8))   # пауза 0.8 с
+        win.play(Wait(1.5))   # пауза 1.5 с
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # только построить Arrow: не добавляется в сцену и не регистрируется
         self.add(arrow)   # сами решите, когда его добавить
-        win.play(Wait(0.8))   # пауза 0.8 с и завершение
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -200,18 +194,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # записать столбцовую матрицу [2, 1] и зарегистрировать её на переднем слое
-        win.play(Wait(0.8))   # пауза 0.8 с
+        win.play(Wait(1.5))   # пауза 1.5 с
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # записать подпись рядом с вектором с помощью Write; одиночный символ вёрстывается как буква со стрелкой v
-        win.play(Wait(0.8))   # пауза 0.8 с
+        win.play(Wait(1.5))   # пауза 1.5 с
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # только строит подпись, не воспроизводит анимацию; здесь все параметры
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # добавьте её в сцену сами
-        win.play(Wait(0.8))   # пауза 0.8 с и завершение
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -270,14 +264,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # по умолчанию: i_hat зелёный (X_COLOR), j_hat красный (Y_COLOR)
         labels = self.get_basis_vector_labels()   # подписи MathTex для i_hat / j_hat
         self.add(basis, labels)   # добавить их в сцену вместе
-        win.play(Wait(0.9))   # пауза 0.9 с
+        win.play(Wait(1.6))   # пауза 1.6 с
 
         self.remove(basis, labels)   # убрать базисные векторы цвета по умолчанию
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # подставить стандартные GREEN / RED из manim (отличаются от значений по умолчанию)
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # повторно использовать подписи, изменились только цвета
-        win.play(Wait(0.9))   # пауза 0.9 с и завершение
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -325,14 +319,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # добавить его в сцену
         plane = self.add_plane(animate=False)   # сразу вывести сетку на экран
         self.plane = plane   # к векторам отношения не имеет, просто фон
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.7s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # разложение вектора на координаты, в конце восстанавливается
-        win.play(Wait(0.5))   # пауза 0.5 с
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # десятичные значения получают десятичные подписи
-        win.play(Wait(0.5))   # пауза 0.5 с и завершение
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # закрыть окно RTM
 ```
 

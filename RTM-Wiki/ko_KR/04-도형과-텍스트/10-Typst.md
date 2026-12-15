@@ -46,16 +46,16 @@ class TypstDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 기본값: font_size=48, 중앙 정렬; Typst 구문 ($...$ 안에 수학) ——
         t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # "typst_code / font_size" 매개변수
-        win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=0.7)
+        win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width: 전체 색상과 획 ——
         t2 = Typst("bold text #text(fill: red)[red]", font_size=40,
                    color=TEAL, stroke_width=1).move_to([0, -0.2, 0])   # "color / stroke_width" 매개변수
-        win.play(Write(t2), FadeIn(cap("color=TEAL, stroke_width=1", t2)), run_time=0.7)
+        win.play(Write(t2), FadeIn(cap("color=TEAL, stroke_width=1", t2)), run_time=1.3)
 
         # —— typst_preamble: 전체 블록 앞에 정의 추가 (여기서는 색상 정의) ——
         t3 = Typst("#let hot = rgb(\"#ff6600\")\nA #text(fill: hot)[hot] word",
@@ -66,8 +66,8 @@ class TypstDemo(Scene):
         # —— should_center / height: 중앙 정렬 안 함, 높이로 크기 조정 ——
         t4 = Typst("H", font_size=72, should_center=False, height=1.2)   # "should_center / height" 매개변수
         t4.move_to([4.6, 1.4, 0])
-        win.play(Write(t4), FadeIn(cap("height=1.2", t4)), run_time=0.6)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(t4), FadeIn(cap("height=1.2", t4)), run_time=1.2)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -116,7 +116,7 @@ class TypstMathDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 기본값: 표현식을 직접 작성 (자동으로 $ ... $로 감쌈) ——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   # "math_expression" 매개변수
@@ -125,14 +125,14 @@ class TypstMathDemo(Scene):
         # —— 나머지 매개변수는 Typst로 전달: color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,
                        color=ORANGE).move_to([0, -0.4, 0])   # "**kwargs (color)" 매개변수
-        win.play(Write(m2), FadeIn(cap("color=ORANGE", m2)), run_time=0.8)
+        win.play(Write(m2), FadeIn(cap("color=ORANGE", m2)), run_time=1.5)
 
         # —— 분수 / 제곱근 / 행렬 ——
         m3 = TypstMath("mat(1, 2; 3, 4)", font_size=40).move_to([-3.4, -2.2, 0])
         m4 = TypstMath("sqrt(2) approx 1.414", font_size=40).move_to([2.6, -2.2, 0])
-        win.play(Write(m3), FadeIn(cap("mat(1, 2; 3, 4)", m3)), run_time=0.7)
-        win.play(Write(m4), FadeIn(cap("sqrt(2)", m4)), run_time=0.7)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Write(m3), FadeIn(cap("mat(1, 2; 3, 4)", m3)), run_time=1.3)
+        win.play(Write(m4), FadeIn(cap("sqrt(2)", m4)), run_time=1.3)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -181,21 +181,21 @@ class AutoRouteDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("10-Typst autoroute", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— MathTex는 평소대로 LaTeX를 작성합니다; RTM이 내부적으로 Typst 조판으로 변환합니다 (로컬 LaTeX 불필요) ——
         mt = MathTex(r"\frac{a}{b} + \sqrt{x}").move_to([0, 1.0, 0])   # "MathTex (자동 라우팅)" 매개변수
-        win.play(Write(mt), FadeIn(cap("MathTex(\\frac{a}{b}+\\sqrt{x})", mt)), run_time=0.8)
+        win.play(Write(mt), FadeIn(cap("MathTex(\\frac{a}{b}+\\sqrt{x})", mt)), run_time=1.5)
 
         # —— TypstMath로 작성한 동일한 수식, 모양과 위치 동일 ——
         tm = TypstMath("a/b + sqrt(x)", font_size=48).move_to([0, -0.6, 0])
-        win.play(Write(tm), FadeIn(cap("TypstMath(a/b + sqrt(x))", tm)), run_time=0.8)
+        win.play(Write(tm), FadeIn(cap("TypstMath(a/b + sqrt(x))", tm)), run_time=1.5)
 
         # —— MathTex의 부분 색칠 및 다른 인터페이스도 평소대로 작동 ——
         mt2 = MathTex(r"E = mc^2").move_to([0, -2.2, 0])
         mt2[0].set_color(YELLOW)
         win.play(Write(mt2), FadeIn(cap("MathTex part colouring as usual", mt2)), run_time=0.8)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 ```
 

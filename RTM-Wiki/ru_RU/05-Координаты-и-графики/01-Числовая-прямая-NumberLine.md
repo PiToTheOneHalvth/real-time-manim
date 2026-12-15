@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # параметр "x_range": диапазон данных и шаг; "length": общая длина 8
                          include_numbers=True, include_tip=True)   # параметры "include_numbers"/"include_tip": числовые подписи + стрелка на конце
         dot = Dot(line.n2p(2), color=RED)   # использовать "n2p", чтобы превратить значение 2 в точку сцены (см. 01b)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # подпись с описанием параметра
-        win.play(Create(line), run_time=0.8)   # нарисовать всю числовую прямую (деления, числа, стрелка)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # красная точка и подпись появляются с плавным проявлением
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # переместить красную точку вдоль оси к значению -3
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # затем к значению 3.5 (она может остановиться между делениями)
-        win.play(Wait(0.6))   # подождать 0.6 с
+        win.play(Create(line), run_time=1.5)   # нарисовать всю числовую прямую (деления, числа, стрелка)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # красная точка и подпись появляются с плавным проявлением
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # переместить красную точку вдоль оси к значению -3
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # затем к значению 3.5 (она может остановиться между делениями)
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         line = UnitInterval(unit_size=10)   # параметр "unit_size": 0~1 заполняет 10 единиц Manim
         line.add_numbers()   # шаг 0.1 автоматически даёт подписи с одним десятичным знаком, а деления 0/1 удлинены
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # подпись с описанием параметра
-        win.play(Create(line), run_time=0.8)   # нарисовать числовую прямую для [0,1]
-        win.play(FadeIn(lab), run_time=0.4)   # подпись появляется с плавным проявлением
-        win.play(Wait(0.6))   # подождать 0.6 с
+        win.play(Create(line), run_time=1.5)   # нарисовать числовую прямую для [0,1]
+        win.play(FadeIn(lab), run_time=0.9)   # подпись появляется с плавным проявлением
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 

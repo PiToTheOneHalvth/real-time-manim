@@ -43,7 +43,7 @@ class AxesCtorDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-Axes", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],   # parameters "x_range"/"y_range": data range and tick step
                   x_length=8, y_length=5,                   # parameters "x_length"/"y_length": on-screen physical length
@@ -53,10 +53,10 @@ class AxesCtorDemo(Scene):
         curve = ax.plot(lambda x: 0.5 * x**2, color=BLUE)   # draw a parabola along the way (see page 05 for the parameters)
         lab = Text("x_range=[-4,4,1]  y_range=[-3,3,1]  tips=False",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter description label
-        win.play(Create(ax), run_time=1.0)   # draw the coordinate system (including tick numbers)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # the axis names and the description label fade in
-        win.play(Create(curve), run_time=1.0)   # draw the parabola
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(ax), run_time=1.7)   # draw the coordinate system (including tick numbers)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # the axis names and the description label fade in
+        win.play(Create(curve), run_time=1.7)   # draw the parabola
+        win.play(Wait(1.6))   # wait for 1.6 s
         win.close()   # close the RTM window
 ```
 
@@ -107,16 +107,16 @@ class AxesAddCoordDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-add_coordinates", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1], x_length=9, y_length=5)   # default tips=True (arrows at the axis ends)
         ax.add_coordinates({1: "Mon", 2: "Tue"}, [-2, 0, 2])   # "add_coordinates": x axis dict value->label, y axis list shows only the given values
         labels = ax.get_axis_labels("x", "y")   # axis names
         lab = Text("add_coordinates({1:Mon,2:Tue}, [-2,0,2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter description label
-        win.play(Create(ax), run_time=0.9)   # draw the coordinate system (including arrows and custom labels)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # the axis names and the description label fade in
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(ax), run_time=1.6)   # draw the coordinate system (including arrows and custom labels)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # the axis names and the description label fade in
+        win.play(Wait(1.6))   # wait for 1.6 s
         win.close()   # close the RTM window
 ```
 

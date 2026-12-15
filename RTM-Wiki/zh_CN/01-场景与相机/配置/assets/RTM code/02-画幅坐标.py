@@ -41,9 +41,9 @@ class FrameLayoutDemo(Scene):
         sq = Square(side_length=1.6, color=YELLOW).set_stroke(width=4).shift(LEFT * 1.2)   #正方形：画幅没变形的证据
         circ = Circle(radius=0.8, color=GREEN).shift(RIGHT * 1.2)   #圆形：同上
         self.add(label)   #把标签放进场景
-        win.play(FadeIn(corners), run_time=0.6)   #四个角的红点淡入
-        win.play(Create(sq), Create(circ), run_time=0.8)   #画出正方形和圆形
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(corners), run_time=1.2)   #四个角的红点淡入
+        win.play(Create(sq), Create(circ), run_time=1.5)   #画出正方形和圆形
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -58,7 +58,7 @@ class FrameOverrideDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
-        label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=34,
+        label = Text("frame_x_radius=3.555  frame_y_radius=2.0", font_size=18,
                      color=WHITE).to_edge(UP, buff=0.3)   #上屏标注改写后的半径
         corners = VGroup(*[
             Dot(color=RED, radius=0.1).move_to([sx * (3.555 - 0.25), sy * (2.0 - 0.25), 0])
@@ -66,9 +66,9 @@ class FrameOverrideDemo(Scene):
         sq = Square(side_length=1.6, color=YELLOW).set_stroke(width=4).shift(LEFT * 1.2)   #正方形：同上一份样例
         circ = Circle(radius=0.8, color=GREEN).shift(RIGHT * 1.2)   #圆形：同上一份样例
         self.add(label)   #把标签放进场景
-        win.play(FadeIn(corners), run_time=0.6)   #四个角的红点淡入
-        win.play(Create(sq), Create(circ), run_time=0.8)   #画出正方形和圆形
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(corners), run_time=1.2)   #四个角的红点淡入
+        win.play(Create(sq), Create(circ), run_time=1.5)   #画出正方形和圆形
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
         config.frame_x_radius, config.frame_y_radius = self._saved   #还原默认值，别影响后面的样例
 
@@ -94,11 +94,11 @@ class EdgePointsDemo(Scene):
         )
         walker = Dot(color=WHITE, radius=0.18).move_to(pts[3])   #游标：从 “left_side” 出发
         self.add(pts, names, walker)   #把四个边点、四行名字和游标放进场景
-        win.play(FadeIn(pts), FadeIn(names), run_time=0.6)   #四个边点和名字淡入
-        win.play(walker.animate.move_to(pts[0]), run_time=0.5)   #游标走到 “top”
-        win.play(walker.animate.move_to(pts[1]), run_time=0.5)   #游标走到 “right_side”
-        win.play(walker.animate.move_to(pts[2]), run_time=0.5)   #游标走到 “bottom”
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(pts), FadeIn(names), run_time=1.2)   #四个边点和名字淡入
+        win.play(walker.animate.move_to(pts[0]), run_time=1.0)   #游标走到 “top”
+        win.play(walker.animate.move_to(pts[1]), run_time=1.0)   #游标走到 “right_side”
+        win.play(walker.animate.move_to(pts[2]), run_time=1.0)   #游标走到 “bottom”
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

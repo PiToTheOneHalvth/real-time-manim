@@ -46,12 +46,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # तीसरे फलक (एक पार्श्व फलक) को पुनः रंगें
         pyramid.graph[4].set_color(RED)   # शिखर शीर्ष को रंगें
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # कंसोल पर संरचना की पुष्टि करें
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   # पिरामिड और लेबल को दृश्य में जोड़ें
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # रंगे हुए फलक और शीर्ष को देखने के लिए 0.8s रोकें
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   # शिखर को खींचें: updater पूरे ठोस को विकृत करता है
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.5))   # रंगे हुए फलक और शीर्ष को देखने के लिए 2.4s रोकें
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # शिखर को खींचें: updater पूरे ठोस को विकृत करता है
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -108,12 +106,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   # एट्रिब्यूट एक्सेस दिखाने के लिए ऑक्टाहेड्रोन लें
         octa.graph[0].set_color(RED)   # एक शीर्ष रंगें (graph शीर्ष Graph है)
         octa.faces[2].set_color(YELLOW)   # एक फलक रंगें (faces फलक VGroup है)
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   # चारों ठोस और लेबल को दृश्य में जोड़ें
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #add the four solids to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # चारों ठोस देखने के लिए 0.8s रोकें
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   # 90° परिक्रमा एनिमेट करें
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.5))   # चारों ठोस देखने के लिए 2.4s रोकें
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # 90° परिक्रमा एनिमेट करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -158,11 +158,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   # स्वचालित रूप से बहुफलक के रूप में उत्तल हल की गणना करें
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   # मूल बिंदुओं को छोटे लाल गोलों से चिह्नित करें
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   # हल, बिंदुओं और लेबल को दृश्य में जोड़ें
+        self.add(hull, dots)   #add the hull and its points to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # हल लिफ़ाफ़ा देखने के लिए 0.8s रोकें
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90° परिक्रमा एनिमेट करें
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.5))   # हल लिफ़ाफ़ा देखने के लिए 2.4s रोकें
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # 90° परिक्रमा एनिमेट करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 

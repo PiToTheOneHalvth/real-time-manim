@@ -50,17 +50,17 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         tracker = ValueTracker(0.0)   #初始值 0
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   #讀數標籤
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #读数标签：放在画面正中，一眼能盯住
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   #每幀讀值顯示
         self.add(lbl, tracker)   #tracker 必須進場景才會被驅動
-        win.play(tracker.animate.set_value(5.0), run_time=0.8)   #動畫式改值：0 → 5
-        win.play(tracker.animate.increment_value(-2.0), run_time=0.6)   #動畫式增減：-2
+        win.play(tracker.animate.set_value(5.0), run_time=1.5)   #動畫式改值：0 → 5
+        win.play(tracker.animate.increment_value(-2.0), run_time=1.2)   #動畫式增減：-2
         tracker += 2.0   #原地立即改值（+= 原地版本）
         print("after += :", tracker.get_value())   #5.0
         print("(tracker * 3).get_value() =", (tracker * 3).get_value())   #* → 新對象，原對象不變
         print("- / / / // / % / ** =", (tracker - 1).get_value(), (tracker / 2).get_value(), (tracker // 2).get_value(), (tracker % 2).get_value(), (tracker ** 2).get_value())   #各算術運算符 → 新 ValueTracker
         print("bool(tracker) =", bool(tracker))   #bool 等價於 bool(get_value())
-        win.play(Wait(0.5))   #進行 0.5s 的等待
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -101,13 +101,13 @@ class InterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         tracker = ValueTracker(0.0)   #數值追蹤器
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   #讀數標籤
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #读数标签：放在画面正中，一眼能盯住
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   #每幀讀值顯示
         self.add(lbl, tracker)   #進場景
-        win.play(tracker.animate.set_value(4.0), run_time=0.6)   #先動畫到 4.0
+        win.play(tracker.animate.set_value(4.0), run_time=1.2)   #先動畫到 4.0
         tracker.interpolate(ValueTracker(0.0), ValueTracker(2.0), 0.5, path_func=straight_path())   #直接取 0 與 2 在 0.5 處的插值（瞬間）
         print("after interpolate =", tracker.get_value())   #1.0
-        win.play(Wait(0.5))   #進行 0.5s 的等待
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -153,13 +153,17 @@ class ComplexDemo(Scene):
         ct = ComplexValueTracker(-2 + 1j)   #複數追蹤器：值內部存成 [實部, 虛部, 0]
         cdot = Dot(color=BLUE, radius=0.12)   #藍點
         cdot.add_updater(lambda x: x.move_to(ct.points))   #點直接跟着內部座標走
-        self.add(cdot, ct)   #進場景
-        win.play(ct.animate.set_value(3 + 2j), run_time=1.0)   #動畫式改值：點從 (-2, 1) 走到 (3, 2)
+        lab = Text("z = -2.0 +1.0i", font_size=44, color=YELLOW).move_to(UP * 2.6)   #复数读数
+        lab.add_updater(lambda m: m.become(
+            Text("z = %.1f %+.1fi" % (ct.get_value().real, ct.get_value().imag),
+                 font_size=44, color=YELLOW).move_to(UP * 2.6)))   #每帧把实部/虚部写出来
+        self.add(cdot, ct, lab)   #进场景
+        win.play(ct.animate.set_value(3 + 2j), run_time=1.7)   #动画式改值：点从 (-2, 1) 走到 (3, 2)
         cdot.clear_updaters()   #停掉跟隨
         print("ct.get_value() =", ct.get_value())   #3+2j
         #無法演示：ct * 1j / ct + 1 等算術運算
         #    TypeError: float() argument must be a string or a real number, not 'complex'
-        win.play(Wait(0.4))   #進行 0.4s 的等待
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 

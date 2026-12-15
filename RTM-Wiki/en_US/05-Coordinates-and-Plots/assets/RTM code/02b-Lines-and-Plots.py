@@ -30,7 +30,7 @@ class GuideLinesDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02b-guide-lines", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # a coordinate system with tick numbers
@@ -42,13 +42,13 @@ class GuideLinesDemo(Scene):
             1, ax.c2p(3, -2), line_func=Line, color=GREEN)   # pull a solid line from the y axis (index=1) to the point
         lab = Text("vertical / lines_to_point / from_axis(1, Line)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # method description label
-        win.play(Create(ax), run_time=0.8)   # draw the coordinate system
-        win.play(FadeIn(lab), run_time=0.3)   # the description label fades in
-        win.play(FadeIn(dot), run_time=0.3)   # the target point fades in
-        win.play(Create(vline), run_time=0.6)   # the blue vertical dashed line grows from the x axis to the point
-        win.play(Create(both), run_time=0.6)   # the grey horizontal and vertical guide lines
-        win.play(Create(solid), run_time=0.6)   # the green solid line connects the y axis to the point
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(ax), run_time=1.5)   # draw the coordinate system
+        win.play(FadeIn(lab), run_time=0.8)   # the description label fades in
+        win.play(FadeIn(dot), run_time=0.8)   # the target point fades in
+        win.play(Create(vline), run_time=1.2)   # the blue vertical dashed line grows from the x axis to the point
+        win.play(Create(both), run_time=1.2)   # the grey horizontal and vertical guide lines
+        win.play(Create(solid), run_time=1.2)   # the green solid line connects the y axis to the point
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 
@@ -58,7 +58,7 @@ class LineGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02b-plot_line_graph", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = Axes(x_range=[0, 5, 1], y_range=[0, 5, 1],
                   x_length=8, y_length=5).add_coordinates()   # a first-quadrant coordinate system
@@ -67,11 +67,11 @@ class LineGraphDemo(Scene):
                                 line_color=GOLD_E, stroke_width=4)   # parameters "line_color"/"stroke_width": polyline color and stroke width
         lab = Text("plot_line_graph(x=[0,1.5,2.8,4], y=[1,3,4,2.5])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter description label
-        win.play(Create(ax), run_time=0.7)   # draw the coordinate system
-        win.play(FadeIn(lab), run_time=0.3)   # the description label fades in
-        win.play(Create(lg["line_graph"]), run_time=1.0)   # the polyline itself (the returned VDict's "line_graph" key)
-        win.play(FadeIn(lg["vertex_dots"]), run_time=0.5)   # the vertex dots (the "vertex_dots" key)
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(ax), run_time=1.3)   # draw the coordinate system
+        win.play(FadeIn(lab), run_time=0.8)   # the description label fades in
+        win.play(Create(lg["line_graph"]), run_time=1.7)   # the polyline itself (the returned VDict's "line_graph" key)
+        win.play(FadeIn(lg["vertex_dots"]), run_time=1.0)   # the vertex dots (the "vertex_dots" key)
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 

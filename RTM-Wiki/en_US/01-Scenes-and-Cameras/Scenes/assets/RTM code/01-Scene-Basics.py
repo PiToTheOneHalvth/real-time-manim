@@ -50,8 +50,8 @@ class CtorDemo(Scene):
         row = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   #create squares in the shuffled index order
         row.arrange(RIGHT, buff=0.3).to_edge(DOWN)   #arrange left to right in a row; color order = shuffle order
         self.add(info, row)   #add the labels and this row of squares to the scene
-        win.play(FadeIn(row), run_time=0.5)   #fade in the whole row
-        win.play(Wait(0.5))   #wait 0.5s
+        win.play(FadeIn(row), run_time=1.0)   #fade in the whole row
+        win.play(Wait(1.6))   #wait 1.0s
         win.close()   #close the RTM window
 
 
@@ -72,8 +72,8 @@ class LifeDemo(Scene):
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title
         self.add(title)   #add the title to the scene
-        win.play(Create(self.square), run_time=0.8)   #draw the square prepared in setup()
-        win.play(Wait(0.5))   #wait 0.5s
+        win.play(Create(self.square), run_time=1.5)   #draw the square prepared in setup()
+        win.play(Wait(1.6))   #wait 1.0s
         win.close()   #close the RTM window
 
 
@@ -90,8 +90,8 @@ class TimeDemo(Scene):
 
         label.add_updater(show_time)   #mobject-level updater: RTM drives it every frame
         self.add(sq, label)   #add the square and the label to the scene
-        win.play(sq.animate.shift(RIGHT * 4), run_time=0.8, rate_func=linear)   #the square moves right at constant speed
-        win.play(Wait(0.4))   #wait 0.4s
+        win.play(sq.animate.shift(RIGHT * 4), run_time=1.5, rate_func=linear)   #the square moves right at constant speed
+        win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
 
 

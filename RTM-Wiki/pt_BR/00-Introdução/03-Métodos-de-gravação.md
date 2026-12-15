@@ -22,7 +22,7 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena à janela
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.7 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # move o círculo para a direita
         win.play(Wait(0.5))   # espera 0.5 segundos
         win.close()   # fecha a janela
@@ -57,7 +57,7 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena à janela
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.7 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # move o círculo para a direita
         win.play(Wait(0.5))   # espera 0.5 segundos
         win.close()   # fecha a janela
@@ -67,7 +67,7 @@ record_scene(Demo, "demo_live.mp4")# abre a janela e reproduz ao vivo, gravando 
 
 **O que você vai ver**: uma janela real aparece e reproduz a animação até o fim (`[Record] Recording to ... at 60 fps` no início, `[Record] Captured N frames in X.Xs ... encoding ...` ao terminar). A duração do mp4 gravado corresponde à reprodução real.
 
-> Nota: a contagem de quadros deste caminho **não tem garantia de coincidir com a renderização offline** — ela roda pelo relógio de parede (incluindo o tempo de inicialização/encerramento da janela), e a velocidade de captura é limitada pela máquina (a captura medida é de ~6,5 quadros/segundo, e o resultado é reajustado para 60 fps pela sua duração real: a mesma animação tem 114 quadros / 1,90s offline, mas 130 quadros / 2,17s ao vivo). Para uma saída reproduzível e exata por quadro, use `fast_record_scene`.
+> Nota: `record_scene` captura **quadro a quadro** — a thread de renderização lê o framebuffer uma vez por quadro desenhado e o envia direto ao codificador, então a contagem coincide com a renderização offline (medido nesta máquina: 114 quadros / 1,90 s). Precisa de uma janela visível; para saída exata e reproduzível sem janela, use `fast_record_scene`.
 
 ## 3. `FramePreview` — pré-visualização de quadros (navegação, sem vídeo)
 
@@ -112,7 +112,7 @@ Para capturar e salvar um quadro específico diretamente de um script (sem barra
 from real_time_manim import FrameServer   # adicione no topo do arquivo
 
 fs = FrameServer(Demo)            # executa construct() uma vez, sem desenhar nada
-fs.save_frame(1.5, "frame_1.5.png")# salva o quadro em 1,5 segundos como PNG (~10 ms, qualquer quadro é igualmente rápido)
+fs.save_frame(1.5, "frame_1.5.png")# salva o quadro em 1,7.0 segundos como PNG (~10 ms, qualquer quadro é igualmente rápido)
 fs.close()
 ```
 

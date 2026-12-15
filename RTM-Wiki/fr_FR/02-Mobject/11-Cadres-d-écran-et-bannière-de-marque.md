@@ -37,10 +37,10 @@ class ScreenRectDemo(Scene):
         s2 = ScreenRectangle(height=2.6, color=GREEN).next_to(s1, RIGHT, buff=0.5)   # une comparaison à droite
         self.add(s1, s2)   # ajouter à la scène
         print("s1 width, height =", round(s1.width, 2), round(s1.height, 2))   #16:9
-        win.play(FadeIn(s1), FadeIn(s2), run_time=0.5)   # fondu d'entrée
+        win.play(FadeIn(s1), FadeIn(s2), run_time=1.0)   # fondu d'entrée
         s2.aspect_ratio = 1.0   # propriété supplémentaire en lecture/écriture : devient un carré, hauteur inchangée (prise d'effet instantanée)
         print("s2 after =", round(s2.aspect_ratio, 2), round(s2.width, 2), round(s2.height, 2))   #1.0 2.6 2.6
-        win.play(Wait(0.5))   # pause pour voir le résultat
+        win.play(Wait(1.6))   # pause pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -82,13 +82,13 @@ class FullScreenDemo(Scene):
         txt = Text("SCENE", font_size=48, color=WHITE)   # texte blanc
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   # carré bleu
         self.add(txt, sq)   # ajouter à la scène
-        win.play(FadeIn(txt), FadeIn(sq), run_time=0.4)   # faire apparaître le contenu en fondu
+        win.play(FadeIn(txt), FadeIn(sq), run_time=0.9)   # faire apparaître le contenu en fondu
         mask = FullScreenRectangle(fill_opacity=0.7, color=BLACK)   # un masque d'assombrissement couvrant tout l'écran
         self.add(mask)   # ajouter à la scène
-        win.play(FadeIn(mask), run_time=0.5)   # le masque apparaît en fondu : tout l'écran s'assombrit
-        win.play(Wait(0.4))   # pause pour voir l'effet du masque
+        win.play(FadeIn(mask), run_time=1.0)   # le masque apparaît en fondu : tout l'écran s'assombrit
+        win.play(Wait(0.9))   # pause pour voir l'effet du masque
         self.remove(mask)   # retirer le masque
-        win.play(Wait(0.3))   # pause de 0,3 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -138,14 +138,17 @@ class BannerDemo(Scene):
         banner.to_edge(DOWN, buff=0.8)   # le placer en bas
         print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # attributs courants
         self.add(banner)   # ajouter à la scène
-        win.play(banner.create(run_time=1.2))   # la forme du logo tourne pour entrer + la lettre M apparaît en fondu
-        win.play(banner.expand(run_time=1.0, direction="center"))   # se déployer en bannière "manim" complète
+        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
+                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
+        self.add(cap)
+        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
+        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
         try:
             banner.expand(direction="up")   # une direction illégale lève ValueError
         except ValueError as exc:
             print("expand illegal direction ->", str(exc)[:50])
         print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim n'est monté qu'après le déploiement
-        win.play(Wait(0.4))   # pause de 0,4 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

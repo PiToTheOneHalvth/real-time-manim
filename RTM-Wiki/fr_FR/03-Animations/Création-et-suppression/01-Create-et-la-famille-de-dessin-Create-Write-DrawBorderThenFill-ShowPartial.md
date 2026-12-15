@@ -51,29 +51,29 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         l1 = Text("Create(mobject, lag_ratio=0.3, introducer=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.3, rate_func=smooth, remover=False, ...)",
+        l2 = Text("         run_time=2.1, rate_func=smooth, remover=False, ...)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature "Create" sur deux lignes
         obj1 = Text("Create", font_size=52, color=BLUE).next_to(lab1, DOWN, buff=0.7)   # les lettres dessinées contour par contour
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         win.play(
             Create(obj1,                               # paramètre "mobject"
                    lag_ratio=0.3,                      # paramètre "lag_ratio" : les lettres sont dessinées l'une après l'autre
                    introducer=True,                    # paramètre "introducer"
-                   run_time=1.3,                       # paramètre "run_time"
+                   run_time=2.1,                       # paramètre "run_time"
                    rate_func=smooth,                   # paramètre "rate_func"
                    remover=False,                      # paramètre "remover" : conservé après le dessin
                    name="Create(Text)",                # paramètre "name"
                    suspend_mobject_updating=True,      # paramètre "suspend_mobject_updating"
                    reverse_rate_function=False,        # paramètre "reverse_rate_function"
                    use_override=True),                 # paramètre "use_override"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -121,26 +121,26 @@ class WriteDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         l3 = Text("Write(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.5, lag_ratio=0.2, stroke_width=2, ...)",
+        l4 = Text("        run_time=2.4, lag_ratio=0.2, stroke_width=2, ...)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature "Write" sur deux lignes
         obj2 = Text("Hello Manim", font_size=48, color=GREEN).next_to(lab2, DOWN, buff=0.7)   # le texte en cours d'écriture
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         win.play(
             Write(obj2,                                # paramètre "vmobject"
                   rate_func=linear,                    # paramètre "rate_func" : écriture manuscrite à vitesse constante
                   reverse=False,                       # paramètre "reverse" : écrire dans l'ordre direct
-                  run_time=1.5,                        # paramètre "run_time" : écrase la valeur automatique
+                  run_time=2.4,                        # paramètre "run_time" : écrase la valeur automatique
                   lag_ratio=0.2,                       # paramètre "lag_ratio" : écrase la valeur automatique
                   stroke_width=2,                      # paramètre "stroke_width"
                   stroke_color=None),                  # paramètre "stroke_color"
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -185,9 +185,9 @@ class BorderFillDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
-        l5 = Text("DrawBorderThenFill(vmobject, run_time=1.8,",
+        l5 = Text("DrawBorderThenFill(vmobject, run_time=2.9,",
                   font_size=30, color=GREY_B)
         l6 = Text("    rate_func=double_smooth, stroke_width=6,",
                   font_size=30, color=GREY_B)
@@ -196,18 +196,18 @@ class BorderFillDemo(Scene):
         lab3 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature sur trois lignes
         obj3 = (Square(side_length=1.8, color=ORANGE)
                 .set_fill(ORANGE, 1.0).next_to(lab3, DOWN, buff=0.6))   # le carré orange rempli
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         win.play(
             DrawBorderThenFill(                        # paramètre "vmobject"
                 obj3,
-                run_time=1.8,                          # paramètre "run_time"
+                run_time=2.9,                          # paramètre "run_time"
                 rate_func=double_smooth,               # paramètre "rate_func" : une passe de lissage par étape
                 stroke_width=6,                        # paramètre "stroke_width" : un contour plus épais
                 stroke_color=BLUE,                     # paramètre "stroke_color" : un contour bleu
                 introducer=True),                      # paramètre "introducer"
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -250,19 +250,19 @@ class ShowPartialDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
-        l8 = Text("ShowPartial(mobject, run_time=1.3, introducer=True)",
+        l8 = Text("ShowPartial(mobject, run_time=2.1, introducer=True)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         obj4 = Circle(radius=0.7, color=GREEN).next_to(l8, DOWN, buff=0.7)   # le cercle dessiné image par image
-        win.play(FadeIn(l8, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(l8, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         win.play(
             ShowPartial(obj4,                          # paramètre "mobject"
-                        run_time=1.3,                  # paramètre "run_time"
+                        run_time=2.1,                  # paramètre "run_time"
                         introducer=True),              # paramètre "introducer"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

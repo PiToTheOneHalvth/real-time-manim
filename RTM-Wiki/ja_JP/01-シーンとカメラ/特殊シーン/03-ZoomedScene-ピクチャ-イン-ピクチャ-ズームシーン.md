@@ -58,29 +58,21 @@ class ZoomBase(ZoomedScene):
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインド
         target = make_target()   # ズームインする小さなターゲット
         self.add(target)   # シーンに追加（ここでは読めないほど小さい）
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # 上部のタイトルに現在のコンストラクタ引数を表示
+        corner = self.KW.get("zoomed_display_corner", UP + RIGHT)   #which corner the zoom window sits in
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(
+            DOWN if corner[1] > 0 else UP)   #caption on the opposite side from the zoom window
         self.add(cap)   # シーンに追加（2D シーンではテキストはデフォルトで画面に固定される）
         self.activate_zooming(animate=False)   # ズームをオンにする：小ウィンドウが即座に表示され、アニメーションなし
         self.zoomed_camera.frame.move_to(target)   # 拡大鏡のビューフレームをターゲットの上に置く
-        win.play(Wait(0.8))   # 0.8秒停止してズーム結果を見る
-        win.play(target.animate.shift(RIGHT * 1.2), run_time=1.2)   # ターゲットを右に移動してビューフレームの外へ
-        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=0.8)   # ビューフレームが追いかける
-        win.play(Wait(0.4))   # 0.4秒停止して終了
+        win.play(Wait(1.5))   # 1.5秒停止してズーム結果を見る
+        win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   # ターゲットを右に移動してビューフレームの外へ
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   # ビューフレームが追いかける
+        win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTM ウィンドウを閉じる
 
 
-class ZoomA(ZoomBase):
-    LABEL = "zoom_factor=0.15 display 3x3 corner=UP+RIGHT"   # デフォルトの段階：フレームは15%
-    KW = {"zoom_factor": 0.15,
-          "zoomed_display_height": 3, "zoomed_display_width": 3,
-          "zoomed_display_corner": UP + RIGHT}
 
 
-class ZoomB(ZoomBase):
-    LABEL = "zoom_factor=0.08 display 4x2.5 corner=DOWN+LEFT"   # より強力な段階：フレームは8% = 約12倍ズーム
-    KW = {"zoom_factor": 0.08,
-          "zoomed_display_height": 2.5, "zoomed_display_width": 4,
-          "zoomed_display_corner": DOWN + LEFT, "zoomed_display_corner_buff": 0.3}
 ```
 
 このコードの動作: 各クリップでは、読めないほど小さなターゲット（小さなテキストと2つの小さなドット）を配置し、`activate_zooming(animate=False)` で小さなウィンドウを即座に表示させ、ズームビューフレームが `move_to` でターゲットの上に移動すると、小さなウィンドウにすぐズーム画像が表示されます。次にターゲットがビューフレームの外へ右に移動し（ウィンドウは空白になります）、ビューフレームが `animate.move_to` で追いかけて再び位置を合わせます。
@@ -138,22 +130,18 @@ class ZoomActivateBase(ZoomedScene):
         self.play = win.play   # animate=True の場合、activate_zooming が内部で self.play を呼ぶため、先にウィンドウに接続する
         target = make_target()   # ズームインする小さなターゲット
         self.add(target)   # シーンに追加
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # 上部のタイトルに animate の値を表示
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   # top title shows the value of animate
         self.add(cap)   # シーンに追加
         self.activate_zooming(animate=self.ANIMATE)   # False = 小ウィンドウが即座に表示; True = まずカメラを押し込み、その後ウィンドウが飛び出す
         self.zoomed_camera.frame.move_to(target)   # 拡大鏡のビューフレームをターゲットの上に置く
-        win.play(Wait(0.8))   # 0.8秒停止してズーム結果を見る
+        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #target moves right: the zoom window follows
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #the frame follows
+        win.play(Wait(1.6))   #hold 1.6s to view the zoomed result
         win.close()   # RTM ウィンドウを閉じる
 
 
-class ZoomNoAnim(ZoomActivateBase):
-    ANIMATE = False   # 小ウィンドウが直接表示される
-    LABEL = "activate_zooming(animate=False)"
 
 
-class ZoomAnim(ZoomActivateBase):
-    ANIMATE = True   # 登場アニメーションを再生する
-    LABEL = "activate_zooming(animate=True)"
 ```
 
 このコードの動作: 基底クラスは `zoom_factor` を `0.15` に固定し、サブクラスだけが `ANIMATE` を切り替えます。最初のクリップでは `animate=False`: 小ウィンドウが1フレームで表示され、ビューフレームがまっすぐターゲットに移動してズームを開始します。2番目のクリップでは `animate=True`: まず「カメラが押し込まれる」アニメーション（ビューフレームが全画面からズームサイズまで縮小）が再生され、次に「小ウィンドウが飛び出す」アニメーション（ウィンドウがコーナーから展開）が再生され、アニメーションが終了して初めてターゲットに位置合わせされます。
@@ -212,8 +200,8 @@ class ManualZoomDemo(ZoomedScene):
 
         # activate_zooming(animate=True) の3ステップを手動で行い、ペースを自分で制御する：
         self.renderer.camera.add_image_mobject_from_camera(self.zoomed_display)   # (1) 小ウィンドウをメインカメラに登録
-        win.play(self.get_zoom_in_animation(run_time=1.2))   # (2) 「カメラが押し込まれる」：ビューフレームが全画面からズームサイズへ縮小
-        win.play(self.get_zoomed_display_pop_out_animation(run_time=0.8))   # (3) 「小ウィンドウが飛び出す」：ウィンドウの位置から展開
+        win.play(self.get_zoom_in_animation(run_time=2.0))   # (2) 「カメラが押し込まれる」：ビューフレームが全画面からズームサイズへ縮小
+        win.play(self.get_zoomed_display_pop_out_animation(run_time=1.5))   # (3) 「小ウィンドウが飛び出す」：ウィンドウの位置から展開
         self.add_foreground_mobjects(self.zoomed_camera.frame, self.zoomed_display)   # ビューフレームと小ウィンドウを最前面に置く
 
         ratio = self.get_zoom_factor()   # ズーム倍率 = ズームビューフレームの高さ / 小ウィンドウの高さ
@@ -222,7 +210,7 @@ class ManualZoomDemo(ZoomedScene):
                    font_size=28, color=YELLOW).to_edge(UP)
         self.add(cap)   # シーンに追加
         self.zoomed_camera.frame.move_to(target)   # 拡大鏡のビューフレームをターゲットの上に置く
-        win.play(Wait(0.8))   # 0.8秒停止してズーム結果を見る
+        win.play(Wait(1.6))   # 1.6秒停止してズーム結果を見る
         win.close()   # RTM ウィンドウを閉じる
 ```
 

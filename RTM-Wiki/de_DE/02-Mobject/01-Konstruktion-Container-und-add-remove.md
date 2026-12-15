@@ -41,8 +41,8 @@ class CtorDemo(Scene):
         self.add(front, back)   # "front" vor "back" hinzugefügt, doch die höhere Ebene wird weiterhin oben angezeigt
         print("color =", back.color, "| name =", back.name, "| dim =", back.dim)   # Farbe, Name, Dimension der Scheitelpunktkoordinaten
         print("target =", front.target, "| z_index =", front.z_index, back.z_index)   # der target-Cache ist standardmäßig leer
-        win.play(FadeIn(front), FadeIn(back), run_time=0.6)   # beide Quadrate gemeinsam einblenden
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(FadeIn(front), FadeIn(back), run_time=1.2)   # beide Quadrate gemeinsam einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -97,8 +97,8 @@ class GroupDemo(Scene):
             VGroup(Mobject())   # "VGroup" akzeptiert nur Vektorobjekte
         except TypeError as exc:   # ein bloßes "Mobject" hat keine Vektordaten
             print("VGroup rejects non-vector objects ->", exc)
-        win.play(FadeIn(g), run_time=0.6)   # die gesamte Gruppe einblenden
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(FadeIn(g), run_time=1.2)   # die gesamte Gruppe einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -149,14 +149,14 @@ class AddRemoveDemo(Scene):
         g = Group(box)   # das Quadrat zuerst in eine "Group" stecken
         g.add(disc)   # add: die Scheibe hängt sich ans Ende an und erscheint über dem Quadrat
         self.add(g)   # die gesamte Gruppe zur Szene hinzufügen
-        win.play(FadeIn(g), run_time=0.5)   # einblenden: die Scheibe überdeckt die Mitte des Quadrats
+        win.play(FadeIn(g), run_time=1.0)   # einblenden: die Scheibe überdeckt die Mitte des Quadrats
         g.remove(disc)   # remove: die Scheibe verlässt die Gruppe, nur das Quadrat bleibt auf dem Bildschirm
-        win.play(Wait(0.4))   # 0,4 s pausieren, um das Ergebnis zu sehen
+        win.play(Wait(0.9))   # 0,5.5 s pausieren, um das Ergebnis zu sehen
         g.add_to_back(disc)   # add_to_back: die Scheibe wird an den Anfang gestellt und erscheint unter dem Quadrat
-        win.play(Wait(0.4))   # 0,4 s pausieren, um das Ergebnis zu sehen
+        win.play(Wait(0.9))   # 0,5.5 s pausieren, um das Ergebnis zu sehen
         g.remove(disc)   # zuerst herausnehmen: insert dedupliziert nicht, ein vorhandenes Objekt erhält eine zweite Referenz
         g.insert(1, disc)   # insert: per Index ans Ende einfügen, die Scheibe überdeckt das Quadrat wieder
-        win.play(Wait(0.4))   # 0,4 s pausieren, um das Ergebnis zu sehen
+        win.play(Wait(1.6))   # 0,1.6 s pausieren, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -210,11 +210,11 @@ class IndexingDemo(Scene):
         self.add(g)   # die gesamte Gruppe zur Szene hinzufügen
         print("len(g) =", len(g))   # Anzahl der Kinder
         print("g[0] =", type(g[0]).__name__, "| g[1:3] =", type(g[1:3]).__name__)   # ein Slice liefert eine neue Gruppe desselben Typs
-        win.play(g[2].animate.shift(UP * 1.2), run_time=0.5)   # ein per Index herausgeholtes Kind kann direkt animiert werden
+        win.play(g[2].animate.shift(UP * 1.2), run_time=1.0)   # ein per Index herausgeholtes Kind kann direkt animiert werden
         part = g[1:3]   # die beiden mittleren Quadrate herausslicen
-        win.play(part.animate.set_color(ORANGE), run_time=0.5)   # nur diese beiden umfärben
+        win.play(part.animate.set_color(ORANGE), run_time=1.0)   # nur diese beiden umfärben
         print("iteration =", [type(m).__name__ for m in g])   # eine for-Schleife liefert die Kinder der Reihe nach
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

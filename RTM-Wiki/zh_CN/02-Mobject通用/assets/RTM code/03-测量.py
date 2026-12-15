@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene, VGroup, Square, Rectangle, Circle, Dot,
-    BLUE, GREEN, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -31,11 +31,11 @@ class SizeDemo(Scene):
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   #4×2 的矩形
         self.add(rect)   #进场景
         print("初始：width =", rect.width, "height =", rect.height, "depth =", rect.depth)   #4.0 2.0 0.0
-        win.play(rect.animate.set(width=2.0), run_time=0.6)   #给 “width” 赋值 = 等比缩放
+        win.play(rect.animate.set(width=2.0), run_time=1.2)   #给 “width” 赋值 = 等比缩放
         print("width=2.0 后：width =", rect.width, "height =", rect.height)   #2.0 1.0：高度等比跟着变
-        win.play(rect.animate.set(height=3.0), run_time=0.6)   #给 “height” 赋值：等比放大
+        win.play(rect.animate.set(height=3.0), run_time=1.2)   #给 “height” 赋值：等比放大
         print("height=3.0 后：width =", rect.width, "height =", rect.height)   #6.0 3.0
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -57,8 +57,8 @@ class EdgesDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   #在关键点上打一个红点
             print(name, "=", p.round(2))   #打印坐标验证
         self.add(marks)   #标记进场景
-        win.play(FadeIn(marks), run_time=0.5)   #五个红点淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(marks), run_time=1.0)   #五个红点淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -81,8 +81,8 @@ class CoordsGetDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   #在关键点上打一个红点
             print(name, "=", p.round(2))   #打印坐标验证
         self.add(marks)   #标记进场景
-        win.play(FadeIn(marks), run_time=0.5)   #红点淡入
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(FadeIn(marks), run_time=1.0)   #红点淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -98,8 +98,13 @@ class MeasurePointsDemo(Scene):
         print("get_all_points =", pts.shape)   #(32, 3)
         cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   #每个顶点打一个小红点
         self.add(cloud)   #顶点云进场景
-        win.play(FadeIn(cloud), run_time=0.6)   #顶点云淡入：贝塞尔控制点
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        cap = VGroup(
+            Text("length_over_dim = 2.40 / 2.40 / 0（宽 / 高 / 深）", font_size=24, color=GREY_B),
+            Text("红点 = get_all_points() 的贝塞尔控制点，手柄点不落在圆上", font_size=24, color=GREY_B),
+        ).arrange(DOWN, buff=0.12, aligned_edge=LEFT).to_edge(DOWN)   #把测到的数写出来，并说明红点为何不在圆上
+        self.add(cap)
+        win.play(FadeIn(cloud), FadeIn(cap), run_time=1.2)   #顶点云淡入：贝塞尔控制点
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -125,8 +130,8 @@ class StatsDemo(Scene):
         print("reduce_across_dimension(max, 0) =", c.reduce_across_dimension(max, 0))   #按 x 归约最大
         print("get_merged_array('points') =", c.get_merged_array("points").shape)   #家族顶点拼接
         print("get_points_defining_boundary =", c.get_points_defining_boundary().shape)   #轮廓采样点
-        win.play(FadeIn(marks), run_time=0.5)   #红点淡入
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(FadeIn(marks), run_time=1.0)   #红点淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

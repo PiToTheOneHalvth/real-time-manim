@@ -36,10 +36,10 @@ class SetColorDemo(Scene):
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   #quadrado amarelo pequeno
         g = Group(sq, kid)   #coloca o quadrado pequeno no grupo como submobject
         self.add(g)   #adiciona à cena
-        win.play(g.animate.set_color(ORANGE), run_time=0.6)   #family=True padrão: altera o grupo inteiro incluindo os submobjects
-        win.play(g.animate.set_color(GREEN, family=False), run_time=0.6)   #family=False: altera apenas os atributos do próprio grupo
+        win.play(g.animate.set_color(ORANGE), run_time=1.2)   #family=True padrão: altera o grupo inteiro incluindo os submobjects
+        win.play(g.animate.set_color(GREEN, family=False), run_time=1.2)   #family=False: altera apenas os atributos do próprio grupo
         print("sq =", sq.get_color(), "| kid =", kid.get_color())   #o submobject continua laranja: family=False não se propaga para baixo
-        win.play(Wait(0.4))   #espera 0,4s
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -86,20 +86,20 @@ class GradientDemo(Scene):
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   #uma fileira de quatro quadrados
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
         self.add(r1)   #adiciona à cena
-        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=0.5)   #gradiente pelo grupo: os quatro quadrados recebem as cores intermediárias em sequência
+        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=1.0)   #gradiente pelo grupo: os quatro quadrados recebem as cores intermediárias em sequência
         r2 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   #segunda fileira
         r2.arrange(RIGHT, buff=0.25).shift(UP * 0.7)
         self.add(r2)   #adiciona à cena
-        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=0.5)   #colore os submobjects um a um diretamente (uma implementação equivalente)
+        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=1.0)   #colore os submobjects um a um diretamente (uma implementação equivalente)
         r3 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   #terceira fileira: círculos de tamanhos diferentes
         r3.arrange(RIGHT, buff=0.35).shift(DOWN * 1.0)
         self.add(r3)   #adiciona à cena
-        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=0.5)   #radial: cores obtidas pela distância ao centro
+        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=1.0)   #radial: cores obtidas pela distância ao centro
         r4 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   #quarta fileira
         r4.arrange(RIGHT, buff=0.35).shift(DOWN * 2.4)
         self.add(r4)   #adiciona à cena
-        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=0.5)   #o mesmo que acima
-        win.play(Wait(0.4))   #espera 0,4s
+        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=1.0)   #o mesmo que acima
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -141,10 +141,10 @@ class FadeDemo(Scene):
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   #esquerda: mistura cores
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   #direita: desvanece
         self.add(f1, f2)   #adiciona à cena
-        win.play(f1.animate.fade_to(RED, 0.7), run_time=0.6)   #mistura 70% em direção ao vermelho
-        win.play(f2.animate.fade(darkness=0.6), run_time=0.6)   #desvanece o objeto vetorial em 60%
+        win.play(f1.animate.fade_to(RED, 0.7), run_time=1.2)   #mistura 70% em direção ao vermelho
+        win.play(f2.animate.fade(darkness=0.6), run_time=1.2)   #desvanece o objeto vetorial em 60%
         print("f1 =", f1.get_color(), "| f2 =", f2.get_color())   #verifica lendo as cores
-        win.play(Wait(0.4))   #espera 0,4s
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -185,16 +185,16 @@ class GetMatchDemo(Scene):
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   #quadrado verde
         self.add(a, b)   #adiciona à cena
         print("a =", a.get_color())   #lê a cor atual
-        win.play(a.animate.match_color(b), run_time=0.6)   #define a cor de a como a de b
+        win.play(a.animate.match_color(b), run_time=1.2)   #define a cor de a como a de b
         print("after match: a =", a.get_color(), "b =", b.get_color())
         w = Text("color", font_size=38, color=WHITE).shift(DOWN * 1.6)   #texto branco: os glifos podem ser coloridos individualmente
         w[0:2].set_color(RED)   #colore apenas as duas primeiras letras de vermelho
         self.add(w)   #adiciona à cena
-        win.play(FadeIn(w), run_time=0.4)   #faz o texto aparecer com fade
-        win.play(Wait(0.5))   #veja que as duas primeiras letras estão vermelhas
+        win.play(FadeIn(w), run_time=0.9)   #faz o texto aparecer com fade
+        win.play(Wait(1.0))   #veja que as duas primeiras letras estão vermelhas
         w.to_original_color()   #redefine tudo para self.color: as cores individuais dos glifos são limpas
         print("after reset w =", w.get_color())   #o atributo imprime preto (a cor de Text é preta por padrão)
-        win.play(Wait(0.5))   #veja que todos os glifos são restaurados
+        win.play(Wait(1.6))   #veja que todos os glifos são restaurados
         win.close()   #fecha a janela RTM
 ```
 
@@ -236,13 +236,13 @@ class ZIndexDemo(Scene):
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   #quadrado vermelho
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   #quadrado azul
         self.add(zA, zB)   #o azul adicionado depois fica por cima (níveis iguais caem na ordem de inserção)
-        win.play(Wait(0.5))   #veja primeiro o empilhamento padrão
+        win.play(Wait(1.0))   #veja primeiro o empilhamento padrão
         zA.set_z_index(2)   #define o nível do vermelho como 2: ele passa para a camada superior instantaneamente
-        win.play(Wait(0.5))   #pausa para ver o vermelho cobrir o azul
+        win.play(Wait(1.0))   #pausa para ver o vermelho cobrir o azul
         zB.set_z(3.0)   #dá ao azul uma coordenada z (sem mudança visível de posição em uma tela 2D)
         zB.set_z_index_by_z_Point3D()   #nível do azul = coordenada z do centro = 3: ele cobre de novo
         print("z_index:", zA.z_index, zB.z_index)   #2 3
-        win.play(Wait(0.5))   #pausa para ver o azul cobrir o vermelho
+        win.play(Wait(1.6))   #pausa para ver o azul cobrir o vermelho
         win.close()   #fecha a janela RTM
 ```
 
@@ -290,18 +290,18 @@ class BgRectDemo(Scene):
         bg.arrange(RIGHT, buff=0)
         self.add(bg)   #fundo carregado
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #texto branco
-        txt.add_background_rectangle(color=BLACK, opacity=0.75)   #coloca um bloco preto semitransparente atrás dele
+        txt.add_background_rectangle(color=BLACK, opacity=0.95)   #coloca um bloco preto semitransparente atrás dele
         self.add(txt)
-        win.play(FadeIn(bg), FadeIn(txt), run_time=0.6)   #faz o fundo e o texto aparecerem juntos com fade
+        win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #faz o fundo e o texto aparecerem juntos com fade
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
-        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.7)   #dá a cada letra o seu próprio bloco
+        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #dá a cada letra o seu próprio bloco
         self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
-        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.7)   #dá a cada membro com vértices o seu próprio bloco
+        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #dá a cada membro com vértices o seu próprio bloco
         self.add(rings)
-        win.play(FadeIn(duo), FadeIn(rings), run_time=0.5)   #faz os dois grupos aparecerem com fade
-        win.play(Wait(0.4))   #espera 0,4s
+        win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #faz os dois grupos aparecerem com fade
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 

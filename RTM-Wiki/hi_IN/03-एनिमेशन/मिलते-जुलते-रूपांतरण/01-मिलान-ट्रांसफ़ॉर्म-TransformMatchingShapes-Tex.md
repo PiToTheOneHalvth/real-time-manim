@@ -15,7 +15,7 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 
 **आकार** द्वारा मिलान करता है। यह दोनों ओर के सभी बिंदु-युक्त सबमॉब्जेक्ट लेता है, उन्हें सामान्यीकृत करता है (मूल बिंदु पर ले जाता है, ऊँचाई 1 सेट करता है, निर्देशांक 3 दशमलव स्थानों तक रखता है) और उन्हें हैश करता है: समान हैश "एक ही आकार" माने जाते हैं और एक-दूसरे में ट्रांसफ़ॉर्म होते हैं; बिना मिलान वाले स्रोत भाग फ़ेड आउट और लक्ष्य भाग फ़ेड इन होते हैं।
 
-एक सामान्य उपयोग `Text("the morse code")` → `Text("here come dots")` जैसे अक्षरों को पुनर्व्यवस्थित करना है।
+एक सामान्य उपयोग `Text("abcdef")` → `Text("uvwxyz")` जैसे अक्षरों को पुनर्व्यवस्थित करना है।
 
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 
 #### उदाहरण: डिफ़ॉल्ट समान-आकार मिलान (चाप के साथ path_arc)
 
-`the morse code` को `here come dots` में पुनर्व्यवस्थित किया गया है। डिफ़ॉल्ट पैरामीटर के साथ, समान आकार वाले अक्षर चाप के साथ अदला-बदली करते हैं, जबकि अलग आकार वाले भाग फ़ेड आउट और नए अक्षर फ़ेड इन होते हैं।
+`abcdef` को `uvwxyz` में पुनर्व्यवस्थित किया गया है। डिफ़ॉल्ट पैरामीटर के साथ, समान आकार वाले अक्षर चाप के साथ अदला-बदली करते हैं, जबकि अलग आकार वाले भाग फ़ेड आउट और नए अक्षर फ़ेड इन होते हैं।
 
 ```python
 from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
@@ -41,16 +41,16 @@ class ShapesDefaultDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # manim दृश्य "self" को RTM विंडो "win" से बाइंड करें
         title = Text("01-ShapesDefault", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("TransformMatchingShapes(src, tar, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
         l2 = Text("    fade_transform_mismatches=False, key_map=None, path_arc=PI/2)",
                   font_size=28, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो-पंक्ति वाला सिग्नेचर लेबल
-        src = Text("the morse code", font_size=44).next_to(lab1, DOWN, buff=0.8)   # स्रोत: पुनर्व्यवस्थित करने वाला वाक्य
-        tar = Text("here come dots", font_size=44).move_to(src)   # लक्ष्य: पुनर्व्यवस्थित वाक्य
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        src = Text("abcdef", font_size=44).next_to(lab1, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar = Text("uvwxyz", font_size=44).move_to(src)   # target: the rearranged sentence
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         self.add(src)   # स्रोत को पहले दृश्य में जोड़ें (समाप्त होने पर यह हट जाता है और लक्ष्य स्थान लेता है)
         win.play(
             TransformMatchingShapes(                # पैरामीटर "mobject" (स्रोत, समाप्त होने पर हटा दिया जाता है)
@@ -61,9 +61,9 @@ class ShapesDefaultDemo(Scene):
                 key_map=None,                       # पैरामीटर "key_map": None, कोई मैन्युअल युग्मन नहीं
                 path_arc=PI / 2,                    # पैरामीटर "path_arc" (**kwargs): समान-आकार वाले भाग चाप के साथ चलते हैं
             ),
-            run_time=2.6,
+            run_time=4.0,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -84,13 +84,13 @@ class ShapesMismatchDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # manim दृश्य "self" को RTM विंडो "win" से बाइंड करें
         title = Text("01-ShapesMismatch", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l3 = Text("TransformMatchingShapes(src, tar, transform_mismatches=True, ...)",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
-        src2 = Text("the morse code", font_size=44).next_to(l3, DOWN, buff=0.8)   # स्रोत: पुनर्व्यवस्थित करने वाला वाक्य
-        tar2 = Text("here come dots", font_size=44).move_to(src2)   # लक्ष्य: पुनर्व्यवस्थित वाक्य
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        src2 = Text("abcdef", font_size=44).next_to(l3, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar2 = Text("uvwxyz", font_size=44).move_to(src2)   # target: the rearranged sentence
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         self.add(src2)   # स्रोत को पहले दृश्य में जोड़ें (समाप्त होने पर यह हट जाता है और लक्ष्य स्थान लेता है)
         win.play(
             TransformMatchingShapes(                # पैरामीटर "mobject" (स्रोत, समाप्त होने पर हटा दिया जाता है)
@@ -101,9 +101,9 @@ class ShapesMismatchDemo(Scene):
                 key_map=None,                       # पैरामीटर "key_map": None, कोई मैन्युअल युग्मन नहीं
                 path_arc=PI / 2,                    # पैरामीटर "path_arc" (**kwargs): समान-आकार वाले भाग चाप के साथ चलते हैं
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -124,7 +124,7 @@ class ShapesKeyMapDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # manim दृश्य "self" को RTM विंडो "win" से बाइंड करें
         title = Text("01-ShapesKeyMap", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l4 = Text("key_map = {shape_key('c'): shape_key('h')}  # manual key pairing",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
@@ -133,7 +133,7 @@ class ShapesKeyMapDemo(Scene):
         lab2 = VGroup(l4, l5)
         src3 = Text("cat", font_size=52, color=GREY_B).next_to(lab2, DOWN, buff=0.8).shift(LEFT * 2.0)   # स्रोत शब्द cat
         tar3 = Text("hat", font_size=52, color=GREY_B).move_to(src3)   # लक्ष्य शब्द hat (केवल पहला अक्षर बदलता है)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         self.add(src3)   # स्रोत को पहले दृश्य में जोड़ें (समाप्त होने पर यह हट जाता है और लक्ष्य स्थान लेता है)
         key_map = {
             TransformMatchingShapes.get_mobject_key(src3[0]):   # स्रोत अक्षर "c" की आकार कुंजी
@@ -148,9 +148,9 @@ class ShapesKeyMapDemo(Scene):
                 key_map=key_map,                    # पैरामीटर "key_map" ("c" -> "h" जबरदस्ती युग्मन)
                 path_arc=PI / 2,                    # पैरामीटर "path_arc" (**kwargs): समान-आकार वाले भाग चाप के साथ चलते हैं
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -192,7 +192,7 @@ class MatchingTexDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # manim दृश्य "self" को RTM विंडो "win" से बाइंड करें
         title = Text("01-MatchingTex", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l6 = Text("TransformMatchingTex(eq1, eq2, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
@@ -201,7 +201,7 @@ class MatchingTexDemo(Scene):
         lab3 = VGroup(l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो-पंक्ति वाला सिग्नेचर लेबल
         eq1 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").next_to(lab3, DOWN, buff=0.8)   # स्रोत सूत्र x²+y²=z²
         eq2 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # लक्ष्य सूत्र x²=z²−y²
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         self.add(eq1)   # स्रोत सूत्र को पहले दृश्य में जोड़ें (समाप्त होने पर यह हट जाता है और लक्ष्य स्थान लेता है)
         win.play(
             TransformMatchingTex(                  # पैरामीटर "mobject" (स्रोत, समाप्त होने पर हटा दिया जाता है)
@@ -211,14 +211,16 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=True,     # पैरामीटर "fade_transform_mismatches": True, अलग आकार वाले भाग FadeTransformPieces का उपयोग करते हैं
                 key_map=None,                       # पैरामीटर "key_map": None, कोई मैन्युअल युग्मन नहीं
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
         # उसी ट्रांसफ़ॉर्म के डिफ़ॉल्ट व्यवहार से तुलना: अलग आकार वाले भाग सीधे फ़ेड आउट / इन होते हैं
         eq3 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").move_to(eq1)   # तुलना: स्रोत सूत्र वापस बदला जाता है
         eq4 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # तुलना: वही लक्ष्य सूत्र
-        l8 = Text("(default) transform_mismatches=False, fade_transform_mismatches=False",
-                  font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # तुलना लेबल
-        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=0.5)   # लेबल बदलें और परिणाम को हटने दें
+        l8 = VGroup(
+            Text("(default) transform_mismatches=False,", font_size=28, color=GREY_B),
+            Text("          fade_transform_mismatches=False", font_size=28, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #comparison label: two lines so it is not clipped
+        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=1.0)   #swap labels; the result makes room
         self.add(eq3)   # तुलना का स्रोत सूत्र दृश्य में जोड़ें
         win.play(
             TransformMatchingTex(                  # पैरामीटर "mobject" (स्रोत, समाप्त होने पर हटा दिया जाता है)
@@ -228,9 +230,9 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=False,    # पैरामीटर "fade_transform_mismatches": False, अलग आकार वाले भाग सीधे फ़ेड आउट और इन होते हैं
                 key_map=None,                       # पैरामीटर "key_map": None, कोई मैन्युअल युग्मन नहीं
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

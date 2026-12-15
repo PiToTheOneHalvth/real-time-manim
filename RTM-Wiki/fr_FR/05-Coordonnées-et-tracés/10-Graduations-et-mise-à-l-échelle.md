@@ -63,7 +63,7 @@ class LogBaseDemo(Scene):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("10-LogBase", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         ax = Axes(x_range=[0, 10, 1], y_range=[-2, 6, 1], tips=False,   #plage de données des deux axes
                   axis_config={"include_numbers": True},   #les deux axes portent des nombres de graduation
@@ -73,9 +73,9 @@ class LogBaseDemo(Scene):
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #place la légende sous le titre
-        win.play(Create(ax), FadeIn(lab), run_time=0.8)   #les axes et la légende apparaissent ensemble
-        win.play(Create(graph), run_time=0.8)   #trace la courbe
-        win.play(Wait(0.8))   #attend 0.8 s
+        win.play(Create(ax), FadeIn(lab), run_time=1.5)   #les axes et la légende apparaissent ensemble
+        win.play(Create(graph), run_time=1.5)   #trace la courbe
+        win.play(Wait(1.6))   #attend 1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -109,19 +109,19 @@ class LinearBaseDemo(Scene):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("10-LinearBase", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         base = NumberLine(x_range=[0, 6, 1], length=9,   #échelle par défaut : LinearBase(scale_factor=1.0)
                           include_numbers=True).shift(UP * 0.9 + LEFT * 0.6)
         wide = NumberLine(x_range=[0, 6, 1], length=9,   #paramètre « scale_factor » : multiplie toutes les graduations par 1.5
-                          scaling=LinearBase(scale_factor=1.5),
-                          include_numbers=True).shift(DOWN * 0.9)
+                          scaling=LinearBase(scale_factor=1.5)).shift(DOWN * 0.9)
+        wide.add_numbers(num_decimal_places=1)   #tick values are 1.5 / 3 / 4.5...; labels need one decimal
         la = Text("LinearBase(scale_factor=1.0)  # default", font_size=22,
                   color=GREY_B).next_to(base, UP, buff=0.25)
         lb = Text("LinearBase(scale_factor=1.5)", font_size=22,
                   color=GREY_B).next_to(wide, DOWN, buff=0.25)
-        win.play(Create(base), Create(wide), FadeIn(la), FadeIn(lb), run_time=0.8)   #les deux droites numériques apparaissent ensemble
-        win.play(Wait(0.8))   #attend 0.8 s
+        win.play(Create(base), Create(wide), FadeIn(la), FadeIn(lb), run_time=1.5)   #les deux droites numériques apparaissent ensemble
+        win.play(Wait(1.6))   #attend 1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
