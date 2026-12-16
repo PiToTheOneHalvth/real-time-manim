@@ -562,9 +562,11 @@ def _concat_segments(segments: List[str], out_path: str) -> None:
         for seg in segments:
             fh.write("file '%s'\n" % seg.replace("\\", "/"))
     try:
+        from real_time_manim.window.recording import faststart_output_args
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-             "-i", lst, "-c", "copy", out_path], check=True)
+             "-i", lst, "-c", "copy"] + faststart_output_args(out_path)
+            + [out_path], check=True)
     finally:
         if os.path.exists(lst):
             os.remove(lst)
