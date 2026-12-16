@@ -144,3 +144,71 @@ def test_concat_subscene_is_not_published_on_its_own(tmp_path):
     assert (out / "Page-combo.mp4").read_bytes() == b"a"       # output refreshed
     assert (out / "Page-part_a.mp4").read_bytes() == b"stale-part", (
         "the sub-scene must not be republished on its own")
+
+
+# ---------------------------------------------------------------------------
+# faststart (moov-before-mdat) for clips written straight into RTM output/
+# ---------------------------------------------------------------------------
+
+DIRECT_PAGE = '''
+import os
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(os.path.dirname(here), "RTM output")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "Demo.mp4"), "wb") as fh:
+        fh.write(b"direct")
+'''
+
+
+def _box(kind, payload=b""):
+    import struct
+    return struct.pack(">I", 8 + len(payload)) + kind + payload
+
+
+def test_needs_faststart_checks_top_level_box_order(tmp_path):
+    good = tmp_path / "good.mp4"
+    good.write_bytes(_box(b"ftyp") + _box(b"moov") + b"\x00" * 8
+                     + _box(b"mdat"))
+    bad = tmp_path / "bad.mp4"
+    bad.write_bytes(_box(b"ftyp") + _box(b"free") + _box(b"mdat")
+                    + _box(b"moov"))
+    assert wiki_render._needs_faststart(str(good)) is False
+    assert wiki_render._needs_faststart(str(bad)) is True
+    # placeholder non-mp4 bytes must not be sent to ffmpeg
+    raw = tmp_path / "raw.mp4"
+    raw.write_bytes(b"frag")
+    assert wiki_render._needs_faststart(str(raw)) is False
+
+
+def test_faststart_skips_a_file_whose_moov_is_already_first(tmp_path, monkeypatch):
+    good = tmp_path / "good.mp4"
+    good.write_bytes(_box(b"ftyp") + _box(b"moov") + _box(b"mdat"))
+    called = []
+
+    def fake_run(*args, **kwargs):
+        called.append(args)
+        raise AssertionError("ffmpeg should not run for an already-faststart file")
+
+    monkeypatch.setattr(wiki_render.subprocess, "run", fake_run)
+    wiki_render.faststart(str(good))
+    assert not called
+
+
+def test_direct_page_output_gets_faststarted(tmp_path, monkeypatch):
+    """A single-clip page script writing straight into RTM output/ bypasses
+    the publish copies but must still end up faststarted."""
+    page = _page(tmp_path, "Direct.py", DIRECT_PAGE)
+    calls = []
+
+    def fake_faststart(path):
+        calls.append(os.path.basename(path))
+        with open(path, "wb") as fh:
+            fh.write(b"faststarted")
+
+    monkeypatch.setattr(wiki_render, "faststart", fake_faststart)
+    wiki_render.render(str(page), [], refresh_only=False)
+    out = tmp_path / "assets" / "RTM output" / "Demo.mp4"
+    assert out.exists()
+    assert "Demo.mp4" in calls, "direct page output was not faststarted"
+    assert out.read_bytes() == b"faststarted"
