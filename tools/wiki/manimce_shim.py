@@ -101,6 +101,211 @@ def _load(script_path):
     return module
 
 
+def _apply_ce_compat():
+    """Patch the ManimCE 0.21 gaps these samples hit, for comparison only.
+
+    The twins must run the page's *code*, and a few samples use API that RTM
+    accepts but CE either never had or lost.  Each patch below is the minimal
+    shim that lets the same class body render; none of this ships to users.
+    """
+    import manim
+    import manim.animation.movement as movement
+
+    # SmoothedVectorizedHomotopy asserts `isinstance(submobject, VMobject)` but
+    # its module never imports the name (upstream NameError).
+    if not hasattr(movement, "VMobject"):
+        movement.VMobject = manim.VMobject
+
+    # MovingCameraScene(camera_class=Camera) calls this on the plain camera,
+    # which does not implement it (upstream AttributeError).
+    if not hasattr(manim.Camera, "get_mobjects_indicating_movement"):
+        manim.Camera.get_mobjects_indicating_movement = lambda self: []
+
+    # RTM-only names a few samples import.  Map them to the closest CE
+    # primitive so the *same* class body can render in the comparison twins.
+    def apftc(function, mobject, **kwargs):
+        target = mobject.copy()
+        target.move_to(function(mobject.get_center()))
+        return manim.Transform(mobject, target, **kwargs)
+    manim.ApplyPointwiseFunctionToCenter = apftc
+
+    def transform_animations(start_anim, end_anim, **kwargs):
+        return manim.Succession(start_anim, end_anim, **kwargs)
+    manim.TransformAnimations = transform_animations
+
+    def text_decimal(number, num_decimal_places=2, font_size=None, font=None,
+                     **kwargs):
+        if font_size is not None:
+            kwargs.setdefault("font_size", font_size)
+        return manim.DecimalNumber(number, num_decimal_places=num_decimal_places,
+                                   **kwargs)
+    manim.TextDecimalNumber = text_decimal
+
+    def typst_math(code, **kwargs):
+        code = code.strip()
+        if not code.startswith("$"):
+            code = "$" + code + "$"
+        return manim.Typst(code, **kwargs)
+    manim.TypstMath = typst_math
+
+    # CE 0.21 keeps a `ShowPartial` class that only raises; the sample uses it
+    # as the generic draw animation, which is `Create` here.
+    manim.ShowPartial = manim.Create
+
+    # CE's FadeIn/FadeOut already pass `introducer` themselves, so the
+    # documented `FadeIn(..., introducer=True)` raises "multiple values".
+    from manim.animation import fading
+    for cls in (fading.FadeIn, fading.FadeOut):
+        if getattr(cls.__init__, "_rtm_compat", False):
+            continue
+        orig = cls.__init__
+        def make(orig):
+            def init(self, *args, **kwargs):
+                kwargs.pop("introducer", None)
+                kwargs.pop("remover", None)
+                return orig(self, *args, **kwargs)
+            init._rtm_compat = True
+            return init
+        cls.__init__ = make(orig)
+
+    # Transform over families of different lengths (RTM's vendored copy pads,
+    # CE's `get_all_families_zipped` raises).  Pad with the last member.
+    from manim.animation.animation import Animation
+    if not getattr(Animation.get_all_families_zipped, "_rtm_compat", False):
+        def families(self):
+            fams = [list(m.family_members_with_points())
+                    for m in self.get_all_mobjects()]
+            longest = max((len(f) for f in fams), default=0)
+            for f in fams:
+                if len(f) < longest and f:
+                    f.extend([f[-1]] * (longest - len(f)))
+            return zip(*fams)
+        families._rtm_compat = True
+        Animation.get_all_families_zipped = families
+
+    # Transform overrides that helper with `zip(..., strict=True)`, which is
+    # what the LinearTransformationScene label morph trips.  Pad the same way.
+    from manim.animation.transform import Transform
+    if not getattr(Transform.get_all_families_zipped, "_rtm_compat", False):
+        def tfamilies(self):
+            mobs = [self.mobject, self.starting_mobject, self.target_copy]
+            fams = [list(m.family_members_with_points()) for m in mobs]
+            longest = max((len(f) for f in fams), default=0)
+            for f in fams:
+                if len(f) < longest and f:
+                    f.extend([f[-1]] * (longest - len(f)))
+            groups = list(zip(*fams))
+            for group in groups:
+                try:
+                    start, target = group[1], group[2]
+                    if len(start.points) != len(target.points):
+                        start.align_points(target)
+                except Exception:
+                    pass
+            return iter(groups)
+        tfamilies._rtm_compat = True
+        Transform.get_all_families_zipped = tfamilies
+
+    # CE's Mobject.interpolate refuses point arrays of different lengths; RTM's
+    # Transform pads them.  `align_points` is CE's own documented workaround
+    # (Mobject.interpolate docstring) for morphs such as `w` -> "L(w)".
+    if not getattr(Transform.begin, "_rtm_compat", False):
+        orig_begin = Transform.begin
+        def tbegin(self):
+            result = orig_begin(self)
+            try:
+                self.starting_mobject.align_points(self.target_copy)
+            except Exception:
+                pass
+            return result
+        tbegin._rtm_compat = True
+        Transform.begin = tbegin
+
+    # The per-pair alignment above is not enough when `get_all_mobjects` hands
+    # interpolate_submobject a pair that was rebuilt: align again at the call.
+    if not getattr(Transform.interpolate_submobject, "_rtm_compat", False):
+        orig_interp = Transform.interpolate_submobject
+        def tinterp(self, submobject, starting_submobject, target_copy, alpha):
+            try:
+                if len(starting_submobject.points) != len(target_copy.points):
+                    starting_submobject.align_points(target_copy)
+            except Exception:
+                pass
+            return orig_interp(self, submobject, starting_submobject,
+                               target_copy, alpha)
+        tinterp._rtm_compat = True
+        Transform.interpolate_submobject = tinterp
+
+    # A fixed-in-frame / fixed-orientation label is registered per *sub*mobject,
+    # so `cap.become(Text(...))` -- which rebuilds the glyph family -- silently
+    # drops the registration and the caption starts tilting with the camera.
+    # Keep the roots and re-register their current family each frame.
+    from manim.camera.three_d_camera import ThreeDCamera
+    if not getattr(ThreeDCamera.transform_points_pre_display, "_rtm_compat", False):
+        _orig_tp = ThreeDCamera.transform_points_pre_display
+        _orig_fif = ThreeDCamera.add_fixed_in_frame_mobjects
+        _orig_fo = ThreeDCamera.add_fixed_orientation_mobjects
+
+        def _fif(self, *mobjects, **kwargs):
+            self.__dict__.setdefault("_rtm_fixed_roots", []).extend(
+                (m, True) for m in mobjects)
+            return _orig_fif(self, *mobjects, **kwargs)
+
+        def _fo(self, *mobjects, **kwargs):
+            self.__dict__.setdefault("_rtm_fixed_roots", []).extend(
+                (m, False) for m in mobjects)
+            return _orig_fo(self, *mobjects, **kwargs)
+
+        def _tp(self, mobject, points):
+            roots = getattr(self, "_rtm_fixed_roots", None)
+            if roots:
+                for root, in_frame in roots:
+                    center = None if in_frame else root.get_center
+                    for subm in root.get_family():
+                        if in_frame:
+                            self.fixed_in_frame_mobjects.add(subm)
+                        else:
+                            self.fixed_orientation_mobjects.setdefault(subm, center)
+            return _orig_tp(self, mobject, points)
+
+        _fif._rtm_compat = _tp._rtm_compat = True
+        ThreeDCamera.add_fixed_in_frame_mobjects = _fif
+        ThreeDCamera.add_fixed_orientation_mobjects = _fo
+        ThreeDCamera.transform_points_pre_display = _tp
+
+    # RTM exposes the surrounding frame as `Circumscribe._frame`; one sample
+    # adds it to the scene separately.  Rebuild the same shape after init.
+    from manim.animation.indication import Circumscribe
+    if not getattr(Circumscribe, "_rtm_compat", False):
+        orig_c = Circumscribe.__init__
+        def cinit(self, mobject, shape=None, fade_in=False, fade_out=False,
+                  time_width=0.3, buff=None, color=None, run_time=1,
+                  stroke_width=None, **kwargs):
+            from manim import (Circle, Rectangle, SurroundingRectangle,
+                               PURE_YELLOW, SMALL_BUFF, DEFAULT_STROKE_WIDTH)
+            if shape is None:
+                shape = Rectangle
+            if buff is None:
+                buff = SMALL_BUFF
+            if color is None:
+                color = PURE_YELLOW
+            if stroke_width is None:
+                stroke_width = DEFAULT_STROKE_WIDTH
+            orig_c(self, mobject, shape, fade_in, fade_out, time_width,
+                   buff, color, run_time, stroke_width, **kwargs)
+            if shape is Rectangle:
+                self._frame = SurroundingRectangle(
+                    mobject, color=color, buff=buff, stroke_width=stroke_width)
+            else:
+                frame = Circle(color=color, stroke_width=stroke_width).surround(
+                    mobject, buffer_factor=1)
+                radius = frame.width / 2
+                frame.scale((radius + buff) / radius)
+                self._frame = frame
+        cinit._rtm_compat = True
+        Circumscribe.__init__ = cinit
+
+
 def _pin_qhull_hashes():
     """Make ManimCE's ``ConvexHull3D`` face order reproducible for the twins.
 
@@ -129,6 +334,7 @@ def render(names):
     from manim import config          # imported late: the twin's own imports run first
 
     _pin_qhull_hashes()
+    _apply_ce_compat()
 
     script_path = names[0][2]
     here = os.path.dirname(os.path.abspath(script_path))
@@ -253,3 +459,13 @@ def concat(parts, dst):
     os.remove(listing)
     print(f"[ce] concat -> {dst} ({os.path.getsize(dst)} bytes)", flush=True)
     return dst
+
+# The generated twins import `manim` at the top, then `manimce_shim`.  A few
+# RTM-only names (`TypstMath`, `ApplyPointwiseFunctionToCenter`, ...) must exist
+# by the time that first import runs, so patching inside `render` is too late:
+# `make_ce_twin.py` now emits this import BEFORE `from manim import (...)`, and
+# the patch runs here, at shim import time.
+try:
+    _apply_ce_compat()
+except Exception:                           # pragma: no cover - CE missing
+    pass
