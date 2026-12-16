@@ -48,7 +48,7 @@ class AnimationGroupDemo(Scene):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-AnimationGroup", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #вывести заголовок
+        win.play(Write(title), run_time=1.0)   #вывести заголовок
 
         l1 = Text("AnimationGroup(sq.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
@@ -57,7 +57,7 @@ class AnimationGroupDemo(Scene):
         sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 2.1)   #красный квадрат
         ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 2.1)   #синий круг
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 2.1)   #зелёный треугольник
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.4)   #подписи и фигуры появляются
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #подписи и фигуры появляются
         ag = AnimationGroup(                                      #параметр "*animations" (3 конструктора .animate)
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -67,7 +67,7 @@ class AnimationGroupDemo(Scene):
         )
         ag.run_time = 1.8                                         #параметр "run_time" (присваивание атрибута растягивает всю ось до 1,8 с)
         win.play(ag)   #три действия стартуют по очереди
-        win.play(Wait(0.6))   #пауза, чтобы увидеть результат
+        win.play(Wait(1.6))   #пауза, чтобы увидеть результат
         win.close()   #закрыть окно RTM
 ```
 
@@ -117,21 +117,21 @@ class LaggedStartDemo(Scene):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-LaggedStart", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #вывести заголовок
+        win.play(Write(title), run_time=1.0)   #вывести заголовок
 
         l1 = Text("LaggedStart(*[FadeIn(d, shift=DOWN) for d in dots],", font_size=30, color=GREY_B)
-        l2 = Text("            lag_ratio=0.3, run_time=1.6)", font_size=30, color=GREY_B)
+        l2 = Text("            lag_ratio=0.3, run_time=2.5)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #подписи-сигнатуры
         cols = [RED, YELLOW, GREEN, BLUE, PURPLE]   #цвета 5 дорожек
         dots = VGroup(*[Dot(radius=0.18, color=c).shift(LEFT * 4.4 + RIGHT * 2.2 * i + DOWN * 1.8)   #5 цветных точек
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(sig, shift=DOWN), run_time=0.4)   #подписи появляются
+        win.play(FadeIn(sig, shift=DOWN), run_time=0.9)   #подписи появляются
         win.play(LaggedStart(                                    #параметр "*animations" (5 FadeIn разных цветов)
             *[FadeIn(d, shift=DOWN) for d in dots],
             lag_ratio=0.3,                                       #параметр "lag_ratio" (потоковый ступенчатый запуск)
-            run_time=1.6,                                        #параметр "run_time"
+            run_time=2.5,                                        #параметр "run_time"
         ))
-        win.play(Wait(0.6))   #пауза, чтобы увидеть результат
+        win.play(Wait(1.6))   #пауза, чтобы увидеть результат
         win.close()   #закрыть окно RTM
 ```
 
@@ -176,22 +176,22 @@ class LaggedStartMapDemo(Scene):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-LaggedStartMap", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #вывести заголовок
+        win.play(Write(title), run_time=1.0)   #вывести заголовок
 
         l1 = Text("LaggedStartMap(ApplyMethod, words,", font_size=30, color=GREY_B)
         l2 = Text("   lambda m: (m.set_color, YELLOW),", font_size=30, color=GREY_B)
-        l3 = Text("   lag_ratio=0.15, run_time=2.0, rate_func=there_and_back)", font_size=28, color=GREY_B)
+        l3 = Text("   lag_ratio=0.15, run_time=3.2, rate_func=there_and_back)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #подписи-сигнатуры
         words = Text("manim", font_size=64, color=GREY_B).shift(DOWN * 1.9)   #слово, окрашиваемое по буквам
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.4)   #подписи и слово появляются
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.9)   #подписи и слово появляются
         win.play(LaggedStartMap(                                 #параметр "animation_class / mobject / arg_creator"
             ApplyMethod, words,
             lambda m: (m.set_color, YELLOW),                     #параметр "arg_creator" (submob -> кортеж аргументов)
             lag_ratio=0.15,                                      #параметр "lag_ratio"
-            run_time=2.0,                                        #параметр "run_time"
+            run_time=3.2,                                        #параметр "run_time"
             rate_func=there_and_back,                            #параметр "**kwargs" (передаётся каждой дочерней анимации)
         ))
-        win.play(Wait(0.6))   #пауза, чтобы увидеть результат
+        win.play(Wait(1.6))   #пауза, чтобы увидеть результат
         win.close()   #закрыть окно RTM
 ```
 

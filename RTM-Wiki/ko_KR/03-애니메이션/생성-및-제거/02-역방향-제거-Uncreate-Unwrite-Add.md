@@ -42,26 +42,26 @@ class UncreateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("02-Uncreate", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         l1 = Text("Uncreate(mobject, reverse_rate_function=True, remover=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         lag_ratio=1.0, run_time=1.2, rate_func=smooth)",
+        l2 = Text("         lag_ratio=1.0, run_time=2.0, rate_func=smooth)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄짜리 "Uncreate" 시그니처 라벨
         sq = Square(side_length=1.6, color=BLUE).next_to(lab1, DOWN, buff=0.6)   # 먼저 그리고 나중에 지울 파란 사각형
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인됩니다
-        win.play(Create(sq, run_time=1.0), run_time=1.0)   # 먼저 사각형을 그립니다
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인됩니다
+        win.play(Create(sq, run_time=1.7), run_time=1.7)   # 먼저 사각형을 그립니다
         win.play(
             Uncreate(sq,                            # 매개변수 "mobject"
                      reverse_rate_function=True,    # 매개변수 "reverse_rate_function": 역방향으로 재생합니다
                      remover=True,                  # 매개변수 "remover": 지워지면 씬에서 제거됩니다
                      lag_ratio=1.0,                 # 매개변수 "lag_ratio"
-                     run_time=1.2,                  # 매개변수 "run_time"
+                     run_time=2.0,                  # 매개변수 "run_time"
                      rate_func=smooth),             # 매개변수 "rate_func"
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.6))   # 0.6초 멈춥니다
+        win.play(Wait(1.6))   # 1.6초 멈춥니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -108,25 +108,25 @@ class UnwriteDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("02-Unwrite", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         l3 = Text("Unwrite(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.4, lag_ratio=0.2)",
+        l4 = Text("        run_time=2.3, lag_ratio=0.2)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄짜리 "Unwrite" 시그니처 라벨
         txt = Text("Goodbye Manim", font_size=44, color=GREEN).next_to(lab2, DOWN, buff=0.6)   # 먼저 쓰고 나중에 지울 텍스트
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인됩니다
-        win.play(Write(txt, rate_func=linear, run_time=1.0), run_time=1.0)   # 먼저 텍스트를 씁니다
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인됩니다
+        win.play(Write(txt, rate_func=linear, run_time=1.7), run_time=1.7)   # 먼저 텍스트를 씁니다
         win.play(
             Unwrite(txt,                            # 매개변수 "vmobject"
                     rate_func=linear,               # 매개변수 "rate_func": 일정 속도 손 지우기
                     reverse=False,                  # 매개변수 "reverse": 기본값 아님, 처음부터 지웁니다
-                    run_time=1.4,                   # 매개변수 "run_time"
+                    run_time=2.3,                   # 매개변수 "run_time"
                     lag_ratio=0.2),                 # 매개변수 "lag_ratio"
-            run_time=1.4,
+            run_time=2.3,
         )
-        win.play(Wait(0.6))   # 0.6초 멈춥니다
+        win.play(Wait(1.6))   # 1.6초 멈춥니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -169,7 +169,7 @@ class AddDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("02-Add", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         l5 = Text("Add(*mobjects, run_time=0.0 instant / 0.5 hold) in Succession",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
@@ -178,16 +178,16 @@ class AddDemo(Scene):
         dot_a = Circle(radius=0.16, color=GREEN).move_to(rect.get_left() + RIGHT * 0.7)   # 추가할 첫 번째 점
         dot_b = Circle(radius=0.16, color=RED).move_to(rect.get_center() + RIGHT * 0.7)   # 추가할 두 번째 점
         dot_c = Circle(radius=0.16, color=BLUE).move_to(rect.get_right() + LEFT * 0.7)   # "dot_b"와 같은 그룹에 추가됨
-        win.play(FadeIn(l5, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인됩니다
-        win.play(Create(rect, run_time=0.8), run_time=0.8)   # 노란 상자를 그립니다
+        win.play(FadeIn(l5, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인됩니다
+        win.play(Create(rect, run_time=1.5), run_time=1.5)   # 노란 상자를 그립니다
         win.play(
             Succession(
                 Add(dot_a, run_time=0.0),           # 매개변수 "run_time=0.0": 즉시 추가됩니다
-                Wait(0.4),                          # 0.4초 간격
-                Add(dot_b, dot_c, run_time=0.5),    # 1개 초과는 Group으로 래핑됩니다; run_time=0.5는 0.5초 유지합니다
+                Wait(0.9),                          # 0.9초 간격
+                Add(dot_b, dot_c, run_time=1.0),    # 1개 초과는 Group으로 래핑됩니다; run_time=0.5는 1.0초 유지합니다
             ),
         )
-        win.play(Wait(0.6))   # 0.6초 멈춥니다
+        win.play(Wait(1.6))   # 1.6초 멈춥니다
         win.close()   # RTM 창을 닫습니다
 ```
 

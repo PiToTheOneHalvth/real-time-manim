@@ -54,13 +54,16 @@ class CubeDemo(ThreeDScene):
         a = Cube(side_length=2, fill_opacity=0.75, fill_color=BLUE)   # defaults: side length 2, translucent blue, no stroke
         b = Cube(side_length=1.2, fill_color=GREEN, fill_opacity=1.0, stroke_width=6)   # solid green, thicker stroke
         b.next_to(a, RIGHT, buff=1.2)   # place it to the right of the default cube
-        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN)   # bottom-left label
-        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN)   # bottom-right label
-        self.add(a, b, tag1, tag2)   # add the two cubes and labels to the scene
+        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cubes to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the 3D effect
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # animate a 90° orbit to see the other side
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the 3D effect
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # animate a 90° orbit to see the other side
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 
@@ -110,13 +113,16 @@ class PrismDemo(ThreeDScene):
         a = Prism(dimensions=[3, 2, 1])   # default side lengths [x, y, z] = [3, 2, 1]
         b = Prism(dimensions=[1, 1, 3], fill_color=RED, fill_opacity=0.6)   # tall thin red prism
         b.next_to(a, RIGHT, buff=1.2)   # place it to the right of the default prism
-        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN)   # bottom-left label
-        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN)   # bottom-right label
-        self.add(a, b, tag1, tag2)   # add the two prisms and labels to the scene
+        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two prisms to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the side-length difference
-        self.move_camera(theta=-150 * DEGREES, run_time=1.4)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the side-length difference
+        self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 
@@ -161,13 +167,18 @@ class Dot3DDemo(ThreeDScene):
         big = Dot3D(2 * UR, radius=0.5, color=RED)   # large red sphere marking a 3D point
         rough = Dot3D(LEFT * 2.5 + DOWN, radius=0.4, color=GREEN, resolution=(4, 2))   # very low resolution: sharp facets
         smooth = Dot3D(RIGHT * 2.5 + DOWN, radius=0.4, color=GREEN)   # default (8, 8): a bit smoother
-        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN)   # bottom-left label
-        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN)   # bottom-right label
-        self.add(big, rough, smooth, tag1, tag2)   # add the three spheres and labels to the scene
+        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN, buff=1.0)   #bottom-right label
+        self.add(big, rough, smooth)   #add the three dots to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to compare resolution
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   #hold 1.5s to compare resolutions
+        win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
+                 smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
+                 run_time=2.0)
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # close the RTM window
 ```
 

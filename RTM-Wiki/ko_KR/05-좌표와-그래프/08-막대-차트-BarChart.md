@@ -63,7 +63,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #페이지 제목
-        win.play(Write(title), run_time=0.5)   #제목을 씁니다
+        win.play(Write(title), run_time=1.0)   #제목을 씁니다
 
         chart = BarChart(values=[-4, 6, -2, 3],   #매개변수 "values": 음수 가능; 음수 막대는 자동으로 아래를 향합니다
                          bar_names=["one", "two", "three", "four"],   #매개변수 "bar_names": x축 레이블
@@ -71,9 +71,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #두 축의 화면 길이
                          x_axis_config={"font_size": 24})   #Axes로 전달됨: x축 눈금 글꼴 크기
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": 막대 위 값 레이블 (반환만 함; 직접 추가해야 함)
-        win.play(FadeIn(chart), run_time=0.8)   #전체 좌표계와 막대가 페이드 인됩니다
-        win.play(FadeIn(labels), run_time=0.4)   #값 레이블이 페이드 인됩니다
-        win.play(Wait(0.8))   #0.8초 대기
+        win.play(FadeIn(chart), run_time=1.5)   #전체 좌표계와 막대가 페이드 인됩니다
+        win.play(FadeIn(labels), run_time=0.9)   #값 레이블이 페이드 인됩니다
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 창 닫기
 ```
 
@@ -105,7 +105,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM 창 생성
         win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #페이지 제목
-        win.play(Write(title), run_time=0.5)   #제목을 씁니다
+        win.play(Write(title), run_time=1.0)   #제목을 씁니다
 
         chart = BarChart(values=[3, 4, 2],   #시작 막대 높이
                          bar_names=["A", "B", "C"],
@@ -114,12 +114,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #제목 아래에 캡션 배치
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #좌표계와 캡션이 함께 나타납니다
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #좌표계와 캡션이 함께 나타납니다
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #"change_bar_values": 막대 높이를 제자리에서 변경
-                 run_time=1.0)   #.animate를 통한 부드러운 전환
+                 run_time=1.7)   #.animate를 통한 부드러운 전환
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #다시 변경
-        win.play(Wait(0.6))   #0.6초 대기
+                 run_time=1.7)   #다시 변경
+        win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 창 닫기
 ```
 

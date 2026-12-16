@@ -62,34 +62,21 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #die eingebaute bewegliche Kamera von MovingCameraScene
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #das Ziel links
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #das Ziel rechts
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #Höhe und Breite des Suchers (im Bild platziert: nach dem Hineinzoomen verschwindet ein am Rand klebendes Label vom Bildschirm)
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #die beiden Quadrate und die Anzeige zur Szene hinzufügen
-        win.play(FadeIn(a, b), run_time=0.5)   #die beiden Quadrate blenden ein: zu diesem Zeitpunkt noch der Standard-Frame
-        win.play(Wait(0.4))   #0,4 s halten
+        win.play(FadeIn(a, b), run_time=1.0)   #die beiden Quadrate blenden ein: zu diesem Zeitpunkt noch der Standard-Frame
+        win.play(Wait(0.9))   #0,5.5 s halten
         cam.frame_height = self.HEIGHT   #die Höhe ändern
         cam.frame_width = self.HEIGHT * 16 / 9   #die Breite passend auf 16:9 ändern: nur eine gepaarte Zuweisung ergibt einen proportionalen Zoom
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #die Anzeige aktualisieren
-        win.play(Wait(1.0))   #1,0 s halten, um das hineingezoomte Bild zu sehen
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #refresh the readout
+        win.play(Wait(1.7))   #hold 1.7s to see the zoomed picture
         win.close()   #das RTM-Fenster schließen
 
 
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erzeugen
-        win.scene = self   #das manim-Fenster "self" an das RTM-Fenster "win" binden
-        cam = self.camera   #die eingebaute bewegliche Kamera von MovingCameraScene
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #das Ziel links
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #das Ziel rechts
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #Sucherzentrum
-        self.add(a, b, info)   #die beiden Quadrate und die Anzeige zur Szene hinzufügen
-        win.play(FadeIn(a, b), run_time=0.5)   #die beiden Quadrate blenden ein
-        win.play(Wait(0.4))   #0,4 s halten
-        cam.frame_center = b   #das Sucherzentrum auf das rote Quadrat verschieben (ein Koordinatenarray wird ebenfalls akzeptiert)
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #die Anzeige aktualisieren
-        win.play(Wait(1.0))   #1,0 s halten: die Kamera schwenkt nach rechts
-        win.close()   #das RTM-Fenster schließen
 ```
 
 Was dieser Code tut: Das erste Segment zeigt zunächst zwei Quadrate im Abstand von 5 Einheiten beim Standard-Frame (`8.00 × 14.22`) und setzt dann `frame_height` auf 4.0 und `frame_width` auf 7.11 bei 16:9 — beide zuzuweisen ergibt einen sauberen proportionalen Zoom, das Bild wird sofort zu einer 2×-Nahaufnahme, und die Anzeige wird passend aktualisiert.
@@ -142,41 +129,13 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #der kleine Punkt unten
         )   #die drei Objekte als eine Gruppe
         self.add(group)   #die drei Objekte zur Szene hinzufügen
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #mit einer Animation hineinzoomen, sodass die drei Objekte genau ins Bild passen
-        win.play(Wait(0.6))   #0,6 s halten
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #mit einer Animation hineinzoomen, sodass die drei Objekte genau ins Bild passen
+        win.play(Wait(1.6))   #0,1.6 s halten
         win.close()   #das RTM-Fenster schließen
 
 
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erzeugen
-        win.scene = self   #das manim-Fenster "self" an das RTM-Fenster "win" binden
-        cam = self.camera   #die eingebaute bewegliche Kamera von MovingCameraScene
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #das Quadrat links
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #der Kreis rechts
-            Dot(color=YELLOW).shift(DOWN * 2),   #der kleine Punkt unten
-        )   #die drei Objekte als eine Gruppe
-        self.add(group)   #die drei Objekte zur Szene hinzufügen
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False: wirkt sofort, das Bild springt direkt dorthin
-        win.play(Wait(1.0))   #1,0 s halten
-        win.close()   #das RTM-Fenster schließen
 
 
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #ein RTM-Fenster erzeugen
-        win.scene = self   #das manim-Fenster "self" an das RTM-Fenster "win" binden
-        cam = self.camera   #die eingebaute bewegliche Kamera von MovingCameraScene
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #ein weit links liegendes Quadrat
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #der Kreis rechts
-        self.add(sq, circ)   #das Quadrat und den Kreis zur Szene hinzufügen
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #zuerst auf den Kreis zoomen: das Quadrat verlässt den Frame
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #das Quadrat ist außerhalb des Bildschirms und wird ignoriert: die Kamera bewegt sich nicht
-        win.play(Wait(0.5))   #0,5 s halten
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #ohne Einschränkung: das Quadrat zählt mit, also zoomt die Kamera heraus
-        win.play(Wait(0.5))   #0,5 s halten und abschließen
-        win.close()   #das RTM-Fenster schließen
 ```
 
 Was dieser Code tut: Das Video hat nacheinander drei Segmente.

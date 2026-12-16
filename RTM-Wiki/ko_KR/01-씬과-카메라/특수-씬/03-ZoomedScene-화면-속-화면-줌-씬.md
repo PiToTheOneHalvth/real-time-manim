@@ -58,29 +58,21 @@ class ZoomBase(ZoomedScene):
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
         target = make_target()   # 확대할 작은 대상이에요
         self.add(target)   # 씬에 추가해요(여기서는 너무 작아서 읽을 수 없어요)
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # 상단 제목에 현재 생성자 매개변수를 보여 줘요
+        corner = self.KW.get("zoomed_display_corner", UP + RIGHT)   #which corner the zoom window sits in
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(
+            DOWN if corner[1] > 0 else UP)   #caption on the opposite side from the zoom window
         self.add(cap)   # 씬에 추가해요(2D 씬에서 텍스트는 기본적으로 화면에 고정돼요)
         self.activate_zooming(animate=False)   # 줌을 켜요: 작은 창이 애니메이션 없이 즉시 나타나요
         self.zoomed_camera.frame.move_to(target)   # 돋보기의 뷰 프레임을 대상 위에 둬요
-        win.play(Wait(0.8))   # 확대된 결과를 보기 위해 0.8초 동안 멈춰요
-        win.play(target.animate.shift(RIGHT * 1.2), run_time=1.2)   # 대상을 오른쪽으로 1.2만큼 이동시켜 뷰 프레임 밖으로 보내요
-        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=0.8)   # 뷰 프레임이 대상을 따라가요
-        win.play(Wait(0.4))   # 0.4초 동안 멈추고 마무리해요
+        win.play(Wait(1.5))   # 확대된 결과를 보기 위해 1.5초 동안 멈춰요
+        win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   # 대상을 오른쪽으로 1.2만큼 이동시켜 뷰 프레임 밖으로 보내요
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   # 뷰 프레임이 대상을 따라가요
+        win.play(Wait(1.6))   # 1.6초 동안 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
 
 
-class ZoomA(ZoomBase):
-    LABEL = "zoom_factor=0.15 display 3x3 corner=UP+RIGHT"   # 기본 단계: 프레임 15%
-    KW = {"zoom_factor": 0.15,
-          "zoomed_display_height": 3, "zoomed_display_width": 3,
-          "zoomed_display_corner": UP + RIGHT}
 
 
-class ZoomB(ZoomBase):
-    LABEL = "zoom_factor=0.08 display 4x2.5 corner=DOWN+LEFT"   # 더 강한 단계: 프레임 8% = 약 12배 확대
-    KW = {"zoom_factor": 0.08,
-          "zoomed_display_height": 2.5, "zoomed_display_width": 4,
-          "zoomed_display_corner": DOWN + LEFT, "zoomed_display_corner_buff": 0.3}
 ```
 
 이 코드가 하는 일: 각 클립은 너무 작아서 읽을 수 없는 대상(작은 텍스트 + 작은 점 두 개)을 배치하고, `activate_zooming(animate=False)`로 작은 창을 즉시 나타나게 한 뒤 줌 뷰 프레임을 대상 위로 `move_to` 해요. 그러면 작은 창이 확대된 그림을 바로 보여 줘요. 다음으로 대상이 뷰 프레임 밖 오른쪽으로 이동하고(창이 비어 버려요), 뷰 프레임이 그 뒤를 `animate.move_to`로 따라가 다시 정렬해요.
@@ -138,22 +130,18 @@ class ZoomActivateBase(ZoomedScene):
         self.play = win.play   # animate=True이면 activate_zooming이 내부적으로 self.play를 호출하므로 먼저 창에 연결해요
         target = make_target()   # 확대할 작은 대상이에요
         self.add(target)   # 씬에 추가해요
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # 상단 제목에 animate 값을 보여 줘요
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   # top title shows the value of animate
         self.add(cap)   # 씬에 추가해요
         self.activate_zooming(animate=self.ANIMATE)   # False = 작은 창이 즉시 나타남; True = 카메라를 먼저 밀고 들어간 뒤 창을 튀어나오게 함
         self.zoomed_camera.frame.move_to(target)   # 돋보기의 뷰 프레임을 대상 위에 둬요
-        win.play(Wait(0.8))   # 확대된 결과를 보기 위해 0.8초 동안 멈춰요
+        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #target moves right: the zoom window follows
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #the frame follows
+        win.play(Wait(1.6))   #hold 1.6s to view the zoomed result
         win.close()   # RTM 창을 닫아요
 
 
-class ZoomNoAnim(ZoomActivateBase):
-    ANIMATE = False   # 작은 창이 바로 나타나요
-    LABEL = "activate_zooming(animate=False)"
 
 
-class ZoomAnim(ZoomActivateBase):
-    ANIMATE = True   # 진입 애니메이션을 재생해요
-    LABEL = "activate_zooming(animate=True)"
 ```
 
 이 코드가 하는 일: 기본 클래스는 `zoom_factor`를 `0.15`로 고정하고 하위 클래스만 `ANIMATE`를 바꾸게 해요. 첫 번째 클립은 `animate=False`라서 작은 창이 한 프레임에 나타나고 뷰 프레임이 곧바로 대상 위로 가서 확대를 시작해요. 두 번째 클립은 `animate=True`라서 먼저 "카메라가 밀고 들어오기"(뷰 프레임이 전체 화면에서 줌 크기로 줄어듦)를 재생하고, 이어서 "작은 창이 튀어나오기"(창이 모서리에서 펼쳐짐)를 재생한 뒤, 애니메이션이 끝난 다음에야 대상 위에 정렬해요.
@@ -212,8 +200,8 @@ class ManualZoomDemo(ZoomedScene):
 
         # activate_zooming(animate=True)의 세 단계를 직접 수행하며 템포를 직접 맞춰요:
         self.renderer.camera.add_image_mobject_from_camera(self.zoomed_display)   # (1) 작은 창을 기본 카메라에 등록해요
-        win.play(self.get_zoom_in_animation(run_time=1.2))   # (2) "카메라가 밀고 들어오기": 뷰 프레임이 전체 화면에서 줌 크기로 줄어들어요
-        win.play(self.get_zoomed_display_pop_out_animation(run_time=0.8))   # (3) "작은 창이 튀어나오기": 창 위치에서 펼쳐져 나와요
+        win.play(self.get_zoom_in_animation(run_time=2.0))   # (2) "카메라가 밀고 들어오기": 뷰 프레임이 전체 화면에서 줌 크기로 줄어들어요
+        win.play(self.get_zoomed_display_pop_out_animation(run_time=1.5))   # (3) "작은 창이 튀어나오기": 창 위치에서 펼쳐져 나와요
         self.add_foreground_mobjects(self.zoomed_camera.frame, self.zoomed_display)   # 뷰 프레임과 작은 창을 맨 위에 올려요
 
         ratio = self.get_zoom_factor()   # 줌 비율 = 줌 뷰 프레임 높이 / 작은 창 높이
@@ -222,7 +210,7 @@ class ManualZoomDemo(ZoomedScene):
                    font_size=28, color=YELLOW).to_edge(UP)
         self.add(cap)   # 씬에 추가해요
         self.zoomed_camera.frame.move_to(target)   # 돋보기의 뷰 프레임을 대상 위에 둬요
-        win.play(Wait(0.8))   # 확대된 결과를 보기 위해 0.8초 동안 멈춰요
+        win.play(Wait(1.6))   # 확대된 결과를 보기 위해 1.6초 동안 멈춰요
         win.close()   # RTM 창을 닫아요
 ```
 

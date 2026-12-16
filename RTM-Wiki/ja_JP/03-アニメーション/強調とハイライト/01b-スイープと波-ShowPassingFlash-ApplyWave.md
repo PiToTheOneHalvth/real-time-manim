@@ -122,53 +122,53 @@ class Page_01b_Sweeps_and_Waves(Scene):
 
         title = Text("ShowPassingFlash / ApplyWave",
                      font_size=36, color=GREEN).to_edge(UP)   #タイトルはASCIIのみを使用: 両エンジンでフォントフォールバックが安定
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— ステップ 1: ShowPassingFlash(mobject, time_width, **kwargs) ——
-        sig1 = Text("ShowPassingFlash(poly, time_width=0.5, run_time=1.6)",
+        sig1 = Text("ShowPassingFlash(poly, time_width=0.5, run_time=2.5)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         poly = RegularPolygon(5, color=DARK_GRAY).scale(1.6).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             ShowPassingFlash(
                 poly,                                    # 引数 mobject ✓
                 time_width=0.5,                          # 引数 time_width=0.5 ✓ (既定値 0.1: ビームはストローク全体の50%をカバー)
-                run_time=1.6,                            # 引数 **kwargs(run_time) ✓
+                run_time=2.5,                            # 引数 **kwargs(run_time) ✓
             ),
-            run_time=1.6,
+            run_time=2.5,
         )
         # RTM版は既定で remover が True になり、終了時に mobject をシーンから削除するため、五角形は再度 FadeOut されません
         #(2026-10-16以降、remover に False を明示的に渡すことができ、オブジェクトはシーンに残ります)
-        win.play(FadeOut(sig1), run_time=0.45)
+        win.play(FadeOut(sig1), run_time=1.0)
 
         # —— ステップ 2: ShowPassingFlashWithThinningStrokeWidth(
         #                vmobject, n_segments, time_width, remover, **kwargs) ——
         s2a = Text("ShowPassingFlashWithThinningStrokeWidth(", font_size=28, color=GREY_B)
         s2b = Text("    ring, n_segments=12, time_width=0.15,", font_size=28, color=GREY_B)
-        s2c = Text("    remover=True, run_time=1.8)", font_size=28, color=GREY_B)
+        s2c = Text("    remover=True, run_time=2.9)", font_size=28, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         ring = Circle(radius=1.2, stroke_width=10, color=BLUE).next_to(sig2, DOWN, buff=0.6)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         win.play(
             ShowPassingFlashWithThinningStrokeWidth(
                 ring,                                    # 引数 vmobject ✓
                 n_segments=12,                           # 引数 n_segments=12 ✓ (既定値 10)
                 time_width=0.15,                         # 引数 time_width=0.15 ✓ (既定値 0.1)
                 remover=True,                            # 引数 remover=True ✓ (既定値、明示的に渡す)
-                run_time=1.8,                            # 引数 **kwargs(run_time) ✓
+                run_time=2.9,                            # 引数 **kwargs(run_time) ✓
             ),
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(FadeOut(sig2), FadeOut(ring), run_time=0.45)
+        win.play(FadeOut(sig2), FadeOut(ring), run_time=1.0)
 
         # —— ステップ 3: ApplyWave(mobject, direction, amplitude, wave_func,
         #                      time_width, ripples, run_time) ——
         s3a = Text("ApplyWave(txt, direction=UP, amplitude=0.35,", font_size=30, color=GREY_B)
         s3b = Text("           wave_func=smooth, time_width=1,", font_size=30, color=GREY_B)
-        s3c = Text("           ripples=3, run_time=2)", font_size=30, color=GREY_B)
+        s3c = Text("           ripples=3, run_time=3.2)", font_size=30, color=GREY_B)
         sig3 = VGroup(s3a, s3b, s3c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         wtxt = Text("WaveWaveWave", font_size=46, color=YELLOW).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
         win.play(
             ApplyWave(
                 wtxt,                                    # 引数 mobject ✓
@@ -177,14 +177,19 @@ class Page_01b_Sweeps_and_Waves(Scene):
                 wave_func=smooth,                        # 引数 wave_func=smooth ✓ (単一の山の形状)
                 time_width=1,                            # 引数 time_width=1 ✓ (波長の割合)
                 ripples=3,                               # 引数 ripples=3 ✓ (既定値 1)
-                run_time=2,                              # 引数 run_time=2 ✓
+                run_time=3.2,                              # 引数 run_time=2 ✓
             ),
         )
-        win.play(FadeOut(sig3), FadeOut(wtxt), run_time=0.5)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig3), FadeOut(wtxt), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01b_Sweeps_and_Waves,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Sweeps-and-Waves.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 このコードの動作: 最初にタイトルを書き、その後3つのセグメントを実演します。

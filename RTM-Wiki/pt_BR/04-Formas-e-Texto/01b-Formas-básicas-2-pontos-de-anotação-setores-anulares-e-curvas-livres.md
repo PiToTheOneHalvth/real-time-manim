@@ -57,34 +57,34 @@ class DotsEllipseDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01b-AnnotationDot / LabeledDot / Ellipse", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— AnnotationDot: um ponto de ênfase com contorno branco (em contraste com o Dot padrão) ——
         ad = AnnotationDot().move_to([-4.2, 0.6, 0])   # padrão: preenchimento azul, contorno branco 5, raio 0.104 (sem argumento posicional; mova depois de criar)
         d = Dot([-2.7, 0.6, 0])   # para comparação: o pequeno ponto branco padrão (raio 0.08, sem contorno)
         l1 = Text("AnnotationDot vs Dot", font_size=22, color=GREY_B)
         l1.move_to([-3.45, -0.15, 0])   # centraliza o rótulo abaixo dos dois pontos
-        win.play(FadeIn(ad), FadeIn(d), run_time=0.5)   # surge com ambos os pontos juntos
-        win.play(FadeIn(l1), run_time=0.3)   # surge com o rótulo
+        win.play(FadeIn(ad), FadeIn(d), run_time=1.0)   # surge com ambos os pontos juntos
+        win.play(FadeIn(l1), run_time=0.8)   # surge com o rótulo
 
         # —— LabeledDot: um ponto com um rótulo no centro (uma string é renderizada automaticamente como MathTex) ——
         ld1 = LabeledDot("x").shift([0, 0.7, 0])   # o raio se adapta ao rótulo
         ld2 = LabeledDot("42", radius=0.55).shift(DOWN * 1.15)   # raio definido manualmente
         l2 = Text("LabeledDot(label, radius)", font_size=22, color=GREY_B)
         l2.move_to([0, -2.35, 0])   # coloca o rótulo abaixo dos dois pontos de rótulo
-        win.play(FadeIn(ld1), run_time=0.5)   # um ponto de rótulo com raio adaptativo
-        win.play(FadeIn(ld2), run_time=0.5)   # um ponto de rótulo com raio manual
-        win.play(FadeIn(l2), run_time=0.3)   # surge com o rótulo
+        win.play(FadeIn(ld1), run_time=1.0)   # um ponto de rótulo com raio adaptativo
+        win.play(FadeIn(ld2), run_time=1.0)   # um ponto de rótulo com raio manual
+        win.play(FadeIn(l2), run_time=0.8)   # surge com o rótulo
 
         # —— Ellipse: width / height, os dois comprimentos dos eixos ——
         e1 = Ellipse(width=4.2, height=1.6, color=PURPLE).shift([4.3, 0.9, 0])   # elipse achatada
         e2 = Ellipse(width=1.6, height=3.0, color=TEAL).shift([4.3, -1.4, 0])   # elipse alta
         l3 = Text("Ellipse(width=, height=)", font_size=22, color=GREY_B)
         l3.move_to([4.3, -3.4, 0])   # coloca o rótulo abaixo das duas elipses
-        win.play(Create(e1), run_time=0.6)   # desenha a elipse achatada
-        win.play(Create(e2), run_time=0.6)   # desenha a elipse alta
-        win.play(FadeIn(l3), run_time=0.3)   # surge com o rótulo
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Create(e1), run_time=1.2)   # desenha a elipse achatada
+        win.play(Create(e2), run_time=1.2)   # desenha a elipse alta
+        win.play(FadeIn(l3), run_time=0.8)   # surge com o rótulo
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -169,41 +169,41 @@ class SectorsDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01b-AnnularSector / Sector / Annulus / Bezier / ArcPolygon",
                      font_size=24, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Primeira linha: três blocos preenchidos de "setor anular / anel" ——
         asec = AnnularSector(inner_radius=0.5, outer_radius=1.2, angle=2.0,
                              start_angle=PI / 2, color=ORANGE).shift(LEFT * 4.4 + UP * 0.9)   # setor anular
         cap1 = Text("AnnularSector", font_size=20, color=GREY_B).next_to(asec, DOWN, buff=0.3)
-        win.play(Create(asec), FadeIn(cap1), run_time=0.6)   # desenha o setor anular
+        win.play(Create(asec), FadeIn(cap1), run_time=1.2)   # desenha o setor anular
 
         sec = Sector(radius=0.95, angle=TAU / 3, color=RED).shift(UP * 0.9)   # setor sólido (uma fatia de gráfico de pizza)
         cap2 = Text("Sector", font_size=20, color=GREY_B).next_to(sec, DOWN, buff=0.3)
-        win.play(Create(sec), FadeIn(cap2), run_time=0.6)   # desenha o setor sólido
+        win.play(Create(sec), FadeIn(cap2), run_time=1.2)   # desenha o setor sólido
 
         ann = Annulus(inner_radius=0.4, outer_radius=1.0, color=GREEN).shift(RIGHT * 4.4 + UP * 0.9)   # anel (rosquinha)
         cap3 = Text("Annulus", font_size=20, color=GREY_B).next_to(ann, DOWN, buff=0.3)
-        win.play(Create(ann), FadeIn(cap3), run_time=0.6)   # desenha o anel
+        win.play(Create(ann), FadeIn(cap3), run_time=1.2)   # desenha o anel
 
         # —— Segunda linha: uma Bézier desenhada à mão e um polígono com arcos entre seus vértices ——
         cb = CubicBezier([-6.2, -2.6, 0], [-4.9, -0.9, 0], [-3.9, -3.5, 0], [-2.7, -1.8, 0],
                          color=PURPLE, stroke_width=6)   # duas âncoras + duas alças de controle
         cap4 = Text("CubicBezier(4 pts)", font_size=20, color=GREY_B).move_to([-4.45, -3.7, 0])
-        win.play(Create(cb), FadeIn(cap4), run_time=0.6)   # desenha a curva Bézier em forma de S
+        win.play(Create(cb), FadeIn(cap4), run_time=1.2)   # desenha a curva Bézier em forma de S
 
         ap = ArcPolygon([-1.7, -2.9, 0], [0, -1.5, 0], [1.7, -2.9, 0],
                         angle=PI / 6, color=BLUE, stroke_width=6)   # três vértices, arestas unidas por arcos
         cap5 = Text("ArcPolygon(angle=PI/6)", font_size=20, color=GREY_B).move_to([0, -3.7, 0])
-        win.play(Create(ap), FadeIn(cap5), run_time=0.6)   # desenha o triângulo com arestas em arco
+        win.play(Create(ap), FadeIn(cap5), run_time=1.2)   # desenha o triângulo com arestas em arco
 
         a1 = ArcBetweenPoints([2.7, -2.9, 0], [4.4, -1.6, 0], angle=-PI / 3, color=TEAL)   # o primeiro arco, arqueando para cima
         a2 = ArcBetweenPoints([4.4, -1.6, 0], [6.1, -2.9, 0], angle=PI / 3, color=TEAL)   # o segundo arco, mergulhando para baixo
         apa = ArcPolygonFromArcs(a1, a2)   # une os dois arcos ponta a ponta em um único objeto
         cap6 = Text("ArcPolygonFromArcs", font_size=20, color=GREY_B).move_to([4.4, -3.7, 0])
-        win.play(Create(a1), run_time=0.4)   # desenha o primeiro arco
-        win.play(Create(a2), run_time=0.4)   # depois o segundo
-        win.play(FadeIn(cap6), run_time=0.3)   # surge com o rótulo
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Create(a1), run_time=0.9)   # desenha o primeiro arco
+        win.play(Create(a2), run_time=0.9)   # depois o segundo
+        win.play(FadeIn(cap6), run_time=0.8)   # surge com o rótulo
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 

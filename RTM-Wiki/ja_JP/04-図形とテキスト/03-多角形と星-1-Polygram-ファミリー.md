@@ -48,34 +48,34 @@ class PolygonsDemo(Scene):
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— Polygram: 1 つの頂点グループ = 1 つの位置引数。順序を変えると自己交差する ——
         pb = Polygram([[-5.6, 2.0, 0], [-2.6, 0.8, 0], [-3.6, 2.0, 0], [-4.6, 0.8, 0]],
                       color=TEAL, stroke_width=5)   # 頂点を「左上 → 右下 → 右上 → 左下」の順でインターリーブ
         cap1 = Text("Polygram (crossed order)", font_size=20, color=GREY_B).move_to([-4.6, 0.4, 0])
-        win.play(Create(pb), FadeIn(cap1), run_time=0.7)   # 蝶ネクタイ + キャプションを描画
+        win.play(Create(pb), FadeIn(cap1), run_time=1.3)   # 蝶ネクタイ + キャプションを描画
 
         # —— Polygon: 頂点順に結合し、閉じて、塗りつぶし可能 ——
         pg = Polygon([-1.6, 2.0, 0], [1.6, 2.0, 0], [0.9, 0.7, 0], [-0.7, 0.7, 0],
                      color=GREEN, fill_opacity=0.55, stroke_width=5)   # 4 頂点の不規則四角形
         cap2 = Text("Polygon(*vertices)", font_size=20, color=GREY_B).move_to([0, 0.4, 0])
-        win.play(Create(pg), FadeIn(cap2), run_time=0.7)   # 四角形 + キャプションを描画
+        win.play(Create(pg), FadeIn(cap2), run_time=1.3)   # 四角形 + キャプションを描画
 
         # —— Triangle: 正三角形（n=3 の特殊化） ——
         tri = Triangle(radius=1.2, color=BLUE, fill_opacity=0.55).shift([4.6, 1.5, 0])   # 正三角形
         cap3 = Text("Triangle()", font_size=20, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(tri), FadeIn(cap3), run_time=0.6)   # 三角形 + キャプションを描画
+        win.play(Create(tri), FadeIn(cap3), run_time=1.2)   # 三角形 + キャプションを描画
 
         # —— RegularPolygon: n が変わるとすぐに形状が変わる ——
         r4 = RegularPolygon(n=4, radius=1.1, color=PURPLE, fill_opacity=0.55).shift([-4.6, -1.5, 0])   # n=4
         r6 = RegularPolygon(n=6, radius=1.1, color=ORANGE, fill_opacity=0.55).shift([0, -1.5, 0])   # n=6
         r8 = RegularPolygon(n=8, radius=1.1, color=BLUE, fill_opacity=0.55).shift([4.6, -1.5, 0])   # n=8
         cap4 = Text("RegularPolygon(n=4 / 6 / 8)", font_size=22, color=GREY_B).move_to([0, -2.8, 0])
-        win.play(Create(r4), run_time=0.45)   # n=4 を描画
-        win.play(Create(r6), run_time=0.45)   # n=6 を描画
-        win.play(Create(r8), FadeIn(cap4), run_time=0.45)   # n=8 + キャプションを描画
-        win.play(Wait(0.6))   # 0.6 秒待機
+        win.play(Create(r4), run_time=1.0)   # n=4 を描画
+        win.play(Create(r6), run_time=1.0)   # n=6 を描画
+        win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # n=8 + キャプションを描画
+        win.play(Wait(1.6))   # 1.6 秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -139,43 +139,43 @@ class StarsRoundDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
-                     font_size=24, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+                     font_size=22, color=YELLOW).to_edge(UP, buff=0.2)   # page title
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 1 行目: 3 つの星 ——
-        s5 = Star(n=5, outer_radius=1.5, inner_radius=0.6, color=GOLD, fill_opacity=0.9)
-        s5.shift([-4.7, 1.5, 0])   # 内側半径を手動で与えた五芒星
-        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, 0.4, 0])
-        win.play(Create(s5), FadeIn(cap1), run_time=0.6)   # 金色の五芒星 + キャプションを描画
+        s5 = Star(n=5, outer_radius=1.1, inner_radius=0.45, color=GOLD, fill_opacity=0.9)
+        s5.shift([-4.7, 1.3, 0])   # 内側半径を手動で与えた五芒星
+        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, -0.05, 0])
+        win.play(Create(s5), FadeIn(cap1), run_time=1.2)   # 金色の五芒星 + キャプションを描画
 
-        rp = RegularPolygram(5, density=2, radius=1.4, color=TEAL, stroke_width=5)
-        rp.shift([-0.6, 1.5, 0])   # 五芒星のベースクラス: 1 点おきに結合（交差線が組み込み）
-        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, 0.4, 0])
-        win.play(Create(rp), FadeIn(cap2), run_time=0.6)   # 五芒星ワイヤーフレーム + キャプションを描画
+        rp = RegularPolygram(5, density=2, radius=1.1, color=TEAL, stroke_width=5)
+        rp.shift([-0.6, 1.3, 0])   # 五芒星のベースクラス: 1 点おきに結合（交差線が組み込み）
+        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, -0.05, 0])
+        win.play(Create(rp), FadeIn(cap2), run_time=1.2)   # 五芒星ワイヤーフレーム + キャプションを描画
 
-        s7 = Star(n=7, outer_radius=1.4, density=3, color=BLUE, fill_opacity=0.6)
-        s7.shift([4.6, 1.5, 0])   # 七芒星: inner_radius を density に導出させる
-        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(s7), FadeIn(cap3), run_time=0.6)   # 七芒星 + キャプションを描画
+        s7 = Star(n=7, outer_radius=1.1, density=3, color=BLUE, fill_opacity=0.6)
+        s7.shift([4.6, 1.3, 0])   # 七芒星: inner_radius を density に導出させる
+        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, -0.05, 0])
+        win.play(Create(s7), FadeIn(cap3), run_time=1.2)   # 七芒星 + キャプションを描画
 
         # —— 2 行目: 同一の台形、角の半径のみが異なる ——
         t1 = Polygon([-5.9, -0.7, 0], [-3.3, -0.7, 0], [-3.7, -2.5, 0], [-5.5, -2.5, 0],
                      color=ORANGE, fill_opacity=0.55).round_corners(0.15)   # わずかな丸め
         cap4 = Text("round_corners(0.15)", font_size=19, color=GREY_B).move_to([-4.6, -2.85, 0])
-        win.play(Create(t1), FadeIn(cap4), run_time=0.6)   # わずかに丸めた台形 + キャプションを描画
+        win.play(Create(t1), FadeIn(cap4), run_time=1.2)   # わずかに丸めた台形 + キャプションを描画
 
         t2 = Polygon([-2.7, -0.7, 0], [-0.1, -0.7, 0], [-0.5, -2.5, 0], [-2.3, -2.5, 0],
                      color=PURPLE, fill_opacity=0.55).round_corners(0.55)   # 強い丸め
         cap5 = Text("round_corners(0.55)", font_size=19, color=GREY_B).move_to([-1.4, -2.85, 0])
-        win.play(Create(t2), FadeIn(cap5), run_time=0.6)   # 強く丸めた台形 + キャプションを描画
+        win.play(Create(t2), FadeIn(cap5), run_time=1.2)   # 強く丸めた台形 + キャプションを描画
 
         # —— get_vertices(): 各頂点をマーク ——
         hexa = RegularPolygon(n=6, radius=1.1, color=BLUE, fill_opacity=0.3).shift([4.6, -1.6, 0])   # 空の六角形
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in hexa.get_vertices()])   # 頂点に黄色いドットを配置
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
-        win.play(Create(hexa), run_time=0.5)   # まず六角形を描画
-        win.play(FadeIn(dots), FadeIn(cap6), run_time=0.5)   # 黄色い頂点ドット + キャプション
-        win.play(Wait(0.6))   # 0.6 秒待機
+        win.play(Create(hexa), run_time=1.0)   # まず六角形を描画
+        win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # 黄色い頂点ドット + キャプション
+        win.play(Wait(1.6))   # 1.6 秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 

@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # the four shapes revealed one by one
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # label fades in from below
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # label fades in from below
         self.add(g1)   # the submobjects are set_opacity(0) at construction, so add to the scene first
         win.play(
             ShowIncreasingSubsets(                  # parameter "group"
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # parameter "suspend_mobject_updating"
                 int_func=np.floor,                  # parameter "int_func": round the number revealed
                 reverse_rate_function=False,        # parameter "reverse_rate_function"
-                run_time=2.0,                       # parameter "run_time"
+                run_time=3.2,                       # parameter "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.6))   # pause 1.2s
         win.close()   # close the RTM window
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # signature label
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # the four shapes flashing in turn
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # label fades in from below
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # label fades in from below
         self.add(g2)   # set to 0 at construction, so add to the scene first
         win.play(
             ShowSubmobjectsOneByOne(                # parameter "group"
                 g2,
                 int_func=np.ceil,                   # parameter "int_func": the rounding function
-                run_time=2.0,                       # parameter "run_time"
+                run_time=3.2,                       # parameter "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.6))   # pause 1.2s
         win.close()   # close the RTM window
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # two-line signature label
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # the four shapes flying in along a spiral
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # label fades in from below
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # label fades in from below
         # do not add ahead of time: SpiralIn moves the submobjects to the spiral start at construction and enters the scene as an introducer
         win.play(
             SpiralIn(g3,                            # parameter "shapes"
                      scale_factor=6,                # parameter "scale_factor": non-default 8
                      fade_in_fraction=0.3,          # parameter "fade_in_fraction"
-                     run_time=1.8),                 # parameter "run_time"
-            run_time=1.8,
+                     run_time=2.9),                 # parameter "run_time"
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.6))   # pause 1.2s
         win.close()   # close the RTM window
 ```
 

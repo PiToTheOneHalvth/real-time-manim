@@ -49,17 +49,17 @@ class ImplicitDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("05b-plot_implicit_curve", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1],
                   x_length=8, y_length=5)   # intervalo corresponde ao raio 2
         circle = ax.plot_implicit_curve(lambda x, y: x**2 + y**2 - 4,   # "plot_implicit_curve": a curva de nível de f(x,y)=0
-                                        color=TEAL)   # x²+y²=4, ou seja, a circunferência de raio 2
+                                        color=TEAL, min_depth=8, max_quads=6000)   # x²+y²=4, i.e. the circle of radius 2
         lab = Text("plot_implicit_curve(x^2+y^2-4=0)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo resumindo os parâmetros
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # o sistema de coordenadas e o rótulo entram juntos
-        win.play(Create(circle), run_time=1.2)   # desenha a circunferência implícita
-        win.play(Wait(0.6))   # espera 0,6 s
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # o sistema de coordenadas e o rótulo entram juntos
+        win.play(Create(circle), run_time=2.0)   # desenha a circunferência implícita
+        win.play(Wait(1.6))   # espera 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -106,7 +106,7 @@ Ele posiciona um rótulo no `x_val` dado sobre a curva (renderizado como `MathTe
 Dois tipos de anotação são demonstrados na parábola `y=x²`:
 
 - `get_graph_label(x_val=-2, direction=DL, dot=True)` coloca um rótulo "x²" no canto inferior esquerdo e adiciona um ponto;
-- `get_T_label(x_val=4, label="x-value")` monta um grupo de marcadores de triângulo + linha vertical + texto em x=4.
+- `get_T_label(x_val=2.2, label="x-value")` monta um grupo de marcadores de triângulo + linha vertical + texto em x=4.
 
 ```python
 from real_time_manim import (
@@ -121,24 +121,24 @@ class LabelsDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("05b-graph_label_T_label", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
-        ax = Axes(x_range=[-4, 4, 1], y_range=[-1, 7, 1],
+        ax = Axes(x_range=[-2.8, 2.8, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   # enquadramento da parábola
-        curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # a parábola y=x²
-        lab = Text("get_graph_label(x_val=-2) + get_T_label(x_val=4)",
+        curve = ax.plot(lambda x: x**2, x_range=[-2.6, 2.6], color=PURPLE_B)   # the parabola y=x²
+        lab = Text("get_graph_label(x_val=-2) + get_T_label(x_val=2.2)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo resumindo os parâmetros
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # o sistema de coordenadas e o rótulo entram juntos
-        win.play(Create(curve), run_time=0.8)   # desenha a parábola
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # o sistema de coordenadas e o rótulo entram juntos
+        win.play(Create(curve), run_time=1.5)   # desenha a parábola
 
         label = ax.get_graph_label(curve, "x^2", x_val=-2,   # "get_graph_label": coloca um rótulo em x=-2 na curva
                                    direction=DL, dot=True)   # parâmetro "dot": também adiciona um ponto na curva
-        win.play(FadeIn(label), run_time=0.5)   # o rótulo e o ponto aparecem em fade
+        win.play(FadeIn(label), run_time=1.0)   # o rótulo e o ponto aparecem em fade
 
-        t_label = ax.get_T_label(x_val=4, graph=curve,   # "get_T_label": o grupo de marcadores em x=4
+        t_label = ax.get_T_label(x_val=2.2, graph=curve,   # "get_T_label": o grupo de marcadores em x=4
                                  label="x-value")   # triângulo + linha vertical + rótulo de texto
-        win.play(FadeIn(t_label), run_time=0.5)   # o grupo de marcadores T aparece em fade
-        win.play(Wait(0.6))   # espera 0,6 s
+        win.play(FadeIn(t_label), run_time=1.0)   # o grupo de marcadores T aparece em fade
+        win.play(Wait(1.6))   # espera 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -232,26 +232,26 @@ class SecantDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("05b-secant_slope_group", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
-        ax = Axes(x_range=[-1, 5, 1], y_range=[-1, 7, 1],
+        ax = Axes(x_range=[-1, 3.2, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   # enquadramento da parábola
-        curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # a parábola y=x²
+        curve = ax.plot(lambda x: x**2, x_range=[-1, 2.6], color=PURPLE_B)   # the parabola y=x²
         lab = Text("get_vertical_lines_to_graph(9) + secant(dx=1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo resumindo os parâmetros
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # o sistema de coordenadas e o rótulo entram juntos
-        win.play(Create(curve), run_time=0.8)   # desenha a parábola
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # o sistema de coordenadas e o rótulo entram juntos
+        win.play(Create(curve), run_time=1.5)   # desenha a parábola
 
-        vlines = ax.get_vertical_lines_to_graph(curve, x_range=[0, 4],   # "get_vertical_lines_to_graph": puxa linhas tracejadas verticais uniformemente até a curva
+        vlines = ax.get_vertical_lines_to_graph(curve, x_range=[0, 2.4],   # "get_vertical_lines_to_graph": puxa linhas tracejadas verticais uniformemente até a curva
                                                 num_lines=9, color=GREY)   # parâmetro "num_lines": número de linhas tracejadas
-        win.play(Create(vlines), run_time=0.6)   # desenha o grupo de linhas tracejadas verticais
-        win.play(FadeOut(vlines), run_time=0.3)   # remove as linhas tracejadas para abrir espaço para o grupo da secante
+        win.play(Create(vlines), run_time=1.2)   # desenha o grupo de linhas tracejadas verticais
+        win.play(FadeOut(vlines), run_time=0.8)   # remove as linhas tracejadas para abrir espaço para o grupo da secante
 
-        group = ax.get_secant_slope_group(x=2.0, graph=curve, dx=1.0,   # "get_secant_slope_group": linha horizontal Δx + linha vertical Δy + linha secante como um único grupo
+        group = ax.get_secant_slope_group(x=1.6, graph=curve, dx=0.6,   # "get_secant_slope_group": linha horizontal Δx + linha vertical Δy + linha secante como um único grupo
                                           dx_label="dx", dy_label="dy",   # parâmetros "dx_label"/"dy_label": rótulos ao lado das linhas
                                           secant_line_color=GREEN, secant_line_length=4)   # parâmetros "secant_line_color"/"secant_line_length": estilo da linha secante
-        win.play(FadeIn(group), run_time=0.8)   # o grupo da secante aparece em fade
-        win.play(Wait(0.6))   # espera 0,6 s
+        win.play(FadeIn(group), run_time=1.5)   # o grupo da secante aparece em fade
+        win.play(Wait(1.6))   # espera 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

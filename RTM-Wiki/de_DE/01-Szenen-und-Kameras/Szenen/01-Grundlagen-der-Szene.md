@@ -59,8 +59,8 @@ class CtorDemo(Scene):
         row = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   #erstellt Quadrate in der gemischten Indexreihenfolge
         row.arrange(RIGHT, buff=0.3).to_edge(DOWN)   #ordnet sie von links nach rechts in einer Reihe an; Farbreihenfolge = Mischreihenfolge
         self.add(info, row)   #fügt die Beschriftungen und diese Quadratreihe zur Szene hinzu
-        win.play(FadeIn(row), run_time=0.5)   #blendet die gesamte Reihe ein
-        win.play(Wait(0.5))   #wartet 0,5 s
+        win.play(FadeIn(row), run_time=1.0)   #blendet die gesamte Reihe ein
+        win.play(Wait(1.6))   #wartet 0,1.6 s
         win.close()   #schließt das RTM-Fenster
 ```
 
@@ -108,8 +108,8 @@ class LifeDemo(Scene):
         win.scene = self   #bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #Titel auf dem Bildschirm
         self.add(title)   #fügt den Titel zur Szene hinzu
-        win.play(Create(self.square), run_time=0.8)   #zeichnet das in setup() vorbereitete Quadrat
-        win.play(Wait(0.5))   #wartet 0,5 s
+        win.play(Create(self.square), run_time=1.5)   #zeichnet das in setup() vorbereitete Quadrat
+        win.play(Wait(1.6))   #wartet 0,1.6 s
         win.close()   #schließt das RTM-Fenster
 ```
 
@@ -171,8 +171,8 @@ class TimeDemo(Scene):
 
         label.add_updater(show_time)   #updater auf mobject-Ebene: RTM treibt ihn bei jedem Frame an
         self.add(sq, label)   #fügt das Quadrat und die Beschriftung zur Szene hinzu
-        win.play(sq.animate.shift(RIGHT * 4), run_time=0.8, rate_func=linear)   #das Quadrat bewegt sich mit konstanter Geschwindigkeit nach rechts
-        win.play(Wait(0.4))   #wartet 0,4 s
+        win.play(sq.animate.shift(RIGHT * 4), run_time=1.5, rate_func=linear)   #das Quadrat bewegt sich mit konstanter Geschwindigkeit nach rechts
+        win.play(Wait(1.6))   #wartet 0,1.6 s
         win.close()   #schließt das RTM-Fenster
 ```
 

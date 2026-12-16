@@ -42,39 +42,39 @@ class LabelDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("04b-Label", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Standard: weißer Text + die Standard-Hintergrundbox ——
         l1 = Label("x")   # der Parameter "label": ein String wird mit MathTex gerendert
         l1.move_to([-4.2, 1.2, 0])
-        cap1 = Text('Label("x")', font_size=18, color=GREY_B).next_to(l1, DOWN, buff=0.3)
-        win.play(FadeIn(l1), FadeIn(cap1), run_time=0.5)
+        cap1 = Text("default", font_size=20, color=GREY_B).next_to(l1, DOWN, buff=0.3)
+        win.play(FadeIn(l1), FadeIn(cap1), run_time=1.0)
 
         # —— label_config: nur bei String-Labels wirksam (Farbe / Schriftgröße) ——
         l2 = Label("y", label_config={"color": RED, "font_size": 72})   # der Parameter "label_config"
         l2.move_to([-0.6, 1.2, 0])
-        cap2 = Text('label_config={"color": RED, "font_size": 72}', font_size=18, color=GREY_B).next_to(l2, DOWN, buff=0.3)
-        win.play(FadeIn(l2), FadeIn(cap2), run_time=0.5)
+        cap2 = Text("label_config", font_size=20, color=GREY_B).next_to(l2, DOWN, buff=0.3)
+        win.play(FadeIn(l2), FadeIn(cap2), run_time=1.0)
 
         # —— box_config: Farbe und Deckkraft der Hintergrundbox ——
         l3 = Label("z", box_config={"color": TEAL, "fill_opacity": 0.8})   # der Parameter "box_config"
         l3.move_to([3.0, 1.2, 0])
-        cap3 = Text('box_config={"color": TEAL, "fill_opacity": 0.8}', font_size=18, color=GREY_B).next_to(l3, DOWN, buff=0.3)
-        win.play(FadeIn(l3), FadeIn(cap3), run_time=0.5)
+        cap3 = Text("box_config", font_size=20, color=GREY_B).next_to(l3, DOWN, buff=0.3)
+        win.play(FadeIn(l3), FadeIn(cap3), run_time=1.0)
 
         # —— frame_config: Farbe und Konturbreite des Rahmens ——
         l4 = Label("w", frame_config={"color": ORANGE, "stroke_width": 6})   # der Parameter "frame_config"
         l4.move_to([-4.2, -1.0, 0])
-        cap4 = Text('frame_config={"color": ORANGE, "stroke_width": 6}', font_size=18, color=GREY_B).next_to(l4, DOWN, buff=0.3)
-        win.play(FadeIn(l4), FadeIn(cap4), run_time=0.5)
+        cap4 = Text("frame_config", font_size=20, color=GREY_B).next_to(l4, DOWN, buff=0.3)
+        win.play(FadeIn(l4), FadeIn(cap4), run_time=1.0)
 
         # —— wenn label kein String ist, wird *_config nicht gelesen: ein fertiges mobject als Label verwenden ——
         l5 = Label(Text("hi", color=YELLOW, font_size=40),
                    label_config={"color": RED})   # der Parameter "label" mit einem Mobject: config wird ignoriert
         l5.move_to([-0.6, -1.0, 0])
         cap5 = Text("Label(Text(...))  config ignored", font_size=18, color=GREY_B).next_to(l5, DOWN, buff=0.3)
-        win.play(FadeIn(l5), FadeIn(cap5), run_time=0.5)
-        win.play(Wait(0.4))   # kurz halten, um das Ergebnis zu sehen
+        win.play(FadeIn(l5), FadeIn(cap5), run_time=1.0)
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -129,14 +129,14 @@ class LabeledLineDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("04b-LabeledLine", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— label_position: Anteil der Label-Position entlang der Linie (0 Anfang bis 1 Ende) ——
         for i, pos in enumerate([0.2, 0.5, 0.8]):   # der Parameter "label_position"
             ln = LabeledLine("3cm", start=[-4.4, 1.5 - i * 1.5, 0], end=[-0.4, 1.5 - i * 1.5, 0],
                              label_position=pos)   # die Parameter "start / end müssen Schlüsselwörter sein"
-            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(ln, RIGHT, buff=0.4)
-            win.play(Create(ln), FadeIn(cap), run_time=0.5)   # das Label gleitet entlang der Linie
+            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(ln, UP, buff=0.45)
+            win.play(Create(ln), FadeIn(cap), run_time=1.0)   # das Label gleitet entlang der Linie
 
         # —— das Trio label_config / box_config / frame_config ——
         ln2 = LabeledLine("L", start=[1.6, 0.4, 0], end=[5.4, 0.4, 0],
@@ -144,14 +144,14 @@ class LabeledLineDemo(Scene):
                           box_config={"color": TEAL, "fill_opacity": 0.8},
                           frame_config={"color": ORANGE, "stroke_width": 5})
         cap2 = Text("label/box/frame_config", font_size=18, color=GREY_B).next_to(ln2, DOWN, buff=0.4)
-        win.play(Create(ln2), FadeIn(cap2), run_time=0.6)
+        win.play(Create(ln2), FadeIn(cap2), run_time=1.2)
 
         # —— dieselbe Linie kann auch ein fertiges mobject als Label aufnehmen ——
         ln3 = LabeledLine(Text("Tetra", color=YELLOW, font_size=32),
                           start=[1.6, -1.4, 0], end=[5.4, -1.4, 0], label_position=0.35)
         cap3 = Text("label=Text(...)  label_position=0.35", font_size=18, color=GREY_B).next_to(ln3, DOWN, buff=0.4)
-        win.play(Create(ln3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.4))   # kurz halten, um das Ergebnis zu sehen
+        win.play(Create(ln3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -201,14 +201,14 @@ class LabeledArrowDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("04b-LabeledArrow", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— dieselbe Parametermenge wie bei LabeledLine, nur die Form ist ein Pfeil ——
         for i, pos in enumerate([0.2, 0.6]):   # der Parameter "label_position"
             arr = LabeledArrow("5m", start=[-4.4, 1.2 - i * 1.9, 0], end=[0.4, 1.2 - i * 1.9, 0],
                                label_position=pos, color=GOLD)   # Farbe und Ähnliches werden weiterhin an Arrow weitergegeben
-            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(arr, DOWN, buff=0.35)
-            win.play(Create(arr), FadeIn(cap), run_time=0.6)
+            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(arr, UP, buff=0.35)   #caption above the arrow, clear of the on-line label box
+            win.play(Create(arr), FadeIn(cap), run_time=1.2)
 
         # —— das config-Trio funktioniert auch hier ——
         arr2 = LabeledArrow("A", start=[2.0, 0.2, 0], end=[5.6, 0.2, 0],
@@ -216,8 +216,8 @@ class LabeledArrowDemo(Scene):
                             box_config={"color": PURPLE, "fill_opacity": 0.8},
                             frame_config={"color": YELLOW, "stroke_width": 5})
         cap2 = Text("label/box/frame_config", font_size=18, color=GREY_B).next_to(arr2, DOWN, buff=0.4)
-        win.play(Create(arr2), FadeIn(cap2), run_time=0.6)
-        win.play(Wait(0.4))   # kurz halten, um das Ergebnis zu sehen
+        win.play(Create(arr2), FadeIn(cap2), run_time=1.2)
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -268,26 +268,26 @@ class LabeledPolygramDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("04b-LabeledPolygram", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— eine Vertex-Gruppe (ein geschlossener Ring): das Label landet automatisch an der "geräumigsten" Stelle im Polygon ——
         ring = [[-5.4, -0.4, 0], [-3.4, -0.4, 0], [-4.4, 1.6, 0]]   # der Parameter "*vertex_groups": jede Gruppe ist ein Ring von Vertices
         tri = LabeledPolygram(ring, label="A", color=TEAL)   # der Parameter "label"
         win.play(Create(tri), FadeIn(Text("one ring, label=\"A\"", font_size=18, color=GREY_B).next_to(tri, DOWN, buff=0.35)),
-                 run_time=0.6)
+                 run_time=1.2)
 
         # —— precision: die Suchgenauigkeit des PolyLabel-Algorithmus, die zum Maßstab der Figur passen muss ——
         square = [[-1.8, -0.6, 0], [1.4, -0.6, 0], [1.4, 1.6, 0], [-1.8, 1.6, 0]]
         big = LabeledPolygram(square, label="B", precision=0.5, color=GREEN)   # der Parameter "precision=0.5"
         win.play(Create(big), FadeIn(Text("precision=0.5", font_size=18, color=GREY_B).next_to(big, DOWN, buff=0.35)),
-                 run_time=0.6)
+                 run_time=1.2)
 
         # —— mehrere Vertex-Gruppen: jeder Ring schließt sich selbst, und das Label landet im größten ——
         two = LabeledPolygram([[3.2, 0.2, 0], [5.6, 0.2, 0], [4.4, 1.8, 0]],   # erster Ring: das große Dreieck
                               [[6.0, 0.2, 0], [6.8, 0.2, 0], [6.4, 0.8, 0]],   # zweiter Ring: das kleine Dreieck
                               label="2x", color=ORANGE)   # der Parameter "*vertex_groups": zwei Ringe
         win.play(Create(two), FadeIn(Text("two rings, label=\"2x\"", font_size=18, color=GREY_B).next_to(two, DOWN, buff=0.35)),
-                 run_time=0.6)
+                 run_time=1.2)
 
         # —— das Label-config-Trio: label_config / box_config / frame_config ——
         poly = LabeledPolygram([[-5.4, -2.6, 0], [-3.4, -2.6, 0], [-4.4, -1.0, 0]],
@@ -296,8 +296,8 @@ class LabeledPolygramDemo(Scene):
                                box_config={"color": TEAL, "fill_opacity": 0.8},
                                frame_config={"color": ORANGE, "stroke_width": 5})
         win.play(Create(poly), FadeIn(Text("label/box/frame_config", font_size=18, color=GREY_B).next_to(poly, DOWN, buff=0.35)),
-                 run_time=0.6)
-        win.play(Wait(0.5))   # kurz halten, um das Ergebnis zu sehen
+                 run_time=1.2)
+        win.play(Wait(1.6))   # kurz halten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 ```
 

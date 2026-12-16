@@ -66,27 +66,17 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   #用 Create 画出网格平面
         self.plane = plane   #get_vector / add_vector 都要读 self.plane，手动挂上
-        win.play(Wait(0.6))   #停 0.6s
+        win.play(Wait(1.2))   #停 1.2s
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   #把网格收走
         self.add_axes(animate=True, color=WHITE)   #用 Create 画出坐标轴
-        win.play(Wait(0.4))   #停 0.4s
+        win.play(Wait(0.9))   #停 0.9s
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   #放上 i_hat / j_hat，线宽就是构造参数
-        win.play(Wait(0.8))   #停 0.8s 收工
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
-
-
-class PlaneAxesWide(PlaneAxesBase):
-    STROKE = 6.0   #默认线宽
-    TAG = "6.0"
-
-
-class PlaneAxesThin(PlaneAxesBase):
-    STROKE = 2.0   #细一档
-    TAG = "2.0"
 ```
 
 这段代码在做什么：第一段（线宽 6.0）先用 `add_plane(animate=True)` 把网格 `Create` 出来并手动挂上 `self.plane`，收走网格后用 `add_axes(animate=True, color=WHITE)` 画坐标轴，最后放上默认的 `i_hat`/`j_hat` —— 基向量的粗细就是构造参数。第二段除了把线宽改成 `2.0` 之外一字不差，两段拼在同一条视频里对比。
@@ -137,12 +127,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   #坐标生成向量，GrowArrow 出场
-        win.play(Wait(0.8))   #停 0.8s
+        win.play(Wait(1.5))   #停 1.5s
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   #只生成 Arrow：不加入场景、不登记
         self.add(arrow)   #自己决定什么时候加进去
-        win.play(Wait(0.8))   #停 0.8s 收工
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 ```
 
@@ -200,18 +190,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   #写出列矩阵 [2, 1]，并登记进前景层
-        win.play(Wait(0.8))   #停 0.8s
+        win.play(Wait(1.5))   #停 1.5s
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   #在向量旁 Write 一个标签；单字符会排成箭头字母 v
-        win.play(Wait(0.8))   #停 0.8s
+        win.play(Wait(1.5))   #停 1.5s
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   #只生成标签、不播动画，参数都在这里
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   #自己加进场景
-        win.play(Wait(0.8))   #停 0.8s 收工
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 ```
 
@@ -270,14 +260,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   #默认：i_hat 绿（X_COLOR）、j_hat 红（Y_COLOR）
         labels = self.get_basis_vector_labels()   #i_hat / j_hat 的 MathTex 标签
         self.add(basis, labels)   #一起放进场景
-        win.play(Wait(0.9))   #停 0.9s
+        win.play(Wait(1.6))   #停 1.6s
 
         self.remove(basis, labels)   #收走默认色的基向量
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   #换成 manim 标准 GREEN / RED（和默认色不同）
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   #标签复用，颜色换了
-        win.play(Wait(0.9))   #停 0.9s 收工
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 ```
 
@@ -326,13 +316,17 @@ class CoordsDemo(VectorScene):
         plane = self.add_plane(animate=False)   #直接放上网格
         self.plane = plane   #与向量无关，只是摆个背景
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   #向量->坐标的分解动画，结束恢复原状
-        win.play(Wait(0.5))   #停 0.5s
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #自己造一支细箭头：默认头部太宽，斜着看像一坨
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #向量->坐标的分解动画，结束恢复原状
+        win.play(Wait(1.0))   #停 1.0s
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   #小数就显示小数标签
-        win.play(Wait(0.5))   #停 0.5s 收工
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #小数就显示小数标签
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 ```
 

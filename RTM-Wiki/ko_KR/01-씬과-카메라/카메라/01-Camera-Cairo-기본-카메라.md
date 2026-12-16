@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   #기준점 역할을 할 파란 사각형
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #상단의 캡션
         self.add(sq, cap)   #사각형과 캡션을 씬에 추가
-        win.play(FadeIn(sq), run_time=0.5)   #사각형이 페이드인: 이 시점에서는 아직 기본 검은색 배경
-        win.play(Wait(0.4))   #0.4초 유지
+        win.play(FadeIn(sq), run_time=1.0)   #사각형이 페이드인: 이 시점에서는 아직 기본 검은색 배경
+        win.play(Wait(0.9))   #0.9초 유지
         self.camera.background_color = "#1E3A5F"   #배경색 변경: 할당이 즉시 적용됨
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #캡션 텍스트를 배경색으로 교체
-        win.play(Wait(0.8))   #남색 배경을 보기 위해 0.8초 유지
+        win.play(Wait(1.5))   #남색 배경을 보기 위해 1.5초 유지
         self.camera.background_opacity = 0.6   #배경 불투명도 변경: 읽고 쓸 수 있음
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #불투명도를 다시 읽음: 출력은 불투명한 MP4
         self.add(info)   #읽은 값을 씬에 추가
-        win.play(Wait(0.8))   #0.8초 유지: 화면은 흐려지지 않음
+        win.play(Wait(1.6))   #1.6초 유지: 화면은 흐려지지 않음
         win.close()   #RTM 창 닫기
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #첫 번째 측정값: 사각형 True, 원 False
         self.add(near, far, cap, info)   #네 객체를 씬에 추가
-        win.play(FadeIn(near), run_time=0.5)   #사각형이 페이드인
-        win.play(Wait(0.5))   #0.5초 유지
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   #사각형을 뷰파인더 밖으로 밀어냄
+        win.play(FadeIn(near), run_time=1.0)   #사각형이 페이드인
+        win.play(Wait(1.0))   #1.0초 유지
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #사각형을 뷰파인더 밖으로 밀어냄
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #두 번째 측정값: 사각형이 False가 됨
-        win.play(Wait(0.8))   #0.8초 유지하고 마무리
+        win.play(Wait(1.6))   #1.6초 유지하고 마무리
         win.close()   #RTM 창 닫기
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #낮은 z 순서: 추가 순서대로만 그릴 때 위에 그림
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #상단의 캡션
         self.add(a, b, cap)   #a를 먼저, 그다음 b를 씬에 추가
-        win.play(Wait(1.0))   #1.0초 유지: 파란색이 위 (z_index 기준으로 정렬해 그림)
+        win.play(Wait(1.7))   #1.7초 유지: 파란색이 위 (z_index 기준으로 정렬해 그림)
         self.camera.use_z_index = False   #z 순서 끄기: 추가 순서대로 그리기로 전환
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #그에 맞게 캡션 텍스트 교체
-        win.play(Wait(1.0))   #1.0초 유지: 빨간색이 위 (나중에 추가된 것이 위에 그림)
+        win.play(Wait(1.7))   #1.7초 유지: 빨간색이 위 (나중에 추가된 것이 위에 그림)
         win.close()   #RTM 창 닫기
 ```
 

@@ -43,7 +43,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die Manim-Szene namens „self“ an das RTM-Fenster namens „win“ binden
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   # Parameter „background_line_style“: Stil der Hauptgitterlinien
@@ -51,9 +51,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Zusammenfassungsbeschriftung der Parameter
-        win.play(Create(plane), run_time=1.2)   # das Hauptgitter + die verblassten Unterteilungslinien zeichnen
-        win.play(FadeIn(lab), run_time=0.3)   # die Zusammenfassungsbeschriftung blendet ein
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(plane), run_time=2.0)   # das Hauptgitter + die verblassten Unterteilungslinien zeichnen
+        win.play(FadeIn(lab), run_time=0.8)   # die Zusammenfassungsbeschriftung blendet ein
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -95,7 +95,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die Manim-Szene namens „self“ an das RTM-Fenster namens „win“ binden
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   # Bereichs-/Schrittparameter sind dieselben wie bei NumberPlane
@@ -106,11 +106,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   # „get_vector“: ein Pfeil vom Ursprung nach (1,-2)
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Zusammenfassungsbeschriftung der Methode
-        win.play(Create(cplane), run_time=1.0)   # die komplexe Ebene zeichnen (einschließlich der i-Beschriftungen)
-        win.play(FadeIn(lab), run_time=0.3)   # die Zusammenfassungsbeschriftung blendet ein
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   # der gelbe Punkt und die Beschriftung „2+i“ erscheinen
-        win.play(GrowArrow(vec), run_time=0.6)   # der grüne Pfeil wächst aus dem Ursprung heraus
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(cplane), run_time=1.7)   # die komplexe Ebene zeichnen (einschließlich der i-Beschriftungen)
+        win.play(FadeIn(lab), run_time=0.8)   # die Zusammenfassungsbeschriftung blendet ein
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   # der gelbe Punkt und die Beschriftung „2+i“ erscheinen
+        win.play(GrowArrow(vec), run_time=1.2)   # der grüne Pfeil wächst aus dem Ursprung heraus
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

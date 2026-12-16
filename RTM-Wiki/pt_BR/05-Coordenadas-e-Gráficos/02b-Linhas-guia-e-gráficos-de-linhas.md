@@ -56,7 +56,7 @@ class GuideLinesDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02b-guide-lines", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # um sistema de coordenadas com números de marcação
@@ -68,13 +68,13 @@ class GuideLinesDemo(Scene):
             1, ax.c2p(3, -2), line_func=Line, color=GREEN)   # puxa uma linha sólida do eixo y (index=1) até o ponto
         lab = Text("vertical / lines_to_point / from_axis(1, Line)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo de descrição do método
-        win.play(Create(ax), run_time=0.8)   # desenha o sistema de coordenadas
-        win.play(FadeIn(lab), run_time=0.3)   # o rótulo de descrição aparece com fade in
-        win.play(FadeIn(dot), run_time=0.3)   # o ponto alvo aparece com fade in
-        win.play(Create(vline), run_time=0.6)   # a linha tracejada vertical azul cresce do eixo x até o ponto
-        win.play(Create(both), run_time=0.6)   # as linhas-guia horizontais e verticais cinzas
-        win.play(Create(solid), run_time=0.6)   # a linha sólida verde conecta o eixo y ao ponto
-        win.play(Wait(0.6))   # aguarda 0,6 s
+        win.play(Create(ax), run_time=1.5)   # desenha o sistema de coordenadas
+        win.play(FadeIn(lab), run_time=0.8)   # o rótulo de descrição aparece com fade in
+        win.play(FadeIn(dot), run_time=0.8)   # o ponto alvo aparece com fade in
+        win.play(Create(vline), run_time=1.2)   # a linha tracejada vertical azul cresce do eixo x até o ponto
+        win.play(Create(both), run_time=1.2)   # as linhas-guia horizontais e verticais cinzas
+        win.play(Create(solid), run_time=1.2)   # a linha sólida verde conecta o eixo y ao ponto
+        win.play(Wait(1.6))   # aguarda 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -125,7 +125,7 @@ class LineGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02b-plot_line_graph", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         ax = Axes(x_range=[0, 5, 1], y_range=[0, 5, 1],
                   x_length=8, y_length=5).add_coordinates()   # um sistema de coordenadas do primeiro quadrante
@@ -134,11 +134,11 @@ class LineGraphDemo(Scene):
                                 line_color=GOLD_E, stroke_width=4)   # parâmetros "line_color"/"stroke_width": cor da polilinha e largura do contorno
         lab = Text("plot_line_graph(x=[0,1.5,2.8,4], y=[1,3,4,2.5])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo de descrição dos parâmetros
-        win.play(Create(ax), run_time=0.7)   # desenha o sistema de coordenadas
-        win.play(FadeIn(lab), run_time=0.3)   # o rótulo de descrição aparece com fade in
-        win.play(Create(lg["line_graph"]), run_time=1.0)   # a própria polilinha (a chave "line_graph" do VDict retornado)
-        win.play(FadeIn(lg["vertex_dots"]), run_time=0.5)   # os pontos de vértice (a chave "vertex_dots")
-        win.play(Wait(0.6))   # aguarda 0,6 s
+        win.play(Create(ax), run_time=1.3)   # desenha o sistema de coordenadas
+        win.play(FadeIn(lab), run_time=0.8)   # o rótulo de descrição aparece com fade in
+        win.play(Create(lg["line_graph"]), run_time=1.7)   # a própria polilinha (a chave "line_graph" do VDict retornado)
+        win.play(FadeIn(lg["vertex_dots"]), run_time=1.0)   # os pontos de vértice (a chave "vertex_dots")
+        win.play(Wait(1.6))   # aguarda 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

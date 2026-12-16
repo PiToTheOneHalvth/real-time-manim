@@ -48,21 +48,22 @@ class FadeInDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   #write the title
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
+                  font_size=24, color=GREY_B)
+        l2 = Text("        lag_ratio=0.0, name='FadeIn')",
+                  font_size=24, color=GREY_B)
+        l3 = Text("FadeIn(c, target_position=ORIGIN)", font_size=24, color=GREY_B)
+        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #two-line "FadeIn" signature label
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो पंक्तियों वाला "FadeIn" सिग्नेचर लेबल
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # डेमो ऑब्जेक्ट "sq"
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # डेमो ऑब्जेक्ट "ci"
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         win.play(
             FadeIn(sq,                               # "*mobjects" में से एक
                    shift=DOWN,                       # पैरामीटर "shift": नीचे से प्रवेश करता है
                    scale=0.5,                        # पैरामीटर "scale": आधे आकार से पूर्ण आकार तक वापस बढ़ता है
-                   run_time=1.1,                     # पैरामीटर "run_time"
+                   run_time=1.8,                     # पैरामीटर "run_time"
                    lag_ratio=0.0,                    # पैरामीटर "lag_ratio"
                    name="FadeIn(Square)",            # पैरामीटर "name"
                    suspend_mobject_updating=True,    # पैरामीटर "suspend_mobject_updating"
@@ -70,10 +71,10 @@ class FadeInDemo(Scene):
                    use_override=True),               # पैरामीटर "use_override"
             FadeIn(ci,                               # "*mobjects" में से दूसरा (एक और इंस्टेंस)
                    target_position=ORIGIN,           # पैरामीटर "target_position": केंद्र से अंदर आता है
-                   run_time=1.1),                    # पैरामीटर "run_time"
-            run_time=1.1, rate_func=smooth,          # play-स्तर का "rate_func"
+                   run_time=1.8),                    # पैरामीटर "run_time"
+            run_time=1.8, rate_func=smooth,          # play-स्तर का "rate_func"
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -130,9 +131,9 @@ class FadeOutDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
                   font_size=30, color=GREY_B)
         l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
                   font_size=30, color=GREY_B)
@@ -140,23 +141,23 @@ class FadeOutDemo(Scene):
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # फ़ेड आउट करने वाला ऑब्जेक्ट "sq"
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # फ़ेड आउट करने वाला ऑब्जेक्ट "ci"
         self.add(lab1, sq, ci)   # डेमो ऑब्जेक्ट पहले स्थिर रूप से दृश्य में डालें (इस उदाहरण का मुख्य कलाकार "FadeOut" है)
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.0)   FadeOut(ci, scale=0.3, ...)",
+        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # स्वैप लेबल (lab1 वाले ही स्थान पर)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.4)   # पुराना लेबल फ़ेड आउट होता है और नया उसी स्थान पर स्वैप होता है
+        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # पुराना लेबल फ़ेड आउट होता है और नया उसी स्थान पर स्वैप होता है
         win.play(
             FadeOut(sq,                              # "*mobjects" में से एक
                     shift=UP,                        # पैरामीटर "shift": ऊपर की ओर बहकर बाहर जाता है
-                    run_time=1.0,                    # पैरामीटर "run_time"
+                    run_time=1.7,                    # पैरामीटर "run_time"
                     lag_ratio=0.0),                  # पैरामीटर "lag_ratio"
             FadeOut(ci,                              # "*mobjects" में से दूसरा
                     scale=0.3,                       # पैरामीटर "scale": फ़ेड आउट के दौरान 0.3 गुना तक सिकुड़ता है
                     target_position=ORIGIN,          # पैरामीटर "target_position": केंद्र की ओर फ़ेड होता है
-                    run_time=1.0,                    # पैरामीटर "run_time"
+                    run_time=1.7,                    # पैरामीटर "run_time"
                     name="FadeOut(Circle)"),         # पैरामीटर "name"
-            run_time=1.0, rate_func=linear,          # play-स्तर का "rate_func"
+            run_time=1.7, rate_func=linear,          # play-स्तर का "rate_func"
         )
-        win.play(FadeOut(l3), run_time=0.4)   # लेबल भी फ़ेड आउट होता है
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(FadeOut(l3), run_time=0.9)   # लेबल भी फ़ेड आउट होता है
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -189,7 +190,7 @@ class SwapGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l4 = Text("AnimationGroup(FadeOut(x, shift=UP), FadeIn(y1, y2, shift=UP))",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # संयोजन का सिग्नेचर लेबल
@@ -198,17 +199,17 @@ class SwapGroupDemo(Scene):
         ya = Circle(radius=0.5, color=YELLOW).move_to(x)   # स्वैप-इन ऑब्जेक्ट एक: "x" की मूल स्थिति पर रखा गया
         yb = (Triangle(color=GREEN).scale(0.9)
               .next_to(l4, DOWN, buff=0.7).shift(RIGHT * 2.0))   # स्वैप-इन ऑब्जेक्ट दो
-        win.play(FadeIn(l4, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
-        win.play(Create(x), run_time=0.7)   # पहले स्वैप आउट होने वाला वर्ग बनाएँ
+        win.play(FadeIn(l4, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(Create(x), run_time=1.3)   # पहले स्वैप आउट होने वाला वर्ग बनाएँ
         win.play(
             AnimationGroup(
                 FadeOut(x, shift=UP),                # स्वैप आउट: ऊपर की ओर बहकर बाहर जाता है
                 FadeIn(ya, yb, shift=UP),            # स्वैप इन: नए ऑब्जेक्ट नीचे से फ़ेड इन होते हैं
                 lag_ratio=0.0,                       # पैरामीटर "lag_ratio": साथ-साथ उठना और गिरना
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.8))   # 0.8s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

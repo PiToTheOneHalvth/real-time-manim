@@ -40,6 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 class CtorBase(LinearTransformationScene):
     KW = {}            # подклассы заполняют параметры конструктора, передаваемые в LinearTransformationScene.__init__
     LABEL = ""         # подклассы заполняют текст заголовка этого фрагмента
+    NOTE = ""          #subclasses fill in what to look at
     TRANSFORM = False  # подклассы со значением True проигрывают один сдвиг в конце
 
     def __init__(self, **kwargs):
@@ -52,33 +53,22 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # верхний заголовок показывает текущие параметры конструктора
         cap.to_edge(UP)   # переместить заголовок в верхнюю часть кадра
         self.add(cap)   # добавить его в сцену (setup автоматически добавляет сетки и базисные векторы)
-        win.play(Wait(1.3))   # пауза 1,3 с, чтобы увидеть стандартную компоновку
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            self.add(note)
+        win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # один горизонтальный сдвиг: только тогда виден переключатель «призрака»
-            win.play(Wait(0.6))   # пауза 0,6 с, чтобы увидеть «призрак»
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # один горизонтальный сдвиг: только тогда виден переключатель «призрака»
+            win.play(Wait(1.6))   # пауза 0,1.6 с, чтобы увидеть «призрак»
         win.close()   # закрыть окно RTM
 
 
-class LtsPlain(CtorBase):
-    LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   # стандартная компоновка
-    KW = {}                                          # пустой словарь = значения по умолчанию manim
 
 
-class LtsCoords(CtorBase):
-    LABEL = "show_coordinates=True"                 # фоновая сетка показывает числа делений
-    KW = {"show_coordinates": True}
 
 
-class LtsBgOff(CtorBase):
-    LABEL = "include_background/foreground_plane=False"   # обе плоскости сетки убраны
-    KW = {"include_background_plane": False,              # отключить фоновую плоскость
-          "include_foreground_plane": False}              # отключить плоскость переднего плана: остаются только базисные векторы
 
 
-class LtsGhost(CtorBase):
-    LABEL = "leave_ghost_vectors=True"              # сохранить «призрак» базисных векторов после преобразования
-    KW = {"leave_ghost_vectors": True}
-    TRANSFORM = True                                # этот фрагмент проигрывает одно преобразование
 ```
 
 Что делает этот код: базовый класс собирает параметры конструктора в словарь `KW` и передаёт их в `LinearTransformationScene.__init__`, а четыре подкласса меняют по одному шагу.
@@ -138,20 +128,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   # добавить его в сцену
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # горизонтальный сдвиг: вся сетка наклоняется вверх и вправо
-        win.play(Wait(0.5))   # пауза 0,5 с
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # горизонтальный сдвиг: вся сетка наклоняется вверх и вправо
+        win.play(Wait(1.0))   # пауза 0,7.0 с
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   # обратить M и применить её, отменяя предыдущий шаг
-        win.play(Wait(0.5))   # пауза 0,5 с
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # обратить M и применить её, отменяя предыдущий шаг
+        win.play(Wait(1.0))   # пауза 0,7.0 с
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   # передать M, применить её транспонированную версию (вертикальный сдвиг)
-        win.play(Wait(0.5))   # пауза 0,5 с
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # передать M, применить её транспонированную версию (вертикальный сдвиг)
+        win.play(Wait(1.0))   # пауза 0,7.0 с
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   # применить обратную к транспонированной, вернув исходную сетку
-        win.play(Wait(0.6))   # пауза 0,6 с и завершение
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # применить обратную к транспонированной, вернув исходную сетку
+        win.play(Wait(1.6))   # пауза 0,1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -220,12 +210,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   # tanh сохраняет ограниченность
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   # сначала разбить плоскость, затем применить функцию
-        win.play(Wait(0.6))   # пауза 0,6 с
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   # сначала разбить плоскость, затем применить функцию
+        win.play(Wait(1.2))   # пауза 0,6 с
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   # применить функцию напрямую к каждой точке
-        win.play(Wait(0.6))   # пауза 0,6 с и завершение
+        self.apply_function(squash, run_time=2.5)   # применить функцию напрямую к каждой точке
+        win.play(Wait(1.6))   # пауза 0,1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -305,29 +295,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # большой верхний заголовок (автоматически получает фоновую полосу и присоединяется к слою переднего плана)
                        scale_factor=0.9, animate=True)   # при animate=True внутри проигрывается Write
-        win.play(Wait(0.7))   # пауза 0,7 с
+        win.play(Wait(1.3))   # пауза 0,7 с
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # нарисовать единичный квадрат (DrawBorderThenFill)
-        win.play(Wait(0.5))   # пауза 0,5 с
+        win.play(Wait(1.0))   # пауза 0,7.0 с
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # добавить вектор и зарегистрировать его в moving_vectors
-        win.play(Wait(0.6))   # пауза 0,6 с
+        win.play(Wait(1.2))   # пауза 0,6 с
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # записать координаты в виде столбцовой матрицы
-        win.play(Wait(0.6))   # пауза 0,6 с
+        win.play(Wait(1.2))   # пауза 0,6 с
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # метка, автоматически переписываемая при преобразовании
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   # пауза 0,6 с
+        win.play(Wait(1.2))   # пауза 0,6 с
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   # поворот на 90°: квадрат становится вертикальным, метка переписывается с учётом матрицы
-        win.play(Wait(0.7))   # пауза 0,7 с и завершение
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # поворот на 90°: квадрат становится вертикальным, метка переписывается с учётом матрицы
+        win.play(Wait(1.6))   # пауза 0,1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 

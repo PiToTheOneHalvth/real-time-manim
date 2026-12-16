@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # parâmetro "x_range": intervalo de dados e passo; "length": comprimento total 8
                          include_numbers=True, include_tip=True)   # parâmetros "include_numbers"/"include_tip": rótulos numéricos + seta na extremidade
         dot = Dot(line.n2p(2), color=RED)   # usa "n2p" para converter o valor 2 em um ponto da cena (veja 01b)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # rótulo com a descrição dos parâmetros
-        win.play(Create(line), run_time=0.8)   # desenha a linha numérica inteira (marcações, números, seta)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # o ponto vermelho e o rótulo aparecem com fade in
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # move o ponto vermelho ao longo do eixo até o valor -3
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # depois até o valor 3.5 (pode parar entre marcações)
-        win.play(Wait(0.6))   # espera 0.6 s
+        win.play(Create(line), run_time=1.5)   # desenha a linha numérica inteira (marcações, números, seta)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # o ponto vermelho e o rótulo aparecem com fade in
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # move o ponto vermelho ao longo do eixo até o valor -3
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # depois até o valor 3.5 (pode parar entre marcações)
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         line = UnitInterval(unit_size=10)   # parâmetro "unit_size": 0~1 preenche 10 unidades Manim
-        line.add_numbers()   # um passo de 0.1 dá automaticamente rótulos com uma casa decimal, e as marcações 0/1 são alongadas
+        line.add_numbers()   # um passo de 0.1 dá automaticamente rótulos com uma casa decimal, e as marcações 0/1.7 são alongadas
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # rótulo com a descrição dos parâmetros
-        win.play(Create(line), run_time=0.8)   # desenha a linha numérica para [0,1]
-        win.play(FadeIn(lab), run_time=0.4)   # o rótulo aparece com fade in
-        win.play(Wait(0.6))   # espera 0.6 s
+        win.play(Create(line), run_time=1.5)   # desenha a linha numérica para [0,1]
+        win.play(FadeIn(lab), run_time=0.9)   # o rótulo aparece com fade in
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

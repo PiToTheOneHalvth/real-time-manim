@@ -31,7 +31,7 @@ class RateMotionDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("02-rate_func on a shift", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         names = ["linear", "smooth", "rush_into", "there_and_back"]   #one rate per lane
         funcs = [linear, smooth, rush_into, there_and_back]
@@ -60,11 +60,11 @@ class RateMotionDemo(Scene):
             lanes += [box, lab, curve, trk]
             dots.append((dot, y, f))
         note = Text("same shift, only rate_func differs", font_size=19, color=YELLOW).to_edge(DOWN)   #bottom note
-        win.play(FadeIn(VGroup(*lanes)), FadeIn(note), run_time=0.5)   #the four lanes and the note settle into place
+        win.play(FadeIn(VGroup(*lanes)), FadeIn(note), run_time=1.0)   #the four lanes and the note settle into place
         self.add(*[d for d, _, _ in dots])   #add the four dots to the scene (all start at the left end of the track)
-        win.play(*[d.animate(run_time=1.6, rate_func=f).move_to([xs1, y, 0])
+        win.play(*[d.animate(run_time=2.5, rate_func=f).move_to([xs1, y, 0])
                    for d, y, f in dots])   #the "rate_func" parameter: one movement × four rates starting together
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 
@@ -116,7 +116,7 @@ class RateCurveCommonDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #plot area: t left to right, f(t) bottom to top
         lo, hi = -0.05, 1.05   #vertical display range (5% margin at each end)
@@ -139,7 +139,7 @@ class RateCurveCommonDemo(Scene):
         l0 = Text("0", font_size=18, color=GREY_B).next_to([x0, y0, 0], DOWN, buff=0.15)   #origin tick
         l1t = Text("1", font_size=18, color=GREY_B).next_to([x1, y0, 0], DOWN, buff=0.15)   #t=1 tick
         l1f = Text("1", font_size=18, color=GREY_B).next_to([x0, y1, 0], LEFT, buff=0.15)   #f(t)=1 tick
-        win.play(FadeIn(VGroup(xax, yax, lt, lf, l0, l1t, l1f)), run_time=0.4)   #axes position first
+        win.play(FadeIn(VGroup(xax, yax, lt, lf, l0, l1t, l1f)), run_time=0.9)   #axes position first
 
         names = ["linear", "smooth", "rush_into", "rush_from"]   #four common rate functions
         funcs = [linear, smooth, rush_into, rush_from]
@@ -147,9 +147,9 @@ class RateCurveCommonDemo(Scene):
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #the i-th curve
             lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #same-color legend on the right
-            win.play(Create(g), run_time=0.6)   #draw each curve in turn
-            win.play(FadeIn(lab), run_time=0.2)   #then add its name
-        win.play(Wait(0.6))   #wait 0.6s
+            win.play(Create(g), run_time=1.2)   #draw each curve in turn
+            win.play(FadeIn(lab), run_time=0.7)   #then add its name
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 
@@ -192,7 +192,7 @@ This group overshoots 0-1, so the y-axis range is widened to −1.1-1.4.
 
 ```python
 from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, RED, \
-    YELLOW, TEAL, PURPLE, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create
+    YELLOW, TEAL, PURPLE, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create, rate_functions
 from real_time_manim import rate_functions
 from real_time_manim import lingering, smooth, squish_rate_func, \
     wiggle
@@ -203,7 +203,7 @@ class RateCurveFactoryDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #plot area
         lo, hi = -1.1, 1.4   #this group overshoots 0-1 (wiggle oscillates, ease pulls back), so widen the range
@@ -229,7 +229,7 @@ class RateCurveFactoryDemo(Scene):
         ticks = VGroup(*[Text(v, font_size=17, color=GREY_B).next_to([x0, ypos(float(v)), 0], LEFT, buff=0.15)
                          for v in ("1", "0", "-1")])   #three y-axis ticks: 1 top, 0 middle, -1 bottom
         l1t = Text("1", font_size=18, color=GREY_B).next_to([x1, y0, 0], DOWN, buff=0.15)   #t=1 tick
-        win.play(FadeIn(VGroup(xax, yax, lt, lf, ticks, l1t)), run_time=0.4)   #axes position first
+        win.play(FadeIn(VGroup(xax, yax, lt, lf, ticks, l1t)), run_time=0.9)   #axes position first
 
         names = ["squish(smooth, .2, .8)", "wiggle(t, 3)", "lingering", "ease_out_bounce"]   #four "decorated" rate functions
         funcs = [squish_rate_func(smooth, 0.2, 0.8), lambda t: wiggle(t, 3),
@@ -238,9 +238,9 @@ class RateCurveFactoryDemo(Scene):
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #the i-th curve
             lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #same-color legend on the right
-            win.play(Create(g), run_time=0.6)   #draw each curve in turn
-            win.play(FadeIn(lab), run_time=0.2)   #then add its name
-        win.play(Wait(0.6))   #wait 0.6s
+            win.play(Create(g), run_time=1.2)   #draw each curve in turn
+            win.play(FadeIn(lab), run_time=0.7)   #then add its name
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 

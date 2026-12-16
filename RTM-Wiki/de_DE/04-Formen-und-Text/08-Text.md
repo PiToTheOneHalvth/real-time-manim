@@ -45,27 +45,36 @@ class TextDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("08-Text", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.4)   # den Titel schreiben
+        win.play(Write(title), run_time=0.9)   #write the title
+        cap_line = Text("", font_size=24, color=GREY_B).to_edge(DOWN)   #bottom caption (changes per step)
+        self.add(cap_line)
+        t1 = Text("Hello RTM").move_to([0, 1.5, 0])   #param "text"
+        cap_line.become(Text('Text("Hello RTM")', font_size=24, color=GREY_B).to_edge(DOWN))
+        win.play(Write(t1), run_time=1.2)
 
         # —— Standard: eine einzelne Textzeile ——
-        t1 = Text("Hello RTM").move_to([0, 1.6, 0])   # der Parameter "text"
-        win.play(Write(t1), FadeIn(cap('Text("Hello RTM")', t1)), run_time=0.6)
 
         # —— font / font_size / weight / slant ——
         t2 = Text("Arial 40 bold italic", font="Arial", font_size=40,
-                  weight="BOLD", slant="ITALIC").move_to([0, 0.5, 0])   # die Parameter "font / font_size / weight / slant"
-        win.play(Write(t2), FadeIn(cap('font="Arial" weight=BOLD slant=ITALIC', t2)), run_time=0.7)
+                  weight="BOLD", slant="ITALIC").move_to([0, 0.45, 0])   #param "font / font_size / weight / slant"
+        cap_line.become(Text('font="Arial"  weight=BOLD  slant=ITALIC',
+                             font_size=24, color=GREY_B).to_edge(DOWN))
+        win.play(Write(t2), run_time=1.3)
 
         # —— color / line_spacing: Gesamtfarbe und Zeilenabstand zweier Zeilen ——
         t3 = Text("first line\nsecond line", font_size=34, color=TEAL,
-                  line_spacing=1.2).move_to([0, -1.0, 0])   # die Parameter "color / line_spacing"
-        win.play(Write(t3), FadeIn(cap("color=TEAL, line_spacing=1.2", t3)), run_time=0.7)
+                  line_spacing=1.2).move_to([0, -0.75, 0])   #param "color / line_spacing"
+        cap_line.become(Text("color=TEAL,  line_spacing=1.2", font_size=24,
+                             color=GREY_B).to_edge(DOWN))
+        win.play(Write(t3), run_time=1.3)
 
         # —— t2c: eine bestimmte Teilzeichenkette eigens einfärben ——
         t4 = Text("red green blue", font_size=34,
-                  t2c={"red": RED, "green": GREEN, "blue": BLUE}).move_to([0, -2.3, 0])   # der Parameter "t2c"
-        win.play(Write(t4), FadeIn(cap('t2c={"red": RED, …}', t4)), run_time=0.7)
-        win.play(Wait(0.5))   # anhalten, um das Ergebnis zu sehen
+                  t2c={"red": RED, "green": GREEN, "blue": BLUE}).move_to([0, -1.95, 0])   #param "t2c"
+        cap_line.become(Text('t2c={"red": RED, "green": GREEN, "blue": BLUE}',
+                             font_size=24, color=GREY_B).to_edge(DOWN))
+        win.play(Write(t4), run_time=1.3)
+        win.play(Wait(1.6))   #hold to view the result
         win.close()   # das RTM-Fenster schließen
 
 
@@ -122,23 +131,23 @@ class MarkupDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("08-MarkupText", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.4)   # den Titel schreiben
+        win.play(Write(title), run_time=0.9)   # den Titel schreiben
 
         # —— Markup-Syntax: <b> / <i> / <span foreground=…> ——
         m1 = MarkupText('<b>bold</b> and <i>italic</i>',
                         font_size=36).move_to([0, 1.3, 0])   # der Parameter "text" (Pango-Markup)
-        win.play(Write(m1), FadeIn(cap('MarkupText("<b>…</b> <i>…</i>")', m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap('MarkupText("<b>…</b> <i>…</i>")', m1)), run_time=1.5)
 
         # —— color / font_size: die Gesamtfarbe und Schriftgröße (Farben im Markup haben Vorrang) ——
         m2 = MarkupText('colored markup text',
                         font_size=32, color=TEAL).move_to([0, 0.0, 0])   # die Parameter "color / font_size"
-        win.play(Write(m2), FadeIn(cap("color=TEAL", m2)), run_time=0.8)
+        win.play(Write(m2), FadeIn(cap("color=TEAL", m2)), run_time=1.5)
 
         # —— line_spacing / justify: mehrere Zeilen und Ausrichtung ——
         m3 = MarkupText("line one\nline two is longer", font_size=30,
                         line_spacing=1.4).move_to([0, -1.5, 0])   # der Parameter "line_spacing"
-        win.play(Write(m3), FadeIn(cap("line_spacing=1.4", m3)), run_time=0.8)
-        win.play(Wait(0.5))   # anhalten, um das Ergebnis zu sehen
+        win.play(Write(m3), FadeIn(cap("line_spacing=1.4", m3)), run_time=1.5)
+        win.play(Wait(1.6))   # anhalten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -184,23 +193,23 @@ class ParagraphDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("08-Paragraph", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.4)   # den Titel schreiben
+        win.play(Write(title), run_time=0.9)   # den Titel schreiben
 
         # —— jedes Positionsargument ist ein Block; alignment steuert den gesamten Block ——
         p1 = Paragraph("first paragraph", "second paragraph", "third",
                        alignment="left", font_size=32).move_to([-0.6, 0.9, 0])   # die Parameter "*text / alignment"
-        win.play(Write(p1), FadeIn(cap('alignment="left"', p1)), run_time=0.8)
+        win.play(Write(p1), FadeIn(cap('alignment="left"', p1)), run_time=1.5)
 
         # —— line_spacing: Abstand zwischen den Blöcken ——
         p2 = Paragraph("tight", "spacing", line_spacing=0.6,
                        alignment="center", font_size=32).move_to([-0.6, -1.4, 0])   # der Parameter "line_spacing"
-        win.play(Write(p2), FadeIn(cap("line_spacing=0.6", p2)), run_time=0.8)
+        win.play(Write(p2), FadeIn(cap("line_spacing=0.6", p2)), run_time=1.5)
 
         # —— **kwargs durchgereicht: Farbe / Schrift ——
         p3 = Paragraph("colored", "paragraph", font_size=32, color=ORANGE,
                        font="Arial").move_to([2.6, -1.4, 0])   # die Parameter "**kwargs (color / font)"
-        win.play(Write(p3), FadeIn(cap("color=ORANGE, font=Arial", p3)), run_time=0.8)
-        win.play(Wait(0.5))   # anhalten, um das Ergebnis zu sehen
+        win.play(Write(p3), FadeIn(cap("color=ORANGE, font=Arial", p3)), run_time=1.5)
+        win.play(Wait(1.6))   # anhalten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 
 
@@ -246,13 +255,13 @@ class RegisterFontDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("08-register_font", font_size=30, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.4)   # den Titel schreiben
+        win.play(Write(title), run_time=0.9)   # den Titel schreiben
 
         # —— Verwendung: eine Schriftdatei in einem with-Block registrieren; ein im Block erzeugtes Text kann diesen Familiennamen verwenden ——
         font_file = r"C:\Windows\Fonts\arial.ttf"   # der Parameter "font_file": Pfad zur Schriftdatei
         with register_font(font_file):   # der Parameter "font_file"
             t1 = Text("Registered: Arial", font="Arial", font_size=44).move_to([0, 0.9, 0])
-            win.play(Write(t1), FadeIn(cap("with register_font(arial.ttf): Text(..., font=\"Arial\")", t1)), run_time=0.8)
+            win.play(Write(t1), FadeIn(cap("with register_font(arial.ttf): Text(..., font=\"Arial\")", t1)), run_time=1.5)
 
         # —— derselbe Familienname außerhalb des Blocks: bereits im Schrift-Cache, daher wird weiterhin gelayoutet ——
         t2 = Text("outside the with-block", font="Arial", font_size=36,
@@ -262,7 +271,7 @@ class RegisterFontDemo(Scene):
         # —— Kontrollfall ohne Registrierung: ein Familienname, den das System nicht kennt, warnt und fällt zurück ——
         t3 = Text("fallback family", font_size=36, color=GREY_B).move_to([0, -2.2, 0])
         win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=0.8)
-        win.play(Wait(0.5))   # anhalten, um das Ergebnis zu sehen
+        win.play(Wait(1.6))   # anhalten, um das Ergebnis zu sehen
         win.close()   # das RTM-Fenster schließen
 ```
 

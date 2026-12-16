@@ -98,6 +98,10 @@ class DrawBorderThenFill(Animation):
             text_root._letter_alphas = {
                 i: alpha_by_id.get(id(letter), 0.0)
                 for i, letter in enumerate(letters)}
+            # RTM's own Write keeps full glyph points and reveals the outline
+            # through `_send_text_write`'s progressive cut; clear any marker a
+            # previous manim-native Write left on this Text.
+            text_root.__dict__.pop('_letter_alphas_precut', None)
 
     @staticmethod
     def _text_roots(mob):
@@ -200,6 +204,7 @@ class DrawBorderThenFill(Animation):
             if isinstance(node, _Text):
                 letters = getattr(node, 'submobjects', None) or ()
                 node._letter_alphas = {i: 1.0 for i in range(len(letters))}
+                node.__dict__.pop('_letter_alphas_precut', None)
             else:
                 getattr(node, '__dict__', {}).pop('_letter_alphas', None)
         for tm in self._point_targets(mob):

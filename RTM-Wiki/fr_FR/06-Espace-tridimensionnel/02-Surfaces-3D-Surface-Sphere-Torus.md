@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # basse résolution : réduit le temps de rendu tout en gardant les faces lisibles
         self.add(surf)   # ajoute la surface à la scène
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # définit une vue oblique
-        win.play(Wait(0.8))   # pause de 0,8 s pour voir le damier bleu par défaut
+        win.play(Wait(1.5))   # pause de 0,8 s pour voir le damier bleu par défaut
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # méthode : recolore le damier sur place
-        win.play(Wait(0.6))   # pause de 0,6 s pour voir les nouvelles couleurs
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # anime une orbite de 90°
-        win.play(Wait(0.4))   # pause de 0,4 s et termine
+        win.play(Wait(1.2))   # pause de 0,6 s pour voir les nouvelles couleurs
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # anime une orbite de 90°
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_range découpe l'hémisphère supérieur
         half.set_color(RED)   # recolore : le paramètre "color=" d'une sous-classe de Surface n'a aucun effet ; appelez set_color après la construction
         half.shift(RIGHT * 2.5)   # place-la à droite
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # étiquette en bas à gauche
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # étiquette en bas à droite
-        self.add(full, half, tag1, tag2)   # ajoute les deux sphères et les étiquettes à la scène
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # définit une vue oblique
-        win.play(Wait(0.8))   # pause de 0,8 s pour voir la forme de la calotte sphérique
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # anime une orbite de 90°
-        win.play(Wait(0.4))   # pause de 0,4 s et termine
+        win.play(Wait(1.5))   # pause de 0,8 s pour voir la forme de la calotte sphérique
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anime une orbite de 90°
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_range découpe la moitié du tube
         half.set_color(GREEN)   # recolore : le paramètre "color=" d'une sous-classe de Surface n'a aucun effet ; appelez set_color après la construction
         half.shift(RIGHT * 2.5)   # place-le à droite
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # étiquette en bas à gauche
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # étiquette en bas à droite
-        self.add(full, half, tag1, tag2)   # ajoute les deux tores et les étiquettes à la scène
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # définit une vue oblique
-        win.play(Wait(0.8))   # pause de 0,8 s pour voir la section du demi-tube
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # anime une orbite de 90°
-        win.play(Wait(0.4))   # pause de 0,4 s et termine
+        win.play(Wait(1.5))   # pause de 0,8 s pour voir la section du demi-tube
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anime une orbite de 90°
+        win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
 ```
 

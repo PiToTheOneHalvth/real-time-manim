@@ -36,10 +36,10 @@ class SetColorDemo(Scene):
         kid = Square(color=YELLOW, side_length=0.8, fill_opacity=0.9)   # 작은 노란색 사각형
         g = Group(sq, kid)   # 작은 사각형을 서브모브젝트로 그룹에 넣어요
         self.add(g)   # 씬에 추가해요
-        win.play(g.animate.set_color(ORANGE), run_time=0.6)   # 기본 family=True: 서브모브젝트를 포함해 그룹 전체를 바꿔요
-        win.play(g.animate.set_color(GREEN, family=False), run_time=0.6)   # family=False: 그룹 자신의 속성만 바꿔요
+        win.play(g.animate.set_color(ORANGE), run_time=1.2)   # 기본 family=True: 서브모브젝트를 포함해 그룹 전체를 바꿔요
+        win.play(g.animate.set_color(GREEN, family=False), run_time=1.2)   # family=False: 그룹 자신의 속성만 바꿔요
         print("sq =", sq.get_color(), "| kid =", kid.get_color())   # 서브모브젝트는 주황색으로 남아요: family=False는 아래로 전파되지 않아요
-        win.play(Wait(0.4))   # 0.4초 대기해요
+        win.play(Wait(1.6))   # 1.6초 대기해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -86,20 +86,20 @@ class GradientDemo(Scene):
         r1 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   # 네 개의 사각형이 한 줄로 있어요
         r1.arrange(RIGHT, buff=0.25).shift(UP * 2.2)
         self.add(r1)   # 씬에 추가해요
-        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=0.5)   # 그룹 전체에 걸친 그라디언트: 네 사각형이 중간 색을 순서대로 가져가요
+        win.play(r1.animate.set_color_by_gradient(BLUE, RED), run_time=1.0)   # 그룹 전체에 걸친 그라디언트: 네 사각형이 중간 색을 순서대로 가져가요
         r2 = VGroup(*[Square(side_length=0.8) for _ in range(4)])   # 두 번째 줄
         r2.arrange(RIGHT, buff=0.25).shift(UP * 0.7)
         self.add(r2)   # 씬에 추가해요
-        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=0.5)   # 서브모브젝트를 하나씩 직접 색칠해요(동등한 구현)
+        win.play(r2.animate.set_submobject_colors_by_gradient(GREEN, PURPLE), run_time=1.0)   # 서브모브젝트를 하나씩 직접 색칠해요(동등한 구현)
         r3 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   # 세 번째 줄: 크기가 다른 원들
         r3.arrange(RIGHT, buff=0.35).shift(DOWN * 1.0)
         self.add(r3)   # 씬에 추가해요
-        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=0.5)   # 방사형: 중심으로부터의 거리로 색을 가져와요
+        win.play(r3.animate.set_colors_by_radial_gradient(radius=1.6, inner_color=WHITE, outer_color=BLUE), run_time=1.0)   # 방사형: 중심으로부터의 거리로 색을 가져와요
         r4 = VGroup(*[Circle(radius=0.2 + 0.15 * i) for i in range(3)])   # 네 번째 줄
         r4.arrange(RIGHT, buff=0.35).shift(DOWN * 2.4)
         self.add(r4)   # 씬에 추가해요
-        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=0.5)   # 위와 동일해요
-        win.play(Wait(0.4))   # 0.4초 대기해요
+        win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=1.0)   # 위와 동일해요
+        win.play(Wait(1.6))   # 1.6초 대기해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -141,10 +141,10 @@ class FadeDemo(Scene):
         f1 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(LEFT * 2.5)   # 왼쪽: 색을 혼합해요
         f2 = Square(color=BLUE, side_length=1.4, fill_opacity=0.8).shift(RIGHT * 2.5)   # 오른쪽: 흐리게 해요
         self.add(f1, f2)   # 씬에 추가해요
-        win.play(f1.animate.fade_to(RED, 0.7), run_time=0.6)   # 빨강 쪽으로 70% 혼합해요
-        win.play(f2.animate.fade(darkness=0.6), run_time=0.6)   # 벡터 객체를 60% 흐리게 해요
+        win.play(f1.animate.fade_to(RED, 0.7), run_time=1.2)   # 빨강 쪽으로 70% 혼합해요
+        win.play(f2.animate.fade(darkness=0.6), run_time=1.2)   # 벡터 객체를 60% 흐리게 해요
         print("f1 =", f1.get_color(), "| f2 =", f2.get_color())   # 색을 읽어 확인해요
-        win.play(Wait(0.4))   # 0.4초 대기해요
+        win.play(Wait(1.6))   # 1.6초 대기해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -185,16 +185,16 @@ class GetMatchDemo(Scene):
         b = Square(color=GREEN, side_length=1.4).shift(RIGHT * 3.0 + UP * 1.2)   # 초록 사각형
         self.add(a, b)   # 씬에 추가해요
         print("a =", a.get_color())   # 현재 색을 읽어요
-        win.play(a.animate.match_color(b), run_time=0.6)   # a의 색을 b의 색으로 설정해요
+        win.play(a.animate.match_color(b), run_time=1.2)   # a의 색을 b의 색으로 설정해요
         print("after match: a =", a.get_color(), "b =", b.get_color())
         w = Text("color", font_size=38, color=WHITE).shift(DOWN * 1.6)   # 흰색 텍스트: 글리프를 개별적으로 색칠할 수 있어요
         w[0:2].set_color(RED)   # 처음 두 글자만 빨간색으로 칠해요
         self.add(w)   # 씬에 추가해요
-        win.play(FadeIn(w), run_time=0.4)   # 텍스트를 페이드 인해요
-        win.play(Wait(0.5))   # 처음 두 글자가 빨간색인지 확인해요
+        win.play(FadeIn(w), run_time=0.9)   # 텍스트를 페이드 인해요
+        win.play(Wait(1.0))   # 처음 두 글자가 빨간색인지 확인해요
         w.to_original_color()   # 전체를 self.color로 초기화해요: 글리프 개별 색이 지워져요
         print("after reset w =", w.get_color())   # 속성은 검은색을 출력해요 (Text의 color 기본값은 검은색이에요)
-        win.play(Wait(0.5))   # 모든 글리프가 복원되었는지 확인해요
+        win.play(Wait(1.6))   # 모든 글리프가 복원되었는지 확인해요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -236,13 +236,13 @@ class ZIndexDemo(Scene):
         zA = Square(color=RED, side_length=2.2, fill_opacity=0.85).shift(LEFT * 2.2)   # 빨간 사각형
         zB = Square(color=BLUE, side_length=2.2, fill_opacity=0.85).shift(LEFT * 1.3)   # 파란 사각형
         self.add(zA, zB)   # 나중에 추가된 파란색이 위에 있어요(같은 레벨이면 삽입 순서를 따라요)
-        win.play(Wait(0.5))   # 먼저 기본 겹침 순서를 봐요
+        win.play(Wait(1.0))   # 먼저 기본 겹침 순서를 봐요
         zA.set_z_index(2)   # 빨간 레벨을 2로 설정해요: 즉시 위층으로 올라서요
-        win.play(Wait(0.5))   # 빨간색이 파란색을 덮는 걸 보기 위해 잠시 멈춰요
+        win.play(Wait(1.0))   # 빨간색이 파란색을 덮는 걸 보기 위해 잠시 멈춰요
         zB.set_z(3.0)   # 파란색에 z 좌표를 줘요(2D 캔버스에서는 위치 변화 없음)
         zB.set_z_index_by_z_Point3D()   # 파란 레벨 = 중심 z 좌표 = 3: 다시 덮어요
         print("z_index:", zA.z_index, zB.z_index)   #2 3
-        win.play(Wait(0.5))   # 파란색이 빨간색을 덮는 걸 보기 위해 잠시 멈춰요
+        win.play(Wait(1.6))   # 파란색이 빨간색을 덮는 걸 보기 위해 잠시 멈춰요
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -290,18 +290,18 @@ class BgRectDemo(Scene):
         bg.arrange(RIGHT, buff=0)
         self.add(bg)   # 복잡한 배경
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   # 흰색 텍스트
-        txt.add_background_rectangle(color=BLACK, opacity=0.75)   # 뒤에 반투명 검은 블록을 놓아요
+        txt.add_background_rectangle(color=BLACK, opacity=0.95)   # 뒤에 반투명 검은 블록을 놓아요
         self.add(txt)
-        win.play(FadeIn(bg), FadeIn(txt), run_time=0.6)   # 배경과 텍스트를 함께 페이드 인해요
+        win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   # 배경과 텍스트를 함께 페이드 인해요
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
-        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.7)   # 각 글자에 자기 블록을 줘요
+        duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   # 각 글자에 자기 블록을 줘요
         self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
-        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.7)   # 정점이 있는 각 구성원에게 자기 블록을 줘요
+        rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   # 정점이 있는 각 구성원에게 자기 블록을 줘요
         self.add(rings)
-        win.play(FadeIn(duo), FadeIn(rings), run_time=0.5)   # 두 그룹을 페이드 인해요
-        win.play(Wait(0.4))   # 0.4초 대기해요
+        win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   # 두 그룹을 페이드 인해요
+        win.play(Wait(1.6))   # 1.6초 대기해요
         win.close()   # RTM 창을 닫아요
 ```
 

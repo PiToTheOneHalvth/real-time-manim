@@ -39,13 +39,13 @@ class AnimateBasicDemo(Scene):
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #紅色方塊
         self.add(s)   #進場景
-        win.play(s.animate.shift(RIGHT * 1.6), run_time=0.5)   #最普通的 “.animate”：平移
-        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=0.6)   #鏈式：一個動畫兩步
-        win.play(s.animate(run_time=0.8, rate_func=there_and_back).shift(DOWN), run_time=0.8)   #play 參數緊跟 “.animate”
+        win.play(s.animate.shift(RIGHT * 1.6), run_time=1.0)   #最普通的 “.animate”：平移
+        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=1.2)   #鏈式：一個動畫兩步
+        win.play(s.animate(run_time=1.5, rate_func=there_and_back).shift(DOWN), run_time=1.5)   #play 參數緊跟 “.animate”
         rect = Rectangle(width=2.0, height=1.0, color=ORANGE, fill_opacity=0.6).shift(RIGHT * 3.5)   #橙色矩形
         self.add(rect)   #進場景
-        win.play(rect.animate.set(width=5.0), run_time=0.5)   #set 配合 animate：按目標尺寸調
-        win.play(Wait(0.4))   #進行 0.4s 的等待
+        win.play(rect.animate.set(width=5.0), run_time=1.0)   #set 配合 animate：按目標尺寸調
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -100,18 +100,6 @@ class PulseSquare(Square):   #自定義子類：給普通方法配專用動畫
         return Transform(self, target, **anim_args)   #返回動畫：平滑變形過去
 
 
-class OverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #左邊：直接調用
-        ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #右邊：animate 調用
-        self.add(ds, ds2)   #進場景
-        ds.pulse(1.4)   #直接調用 → 走普通方法（瞬間變大）
-        win.play(Wait(0.5))   #看清瞬間變化
-        win.play(ds2.animate.pulse(1.4), run_time=0.6)   #“.animate” 調用 → 被替換成返回的動畫（平滑）
-        win.play(Wait(0.4))   #進行 0.4s 的等待
-        win.close()   #關閉 RTM 窗口
 ```
 
 這段代碼在做什麼：`PulseSquare.pulse(1.4)` 平時就是「直接 `scale` 一下」——左塊直接調用，一幀之內變大。
@@ -154,18 +142,6 @@ class FlashSquare(Square):   #只是掛註冊表的載體類
     pass
 
 
-class AddOverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   #註冊：FadeIn 換成 FadeOut
-        print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   #查表：拿到註冊的函數
-        print("override_for(Transform) =", FlashSquare.animation_override_for(Transform))   #沒註冊過：None
-        sq = FlashSquare(color=TEAL, side_length=1.4, fill_opacity=0.7)   #青色方塊
-        self.add(sq)   #進場景
-        win.play(FadeIn(sq), run_time=0.6)   #寫的是 FadeIn，註冊表把它換成了 FadeOut（可見對象當場淡出）
-        win.play(Wait(0.4))   #進行 0.4s 的等待
-        win.close()   #關閉 RTM 窗口
 ```
 
 這段代碼在做什麼：整個過程分三步。

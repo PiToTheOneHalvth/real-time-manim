@@ -113,7 +113,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 
         title = Text("TypeWithCursor / UntypeWithCursor",
                      font_size=34, color=GREEN).to_edge(UP)   #le titre n'utilise que de l'ASCII : le repli de police reste fiable dans les deux moteurs
-        win.play(Write(title), run_time=0.85)
+        win.play(Write(title), run_time=1.5)
 
         # —— étape 1 : TypeWithCursor(text, cursor, buff, keep_cursor_y,
         #                           leave_cursor_on, time_per_char, ...) ——
@@ -127,7 +127,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
         txt01 = Text("Inserting", color=PURPLE, font_size=52).next_to(sig1, DOWN, buff=0.6)
         cur01 = Rectangle(color=RED, fill_color=RED, fill_opacity=1,   # couleur du curseur : définie à la création du curseur
                           height=1.0, width=0.14).move_to(txt01[0])
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             TypeWithCursor(
                 txt01,                                # paramètre text ✓
@@ -139,7 +139,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
                 reverse_rate_function=False,          # paramètre reverse_rate_function=False ✓
                 introducer=True,                      # paramètre introducer=True ✓ (ajouté à la scène avant lecture)
             ),
-            Wait(1.6),                                # un peu plus long que le run_time automatique (=0.14*9=1.26s) pour que la dernière image atteigne alpha 1
+            Wait(2.5),                                # un peu plus long que le run_time automatique (=0.14*9=1.26s) pour que la dernière image atteigne alpha 1
         )
         win.play(                                     # exemple de la page : faire clignoter le curseur deux fois après la saisie
             Blink(
@@ -148,9 +148,9 @@ class Page_01b_Typing_with_a_Cursor(Scene):
                 time_off=0.3,                         # paramètre time_off=0.3 ✓
                 blinks=2,                             # paramètre blinks=2 ✓
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(FadeOut(sig1), FadeOut(txt01), FadeOut(cur01), run_time=0.5)
+        win.play(FadeOut(sig1), FadeOut(txt01), FadeOut(cur01), run_time=1.0)
 
         # —— étape 2 : UntypeWithCursor(text, cursor, ..., reverse_rate_function=True,
         #                             introducer=False, remover=True) ——
@@ -164,7 +164,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
         txt02 = Text("Deleting", color=PURPLE, font_size=52).next_to(sig2, DOWN, buff=0.6)
         cur02 = Rectangle(color=RED, fill_color=RED, fill_opacity=1,
                           height=1.0, width=0.14).move_to(txt02[0])
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         self.add(txt02, cur02)                        # paramètre introducer=False → ajouté à la scène à la main d'abord
         win.play(
             UntypeWithCursor(
@@ -178,13 +178,18 @@ class Page_01b_Typing_with_a_Cursor(Scene):
                 introducer=False,                     # paramètre introducer=False ✓ (contrairement au True du parent)
                 remover=True,                         # paramètre remover=True ✓ (retiré de la scène une fois terminé)
             ),
-            Wait(1.6),                                # comme ci-dessus : étirer la durée pour que la dernière image atteigne alpha 1
+            Wait(2.5),                                # comme ci-dessus : étirer la durée pour que la dernière image atteigne alpha 1
         )
-        win.play(FadeOut(sig2), run_time=0.5)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig2), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01b_Typing_with_a_Cursor,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Typing-with-a-Cursor.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Ce que fait ce code : deux segments, un pour la saisie en avant et un pour la suppression en inverse.

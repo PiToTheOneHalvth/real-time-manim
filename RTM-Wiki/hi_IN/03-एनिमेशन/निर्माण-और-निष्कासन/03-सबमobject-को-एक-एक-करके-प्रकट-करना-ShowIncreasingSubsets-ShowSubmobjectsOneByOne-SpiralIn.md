@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # एक-एक करके प्रकट होने वाली चार आकृतियाँ
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         self.add(g1)   # निर्माण के समय सबमobject set_opacity(0) होते हैं, इसलिए पहले दृश्य में जोड़ें
         win.play(
             ShowIncreasingSubsets(                  # पैरामीटर "group"
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # पैरामीटर "suspend_mobject_updating"
                 int_func=np.floor,                  # पैरामीटर "int_func": प्रकट संख्या को गोल करें
                 reverse_rate_function=False,        # पैरामीटर "reverse_rate_function"
-                run_time=2.0,                       # पैरामीटर "run_time"
+                run_time=3.2,                       # पैरामीटर "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # बारी-बारी चमकने वाली चार आकृतियाँ
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         self.add(g2)   # निर्माण के समय 0 पर सेट होता है, इसलिए पहले दृश्य में जोड़ें
         win.play(
             ShowSubmobjectsOneByOne(                # पैरामीटर "group"
                 g2,
                 int_func=np.ceil,                   # पैरामीटर "int_func": गोलन फ़ंक्शन
-                run_time=2.0,                       # पैरामीटर "run_time"
+                run_time=3.2,                       # पैरामीटर "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो पंक्ति का सिग्नेचर लेबल
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # सर्पिल के साथ उड़कर आने वाली चार आकृतियाँ
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         # पहले से न जोड़ें: SpiralIn निर्माण के समय सबमobject को सर्पिल प्रारंभ पर ले जाता है और introducer के रूप में दृश्य में प्रवेश करता है
         win.play(
             SpiralIn(g3,                            # पैरामीटर "shapes"
                      scale_factor=6,                # पैरामीटर "scale_factor": गैर-डिफ़ॉल्ट 8
                      fade_in_fraction=0.3,          # पैरामीटर "fade_in_fraction"
-                     run_time=1.8),                 # पैरामीटर "run_time"
-            run_time=1.8,
+                     run_time=2.9),                 # पैरामीटर "run_time"
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

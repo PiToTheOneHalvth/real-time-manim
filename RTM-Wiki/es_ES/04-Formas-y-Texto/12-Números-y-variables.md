@@ -60,7 +60,7 @@ class DecimalNumberDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-DecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.4)   # escribir el título
+        win.play(Write(title), run_time=0.9)   # escribir el título
         caps = VGroup()   # cada leyenda de esta sección: se desvanece con los números al cambiar de sección, para que nada se solape
         def c(text, mob, buff=0.3):
             m = cap(text, mob, buff)
@@ -72,53 +72,53 @@ class DecimalNumberDemo(Scene):
         d2 = DecimalNumber(3.14159, num_decimal_places=5).move_to([-2.2, 2.0, 0])   # el parámetro "num_decimal_places"
         d3 = DecimalNumber(3.14159, num_decimal_places=2, show_ellipsis=True).move_to([1.2, 2.0, 0])   # el parámetro "show_ellipsis"
         win.play(Write(d1), FadeIn(c("default 2 places", d1)), run_time=0.5)
-        win.play(Write(d2), FadeIn(c("num_decimal_places=5", d2)), run_time=0.5)
-        win.play(Write(d3), FadeIn(c("show_ellipsis=True", d3)), run_time=0.5)
+        win.play(Write(d2), FadeIn(c("num_decimal_places=5", d2)), run_time=1.0)
+        win.play(Write(d3), FadeIn(c("show_ellipsis=True", d3)), run_time=1.0)
 
         # —— include_sign / group_with_commas: signo y separadores de miles ——
         d4 = DecimalNumber(3.14, include_sign=True).move_to([-5.2, 0.6, 0])   # el parámetro "include_sign"
         d5 = DecimalNumber(1234567.89, group_with_commas=True).move_to([-2.0, 0.6, 0])   # el parámetro "group_with_commas=True"
         d6 = DecimalNumber(1234567.89, group_with_commas=False).move_to([2.0, 0.6, 0])
-        win.play(Write(d4), FadeIn(c("include_sign=True", d4)), run_time=0.5)
-        win.play(Write(d5), FadeIn(c("commas=True", d5)), run_time=0.5)
-        win.play(Write(d6), FadeIn(c("commas=False", d6)), run_time=0.5)
+        win.play(Write(d4), FadeIn(c("include_sign=True", d4)), run_time=1.0)
+        win.play(Write(d5), FadeIn(c("commas=True", d5)), run_time=1.0)
+        win.play(Write(d6), FadeIn(c("commas=False", d6)), run_time=1.0)
 
         # —— digit_buff_per_font_unit / unit + unit_buff_per_font_unit ——
         d7 = DecimalNumber(2024, num_decimal_places=0, digit_buff_per_font_unit=0.06,
                            font_size=60).move_to([-5.0, -1.0, 0])   # los parámetros "digit_buff_per_font_unit / font_size"
         d8 = DecimalNumber(3.14, unit=r"\pi", unit_buff_per_font_unit=0.02).move_to([-1.6, -1.0, 0])   # los parámetros "unit / unit_buff_per_font_unit"
-        win.play(Write(d7), FadeIn(c("digit_buff=0.06", d7)), run_time=0.5)
-        win.play(Write(d8), FadeIn(c("unit=pi", d8)), run_time=0.5)
+        win.play(Write(d7), FadeIn(c("digit_buff=0.06", d7)), run_time=1.0)
+        win.play(Write(d8), FadeIn(c("unit=pi", d8)), run_time=1.0)
 
         # —— mob_class / include_background_rectangle / stroke_width / fill_opacity ——
         d9 = DecimalNumber(42, num_decimal_places=0, mob_class=Text).move_to([2.0, -1.0, 0])   # el parámetro "mob_class"
         d10 = DecimalNumber(7, num_decimal_places=0, include_background_rectangle=True,
                             stroke_width=2, fill_opacity=0.6,
                             color=ORANGE).move_to([4.6, -1.0, 0])   # los parámetros "include_background_rectangle / stroke_width / fill_opacity"
-        win.play(Write(d9), FadeIn(c("mob_class=Text", d9)), run_time=0.5)
+        win.play(Write(d9), FadeIn(c("mob_class=Text", d9)), run_time=1.0)
         win.play(Write(d10), FadeIn(c("bg rect + stroke + fill", d10)), run_time=0.5)
-        win.play(FadeOut(VGroup(d1, d2, d3, d4, d5, d6, d7, d8, d9, d10)), FadeOut(caps), run_time=0.4)
+        win.play(FadeOut(VGroup(d1, d2, d3, d4, d5, d6, d7, d8, d9, d10)), FadeOut(caps), run_time=0.9)
 
         # —— edge_to_fix: qué borde permanece fijo cuando cambia el valor (el número no "vibra") ——
         left = DecimalNumber(9.99, edge_to_fix=LEFT, font_size=60).move_to([-3.2, 1.4, 0])   # el parámetro "edge_to_fix=LEFT"
         right = DecimalNumber(9.99, edge_to_fix=RIGHT, font_size=60).move_to([1.6, 1.4, 0]).align_to([1.6, 0, 0], RIGHT)
         win.play(Write(left), Write(right),
-                 FadeIn(cap("edge_to_fix=LEFT", left)), FadeIn(cap("edge_to_fix=RIGHT", right)), run_time=0.6)
+                 FadeIn(cap("edge_to_fix=LEFT", left)), FadeIn(cap("edge_to_fix=RIGHT", right)), run_time=1.2)
         left.set_value(100.0)   # el método "set_value(number)"
         right.set_value(100.0)
-        win.play(Write(left), Write(right), run_time=0.6)   # observar qué borde no se movió
+        win.play(Write(left), Write(right), run_time=1.2)   # observar qué borde no se movió
 
         # —— get_value / increment_value ——
         n = DecimalNumber(5, num_decimal_places=0, font_size=60).move_to([-1.0, -1.6, 0])
         c7 = cap("get_value()=%s" % n.get_value(), n)
-        win.play(FadeIn(n), FadeIn(c7), run_time=0.5)   # el método "get_value()"
+        win.play(FadeIn(n), FadeIn(c7), run_time=1.0)   # el método "get_value()"
         n.increment_value(3)   # el método "increment_value(delta_t)"
         c7.become(cap("increment_value(3) -> %s" % n.get_value(), n))
-        win.play(Write(n), run_time=0.5)
+        win.play(Write(n), run_time=1.0)
         n.increment_value(-1)
         c7.become(cap("increment_value(-1) -> %s" % n.get_value(), n))
-        win.play(Write(n), run_time=0.5)
-        win.play(Wait(0.4))   # esperar para ver el resultado
+        win.play(Write(n), run_time=1.0)
+        win.play(Wait(1.6))   # esperar para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -176,30 +176,30 @@ class IntegerDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-Integer", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.4)   # escribir el título
+        win.play(Write(title), run_time=0.9)   # escribir el título
 
         # —— num_decimal_places=0 por defecto: sin punto decimal ——
         i1 = Integer(7).move_to([-5.0, 1.8, 0])   # el parámetro "number"
         i2 = Integer(-42, font_size=60).move_to([-2.4, 1.8, 0])
         i3 = Integer(2024, include_sign=True).move_to([1.4, 1.8, 0])   # los demás parámetros se comparten con DecimalNumber
-        win.play(Write(i1), FadeIn(cap("Integer(7)", i1)), run_time=0.5)
-        win.play(Write(i2), FadeIn(cap("Integer(-42)", i2)), run_time=0.5)
-        win.play(Write(i3), FadeIn(cap("include_sign=True", i3)), run_time=0.5)
+        win.play(Write(i1), FadeIn(cap("Integer(7)", i1)), run_time=1.0)
+        win.play(Write(i2), FadeIn(cap("Integer(-42)", i2)), run_time=1.0)
+        win.play(Write(i3), FadeIn(cap("include_sign=True", i3)), run_time=1.0)
 
         # —— num_decimal_places debe ser 0 para la versión entera (escribir 2 hace aparecer decimales) ——
         i4 = Integer(5, num_decimal_places=0).move_to([-4.2, -0.2, 0])   # el parámetro "num_decimal_places"
         i5 = DecimalNumber(5, num_decimal_places=2).move_to([-1.6, -0.2, 0])
         win.play(Write(i4), Write(i5),
-                 FadeIn(cap("Integer vs DecimalNumber", i4)), run_time=0.6)
+                 FadeIn(cap("Integer vs DecimalNumber", i4)), run_time=1.2)
 
         # —— combinarlo con un ValueTracker para "contar hacia arriba": set_value dentro del updater ——
         t = ValueTracker(0)   # el número animable
         counter = Integer(0, font_size=72, color=TEAL).move_to([3.6, -0.6, 0])
         counter.add_updater(lambda m: m.set_value(int(t.get_value())))   # el método "set_value"
         win.play(FadeIn(counter), FadeIn(t), FadeIn(cap("tracker drives counter 0 -> 100", counter, buff=0.6)), run_time=0.6)
-        win.play(t.animate.set_value(100), run_time=2.0)   # el número se mueve y la visualización lo sigue
-        win.play(FadeIn(cap("get_value()=%s" % counter.get_value(), counter, buff=1.3)), run_time=0.4)   # el método "get_value()"
-        win.play(Wait(0.4))   # esperar para ver el resultado
+        win.play(t.animate.set_value(100), run_time=3.2)   # el número se mueve y la visualización lo sigue
+        win.play(FadeIn(cap("get_value()=%s" % counter.get_value(), counter, buff=1.3)), run_time=0.9)   # el método "get_value()"
+        win.play(Wait(1.6))   # esperar para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -253,31 +253,31 @@ class VariableDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-Variable", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.4)   # escribir el título
+        win.play(Write(title), run_time=0.9)   # escribir el título
 
         # —— por defecto: var_type=DecimalNumber, num_decimal_places=2 ——
         v1 = Variable(2.5, "v").move_to([-4.4, 1.6, 0])   # los parámetros "var / label"
-        win.play(Write(v1), FadeIn(cap('Variable(2.5, "v")', v1)), run_time=0.6)
+        win.play(Write(v1), FadeIn(cap('Variable(2.5, "v")', v1)), run_time=1.2)
 
         # —— num_decimal_places + una etiqueta de fórmula ——
         v2 = Variable(3.14159, r"{a}_{i}", num_decimal_places=4).move_to([-0.6, 1.6, 0])   # los parámetros "label (LaTeX) / num_decimal_places"
-        win.play(Write(v2), FadeIn(cap("num_decimal_places=4", v2)), run_time=0.6)
+        win.play(Write(v2), FadeIn(cap("num_decimal_places=4", v2)), run_time=1.2)
 
         # —— var_type: renderizar el valor con Integer; la etiqueta también puede darse directamente como un Text ——
         v3 = Variable(2024, Text("count", font_size=30), var_type=Integer).move_to([3.4, 1.6, 0])   # el parámetro "var_type"
-        win.play(Write(v3), FadeIn(cap("var_type=Integer", v3)), run_time=0.6)
+        win.play(Write(v3), FadeIn(cap("var_type=Integer", v3)), run_time=1.2)
 
         # —— tracker: animar el valor mostrado ——
-        win.play(v1.tracker.animate.set_value(8.75), run_time=1.2)   # el atributo "tracker": un ValueTracker
-        win.play(FadeIn(cap("v1.tracker.animate.set_value(8.75)", v1)), run_time=0.5)
+        win.play(v1.tracker.animate.set_value(8.75), run_time=2.0)   # el atributo "tracker": un ValueTracker
+        win.play(FadeIn(cap("v1.tracker.animate.set_value(8.75)", v1)), run_time=1.0)
 
         # —— los tres atributos: label / value / tracker ——
         info = VGroup(cap("label=%s" % type(v1.label).__name__, v1, buff=1.0),
                       cap("value=%s" % type(v1.value).__name__, v1, buff=1.5),
                       cap("tracker=%s" % type(v1.tracker).__name__, v1, buff=2.0))
-        win.play(FadeIn(info), run_time=0.6)
-        win.play(FadeIn(cap("value.get_value()=%s" % v1.value.get_value(), v1, buff=2.5)), run_time=0.5)
-        win.play(Wait(0.5))   # esperar para ver el resultado
+        win.play(FadeIn(info), run_time=1.2)
+        win.play(FadeIn(cap("value.get_value()=%s" % v1.value.get_value(), v1, buff=2.5)), run_time=1.0)
+        win.play(Wait(1.6))   # esperar para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -336,32 +336,32 @@ class TextDecimalDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("12-TextDecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.4)   # escribir el título
+        win.play(Write(title), run_time=0.9)   # escribir el título
 
         # —— number / num_decimal_places: valor inicial y lugares decimales ——
         t1 = TextDecimalNumber(3.14159).move_to([-5.0, 1.6, 0])   # el parámetro "number" (2 decimales por defecto)
         t2 = TextDecimalNumber(3.14159, num_decimal_places=4).move_to([-1.6, 1.6, 0])   # el parámetro "num_decimal_places"
-        win.play(FadeIn(t1), FadeIn(cap("number=3.14159", t1)), run_time=0.5)
-        win.play(FadeIn(t2), FadeIn(cap("num_decimal_places=4", t2)), run_time=0.5)
+        win.play(FadeIn(t1), FadeIn(cap("number=3.14159", t1)), run_time=1.0)
+        win.play(FadeIn(t2), FadeIn(cap("num_decimal_places=4", t2)), run_time=1.0)
 
         # —— font_size / font: tamaño de fuente y fuente (ambos renderizados con Text, no se necesita LaTeX) ——
         t3 = TextDecimalNumber(2024, num_decimal_places=0, font_size=72,
                                font="Arial").move_to([-4.6, -0.6, 0])   # los parámetros "font_size / font"
-        win.play(FadeIn(t3), FadeIn(cap('font_size=72 font="Arial"', t3)), run_time=0.5)
+        win.play(FadeIn(t3), FadeIn(cap('font_size=72 font="Arial"', t3)), run_time=1.0)
 
         # —— cambiar el valor: set_value lo cambia de inmediato, solo un ValueTracker con un updater lo anima ——
         t4 = TextDecimalNumber(0, num_decimal_places=1, font_size=60,
                                color=TEAL).move_to([1.6, -0.6, 0])
         tracker = ValueTracker(0)
         t4.add_updater(lambda m: m.set_value(tracker.get_value()))   # el método "set_value"
-        win.play(FadeIn(t4), FadeIn(tracker), FadeIn(cap("tracker 0 -> 9.5", t4, buff=0.6)), run_time=0.6)
-        win.play(tracker.animate.set_value(9.5), run_time=1.6)   # el número cambia continuamente
+        win.play(FadeIn(t4), FadeIn(tracker), FadeIn(cap("tracker 0 -> 9.5", t4, buff=0.6)), run_time=1.2)
+        win.play(tracker.animate.set_value(9.5), run_time=2.5)   # el número cambia continuamente
 
         # —— realmente es un Text: todos los atributos de Text funcionan ——
         t5 = TextDecimalNumber(12.5, num_decimal_places=1).move_to([4.4, 1.6, 0])
         win.play(FadeIn(t5), FadeIn(cap("parent = %s" % type(t5).__mro__[1].__name__, t5)), run_time=0.6)
         win.play(FadeIn(cap("accepts only number/font_size/font/num_decimal_places", t5, buff=0.8, size=16)), run_time=0.5)
-        win.play(Wait(0.4))   # esperar para ver el resultado
+        win.play(Wait(1.6))   # esperar para ver el resultado
         win.close()   # cerrar la ventana RTM
 ```
 

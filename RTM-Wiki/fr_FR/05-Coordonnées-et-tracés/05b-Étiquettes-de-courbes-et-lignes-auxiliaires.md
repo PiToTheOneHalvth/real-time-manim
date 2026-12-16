@@ -49,17 +49,17 @@ class ImplicitDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("05b-plot_implicit_curve", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1],
                   x_length=8, y_length=5)   # l'intervalle correspond au rayon 2
         circle = ax.plot_implicit_curve(lambda x, y: x**2 + y**2 - 4,   # « plot_implicit_curve » : la courbe de niveau de f(x,y)=0
-                                        color=TEAL)   # x²+y²=4, c'est-à-dire le cercle de rayon 2
+                                        color=TEAL, min_depth=8, max_quads=6000)   # x²+y²=4, i.e. the circle of radius 2
         lab = Text("plot_implicit_curve(x^2+y^2-4=0)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(circle), run_time=1.2)   # tracer le cercle implicite
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
+        win.play(Create(circle), run_time=2.0)   # tracer le cercle implicite
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -106,7 +106,7 @@ Elle place une étiquette à la position `x_val` donnée sur la courbe (rendue e
 Deux types d'annotation sont illustrés sur la parabole `y=x²` :
 
 - `get_graph_label(x_val=-2, direction=DL, dot=True)` place une étiquette « x² » en bas à gauche et ajoute un point ;
-- `get_T_label(x_val=4, label="x-value")` construit à x=4 un groupe de marquage composé d'un triangle + d'une ligne verticale + d'un texte.
+- `get_T_label(x_val=2.2, label="x-value")` construit à x=4 un groupe de marquage composé d'un triangle + d'une ligne verticale + d'un texte.
 
 ```python
 from real_time_manim import (
@@ -121,24 +121,24 @@ class LabelsDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("05b-graph_label_T_label", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
-        ax = Axes(x_range=[-4, 4, 1], y_range=[-1, 7, 1],
+        ax = Axes(x_range=[-2.8, 2.8, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   # cadrage de la parabole
-        curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # la parabole y=x²
-        lab = Text("get_graph_label(x_val=-2) + get_T_label(x_val=4)",
+        curve = ax.plot(lambda x: x**2, x_range=[-2.6, 2.6], color=PURPLE_B)   # the parabola y=x²
+        lab = Text("get_graph_label(x_val=-2) + get_T_label(x_val=2.2)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(curve), run_time=0.8)   # tracer la parabole
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
+        win.play(Create(curve), run_time=1.5)   # tracer la parabole
 
         label = ax.get_graph_label(curve, "x^2", x_val=-2,   # « get_graph_label » : placer une étiquette à x=-2 sur la courbe
                                    direction=DL, dot=True)   # paramètre « dot » : ajouter aussi un point sur la courbe
-        win.play(FadeIn(label), run_time=0.5)   # l'étiquette et le point apparaissent en fondu
+        win.play(FadeIn(label), run_time=1.0)   # l'étiquette et le point apparaissent en fondu
 
-        t_label = ax.get_T_label(x_val=4, graph=curve,   # « get_T_label » : le groupe de marquage à x=4
+        t_label = ax.get_T_label(x_val=2.2, graph=curve,   # « get_T_label » : le groupe de marquage à x=4
                                  label="x-value")   # triangle + ligne verticale + étiquette textuelle
-        win.play(FadeIn(t_label), run_time=0.5)   # le groupe de marquage T apparaît en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(FadeIn(t_label), run_time=1.0)   # le groupe de marquage T apparaît en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -232,26 +232,26 @@ class SecantDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("05b-secant_slope_group", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
-        ax = Axes(x_range=[-1, 5, 1], y_range=[-1, 7, 1],
+        ax = Axes(x_range=[-1, 3.2, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   # cadrage de la parabole
-        curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # la parabole y=x²
+        curve = ax.plot(lambda x: x**2, x_range=[-1, 2.6], color=PURPLE_B)   # the parabola y=x²
         lab = Text("get_vertical_lines_to_graph(9) + secant(dx=1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(curve), run_time=0.8)   # tracer la parabole
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
+        win.play(Create(curve), run_time=1.5)   # tracer la parabole
 
-        vlines = ax.get_vertical_lines_to_graph(curve, x_range=[0, 4],   # « get_vertical_lines_to_graph » : tracer des lignes pointillées verticales régulièrement jusqu'à la courbe
+        vlines = ax.get_vertical_lines_to_graph(curve, x_range=[0, 2.4],   # « get_vertical_lines_to_graph » : tracer des lignes pointillées verticales régulièrement jusqu'à la courbe
                                                 num_lines=9, color=GREY)   # paramètre « num_lines » : nombre de lignes pointillées
-        win.play(Create(vlines), run_time=0.6)   # tracer le groupe de lignes pointillées verticales
-        win.play(FadeOut(vlines), run_time=0.3)   # retirer les lignes pointillées pour faire de la place au groupe sécant
+        win.play(Create(vlines), run_time=1.2)   # tracer le groupe de lignes pointillées verticales
+        win.play(FadeOut(vlines), run_time=0.8)   # retirer les lignes pointillées pour faire de la place au groupe sécant
 
-        group = ax.get_secant_slope_group(x=2.0, graph=curve, dx=1.0,   # « get_secant_slope_group » : ligne horizontale Δx + ligne verticale Δy + ligne sécante en un seul groupe
+        group = ax.get_secant_slope_group(x=1.6, graph=curve, dx=0.6,   # « get_secant_slope_group » : ligne horizontale Δx + ligne verticale Δy + ligne sécante en un seul groupe
                                           dx_label="dx", dy_label="dy",   # paramètres « dx_label »/« dy_label » : étiquettes à côté des lignes
                                           secant_line_color=GREEN, secant_line_length=4)   # paramètres « secant_line_color »/« secant_line_length » : style de la ligne sécante
-        win.play(FadeIn(group), run_time=0.8)   # le groupe sécant apparaît en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(FadeIn(group), run_time=1.5)   # le groupe sécant apparaît en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

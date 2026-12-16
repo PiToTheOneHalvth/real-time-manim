@@ -67,7 +67,7 @@ record_scene(Demo, "demo_live.mp4")# das Fenster erscheinen und live abspielen l
 
 **Was Sie sehen werden**: ein echtes Fenster erscheint und spielt die Animation bis zum Ende ab (zu Beginn `[Record] Recording to ... at 60 fps`, am Ende `[Record] Captured N frames in X.Xs ... encoding ...`). Die Dauer des aufgezeichneten mp4 entspricht der tatsächlichen Wiedergabe.
 
-> Hinweis: Die Frame-Anzahl dieses Weges **stimmt nicht zwangsläufig mit dem Offline-Rendering überein** — er läuft nach der Echtzeituhr (einschließlich Start-/Abbauzeit des Fensters), und die Aufnahmegeschwindigkeit ist durch die Maschine begrenzt (gemessene Aufnahme ~6,5 Frames/Sekunde, und das Ergebnis wird anhand seiner tatsächlichen Dauer auf 60 fps neu getaktet: dieselbe Animation ergibt offline 114 Frames / 1,90s, live aber 130 Frames / 2,17s). Für frame-genaue, reproduzierbare Ausgabe verwenden Sie `fast_record_scene`.
+> Hinweis: `record_scene` erfasst **Bild für Bild** — der Render-Thread liest pro gezeichnetem Frame einmal den Framebuffer und speist ihn direkt in den Encoder; die Frame-Anzahl entspricht daher dem Offline-Rendering (auf dieser Maschine gemessen: 114 Frames / 1,90 s, so lang wie der Offline-Clip). Dafür braucht es ein sichtbares Fenster; für exakte, reproduzierbare Ausgabe ohne Fenster `fast_record_scene` verwenden.
 
 ## 3. `FramePreview` — Frame-Vorschau (durchblättern, kein Video)
 

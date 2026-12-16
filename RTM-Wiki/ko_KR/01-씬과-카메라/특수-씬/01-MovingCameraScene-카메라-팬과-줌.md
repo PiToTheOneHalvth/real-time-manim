@@ -47,16 +47,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # 프레임 왼쪽의 파란 사각형
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # 프레임 오른쪽의 빨간 사각형
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   # 1번째 줄: 현재 카메라 클래스 이름
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   # 2번째 줄: 뷰 프레임이 있는지
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # 1번째 줄: 현재 카메라 클래스 이름
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # 2번째 줄: 뷰 프레임이 있는지
         ).arrange(DOWN, buff=0.1)   # 두 줄을 세로로 쌓아요
         head.move_to(left)   # 두 줄을 왼쪽 사각형 안에 넣어요; 카메라가 줌인하면 이것들도 같이 커져요
         self.add(left, right, head)   # 세 객체를 씬에 추가해요
-        win.play(FadeIn(left), run_time=0.4)   # 왼쪽 사각형을 페이드인해요
+        win.play(FadeIn(left), run_time=0.9)   # 왼쪽 사각형을 페이드인해요
         if hasattr(self.camera, "frame"):   # "frame"은 "MovingCamera"에만 있어요; 일반 "Camera"는 이 분기에 절대 들어오지 않아요
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   # 프레임을 4로 줄이고 왼쪽으로 옮김 = 줌인
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   # 프레임을 14로 키우고 다시 중앙으로 = 줌아웃
-        win.play(Wait(0.5))   # 0.5초 대기
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # 프레임을 4로 줄이고 왼쪽으로 옮김 = 줌인
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # 프레임을 14로 키우고 다시 중앙으로 = 줌아웃
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -96,12 +96,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   # 인덱스 리스트 0~4를 준비해요
         random.shuffle(order)   # 섞어요; 결과는 생성자 매개변수 "random_seed"가 결정해요
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   # 다섯 가지 색
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   # 섞인 인덱스로 사각형을 만들어요
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   # 왼쪽에서 오른쪽으로 한 줄; 색 순서 = 섞인 순서
-        self.add(tag, g)   # 레이블과 사각형 줄을 씬에 추가해요
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #create squares in shuffled order
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #lay out left to right; colour order = shuffled order
+        order_txt = Text("shuffle order = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #print the order too, so it is easy to compare
+        self.add(tag, g, order_txt)   #add the label, the row of squares and the order note
         print("random_seed=%d shuffled order =" % self.SEED, order)   # 비교할 수 있게 순서를 콘솔에 출력해요
-        win.play(FadeIn(g), run_time=0.5)   # 줄 전체를 페이드인해요
-        win.play(Wait(0.5))   # 0.5초 대기
+        win.play(FadeIn(g), run_time=1.0)   # 줄 전체를 페이드인해요
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫아요
 ```
 
@@ -150,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # 왼쪽 목표
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # 오른쪽 목표
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # 왼쪽 목표
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # 오른쪽 목표
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # 현재 뷰 프레임 너비를 표시해요
 
         def pin(m):   # 레이블을 뷰 프레임 아래쪽에 붙이고 프레임 너비에 맞춰 크기를 조절해서, 화면상 크기가 절대 변하지 않게 해요
@@ -164,12 +166,12 @@ class FrameDemo(MovingCameraScene):
         print("initial frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # 기본값 height 8.0, width 14.222
         self.camera.frame.save_state()   # 현재(전체 뷰) 상태를 기억해 두어 나중에 Restore로 되돌릴 수 있게 해요
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   # 너비만 바꿈 = 줌만, 프레임 중심은 움직이지 않아요
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   # 중심만 바꿈 = 팬만, 줌은 변하지 않아요
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   # 너비만 바꿈 = 줌만, 프레임 중심은 움직이지 않아요
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   # 중심만 바꿈 = 팬만, 줌은 변하지 않아요
         print("after frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # 너비는 위에서 설정한 값 그대로이고, 중심이 a로 이동했어요
-        win.play(Restore(self.camera.frame), run_time=0.8)   # save_state에서 저장한 전체 뷰로 되돌아가요
-        win.play(Wait(0.5))   # 0.5초 대기
+        win.play(Restore(self.camera.frame), run_time=1.5)   # save_state에서 저장한 전체 뷰로 되돌아가요
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫아요
 ```
 

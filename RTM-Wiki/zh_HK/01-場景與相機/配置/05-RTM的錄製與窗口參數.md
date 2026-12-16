@@ -93,22 +93,12 @@ class SceneFormDemo(Scene):
         win.close()   #關閉 RTM 窗口
 
 
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   #同一個場景，改成實例形態
 
 
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   #同一個場景，改成無參可調用形態
 
 
-def run_callable():
-    SceneFormCallable().construct()   #無參可調用形態：一個不收參數的函數，把場景跑完
 
 
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   #類：最常用的形態
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   #實例：自己先建好再傳
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   #無參可調用：流程完全自己寫
 ```
 
 這段代碼在做什麼：三個子類只是把標籤換成了 `scene = class` / `scene = instance` / `scene = callable`，場景內容一模一樣；然後用三條 `fast_record_scene` 調用分別以**類、實例、無參可調用**三種形態錄製，出來的三段畫面對應視頻裏的三格。
@@ -185,13 +175,8 @@ class FpsDemo(Scene):
         win.close()   #關閉 RTM 窗口
 
 
-class FpsDemo60(FpsDemo):
-    FPS = 60   #同一個場景，請求 60 fps
 
 
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   #fps=30：按 30 fps 出片（幀網格也跟着改成 30）
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   #fps=60：同一場景，114 幀
 ```
 
 這段代碼在做什麼：兩段只差調用裏的 `fps=30` / `fps=60`（場景裏只是把數字打到標籤上）。區別全在時間軸上：30 fps 那段 1.90 s 只有 57 幀，60 fps 那段是 114 幀，動作在屏幕上的速度一樣。
@@ -286,6 +271,16 @@ class RecordSceneDemo(Scene):
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   #實時可見窗口錄製：彈窗、按真實時間跑
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   #count_only：只数帧，不采集也不写文件
+    print("count_only 的返回值：", result)   #out_path 照常返回，但磁盘上没有这个文件
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   #segment：按帧区间导出 BMP 目录，不是 MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   #cleanup=False：保留本次运行的临时输出
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   #overwrite=False：目标已存在就报错
+    except FileExistsError as exc:
+        print("overwrite=False 的报错：", exc)   #FileExistsError：target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   #verbose=False：不打进度行
 ```
 
 這段代碼在做什麼：場景內容和前面一樣（標籤換成 `record_scene = live window`），但錄製走的是 `record_scene`——你會看到窗口真的彈出來把動畫播完，控制台打印 `[Record] Recording to ... at 60 fps`，收尾時報告 `Captured N frames in X.Xs (... fps), encoding ...`。
@@ -294,9 +289,7 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 
 <video src="../../../zh_CN/01-场景与相机/配置/assets/RTM output/05-RTM的录制与窗口参数-record_scene.mp4" controls width="560"></video>
 
-> 提醒：實時錄製的**幀數不保證和離線渲染對齊**——它按牆鍾走（含窗口啓動/收尾時間），抓屏速度還受機器性能限制（本機實測約 6.5 幀/秒抓屏，成片按實際時長重排到 60fps，畫面略卡但節奏正確：130 幀 / 2.17s，對比離線的 114 幀 / 1.90s）。
->
-> 要幀級可復現的輸出，用 `fast_record_scene`。
+> 提醒：`record_scene` 是**逐幀擷取**——渲染執行緒每畫完一幀就讀一次 framebuffer 直接送編碼器，所以幀數與離線渲染一致（本機實測 114 幀 / 1.90s，和上面的離線片同長）。它需要一塊可見視窗、按真實時間把動畫播完；要幀級可重現又不想彈窗，用 `fast_record_scene`。
 
 ### 編碼器參數（`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`）
 
@@ -427,7 +420,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   #窗口參數：尺寸 + 是否隱藏
+    SIZE = "MLWindow(960, 540)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）
     W, H = 960, 540   #窗口尺寸：請求多少就出多少（偶數邊長，320–7680）
 
     def construct(self):
@@ -442,17 +435,11 @@ class MLWindowDemo(Scene):
         win.close()   #關閉 RTM 窗口
 
 
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   #換成 1:1：畫面寬度隨像素寬高比變成 8（frame_width = 8 * w / h）
-    W, H = 1080, 1080   #正方形輸出：to_edge(UP) / 居中 依然和 ManimCE 一致
 
 
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   #hidden=True：窗口從不彈出（屏幕放不下的尺寸一律用它）
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   #1:1 輸出：居中元素的位置由 frame_width 決定
 ```
 
-這段代碼在做什麼：`MLWindowDemo` 請求 `MLWindow(1920, 1080)`、`MLWindowBig` 請求 `MLWindow(1080, 1080)`；兩段都 `hidden=True`（離線滿速、不彈窗），標籤把請求的尺寸寫在畫面上。
+這段代碼在做什麼：`MLWindowDemo` 請求 `MLWindow(960, 540)`、`MLWindowBig` 請求 `MLWindow(1080, 1080)`；兩段都 `hidden=True`（離線滿速、不彈窗），標籤把請求的尺寸寫在畫面上。
 
 960×540（16:9）：
 
@@ -535,7 +522,7 @@ def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
 
 背景色是唯一接線的 config 鍵，見 [01-畫質與輸出](01-畫質與輸出.md)。
 
-出片情況：`scene_forms` 342 幀 / 5.70s、`out_path` 114 幀 / 1.90s、`fps-30` 57 幀 / 1.90s（30 fps）、`fps-60` 114 幀 / 1.90s、`mlwindow-540` 與 `mlwindow-1080` 各 114 幀 / 1.90s；`record_scene` 130 幀 / 2.17s。兩段 fps 的畫面逐幀對齊，只有幀數不同——這正是幀率被真正採納的證據。
+出片情況：`scene_forms` 342 幀 / 5.70s、`out_path` 114 幀 / 1.90s、`fps-30` 57 幀 / 1.90s（30 fps）、`fps-60` 114 幀 / 1.90s、`mlwindow-540` 與 `mlwindow-1080` 各 114 幀 / 1.90s；`record_scene` 114 幀 / 1.90s。兩段 fps 的畫面逐幀對齊，只有幀數不同——這正是幀率被真正採納的證據。
 
 ---
 

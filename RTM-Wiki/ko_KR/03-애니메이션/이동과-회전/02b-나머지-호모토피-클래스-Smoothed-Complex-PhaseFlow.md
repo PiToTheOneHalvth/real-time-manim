@@ -38,19 +38,22 @@ class SmoothedHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("02b-SmoothedVectorizedHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
-        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=1.8,", font_size=30, color=GREY_B)
+        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=2.9,", font_size=30, color=GREY_B)
         l2 = Text("                            rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         c = Circle(radius=1.0, color=BLUE).set_fill(BLUE, 0.4).shift(DOWN * 1.5)   # 파란 원
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.4)   # 라벨과 원 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.9)   # 라벨과 원 페이드 인
 
         def squash(x, y, z, t):   # 매개변수 "homotopy": x 늘리고 y 찌그러뜨림
             return (x * (1.0 + 0.9 * t), y * (1.0 - 0.45 * t), z)
+        note = Text("resampled every frame: edges slide along the curve -- inherent to the Smoothed class",
+                    font_size=22, color=GREY_B).to_edge(DOWN)   #say it up front so it does not look like a bug
+        self.add(note)
+        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=2.9, rate_func=linear))
+        win.play(Wait(1.6))   #hold to view the result
 
-        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=1.8, rate_func=linear))
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -94,16 +97,16 @@ class ComplexHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("02b-ComplexHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("ComplexHomotopy(lambda z, t: z*e^(i*t*PI/2), sq,", font_size=30, color=GREY_B)
-        l2 = Text("                run_time=1.8)", font_size=30, color=GREY_B)
+        l2 = Text("                run_time=2.9)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         sq = Square(side_length=1.6, color=RED).set_fill(RED, 0.4).shift(DOWN * 1.5)   # 빨간 사각형
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.4)   # 라벨과 사각형 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.9)   # 라벨과 사각형 페이드 인
         win.play(ComplexHomotopy(lambda z, t: z * np.exp(1j * t * np.pi / 2), sq,   # 매개변수 "complex_homotopy" (복소 평면에서의 회전)
-                                 run_time=1.8))
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
+                                 run_time=2.9))
+        win.play(Wait(1.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -149,17 +152,17 @@ class PhaseFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("02b-PhaseFlow", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("PhaseFlow(lambda p: [-p[1]-1.3, p[0], 0], dot,", font_size=30, color=GREY_B)
-        l2 = Text("          virtual_time=1.2, run_time=2.0, rate_func=linear)", font_size=28, color=GREY_B)
+        l2 = Text("          virtual_time=1.2, run_time=3.2, rate_func=linear)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         dot = Dot(radius=0.13, color=GREY_B).shift(LEFT * 1.9 + DOWN * 1.3)   # 벡터장에 밀리는 점
         center = Dot(radius=0.06, color=GREY_B).shift(DOWN * 1.3)   # 벡터장의 회전 중심
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.4)   # 라벨과 점들 페이드 인
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.9)   # 라벨과 점들 페이드 인
         win.play(PhaseFlow(lambda p: np.array([-p[1] - 1.3, p[0], 0.0]), dot,   # 매개변수 "function" (벡터장)
-                           virtual_time=1.2, run_time=2.0, rate_func=linear))   # 매개변수 "virtual_time / run_time / rate_func"
-        win.play(Wait(0.6))   # 결과를 보기 위해 대기
+                           virtual_time=1.2, run_time=3.2, rate_func=linear))   # 매개변수 "virtual_time / run_time / rate_func"
+        win.play(Wait(1.6))   # 결과를 보기 위해 대기
         win.close()   # RTM 창 닫기
 ```
 

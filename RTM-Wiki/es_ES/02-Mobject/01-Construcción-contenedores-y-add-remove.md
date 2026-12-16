@@ -41,8 +41,8 @@ class CtorDemo(Scene):
         self.add(front, back)   # "front" se añade antes que "back", pero la capa más alta sigue mostrándose encima
         print("color =", back.color, "| name =", back.name, "| dim =", back.dim)   # color, nombre, dimensión de las coordenadas de los vértices
         print("target =", front.target, "| z_index =", front.z_index, back.z_index)   # la caché de target está vacía por defecto
-        win.play(FadeIn(front), FadeIn(back), run_time=0.6)   # hacer aparecer ambos cuadrados juntos
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(FadeIn(front), FadeIn(back), run_time=1.2)   # hacer aparecer ambos cuadrados juntos
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -97,8 +97,8 @@ class GroupDemo(Scene):
             VGroup(Mobject())   # "VGroup" acepta solo objetos vectoriales
         except TypeError as exc:   # un "Mobject" desnudo no tiene datos vectoriales
             print("VGroup rejects non-vector objects ->", exc)
-        win.play(FadeIn(g), run_time=0.6)   # hacer aparecer el grupo completo
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(FadeIn(g), run_time=1.2)   # hacer aparecer el grupo completo
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -149,14 +149,14 @@ class AddRemoveDemo(Scene):
         g = Group(box)   # meter primero el cuadrado en un "Group"
         g.add(disc)   # add: el disco se añade al final y se muestra encima del cuadrado
         self.add(g)   # añadir el grupo completo a la escena
-        win.play(FadeIn(g), run_time=0.5)   # hacer aparecer: el disco cubre el centro del cuadrado
+        win.play(FadeIn(g), run_time=1.0)   # hacer aparecer: el disco cubre el centro del cuadrado
         g.remove(disc)   # remove: el disco sale del grupo; en pantalla solo queda el cuadrado
-        win.play(Wait(0.4))   # pausar 0.4 s para ver el resultado
+        win.play(Wait(0.9))   # pausar 0.9 s para ver el resultado
         g.add_to_back(disc)   # add_to_back: el disco se antepone a la cabeza y se muestra debajo del cuadrado
-        win.play(Wait(0.4))   # pausar 0.4 s para ver el resultado
+        win.play(Wait(0.9))   # pausar 0.9 s para ver el resultado
         g.remove(disc)   # quitarlo primero: insert no deduplica, un objeto existente obtiene una segunda referencia
         g.insert(1, disc)   # insert: insertar por índice al final; el disco vuelve a cubrir el cuadrado
-        win.play(Wait(0.4))   # pausar 0.4 s para ver el resultado
+        win.play(Wait(1.6))   # pausar 1.6 s para ver el resultado
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -210,11 +210,11 @@ class IndexingDemo(Scene):
         self.add(g)   # añadir el grupo completo a la escena
         print("len(g) =", len(g))   # número de hijos
         print("g[0] =", type(g[0]).__name__, "| g[1:3] =", type(g[1:3]).__name__)   # una segmentación devuelve un nuevo grupo del mismo tipo
-        win.play(g[2].animate.shift(UP * 1.2), run_time=0.5)   # un hijo extraído por índice se puede animar directamente
+        win.play(g[2].animate.shift(UP * 1.2), run_time=1.0)   # un hijo extraído por índice se puede animar directamente
         part = g[1:3]   # extraer los dos cuadrados del medio
-        win.play(part.animate.set_color(ORANGE), run_time=0.5)   # recolorear solo estos dos
+        win.play(part.animate.set_color(ORANGE), run_time=1.0)   # recolorear solo estos dos
         print("iteration =", [type(m).__name__ for m in g])   # un bucle for produce los hijos en orden
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

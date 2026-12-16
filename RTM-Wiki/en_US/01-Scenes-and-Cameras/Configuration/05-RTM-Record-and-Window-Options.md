@@ -90,26 +90,8 @@ class SceneFormDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
-
-
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   # same scene, changed to the instance form
-
-
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   # same scene, changed to the no-arg callable form
-
-
-def run_callable():
-    SceneFormCallable().construct()   # no-arg callable form: a function that takes no arguments, runs the scene to completion
-
-
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   # class: the most common form
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   # instance: build it yourself and pass it
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   # no-arg callable: the whole flow is written by you
 ```
 
 What this code does: the three subclasses only swap the label to `scene = class` / `scene = instance` / `scene = callable`, and the scene content is exactly the same; then three `fast_record_scene` calls record it in the three forms **class, instance, no-arg callable**, and the three clips produced correspond to the three panels in the video.
@@ -141,7 +123,7 @@ class OutPathDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
 
 
@@ -182,17 +164,8 @@ class FpsDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
-
-
-class FpsDemo60(FpsDemo):
-    FPS = 60   # same scene, requests 60 fps
-
-
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   # fps=30: renders at 30 fps (the frame grid follows too)
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   # fps=60: same scene, 114 frames
 ```
 
 What this code does: the two calls differ only in `fps=30` / `fps=60` (the scene just puts the number on the label). The difference is entirely on the time axis: the 30 fps clip is 57 frames over 1.90 s, the 60 fps one is 114, and the motion takes the same time on screen.
@@ -280,12 +253,25 @@ class RecordSceneDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
 
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # live visible-window recording: pop up a window, run by real time
+
+
+# ===== Parameters that produce no video: count_only / segment / overwrite / cleanup / verbose ==
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
+    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
+    except FileExistsError as exc:
+        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 What this code does: the scene content is the same as before (the label is swapped to `record_scene = live window`), but the recording goes through `record_scene` — you will see the window really pop up and play the animation to the end, the console prints `[Record] Recording to ... at 60 fps`, and at the end it reports `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -294,7 +280,7 @@ The output video's timing matches real playback.
 
 <video src="assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> Note: live recording's **frame count is not guaranteed to align with offline rendering** — it goes by wall clock (including window startup/finish-up time), and the capture speed is also limited by machine performance (on this machine, measured at about 6.5 frames/second capture; the clip is rearranged to 60fps by actual duration, so the picture is a bit choppy but the rhythm is correct: 130 frames / 2.17s, compared with the offline 114 frames / 1.90s).
+> Note: `record_scene` captures **frame by frame** — the render thread reads the framebuffer once per drawn frame and pipes it straight to the encoder, so the frame count matches offline rendering (measured on this machine: 114 frames / 1.90s, the same length as the offline clip above). It needs a visible window and plays in real time; for frame-exact, headless output use `fast_record_scene`.
 >
 > For frame-level reproducible output, use `fast_record_scene`.
 
@@ -458,7 +444,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)"   # the window size IS the output size (even side, 320-7680)
+    SIZE = "MLWindow(960, 540)"   # the window size IS the output size (even side, 320-7680)
     W, H = 960, 540   # ask for 960x540: really renders 960x540
 
     def construct(self):
@@ -469,21 +455,11 @@ class MLWindowDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
-
-
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   # 1:1 instead: the manim frame width follows the pixel aspect (8 * w / h)
-    W, H = 1080, 1080   # square output: to_edge(UP) / centring still land where ManimCE puts them
-
-
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   # hidden=True: the window never pops up
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # 1:1 output: centring is decided by frame_width
 ```
 
-What this code does: `MLWindowDemo` asks for `MLWindow(1920, 1080)`, `MLWindowBig` for `MLWindow(1080, 1080)`; both record with `hidden=True` (full speed, no window) and the label shows the requested size.
+What this code does: `MLWindowDemo` asks for `MLWindow(960, 540)`, `MLWindowBig` for `MLWindow(1080, 1080)`; both record with `hidden=True` (full speed, no window) and the label shows the requested size.
 
 960×540 (16:9):
 
@@ -567,7 +543,7 @@ This section has no clip: each of its parameters shares the name and meaning of 
 
 The background colour is the only wired-up config key, see [01-Quality-and-Output](01-Quality-and-Output.md).
 
-Clip status: `scene_forms` 342 frames / 5.70s, `out_path` 114 frames / 1.90s, `fps-30` 57 frames / 1.90s (30 fps), `fps-60` 114 frames / 1.90s, `mlwindow-540` and `mlwindow-1080` 114 frames / 1.90s each; `record_scene` 130 frames / 2.17s. The two fps clips are aligned frame for frame and differ only in frame count -- which is exactly what honouring the rate looks like.
+Clip status: `scene_forms` 342 frames / 5.70s, `out_path` 114 frames / 1.90s, `fps-30` 57 frames / 1.90s (30 fps), `fps-60` 114 frames / 1.90s, `mlwindow-540` and `mlwindow-1080` 114 frames / 1.90s each; `record_scene` 114 frames / 1.90s. The two fps clips are aligned frame for frame and differ only in frame count -- which is exactly what honouring the rate looks like.
 
 ---
 

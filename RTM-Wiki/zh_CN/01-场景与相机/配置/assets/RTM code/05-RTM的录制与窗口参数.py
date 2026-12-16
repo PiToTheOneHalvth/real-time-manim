@@ -110,7 +110,7 @@ if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
 
 # ===== 样例：MLWindow 的 w / h / hidden ===================================
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）
+    SIZE = "MLWindow(960, 540)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）
     W, H = 960, 540   #请求 960x540：真的出 960x540
 
     def construct(self):

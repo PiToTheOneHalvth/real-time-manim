@@ -60,7 +60,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   #हेक्स स्ट्रिंग / 0-255 int ट्यूपल / int
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   #पूर्वनिर्धारित रंग नाम / रंग नाम + "alpha" पैरामीटर
@@ -73,9 +73,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   #प्रत्येक ब्लॉक के नीचे: to_hex() परिणाम
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   #नोट करें कि निचली पंक्ति to_hex से आती है
         self.add(sw, src, hx, hint)   #ब्लॉक, दोनों लेबल पंक्तियाँ और संकेत दृश्य में जोड़ें
-        win.play(FadeIn(sw), run_time=0.6)   #ब्लॉकों की पूरी पंक्ति फ़ेड इन होती है
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   #स्रोत-रूप और हेक्स-परिणाम पंक्तियाँ फ़ेड इन होती हैं
-        win.play(Wait(0.6))   #0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(sw), run_time=1.2)   #ब्लॉकों की पूरी पंक्ति फ़ेड इन होती है
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   #स्रोत-रूप और हेक्स-परिणाम पंक्तियाँ फ़ेड इन होती हैं
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -133,7 +133,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         base = ManimColor("RED")   #आधार रंग: पूर्वनिर्धारित नाम "RED"
         cols = [base.lighter(0.6), base.lighter(0.3), base,   #सफ़ेद की ओर दो कदम + मूल
@@ -145,9 +145,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   #प्रत्येक ब्लॉक के ऊपर blend कॉल लेबल करें
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   #"नया ऑब्जेक्ट लौटाता है" पर ज़ोर दें
         self.add(sw, src, note)   #ब्लॉक, लेबल और नोट दृश्य में जोड़ें
-        win.play(FadeIn(sw), run_time=0.6)   #ब्लॉकों की पूरी पंक्ति फ़ेड इन होती है
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   #लेबल और नोट फ़ेड इन होते हैं
-        win.play(Wait(0.6))   #0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(sw), run_time=1.2)   #ब्लॉकों की पूरी पंक्ति फ़ेड इन होती है
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   #लेबल और नोट फ़ेड इन होते हैं
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -187,7 +187,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   #पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखकर दिखाएँ
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   #तीन संदर्भ रंगों को 6 में विस्तारित करें
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   #6 बड़े रंग ब्लॉक
@@ -202,10 +202,9 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   #पतले रैंप के ऊपर कॉल लेबल करें
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   #दोनों पंक्तियाँ केवल संख्या में भिन्न हैं
-        self.add(sq6, lab6, sq14, lab14, note)   #दोनों रैंप और नोट दृश्य में जोड़ें
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   #पहले मोटा रैंप
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   #फिर पतला रैंप और नोट
-        win.play(Wait(0.6))   #0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #coarse bar first
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #fine bar and note next
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   #RTM विंडो बंद करें
 ```
 

@@ -49,17 +49,17 @@ class ImplicitDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("05b-plot_implicit_curve", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1],
                   x_length=8, y_length=5)   # Bereich passt zu Radius 2
         circle = ax.plot_implicit_curve(lambda x, y: x**2 + y**2 - 4,   # "plot_implicit_curve": die Niveaulinie von f(x,y)=0
-                                        color=TEAL)   # x²+y²=4, d. h. der Kreis mit Radius 2
+                                        color=TEAL, min_depth=8, max_quads=6000)   # x²+y²=4, i.e. the circle of radius 2
         lab = Text("plot_implicit_curve(x^2+y^2-4=0)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Parameterübersicht
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
-        win.play(Create(circle), run_time=1.2)   # den impliziten Kreis zeichnen
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
+        win.play(Create(circle), run_time=2.0)   # den impliziten Kreis zeichnen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -106,7 +106,7 @@ Die Methode platziert eine Beschriftung beim angegebenen `x_val` auf der Kurve (
 An der Parabel `y=x²` werden zwei Arten der Beschriftung gezeigt:
 
 - `get_graph_label(x_val=-2, direction=DL, dot=True)` setzt eine „x²“-Beschriftung unten links und fügt einen Punkt hinzu;
-- `get_T_label(x_val=4, label="x-value")` erzeugt bei x=4 eine Markergruppe aus Dreieck + senkrechter Linie + Text.
+- `get_T_label(x_val=2.2, label="x-value")` erzeugt bei x=4 eine Markergruppe aus Dreieck + senkrechter Linie + Text.
 
 ```python
 from real_time_manim import (
@@ -121,24 +121,24 @@ class LabelsDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("05b-graph_label_T_label", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
-        ax = Axes(x_range=[-4, 4, 1], y_range=[-1, 7, 1],
+        ax = Axes(x_range=[-2.8, 2.8, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   # Rahmung für die Parabel
-        curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # die Parabel y=x²
-        lab = Text("get_graph_label(x_val=-2) + get_T_label(x_val=4)",
+        curve = ax.plot(lambda x: x**2, x_range=[-2.6, 2.6], color=PURPLE_B)   # the parabola y=x²
+        lab = Text("get_graph_label(x_val=-2) + get_T_label(x_val=2.2)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Parameterübersicht
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
-        win.play(Create(curve), run_time=0.8)   # die Parabel zeichnen
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
+        win.play(Create(curve), run_time=1.5)   # die Parabel zeichnen
 
         label = ax.get_graph_label(curve, "x^2", x_val=-2,   # "get_graph_label": eine Beschriftung an x=-2 auf der Kurve platzieren
                                    direction=DL, dot=True)   # Parameter "dot": zusätzlich einen Punkt auf der Kurve setzen
-        win.play(FadeIn(label), run_time=0.5)   # Beschriftung und Punkt werden eingeblendet
+        win.play(FadeIn(label), run_time=1.0)   # Beschriftung und Punkt werden eingeblendet
 
-        t_label = ax.get_T_label(x_val=4, graph=curve,   # "get_T_label": die Markergruppe bei x=4
+        t_label = ax.get_T_label(x_val=2.2, graph=curve,   # "get_T_label": die Markergruppe bei x=4
                                  label="x-value")   # Dreieck + senkrechte Linie + Textbeschriftung
-        win.play(FadeIn(t_label), run_time=0.5)   # die T-Markergruppe wird eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(FadeIn(t_label), run_time=1.0)   # die T-Markergruppe wird eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -232,26 +232,26 @@ class SecantDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("05b-secant_slope_group", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
-        ax = Axes(x_range=[-1, 5, 1], y_range=[-1, 7, 1],
+        ax = Axes(x_range=[-1, 3.2, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   # Rahmung für die Parabel
-        curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # die Parabel y=x²
+        curve = ax.plot(lambda x: x**2, x_range=[-1, 2.6], color=PURPLE_B)   # the parabola y=x²
         lab = Text("get_vertical_lines_to_graph(9) + secant(dx=1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Parameterübersicht
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
-        win.play(Create(curve), run_time=0.8)   # die Parabel zeichnen
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
+        win.play(Create(curve), run_time=1.5)   # die Parabel zeichnen
 
-        vlines = ax.get_vertical_lines_to_graph(curve, x_range=[0, 4],   # "get_vertical_lines_to_graph": senkrechte gestrichelte Linien gleichmäßig bis zur Kurve ziehen
+        vlines = ax.get_vertical_lines_to_graph(curve, x_range=[0, 2.4],   # "get_vertical_lines_to_graph": senkrechte gestrichelte Linien gleichmäßig bis zur Kurve ziehen
                                                 num_lines=9, color=GREY)   # Parameter "num_lines": Anzahl der gestrichelten Linien
-        win.play(Create(vlines), run_time=0.6)   # die Gruppe senkrechter gestrichelter Linien zeichnen
-        win.play(FadeOut(vlines), run_time=0.3)   # die gestrichelten Linien entfernen, um Platz für die Sekantengruppe zu schaffen
+        win.play(Create(vlines), run_time=1.2)   # die Gruppe senkrechter gestrichelter Linien zeichnen
+        win.play(FadeOut(vlines), run_time=0.8)   # die gestrichelten Linien entfernen, um Platz für die Sekantengruppe zu schaffen
 
-        group = ax.get_secant_slope_group(x=2.0, graph=curve, dx=1.0,   # "get_secant_slope_group": Δx-Horizontale + Δy-Vertikale + Sekantenlinie als eine Gruppe
+        group = ax.get_secant_slope_group(x=1.6, graph=curve, dx=0.6,   # "get_secant_slope_group": Δx-Horizontale + Δy-Vertikale + Sekantenlinie als eine Gruppe
                                           dx_label="dx", dy_label="dy",   # Parameter "dx_label"/"dy_label": Beschriftungen neben den Linien
                                           secant_line_color=GREEN, secant_line_length=4)   # Parameter "secant_line_color"/"secant_line_length": Stil der Sekantenlinie
-        win.play(FadeIn(group), run_time=0.8)   # die Sekantengruppe wird eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(FadeIn(group), run_time=1.5)   # die Sekantengruppe wird eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

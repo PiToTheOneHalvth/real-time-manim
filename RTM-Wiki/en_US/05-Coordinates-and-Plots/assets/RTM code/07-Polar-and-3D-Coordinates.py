@@ -30,7 +30,7 @@ class PolarDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("07-PolarPlane", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         plane = PolarPlane(size=5,   #parameter "size": plane diameter
                            azimuth_units="PI radians",   #parameter "azimuth_units": label azimuth angles in π fractions
@@ -40,9 +40,9 @@ class PolarDemo(Scene):
                                       theta_range=[0, TAU], color=ORANGE)   #five-petal rose
         lab = Text("plot_polar_graph(2*sin(5*theta))",
                    font_size=18, color=GREY_B).to_edge(DOWN, buff=0.3)   #parameter caption label
-        win.play(Create(plane), FadeIn(lab), run_time=1.0)   #the polar plane (with labels) and the caption appear together
-        win.play(Create(rose), run_time=1.2)   #draw the rose curve
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(Create(plane), FadeIn(lab), run_time=1.7)   #the polar plane (with labels) and the caption appear together
+        win.play(Create(rose), run_time=2.0)   #draw the rose curve
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 
 
@@ -53,7 +53,7 @@ class ThreeDAxesDemo(ThreeDScene):
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #move_camera calls self.play internally, so wire it up first
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-4, 4, 1),   #data range of the three axes
                         x_length=7, y_length=7, z_length=5)   #on-screen length of each axis
@@ -62,10 +62,10 @@ class ThreeDAxesDemo(ThreeDScene):
         d2 = Dot(ax.c2p(-2, 2, -3), color=GREEN)
         lab = Text("ThreeDAxes + c2p(1,1,2) / c2p(-2,2,-3)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #method caption label
-        win.play(Create(ax), FadeIn(lab), run_time=0.8)   #the 3D axes and the caption appear together
-        win.play(FadeIn(d1), FadeIn(d2), run_time=0.4)   #the two space points fade in
-        self.move_camera(theta=-0.6, phi=1.1, run_time=1.0)   #"move_camera": rotate to a 3D view to show depth
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(Create(ax), FadeIn(lab), run_time=1.5)   #the 3D axes and the caption appear together
+        win.play(FadeIn(d1), FadeIn(d2), run_time=0.9)   #the two space points fade in
+        self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #"move_camera": rotate to a 3D view to show depth
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 
 
@@ -76,17 +76,19 @@ class SurfaceDemo(ThreeDScene):
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #move_camera calls self.play internally, so wire it up first
         title = Text("07-plot_surface", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        self.add_fixed_in_frame_mobjects(title)   #pin the title to the screen: text stays upright when the camera turns
+        win.play(Write(title), run_time=1.0)   #write the title
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-2, 2, 1))   #data range of the three axes
         surf = ax.plot_surface(lambda u, v: np.sin(u) * np.cos(v),   #"plot_surface": parametric surface
                                u_range=(-3, 3), v_range=(-3, 3), resolution=(12, 12))   #u/v ranges and grid resolution
         lab = Text("plot_surface(sin(u)*cos(v))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #method caption label
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   #the axes and the caption appear together
-        win.play(FadeIn(surf), run_time=0.6)   #the surface fades in
-        self.move_camera(theta=-0.6, phi=1.1, run_time=1.0)   #rotate to a 3D view to show the surface's undulation
-        win.play(Wait(0.6))   #wait 0.6s
+        self.add_fixed_in_frame_mobjects(lab)   #pin the caption too, so the camera cannot tilt it
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and caption arrive together
+        win.play(FadeIn(surf), run_time=1.2)   #fade the surface in
+        self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #turn to a 3D view to see the surface
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   #close the RTM window
 
 

@@ -45,28 +45,28 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   #создаём окно RTM
         win.scene = self   #привязываем окно manim с именем "self" к окну RTM с именем "win"
         title = Text("04-rotate_vector", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #выводим заголовок
+        win.play(Write(title), run_time=1.0)   #выводим заголовок
 
         o = Dot(ORIGIN, radius=0.06, color=WHITE)   #начало координат
         v0 = Vector(2.4 * RIGHT, color=GREY_B)   #базовый вектор: сам RIGHT
         l0 = Text("RIGHT", font_size=18, color=GREY_B).next_to(v0.get_end(), DOWN, buff=0.2)
-        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=0.7)   #сначала рисуем базовую стрелку
+        win.play(FadeIn(o), Create(v0), FadeIn(l0), run_time=1.3)   #сначала рисуем базовую стрелку
 
         v45 = Vector(2.4 * rotate_vector(RIGHT, PI / 4), color=YELLOW)   #поворот на 45° против часовой стрелки вокруг оси по умолчанию OUT
         a45 = Arc(radius=1.2, start_angle=0, angle=PI / 4, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=5)   #дуга от 0 → 45°
-        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).move_to([1.3, 1.9, 0])   #метка 45° (размещена вне дуги)
-        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=0.7)   #результат поворота на 45°
+        l45 = Text("rotate(PI/4)", font_size=17, color=YELLOW).next_to(v45.get_end(), UR, buff=0.25)   #45° label (placed outside the arc)
+        win.play(Create(a45), Create(v45), FadeIn(l45), run_time=1.3)   #результат поворота на 45°
 
         v90 = Vector(2.4 * rotate_vector(RIGHT, PI / 2), color=GREEN)   #поворот на 90°: RIGHT становится точно UP
         a90 = Arc(radius=1.7, start_angle=0, angle=PI / 2, arc_center=ORIGIN,
                   color=GREEN, stroke_width=4)   #дуга от 0 → 90° (больший размах)
-        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).move_to([2.1, 0.8, 0])   #метка 90°
-        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=0.7)   #результат поворота на 90°
+        l90 = Text("rotate(PI/2)", font_size=17, color=GREEN).next_to(v90.get_end(), UP, buff=0.2)   #90° label
+        win.play(Create(a90), Create(v90), FadeIn(l90), run_time=1.3)   #результат поворота на 90°
         note = Text("rotate_vector(v, angle, axis=OUT) returns a new vector",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #нижнее примечание: исходный вектор не изменяется
-        win.play(FadeIn(note), run_time=0.35)   #примечание появляется
-        win.play(Wait(0.6))   #ждём 0.6 с
+        win.play(FadeIn(note), run_time=0.8)   #примечание появляется
+        win.play(Wait(1.6))   #ждём 1.6 с
         win.close()   #закрываем окно RTM
 ```
 
@@ -106,7 +106,7 @@ class AngleCentroidDemo(Scene):
         win = MLWindow(1920, 1080)   #создаём окно RTM
         win.scene = self   #привязываем окно manim с именем "self" к окну RTM с именем "win"
         title = Text("04-angle_centroid", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #выводим заголовок
+        win.play(Write(title), run_time=1.0)   #выводим заголовок
 
         a = Vector([2.6, 0.9, 0], color=RED)   #вектор 1
         b = Vector([1.1, 2.4, 0], color=BLUE)   #вектор 2
@@ -116,10 +116,10 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #их полярные углы, используются для размещения дуги
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #дуга между двумя стрелками
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.05, 0.45, 0])   #значение угла
-        win.play(Create(a), FadeIn(la), run_time=0.5)   #сначала рисуем v1
-        win.play(Create(b), FadeIn(lb), run_time=0.5)   #затем рисуем v2
-        win.play(Create(arc), FadeIn(lt), run_time=0.5)   #измеряем угол
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #значение угла
+        win.play(Create(a), FadeIn(la), run_time=1.0)   #сначала рисуем v1
+        win.play(Create(b), FadeIn(lb), run_time=1.0)   #затем рисуем v2
+        win.play(Create(arc), FadeIn(lt), run_time=1.0)   #измеряем угол
 
         pts = [np.array([-3.1, -1.0, 0]), np.array([-1.2, -2.0, 0]),   #четыре точки слева внизу (неправильный четырёхугольник)
                np.array([-0.7, 0.5, 0]), np.array([-2.9, 1.3, 0])]
@@ -131,12 +131,12 @@ class AngleCentroidDemo(Scene):
         mid = midpoint(pts[0], pts[1])   #середина нижнего ребра
         mdot = Dot(mid, radius=0.09, color=GREEN)
         lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
-        win.play(Create(quad), FadeIn(pdots), run_time=0.7)   #неправильный четырёхугольник
-        win.play(FadeIn(star), FadeIn(lc), run_time=0.4)   #маркер центроида
-        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.4)   #маркер середины
+        win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #неправильный четырёхугольник
+        win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #маркер центроида
+        win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #маркер середины
         note = Text("angle_between_vectors -> [0, PI]", font_size=18, color=YELLOW).to_edge(DOWN)
-        win.play(FadeIn(note), run_time=0.35)   #нижнее примечание появляется
-        win.play(Wait(0.6))   #ждём 0.6 с
+        win.play(FadeIn(note), run_time=0.8)   #нижнее примечание появляется
+        win.play(Wait(1.6))   #ждём 1.6 с
         win.close()   #закрываем окно RTM
 ```
 
@@ -173,7 +173,7 @@ class PolygonDemo(Scene):
         win = MLWindow(1920, 1080)   #создаём окно RTM
         win.scene = self   #привязываем окно manim с именем "self" к окну RTM с именем "win"
         title = Text("04-shoelace_regular_vertices", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #выводим заголовок
+        win.play(Write(title), run_time=1.0)   #выводим заголовок
 
         verts, sa = regular_vertices(5, radius=1.4, start_angle=PI / 2)   #вершины правильного пятиугольника радиуса 1.4 + начальный угол
         poly = Polygon(*verts, color=PURPLE, fill_opacity=0.3, stroke_width=5).shift([-2.3, -0.4, 0])   #левая половина: правильный пятиугольник
@@ -185,8 +185,8 @@ class PolygonDemo(Scene):
         dire = shoelace_direction(np.array(verts))   #направление обхода: "CW" или "CCW"
         la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #значение площади
         ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #направление
-        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=0.9)   #появляется весь пятиугольник
-        win.play(FadeIn(la), FadeIn(ld), run_time=0.5)   #строки площади и направления
+        win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #появляется весь пятиугольник
+        win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #строки площади и направления
 
         sq = [np.array([1.0, -1.0, 0]), np.array([1.0, 1.0, 0]),   #правая половина: квадрат с обходом по часовой стрелке
               np.array([3.0, 1.0, 0]), np.array([3.0, -1.0, 0])]   #(нижний левый → верхний левый → верхний правый → нижний правый)
@@ -197,11 +197,11 @@ class PolygonDemo(Scene):
         sdir = shoelace_direction(np.array(sq))
         lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
         lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
-        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=0.7)   #квадрат с обходом по часовой стрелке
-        win.play(FadeIn(lsa), FadeIn(lsd), run_time=0.5)   #его площадь и направление
+        win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #квадрат с обходом по часовой стрелке
+        win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #его площадь и направление
         note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #нижнее примечание: должен быть замкнут, должен быть np.array
-        win.play(FadeIn(note), run_time=0.35)   #нижнее примечание: должен быть замкнут, должен быть np.array
-        win.play(Wait(0.6))   #ждём 0.6 с
+        win.play(FadeIn(note), run_time=0.8)   #нижнее примечание: должен быть замкнут, должен быть np.array
+        win.play(Wait(1.6))   #ждём 1.6 с
         win.close()   #закрываем окно RTM
 ```
 

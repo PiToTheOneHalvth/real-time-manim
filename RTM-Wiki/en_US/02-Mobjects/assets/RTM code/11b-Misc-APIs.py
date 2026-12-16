@@ -37,17 +37,17 @@ class SortShuffleInvertDemo(Scene):
         spots = (LEFT * 3.5 + UP * 1.4, RIGHT * 2.0 + UP * 0.6, LEFT * 1.0 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.6, LEFT * 2.4)   # five distinct scattered positions
         v = VGroup(*[Square(color=c, side_length=0.8).shift(p) for c, p in zip(colors, spots)])   # scatter them first
         self.add(v)   # add to the scene
-        win.play(Wait(0.4))   # pause to see the initial scattered positions
+        win.play(Wait(0.9))   # pause to see the initial scattered positions
         v.sort()   #sort: reorder the list left-to-right by current centre x
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # line them up in list order: colours ordered by position
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # line them up in list order: colours ordered by position
         v.invert(recursive=False)   #invert: reverse the list order
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # the order is entirely reversed
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # the order is entirely reversed
         random.seed(7)   # fix the random seed for reproducibility
         v.shuffle(recursive=False)   #shuffle: randomise
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # random order
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # random order
         v.sort(submob_func=lambda m: str(m.color))   #submob_func takes priority: sort by colour name
-        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=0.5)   # colour names A to Z
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(v.animate.arrange(RIGHT, buff=0.3), run_time=1.0)   # colour names A to Z
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 
 
@@ -60,12 +60,12 @@ class ApplyFamilyDemo(Scene):
         v.arrange(RIGHT, buff=0.3).shift(UP * 1.5)
         self.add(v)   # add to the scene
         v.apply_to_family(lambda m: m.set_stroke(width=6))   # called once for every member with points
-        win.play(FadeIn(v), run_time=0.4)   # squares with thick strokes fade in
+        win.play(FadeIn(v), run_time=0.9)   # squares with thick strokes fade in
         g = Group(Circle(radius=0.45), Circle(radius=0.45)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.5)   # two circles
         self.add(g)   # add to the scene
         g.apply_to_family(lambda m: m.set_stroke(color=RED, width=6))   # works for the circles too
-        win.play(FadeIn(g), run_time=0.4)   # circles with red thick strokes fade in
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(FadeIn(g), run_time=0.9)   # circles with red thick strokes fade in
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 
 
@@ -84,14 +84,14 @@ class PathDemo(Scene):
         pieces = line.get_pieces(4)   # cut into 4 segments
         pieces.set_color_by_gradient(RED, BLUE)
         self.add(pieces)   # add to the scene
-        win.play(FadeIn(pieces), run_time=0.5)   # the four gradient segments appear
+        win.play(FadeIn(pieces), run_time=1.0)   # the four gradient segments appear
         c = Circle(radius=0.9, color=ORANGE).shift(RIGHT * 3.0 + DOWN * 1.2)   # circle: taking a point on a curve is more intuitive
         self.add(c)   # add to the scene
         q = c.point_from_proportion(0.25)
         print("circle 25% =", q.round(2))
         print("proportion_from_point =", round(c.proportion_from_point(q), 4))   # invert back to a proportion
-        win.play(FadeIn(c), run_time=0.4)   # the circle fades in
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(FadeIn(c), run_time=0.9)   # the circle fades in
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 
 

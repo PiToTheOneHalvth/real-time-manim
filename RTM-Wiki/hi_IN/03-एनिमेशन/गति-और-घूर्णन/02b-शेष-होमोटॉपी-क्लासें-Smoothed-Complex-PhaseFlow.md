@@ -38,19 +38,22 @@ class SmoothedHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-SmoothedVectorizedHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
-        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=1.8,", font_size=30, color=GREY_B)
+        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=2.9,", font_size=30, color=GREY_B)
         l2 = Text("                            rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         c = Circle(radius=1.0, color=BLUE).set_fill(BLUE, 0.4).shift(DOWN * 1.5)   # नीला वृत्त
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.4)   # लेबल और वृत्त को फ़ेड-इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.9)   # लेबल और वृत्त को फ़ेड-इन करें
 
         def squash(x, y, z, t):   # पैरामीटर "homotopy": x को खींचें, y को दबाएँ
             return (x * (1.0 + 0.9 * t), y * (1.0 - 0.45 * t), z)
+        note = Text("resampled every frame: edges slide along the curve -- inherent to the Smoothed class",
+                    font_size=22, color=GREY_B).to_edge(DOWN)   #say it up front so it does not look like a bug
+        self.add(note)
+        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=2.9, rate_func=linear))
+        win.play(Wait(1.6))   #hold to view the result
 
-        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=1.8, rate_func=linear))
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -94,16 +97,16 @@ class ComplexHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-ComplexHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("ComplexHomotopy(lambda z, t: z*e^(i*t*PI/2), sq,", font_size=30, color=GREY_B)
-        l2 = Text("                run_time=1.8)", font_size=30, color=GREY_B)
+        l2 = Text("                run_time=2.9)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         sq = Square(side_length=1.6, color=RED).set_fill(RED, 0.4).shift(DOWN * 1.5)   # लाल वर्ग
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.4)   # लेबल और वर्ग को फ़ेड-इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.9)   # लेबल और वर्ग को फ़ेड-इन करें
         win.play(ComplexHomotopy(lambda z, t: z * np.exp(1j * t * np.pi / 2), sq,   # पैरामीटर "complex_homotopy" (कॉम्प्लेक्स तल में घूर्णन)
-                                 run_time=1.8))
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रुकें
+                                 run_time=2.9))
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -149,17 +152,17 @@ class PhaseFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-PhaseFlow", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("PhaseFlow(lambda p: [-p[1]-1.3, p[0], 0], dot,", font_size=30, color=GREY_B)
-        l2 = Text("          virtual_time=1.2, run_time=2.0, rate_func=linear)", font_size=28, color=GREY_B)
+        l2 = Text("          virtual_time=1.2, run_time=3.2, rate_func=linear)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         dot = Dot(radius=0.13, color=GREY_B).shift(LEFT * 1.9 + DOWN * 1.3)   # सदिश क्षेत्र द्वारा धकेला गया बिंदु
         center = Dot(radius=0.06, color=GREY_B).shift(DOWN * 1.3)   # सदिश क्षेत्र के घूर्णन का केंद्र
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.4)   # लेबल और बिंदुओं को फ़ेड-इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.9)   # लेबल और बिंदुओं को फ़ेड-इन करें
         win.play(PhaseFlow(lambda p: np.array([-p[1] - 1.3, p[0], 0.0]), dot,   # पैरामीटर "function" (सदिश क्षेत्र)
-                           virtual_time=1.2, run_time=2.0, rate_func=linear))   # पैरामीटर "virtual_time / run_time / rate_func"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रुकें
+                           virtual_time=1.2, run_time=3.2, rate_func=linear))   # पैरामीटर "virtual_time / run_time / rate_func"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 

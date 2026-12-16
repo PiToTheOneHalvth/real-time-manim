@@ -46,12 +46,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # färbt die 3. Fläche (eine Seitenfläche) um
         pyramid.graph[4].set_color(RED)   # färbt den Spitzen-Eckpunkt
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # bestätigt die Struktur auf der Konsole
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   # fügt die Pyramide und das Label zur Szene hinzu
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # stellt eine schräge Ansicht ein
-        win.play(Wait(0.8))   # 0,8 s pausieren, um die gefärbte Fläche und den Eckpunkt zu sehen
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   # zieht die Spitze: der updater verformt den gesamten Körper
-        win.play(Wait(0.4))   # 0,4 s pausieren und beenden
+        win.play(Wait(1.5))   # 0,8 s pausieren, um die gefärbte Fläche und den Eckpunkt zu sehen
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # zieht die Spitze: der updater verformt den gesamten Körper
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -108,12 +106,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   # nimmt das Oktaeder, um den Attributzugriff zu demonstrieren
         octa.graph[0].set_color(RED)   # färbt einen Eckpunkt (graph ist der Eckpunkt-Graph)
         octa.faces[2].set_color(YELLOW)   # färbt eine Fläche (faces ist die Flächen-VGroup)
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   # fügt die vier Körper und das Label zur Szene hinzu
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #add the four solids to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # stellt eine schräge Ansicht ein
-        win.play(Wait(0.8))   # 0,8 s pausieren, um die vier Körper zu sehen
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   # animiert eine 90°-Umkreisung
-        win.play(Wait(0.4))   # 0,4 s pausieren und beenden
+        win.play(Wait(1.5))   # 0,8 s pausieren, um die vier Körper zu sehen
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # animiert eine 90°-Umkreisung
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -158,11 +158,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   # berechnet automatisch die konvexe Hülle als Polyeder
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   # markiert die ursprünglichen Punkte mit kleinen roten Kugeln
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   # fügt die Hülle, die Punkte und das Label zur Szene hinzu
+        self.add(hull, dots)   #add the hull and its points to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # stellt eine schräge Ansicht ein
-        win.play(Wait(0.8))   # 0,8 s pausieren, um die Hülle zu sehen
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # animiert eine 90°-Umkreisung
-        win.play(Wait(0.4))   # 0,4 s pausieren und beenden
+        win.play(Wait(1.5))   # 0,8 s pausieren, um die Hülle zu sehen
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # animiert eine 90°-Umkreisung
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und beenden
         win.close()   # schließt das RTM-Fenster
 ```
 

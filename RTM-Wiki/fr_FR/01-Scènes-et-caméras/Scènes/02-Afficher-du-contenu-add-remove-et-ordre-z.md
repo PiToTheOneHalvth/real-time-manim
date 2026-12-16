@@ -38,9 +38,9 @@ class AddDemo(Scene):
         self.add(back)   #les ajouts antérieurs sont dessinés en bas
         self.add(mid, top)   #les ajouts suivants les recouvrent ; vous pouvez en passer plusieurs à la fois
         self.add(Text("add order = paint order", font_size=36, color=WHITE).to_edge(UP))   #le texte ajouté en dernier est au-dessus
-        win.play(Wait(0.5))   #patientez 0,5 s pour voir qui recouvre qui
-        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=0.5)   #un objet nouvellement ajouté par une animation va directement au-dessus
-        win.play(Wait(0.5))   #patientez encore 0,5 s
+        win.play(Wait(1.0))   #patientez 0,7.0 s pour voir qui recouvre qui
+        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=1.0)   #un objet nouvellement ajouté par une animation va directement au-dessus
+        win.play(Wait(1.6))   #patientez encore 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -77,9 +77,9 @@ class RemoveDemo(Scene):
         back = Square(color=BLUE, side_length=2.5)   #le carré recouvert
         front = Circle(color=RED, radius=1.6)   #le cercle au-dessus
         self.add(back, front)   #place à l'écran le cercle recouvrant le carré
-        win.play(Wait(0.5))   #voyez d'abord clairement que « le cercle recouvre le carré »
+        win.play(Wait(1.0))   #voyez d'abord clairement que « le cercle recouvre le carré »
         self.remove(front)   #retire le cercle de l'écran, révélant le carré en dessous
-        win.play(Wait(0.5))   #patientez encore 0,5 s pour voir l'effet
+        win.play(Wait(1.6))   #patientez encore 0,1.6 s pour voir l'effet
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -116,10 +116,10 @@ class ClearDemo(Scene):
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #affiche un carré
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #affiche un cercle
         self.add(Text("before clear", font_size=40, color=YELLOW).to_edge(UP))   #ajoute un titre
-        win.play(Wait(0.5))   #voyez d'abord ce qui est à l'écran
+        win.play(Wait(1.0))   #voyez d'abord ce qui est à l'écran
         self.clear()   #effacement en une touche : mobjects et foreground_mobjects quittent tous deux l'écran
         self.add(Text("after clear", font_size=40, color=GREEN).to_edge(UP))   #affiche un nouveau titre
-        win.play(Wait(0.5))   #seul le nouveau titre reste à l'écran
+        win.play(Wait(1.6))   #seul le nouveau titre reste à l'écran
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -162,20 +162,20 @@ class ZorderDemo(Scene):
         red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #le carré rouge ajouté plus tard, recouvrant le bleu
         title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #le titre à placer au-dessus
         self.add(blue, red)   #rouge au-dessus, bleu en dessous
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_front(blue)   #déplace le carré bleu au-dessus
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_back(blue)   #repousse le carré bleu en bas
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.add(title)   #place d'abord le titre à l'écran comme objet ordinaire
-        sweep = Circle(color=GREEN, radius=2.8, fill_opacity=1).shift(LEFT * 9 + UP * 3.5)   #un grand cercle plein qui va balayer le titre
+        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #un grand cercle plein qui va balayer le titre
         self.add(sweep)   #le cercle ajouté plus tard, recouvrant le titre
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=0.8)   #le grand cercle balaie et recouvre le titre
+        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #le grand cercle balaie et recouvre le titre
         self.add_foreground_mobject(title)   #enregistre le titre comme premier plan : il flotte immédiatement au-dessus
-        win.play(Wait(0.5))   #patientez 0,5 s : le titre recouvre le cercle
+        win.play(Wait(1.0))   #patientez 0,7.0 s : le titre recouvre le cercle
         self.remove_foreground_mobject(title)   #désenregistre le premier plan ; mais le titre a déjà été déplacé à la fin de la liste par add, il est donc toujours au-dessus
         self.bring_to_back(title)   #pour le faire redescendre, vous devez encore le repousser vous-même
-        win.play(Wait(0.5))   #patientez 0,5 s : le titre est à nouveau recouvert par le cercle
+        win.play(Wait(1.6))   #patientez 0,1.6 s : le titre est à nouveau recouvert par le cercle
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -225,10 +225,10 @@ class ReplaceDemo(Scene):
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #le point rouge à côté, comme témoin
         self.add(tri, dot)   #place les deux objets à l'écran
         print("before replace: top-level = %d" % len(self.get_top_level_mobjects()))   #fonction de requête get_top_level_mobjects
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.replace(tri, Square(color=ORANGE, side_length=1.8).shift(LEFT * 2.5))   #échange le triangle contre un carré sur place
         print("after replace: top-level = %d" % len(self.get_top_level_mobjects()))   #le compte est inchangé ; il est simplement remplacé sur place
-        win.play(Wait(0.5))
+        win.play(Wait(1.6))
         win.close()   #ferme la fenêtre RTM
 ```
 

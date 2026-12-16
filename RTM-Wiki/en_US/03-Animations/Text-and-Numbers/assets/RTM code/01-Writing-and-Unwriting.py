@@ -2,10 +2,10 @@
 
 Parameters demonstrated (one by one from the page's "Parameters" tables):
     AddTextLetterByLetter(text, suspend_mobject_updating=False, int_func=np.ceil,
-                          rate_func=linear, time_per_char=0.25, run_time=2.4,
+                          rate_func=linear, time_per_char=0.25, run_time=3.7,
                           reverse_rate_function=False, introducer=True)                 ✓
     RemoveTextLetterByLetter(text, suspend_mobject_updating=False, int_func=np.ceil,
-                             rate_func=linear, time_per_char=0.2, run_time=2.0,
+                             rate_func=linear, time_per_char=0.2, run_time=3.2,
                              reverse_rate_function=True, introducer=False, remover=True) ✓
 Not demonstrated: `AddTextWordByWord` (`text_mobject` / `run_time` / `time_per_char`) —
         the upstream source is annotated `# TODO, this is broken...`: word-splitting a plain `Text`
@@ -51,18 +51,18 @@ class Page_01_Writing_and_Unwriting(Scene):
 
         title = Text("AddTextLetterByLetter / RemoveTextLetterByLetter",
                      font_size=34, color=GREEN).to_edge(UP)   #title uses ASCII only: font fallback stays reliable in both engines
-        win.play(Write(title), run_time=0.85)
+        win.play(Write(title), run_time=1.5)
 
         # —— step 1: AddTextLetterByLetter(...) ——
         s1a = Text("AddTextLetterByLetter(txt, suspend_mobject_updating=False,",
                    font_size=28, color=GREY_B)
         s1b = Text("    int_func=np.ceil, rate_func=linear, time_per_char=0.25,",
                    font_size=28, color=GREY_B)
-        s1c = Text("    run_time=2.4, reverse_rate_function=False, introducer=True)",
+        s1c = Text("    run_time=3.7, reverse_rate_function=False, introducer=True)",
                    font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         a01 = Text("Typing...", font_size=50, color=BLUE).next_to(sig1, DOWN, buff=0.9)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             AddTextLetterByLetter(
                 a01,                                   # parameter text ✓ (only Text is supported)
@@ -70,25 +70,25 @@ class Page_01_Writing_and_Unwriting(Scene):
                 int_func=np.ceil,                      # parameter int_func=np.ceil ✓ (shown as soon as reached)
                 rate_func=linear,                      # parameter rate_func=linear ✓ (uniform typing speed)
                 time_per_char=0.25,                    # parameter time_per_char=0.25 ✓ (default 0.1)
-                run_time=2.4,                          # parameter run_time=2.4 ✓ (if not passed it is computed from the character count)
+                run_time=3.7,                          # parameter run_time=2.4 ✓ (if not passed it is computed from the character count)
                 reverse_rate_function=False,           # parameter reverse_rate_function=False ✓
                 introducer=True,                       # parameter introducer=True ✓ (added to the scene before playing)
             ),
         )
-        win.play(Wait(0.3))
-        win.play(FadeOut(sig1), FadeOut(a01), run_time=0.45)
+        win.play(Wait(0.8))
+        win.play(FadeOut(sig1), FadeOut(a01), run_time=1.0)
 
         # —— step 2: RemoveTextLetterByLetter(...) ——
         s2a = Text("RemoveTextLetterByLetter(txt, suspend_mobject_updating=False,",
                    font_size=28, color=GREY_B)
         s2b = Text("    int_func=np.ceil, rate_func=linear, time_per_char=0.2,",
                    font_size=28, color=GREY_B)
-        s2c = Text("    run_time=2.0, reverse_rate_function=True, introducer=False,",
+        s2c = Text("    run_time=3.2, reverse_rate_function=True, introducer=False,",
                    font_size=28, color=GREY_B)
         s2d = Text("    remover=True)", font_size=28, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c, s2d).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         b01 = Text("Vanishing", font_size=50, color=RED).next_to(sig2, DOWN, buff=0.7)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         self.add(b01)                                  # parameter introducer=False → added to the scene by hand first
         win.play(
             RemoveTextLetterByLetter(
@@ -97,16 +97,16 @@ class Page_01_Writing_and_Unwriting(Scene):
                 int_func=np.ceil,                      # parameter int_func=np.ceil ✓
                 rate_func=linear,                      # parameter rate_func=linear ✓
                 time_per_char=0.2,                     # parameter time_per_char=0.2 ✓
-                run_time=2.0,                          # parameter run_time=2.0 ✓
+                run_time=3.2,                          # parameter run_time=2.0 ✓
                 reverse_rate_function=True,            # parameter reverse_rate_function=True ✓ (unlike the parent's False)
                 introducer=False,                      # parameter introducer=False ✓ (unlike the parent's True)
                 remover=True,                          # parameter remover=True ✓ (removed from the scene when done)
             ),
         )
-        win.play(FadeOut(sig2), run_time=0.45)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig2), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
 
 

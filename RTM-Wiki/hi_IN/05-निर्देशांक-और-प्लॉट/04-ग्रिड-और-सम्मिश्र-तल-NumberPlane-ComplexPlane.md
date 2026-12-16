@@ -43,7 +43,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाँधें
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   # पैरामीटर "background_line_style": मुख्य ग्रिड रेखाओं की शैली
@@ -51,9 +51,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # पैरामीटर सारांश लेबल
-        win.play(Create(plane), run_time=1.2)   # मुख्य ग्रिड + फ़ेड उप-विभाजन रेखाएँ खींचें
-        win.play(FadeIn(lab), run_time=0.3)   # सारांश लेबल फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(plane), run_time=2.0)   # मुख्य ग्रिड + फ़ेड उप-विभाजन रेखाएँ खींचें
+        win.play(FadeIn(lab), run_time=0.8)   # सारांश लेबल फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -95,7 +95,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाँधें
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   # रेंज/चरण पैरामीटर NumberPlane के समान हैं
@@ -106,11 +106,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   # "get_vector": मूल बिंदु से (1,-2) तक एक तीर
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # विधि सारांश लेबल
-        win.play(Create(cplane), run_time=1.0)   # सम्मिश्र तल खींचें (i लेबल सहित)
-        win.play(FadeIn(lab), run_time=0.3)   # सारांश लेबल फ़ेड इन होता है
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   # पीला बिंदु और "2+i" लेबल प्रवेश करते हैं
-        win.play(GrowArrow(vec), run_time=0.6)   # हरा तीर मूल बिंदु से बढ़ता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(cplane), run_time=1.7)   # सम्मिश्र तल खींचें (i लेबल सहित)
+        win.play(FadeIn(lab), run_time=0.8)   # सारांश लेबल फ़ेड इन होता है
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   # पीला बिंदु और "2+i" लेबल प्रवेश करते हैं
+        win.play(GrowArrow(vec), run_time=1.2)   # हरा तीर मूल बिंदु से बढ़ता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

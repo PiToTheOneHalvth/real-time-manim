@@ -58,6 +58,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
+    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace are not in RTM's export list; import them from real_time_manim with the bundled ManimCE; tested and working
 from real_time_manim import Restore, ScaleInPlace
@@ -78,7 +79,7 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.scene = self                          # param win.scene
 
         title = Text("Saving state / in-place style", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. save_state() + .animate to mess it up ---
         lab1 = VGroup(
@@ -86,33 +87,42 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
             Text("sq.animate.set_color(PURPLE).scale(1.8)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq = Square(side_length=1.4, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 3.2 + DOWN * 1.2)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         sq.save_state()                            # param save_state() ✓ (the prerequisite for Restore)
-        win.play(sq.animate.set_color(PURPLE).scale(1.8), run_time=1.1)   # param .animate ✓
-        win.play(FadeOut(lab1), run_time=0.45)
+        win.play(sq.animate.set_color(PURPLE).scale(1.8), run_time=1.8)   # param .animate ✓
+        win.play(FadeOut(lab1), run_time=1.0)
 
         # --- 2. Restore: go back to the most recent save_state() ---
-        lab2 = Text("Restore(sq, run_time=1.2, rate_func=smooth)",
+        lab2 = Text("Restore(sq, run_time=2.0, rate_func=smooth)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Restore(sq, run_time=1.2, rate_func=smooth), run_time=1.2)   # param Restore(mobject) ✓
-        win.play(FadeOut(VGroup(lab2, sq)), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Restore(sq, run_time=2.0, rate_func=smooth), run_time=2.0)   # param Restore(mobject) ✓
+        win.play(FadeOut(VGroup(lab2, sq)), run_time=1.0)
 
         # --- 3. ScaleInPlace: in-place scaling, the factor reads plainly ---
         lab3 = VGroup(
-            Text("ScaleInPlace(txt, 1.8, run_time=1.0)", font_size=30, color=GREY_B),
-            Text("ScaleInPlace(txt, 0.6, run_time=1.0)", font_size=30, color=GREY_B),
+            Text("ScaleInPlace(txt, 1.8, run_time=1.7)", font_size=30, color=GREY_B),
+            Text("ScaleInPlace(txt, 0.6, run_time=1.7)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         txt = Text("ScaleInPlace", font_size=40, color=GREEN).move_to(DOWN * 1.3)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(Write(txt), run_time=0.6)
-        win.play(ScaleInPlace(txt, 1.8, run_time=1.0, rate_func=smooth), run_time=1.0)   # param scale_factor=1.8 ✓
-        win.play(ScaleInPlace(txt, 0.6, run_time=1.0, rate_func=smooth), run_time=1.0)   # param scale_factor=0.6 ✓
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(Write(txt), run_time=1.2)
+        win.play(ScaleInPlace(txt, 1.8, run_time=1.7, rate_func=smooth), run_time=1.7)   # param scale_factor=1.8 ✓
+        win.play(ScaleInPlace(txt, 0.6, run_time=1.7, rate_func=smooth), run_time=1.7)   # param scale_factor=0.6 ✓
 
-        win.play(Wait(0.5))
-        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=0.6)
+        win.play(Wait(1.0))
+        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # param win.close()
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_03_Saving_State_and_Style_Transform,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 What this code does: it first builds a blue square and calls `save_state()` while it is still "normal"; then uses `.animate` to turn it purple and enlarge it 1.8x (the messing-up phase); then a single `Restore(sq)` brings the square back to its archived size, colour and position. The third segment uses `ScaleInPlace` on green text, first enlarging it 1.8x and then shrinking it to 0.6x — the factor is written straight into the argument, so you never compute the target size yourself.

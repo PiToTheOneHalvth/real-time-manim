@@ -60,51 +60,15 @@ class CtorAngleDemo(ThreeDScene):
         self.camera.add_fixed_in_frame_mobjects(cap)   #fixa o título à tela para que ele não gire com a câmera
         cap.to_edge(UP)   #move o título para o topo da imagem
         self.add(axes, cube, cap)   #adiciona os eixos, o cubo e o título à cena
-        win.play(FadeIn(cube), run_time=0.5)   #o cubo surge: a visão já está inclinada
-        win.play(Wait(1.2))   #segura 1.2s: a visão inicial dos parâmetros do construtor tem efeito direto
+        win.play(FadeIn(cube), run_time=1.0)   #o cubo surge: a visão já está inclinada
+        win.play(Wait(2.0))   #segura 2.0s: a visão inicial dos parâmetros do construtor tem efeito direto
         win.close()   #fecha a janela RTM
 
 
-class CtorLightDemo(ThreeDScene):
-    def __init__(self, **kwargs):
         #também passa "light_source_start_point" ao construtor com partial: a luz vira para a parte superior-direita-frontal
-        super().__init__(camera_class=partial(
-            ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        self.play = win.play   #um método de cena chama self.play internamente, então conecte-o à janela primeiro
-        axes = ThreeDAxes()   #os eixos 3D padrão
-        cube = Cube(side_length=1.5).set_color(BLUE)   #um cubo azul como referência
-        cap = Text("ctor light=9U+7R+10O", font_size=30, color=YELLOW)   #legenda no topo
-        self.camera.add_fixed_in_frame_mobjects(cap)   #fixa o título à tela
-        cap.to_edge(UP)   #move o título para o topo da imagem
-        self.add(axes, cube, cap)   #adiciona os eixos, o cubo e o título à cena
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #define explicitamente a visão de volta ao ângulo do trecho anterior, para comparar apenas a iluminação
-        win.play(FadeIn(cube), run_time=0.5)   #o cubo surge: suas faces clara/escura são opostas às do trecho anterior
-        win.play(Wait(1.0))   #segura 1.0s
-        win.close()   #fecha a janela RTM
 
 
-class CtorShadingDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        self.play = win.play   #um método de cena chama self.play internamente, então conecte-o à janela primeiro
-        axes = ThreeDAxes()   #os eixos 3D padrão
-        cube = Cube(side_length=1.5).set_color(BLUE)   #um cubo azul como referência
-        cap = Text("should_apply_shading=True", font_size=30, color=YELLOW)   #legenda no topo
-        self.camera.add_fixed_in_frame_mobjects(cap)   #fixa o título à tela
-        cap.to_edge(UP)   #move o título para o topo da imagem
-        self.add(axes, cube, cap)   #adiciona os eixos, o cubo e o título à cena
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #define a visão explicitamente
-        win.play(FadeIn(cube), run_time=0.5)   #o cubo surge: as faces têm brilhos diferentes
-        win.play(Wait(0.7))   #segura 0.7s
-        self.camera.should_apply_shading = False   #desliga o sombreamento: todas as faces ficam da mesma cor
-        cap.become(Text("should_apply_shading=False", font_size=30, color=YELLOW).to_edge(UP))   #troca o texto da legenda de acordo
-        win.play(Wait(1.0))   #segura 1.0s para ver a cor plana
-        win.close()   #fecha a janela RTM
+
 ```
 
 O que este código faz: três trechos contrastantes.
@@ -173,54 +137,18 @@ class ViewZoomDemo(ThreeDScene):
         cam.add_fixed_in_frame_mobjects(info)   #fixa também as leituras à tela
         self.add(axes, cube, cap, info)   #adiciona os eixos, o cubo, o título e as leituras à cena
         self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #define a visão explicitamente
-        win.play(FadeIn(cube), run_time=0.5)   #o cubo surge
+        win.play(FadeIn(cube), run_time=1.0)   #o cubo surge
         cam.set_focal_distance(18.0)   #altera a distância focal: tem efeito imediatamente
         cam.set_zoom(1.15)   #altera o zoom: tem efeito imediatamente
         info.become(Text("phi=%.2f theta=%.2f gamma=%.2f zoom=%.2f focal=%.1f" % (
             cam.get_phi(), cam.get_theta(), cam.get_gamma(), cam.get_zoom(), cam.get_focal_distance()),
             font_size=24, color=WHITE).next_to(cap, DOWN))   #atualiza as leituras
-        win.play(Wait(1.2))   #segura 1.2s para ver a imagem ampliada
+        win.play(Wait(2.0))   #segura 2.0s para ver a imagem ampliada
         win.close()   #fecha a janela RTM
 
 
-class ViewTrackerDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        self.play = win.play   #um método de cena chama self.play internamente, então conecte-o à janela primeiro
-        cam = self.camera   #o ThreeDCamera embutido do ThreeDScene
-        axes = ThreeDAxes()   #os eixos 3D padrão
-        cube = Cube(side_length=1.5).set_color(BLUE)   #um cubo azul como referência
-        cap = Text("get_value_trackers()[1].animate.set_value(-1.2)", font_size=26, color=YELLOW)   #legenda no topo
-        cam.add_fixed_in_frame_mobjects(cap)   #fixa o título à tela
-        cap.to_edge(UP)   #move o título para o topo da imagem
-        self.add(axes, cube, cap)   #adiciona os eixos, o cubo e o título à cena
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #define a visão explicitamente
-        trackers = cam.get_value_trackers()   #5 ValueTrackers: phi, theta, focal_distance, gamma, zoom
-        win.play(FadeIn(cube), run_time=0.5)   #o cubo surge
-        win.play(trackers[1].animate.set_value(-1.2), run_time=1.0)   #anima o tracker de theta: a câmera orbita
-        win.play(Wait(0.6))   #segura 0.6s e encerra
-        win.close()   #fecha a janela RTM
 
 
-class ViewAngleDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        self.play = win.play   #um método de cena chama self.play internamente, então conecte-o à janela primeiro
-        cam = self.camera   #o ThreeDCamera embutido do ThreeDScene
-        axes = ThreeDAxes()   #os eixos 3D padrão
-        cube = Cube(side_length=1.5).set_color(BLUE)   #um cubo azul como referência
-        cap = Text("set_phi(0.6) / set_gamma(0.25)", font_size=28, color=YELLOW)   #legenda no topo
-        cam.add_fixed_in_frame_mobjects(cap)   #fixa o título à tela
-        cap.to_edge(UP)   #move o título para o topo da imagem
-        self.add(axes, cube, cap)   #adiciona os eixos, o cubo e o título à cena
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #define a visão explicitamente
-        win.play(FadeIn(cube), run_time=0.5)   #o cubo surge
-        cam.set_phi(0.6)   #altera o ângulo polar: tem efeito imediatamente, uma visão de cima mais rasa
-        cam.set_gamma(0.25)   #altera o ângulo de rolagem: tem efeito imediatamente, a imagem rola em torno do eixo de visão
-        win.play(Wait(1.2))   #segura 1.2s para ver a visão após o salto
-        win.close()   #fecha a janela RTM
 ```
 
 O que este código faz: cada trecho demonstra um tipo de uso.
@@ -282,13 +210,13 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #rótulo: apenas a orientação é travada, a posição permanece no espaço 3D
         self.add(axes, cube, tag, title)   #adiciona os quatro objetos à cena: o add_fixed_* da câmera só registra o modo de desenho, ele não adiciona por você
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #define a visão explicitamente
-        win.play(Wait(0.8))   #segura 0.8s para ver as posições dos dois objetos
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   #orbita 90°: o título não se mexe, o rótulo se move com o cubo pela imagem
-        win.play(Wait(0.4))   #segura 0.4s
+        win.play(Wait(1.5))   #segura 2.4s para ver as posições dos dois objetos
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #orbita 90°: o título não se mexe, o rótulo se move com o cubo pela imagem
+        win.play(Wait(0.9))   #segura 1.6s
         cam.remove_fixed_in_frame_mobjects(title)   #desfaz a fixação à tela
         cam.remove_fixed_orientation_mobjects(tag)   #desfaz o travamento de orientação
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   #orbita mais uma vez: ambos os objetos se tornam objetos 3D comuns
-        win.play(Wait(0.4))   #segura 0.4s e encerra
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #orbita mais uma vez: ambos os objetos se tornam objetos 3D comuns
+        win.play(Wait(1.6))   #segura 1.6s e encerra
         win.close()   #fecha a janela RTM
 ```
 
@@ -347,31 +275,10 @@ class ProjectDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN)   #coloca o resultado da projeção na tela
         cam.add_fixed_in_frame_mobjects(info)   #fixa as leituras à tela
         self.add(info)   #adiciona as leituras à cena
-        win.play(Wait(1.2))   #segura 1.2s para ver os valores da projeção
+        win.play(Wait(2.0))   #segura 2.0s para ver os valores da projeção
         win.close()   #fecha a janela RTM
 
 
-class ExponentialDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        self.play = win.play   #um método de cena chama self.play internamente, então conecte-o à janela primeiro
-        cam = self.camera   #o ThreeDCamera embutido do ThreeDScene
-        axes = ThreeDAxes()   #os eixos 3D padrão
-        near = Cube(side_length=1.2).set_color(BLUE)   #o cubo próximo
-        far = Cube(side_length=1.2).set_color(GREEN).shift(DOWN * 2.5 + RIGHT * 2.5)   #o cubo distante
-        cap = Text("exponential_projection=False", font_size=28, color=YELLOW)   #legenda no topo
-        cam.add_fixed_in_frame_mobjects(cap)   #fixa o título à tela
-        cap.to_edge(UP)   #move o título para o topo da imagem
-        self.add(axes, near, far, cap)   #adiciona os eixos, os dois cubos e o título à cena
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #define a visão explicitamente
-        cam.set_focal_distance(6.0)   #aproxima a distância focal: perspectiva mais forte, para que a diferença entre as duas projeções apareça
-        win.play(FadeIn(near, far), run_time=0.5)   #os dois cubos surgem
-        win.play(Wait(0.8))   #segura 0.8s para ver a projeção comum
-        cam.exponential_projection = True   #muda para projeção exponencial: objetos distantes não são mais superampliados
-        cap.become(Text("exponential_projection=True", font_size=28, color=YELLOW).to_edge(UP))   #troca o texto da legenda de acordo
-        win.play(Wait(1.0))   #segura 1.0s para comparar
-        win.close()   #fecha a janela RTM
 ```
 
 O que este código faz: o trecho 1 projeta a origem e os dois vetores unitários `RIGHT` e `UP` em coordenadas de tela e os imprime — note que a projeção é calculada para a **visão atual**, então só faz sentido perguntar depois que a visão inclinada está definida.

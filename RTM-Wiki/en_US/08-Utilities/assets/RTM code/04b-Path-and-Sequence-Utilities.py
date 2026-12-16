@@ -32,7 +32,7 @@ class PathArcDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         xs0, xs1 = -1.8, 1.8   #shared start and end x of the three lanes (same chord length)
         lanes = [
@@ -49,16 +49,16 @@ class PathArcDemo(Scene):
             s1 = Circle(radius=0.12, color=GREY_B, stroke_width=2).move_to([xs1, y, 0])   #end ring
             dot = Dot([xs0, y, 0], radius=0.14, color=c)   #departing dot
             target = Dot([xs1, y, 0], radius=0.14, color=c)   #target dot at the end
-            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.4)   #lane positions first
+            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.9)   #lane positions first
             movers.append((dot, target, arc))
-        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.3)   #the three dots take position
+        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.8)   #the three dots take position
         win.play(*[Transform(m, t, path_func=path_along_arc(a) if a else None,
-                             run_time=1.6)
+                             run_time=2.5)
                    for m, t, a in movers])   #one chord × three path_funcs starting together
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #bottom note
-        win.play(FadeIn(note), run_time=0.35)   #note fades in
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(note), run_time=0.8)   #note fades in
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 
 
@@ -68,18 +68,18 @@ class SequenceDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #four points on the left (an irregular quadrilateral)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
         head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #left figure title
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #four vertices
-        win.play(FadeIn(head), FadeIn(dots), run_time=0.5)   #title and vertices position first
+        win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #title and vertices position first
         edges = [Line(a, b, color=BLUE, stroke_width=4)   #adjacent pairs: (1,2)(2,3)(3,4)(4,1)
                  for a, b in adjacent_pairs(pts)]   #the last pair (4,1) is added automatically, closing the quadrilateral
         for e in edges:
-            win.play(Create(e), run_time=0.35)   #draw the four edges one by one (the fourth returns to the start)
+            win.play(Create(e), run_time=0.8)   #draw the four edges one by one (the fourth returns to the start)
 
         vals = VGroup(
             Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
@@ -87,11 +87,11 @@ class SequenceDemo(Scene):
             Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #three value lines on the right
         vals.move_to([1.9, 0.3, 0])
-        win.play(FadeIn(vals), run_time=0.6)   #the three value lines fade in
+        win.play(FadeIn(vals), run_time=1.2)   #the three value lines fade in
         note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
                     font_size=17, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
-        win.play(FadeIn(note), run_time=0.35)   #bottom note fades in
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(note), run_time=0.8)   #bottom note fades in
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 
 

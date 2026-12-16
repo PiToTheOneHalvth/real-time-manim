@@ -43,7 +43,7 @@ class AxesCtorDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("02-Axes", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 써냅니다
+        win.play(Write(title), run_time=1.0)   # 제목을 써냅니다
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],   # 매개변수 "x_range"/"y_range": 데이터 범위와 눈금 간격
                   x_length=8, y_length=5,                   # 매개변수 "x_length"/"y_length": 화면상 물리적 길이
@@ -53,10 +53,10 @@ class AxesCtorDemo(Scene):
         curve = ax.plot(lambda x: 0.5 * x**2, color=BLUE)   # 포물선을 그립니다 (매개변수는 05 페이지 참조)
         lab = Text("x_range=[-4,4,1]  y_range=[-3,3,1]  tips=False",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 매개변수 설명 라벨
-        win.play(Create(ax), run_time=1.0)   # 좌표계를 그립니다 (눈금 숫자 포함)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # 축 이름과 설명 라벨이 페이드 인됩니다
-        win.play(Create(curve), run_time=1.0)   # 포물선을 그립니다
-        win.play(Wait(0.6))   # 0.6초 대기합니다
+        win.play(Create(ax), run_time=1.7)   # 좌표계를 그립니다 (눈금 숫자 포함)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # 축 이름과 설명 라벨이 페이드 인됩니다
+        win.play(Create(curve), run_time=1.7)   # 포물선을 그립니다
+        win.play(Wait(1.6))   # 1.6초 대기합니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -107,16 +107,16 @@ class AxesAddCoordDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("02-add_coordinates", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 써냅니다
+        win.play(Write(title), run_time=1.0)   # 제목을 써냅니다
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1], x_length=9, y_length=5)   # 기본값 tips=True (축 끝에 화살표)
         ax.add_coordinates({1: "Mon", 2: "Tue"}, [-2, 0, 2])   # "add_coordinates": x축 dict 값->라벨, y축 list는 주어진 값만 표시
         labels = ax.get_axis_labels("x", "y")   # 축 이름
         lab = Text("add_coordinates({1:Mon,2:Tue}, [-2,0,2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 매개변수 설명 라벨
-        win.play(Create(ax), run_time=0.9)   # 좌표계를 그립니다 (화살표와 사용자 지정 라벨 포함)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # 축 이름과 설명 라벨이 페이드 인됩니다
-        win.play(Wait(0.6))   # 0.6초 대기합니다
+        win.play(Create(ax), run_time=1.6)   # 좌표계를 그립니다 (화살표와 사용자 지정 라벨 포함)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # 축 이름과 설명 라벨이 페이드 인됩니다
+        win.play(Wait(1.6))   # 1.6초 대기합니다
         win.close()   # RTM 창을 닫습니다
 ```
 

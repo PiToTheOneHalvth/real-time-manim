@@ -35,10 +35,10 @@ class ScaleDemo(Scene):
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # blaues Quadrat
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # Markierung für den Skalierungs-Angelpunkt
         self.add(sq, anchor)   # beide zur Szene hinzufügen
-        win.play(sq.animate.scale(1.6), run_time=0.6)   # skaliert standardmäßig um den eigenen Mittelpunkt
-        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=0.6)   # um den roten Punkt skalieren: die Position des Punktes bleibt unverändert
-        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=0.6)   # um die untere Kante skalieren: die untere Kante bleibt fixiert
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(sq.animate.scale(1.6), run_time=1.2)   # skaliert standardmäßig um den eigenen Mittelpunkt
+        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=1.2)   # um den roten Punkt skalieren: die Position des Punktes bleibt unverändert
+        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=1.2)   # um die untere Kante skalieren: die untere Kante bleibt fixiert
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -89,11 +89,11 @@ class RotateDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # ein Rechteck: gut sichtbar, wenn es sich dreht
         self.add(rect)   # zur Szene hinzufügen
-        win.play(rect.animate.rotate(90 * DEGREES), run_time=0.6)   # um 90° um den eigenen Mittelpunkt drehen (Bogenmaß = 90*DEGREES)
-        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=0.6)   # um einen gegebenen Punkt drehen
-        win.play(Rotate(rect, angle=180 * DEGREES), run_time=0.8)   # "animate.rotate" interpoliert nur; für eine kontinuierliche Drehung die Rotate-Animation verwenden
-        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=0.6)   # um den Szenenursprung (0, 0, 0) rotieren
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(rect.animate.rotate(90 * DEGREES), run_time=1.2)   # um 90° um den eigenen Mittelpunkt drehen (Bogenmaß = 90*DEGREES)
+        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=1.2)   # um einen gegebenen Punkt drehen
+        win.play(Rotate(rect, angle=180 * DEGREES), run_time=1.5)   # "animate.rotate" interpoliert nur; für eine kontinuierliche Drehung die Rotate-Animation verwenden
+        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=1.2)   # um den Szenenursprung (0, 0, 0) rotieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -138,9 +138,9 @@ class FlipDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # eine Linie rechts hoch und links tief: eine Spiegelung ist gut sichtbar
         self.add(s)   # zur Szene hinzufügen
-        win.play(s.animate.flip(axis=UP), run_time=0.6)   # um 180° um die vertikale Achse drehen = eine Links-Rechts-Spiegelung
-        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=0.6)   # um 180° um die horizontale Achse drehen = eine Oben-Unten-Spiegelung, Angelpunkt rechts
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(s.animate.flip(axis=UP), run_time=1.2)   # um 180° um die vertikale Achse drehen = eine Links-Rechts-Spiegelung
+        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=1.2)   # um 180° um die horizontale Achse drehen = eine Oben-Unten-Spiegelung, Angelpunkt rechts
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -183,10 +183,10 @@ class StretchDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # violettes Quadrat
         self.add(sq)   # zur Szene hinzufügen
-        win.play(sq.animate.stretch(2.2, 0), run_time=0.6)   # nur horizontal strecken: dim=0
-        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=0.6)   # dim=1 stauchen, um den Ursprung
-        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=0.6)   # nach rechts strecken, linkes Ende fixiert
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(sq.animate.stretch(2.2, 0), run_time=1.2)   # nur horizontal strecken: dim=0
+        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=1.2)   # dim=1 stauchen, um den Ursprung
+        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=1.2)   # nach rechts strecken, linkes Ende fixiert
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

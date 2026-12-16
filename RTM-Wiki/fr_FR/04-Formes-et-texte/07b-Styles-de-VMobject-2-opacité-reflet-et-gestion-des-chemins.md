@@ -36,7 +36,7 @@ class OpacityDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-set_opacity", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         # —— trois niveaux d’opacité : 0.25 / 0.6 / 1.0 (1.0 si vous ne l’appelez pas) ——
         for i, op in enumerate([0.25, 0.6, 1.0]):
@@ -44,7 +44,7 @@ class OpacityDemo(Scene):
             sq.move_to([-4.0 + i * 1.8, 1.3, 0])
             sq.set_opacity(op)   # le paramètre "opacity" : remplissage et contour changent ensemble
             cap = Text("opacity=%.2f" % op, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # dessine un par un + légende
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # dessine un par un + légende
 
         # —— family : sur le même VGroup, True modifie aussi les sous-objets, False ne modifie que le conteneur ——
         g1 = VGroup(Square(side_length=0.9, color=GREEN).set_fill(GREEN, 0.9),
@@ -52,15 +52,15 @@ class OpacityDemo(Scene):
         g1.arrange(RIGHT, buff=0.3).move_to([-2.6, -1.4, 0])
         g1.set_opacity(0.3, family=True)   # le paramètre "family=True" : le conteneur et les sous-objets diminuent ensemble
         cap1 = Text("family=True", font_size=18, color=GREY_B).next_to(g1, DOWN, buff=0.2)
-        win.play(FadeIn(g1), FadeIn(cap1), run_time=0.5)   # les deux sous-objets s’estompent
+        win.play(FadeIn(g1), FadeIn(cap1), run_time=1.0)   # les deux sous-objets s’estompent
 
         g2 = VGroup(Square(side_length=0.9, color=ORANGE).set_fill(ORANGE, 0.9),
                     Circle(radius=0.5, color=ORANGE).set_fill(ORANGE, 0.9))
         g2.arrange(RIGHT, buff=0.3).move_to([2.6, -1.4, 0])
         g2.set_opacity(0.3, family=False)   # le paramètre "family=False" : seul le conteneur change
         cap2 = Text("family=False", font_size=18, color=GREY_B).next_to(g2, DOWN, buff=0.2)
-        win.play(FadeIn(g2), FadeIn(cap2), run_time=0.5)   # les sous-objets conservent leur propre 0.9
-        win.play(Wait(0.5))   # attend pour comparer les deux groupes
+        win.play(FadeIn(g2), FadeIn(cap2), run_time=1.0)   # les sous-objets conservent leur propre 0.9
+        win.play(Wait(1.6))   # attend pour comparer les deux groupes
         win.close()   # ferme la fenêtre RTM
 
 
@@ -110,7 +110,7 @@ class SheenDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-set_sheen", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         # —— trois niveaux de factor ——
         for i, f in enumerate([0.0, 0.6, 1.5]):
@@ -118,21 +118,21 @@ class SheenDemo(Scene):
             sq.move_to([-4.0 + i * 1.7, 1.3, 0])
             sq.set_sheen(f, direction=UP)   # les paramètres "factor / direction=UP"
             cap = Text("factor=%.1f" % f, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # 0 le désactive / 0.6 / 1.5
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # 0 le désactive / 0.6 / 1.5
 
         # —— direction passée à RIGHT, le reflet va donc de gauche à droite ——
         sq2 = Square(side_length=1.2, color=TEAL).set_fill(TEAL, 1.0).move_to([1.4, -1.2, 0])
         sq2.set_sheen(1.0, direction=RIGHT)   # le paramètre "direction=RIGHT"
         cap2 = Text("direction=RIGHT", font_size=18, color=GREY_B).next_to(sq2, DOWN, buff=0.2)
-        win.play(Create(sq2), FadeIn(cap2), run_time=0.5)
+        win.play(Create(sq2), FadeIn(cap2), run_time=1.0)
 
         # —— set_sheen_direction : change seulement la direction, en réutilisant le dernier factor pour l’intensité ——
         sq3 = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 1.0).move_to([4.4, -1.2, 0])
         sq3.set_sheen(1.0, direction=UP)   # utilise d’abord UP
         sq3.set_sheen_direction(DOWN)   # puis change seulement la direction (family vaut True par défaut)
         cap3 = Text("set_sheen_direction(DOWN)", font_size=18, color=GREY_B).next_to(sq3, DOWN, buff=0.2)
-        win.play(Create(sq3), FadeIn(cap3), run_time=0.5)
-        win.play(Wait(0.5))   # attend pour voir la direction du dégradé
+        win.play(Create(sq3), FadeIn(cap3), run_time=1.0)
+        win.play(Wait(1.6))   # attend pour voir la direction du dégradé
         win.close()   # ferme la fenêtre RTM
 
 
@@ -176,7 +176,7 @@ class MakeSmoothDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-make_smooth", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         verts = [[-3.2, 1.0, 0], [-1.6, -0.6, 0], [-0.2, 1.2, 0], [1.4, -0.4, 0]]   # les sommets de la polyligne
         raw = Polygon(*verts, color=GREY_B, stroke_width=5)   # intacte (avec des coins)
@@ -186,9 +186,9 @@ class MakeSmoothDemo(Scene):
         smoothed.shift(DOWN * 1.4)
         cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
         cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
-        win.play(Create(raw), FadeIn(cap1), run_time=0.6)   # regarde d’abord la polyligne
-        win.play(Create(smoothed), FadeIn(cap2), run_time=0.6)   # puis le même chemin après lissage
-        win.play(Wait(0.5))   # attend pour comparer
+        win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # regarde d’abord la polyligne
+        win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # puis le même chemin après lissage
+        win.play(Wait(1.6))   # attend pour comparer
         win.close()   # ferme la fenêtre RTM
 
 
@@ -230,7 +230,7 @@ class MakeJaggedDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-make_jagged", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         circle = Circle(radius=1.2, color=BLUE).set_fill(BLUE, 0.3)   # un cercle est lisse au départ
         circle.move_to(LEFT * 2.2 + DOWN * 0.6)
@@ -239,9 +239,9 @@ class MakeJaggedDemo(Scene):
         jagged.move_to(RIGHT * 2.2 + DOWN * 0.6)
         cap1 = Text("Circle (smooth)", font_size=20, color=BLUE).next_to(circle, UP, buff=0.25)
         cap2 = Text("make_jagged()", font_size=20, color=ORANGE).next_to(jagged, UP, buff=0.25)
-        win.play(Create(circle), FadeIn(cap1), run_time=0.6)   # regarde d’abord le cercle
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # puis le « cercle polyligne » de même rayon
-        win.play(Wait(0.5))   # attend pour comparer
+        win.play(Create(circle), FadeIn(cap1), run_time=1.2)   # regarde d’abord le cercle
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # puis le « cercle polyligne » de même rayon
+        win.play(Wait(1.6))   # attend pour comparer
         win.close()   # ferme la fenêtre RTM
 
 
@@ -287,7 +287,7 @@ class PartialDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-pointwise_become_partial", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         # —— le même cercle, en rognant une portion [a, b] à la fois, quatre fois ——
         spans = [(0.0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1.0)]   # les paramètres "a / b"
@@ -298,7 +298,7 @@ class PartialDemo(Scene):
             part.set_stroke(TEAL, 6)
             part.move_to([-4.0 + i * 2.2, 1.2, 0])
             cap = Text("[%.2f, %.2f]" % (a, b), font_size=18, color=GREY_B).next_to(part, DOWN, buff=0.25)
-            win.play(Create(part), FadeIn(cap), run_time=0.45)   # quatre arcs d’un quart
+            win.play(Create(part), FadeIn(cap), run_time=1.0)   # quatre arcs d’un quart
 
         # —— [0, 1] correspond au chemin entier (même longueur que l’objet source) ——
         src = Circle(radius=0.9, color=GOLD, stroke_width=6)
@@ -306,8 +306,8 @@ class PartialDemo(Scene):
         whole.pointwise_become_partial(src, 0, 1)   # a=0, b=1 : le chemin entier
         whole.set_stroke(GOLD, 6).move_to([-1.0, -1.4, 0])
         cap = Text("[0, 1] = whole path", font_size=18, color=GREY_B).next_to(whole, DOWN, buff=0.25)
-        win.play(Create(whole), FadeIn(cap), run_time=0.5)
-        win.play(Wait(0.5))   # attend pour voir le résultat
+        win.play(Create(whole), FadeIn(cap), run_time=1.0)
+        win.play(Wait(1.6))   # attend pour voir le résultat
         win.close()   # ferme la fenêtre RTM
 
 
@@ -353,24 +353,24 @@ class GetWidthDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-get_stroke_width", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         ln = Line([-4.4, 1.0, 0], [-0.4, 1.0, 0], color=BLUE, stroke_width=4)   # la largeur de contour initiale est 4
         info = Text("get_stroke_width() = %.1f" % ln.get_stroke_width(), font_size=24, color=WHITE)
         info.next_to(ln, DOWN, buff=0.4)
-        win.play(Create(ln), FadeIn(info), run_time=0.5)   # la valeur lue est 4.0
+        win.play(Create(ln), FadeIn(info), run_time=1.0)   # la valeur lue est 4.0
 
         ln.set_stroke(width=14)   # change la largeur de contour
         info.become(Text("after set_stroke(width=14) = %.1f" % ln.get_stroke_width(),
                          font_size=24, color=WHITE).next_to(ln, DOWN, buff=0.4))
-        win.play(Create(ln), run_time=0.4)   # la ligne s’épaissit
-        win.play(FadeIn(info), run_time=0.3)   # la valeur lue devient 14.0
+        win.play(Create(ln), run_time=0.9)   # la ligne s’épaissit
+        win.play(FadeIn(info), run_time=0.8)   # la valeur lue devient 14.0
 
         # —— background=True : lit la « largeur de contour d’arrière-plan » (0 par défaut, et 0 si elle n’a jamais été définie) ——
         info2 = Text("get_stroke_width(background=True) = %.1f" % ln.get_stroke_width(background=True),
                      font_size=24, color=ORANGE).next_to(info, DOWN, buff=0.25)
-        win.play(FadeIn(info2), run_time=0.4)   # le paramètre "background=True"
-        win.play(Wait(0.5))   # attend pour voir les valeurs lues
+        win.play(FadeIn(info2), run_time=0.9)   # le paramètre "background=True"
+        win.play(Wait(1.6))   # attend pour voir les valeurs lues
         win.close()   # ferme la fenêtre RTM
 
 
@@ -414,7 +414,7 @@ class CapStyleDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-set_cap_style", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         from manim import CapStyleType   # l’énumération des trois styles d’extrémité
         styles = [("ROUND", CapStyleType.ROUND), ("BUTT", CapStyleType.BUTT),
@@ -424,8 +424,8 @@ class CapStyleDemo(Scene):
                       color=TEAL, stroke_width=40)   # seule une ligne épaisse rend les extrémités visibles
             ln.set_cap_style(style)   # le paramètre "cap_style=CapStyleType.%s" % name
             cap = Text("CapStyleType.%s" % name, font_size=20, color=GREY_B).next_to(ln, RIGHT, buff=0.4)
-            win.play(Create(ln), FadeIn(cap), run_time=0.5)   # les trois extrémités apparaissent tour à tour
-        win.play(Wait(0.5))   # attend pour comparer
+            win.play(Create(ln), FadeIn(cap), run_time=1.0)   # les trois extrémités apparaissent tour à tour
+        win.play(Wait(1.6))   # attend pour comparer
         win.close()   # ferme la fenêtre RTM
 
 
@@ -469,7 +469,7 @@ class AnchorModeDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-change_anchor_mode", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         verts = [[-3.0, 0.8, 0], [-1.4, -0.8, 0], [0.2, 1.0, 0], [1.8, -0.6, 0]]
         smooth = Polygon(*verts, color=GREEN, stroke_width=5)
@@ -480,9 +480,9 @@ class AnchorModeDemo(Scene):
         jagged.shift(DOWN * 1.2 + LEFT * 1.4)
         cap1 = Text('mode="smooth"', font_size=20, color=GREEN).next_to(smooth, RIGHT, buff=0.4)
         cap2 = Text('mode="jagged"', font_size=20, color=ORANGE).next_to(jagged, RIGHT, buff=0.4)
-        win.play(Create(smooth), FadeIn(cap1), run_time=0.6)   # le mode lissé
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # le mode anguleux
-        win.play(Wait(0.5))   # attend pour comparer
+        win.play(Create(smooth), FadeIn(cap1), run_time=1.2)   # le mode lissé
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # le mode anguleux
+        win.play(Wait(1.6))   # attend pour comparer
         win.close()   # ferme la fenêtre RTM
 
 
@@ -528,33 +528,33 @@ class ApplyFunctionDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07b-apply_function", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         # —— distorsion point par point : une onde sinusoïdale qui modifie x ——
         wave = lambda p: p + 0.35 * np.sin(p[1] * PI) * RIGHT   # le paramètre "function" : modifie x point par point
         a = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.6).move_to([-3.6, 1.2, 0])
         a.apply_function(wave)   # le paramètre "function"
         cap1 = Text("apply_function(wave)", font_size=18, color=GREY_B).next_to(a, DOWN, buff=0.25)
-        win.play(Create(a), FadeIn(cap1), run_time=0.5)   # le carré est tordu en un bord ondulé
+        win.play(Create(a), FadeIn(cap1), run_time=1.0)   # le carré est tordu en un bord ondulé
 
         # —— agrandit le tout : p * 1.5 ——
         b = Square(side_length=1.2, color=GREEN).set_fill(GREEN, 0.6).move_to([1.2, 1.2, 0])
         b.apply_function(lambda p: p * 1.5)   # le paramètre "function" : une mise à l’échelle uniforme
         cap2 = Text("function = p * 1.5", font_size=18, color=GREY_B).next_to(b, DOWN, buff=0.25)
-        win.play(Create(b), FadeIn(cap2), run_time=0.5)   # tout le carré devient plus grand
+        win.play(Create(b), FadeIn(cap2), run_time=1.0)   # tout le carré devient plus grand
 
         # —— mise à l’échelle + translation : p * 0.8 + UP * 0.4 ——
         c = Square(side_length=1.2, color=RED).set_fill(RED, 0.6).move_to([1.2, -1.4, 0])
         c.apply_function(lambda p: p * 0.8 + UP * 0.4)   # le paramètre "function" : met à l’échelle puis décale le tout vers le haut
-        cap3 = Text("function = p * 0.8 + UP * 0.4", font_size=18, color=GREY_B).next_to(c, DOWN, buff=0.25)
-        win.play(Create(c), FadeIn(cap3), run_time=0.5)   # réduit et déplacé vers le haut
+        cap3 = Text("function = p * 0.8 + UP*0.4", font_size=18, color=GREY_B).next_to(c, UP, buff=0.3)   #caption on top; the bottom belongs to the purple square
+        win.play(Create(c), FadeIn(cap3), run_time=1.0)   # réduit et déplacé vers le haut
 
         # —— ne change qu’une coordonnée : comprime y ——
         d = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 0.6).move_to([4.2, -1.4, 0])
         d.apply_function(lambda p: p * [1.0, 0.5, 1.0])   # le paramètre "function" : comprime uniquement y
         cap4 = Text("function = p * [1, 0.5, 1]", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.25)
-        win.play(Create(d), FadeIn(cap4), run_time=0.5)   # le carré est comprimé
-        win.play(Wait(0.5))   # attend pour comparer
+        win.play(Create(d), FadeIn(cap4), run_time=1.0)   # le carré est comprimé
+        win.play(Wait(1.6))   # attend pour comparer
         win.close()   # ferme la fenêtre RTM
 ```
 

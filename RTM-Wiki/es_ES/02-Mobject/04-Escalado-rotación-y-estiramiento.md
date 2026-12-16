@@ -35,10 +35,10 @@ class ScaleDemo(Scene):
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # cuadrado azul
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # marcador para el pivote de escalado
         self.add(sq, anchor)   # añadirlos a la escena
-        win.play(sq.animate.scale(1.6), run_time=0.6)   # por defecto escala respecto a su propio centro
-        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=0.6)   # escalar respecto al punto rojo: la posición del punto no cambia
-        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=0.6)   # escalar respecto al borde inferior: el borde inferior permanece fijo
-        win.play(Wait(0.4))   # pausar 0,4 s
+        win.play(sq.animate.scale(1.6), run_time=1.2)   # por defecto escala respecto a su propio centro
+        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=1.2)   # escalar respecto al punto rojo: la posición del punto no cambia
+        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=1.2)   # escalar respecto al borde inferior: el borde inferior permanece fijo
+        win.play(Wait(1.6))   # pausar 0,1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -89,11 +89,11 @@ class RotateDemo(Scene):
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # un rectángulo: fácil de ver cuando gira
         self.add(rect)   # añadirlo a la escena
-        win.play(rect.animate.rotate(90 * DEGREES), run_time=0.6)   # girar 90° respecto a su propio centro (radianes = 90*DEGREES)
-        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=0.6)   # girar respecto a un punto dado
-        win.play(Rotate(rect, angle=180 * DEGREES), run_time=0.8)   # "animate.rotate" solo interpola; para un giro continuo use la animación Rotate
-        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=0.6)   # rotar respecto al origen de la escena (0, 0, 0)
-        win.play(Wait(0.4))   # pausar 0,4 s
+        win.play(rect.animate.rotate(90 * DEGREES), run_time=1.2)   # girar 90° respecto a su propio centro (radianes = 90*DEGREES)
+        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=1.2)   # girar respecto a un punto dado
+        win.play(Rotate(rect, angle=180 * DEGREES), run_time=1.5)   # "animate.rotate" solo interpola; para un giro continuo use la animación Rotate
+        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=1.2)   # rotar respecto al origen de la escena (0, 0, 0)
+        win.play(Wait(1.6))   # pausar 0,1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -138,9 +138,9 @@ class FlipDemo(Scene):
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # una línea alta a la derecha y baja a la izquierda: un espejo es fácil de ver
         self.add(s)   # añadirla a la escena
-        win.play(s.animate.flip(axis=UP), run_time=0.6)   # girar 180° respecto al eje vertical = un espejo izquierda-derecha
-        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=0.6)   # girar 180° respecto al eje horizontal = un espejo arriba-abajo, pivote a la derecha
-        win.play(Wait(0.4))   # pausar 0,4 s
+        win.play(s.animate.flip(axis=UP), run_time=1.2)   # girar 180° respecto al eje vertical = un espejo izquierda-derecha
+        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=1.2)   # girar 180° respecto al eje horizontal = un espejo arriba-abajo, pivote a la derecha
+        win.play(Wait(1.6))   # pausar 0,1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -183,10 +183,10 @@ class StretchDemo(Scene):
         win.scene = self   # vincular la escena manim llamada "self" a la ventana RTM llamada "win"
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # cuadrado morado
         self.add(sq)   # añadirlo a la escena
-        win.play(sq.animate.stretch(2.2, 0), run_time=0.6)   # estirar solo horizontalmente: dim=0
-        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=0.6)   # dim=1 aplastar, respecto al origen
-        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=0.6)   # estirar a la derecha, extremo izquierdo fijo
-        win.play(Wait(0.4))   # pausar 0,4 s
+        win.play(sq.animate.stretch(2.2, 0), run_time=1.2)   # estirar solo horizontalmente: dim=0
+        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=1.2)   # dim=1 aplastar, respecto al origen
+        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=1.2)   # estirar a la derecha, extremo izquierdo fijo
+        win.play(Wait(1.6))   # pausar 0,1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

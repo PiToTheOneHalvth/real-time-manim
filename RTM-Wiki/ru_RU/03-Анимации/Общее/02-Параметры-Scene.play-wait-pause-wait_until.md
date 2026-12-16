@@ -95,22 +95,22 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.scene = self                          # параметр win.scene
 
         title = Text("02-Scene.play / wait parameters (win.play equivalent)", font_size=42, color=YELLOW).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— Шаг 1: один play с несколькими анимациями + run_time / rate_func уровня play ——
         l1 = Text("win.play(Create(sq), FadeIn(ci, scale=0.5),", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=linear)   # setattr on each", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=linear)   # setattr on each", font_size=30, color=GREY_B)
         sig1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).to_edge(UP).shift(DOWN * 1.05)
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).shift(LEFT * 2.4 + DOWN * 2.0)
         ci = Circle(radius=0.68, color=GREEN).set_fill(GREEN, 0.5).shift(RIGHT * 2.4 + DOWN * 2.0)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=0.9)
         win.play(
             Create(sq),                          # параметр *anims: Create
             FadeIn(ci, scale=0.5),               # параметр *anims: FadeIn(scale)
-            run_time=1.6,                        # параметр **kwargs: run_time (обе анимации растягиваются до 1.6 с)
+            run_time=2.5,                        # параметр **kwargs: run_time (обе анимации растягиваются до 2.5 с)
             rate_func=linear,                    # параметр **kwargs: rate_func
         )
-        win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.4)
+        win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.9)
 
         # —— Шаг 2: распаковка списка: win.play(*[FadeIn(m) for m in dots]) ——
         l3 = Text("win.play(*[FadeIn(m, shift=DOWN) for m in dots])",
@@ -118,21 +118,21 @@ class Page_02_play_and_wait_Parameters(Scene):
         cols = [RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE]
         dots = VGroup(*[Dot(radius=0.16, color=c).shift(LEFT * 5 + RIGHT * 2 * i + DOWN * 1.9)
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)
         win.play(*[FadeIn(m, shift=DOWN) for m in dots])          # параметр *anims (список/генератор распакован)
-        win.play(Wait(0.4))
-        win.play(FadeOut(VGroup(l3, dots)), run_time=0.4)
+        win.play(Wait(0.9))
+        win.play(FadeOut(VGroup(l3, dots)), run_time=0.9)
 
         # —— Шаг 3: Wait(duration): ≈ Scene.wait(duration) ——
-        l4 = Text("win.play(Wait(1.2))   #  ≡  self.wait(1.2)", font_size=30, color=GREY_B)
+        l4 = Text("win.play(Wait(2.0))   #  ≡  self.wait(1.2)", font_size=30, color=GREY_B)
         l4.to_edge(UP).shift(DOWN * 1.05)
         tr = Triangle(color=ORANGE).scale(0.8).set_fill(ORANGE, 0.5).shift(DOWN * 1.9)
         txt = Text("still for 1.2 seconds", font_size=30, color=GREY_B).next_to(tr, DOWN, buff=0.45)
-        win.play(FadeIn(l4, shift=DOWN), FadeIn(tr), FadeIn(txt), run_time=0.4)
-        win.play(Wait(1.2))                                        # параметр duration=1.2
-        win.play(Wait(0.4))
+        win.play(FadeIn(l4, shift=DOWN), FadeIn(tr), FadeIn(txt), run_time=0.9)
+        win.play(Wait(2.0))                                        # параметр duration=1.2
+        win.play(Wait(0.9))
 
-        win.play(FadeOut(VGroup(title, l4, tr, txt)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, l4, tr, txt)), run_time=1.2)
         win.close()
 
 

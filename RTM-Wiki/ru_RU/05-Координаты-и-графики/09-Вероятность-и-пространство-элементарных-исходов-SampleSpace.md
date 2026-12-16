@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать manim-окно с именем "self" к RTM-окну с именем "win"
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #вывести заголовок
+        win.play(Write(title), run_time=1.0)   #вывести заголовок
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   #блок пространства элементарных исходов
         poly.divide_vertically(   #"divide_vertically": разделить вертикально по списку вероятностей
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   #параметр "colors": цветовая схема (градиент применяется автоматически)
             vect=RIGHT)   #параметр "vect": направление разделения
         poly.add_title("Sample space")   #"add_title": заголовок над блоком
-        win.play(Create(poly), run_time=0.8)   #нарисовать блок и разделённые части
-        win.play(Wait(0.5))   #подождать 0.5 с
+        win.play(Create(poly), run_time=1.5)   #нарисовать блок и разделённые части
+        win.play(Wait(1.0))   #подождать 1.0 с
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #прикрепить скобку слева от блока 0
         t0 = b0.get_text("0.37")   #"get_text": метка рядом со скобкой
         b2 = Brace(poly.vertical_parts[2], RIGHT)   #прикрепить скобку справа от крайнего правого блока
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   #две метки появляются одна за другой
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   #подождать 0.6 с
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   #две метки появляются одна за другой
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   #подождать 1.6 с
         win.close()   #закрыть окно RTM
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать manim-окно с именем "self" к RTM-окну с именем "win"
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
-        win.play(Write(title), run_time=0.5)   #вывести заголовок
+        win.play(Write(title), run_time=1.0)   #вывести заголовок
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   #более плоский блок пространства элементарных исходов
         grid.divide_horizontally(   #"divide_horizontally": разделить горизонтально по списку вероятностей
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   #параметр "vect": направление разделения
         grid.add_title("horizontal division")   #заголовок указывает метод разделения (не помещайте `_` в Tex)
-        win.play(Create(grid), run_time=0.8)   #нарисовать три блока
-        win.play(Wait(0.5))   #подождать 0.5 с
+        win.play(Create(grid), run_time=1.5)   #нарисовать три блока
+        win.play(Wait(1.0))   #подождать 1.0 с
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #по одной скобке слева от каждой строки
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   #три скобки появляются вместе
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   #три метки появляются вместе
-        win.play(Wait(0.6))   #подождать 0.6 с
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   #три скобки появляются вместе
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   #три метки появляются вместе
+        win.play(Wait(1.6))   #подождать 1.6 с
         win.close()   #закрыть окно RTM
 ```
 

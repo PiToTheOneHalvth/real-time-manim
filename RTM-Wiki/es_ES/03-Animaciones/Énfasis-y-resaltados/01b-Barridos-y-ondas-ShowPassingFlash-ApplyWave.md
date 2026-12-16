@@ -122,53 +122,53 @@ class Page_01b_Sweeps_and_Waves(Scene):
 
         title = Text("ShowPassingFlash / ApplyWave",
                      font_size=36, color=GREEN).to_edge(UP)   #el título usa solo ASCII: el respaldo de fuentes sigue siendo fiable en ambos motores
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— paso 1: ShowPassingFlash(mobject, time_width, **kwargs) ——
-        sig1 = Text("ShowPassingFlash(poly, time_width=0.5, run_time=1.6)",
+        sig1 = Text("ShowPassingFlash(poly, time_width=0.5, run_time=2.5)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
         poly = RegularPolygon(5, color=DARK_GRAY).scale(1.6).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             ShowPassingFlash(
                 poly,                                    # parámetro mobject ✓
                 time_width=0.5,                          # parámetro time_width=0.5 ✓ (valor por defecto 0.1: el haz cubre el 50 % de todo el trazo)
-                run_time=1.6,                            # parámetro **kwargs(run_time) ✓
+                run_time=2.5,                            # parámetro **kwargs(run_time) ✓
             ),
-            run_time=1.6,
+            run_time=2.5,
         )
         # la versión de RTM pone remover=True por defecto, eliminando el mobject de la escena al terminar, así que el pentágono no se vuelve a aplicar FadeOut
         #(desde 2026-10-16, remover se puede pasar como False explícitamente, dejando el objeto en la escena).
-        win.play(FadeOut(sig1), run_time=0.45)
+        win.play(FadeOut(sig1), run_time=1.0)
 
         # —— paso 2: ShowPassingFlashWithThinningStrokeWidth(
         #                vmobject, n_segments, time_width, remover, **kwargs) ——
         s2a = Text("ShowPassingFlashWithThinningStrokeWidth(", font_size=28, color=GREY_B)
         s2b = Text("    ring, n_segments=12, time_width=0.15,", font_size=28, color=GREY_B)
-        s2c = Text("    remover=True, run_time=1.8)", font_size=28, color=GREY_B)
+        s2c = Text("    remover=True, run_time=2.9)", font_size=28, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         ring = Circle(radius=1.2, stroke_width=10, color=BLUE).next_to(sig2, DOWN, buff=0.6)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         win.play(
             ShowPassingFlashWithThinningStrokeWidth(
                 ring,                                    # parámetro vmobject ✓
                 n_segments=12,                           # parámetro n_segments=12 ✓ (valor por defecto 10)
                 time_width=0.15,                         # parámetro time_width=0.15 ✓ (valor por defecto 0.1)
                 remover=True,                            # parámetro remover=True ✓ (el valor por defecto, pasado explícitamente)
-                run_time=1.8,                            # parámetro **kwargs(run_time) ✓
+                run_time=2.9,                            # parámetro **kwargs(run_time) ✓
             ),
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(FadeOut(sig2), FadeOut(ring), run_time=0.45)
+        win.play(FadeOut(sig2), FadeOut(ring), run_time=1.0)
 
         # —— paso 3: ApplyWave(mobject, direction, amplitude, wave_func,
         #                      time_width, ripples, run_time) ——
         s3a = Text("ApplyWave(txt, direction=UP, amplitude=0.35,", font_size=30, color=GREY_B)
         s3b = Text("           wave_func=smooth, time_width=1,", font_size=30, color=GREY_B)
-        s3c = Text("           ripples=3, run_time=2)", font_size=30, color=GREY_B)
+        s3c = Text("           ripples=3, run_time=3.2)", font_size=30, color=GREY_B)
         sig3 = VGroup(s3a, s3b, s3c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         wtxt = Text("WaveWaveWave", font_size=46, color=YELLOW).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
         win.play(
             ApplyWave(
                 wtxt,                                    # parámetro mobject ✓
@@ -177,14 +177,19 @@ class Page_01b_Sweeps_and_Waves(Scene):
                 wave_func=smooth,                        # parámetro wave_func=smooth ✓ (la forma de una sola cresta)
                 time_width=1,                            # parámetro time_width=1 ✓ (la fracción de longitud de onda)
                 ripples=3,                               # parámetro ripples=3 ✓ (valor por defecto 1)
-                run_time=2,                              # parámetro run_time=2 ✓
+                run_time=3.2,                              # parámetro run_time=2 ✓
             ),
         )
-        win.play(FadeOut(sig3), FadeOut(wtxt), run_time=0.5)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig3), FadeOut(wtxt), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01b_Sweeps_and_Waves,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Sweeps-and-Waves.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Qué hace este código: primero escribe el título y luego demuestra tres segmentos.

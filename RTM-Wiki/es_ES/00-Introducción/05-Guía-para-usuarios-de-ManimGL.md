@@ -34,9 +34,9 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM (por defecto 1920×1080@60; elija otro con w, h, fps=)
         win.scene = self   # vincular la escena a la ventana (obligatorio)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # hacer aparecer un círculo con fundido durante 1.7 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # mover el círculo a la derecha
-        win.play(Wait(0.5))   # esperar 0,5 segundos
+        win.play(Wait(0.5))   # esperar 0,0.5 segundos
         win.close()   # cerrar la ventana (obligatorio; de lo contrario, el vídeo nunca se guardará en disco)
 
 fast_record_scene(MyScene, "my_scene.mp4")# exportar a my_scene.mp4 en el directorio del proyecto

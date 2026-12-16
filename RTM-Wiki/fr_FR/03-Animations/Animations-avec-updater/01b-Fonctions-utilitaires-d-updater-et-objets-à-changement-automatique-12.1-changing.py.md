@@ -158,28 +158,28 @@ class Page_01b_Updater_Tools(Scene):
 
         title = Text("Update utils 12.1 / TracedPath / AnimatedBoundary",
                      font_size=34, color=GREEN).to_edge(UP)   #le titre utilise uniquement de l'ASCII : le repli de police à deux moteurs est plus stable
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— Étape 1 : always_redraw(func) —— régénère l'objet à partir de func() à chaque image ——
         s1a = Text("alpha = ValueTracker(0)", font_size=28, color=GREY_B)
         s1b = Text("dot = always_redraw(lambda: Dot([2cos t, 2sin t-1, 0], BLUE))",
                    font_size=26, color=GREY_B)
-        s1c = Text("win.play(alpha.animate.set_value(PI), run_time=1.6, rate_func=linear)",
+        s1c = Text("win.play(alpha.animate.set_value(PI), run_time=2.5, rate_func=linear)",
                    font_size=24, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         alpha = ValueTracker(0)
         dot = always_redraw(lambda: Dot(                    # param func : régénéré à chaque image ✓
             [np.cos(alpha.get_value()) * 2,
              np.sin(alpha.get_value()) * 2 - 1.2, 0], color=BLUE))
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=0.9)
         self.add(dot)
-        win.play(alpha.animate.set_value(PI), run_time=1.6, rate_func=linear)
-        win.play(FadeOut(sig1), FadeOut(dot), run_time=0.4)
+        win.play(alpha.animate.set_value(PI), run_time=2.5, rate_func=linear)
+        win.play(FadeOut(sig1), FadeOut(dot), run_time=0.9)
 
         # —— Étape 2 : always / f_always —— appelle une méthode liée à chaque image / réévalue les arguments à chaque image ——
         s2a = Text("always(sq.next_to, dot2, DOWN)", font_size=30, color=GREY_B)
         s2b = Text("f_always(lbl.next_to, dot2.get_center, direction=UP)", font_size=28, color=GREY_B)
-        s2c = Text("win.play(dot2.animate.shift(RIGHT * 5), run_time=1.5, rate_func=linear)",
+        s2c = Text("win.play(dot2.animate.shift(RIGHT * 5), run_time=2.4, rate_func=linear)",
                    font_size=24, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         dot2 = Dot(radius=0.1, color=RED).next_to(sig2, DOWN, buff=0.9).shift(LEFT * 2.5)
@@ -187,12 +187,12 @@ class Page_01b_Updater_Tools(Scene):
         lbl = Text("f_always", font_size=30, color=ORANGE)
         always(sq.next_to, dot2, DOWN)                      # param method(*args) : arguments fixes, appelée à chaque image ✓
         f_always(lbl.next_to, dot2.get_center, direction=UP)  # param method(*fonctions génératrices) : réévaluée à chaque image ✓
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
         self.add(dot2, sq, lbl)
-        win.play(dot2.animate.shift(RIGHT * 5), run_time=1.5, rate_func=linear)
+        win.play(dot2.animate.shift(RIGHT * 5), run_time=2.4, rate_func=linear)
         sq.clear_updaters()
         lbl.clear_updaters()
-        win.play(FadeOut(sig2), FadeOut(dot2), FadeOut(sq), FadeOut(lbl), run_time=0.4)
+        win.play(FadeOut(sig2), FadeOut(dot2), FadeOut(sq), FadeOut(lbl), run_time=0.9)
 
         # —— Étape 3 : always_shift / always_rotate —— pas de play, change automatiquement avec le temps ——
         s3a = Text("always_shift(tri, direction=UP, rate=0.9)", font_size=30, color=GREY_B)
@@ -202,37 +202,37 @@ class Page_01b_Updater_Tools(Scene):
         tri.next_to(sig3, DOWN, buff=0.8).shift(LEFT * 3 + DOWN * 0.8)
         always_shift(tri, direction=UP, rate=0.9)           # param direction=UP / rate=0.9 ✓
         always_rotate(tri, rate=PI)                         # param rate=PI ✓ (défaut 20*DEGREES)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=0.9)
         self.add(tri)
-        win.play(Wait(1.5))
+        win.play(Wait(2.4))
         tri.clear_updaters()
-        win.play(FadeOut(sig3), FadeOut(tri), run_time=0.4)
+        win.play(FadeOut(sig3), FadeOut(tri), run_time=0.9)
 
         # —— Étape 4 : turn_animation_into_updater / cycle_animation ——
         s4a = Text("turn_animation_into_updater(Write(words), cycle=False, delay=0.3)",
                    font_size=24, color=GREY_B)
         s4b = Text("cycle_animation(ApplyWave(wave, amplitude=0.3, ripples=2))",
                    font_size=26, color=GREY_B)
-        s4c = Text("win.play(Wait(2.0))", font_size=26, color=GREY_B)
+        s4c = Text("win.play(Wait(3.2))", font_size=26, color=GREY_B)
         sig4 = VGroup(s4a, s4b, s4c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         words = Text("Welcome", font_size=46, color=YELLOW).next_to(sig4, DOWN, buff=0.9).shift(LEFT * 3)
         wave = Text("wave", font_size=46, color=BLUE).next_to(sig4, DOWN, buff=0.9).shift(RIGHT * 3)
         turn_animation_into_updater(                        # param animation ✓
-            Write(words, run_time=1.2), cycle=False, delay=0.3)   # param cycle=False / delay=0.3 ✓
+            Write(words, run_time=2.0), cycle=False, delay=0.3)   # param cycle=False / delay=0.3 ✓
         cycle_animation(                                    # param animation ✓ (= turn_animation_into_updater(cycle=True))
-            ApplyWave(wave, amplitude=0.3, ripples=2, run_time=1.0))
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.4)
+            ApplyWave(wave, amplitude=0.3, ripples=2, run_time=1.7))
+        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
         self.add(words, wave)
-        win.play(Wait(2.0))                                 # l'animation elle-même n'est pas jouée ; l'updater avance avec le temps
+        win.play(Wait(3.2))                                 # l'animation elle-même n'est pas jouée ; l'updater avance avec le temps
         wave.clear_updaters()
-        win.play(FadeOut(sig4), FadeOut(words), FadeOut(wave), run_time=0.4)
+        win.play(FadeOut(sig4), FadeOut(words), FadeOut(wave), run_time=0.9)
 
         # —— Étape 5 : TracedPath(traced_point_func, stroke_width, stroke_color,
         #                      dissipating_time) —— enregistre le chemin d'un point et le dessine sous forme de ligne ——
         s5a = Text("trace = TracedPath(circ.get_start, stroke_width=5,", font_size=26, color=GREY_B)
         s5b = Text("                     stroke_color=YELLOW, dissipating_time=0.6)", font_size=24, color=GREY_B)
         s5c = Text("group.add_updater(lambda m: m.rotate(-0.3))", font_size=28, color=GREY_B)
-        s5d = Text("win.play(group.animate.shift(RIGHT * 6), run_time=2, rate_func=linear)",
+        s5d = Text("win.play(group.animate.shift(RIGHT * 6), run_time=3.2, rate_func=linear)",
                    font_size=24, color=GREY_B)
         sig5 = VGroup(s5a, s5b, s5c, s5d).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         circ = Circle(radius=0.7, color=RED, stroke_width=4).next_to(sig5, DOWN, buff=0.5)
@@ -245,11 +245,11 @@ class Page_01b_Updater_Tools(Scene):
             stroke_color=YELLOW,                            # param stroke_color=YELLOW ✓ (défaut WHITE)
             dissipating_time=0.6,                           # param dissipating_time=0.6 ✓ (la traînée se dissipe)
         )
-        win.play(FadeIn(sig5, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig5, shift=DOWN), run_time=0.9)
         self.add(trace, group)
-        win.play(group.animate.shift(RIGHT * 6), run_time=2.0, rate_func=linear)
+        win.play(group.animate.shift(RIGHT * 6), run_time=3.2, rate_func=linear)
         group.clear_updaters()
-        win.play(FadeOut(sig5), FadeOut(trace), FadeOut(group), run_time=0.4)
+        win.play(FadeOut(sig5), FadeOut(trace), FadeOut(group), run_time=0.9)
 
         # —— Étape 6 : AnimatedBoundary(vmobject, colors, max_stroke_width, cycle_rate,
         #                             back_and_forth, draw/fade_rate_func) ——
@@ -269,14 +269,19 @@ class Page_01b_Updater_Tools(Scene):
             draw_rate_func=smooth,                          # param draw_rate_func=smooth ✓
             fade_rate_func=smooth,                          # param fade_rate_func=smooth ✓
         )
-        win.play(FadeIn(sig6, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig6, shift=DOWN), run_time=0.9)
         self.add(txt, boundary)
-        win.play(Wait(1.5))
-        win.play(FadeOut(sig6), FadeOut(txt), FadeOut(boundary), run_time=0.45)
-        win.play(Wait(0.3))
+        win.play(Wait(2.4))
+        win.play(FadeOut(sig6), FadeOut(txt), FadeOut(boundary), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01b_Updater_Tools,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Updater-Tools.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 « Ce que fait ce code » : six segments de « ça bouge sans play ».

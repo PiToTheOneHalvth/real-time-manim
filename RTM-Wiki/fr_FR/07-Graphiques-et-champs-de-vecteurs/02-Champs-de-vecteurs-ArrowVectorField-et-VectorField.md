@@ -50,13 +50,13 @@ class ArrowVectorFieldDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
         lab = Text(
             "color=RED, length_func=lambda x: x/3, vector_config={stroke_width:2}"
             if self.TUNED else "default: color=norm gradient, length_func=0.45*sigmoid",
             font_size=24, color=GREY_B,
         ).next_to(title, DOWN, buff=0.3)   # affiche les paramètres actuels du constructeur
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # le libellé apparaît en fondu depuis le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # le libellé apparaît en fondu depuis le bas
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # fonction du champ : position -> vecteur
         if self.TUNED:
             vf = ArrowVectorField(
@@ -71,8 +71,8 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # paramètre "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # grille d'échantillonnage
             )
-        win.play(FadeIn(vf), run_time=0.8)   # tout le champ de flèches apparaît en fondu
-        win.play(Wait(0.6))   # attend 0,6 s
+        win.play(FadeIn(vf), run_time=1.5)   # tout le champ de flèches apparaît en fondu
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -138,28 +138,29 @@ class NudgeDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
         lab = VGroup(
             Text("vf.nudge(dot, dt=1, substeps=20)   # one RK4 step",
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # libellé de signature sur deux lignes
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # le libellé apparaît en fondu depuis le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # le libellé apparaît en fondu depuis le bas
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # fonction du champ
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
                               opacity=0.4)   # un champ semi-transparent en arrière-plan
+        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
         dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # point de départ
-        win.play(FadeIn(vf), FadeIn(dot), run_time=0.5)   # le champ et le point rouge apparaissent en fondu
+        win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # le champ et le point rouge apparaissent en fondu
         start = dot.get_center().copy()   # mémorise le point de départ
         vf.nudge(dot, dt=1, substeps=20)   # paramètres "dt" / "substeps" : une grande étape RK4 (instantanée, sans animation)
         step = Line(start, dot.get_center(), stroke_width=4, color=ORANGE)   # dessine le déplacement de cette étape
-        win.play(Create(step), run_time=0.4)   # le segment orange marque le déplacement d'un pas
-        win.play(Wait(0.3))   # attend 0,3 s
+        win.play(Create(step), run_time=0.9)   # le segment orange marque le déplacement d'un pas
+        win.play(Wait(0.8))   # attend 0,4.6 s
         dot.add_updater(vf.get_nudge_updater(speed=1))   # paramètre "speed" : passage à un écoulement continu le long du champ
-        win.play(Wait(2.0))   # le point rouge s'écoule le long du champ pendant 2 secondes
+        win.play(Wait(3.2))   # le point rouge s'écoule le long du champ pendant 3.2 secondes
         dot.clear_updaters()   # détache l'updater ; le point s'arrête
-        win.play(Wait(0.6))   # attend 0,6 s
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -197,18 +198,18 @@ class SubmobjectMoveDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # libellé de signature
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # le libellé apparaît en fondu depuis le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # le libellé apparaît en fondu depuis le bas
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # fonction du champ
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
                               color=GREEN)   # une grille de flèches verte un peu plus espacée
-        win.play(FadeIn(vf), run_time=0.5)   # tout le champ de flèches apparaît en fondu
+        win.play(FadeIn(vf), run_time=1.0)   # tout le champ de flèches apparaît en fondu
         vf.start_submobject_movement(speed=1.5)   # paramètre "speed" : toutes les flèches dérivent ensemble le long du champ
-        win.play(Wait(2.0))   # dérive pendant 2 secondes
+        win.play(Wait(3.2))   # dérive pendant 3.2 secondes
         vf.stop_submobject_movement()   # arrête à la position actuelle
-        win.play(Wait(0.6))   # attend 0,6 s
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

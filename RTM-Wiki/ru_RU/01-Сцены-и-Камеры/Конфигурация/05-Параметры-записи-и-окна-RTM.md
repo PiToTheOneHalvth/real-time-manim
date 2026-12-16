@@ -89,26 +89,16 @@ class SceneFormDemo(Scene):
         self.add(label)   # добавить метку в сцену
         win.play(Create(sq), run_time=0.8)   # нарисовать квадрат
         win.play(sq.animate.scale(1.2), run_time=0.6)   # увеличить квадрат
-        win.play(Wait(0.5))   # подождать 0,5 с
+        win.play(Wait(0.5))   # подождать 0,0.5 с
         win.close()   # закрыть окно RTM
 
 
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   # та же сцена, изменена на форму экземпляра
 
 
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   # та же сцена, изменена на форму вызываемого объекта без аргументов
 
 
-def run_callable():
-    SceneFormCallable().construct()   # форма вызываемого объекта без аргументов: функция без аргументов, выполняющая сцену до конца
 
 
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   # класс: самая распространённая форма
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   # экземпляр: создайте его сами и передайте
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   # вызываемый объект без аргументов: весь поток пишете вы
 ```
 
 Что делает этот код: три подкласса лишь меняют метку на `scene = class` / `scene = instance` / `scene = callable`, а содержимое сцены полностью одинаково; затем три вызова `fast_record_scene` записывают её в трёх формах — **класс, экземпляр, вызываемый объект без аргументов**, — и три полученных клипа соответствуют трём панелям в видео.
@@ -140,7 +130,7 @@ class OutPathDemo(Scene):
         self.add(label)   # добавить метку в сцену
         win.play(Create(sq), run_time=0.8)   # нарисовать квадрат
         win.play(sq.animate.scale(1.2), run_time=0.6)   # увеличить квадрат
-        win.play(Wait(0.5))   # подождать 0,5 с
+        win.play(Wait(0.5))   # подождать 0,0.5 с
         win.close()   # закрыть окно RTM
 
 
@@ -181,17 +171,12 @@ class FpsDemo(Scene):
         self.add(label)   # добавить метку в сцену
         win.play(Create(sq), run_time=0.8)   # нарисовать квадрат
         win.play(sq.animate.scale(1.2), run_time=0.6)   # увеличить квадрат
-        win.play(Wait(0.5))   # подождать 0,5 с
+        win.play(Wait(0.5))   # подождать 0,0.5 с
         win.close()   # закрыть окно RTM
 
 
-class FpsDemo60(FpsDemo):
-    FPS = 60   # та же сцена, запрашивает 60 fps
 
 
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   # fps=30: клип выходит с 30 fps (сетка кадров тоже становится 30)
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   # fps=60: та же сцена, 114 кадров
 ```
 
 Что делает этот код: две записи отличаются только `fps=30` / `fps=60` в вызове (в сцене число лишь выводится на метку). Вся разница — на временной оси: у клипа на 30 fps за 1,90 с всего 57 кадров, у клипа на 60 fps — 114; на экране движение идёт с одинаковой скоростью.
@@ -280,12 +265,22 @@ class RecordSceneDemo(Scene):
         self.add(label)   # добавить метку в сцену
         win.play(Create(sq), run_time=0.8)   # нарисовать квадрат
         win.play(sq.animate.scale(1.2), run_time=0.6)   # увеличить квадрат
-        win.play(Wait(0.5))   # подождать 0,5 с
+        win.play(Wait(0.5))   # подождать 0,0.5 с
         win.close()   # закрыть окно RTM
 
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # запись в реальном времени с видимым окном: показать окно и запустить в реальном времени
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
+    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
+    except FileExistsError as exc:
+        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 Что делает этот код: содержимое сцены прежнее (метка заменена на `record_scene = live window`), но запись идёт через `record_scene` — вы увидите, как окно действительно появляется и проигрывает анимацию до конца, консоль выводит `[Record] Recording to ... at 60 fps`, а в конце сообщает `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -294,9 +289,7 @@ if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> Примечание: **количество кадров при записи в реальном времени не гарантирует совпадения с офлайн-рендерингом** — оно зависит от фактического времени (включая запуск/завершение окна), а скорость захвата ограничена производительностью машины (на этой машине измеренная скорость захвата — около 6,5 кадров/с; клип пересобирается до 60fps по фактической длительности, поэтому картинка немного дёргается, но ритм правильный: 130 кадров / 2,17 с против 114 кадров / 1,90 с офлайн).
->
-> Для покадрово воспроизводимого вывода используйте `fast_record_scene`.
+> Примечание: `record_scene` захватывает **кадр за кадром** — поток рендеринга читает framebuffer один раз на каждый нарисованный кадр и сразу передаёт его кодировщику, поэтому число кадров совпадает с офлайн-рендерингом (на этой машине измерено: 114 кадров / 1,90 с). Нужно видимое окно; для покадрово воспроизводимого вывода без окна используйте `fast_record_scene`.
 
 ### Параметры кодировщика (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
 
@@ -438,21 +431,15 @@ class MLWindowDemo(Scene):
         self.add(label)   # добавить метку в сцену
         win.play(Create(sq), run_time=0.8)   # нарисовать квадрат
         win.play(sq.animate.scale(1.2), run_time=0.6)   # увеличить квадрат
-        win.play(Wait(0.5))   # подождать 0,5 с
+        win.play(Wait(0.5))   # подождать 0,0.5 с
         win.close()   # закрыть окно RTM
 
 
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   # переключаемся на 1:1: ширина кадра по пиксельному соотношению становится 8 (frame_width = 8 * w / h)
-    W, H = 1080, 1080   # квадратный вывод: to_edge(UP) / центрирование по-прежнему совпадают с ManimCE
 
 
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   # hidden=True: окно никогда не появляется (так делайте для любого размера, который не влезает на экран)
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   # вывод 1:1: положение центрированных элементов определяет frame_width
 ```
 
-Что делает этот код: `MLWindowDemo` запрашивает `MLWindow(1920, 1080)`, `MLWindowBig` — `MLWindow(1080, 1080)`; обе записи идут с `hidden=True` (офлайн на полной скорости, без окна), а метка выводит на картинку запрошенный размер.
+Что делает этот код: `MLWindowDemo` запрашивает `MLWindow(960, 540)`, `MLWindowBig` — `MLWindow(1080, 1080)`; обе записи идут с `hidden=True` (офлайн на полной скорости, без окна), а метка выводит на картинку запрошенный размер.
 
 960×540 (16:9):
 
@@ -535,7 +522,7 @@ def enable_fast_record(self, path, fps=None, segment=None, hidden=True,
 
 Цвет фона — единственный подключённый ключ config, см. [01-Качество-и-вывод](01-Качество-и-вывод.md).
 
-Состояние клипов: `scene_forms` 342 кадра / 5,70 с, `out_path` 114 кадров / 1,90 с, `fps-30` 57 кадров / 1,90 с (30 fps), `fps-60` 114 кадров / 1,90 с, `mlwindow-540` и `mlwindow-1080` по 114 кадров / 1,90 с; `record_scene` 130 кадров / 2,17 с. Картинка двух клипов с разной частотой совпадает покадрово и различается только числом кадров — именно это доказывает, что частота кадров действительно применяется.
+Состояние клипов: `scene_forms` 342 кадра / 5,70 с, `out_path` 114 кадров / 1,90 с, `fps-30` 57 кадров / 1,90 с (30 fps), `fps-60` 114 кадров / 1,90 с, `mlwindow-540` и `mlwindow-1080` по 114 кадров / 1,90 с; `record_scene` 114 кадров / 1,90 с. Картинка двух клипов с разной частотой совпадает покадрово и различается только числом кадров — именно это доказывает, что частота кадров действительно применяется.
 
 ---
 

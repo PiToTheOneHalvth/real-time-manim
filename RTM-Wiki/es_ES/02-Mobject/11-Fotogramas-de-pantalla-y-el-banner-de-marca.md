@@ -37,10 +37,10 @@ class ScreenRectDemo(Scene):
         s2 = ScreenRectangle(height=2.6, color=GREEN).next_to(s1, RIGHT, buff=0.5)   # una comparación a la derecha
         self.add(s1, s2)   # añadir a la escena
         print("s1 width, height =", round(s1.width, 2), round(s1.height, 2))   #16:9
-        win.play(FadeIn(s1), FadeIn(s2), run_time=0.5)   # fundido de entrada
+        win.play(FadeIn(s1), FadeIn(s2), run_time=1.0)   # fundido de entrada
         s2.aspect_ratio = 1.0   # propiedad adicional de lectura/escritura: se convierte en un cuadrado, altura sin cambios (surte efecto al instante)
         print("s2 after =", round(s2.aspect_ratio, 2), round(s2.width, 2), round(s2.height, 2))   #1.0 2.6 2.6
-        win.play(Wait(0.5))   # pausar para ver el resultado
+        win.play(Wait(1.6))   # pausar para ver el resultado
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -82,13 +82,13 @@ class FullScreenDemo(Scene):
         txt = Text("SCENE", font_size=48, color=WHITE)   # texto blanco
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   # cuadrado azul
         self.add(txt, sq)   # añadir a la escena
-        win.play(FadeIn(txt), FadeIn(sq), run_time=0.4)   # hacer aparecer el contenido con fundido
+        win.play(FadeIn(txt), FadeIn(sq), run_time=0.9)   # hacer aparecer el contenido con fundido
         mask = FullScreenRectangle(fill_opacity=0.7, color=BLACK)   # una máscara de atenuación que cubre toda la pantalla
         self.add(mask)   # añadir a la escena
-        win.play(FadeIn(mask), run_time=0.5)   # la máscara aparece con fundido: toda la pantalla se atenúa
-        win.play(Wait(0.4))   # pausar para ver el efecto de la máscara
+        win.play(FadeIn(mask), run_time=1.0)   # la máscara aparece con fundido: toda la pantalla se atenúa
+        win.play(Wait(0.9))   # pausar para ver el efecto de la máscara
         self.remove(mask)   # retirar la máscara
-        win.play(Wait(0.3))   # pausar 0.3 s
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -138,14 +138,17 @@ class BannerDemo(Scene):
         banner.to_edge(DOWN, buff=0.8)   # colocarlo en la parte inferior
         print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # atributos comunes
         self.add(banner)   # añadir a la escena
-        win.play(banner.create(run_time=1.2))   # la forma del logotipo gira y entra + la letra M aparece con fundido
-        win.play(banner.expand(run_time=1.0, direction="center"))   # expandir al banner completo "manim"
+        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
+                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
+        self.add(cap)
+        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
+        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
         try:
             banner.expand(direction="up")   # una dirección ilegal lanza ValueError
         except ValueError as exc:
             print("expand illegal direction ->", str(exc)[:50])
         print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim se monta solo tras expandir
-        win.play(Wait(0.4))   # pausar 0.4 s
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

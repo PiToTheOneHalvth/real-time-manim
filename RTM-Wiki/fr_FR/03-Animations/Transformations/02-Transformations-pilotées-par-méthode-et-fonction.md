@@ -82,6 +82,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
+    ApplyFunction, ApplyMethod, ApplyPointwiseFunction,
 )
 # ApplyMethod / ApplyFunction / ApplyPointwiseFunction ne figurent pas dans la liste d'export de RTM ;
 # importez-les depuis real_time_manim (= la version native ManimCE fournie) ; testé et win.play les joue correctement
@@ -103,63 +104,70 @@ class Page_02_Method_and_Function_Driven(Scene):
         win.scene = self                          # paramètre win.scene
 
         title = Text("Method / function-driven transforms", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         m = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 4.0 + DOWN * 1.2)
 
         # --- 1. ApplyMethod : une méthode liée + un argument positionnel + **kwargs ---
         lab1 = VGroup(
             Text("ApplyMethod(m.shift, RIGHT * 4.5,", font_size=30, color=GREY_B),
-            Text("            run_time=1.1, path_arc=0.6)", font_size=30, color=GREY_B),
+            Text("            run_time=1.8, path_arc=0.6)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(m), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(m), run_time=1.0)
         win.play(                                   # « appeler une méthode » transformé en animation
             ApplyMethod(m.shift, RIGHT * 4.5,       # paramètres method + *args ✓ (méthode liée + argument positionnel)
-                        run_time=1.1,               # paramètre run_time ✓
+                        run_time=1.8,               # paramètre run_time ✓
                         path_arc=0.6,               # paramètre path_arc ✓ (**kwargs transmis à Transform)
                         rate_func=smooth),          # paramètre rate_func ✓
-            run_time=1.1,
+            run_time=1.8,
         )
-        win.play(FadeOut(lab1), run_time=0.45)
+        win.play(FadeOut(lab1), run_time=1.0)
 
         # --- 2. ApplyMethod : un dict dans le dernier emplacement de *args est traité comme les arguments nommés de la méthode ---
         lab2 = Text("ApplyMethod(m.scale, 1.5, {'about_edge': UP})",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
         win.play(                                   # mise à l'échelle avec le bord supérieur fixe (about_edge=UP ne s'applique qu'à la copie)
-            ApplyMethod(m.scale, 1.5, {'about_edge': UP}, run_time=1.0),
-            run_time=1.0,
+            ApplyMethod(m.scale, 1.5, {'about_edge': UP}, run_time=1.7),
+            run_time=1.7,
         )
-        win.play(FadeOut(lab2), run_time=0.45)
+        win.play(FadeOut(lab2), run_time=1.0)
 
         # --- 3. ApplyPointwiseFunction : chaque point suit son propre chemin ---
         lab3 = VGroup(
             Text("ApplyPointwiseFunction(lambda p: p +", font_size=30, color=GREY_B),
             Text("  0.5 * np.sin(p[1] * 2) * RIGHT, m,", font_size=30, color=GREY_B),
-            Text("  run_time=1.5)", font_size=30, color=GREY_B),
+            Text("  run_time=2.4)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
         win.play(                                   # chaque point se décale horizontalement selon sa propre coordonnée y -> le carré se transforme en onde
             ApplyPointwiseFunction(lambda p: p + 0.5 * np.sin(p[1] * 2) * RIGHT, m,
-                                   run_time=1.5),    # paramètre run_time ✓ (défaut 3.0)
-            run_time=1.5,
+                                   run_time=2.4),    # paramètre run_time ✓ (défaut 3.0)
+            run_time=2.4,
         )
-        win.play(FadeOut(lab3), run_time=0.45)
+        win.play(FadeOut(lab3), run_time=1.0)
 
         # --- 4. ApplyFunction : toute fonction pure (copie -> nouvel objet) ---
         lab4 = VGroup(
             Text("ApplyFunction(lambda m: m.scale(0.6)", font_size=30, color=GREY_B),
-            Text("  .set_color(GREEN), m, run_time=1.1)", font_size=30, color=GREY_B),
+            Text("  .set_color(GREEN), m, run_time=1.8)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
         win.play(                                   # fonction pure : prend la copie et renvoie un nouvel objet
-            ApplyFunction(lambda m: m.scale(0.6).set_color(GREEN), m, run_time=1.1),
-            run_time=1.1,
+            ApplyFunction(lambda m: m.scale(0.6).set_color(GREEN), m, run_time=1.8),
+            run_time=1.8,
         )
 
-        win.play(FadeOut(VGroup(title, lab4, m)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab4, m)), run_time=1.2)
         win.close()                                 # paramètre win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_02_Method_and_Function_Driven,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Method-and-Function-Driven.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 Ce que fait ce code : le même carré bleu est « transformé en une autre forme » de quatre manières différentes.

@@ -46,14 +46,14 @@ class GraphConfigDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
         lab = VGroup(
             Text("vertex_config={radius:0.16, color:YELLOW, 3:{color:RED}}",
                  font_size=26, color=GREY_B),
             Text("edge_config={stroke_width:5, color:BLUE, (1,3):{...:10}}",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # résumé des paramètres en deux lignes
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu par le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu par le bas
         g = Graph(
             [1, 2, 3, 4, 5],                                   # cinq sommets
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # six arêtes
@@ -66,8 +66,9 @@ class GraphConfigDemo(Scene):
                          (1, 3): {"stroke_width": 10,          # cette arête surchargée individuellement
                                   "color": ORANGE}},
         )
-        win.play(Create(g), run_time=1.0)   # dessiner tout le graphe trait par trait
-        win.play(Wait(0.6))   # attendre 0.6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.7)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -118,10 +119,10 @@ class GraphLayoutDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
         lab = Text('layout="%s"' % self.LAYOUT, font_size=30, color=GREY_B)   # nom de la disposition actuelle
         lab.next_to(title, DOWN, buff=0.35)   # placer l'étiquette juste sous le titre
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu par le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu par le bas
         g = Graph(
             [1, 2, 3, 4, 5, 6],                                        # sommets : n'importe quelle valeur hachable
             [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (1, 4)],  # arêtes : tuples (u, v)
@@ -131,8 +132,9 @@ class GraphLayoutDemo(Scene):
             labels=True,                                               # paramètre « labels »
             label_fill_color=BLACK,                                    # paramètre « label_fill_color »
         )
-        win.play(Create(g), run_time=1.2)   # dessiner tout le graphe trait par trait
-        win.play(Wait(0.6))   # attendre 0.6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -183,13 +185,13 @@ class DiGraphTipDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
         lab = Text(
             "tip_config=%s" % ("{tip_length:0.3, tip_width:0.26}"
                                if self.TIP else "{}"),
             font_size=28, color=GREY_B,
         ).next_to(title, DOWN, buff=0.35)   # afficher la config de pointe actuelle
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu par le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu par le bas
         d = DiGraph(
             [1, 2, 3, 4],                               # sommets
             [(1, 2), (2, 3), (1, 3), (3, 4), (4, 1)],   # arêtes orientées : u pointe vers v
@@ -199,8 +201,9 @@ class DiGraphTipDemo(Scene):
             edge_config={"color": BLUE_E, "stroke_width": 5,   # style commun des arêtes
                          "tip_config": self.TIP or {}},        # paramètre « tip_config »
         )
-        win.play(Create(d), run_time=1.0)   # dessiner tout le graphe trait par trait (les pointes sont repositionnées par leur updater)
-        win.play(Wait(0.6))   # attendre 0.6 s
+        d.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(d), run_time=1.7)   #draw the whole graph (arrows relocate via updater)
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -247,10 +250,10 @@ class FromNetworkxDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
         lab = Text('Graph.from_networkx(nx.wheel_graph(7), layout="spring")',
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # résumé des paramètres
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # l'étiquette apparaît en fondu par le bas
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu par le bas
         nxg = nx.wheel_graph(7)   # graphe roue networkx : centre 0 plus anneau extérieur 1..6
         g = Graph.from_networkx(
             nxg,                                                 # le graphe networkx existant
@@ -258,8 +261,9 @@ class FromNetworkxDemo(Scene):
             labels=True, label_fill_color=BLACK,                # paramètre « labels »
             vertex_config={"color": GREEN, "radius": 0.15},      # style commun des sommets
         )
-        win.play(Create(g), run_time=1.2)   # dessiner tout le graphe trait par trait
-        win.play(Wait(0.6))   # attendre 0.6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fermer la fenêtre RTM
 ```
 

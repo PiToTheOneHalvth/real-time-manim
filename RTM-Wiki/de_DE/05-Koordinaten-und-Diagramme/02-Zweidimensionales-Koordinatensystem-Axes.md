@@ -43,7 +43,7 @@ class AxesCtorDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("02-Axes", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],   # Parameter "x_range"/"y_range": Datenbereich und Tick-Schrittweite
                   x_length=8, y_length=5,                   # Parameter "x_length"/"y_length": physische Länge auf dem Bildschirm
@@ -53,10 +53,10 @@ class AxesCtorDemo(Scene):
         curve = ax.plot(lambda x: 0.5 * x**2, color=BLUE)   # nebenbei eine Parabel zeichnen (Parameter siehe Seite 05)
         lab = Text("x_range=[-4,4,1]  y_range=[-3,3,1]  tips=False",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung der Parameter
-        win.play(Create(ax), run_time=1.0)   # das Koordinatensystem zeichnen (inklusive Tick-Zahlen)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # Achsennamen und Beschriftung blenden ein
-        win.play(Create(curve), run_time=1.0)   # die Parabel zeichnen
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(ax), run_time=1.7)   # das Koordinatensystem zeichnen (inklusive Tick-Zahlen)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # Achsennamen und Beschriftung blenden ein
+        win.play(Create(curve), run_time=1.7)   # die Parabel zeichnen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -107,16 +107,16 @@ class AxesAddCoordDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("02-add_coordinates", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 2, 1], x_length=9, y_length=5)   # Standard tips=True (Pfeile an den Achsenenden)
         ax.add_coordinates({1: "Mon", 2: "Tue"}, [-2, 0, 2])   # "add_coordinates": x-Achse Dict Wert->Beschriftung, y-Achse Liste zeigt nur die angegebenen Werte
         labels = ax.get_axis_labels("x", "y")   # Achsennamen
         lab = Text("add_coordinates({1:Mon,2:Tue}, [-2,0,2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung der Parameter
-        win.play(Create(ax), run_time=0.9)   # das Koordinatensystem zeichnen (inklusive Pfeilen und eigener Beschriftungen)
-        win.play(FadeIn(labels), FadeIn(lab), run_time=0.4)   # Achsennamen und Beschriftung blenden ein
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(ax), run_time=1.6)   # das Koordinatensystem zeichnen (inklusive Pfeilen und eigener Beschriftungen)
+        win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # Achsennamen und Beschriftung blenden ein
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # ग्रिड वाला निर्देशांक तंत्र
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # -2 और 2 पर ऊर्ध्वाधर अनंतस्पर्शी; पहले y को ±60 तक सीमित करें: ध्रुवों के पास फ़्लोटिंग पॉइंट 1e14 जैसे विशाल मान उत्पन्न करता है जिन्हें खींचा नहीं जा सकता
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # -2 और 2 पर ऊर्ध्वाधर अनंतस्पर्शी; पहले y को ±60 तक सीमित करें: ध्रुवों के पास फ़्लोटिंग पॉइंट 1e14 जैसे विशाल मान उत्पन्न करता है जिन्हें खींचा नहीं जा सकता
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # पैरामीटर सारांश लेबल
-        win.play(Create(ax), run_time=0.7)   # निर्देशांक ग्रिड खींचें
-        win.play(FadeIn(lab), run_time=0.3)   # सारांश लेबल फ़ेड इन होता है
+        win.play(Create(ax), run_time=1.3)   # निर्देशांक ग्रिड खींचें
+        win.play(FadeIn(lab), run_time=0.8)   # सारांश लेबल फ़ेड इन होता है
 
         bad = ax.plot(f, color=RED)   # कोई असंततता बिंदु घोषित नहीं: -2 और 2 पर एक ऊर्ध्वाधर रेखा उन्हें "जोड़ देती है"
-        win.play(Create(bad), run_time=1.0)   # पहले गलत तरीका देखें
-        win.play(FadeOut(bad), run_time=0.4)   # गलत तरीका हटाएँ
+        win.play(Create(bad), run_time=1.7)   # पहले गलत तरीका देखें
+        win.play(FadeOut(bad), run_time=0.9)   # गलत तरीका हटाएँ
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # पैरामीटर "discontinuities"/"dt": असंततता बिंदु और टॉलरेंस घोषित करें
                        color=GREEN, use_smoothing=False)   # पैरामीटर "use_smoothing": तीव्र ढलानों पर स्मूदिंग बंद करना अधिक सटीक है
-        win.play(Create(good), run_time=1.2)   # अब सही तरीका देखें
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(good), run_time=2.0)   # अब सही तरीका देखें
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # कोसाइन वक्र
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # साइन वक्र
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # मेथड सारांश लेबल
-        win.play(Create(g1), run_time=0.9)   # कोसाइन वक्र खींचें
-        win.play(Create(g2), run_time=0.9)   # साइन वक्र खींचें (आधे ग्रिड सेल का फेज़ अंतर)
-        win.play(FadeIn(lab), run_time=0.4)   # सारांश लेबल फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(g1), run_time=1.6)   # कोसाइन वक्र खींचें
+        win.play(Create(g2), run_time=1.6)   # साइन वक्र खींचें (आधे ग्रिड सेल का फेज़ अंतर)
+        win.play(FadeIn(lab), run_time=0.9)   # सारांश लेबल फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # वर्गाकार फ़्रेमिंग, ताकि Lissajous आकृति विकृत न हो
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # पैरामीटर "t_range" **kwargs के माध्यम से पास होता है
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # पैरामीटर सारांश लेबल
-        win.play(Create(ax), run_time=0.6)   # निर्देशांक तंत्र खींचें
-        win.play(Create(curve), run_time=1.4)   # Lissajous वक्र खींचें
-        win.play(FadeIn(lab), run_time=0.4)   # सारांश लेबल फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(Create(ax), run_time=1.2)   # निर्देशांक तंत्र खींचें
+        win.play(Create(curve), run_time=2.3)   # Lissajous वक्र खींचें
+        win.play(FadeIn(lab), run_time=0.9)   # सारांश लेबल फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

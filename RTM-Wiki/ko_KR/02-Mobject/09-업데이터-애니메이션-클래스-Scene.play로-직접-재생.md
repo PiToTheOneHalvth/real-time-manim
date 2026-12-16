@@ -26,7 +26,7 @@ def UpdateFromFunc(mobject: Mobject, update_function: Callable[[Mobject], Any],
 
 ```python
 from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT
+    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromFunc
 
@@ -42,10 +42,15 @@ class UpdateFromFuncDemo(Scene):
         def follow(m):   # 애니메이션 중 매 프레임 호출: 라벨을 점 위에 고정하고 점의 x 좌표 표시
             m.move_to(dot.get_center() + UP * 1.2)
             m.set_value(round(float(dot.get_x()), 2))
+        cap = Text("no UpdateFromFunc yet: dot moves, readout stays", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #pass 1: deliberately not hooked up; the readout is dead
+        self.add(cap)
+        win.play(dot.animate.shift(RIGHT * 8.0), run_time=2.0)   #dot crosses the screen (label not hooked up yet)
+        cap.become(Text("with UpdateFromFunc: readout refreshes every frame", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=2.0)   #driven every frame for the whole animation
+        win.play(Wait(1.6))   #wait 2.5s
 
-        win.play(dot.animate.shift(RIGHT * 8.0), run_time=1.2)   # 점이 화면을 가로지름 (라벨은 아직 부착되지 않음)
-        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=1.2)   # 전체 애니메이션 동안 매 프레임 라벨 구동
-        win.play(Wait(0.3))   # 0.3초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 
@@ -83,7 +88,7 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 
 ```python
 from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT
+    BLUE, RED, RIGHT, UpdateFromAlphaFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
@@ -99,8 +104,8 @@ class UpdateAlphaDemo(Scene):
             m.set_color(interpolate_color(BLUE, RED, alpha))
             m.move_to(start + alpha * RIGHT * 3.0)
 
-        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.0)   # alpha는 rate_func 이후 0→1로 진행
-        win.play(Wait(0.3))   # 0.3초 일시 정지
+        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.7)   # alpha는 rate_func 이후 0→1로 진행
+        win.play(Wait(1.6))   # 1.6초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 
@@ -137,7 +142,7 @@ def MaintainPositionRelativeTo(mobject: Mobject, tracked_mobject: Mobject,
 
 ```python
 from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT
+    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import MaintainPositionRelativeTo
 
@@ -149,8 +154,8 @@ class MaintainDemo(Scene):
         sat = Circle(color=PURPLE, radius=0.35)   # 위성
         sat.next_to(ref, UP, buff=0.25)   # 먼저 기준 위에 스냅: 이것이 유지할 상대 위치
         self.add(ref, sat)   # 씬에 추가
-        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=1.2)   # 상대 위치 유지: 함께 이동
-        win.play(Wait(0.3))   # 0.3초 일시 정지
+        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=2.0)   # 상대 위치 유지: 함께 이동
+        win.play(Wait(1.6))   # 1.6초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 

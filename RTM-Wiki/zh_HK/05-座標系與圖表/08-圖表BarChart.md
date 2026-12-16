@@ -63,7 +63,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         chart = BarChart(values=[-4, 6, -2, 3],   #參數 “values”：可為負，負值柱自動朝下
                          bar_names=["one", "two", "three", "four"],   #參數 “bar_names”：x 軸標籤
@@ -71,9 +71,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #兩軸屏幕長度
                          x_axis_config={"font_size": 24})   #透傳 Axes：x 軸刻度字號
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #“get_bar_labels”：柱頂數值標籤（只返回，要自己 add）
-        win.play(FadeIn(chart), run_time=0.8)   #整套座標系與柱體淡入
-        win.play(FadeIn(labels), run_time=0.4)   #數值標籤淡入
-        win.play(Wait(0.8))   #進行 0.8s 的等待
+        win.play(FadeIn(chart), run_time=1.5)   #整套座標系與柱體淡入
+        win.play(FadeIn(labels), run_time=0.9)   #數值標籤淡入
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -105,7 +105,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         chart = BarChart(values=[3, 4, 2],   #起始柱高
                          bar_names=["A", "B", "C"],
@@ -114,12 +114,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #參數説明放到標題下方
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #座標系與説明一起出場
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #座標系與説明一起出場
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #“change_bar_values”：就地換柱高
-                 run_time=1.0)   #沿 .animate 平滑過渡
+                 run_time=1.7)   #沿 .animate 平滑過渡
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #再換一次
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+                 run_time=1.7)   #再換一次
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 

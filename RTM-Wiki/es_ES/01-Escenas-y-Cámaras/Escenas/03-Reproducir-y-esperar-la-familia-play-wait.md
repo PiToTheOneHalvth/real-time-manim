@@ -103,28 +103,22 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #muestre la forma actual en la parte superior de la pantalla
         sq = Square(color=BLUE).shift(DOWN)   #un cuadrado estático, para dejar claro que la imagen realmente no se mueve durante la espera
         self.add(tag, sq)   #añada la etiqueta y el cuadrado a la escena
-        win.play(FadeIn(sq), run_time=0.3)   #haga FadeIn durante 0.3 s primero
+        win.play(FadeIn(sq), run_time=0.3)   #haga FadeIn durante 0.8 s primero
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #forma RTM: win.play(Wait(segundos))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #forma manim: se reenvía mediante self.play, espera 0.5 s
+            self.wait(0.5)   #forma manim: se reenvía mediante self.play, espera 1.0 s
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #una pausa que congela la imagen, espera 0.3 s
+            self.pause(0.3)   #una pausa que congela la imagen, espera 0.8 s
         else:
             self.wait_until(lambda: True, max_time=0.3)   #espera condicional; la condición es verdadera después del primer fotograma, así que la espera termina inmediatamente
         win.close()   #cierre la ventana RTM
 
 
-class WaitSelf(WaitDemo):
-    FLAVOR = "self_wait"   #cambie a self.wait
 
 
-class WaitPause(WaitDemo):
-    FLAVOR = "self_pause"   #cambie a self.pause
 
 
-class WaitUntil(WaitDemo):
-    FLAVOR = "wait_until"   #cambie a self.wait_until
 ```
 
 Qué hace este código: la parte superior de la pantalla muestra qué forma de espera se está usando; el cuadrado hace FadeIn durante 0.3 segundos y luego se elige una de las cuatro esperas mediante `FLAVOR`, durante la cual la imagen queda completamente congelada.
@@ -179,16 +173,18 @@ class UpdaterDemo(Scene):
         self.play = win.play   #un método de la escena llama internamente a self.play, así que vincúlelo primero
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #un cuadrado accionado por un updater a nivel de mobject
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #un cuadrado accionado por un updater a nivel de escena
-        self.add(mob, via_scene)   #ponga ambos cuadrados en pantalla
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #etiqueta de la izquierda
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #etiqueta de la derecha
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
+        self.add(mob, via_scene, lbl1, lbl2)   #label on the right
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #nivel de mobject: RTM lo acciona en cada fotograma; el cuadrado sigue moviéndose hacia arriba
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #nivel de escena: RTM lo acciona en cada fotograma
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #caption moves with the square
 
         self.add_updater(scene_updater)   #registre la función en la escena
-        win.play(Wait(0.5))   #espere 0.5 s: el cuadrado azul se mueve hacia arriba y el rojo también
+        win.play(Wait(0.5))   #espere 1.0 s: el cuadrado azul se mueve hacia arriba y el rojo también
         self.remove_updater(scene_updater)   #elimine el updater a nivel de escena
         mob.clear_updaters()   #elimine el updater a nivel de mobject; el cuadrado azul se detiene
         win.play(Wait(0.5))   #espere otros 0.5 s: ningún cuadrado se mueve

@@ -47,16 +47,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # cuadrado azul a la izquierda del fotograma
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # cuadrado rojo a la derecha del fotograma
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   # línea 1: el nombre de la clase de cámara actual
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   # línea 2: ¿hay un fotograma de vista?
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # línea 1: el nombre de la clase de cámara actual
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # línea 2: ¿hay un fotograma de vista?
         ).arrange(DOWN, buff=0.1)   # apile las dos líneas verticalmente
         head.move_to(left)   # coloque las dos líneas dentro del cuadrado izquierdo; también se escalan cuando la cámara hace zoom
         self.add(left, right, head)   # añada los tres objetos a la escena
-        win.play(FadeIn(left), run_time=0.4)   # haga aparecer el cuadrado izquierdo con un fundido
+        win.play(FadeIn(left), run_time=0.9)   # haga aparecer el cuadrado izquierdo con un fundido
         if hasattr(self.camera, "frame"):   # solo "MovingCamera" tiene "frame"; un "Camera" simple nunca entra en esta rama
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   # reduzca el fotograma a 4 y muévalo a la izquierda = acercar
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   # amplíe el fotograma a 14 y vuelva a centrarlo = alejar
-        win.play(Wait(0.5))   # espere 0.5 s
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # reduzca el fotograma a 4 y muévalo a la izquierda = acercar
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # amplíe el fotograma a 14 y vuelva a centrarlo = alejar
+        win.play(Wait(1.6))   # espere 1.6 s
         win.close()   # cierre la ventana RTM
 ```
 
@@ -96,12 +96,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   # prepare una lista de índices 0~4
         random.shuffle(order)   # mezcle; el resultado lo decide el parámetro del constructor "random_seed"
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   # cinco colores
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   # construya cuadrados a partir de los índices mezclados
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   # una fila de izquierda a derecha; orden de colores = orden mezclado
-        self.add(tag, g)   # añada la etiqueta y la fila de cuadrados a la escena
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #create squares in shuffled order
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #lay out left to right; colour order = shuffled order
+        order_txt = Text("shuffle order = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #print the order too, so it is easy to compare
+        self.add(tag, g, order_txt)   #add the label, the row of squares and the order note
         print("random_seed=%d shuffled order =" % self.SEED, order)   # imprima el orden en la consola para compararlo
-        win.play(FadeIn(g), run_time=0.5)   # haga aparecer toda la fila con un fundido
-        win.play(Wait(0.5))   # espere 0.5 s
+        win.play(FadeIn(g), run_time=1.0)   # haga aparecer toda la fila con un fundido
+        win.play(Wait(1.6))   # espere 1.6 s
         win.close()   # cierre la ventana RTM
 ```
 
@@ -150,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # cree una ventana RTM
         win.scene = self   # vincule la escena de manim llamada "self" a la ventana RTM llamada "win"
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # el objetivo izquierdo
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # el objetivo derecho
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # el objetivo izquierdo
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # el objetivo derecho
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # muestre el ancho actual del fotograma de vista
 
         def pin(m):   # mantenga la etiqueta en la parte inferior del fotograma de vista y escálela con el ancho del fotograma, para que su tamaño en pantalla nunca cambie
@@ -164,12 +166,12 @@ class FrameDemo(MovingCameraScene):
         print("initial frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # altura por defecto 8.0, ancho 14.222
         self.camera.frame.save_state()   # recuerde el estado actual (vista completa) para que Restore pueda restaurarlo después
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   # cambie solo el ancho = solo zoom; el centro del fotograma no se mueve
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   # cambie solo el centro = solo paneo; el zoom no cambia
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   # cambie solo el ancho = solo zoom; el centro del fotograma no se mueve
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   # cambie solo el centro = solo paneo; el zoom no cambia
         print("after frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # el ancho sigue siendo el valor establecido arriba; el centro se ha movido al cuadrado a
-        win.play(Restore(self.camera.frame), run_time=0.8)   # vuelva a la vista completa desde save_state
-        win.play(Wait(0.5))   # espere 0.5 s
+        win.play(Restore(self.camera.frame), run_time=1.5)   # vuelva a la vista completa desde save_state
+        win.play(Wait(1.6))   # espere 1.6 s
         win.close()   # cierre la ventana RTM
 ```
 

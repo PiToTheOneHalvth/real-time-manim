@@ -46,16 +46,16 @@ class WaitDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
-        lab = Text("win.play(Wait(1.0))   # run_time=1.0s",
+        lab = Text("win.play(Wait(1.7))   # run_time=1.7s",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # метка сигнатуры
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # синий квадрат во время ожидания
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # подсказка об ожидании
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.4)   # метка и квадрат появляются
-        win.play(Wait(1.0))   # параметр "run_time": ждать 1 секунду, ничего не делая
-        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.4)   # вся группа исчезает для завершения
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # метка и квадрат появляются
+        win.play(Wait(1.7))   # параметр "run_time": ждать 1.7 секунду, ничего не делая
+        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # вся группа исчезает для завершения
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -103,7 +103,7 @@ class ChangeSpeedDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         lab3 = Text("ChangeSpeed(AnimationGroup(a.shift, b.shift),",
                     font_size=30, color=GREY_B)
@@ -114,14 +114,14 @@ class ChangeSpeedDemo(Scene):
         b = Dot(radius=0.14, color=BLUE).move_to(RIGHT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.4)   # метка и две сталкивающиеся точки появляются
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.9)   # метка и две сталкивающиеся точки появляются
         win.play(ChangeSpeed(
-            AnimationGroup(a.animate(run_time=1).shift(RIGHT * 6.4),
-                           b.animate(run_time=1).shift(LEFT * 6.4)),
+            AnimationGroup(a.animate(run_time=1.7).shift(RIGHT * 6.4),
+                           b.animate(run_time=1.7).shift(LEFT * 6.4)),
             speedinfo={0.3: 1, 0.5: 0.25, 1: 2},   # параметр "speedinfo": обычная скорость первые 30%, 0.25x в середине, 2x в конце
             rate_func=linear,                      # параметр "rate_func"
             affects_speed_updaters=True))          # параметр "affects_speed_updaters"
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -145,22 +145,22 @@ class ChangeSpeedUpdaterDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         lab5 = Text("ChangeSpeed.add_updater(m, fn)  +  ChangeSpeed(",
                     font_size=30, color=GREY_B)
-        lab6 = Text("    Wait(1.6), speedinfo={0.3:1, 0.55:0.15, 1:1})",
+        lab6 = Text("    Wait(2.5), speedinfo={0.3:1, 0.55:0.15, 1:1})",
                     font_size=30, color=GREY_B)
         lab = VGroup(lab5, lab6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # двухстрочная метка сигнатуры
         m = Dot(radius=0.14, color=YELLOW).move_to(LEFT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.4)   # метка и дорожка появляются
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.9)   # метка и дорожка появляются
         ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))   # параметр "ChangeSpeed.add_updater": прикрепить updater, учитывающий скорость
-        win.play(ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # параметр "speedinfo": замедление 0.15x в середине
+        win.play(ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # параметр "speedinfo": замедление 0.15x в середине
                              affects_speed_updaters=True))
         m.clear_updaters()   # отсоединить updater
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -216,14 +216,14 @@ class AnimationDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
-        lab = Text("Animation(sq, run_time=1.2, rate_func=linear)  # placeholder",
+        lab = Text("Animation(sq, run_time=2.0, rate_func=linear)  # placeholder",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # метка сигнатуры
         sq = Square(side_length=1.3, color=GREEN).set_fill(GREEN, 0.5).next_to(lab, DOWN, buff=0.6)   # зелёный квадрат, остающийся на месте как заглушка
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.4)   # метка и квадрат появляются
-        win.play(Animation(sq, run_time=1.2, rate_func=linear))   # параметр "mobject" / "run_time" / "rate_func": занимает 1.2 секунды
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.9)   # метка и квадрат появляются
+        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # параметр "mobject" / "run_time" / "rate_func": занимает 2.0 секунды
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -253,14 +253,14 @@ class RateFuncDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         cols = [RED, BLUE, GREEN, ORANGE]
         names1 = ["linear", "smooth", "rush_into", "rush_from"]
         funcs1 = [linear, smooth, rush_into, rush_from]
-        lab1 = Text("dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)",
+        lab1 = Text("dot.animate(run_time=2.9, rate_func=F).shift(RIGHT*6.4)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # метка сигнатуры
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # метка появляется снизу
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # метка появляется снизу
         tracks = VGroup()
         labels1 = VGroup()
         dots1 = []
@@ -271,11 +271,11 @@ class RateFuncDemo(Scene):
             trk.set_stroke(opacity=0.4)
             tracks.add(trk)
             dots1.append(Dot(radius=0.12, color=cols[i]).move_to(trk.get_start()))
-        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.4)   # четыре дорожки занимают свои места
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.9)   # четыре дорожки занимают свои места
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs1)])   # параметр "rate_func" x4: запускаются вместе, чтобы разнести позиции
-        win.play(Wait(0.4))   # пауза, чтобы увидеть результат
-        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.3)   # заменить метку
+        win.play(Wait(0.9))   # пауза, чтобы увидеть результат
+        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.8)   # заменить метку
         for d in dots1:   # вернуть их в начало без анимации: изменить атрибуты напрямую
             d.move_to(LEFT * 3.2 + UP * d.get_center()[1])
         names2 = ["there_and_back", "exponential_decay", "squish(.35,.65)", "wiggle"]
@@ -285,10 +285,10 @@ class RateFuncDemo(Scene):
             labels2.add(Text(nm, font_size=26, color=cols[i]).move_to(LEFT * 5.6 + UP * (0.55 - i * 1.15)))
         lab2 = Text("reset: 4 more rate_funcs (round-trip / overshoot)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # метка сигнатуры второй партии
-        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.3)   # метка второй партии появляется
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.8)   # метка второй партии появляется
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs2)])   # параметр "rate_func" x4: возврат / затухание / сжатие / колебание
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 

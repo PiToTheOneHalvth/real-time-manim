@@ -43,7 +43,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   # 引数 "background_line_style": 主グリッド線のスタイル
@@ -51,9 +51,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 引数の要約ラベル
-        win.play(Create(plane), run_time=1.2)   # 主グリッドと薄い小区分線を描画
-        win.play(FadeIn(lab), run_time=0.3)   # 要約ラベルがフェードイン
-        win.play(Wait(0.6))   # 0.6 秒待機
+        win.play(Create(plane), run_time=2.0)   # 主グリッドと薄い小区分線を描画
+        win.play(FadeIn(lab), run_time=0.8)   # 要約ラベルがフェードイン
+        win.play(Wait(1.6))   # 1.6 秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -95,7 +95,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim シーンを "win" という名前の RTM ウィンドウにバインド
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   # range/step パラメータは NumberPlane と同じ
@@ -106,11 +106,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   # "get_vector": 原点から (1,-2) への矢印
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # メソッド要約ラベル
-        win.play(Create(cplane), run_time=1.0)   # 複素平面を描画（i ラベルを含む）
-        win.play(FadeIn(lab), run_time=0.3)   # 要約ラベルがフェードイン
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   # 黄色い点と "2+i" ラベルが登場
-        win.play(GrowArrow(vec), run_time=0.6)   # 緑の矢印が原点から伸びる
-        win.play(Wait(0.6))   # 0.6 秒待機
+        win.play(Create(cplane), run_time=1.7)   # 複素平面を描画（i ラベルを含む）
+        win.play(FadeIn(lab), run_time=0.8)   # 要約ラベルがフェードイン
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   # 黄色い点と "2+i" ラベルが登場
+        win.play(GrowArrow(vec), run_time=1.2)   # 緑の矢印が原点から伸びる
+        win.play(Wait(1.6))   # 1.6 秒待機
         win.close()   # RTM ウィンドウを閉じる
 ```
 

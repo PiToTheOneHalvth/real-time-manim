@@ -47,16 +47,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # फ़्रेम के बाईं ओर नीला वर्ग
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # फ़्रेम के दाईं ओर लाल वर्ग
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   # पंक्ति 1: वर्तमान कैमरा क्लास का नाम
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   # पंक्ति 2: क्या व्यू फ़्रेम है
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # पंक्ति 1: वर्तमान कैमरा क्लास का नाम
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # पंक्ति 2: क्या व्यू फ़्रेम है
         ).arrange(DOWN, buff=0.1)   # दोनों पंक्तियों को लंबवत रूप से स्टैक करें
         head.move_to(left)   # दोनों पंक्तियों को बाएँ वर्ग के अंदर रखें; कैमरा ज़ूम इन होने पर ये भी बड़ी होती हैं
         self.add(left, right, head)   # तीनों ऑब्जेक्ट दृश्य में जोड़ें
-        win.play(FadeIn(left), run_time=0.4)   # बाएँ वर्ग को फ़ेड इन करें
+        win.play(FadeIn(left), run_time=0.9)   # बाएँ वर्ग को फ़ेड इन करें
         if hasattr(self.camera, "frame"):   # केवल "MovingCamera" में "frame" होता है; सादा "Camera" इस शाखा में कभी नहीं आता
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   # फ़्रेम को 4 तक छोटा करें और बाएँ ले जाएँ = ज़ूम इन
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   # फ़्रेम को 14 तक बढ़ाएँ और फिर से केंद्रित करें = वापस ज़ूम आउट
-        win.play(Wait(0.5))   # 0.5s प्रतीक्षा करें
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # फ़्रेम को 4 तक छोटा करें और बाएँ ले जाएँ = ज़ूम इन
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # फ़्रेम को 14 तक बढ़ाएँ और फिर से केंद्रित करें = वापस ज़ूम आउट
+        win.play(Wait(1.6))   # 1.6s प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -96,12 +96,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   # 0~4 की इंडेक्स सूची तैयार करें
         random.shuffle(order)   # शफ़ल करें; परिणाम कंस्ट्रक्टर पैरामीटर "random_seed" से तय होता है
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   # पाँच रंग
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   # शफ़ल किए गए इंडेक्स से वर्ग बनाएँ
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   # बाएँ से दाएँ एक पंक्ति; रंग क्रम = शफ़ल क्रम
-        self.add(tag, g)   # लेबल और वर्गों की पंक्ति को दृश्य में जोड़ें
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #create squares in shuffled order
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #lay out left to right; colour order = shuffled order
+        order_txt = Text("shuffle order = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #print the order too, so it is easy to compare
+        self.add(tag, g, order_txt)   #add the label, the row of squares and the order note
         print("random_seed=%d shuffled order =" % self.SEED, order)   # तुलना के लिए क्रम को कंसोल पर प्रिंट करें
-        win.play(FadeIn(g), run_time=0.5)   # पूरी पंक्ति को फ़ेड इन करें
-        win.play(Wait(0.5))   # 0.5s प्रतीक्षा करें
+        win.play(FadeIn(g), run_time=1.0)   # पूरी पंक्ति को फ़ेड इन करें
+        win.play(Wait(1.6))   # 1.6s प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -150,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नाम के manim दृश्य को "win" नाम की RTM विंडो से बाइंड करें
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # बायाँ लक्ष्य
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # दायाँ लक्ष्य
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # बायाँ लक्ष्य
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # दायाँ लक्ष्य
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # वर्तमान व्यू-फ़्रेम चौड़ाई दिखाएँ
 
         def pin(m):   # लेबल को व्यू फ़्रेम के निचले भाग पर रखें और इसे फ़्रेम चौड़ाई के साथ स्केल करें, ताकि स्क्रीन पर इसका आकार कभी न बदले
@@ -164,12 +166,12 @@ class FrameDemo(MovingCameraScene):
         print("initial frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # डिफ़ॉल्ट height 8.0, width 14.222
         self.camera.frame.save_state()   # वर्तमान (पूर्ण-व्यू) स्थिति याद रखें ताकि Restore बाद में इसे वापस ला सके
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   # केवल width बदलें = केवल ज़ूम, फ़्रेम केंद्र नहीं हिलता
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   # केवल केंद्र बदलें = केवल पैन, ज़ूम नहीं बदलता
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   # केवल width बदलें = केवल ज़ूम, फ़्रेम केंद्र नहीं हिलता
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   # केवल केंद्र बदलें = केवल पैन, ज़ूम नहीं बदलता
         print("after frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # चौड़ाई अभी भी ऊपर सेट किया गया मान है, केंद्र a पर चला गया है
-        win.play(Restore(self.camera.frame), run_time=0.8)   # save_state से पूर्ण व्यू पर वापस
-        win.play(Wait(0.5))   # 0.5s प्रतीक्षा करें
+        win.play(Restore(self.camera.frame), run_time=1.5)   # save_state से पूर्ण व्यू पर वापस
+        win.play(Wait(1.6))   # 1.6s प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

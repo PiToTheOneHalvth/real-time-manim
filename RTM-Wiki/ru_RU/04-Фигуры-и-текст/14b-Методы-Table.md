@@ -40,27 +40,27 @@ class HighlightDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("14b-add_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.4)   # вывести заголовок
+        win.play(Write(title), run_time=0.9)   # вывести заголовок
 
         t = Table([["a", "b"], ["c", "d"]], include_outer_lines=True,
                   element_to_mobject=Text, element_to_mobject_config={"font_size": 34})
         t.scale(0.9).move_to([0, 0.6, 0])
-        win.play(Write(t), FadeIn(cap("Table([[a,b],[c,d]])", t)), run_time=0.7)
+        win.play(Write(t), FadeIn(cap("Table([[a,b],[c,d]])", t)), run_time=1.3)
 
         # —— pos задаёт позицию через (row, column) (с отсчётом от 1), color — цвет блока подсветки ——
         t.add_highlighted_cell((1, 2), color=YELLOW)   # параметры "pos / color"
-        win.play(Write(t), run_time=0.5)
+        win.play(Write(t), run_time=1.0)
         c1 = Text("add_highlighted_cell((1, 2), YELLOW)",
                   font_size=18, color=GREY_B).move_to([0, -1.5, 0])
-        win.play(FadeIn(c1), run_time=0.4)
+        win.play(FadeIn(c1), run_time=0.9)
 
         # —— **kwargs передаётся в фоновый блок (например, fill_opacity) ——
         t.add_highlighted_cell((2, 1), color=BLUE, fill_opacity=0.4)   # параметр "**kwargs"
-        win.play(Write(t), run_time=0.5)
+        win.play(Write(t), run_time=1.0)
         newc = Text("add_highlighted_cell((2, 1), BLUE, fill_opacity=0.4)",
                     font_size=18, color=GREY_B).move_to([0, -2.1, 0])
-        win.play(FadeIn(newc), run_time=0.4)
-        win.play(Wait(0.4))   # задержать, чтобы увидеть результат
+        win.play(FadeIn(newc), run_time=0.9)
+        win.play(Wait(1.6))   # задержать, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 
 
@@ -106,27 +106,27 @@ class GetCellDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.4)   # вывести заголовок
+        win.play(Write(title), run_time=0.9)   # вывести заголовок
 
         t = Table([["1", "2"], ["3", "4"]], include_outer_lines=True,
                   element_to_mobject=Text, element_to_mobject_config={"font_size": 34})
         t.scale(0.9).move_to([0, 0.6, 0])
-        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=0.7)
+        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=1.3)
 
         # —— get_cell: получить полигон ячейки и отдельно изменить его стиль ——
         cell = t.get_cell((1, 2))   # параметр "pos"
-        win.play(cell.animate.set_fill(RED, 0.45), run_time=0.6)
+        win.play(cell.animate.set_fill(RED, 0.45), run_time=1.2)
         c1 = Text("get_cell((1, 2)) -> Polygon",
                   font_size=18, color=GREY_B).move_to([0, -1.5, 0])
-        win.play(FadeIn(c1), run_time=0.4)
+        win.play(FadeIn(c1), run_time=0.9)
 
         # —— get_highlighted_cell: напрямую получить "уже подсвеченный" фоновый блок ——
         hl = t.get_highlighted_cell((2, 2), color=TEAL)   # параметры "pos / color"
-        win.play(FadeIn(hl), run_time=0.5)
+        win.play(FadeIn(hl), run_time=1.0)
         newc = Text("get_highlighted_cell((2, 2), TEAL)",
                     font_size=18, color=GREY_B).move_to([0, -2.1, 0])
-        win.play(FadeIn(newc), run_time=0.4)
-        win.play(Wait(0.4))   # задержать, чтобы увидеть результат
+        win.play(FadeIn(newc), run_time=0.9)
+        win.play(Wait(1.6))   # задержать, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 
 
@@ -173,27 +173,27 @@ class GetCellDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.4)   # вывести заголовок
+        win.play(Write(title), run_time=0.9)   # вывести заголовок
 
         t = Table([["1", "2"], ["3", "4"]], include_outer_lines=True,
                   element_to_mobject=Text, element_to_mobject_config={"font_size": 34})
         t.scale(0.9).move_to([0, 0.6, 0])
-        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=0.7)
+        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=1.3)
 
         # —— get_cell: получить полигон ячейки и отдельно изменить его стиль ——
         cell = t.get_cell((1, 2))   # параметр "pos"
-        win.play(cell.animate.set_fill(RED, 0.45), run_time=0.6)
+        win.play(cell.animate.set_fill(RED, 0.45), run_time=1.2)
         c1 = Text("get_cell((1, 2)) -> Polygon",
                   font_size=18, color=GREY_B).move_to([0, -1.5, 0])
-        win.play(FadeIn(c1), run_time=0.4)
+        win.play(FadeIn(c1), run_time=0.9)
 
         # —— get_highlighted_cell: напрямую получить "уже подсвеченный" фоновый блок ——
         hl = t.get_highlighted_cell((2, 2), color=TEAL)   # параметры "pos / color"
-        win.play(FadeIn(hl), run_time=0.5)
+        win.play(FadeIn(hl), run_time=1.0)
         newc = Text("get_highlighted_cell((2, 2), TEAL)",
                     font_size=18, color=GREY_B).move_to([0, -2.1, 0])
-        win.play(FadeIn(newc), run_time=0.4)
-        win.play(Wait(0.4))   # задержать, чтобы увидеть результат
+        win.play(FadeIn(newc), run_time=0.9)
+        win.play(Wait(1.6))   # задержать, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 
 
@@ -243,7 +243,7 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("14b-Table.create", font_size=30, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.4)   # вывести заголовок
+        win.play(Write(title), run_time=0.9)   # вывести заголовок
 
         # —— create() по умолчанию: линии Create, метки Write, элементы Create, целые ячейки FadeIn ——
         t1 = Table([["a", "b"], ["c", "d"]], include_outer_lines=True,
@@ -257,8 +257,8 @@ class CreateDemo(Scene):
         t2.scale(0.8).move_to([0, -1.8, 0])
         win.play(FadeOut(t1),
                  t2.create(lag_ratio=0.15, line_animation=Write),   # параметры "lag_ratio / line_animation"
-                 FadeIn(cap("create(lag_ratio=0.15, line_animation=Write)", t2)), run_time=1.2)
-        win.play(Wait(0.5))   # задержать, чтобы увидеть результат
+                 FadeIn(cap("create(lag_ratio=0.15, line_animation=Write)", t2)), run_time=2.0)
+        win.play(Wait(1.6))   # задержать, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 ```
 

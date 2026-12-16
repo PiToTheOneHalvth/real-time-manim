@@ -59,8 +59,8 @@ class CtorDemo(Scene):
         row = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   #crée les carrés dans l'ordre des indices mélangés
         row.arrange(RIGHT, buff=0.3).to_edge(DOWN)   #dispose de gauche à droite en une rangée ; ordre des couleurs = ordre du mélange
         self.add(info, row)   #ajoute les étiquettes et cette rangée de carrés à la scène
-        win.play(FadeIn(row), run_time=0.5)   #fait apparaître toute la rangée en fondu
-        win.play(Wait(0.5))   #attend 0,5 s
+        win.play(FadeIn(row), run_time=1.0)   #fait apparaître toute la rangée en fondu
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -108,8 +108,8 @@ class LifeDemo(Scene):
         win.scene = self   #lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #titre à l'écran
         self.add(title)   #ajoute le titre à la scène
-        win.play(Create(self.square), run_time=0.8)   #dessine le carré préparé dans setup()
-        win.play(Wait(0.5))   #attend 0,5 s
+        win.play(Create(self.square), run_time=1.5)   #dessine le carré préparé dans setup()
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -171,8 +171,8 @@ class TimeDemo(Scene):
 
         label.add_updater(show_time)   #updater au niveau du mobject : RTM le pilote à chaque image
         self.add(sq, label)   #ajoute le carré et l'étiquette à la scène
-        win.play(sq.animate.shift(RIGHT * 4), run_time=0.8, rate_func=linear)   #le carré se déplace vers la droite à vitesse constante
-        win.play(Wait(0.4))   #attend 0,4 s
+        win.play(sq.animate.shift(RIGHT * 4), run_time=1.5, rate_func=linear)   #le carré se déplace vers la droite à vitesse constante
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 

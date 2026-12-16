@@ -40,20 +40,20 @@ class DirectionDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("03-direction constants", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         origin = Dot(ORIGIN, radius=0.07, color=WHITE)   #origem ORIGIN
-        win.play(FadeIn(origin), run_time=0.3)   #mostra a origem primeiro
-        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN, buff=0.2)
-        win.play(FadeIn(lab0), run_time=0.25)   #rótulo da origem
+        win.play(FadeIn(origin), run_time=0.8)   #mostra a origem primeiro
+        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN + LEFT, buff=0.25)   #nudge down-left: all four arrows start here
+        win.play(FadeIn(lab0), run_time=0.7)   #rótulo da origem
 
         mains = [("RIGHT", RIGHT, BLUE), ("UP", UP, GREEN),   #quatro direções cardeais
                  ("LEFT", LEFT, RED), ("DOWN", DOWN, ORANGE)]
         for nm, d, c in mains:   #desenha as setas direita → cima → esquerda → baixo em sequência
             ar = Arrow(ORIGIN, 2.0 * d, buff=0, color=c, stroke_width=6)   #seta de direção de comprimento uma unidade
             lb = Text(nm, font_size=20, color=c).next_to(ar.get_end(), d, buff=0.2)   #escreve o nome da constante fora da seta
-            win.play(Create(ar), run_time=0.45)   #desenha a seta
-            win.play(FadeIn(lb), run_time=0.2)   #depois adiciona seu nome
+            win.play(Create(ar), run_time=1.0)   #desenha a seta
+            win.play(FadeIn(lb), run_time=0.7)   #depois adiciona seu nome
 
         diags = [("UR", UR), ("UL", UL), ("DL", DL), ("DR", DR)]   #quatro direções diagonais
         dgrp = VGroup()
@@ -61,11 +61,11 @@ class DirectionDemo(Scene):
             ar = Arrow(ORIGIN, 1.7 * d, buff=0, color=PURPLE, stroke_width=5)
             lb = Text(nm, font_size=18, color=PURPLE).next_to(ar.get_end(), d, buff=0.18)
             dgrp.add(ar, lb)
-        win.play(FadeIn(dgrp), run_time=0.5)   #o grupo inteiro de setas diagonais aparece com fade
+        win.play(FadeIn(dgrp), run_time=1.0)   #o grupo inteiro de setas diagonais aparece com fade
         note = Text("UR = UP + RIGHT   |   IN / OUT = Z axis", font_size=18,
                     color=GREY_B).to_edge(DOWN)   #nota sobre como as diagonais são construídas e o eixo Z
-        win.play(FadeIn(note), run_time=0.35)   #a nota aparece com fade
-        win.play(Wait(0.6))   #aguarda 0.6s
+        win.play(FadeIn(note), run_time=0.8)   #a nota aparece com fade
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -100,7 +100,7 @@ class CompassMathDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("03-compass_directions", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         # —— metade esquerda: compass_directions rotaciona start_vect n vezes ——
         c = [-3.6, -0.4, 0]   #centro da figura da esquerda
@@ -112,8 +112,8 @@ class CompassMathDemo(Scene):
         lab_l.move_to([-3.6, 1.7, 0])   #título da figura da esquerda
         lab_r = Text("dot[0] = start_vect", font_size=15, color=BLUE)
         lab_r.next_to(ring, DOWN, buff=0.35)   #o ponto azul é a direção inicial
-        win.play(Create(ring), FadeIn(lab_l), run_time=0.5)   #círculo auxiliar e título
-        win.play(FadeIn(dots), FadeIn(lab_r), run_time=0.5)   #8 pontos de direção igualmente espaçados
+        win.play(Create(ring), FadeIn(lab_l), run_time=1.0)   #círculo auxiliar e título
+        win.play(FadeIn(dots), FadeIn(lab_r), run_time=1.0)   #8 pontos de direção igualmente espaçados
         # —— metade direita: as três constantes matemáticas TAU / PI / DEGREES ——
         cc = [3.0, 0.2, 0]   #centro da figura da direita
         full = Arc(radius=1.5, start_angle=0, angle=TAU, arc_center=cc,
@@ -128,11 +128,11 @@ class CompassMathDemo(Scene):
             Text("45 * DEGREES = 0.78540", font_size=17, color=RED),
         ).arrange(DOWN, buff=0.18, aligned_edge=LEFT)   #três linhas de valor, com as mesmas cores dos três arcos
         vals.move_to([3.0, -2.4, 0])   #posicionadas abaixo da figura da direita
-        win.play(Create(full), run_time=0.7)   #desenha a volta completa primeiro
-        win.play(Create(half), run_time=0.45)   #depois sobrepõe a meia volta
-        win.play(Create(wedge), run_time=0.3)   #por fim o arco de 45°
-        win.play(FadeIn(vals), run_time=0.45)   #as três linhas de valor aparecem com fade
-        win.play(Wait(0.6))   #aguarda 0.6s
+        win.play(Create(full), run_time=1.3)   #desenha a volta completa primeiro
+        win.play(Create(half), run_time=1.0)   #depois sobrepõe a meia volta
+        win.play(Create(wedge), run_time=0.8)   #por fim o arco de 45°
+        win.play(FadeIn(vals), run_time=1.0)   #as três linhas de valor aparecem com fade
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 

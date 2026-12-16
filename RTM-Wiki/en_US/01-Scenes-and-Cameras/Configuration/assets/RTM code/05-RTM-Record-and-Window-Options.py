@@ -38,7 +38,7 @@ class SceneFormDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
 
 
@@ -71,7 +71,7 @@ class OutPathDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
 
 
@@ -91,7 +91,7 @@ class FpsDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
 
 
@@ -106,7 +106,7 @@ if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
 
 # ===== Sample: MLWindow's w / h / hidden ===================================
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)"   # the window size IS the output size (even side, 320-7680)
+    SIZE = "MLWindow(960, 540)"   # the window size IS the output size (even side, 320-7680)
     W, H = 960, 540   # ask for 960x540: really renders 960x540
 
     def construct(self):
@@ -117,7 +117,7 @@ class MLWindowDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
 
 
@@ -142,7 +142,7 @@ class RecordSceneDemo(Scene):
         self.add(label)   # put the label into the scene
         win.play(Create(sq), run_time=0.8)   # draw the square
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
-        win.play(Wait(0.5))   # wait for 0.5s
+        win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
 
 

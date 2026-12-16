@@ -57,34 +57,34 @@ class DotsEllipseDemo(Scene):
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01b-AnnotationDot / LabeledDot / Ellipse", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— AnnotationDot: un punto de énfasis con trazo blanco (frente al Dot por defecto) ——
         ad = AnnotationDot().move_to([-4.2, 0.6, 0])   # por defecto: relleno azul, trazo blanco 5, radio 0.104 (sin argumento posicional, muévalo después de construirlo)
         d = Dot([-2.7, 0.6, 0])   # para comparación: el pequeño punto blanco por defecto (radio 0.08, sin trazo)
         l1 = Text("AnnotationDot vs Dot", font_size=22, color=GREY_B)
         l1.move_to([-3.45, -0.15, 0])   # centrar la etiqueta debajo de los dos puntos
-        win.play(FadeIn(ad), FadeIn(d), run_time=0.5)   # hacer aparecer ambos puntos a la vez
-        win.play(FadeIn(l1), run_time=0.3)   # hacer aparecer la etiqueta
+        win.play(FadeIn(ad), FadeIn(d), run_time=1.0)   # hacer aparecer ambos puntos a la vez
+        win.play(FadeIn(l1), run_time=0.8)   # hacer aparecer la etiqueta
 
         # —— LabeledDot: un punto con una etiqueta en su centro (una cadena se renderiza como MathTex automáticamente) ——
         ld1 = LabeledDot("x").shift([0, 0.7, 0])   # el radio se adapta a la etiqueta
         ld2 = LabeledDot("42", radius=0.55).shift(DOWN * 1.15)   # radio dado manualmente
         l2 = Text("LabeledDot(label, radius)", font_size=22, color=GREY_B)
         l2.move_to([0, -2.35, 0])   # poner la etiqueta debajo de los dos puntos con etiqueta
-        win.play(FadeIn(ld1), run_time=0.5)   # un punto con etiqueta y radio adaptativo
-        win.play(FadeIn(ld2), run_time=0.5)   # un punto con etiqueta y radio manual
-        win.play(FadeIn(l2), run_time=0.3)   # hacer aparecer la etiqueta
+        win.play(FadeIn(ld1), run_time=1.0)   # un punto con etiqueta y radio adaptativo
+        win.play(FadeIn(ld2), run_time=1.0)   # un punto con etiqueta y radio manual
+        win.play(FadeIn(l2), run_time=0.8)   # hacer aparecer la etiqueta
 
         # —— Ellipse: width / height, las dos longitudes de los ejes ——
         e1 = Ellipse(width=4.2, height=1.6, color=PURPLE).shift([4.3, 0.9, 0])   # elipse achatada
         e2 = Ellipse(width=1.6, height=3.0, color=TEAL).shift([4.3, -1.4, 0])   # elipse alta
         l3 = Text("Ellipse(width=, height=)", font_size=22, color=GREY_B)
         l3.move_to([4.3, -3.4, 0])   # poner la etiqueta debajo de las dos elipses
-        win.play(Create(e1), run_time=0.6)   # dibujar la elipse achatada
-        win.play(Create(e2), run_time=0.6)   # dibujar la elipse alta
-        win.play(FadeIn(l3), run_time=0.3)   # hacer aparecer la etiqueta
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Create(e1), run_time=1.2)   # dibujar la elipse achatada
+        win.play(Create(e2), run_time=1.2)   # dibujar la elipse alta
+        win.play(FadeIn(l3), run_time=0.8)   # hacer aparecer la etiqueta
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -169,41 +169,41 @@ class SectorsDemo(Scene):
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01b-AnnularSector / Sector / Annulus / Bezier / ArcPolygon",
                      font_size=24, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— Primera fila: tres bloques rellenos de "sector anular / anillo" ——
         asec = AnnularSector(inner_radius=0.5, outer_radius=1.2, angle=2.0,
                              start_angle=PI / 2, color=ORANGE).shift(LEFT * 4.4 + UP * 0.9)   # sector anular
         cap1 = Text("AnnularSector", font_size=20, color=GREY_B).next_to(asec, DOWN, buff=0.3)
-        win.play(Create(asec), FadeIn(cap1), run_time=0.6)   # dibujar el sector anular
+        win.play(Create(asec), FadeIn(cap1), run_time=1.2)   # dibujar el sector anular
 
         sec = Sector(radius=0.95, angle=TAU / 3, color=RED).shift(UP * 0.9)   # sector sólido (una porción de un gráfico circular)
         cap2 = Text("Sector", font_size=20, color=GREY_B).next_to(sec, DOWN, buff=0.3)
-        win.play(Create(sec), FadeIn(cap2), run_time=0.6)   # dibujar el sector sólido
+        win.play(Create(sec), FadeIn(cap2), run_time=1.2)   # dibujar el sector sólido
 
         ann = Annulus(inner_radius=0.4, outer_radius=1.0, color=GREEN).shift(RIGHT * 4.4 + UP * 0.9)   # anillo (dona)
         cap3 = Text("Annulus", font_size=20, color=GREY_B).next_to(ann, DOWN, buff=0.3)
-        win.play(Create(ann), FadeIn(cap3), run_time=0.6)   # dibujar el anillo
+        win.play(Create(ann), FadeIn(cap3), run_time=1.2)   # dibujar el anillo
 
         # —— Segunda fila: un Bézier dibujado a mano y un polígono con arcos entre sus vértices ——
         cb = CubicBezier([-6.2, -2.6, 0], [-4.9, -0.9, 0], [-3.9, -3.5, 0], [-2.7, -1.8, 0],
                          color=PURPLE, stroke_width=6)   # dos anclas + dos manejadores de control
         cap4 = Text("CubicBezier(4 pts)", font_size=20, color=GREY_B).move_to([-4.45, -3.7, 0])
-        win.play(Create(cb), FadeIn(cap4), run_time=0.6)   # dibujar la curva Bézier en forma de S
+        win.play(Create(cb), FadeIn(cap4), run_time=1.2)   # dibujar la curva Bézier en forma de S
 
         ap = ArcPolygon([-1.7, -2.9, 0], [0, -1.5, 0], [1.7, -2.9, 0],
                         angle=PI / 6, color=BLUE, stroke_width=6)   # tres vértices, bordes unidos por arcos
         cap5 = Text("ArcPolygon(angle=PI/6)", font_size=20, color=GREY_B).move_to([0, -3.7, 0])
-        win.play(Create(ap), FadeIn(cap5), run_time=0.6)   # dibujar el triángulo con bordes de arco
+        win.play(Create(ap), FadeIn(cap5), run_time=1.2)   # dibujar el triángulo con bordes de arco
 
         a1 = ArcBetweenPoints([2.7, -2.9, 0], [4.4, -1.6, 0], angle=-PI / 3, color=TEAL)   # el primer arco, arqueándose hacia arriba
         a2 = ArcBetweenPoints([4.4, -1.6, 0], [6.1, -2.9, 0], angle=PI / 3, color=TEAL)   # el segundo arco, descendiendo
         apa = ArcPolygonFromArcs(a1, a2)   # unir los dos arcos extremo con extremo en un solo objeto
         cap6 = Text("ArcPolygonFromArcs", font_size=20, color=GREY_B).move_to([4.4, -3.7, 0])
-        win.play(Create(a1), run_time=0.4)   # dibujar el primer arco
-        win.play(Create(a2), run_time=0.4)   # luego el segundo
-        win.play(FadeIn(cap6), run_time=0.3)   # hacer aparecer la etiqueta
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Create(a1), run_time=0.9)   # dibujar el primer arco
+        win.play(Create(a2), run_time=0.9)   # luego el segundo
+        win.play(FadeIn(cap6), run_time=0.8)   # hacer aparecer la etiqueta
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

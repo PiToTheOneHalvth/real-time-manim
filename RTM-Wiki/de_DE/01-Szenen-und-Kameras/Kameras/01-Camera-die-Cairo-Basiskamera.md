@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   # ein blaues Quadrat als Referenz
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   # Beschriftung oben
         self.add(sq, cap)   # fügt das Quadrat und die Beschriftung zur Szene hinzu
-        win.play(FadeIn(sq), run_time=0.5)   # das Quadrat wird eingeblendet: hier noch der standardmäßig schwarze Hintergrund
-        win.play(Wait(0.4))   # 0,4 s halten
+        win.play(FadeIn(sq), run_time=1.0)   # das Quadrat wird eingeblendet: hier noch der standardmäßig schwarze Hintergrund
+        win.play(Wait(0.9))   # 0,5.5 s halten
         self.camera.background_color = "#1E3A5F"   # Hintergrundfarbe ändern: die Zuweisung wirkt sofort
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   # tauscht den Beschriftungstext gegen die Hintergrundfarbe aus
-        win.play(Wait(0.8))   # 0,8 s halten, um den marineblauen Hintergrund zu sehen
+        win.play(Wait(1.5))   # 0,8 s halten, um den marineblauen Hintergrund zu sehen
         self.camera.background_opacity = 0.6   # Hintergrunddeckkraft ändern: les- und schreibbar
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   # Deckkraft zurücklesen: die Ausgabe ist eine opake MP4
         self.add(info)   # fügt den Messwert zur Szene hinzu
-        win.play(Wait(0.8))   # 0,8 s halten: das Bild wird nicht transparent
+        win.play(Wait(1.6))   # 0,1.6 s halten: das Bild wird nicht transparent
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   # erste Messwerte: Quadrat True, Kreis False
         self.add(near, far, cap, info)   # fügt die vier Objekte zur Szene hinzu
-        win.play(FadeIn(near), run_time=0.5)   # das Quadrat wird eingeblendet
-        win.play(Wait(0.5))   # 0,5 s halten
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   # schiebt das Quadrat aus dem Frame
+        win.play(FadeIn(near), run_time=1.0)   # das Quadrat wird eingeblendet
+        win.play(Wait(1.0))   # 0,7.0 s halten
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   # schiebt das Quadrat aus dem Frame
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   # zweite Messwerte: das Quadrat wird False
-        win.play(Wait(0.8))   # 0,8 s halten und abschließen
+        win.play(Wait(1.6))   # 0,1.6 s halten und abschließen
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   # niedrige z-Ordnung: nur bei reinem Zeichnen in Hinzufüge-Reihenfolge oben
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   # Beschriftung oben
         self.add(a, b, cap)   # fügt zuerst a, dann b zur Szene hinzu
-        win.play(Wait(1.0))   # 1,0 s halten: Blau oben (sortiert nach z_index gezeichnet)
+        win.play(Wait(1.7))   # 1,0.0 s halten: Blau oben (sortiert nach z_index gezeichnet)
         self.camera.use_z_index = False   # z-Ordnung ausschalten: Wechsel auf Zeichnen in Hinzufüge-Reihenfolge
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   # tauscht den Beschriftungstext entsprechend aus
-        win.play(Wait(1.0))   # 1,0 s halten: Rot oben (später Hinzugefügtes wird oben gezeichnet)
+        win.play(Wait(1.7))   # 1,1.7 s halten: Rot oben (später Hinzugefügtes wird oben gezeichnet)
         win.close()   # schließt das RTM-Fenster
 ```
 

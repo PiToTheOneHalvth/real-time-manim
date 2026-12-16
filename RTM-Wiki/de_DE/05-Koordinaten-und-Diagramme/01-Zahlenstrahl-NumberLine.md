@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # Parameter "x_range": Datenbereich und Schritt; "length": Gesamtlänge 8
                          include_numbers=True, include_tip=True)   # Parameter "include_numbers"/"include_tip": Zahlenbeschriftungen + Pfeil am Ende
         dot = Dot(line.n2p(2), color=RED)   # mit "n2p" den Wert 2 in einen Szenenpunkt umwandeln (siehe 01b)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # Beschriftung der Parameter
-        win.play(Create(line), run_time=0.8)   # den gesamten Zahlenstrahl zeichnen (Skalenstriche, Zahlen, Pfeil)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # der rote Punkt und die Beschriftung werden eingeblendet
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # den roten Punkt entlang der Achse zum Wert -3 bewegen
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # dann zum Wert 3.5 (er kann zwischen Skalenstrichen anhalten)
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(line), run_time=1.5)   # den gesamten Zahlenstrahl zeichnen (Skalenstriche, Zahlen, Pfeil)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # der rote Punkt und die Beschriftung werden eingeblendet
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # den roten Punkt entlang der Achse zum Wert -3 bewegen
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # dann zum Wert 3.5 (er kann zwischen Skalenstrichen anhalten)
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         line = UnitInterval(unit_size=10)   # Parameter "unit_size": 0~1 füllt 10 Manim-Einheiten
         line.add_numbers()   # ein Schritt von 0,1 ergibt automatisch Beschriftungen mit einer Nachkommastelle, und die Skalenstriche bei 0/1 sind verlängert
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # Beschriftung der Parameter
-        win.play(Create(line), run_time=0.8)   # den Zahlenstrahl für [0,1] zeichnen
-        win.play(FadeIn(lab), run_time=0.4)   # die Beschriftung wird eingeblendet
-        win.play(Wait(0.6))   # 0,6 s warten
+        win.play(Create(line), run_time=1.5)   # den Zahlenstrahl für [0,1] zeichnen
+        win.play(FadeIn(lab), run_time=0.9)   # die Beschriftung wird eingeblendet
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

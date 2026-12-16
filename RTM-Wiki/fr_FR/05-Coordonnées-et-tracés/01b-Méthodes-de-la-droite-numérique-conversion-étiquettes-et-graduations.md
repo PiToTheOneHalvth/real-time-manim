@@ -39,28 +39,28 @@ class N2PP2NDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01b-n2p-p2n", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         line = NumberLine(x_range=[-2.5, 3, 0.5], length=10)   # droite numérique à pas de 0,5
         line.add_numbers(x_values=[-2, 0, 2])   # n'étiqueter que -2/0/2
         lab = Text("n2p/p2n  value <-> point", font_size=28,
-                   color=GREY_B).next_to(line, DOWN, buff=0.6)   # étiquette de description de la méthode
-        win.play(Create(line), run_time=0.8)   # dessiner la droite numérique
-        win.play(FadeIn(lab), run_time=0.3)   # l'étiquette apparaît en fondu
+                   color=GREY_B).next_to(line, UP, buff=0.5)   # method description label
+        win.play(Create(line), run_time=1.5)   # dessiner la droite numérique
+        win.play(FadeIn(lab), run_time=0.8)   # l'étiquette apparaît en fondu
 
         red = Dot(line.n2p(1.5), color=RED)   # "n2p" : valeur 1.5 -> point de la scène
-        readout = Text("p2n=0.00", font_size=28, color=GREEN).next_to(lab, DOWN, buff=0.35)
-        win.play(FadeIn(red), FadeIn(readout), run_time=0.4)   # le point rouge et l'étiquette de lecture apparaissent en fondu
-        win.play(red.animate.move_to(line.n2p(-1.5)), run_time=1.0)   # déplacer le point rouge vers la valeur -1.5
+        readout = Text("p2n=0.00", font_size=28, color=GREEN).next_to(lab, UP, buff=0.3)
+        win.play(FadeIn(red), FadeIn(readout), run_time=0.9)   # le point rouge et l'étiquette de lecture apparaissent en fondu
+        win.play(red.animate.move_to(line.n2p(-1.5)), run_time=1.7)   # déplacer le point rouge vers la valeur -1.5
         point = red.get_center()   # récupérer la coordonnée de scène actuelle du point rouge
         readout.become(Text("p2n=%.2f" % line.p2n(point),   # "p2n" : point de la scène -> valeur, relue sous forme de texte
-                            font_size=28, color=GREEN).next_to(lab, DOWN, buff=0.35))
-        win.play(Wait(0.6))   # pause de 0.6 s pour voir le résultat relu
+                            font_size=28, color=GREEN).next_to(lab, UP, buff=0.3))
+        win.play(Wait(1.2))   # pause de 1.2 s pour voir le résultat relu
 
         yel = Dot(line @ 3, color=YELLOW)   # la forme "@" : équivalent à n2p(3)
         tag = Text("line @ 3", font_size=28, color=YELLOW).next_to(yel, UP, buff=0.3)
-        win.play(FadeIn(yel), FadeIn(tag), run_time=0.4)   # le point jaune et l'étiquette apparaissent en fondu
-        win.play(Wait(0.6))   # attendre 0.6 s
+        win.play(FadeIn(yel), FadeIn(tag), run_time=0.9)   # le point jaune et l'étiquette apparaissent en fondu
+        win.play(Wait(1.6))   # attendre 1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -110,16 +110,16 @@ class AddNumbersLabelsDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01b-add_numbers-labels", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         line = NumberLine(x_range=[-2.5, 3, 0.5], length=10)   # droite numérique à pas de 0,5
         line.add_numbers(x_values=[-2, 0, 2], num_decimal_places=1)   # "add_numbers" : n'étiqueter que les valeurs données, avec une décimale
         line.add_labels({0: "start", 3: "end"}, direction=UP, font_size=28)   # "add_labels" : remplacer les valeurs par des étiquettes textuelles arbitraires
         lab = Text("add_numbers([-2,0,2]) + add_labels({0:start,3:end})",
                    font_size=24, color=GREY_B).next_to(line, DOWN, buff=0.6)   # étiquette de description de la méthode
-        win.play(Create(line), run_time=0.8)   # dessiner la droite numérique
-        win.play(FadeIn(lab), run_time=0.4)   # l'étiquette apparaît en fondu
-        win.play(Wait(0.6))   # attendre 0.6 s
+        win.play(Create(line), run_time=1.5)   # dessiner la droite numérique
+        win.play(FadeIn(lab), run_time=0.9)   # l'étiquette apparaît en fondu
+        win.play(Wait(1.6))   # attendre 1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -171,7 +171,7 @@ class TicksRotateDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01b-ticks-rotate", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         line = NumberLine(x_range=[-2, 2, 1], length=6, include_ticks=False)   # ne pas dessiner les graduations au départ
         line.add_ticks()   # "add_ticks" : compléter les graduations après coup à partir de x_range
@@ -180,11 +180,11 @@ class TicksRotateDemo(Scene):
                     font_size=24, color=GREY_B).next_to(line, DOWN, buff=0.6)   # étiquette de description de la méthode
         lab2 = Text("unit_size=%.2f" % line.get_unit_size(),   # "get_unit_size" : la longueur à l'écran d'une unité de valeur
                     font_size=26, color=GREEN).next_to(lab1, DOWN, buff=0.3)
-        win.play(Create(line), run_time=0.8)   # dessiner la droite numérique (y compris les graduations jaunes ajoutées)
-        win.play(FadeIn(VGroup(lab1, lab2)), run_time=0.4)   # les deux lignes d'étiquettes apparaissent en fondu
-        win.play(Wait(0.4))   # pause pour observer la couleur des graduations
-        win.play(line.animate(run_time=1.0).rotate(0.5, about_point=line.n2p(0)))   # faire tourner tout l'axe autour du point de la valeur 0
-        win.play(Wait(0.6))   # attendre 0.6 s
+        win.play(Create(line), run_time=1.5)   # dessiner la droite numérique (y compris les graduations jaunes ajoutées)
+        win.play(FadeIn(VGroup(lab1, lab2)), run_time=0.9)   # les deux lignes d'étiquettes apparaissent en fondu
+        win.play(Wait(0.9))   # pause pour observer la couleur des graduations
+        win.play(line.animate(run_time=1.7).rotate(0.5, about_point=line.n2p(0)))   # faire tourner tout l'axe autour du point de la valeur 0
+        win.play(Wait(1.6))   # attendre 1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

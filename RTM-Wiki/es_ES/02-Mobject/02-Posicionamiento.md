@@ -31,10 +31,10 @@ class ShiftDemo(Scene):
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6)   # cuadrado azul
         self.add(sq)   # añadirlo a la escena
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   # trasladar según un vector: 2 a la derecha
-        win.play(sq.animate.shift(UP * 1.2, LEFT * 4.0), run_time=0.6)   # varios vectores: sumados internamente, moviendo 4 a la izquierda y 1.2 hacia arriba
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   # trasladar según un vector: 2 a la derecha
+        win.play(sq.animate.shift(UP * 1.2, LEFT * 4.0), run_time=1.2)   # varios vectores: sumados internamente, moviendo 4 a la izquierda y 1.2 hacia arriba
         sq.shift(DOWN * 2.4, RIGHT * 1.2)   # sin "animate" el movimiento es instantáneo: 2.4 hacia abajo + 1.2 a la derecha
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -79,10 +79,10 @@ class MoveToDemo(Scene):
         dot.move_to(LEFT * 3.0 + UP * 1.6)   # situar el punto objetivo en la parte superior izquierda
         sq = Square(color=RED, side_length=1.2, fill_opacity=0.6)   # el cuadrado que se va a mover
         self.add(dot, sq)   # añadir ambos a la escena
-        win.play(sq.animate.move_to(dot), run_time=0.6)   # predeterminado: de centro a centro
-        win.play(sq.animate.move_to(RIGHT * 3.0 + UP * 1.6, aligned_edge=UR), run_time=0.6)   # alinear su propia esquina superior derecha con el punto objetivo
-        win.play(sq.animate.move_to(RIGHT * 3.0 + DOWN * 1.8, coor_mask=np.array([1, 0, 0])), run_time=0.6)   # alinear solo x, y permanece fijo
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(sq.animate.move_to(dot), run_time=1.2)   # predeterminado: de centro a centro
+        win.play(sq.animate.move_to(RIGHT * 3.0 + UP * 1.6, aligned_edge=UR), run_time=1.2)   # alinear su propia esquina superior derecha con el punto objetivo
+        win.play(sq.animate.move_to(RIGHT * 3.0 + DOWN * 1.8, coor_mask=np.array([1, 0, 0])), run_time=1.2)   # alinear solo x, y permanece fijo
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -138,8 +138,8 @@ class NextToDemo(Scene):
         duo.arrange(DOWN, buff=0.2)   # apilarlos verticalmente
         duo.next_to(box, LEFT, buff=0.3, submobject_to_align=duo[1])   # anclarlo por su propio segundo hijo
         self.add(right, up, low, duo)   # añadir los cuatro vecinos a la escena
-        win.play(FadeIn(right), FadeIn(up), run_time=0.5)   # fundido de entrada de los vecinos derecho y superior
-        win.play(FadeIn(low), FadeIn(duo), run_time=0.5)   # fundido de entrada del alineado abajo y del grupo de la izquierda
+        win.play(FadeIn(right), FadeIn(up), run_time=1.0)   # fundido de entrada de los vecinos derecho y superior
+        win.play(FadeIn(low), FadeIn(duo), run_time=1.0)   # fundido de entrada del alineado abajo y del grupo de la izquierda
         ref = VGroup(Square(color=TEAL, side_length=0.6), Square(color=TEAL, side_length=0.6))   # grupo de referencia: dos hijos
         ref.arrange(RIGHT, buff=0.2).shift(DOWN * 2.3)   # situarlo en la parte inferior
         self.add(ref)   # añadirlo a la escena
@@ -147,8 +147,8 @@ class NextToDemo(Scene):
         tag.arrange(RIGHT, buff=0.1)   # alinearlos en una fila
         tag.next_to(ref, UP, buff=0.25, index_of_submobject_to_align=1)   # tanto self como la referencia se alinean por su segundo hijo
         self.add(tag)   # añadirlo a la escena
-        win.play(FadeIn(ref), FadeIn(tag), run_time=0.5)   # fundido de entrada del grupo de referencia y del marcador
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(FadeIn(ref), FadeIn(tag), run_time=1.0)   # fundido de entrada del grupo de referencia y del marcador
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -210,8 +210,8 @@ class EdgeCornerDemo(Scene):
         side.to_edge(LEFT, buff=0.3)   # ajustar al borde izquierdo: la coordenada y no se ve afectada
         corner.to_corner(UR, buff=0.5)   # ajustar a la esquina superior derecha, margen 0.5
         self.add(top, bottom, side, corner)   # añadirlos todos a la escena
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=0.6)   # fundido de entrada de los cuatro cuadrados
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   # fundido de entrada de los cuatro cuadrados
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -253,14 +253,14 @@ class CenterAlignDemo(Scene):
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # cuadrado azul
         sq.shift(LEFT * 3.2 + UP * 1.4)   # moverlo primero a la parte superior izquierda
         self.add(sq)   # añadirlo a la escena
-        win.play(sq.animate.center(), run_time=0.6)   # center: volver al origen (0, 0, 0)
+        win.play(sq.animate.center(), run_time=1.2)   # center: volver al origen (0, 0, 0)
         big = Square(color=RED, side_length=2.0, fill_opacity=0.4)   # el cuadrado de referencia grande
         big.shift(RIGHT * 3.2)   # situarlo a la derecha
         small = Square(color=YELLOW, side_length=1.0)   # el cuadrado pequeño que se va a alinear
         small.shift(RIGHT * 3.2 + UP * 1.8)   # colocarlo un poco más arriba primero
         self.add(big, small)   # añadirlos a la escena
-        win.play(small.animate.align_to(big, UP), run_time=0.6)   # align_to: bordes superiores enrasados, x sin mover
-        win.play(Wait(0.5))   # pausar 0.5 s
+        win.play(small.animate.align_to(big, UP), run_time=1.2)   # align_to: bordes superiores enrasados, x sin mover
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

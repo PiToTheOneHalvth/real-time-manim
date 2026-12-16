@@ -60,51 +60,15 @@ class CtorAngleDemo(ThreeDScene):
         self.camera.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上，不隨相機轉動
         cap.to_edge(UP)   #標題挪到畫面頂端
         self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入：視角直接就是斜的
-        win.play(Wait(1.2))   #停 1.2s：構造參數裏的初始視角直接生效
+        win.play(FadeIn(cube), run_time=1.0)   #立方體淡入：視角直接就是斜的
+        win.play(Wait(2.0))   #停 2.0s：構造參數裏的初始視角直接生效
         win.close()   #關閉 RTM 窗口
 
 
-class CtorLightDemo(ThreeDScene):
-    def __init__(self, **kwargs):
         #把 “light_source_start_point” 也用 partial 送進構造：光源翻到右上前方
-        super().__init__(camera_class=partial(
-            ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        self.play = win.play   #場景方法內部會調 self.play，先接到窗口上
-        axes = ThreeDAxes()   #默認的三維座標軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   #藍色立方體當參照物
-        cap = Text("ctor light=9U+7R+10O", font_size=30, color=YELLOW)   #頂部説明
-        self.camera.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
-        cap.to_edge(UP)   #標題挪到畫面頂端
-        self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #視角顯式調回前一段的角度，只比光照
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入：明暗和前一段相反
-        win.play(Wait(1.0))   #停 1.0s
-        win.close()   #關閉 RTM 窗口
 
 
-class CtorShadingDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        self.play = win.play   #場景方法內部會調 self.play，先接到窗口上
-        axes = ThreeDAxes()   #默認的三維座標軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   #藍色立方體當參照物
-        cap = Text("should_apply_shading=True", font_size=30, color=YELLOW)   #頂部説明
-        self.camera.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
-        cap.to_edge(UP)   #標題挪到畫面頂端
-        self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #視角顯式設好
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入：各個面深淺不同
-        win.play(Wait(0.7))   #停 0.7s
-        self.camera.should_apply_shading = False   #關掉着色：所有面變成同一個顏色
-        cap.become(Text("should_apply_shading=False", font_size=30, color=YELLOW).to_edge(UP))   #説明文字跟着換
-        win.play(Wait(1.0))   #停 1.0s 看清平色
-        win.close()   #關閉 RTM 窗口
+
 ```
 
 這段代碼在做什麼：三段對比。
@@ -173,54 +137,18 @@ class ViewZoomDemo(ThreeDScene):
         cam.add_fixed_in_frame_mobjects(info)   #讀數也釘在屏幕上
         self.add(axes, cube, cap, info)   #把座標軸、立方體、標題、讀數放進場景
         self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #視角顯式設好
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入
+        win.play(FadeIn(cube), run_time=1.0)   #立方體淡入
         cam.set_focal_distance(18.0)   #改焦距：立即生效
         cam.set_zoom(1.15)   #改縮放：立即生效
         info.become(Text("phi=%.2f theta=%.2f gamma=%.2f zoom=%.2f focal=%.1f" % (
             cam.get_phi(), cam.get_theta(), cam.get_gamma(), cam.get_zoom(), cam.get_focal_distance()),
             font_size=24, color=WHITE).next_to(cap, DOWN))   #讀數刷新
-        win.play(Wait(1.2))   #停 1.2s 看清推近後的畫面
+        win.play(Wait(2.0))   #停 2.0s 看清推近後的畫面
         win.close()   #關閉 RTM 窗口
 
 
-class ViewTrackerDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        self.play = win.play   #場景方法內部會調 self.play，先接到窗口上
-        cam = self.camera   #ThreeDScene 自帶的 ThreeDCamera
-        axes = ThreeDAxes()   #默認的三維座標軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   #藍色立方體當參照物
-        cap = Text("get_value_trackers()[1].animate.set_value(-1.2)", font_size=26, color=YELLOW)   #頂部説明
-        cam.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
-        cap.to_edge(UP)   #標題挪到畫面頂端
-        self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #視角顯式設好
-        trackers = cam.get_value_trackers()   #5 個 ValueTracker：phi、theta、focal_distance、gamma、zoom
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入
-        win.play(trackers[1].animate.set_value(-1.2), run_time=1.0)   #對 theta 的 tracker 做動畫：相機環繞
-        win.play(Wait(0.6))   #停 0.6s 收工
-        win.close()   #關閉 RTM 窗口
 
 
-class ViewAngleDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        self.play = win.play   #場景方法內部會調 self.play，先接到窗口上
-        cam = self.camera   #ThreeDScene 自帶的 ThreeDCamera
-        axes = ThreeDAxes()   #默認的三維座標軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   #藍色立方體當參照物
-        cap = Text("set_phi(0.6) / set_gamma(0.25)", font_size=28, color=YELLOW)   #頂部説明
-        cam.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
-        cap.to_edge(UP)   #標題挪到畫面頂端
-        self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #視角顯式設好
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入
-        cam.set_phi(0.6)   #改極角：立即生效，俯視一些
-        cam.set_gamma(0.25)   #改自轉角：立即生效，畫面繞視軸轉動
-        win.play(Wait(1.2))   #停 1.2s 看清跳變後的視角
-        win.close()   #關閉 RTM 窗口
 ```
 
 這段代碼在做什麼：三段各演示一類玩法。
@@ -282,13 +210,13 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #標籤：只鎖朝向，位置仍在 3D 空間
         self.add(axes, cube, tag, title)   #把四個對象放進場景：相機的 add_fixed_* 只登記繪製方式，不替你 add
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #視角顯式設好
-        win.play(Wait(0.8))   #停 0.8s 看清兩個對象的位置
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   #環繞 90°：標題紋絲不動，標籤跟着立方體在畫面裏移動
-        win.play(Wait(0.4))   #停 0.4s
+        win.play(Wait(1.5))   #停 2.4s 看清兩個對象的位置
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #環繞 90°：標題紋絲不動，標籤跟着立方體在畫面裏移動
+        win.play(Wait(0.9))   #停 1.6s
         cam.remove_fixed_in_frame_mobjects(title)   #解除屏幕釘扎
         cam.remove_fixed_orientation_mobjects(tag)   #解除朝向鎖定
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   #再環繞一次：兩個對象都變成普通 3D 對象
-        win.play(Wait(0.4))   #停 0.4s 收工
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #再環繞一次：兩個對象都變成普通 3D 對象
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -347,31 +275,10 @@ class ProjectDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN)   #投影結果上屏
         cam.add_fixed_in_frame_mobjects(info)   #讀數釘在屏幕上
         self.add(info)   #把讀數放進場景
-        win.play(Wait(1.2))   #停 1.2s 看清投影數值
+        win.play(Wait(2.0))   #停 2.0s 看清投影數值
         win.close()   #關閉 RTM 窗口
 
 
-class ExponentialDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        self.play = win.play   #場景方法內部會調 self.play，先接到窗口上
-        cam = self.camera   #ThreeDScene 自帶的 ThreeDCamera
-        axes = ThreeDAxes()   #默認的三維座標軸
-        near = Cube(side_length=1.2).set_color(BLUE)   #近處的立方體
-        far = Cube(side_length=1.2).set_color(GREEN).shift(DOWN * 2.5 + RIGHT * 2.5)   #遠處的立方體
-        cap = Text("exponential_projection=False", font_size=28, color=YELLOW)   #頂部説明
-        cam.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
-        cap.to_edge(UP)   #標題挪到畫面頂端
-        self.add(axes, near, far, cap)   #把座標軸、兩個立方體、標題放進場景
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #視角顯式設好
-        cam.set_focal_distance(6.0)   #焦距拉近：透視變強，才看得出兩種投影的區別
-        win.play(FadeIn(near, far), run_time=0.5)   #兩個立方體淡入
-        win.play(Wait(0.8))   #停 0.8s 看普通投影
-        cam.exponential_projection = True   #切到指數投影：遠處物體不再被過度放大
-        cap.become(Text("exponential_projection=True", font_size=28, color=YELLOW).to_edge(UP))   #説明文字跟着換
-        win.play(Wait(1.0))   #停 1.0s 對比
-        win.close()   #關閉 RTM 窗口
 ```
 
 這段代碼在做什麼：第 1 段把原點和 `RIGHT`、`UP` 兩個單位向量投影成屏幕座標打到屏幕上——注意投影是按**當前視角**算的，所以在擺好斜視角之後再問才有意義。

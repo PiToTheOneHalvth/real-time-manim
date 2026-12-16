@@ -35,10 +35,10 @@ class GraphLayoutDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
         lab = Text('layout="%s"' % self.LAYOUT, font_size=30, color=GREY_B)   # current layout name
         lab.next_to(title, DOWN, buff=0.35)   # place the label right below the title
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # label fades in from below
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         g = Graph(
             [1, 2, 3, 4, 5, 6],                                        # vertices: any hashable value
             [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (1, 4)],  # edges: (u, v) tuples
@@ -48,8 +48,9 @@ class GraphLayoutDemo(Scene):
             labels=True,                                               # parameter "labels"
             label_fill_color=BLACK,                                    # parameter "label_fill_color"
         )
-        win.play(Create(g), run_time=1.2)   # draw the whole graph stroke by stroke
-        win.play(Wait(0.6))   # wait for 0.6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 
 
@@ -69,14 +70,14 @@ class GraphConfigDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
         lab = VGroup(
             Text("vertex_config={radius:0.16, color:YELLOW, 3:{color:RED}}",
                  font_size=26, color=GREY_B),
             Text("edge_config={stroke_width:5, color:BLUE, (1,3):{...:10}}",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # two-line parameter summary
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # label fades in from below
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         g = Graph(
             [1, 2, 3, 4, 5],                                   # five vertices
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # six edges
@@ -89,8 +90,9 @@ class GraphConfigDemo(Scene):
                          (1, 3): {"stroke_width": 10,          # this edge overridden individually
                                   "color": ORANGE}},
         )
-        win.play(Create(g), run_time=1.0)   # draw the whole graph stroke by stroke
-        win.play(Wait(0.6))   # wait for 0.6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.7)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 
 
@@ -102,13 +104,13 @@ class DiGraphTipDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
         lab = Text(
             "tip_config=%s" % ("{tip_length:0.3, tip_width:0.26}"
                                if self.TIP else "{}"),
             font_size=28, color=GREY_B,
         ).next_to(title, DOWN, buff=0.35)   # show the current tip config
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # label fades in from below
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         d = DiGraph(
             [1, 2, 3, 4],                               # vertices
             [(1, 2), (2, 3), (1, 3), (3, 4), (4, 1)],   # directed edges: u points to v
@@ -118,8 +120,9 @@ class DiGraphTipDemo(Scene):
             edge_config={"color": BLUE_E, "stroke_width": 5,   # common edge style
                          "tip_config": self.TIP or {}},        # parameter "tip_config"
         )
-        win.play(Create(d), run_time=1.0)   # draw the whole graph stroke by stroke (tips are repositioned by their updater)
-        win.play(Wait(0.6))   # wait for 0.6 s
+        d.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(d), run_time=1.7)   #draw the whole graph (arrows relocate via updater)
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 
 
@@ -133,10 +136,10 @@ class FromNetworkxDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
         lab = Text('Graph.from_networkx(nx.wheel_graph(7), layout="spring")',
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # parameter summary
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # label fades in from below
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         nxg = nx.wheel_graph(7)   # networkx wheel graph: center 0 plus outer ring 1..6
         g = Graph.from_networkx(
             nxg,                                                 # the existing networkx graph
@@ -144,8 +147,9 @@ class FromNetworkxDemo(Scene):
             labels=True, label_fill_color=BLACK,                # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # common vertex style
         )
-        win.play(Create(g), run_time=1.2)   # draw the whole graph stroke by stroke
-        win.play(Wait(0.6))   # wait for 0.6 s
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 
 

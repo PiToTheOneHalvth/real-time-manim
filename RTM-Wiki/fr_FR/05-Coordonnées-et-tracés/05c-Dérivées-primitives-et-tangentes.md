@@ -32,7 +32,7 @@ Elle renvoie le **point de l'écran** (coordonnées de la scène) en x sur la co
 
 On trace `y=x²` sur un `NumberPlane` avec une grille :
 
-- `input_to_graph_point(x=PI)` obtient le point de l'écran et place un point jaune et une étiquette ;
+- `input_to_graph_point(x=1.6)` obtient le point de l'écran et place un point jaune et une étiquette ;
 - `input_to_graph_coords(x=2.0)` obtient les coordonnées de données, les relit et affiche `(2.0, 4.0)`.
 
 ```python
@@ -48,32 +48,37 @@ class TakePointDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("05c-input_to_graph", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         ax = NumberPlane(x_range=[-2, 5, 1], y_range=[-1, 7, 1],   # système de coordonnées avec une grille
                          background_line_style={"stroke_opacity": 0.4})   # atténue les lignes de la grille pour qu'elles ne volent pas la vedette
         curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # la parabole y=x²
         lab = Text("i2gp(x) -> screen point   i2gc(x) -> data coords",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(curve), run_time=0.8)   # trace la parabole
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and label arrive together
+        win.play(Create(curve), run_time=1.5)   #draw the parabola
+        x0 = 1.6   #x=1.6: at PI y≈9.87 is outside y_range, the dot would float off-frame
+        pos = ax.input_to_graph_point(x=x0, graph=curve)   #"input_to_graph_point" (alias i2gp): the screen point at x
 
-        pos = ax.input_to_graph_point(x=PI, graph=curve)   # "input_to_graph_point" (alias i2gp) : le point de l'écran en x
         dot = Dot(pos, color=YELLOW)   # une fois le point de l'écran en main, place directement un Dot
-        tag = Text("i2gp(PI)", font_size=24, color=YELLOW).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(tag), run_time=0.4)   # le point jaune et l'étiquette apparaissent en fondu
+        tag = Text("i2gp(%.1f)" % x0, font_size=24, color=YELLOW).next_to(dot, UR, buff=0.2)
+        slope = 2 * x0   #derivative of f(x)=x², used to draw this tangent
+        tan = Line(ax.c2p(x0 - 0.7, x0**2 - 0.7 * slope),
+                   ax.c2p(x0 + 0.7, x0**2 + 0.7 * slope),
+                   color=TEAL)   #tangent line at that point
+        win.play(FadeIn(dot), FadeIn(tag), Create(tan), run_time=0.9)   #dot, label and tangent fade in
 
         coords = ax.input_to_graph_coords(x=2.0, graph=curve)   # "input_to_graph_coords" (alias i2gc) : les coordonnées de données en x
         tag2 = Text("i2gc(2.0)=(%.1f, %.1f)" % coords,   # affiche les coordonnées de données relues
                     font_size=24, color=GREEN).next_to(ax.c2p(2, 4), DR, buff=0.3)
-        win.play(FadeIn(tag2), run_time=0.4)   # les coordonnées de données relues apparaissent en fondu
-        win.play(Wait(0.6))   # attend 0,6 s
+        win.play(FadeIn(tag2), run_time=0.9)   # les coordonnées de données relues apparaissent en fondu
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
 Ce que fait ce code :
 
-- `i2gp(PI)` « épingle un point » directement sur la courbe — en interne, il prend la valeur échantillonnée de la courbe en `PI` et la passe par `c2p` pour obtenir les coordonnées de l'écran ; la valeur de retour peut être donnée à `Dot` / `next_to`.
+- `i2gp(1.6)` « épingle un point » directement sur la courbe — en interne, il prend la valeur échantillonnée de la courbe en `PI` et la passe par `c2p` pour obtenir les coordonnées de l'écran ; la valeur de retour peut être donnée à `Dot` / `next_to`.
 - `i2gc(2.0)` fait l'inverse, en reconvertissant le point de l'écran en **coordonnées de données** `(2, 4)` ; l'exemple le formate avec `%.1f` et l'affiche à côté du point, vérifiant `2²=4`.
 
 <video src="../../en_US/05-Coordinates-and-Plots/assets/RTM output/05c-Derivatives-Antiderivatives-and-Tangents-takepoint.mp4" controls width="560"></video>
@@ -135,23 +140,23 @@ class DerivativeDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("05c-derivative_antiderivative", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         ax = Axes(x_range=[-1, 2.5, 1], y_range=[-2, 7, 1],
                   x_length=9, y_length=5.5)   # cadrage qui englobe les trois courbes
         c1 = ax.plot(lambda x: x**2, color=PURPLE_B)   # la courbe d'origine y=x²
         lab = Text("f=x^2   f'=2x   F=x^3/3 (y_intercept=0)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(c1), run_time=0.7)   # trace la courbe d'origine
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
+        win.play(Create(c1), run_time=1.3)   # trace la courbe d'origine
 
         c2 = ax.plot_derivative_graph(c1, color=GREEN)   # "plot_derivative_graph" : dérivation numérique, trace 2x
-        win.play(Create(c2), run_time=0.7)   # trace la dérivée (une droite passant par l'origine)
+        win.play(Create(c2), run_time=1.3)   # trace la dérivée (une droite passant par l'origine)
 
         c3 = ax.plot_antiderivative_graph(c1, y_intercept=0,   # "plot_antiderivative_graph" : la règle du trapèze intégrant de 0 à x
                                            color=ORANGE)   # paramètre "y_intercept" : la constante d'intégration (l'ordonnée à l'origine)
-        win.play(Create(c3), run_time=0.9)   # trace la primitive x³/3
-        win.play(Wait(0.6))   # attend 0,6 s
+        win.play(Create(c3), run_time=1.6)   # trace la primitive x³/3
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -226,7 +231,7 @@ class TangentDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("05c-slope_of_tangent", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   # cadrage de la parabole douce
@@ -234,10 +239,10 @@ class TangentDemo(Scene):
         curve = ax.plot(f, color=PURPLE_B)   # la courbe d'origine
         lab = Text("slope_of_tangent(x) + angle_of_tangent(x)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(curve), run_time=0.8)   # trace la courbe
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
+        win.play(Create(curve), run_time=1.5)   # trace la courbe
 
-        for x0, side in ((-2, DL), (0, UP), (2, DR)):   # trace une tangente à trois positions
+        for i, x0 in enumerate((-2, 0, 2)):   # draw a tangent at three positions
             s = ax.slope_of_tangent(x=x0, graph=curve)   # "slope_of_tangent" : la pente de la tangente, numériquement
             ang = ax.angle_of_tangent(x=x0, graph=curve)   # "angle_of_tangent" : l'angle entre la tangente et l'axe des x (radians)
             p = ax.c2p(x0, f(x0))   # le point de tangence
@@ -245,10 +250,10 @@ class TangentDemo(Scene):
             pa = ax.c2p(x0 - half, f(x0) + s * (-half))   # extrapole les deux extrémités à partir de la pente
             pb = ax.c2p(x0 + half, f(x0) + s * half)
             tline = Line(pa, pb, color=GREEN)   # le segment de tangente
-            tag = Text("x=%+d  slope=%.1f  ang=%.2frad" % (x0, s, ang),   # affiche la pente et l'angle ensemble
-                       font_size=20, color=GREY_B).next_to(p, side, buff=0.25)
-            win.play(Create(tline), FadeIn(tag), run_time=0.5)   # la tangente et l'affichage entrent
-        win.play(Wait(0.6))   # attend 0,6 s
+            tag = Text("x=%+d  slope=%.1f  ang=%.2f rad" % (x0, s, ang),   # show the slope and the angle together
+                       font_size=22, color=GREY_B).move_to([4.9, 2.2 - i * 0.8, 0])   #readouts in the free right column, clear of the curve
+            win.play(Create(tline), FadeIn(tag), run_time=1.0)   # la tangente et l'affichage entrent
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

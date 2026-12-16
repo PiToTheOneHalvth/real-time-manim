@@ -46,14 +46,14 @@ class GraphConfigDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
         lab = VGroup(
             Text("vertex_config={radius:0.16, color:YELLOW, 3:{color:RED}}",
                  font_size=26, color=GREY_B),
             Text("edge_config={stroke_width:5, color:BLUE, (1,3):{...:10}}",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # दो-पंक्ति पैरामीटर सारांश
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         g = Graph(
             [1, 2, 3, 4, 5],                                   # पाँच शीर्ष
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # छह किनारे
@@ -66,8 +66,9 @@ class GraphConfigDemo(Scene):
                          (1, 3): {"stroke_width": 10,          # यह किनारा व्यक्तिगत रूप से ओवरराइड
                                   "color": ORANGE}},
         )
-        win.play(Create(g), run_time=1.0)   # पूरे ग्राफ़ को स्ट्रोक-दर-स्ट्रोक बनाएँ
-        win.play(Wait(0.6))   # 0.6 s प्रतीक्षा करें
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.7)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -118,10 +119,10 @@ class GraphLayoutDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
         lab = Text('layout="%s"' % self.LAYOUT, font_size=30, color=GREY_B)   # वर्तमान लेआउट नाम
         lab.next_to(title, DOWN, buff=0.35)   # लेबल को शीर्षक के ठीक नीचे रखें
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         g = Graph(
             [1, 2, 3, 4, 5, 6],                                        # शीर्ष: कोई भी हैशेबल मान
             [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (1, 4)],  # किनारे: (u, v) ट्यूपल
@@ -131,8 +132,9 @@ class GraphLayoutDemo(Scene):
             labels=True,                                               # पैरामीटर "labels"
             label_fill_color=BLACK,                                    # पैरामीटर "label_fill_color"
         )
-        win.play(Create(g), run_time=1.2)   # पूरे ग्राफ़ को स्ट्रोक-दर-स्ट्रोक बनाएँ
-        win.play(Wait(0.6))   # 0.6 s प्रतीक्षा करें
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -183,13 +185,13 @@ class DiGraphTipDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
         lab = Text(
             "tip_config=%s" % ("{tip_length:0.3, tip_width:0.26}"
                                if self.TIP else "{}"),
             font_size=28, color=GREY_B,
         ).next_to(title, DOWN, buff=0.35)   # वर्तमान सिरा कॉन्फ़िग दिखाएँ
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         d = DiGraph(
             [1, 2, 3, 4],                               # शीर्ष
             [(1, 2), (2, 3), (1, 3), (3, 4), (4, 1)],   # दिश किनारे: u, v की ओर इंगित करता है
@@ -199,8 +201,9 @@ class DiGraphTipDemo(Scene):
             edge_config={"color": BLUE_E, "stroke_width": 5,   # सामान्य किनारा शैली
                          "tip_config": self.TIP or {}},        # पैरामीटर "tip_config"
         )
-        win.play(Create(d), run_time=1.0)   # पूरे ग्राफ़ को स्ट्रोक-दर-स्ट्रोक बनाएँ (सिरे उनके updater द्वारा पुनः स्थापित किए जाते हैं)
-        win.play(Wait(0.6))   # 0.6 s प्रतीक्षा करें
+        d.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(d), run_time=1.7)   #draw the whole graph (arrows relocate via updater)
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -247,10 +250,10 @@ class FromNetworkxDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
         lab = Text('Graph.from_networkx(nx.wheel_graph(7), layout="spring")',
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # पैरामीटर सारांश
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         nxg = nx.wheel_graph(7)   # networkx व्हील ग्राफ़: केंद्र 0 सहित बाहरी रिंग 1..6
         g = Graph.from_networkx(
             nxg,                                                 # मौजूदा networkx ग्राफ़
@@ -258,8 +261,9 @@ class FromNetworkxDemo(Scene):
             labels=True, label_fill_color=BLACK,                # पैरामीटर "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # सामान्य शीर्ष शैली
         )
-        win.play(Create(g), run_time=1.2)   # पूरे ग्राफ़ को स्ट्रोक-दर-स्ट्रोक बनाएँ
-        win.play(Wait(0.6))   # 0.6 s प्रतीक्षा करें
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM विंडो बंद करें
 ```
 

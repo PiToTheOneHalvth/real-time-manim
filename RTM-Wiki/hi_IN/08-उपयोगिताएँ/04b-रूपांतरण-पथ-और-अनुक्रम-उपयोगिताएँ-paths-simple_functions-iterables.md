@@ -32,7 +32,7 @@ class PathArcDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         xs0, xs1 = -1.8, 1.8   # तीन लेनों का साझा प्रारंभ और अंत x (समान जीवा लंबाई)
         lanes = [
@@ -49,16 +49,16 @@ class PathArcDemo(Scene):
             s1 = Circle(radius=0.12, color=GREY_B, stroke_width=2).move_to([xs1, y, 0])   # अंत वलय
             dot = Dot([xs0, y, 0], radius=0.14, color=c)   # प्रस्थान करने वाला बिंदु
             target = Dot([xs1, y, 0], radius=0.14, color=c)   # अंत में लक्ष्य बिंदु
-            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.4)   # पहले लेन की स्थितियाँ
+            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.9)   # पहले लेन की स्थितियाँ
             movers.append((dot, target, arc))
-        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.3)   # तीनों बिंदु स्थान लेते हैं
+        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.8)   # तीनों बिंदु स्थान लेते हैं
         win.play(*[Transform(m, t, path_func=path_along_arc(a) if a else None,
-                             run_time=1.6)
+                             run_time=2.5)
                    for m, t, a in movers])   # एक जीवा × तीन path_funcs साथ शुरू
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   # निचला नोट
-        win.play(FadeIn(note), run_time=0.35)   # नोट फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(note), run_time=0.8)   # नोट फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -123,18 +123,18 @@ class SequenceDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM विंडो बनाएँ
         win.scene = self   # "self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   # बाईं ओर चार बिंदु (एक अनियमित चतुर्भुज)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
         head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   # बाईं आकृति का शीर्षक
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   # चार शीर्ष
-        win.play(FadeIn(head), FadeIn(dots), run_time=0.5)   # पहले शीर्षक और शीर्षों की स्थिति
+        win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   # पहले शीर्षक और शीर्षों की स्थिति
         edges = [Line(a, b, color=BLUE, stroke_width=4)   # सन्निकट जोड़े: (1,2)(2,3)(3,4)(4,1)
                  for a, b in adjacent_pairs(pts)]   # अंतिम जोड़ा (4,1) स्वतः जुड़ता है, चतुर्भुज बंद करता हुआ
         for e in edges:
-            win.play(Create(e), run_time=0.35)   # चारों किनारे एक-एक करके खींचें (चौथा प्रारंभ पर लौटता है)
+            win.play(Create(e), run_time=0.8)   # चारों किनारे एक-एक करके खींचें (चौथा प्रारंभ पर लौटता है)
 
         vals = VGroup(
             Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
@@ -142,11 +142,11 @@ class SequenceDemo(Scene):
             Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # दाईं ओर तीन मान-पंक्तियाँ
         vals.move_to([1.9, 0.3, 0])
-        win.play(FadeIn(vals), run_time=0.6)   # तीन मान-पंक्तियाँ फ़ेड इन होती हैं
+        win.play(FadeIn(vals), run_time=1.2)   # तीन मान-पंक्तियाँ फ़ेड इन होती हैं
         note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
                     font_size=17, color=YELLOW).to_edge(DOWN)   # अंतिम बार आने वाले तत्व को रखते हुए डिडुप
-        win.play(FadeIn(note), run_time=0.35)   # निचला नोट फ़ेड इन होता है
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(FadeIn(note), run_time=0.8)   # निचला नोट फ़ेड इन होता है
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 

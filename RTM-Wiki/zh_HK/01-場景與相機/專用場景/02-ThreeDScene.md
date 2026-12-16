@@ -53,65 +53,20 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   #標題挪到畫面頂端
         self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
         say(cap, "default phi=0° theta=0°")   #什麼都不傳：起始就是正面視角
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入
-        win.play(Wait(1.4))   #停 1.4s 看清默認視角
+        win.play(FadeIn(cube), run_time=1.0)   #立方體淡入
+        win.play(Wait(2.3))   #停 2.3s 看清默認視角
         self.set_to_default_angled_camera_orientation()   #應用存着的默認斜視角 {phi:70°, theta:-135°}
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   #跳到 manim 經典斜視角
+        win.play(Wait(2.5))   #跳到 manim 經典斜視角
         win.close()   #關閉 RTM 窗口
 
 
-class CtorAngled(ThreeDScene):
-    def __init__(self, **kwargs):
         #構造參數只被存進 self.default_angled_camera_orientation_kwargs，沒人主動用它
-        super().__init__(
-            default_angled_camera_orientation_kwargs=
-            {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        self.play = win.play   #場景方法內部會調 self.play，先接到窗口上
-        axes = ThreeDAxes()   #默認的三維座標軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   #一個藍色立方體當參照物
-        cap = Text("", font_size=30, color=YELLOW)   #頂部説明文字（內容後面換）
-        self.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
-        cap.to_edge(UP)   #標題挪到畫面頂端
-        self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
-        say(cap, "ctor kwarg stored ... view unchanged")   #傳了構造參數，但沒人讀它
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入
-        win.play(Wait(1.4))   #仍是正面視角：光傳參不生效
-        self.set_to_default_angled_camera_orientation()   #調這個方法才讀取並應用
-        say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   #這次跳到自定義的 phi=60° theta=-45°
-        win.close()   #關閉 RTM 窗口
 
 
-class CtorAmbient(ThreeDScene):
-    def __init__(self, **kwargs):
+
         #構造參數同樣只被存進 self.ambient_camera_rotation，全庫沒人讀它（上游如此）
-        super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
-    def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
-        win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        self.play = win.play   #場景方法內部會調 self.play，先接到窗口上
-        axes = ThreeDAxes()   #默認的三維座標軸
-        cube = Cube(side_length=1.5).set_color(BLUE)   #一個藍色立方體當參照物
-        cap = Text("", font_size=30, color=YELLOW)   #頂部説明文字（內容後面換）
-        self.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
-        cap.to_edge(UP)   #標題挪到畫面頂端
-        self.add(axes, cube, cap)   #把座標軸、立方體、標題放進場景
-        self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   #先擺個斜視角，才看得出轉不轉
-        say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   #立方體淡入
-        win.play(Wait(1.5))   #畫面紋絲不動：這個參數沒人讀
-        self.begin_ambient_camera_rotation(rate=0.15)   #要用環境旋轉只能調方法
-        say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   #現在開始轉
-        self.stop_ambient_camera_rotation()   #停住
-        win.play(Wait(0.3))   #停 0.3s 收工
-        win.close()   #關閉 RTM 窗口
 ```
 
 這段代碼在做什麼：三段連着講構造參數。
@@ -176,28 +131,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   #瞬間跳到新視角，沒有動畫
-        win.play(Wait(0.8))   #停 0.8s 看清結果
-
+        win.play(Wait(1.5))   #停 2.4s 看清结果
         say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   #帶動畫地繞到新 phi/theta
-        win.play(Wait(0.3))   #停 0.3s
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #带动画地绕到新 phi/theta
+        win.play(Wait(0.8))   #停 1.5s 看清結果
+
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   #畫面繞視軸自轉 25°
-        win.play(Wait(0.3))   #停 0.3s
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   #畫面繞視軸自轉 25°
+        win.play(Wait(0.8))   #停 1.5s
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   #推近到 1.8 倍
-        win.play(Wait(0.3))   #停 0.3s
+        self.move_camera(zoom=1.8, run_time=1.5)   #推近到 1.8 倍
+        win.play(Wait(0.8))   #停 1.5s
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   #把畫面中心挪到立方體上
-        win.play(Wait(0.6))   #停 0.6s
+        self.move_camera(frame_center=cube, run_time=1.5)   #把畫面中心挪到立方體上
+        win.play(Wait(1.2))   #停 2.0s
 
         say(cap, "set_camera_orientation 全部復位")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   #一步復位 phi/theta/gamma/zoom
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   #停 0.5s 收工
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -260,19 +215,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   #繞豎直軸勻速環繞，每秒 0.15 弧度
-        win.play(Wait(1.6))   #旋轉期間一直 wait，畫面持續轉動
+        win.play(Wait(2.5))   #旋轉期間一直 wait，畫面持續轉動
         self.stop_ambient_camera_rotation()   #停住（about 要和 begin 時一致）
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   #改繞極角方向轉
-        win.play(Wait(1.6))   #旋轉期間一直 wait
+        win.play(Wait(2.5))   #旋轉期間一直 wait
         self.stop_ambient_camera_rotation(about="phi")   #停住
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   #在當前視角附近小幅晃動，造立體感
-        win.play(Wait(1.6))   #晃動期間一直 wait
+        win.play(Wait(2.5))   #晃动期间一直 wait
         self.stop_3dillusion_camera_rotation()   #停住
-        win.play(Wait(0.3))   #停 0.3s 收工
+        win.play(Wait(1.6))   #晃動期間一直 wait
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -328,16 +283,24 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   #標籤：只鎖朝向，位置仍在 3D 空間
         self.add(axes, cube, tag)   #把座標軸、立方體、標籤放進場景（標題已被釘扎）
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #擺好斜視角
-        win.play(Wait(0.8))   #停 0.8s 看清兩個對象的位置
+        win.play(Wait(1.5))   #停 2.4s 看清兩個對象的位置
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   #環繞 90°：標題紋絲不動，標籤跟着立方體在畫面裏移動
-        win.play(Wait(0.4))   #停 0.4s
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #環繞 90°：標題紋絲不動，標籤跟着立方體在畫面裏移動
+        win.play(Wait(0.9))   #停 1.6s
 
         self.remove_fixed_in_frame_mobjects(title)   #解除屏幕釘扎
         self.remove_fixed_orientation_mobjects(tag)   #解除朝向鎖定
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   #再環繞一次：兩個對象都變成普通 3D 對象，跟着視角一起歪
-        win.play(Wait(0.4))   #停 0.4s 收工
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #再環繞一次：兩個對象都變成普通 3D 對象，跟着視角一起歪
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
+AXIS_CFG = {
+    "num_axis_pieces": 1,
+    "axis_config": {
+        "unit_size": 2,
+        "numbers_with_elongated_ticks": [0, 1, 2],
+        "stroke_width": 2,
+    },
+}
 ```
 
 這段代碼在做什麼：先擺好斜視角看兩個對象的初始狀態 —— 黃色標題貼在屏幕頂端，綠色標籤懸在立方體上方的 3D 空間裏。
@@ -442,9 +405,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   #把座標軸、球體、標題放進場景
         self.set_camera_to_default_position()   #回到 default_angled_camera_position（phi=70° theta=-110°）
         print("默認視角：", self.get_default_camera_position())   #把默認視角打到控制台
-        win.play(Wait(0.8))   #停 0.8s 看清默認斜視角
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   #環繞展示立體感
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 2.4s 看清默認斜視角
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   #環繞展示立體感
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
 ```
 

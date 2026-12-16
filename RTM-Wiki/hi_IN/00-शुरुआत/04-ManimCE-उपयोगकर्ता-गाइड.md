@@ -46,7 +46,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (डिफ़ॉल्ट 1920×1080@60; w, h, fps= से कुछ और चुनें)
         win.scene = self   # scene को विंडो से बाइंड करें (आवश्यक)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.0)   # 1 सेकंड में वर्ग बनाएँ
+        win.play(Create(sq), run_time=1.0)   # 1.7 सेकंड में वर्ग बनाएँ
         win.play(sq.animate.scale(1.5), run_time=1.0)   # वर्ग को बड़ा करें
         win.play(Wait(0.5))   # 0.5 सेकंड प्रतीक्षा करें
         win.close()   # विंडो बंद करें (आवश्यक, अन्यथा वीडियो कभी डिस्क पर नहीं पहुँचेगा)

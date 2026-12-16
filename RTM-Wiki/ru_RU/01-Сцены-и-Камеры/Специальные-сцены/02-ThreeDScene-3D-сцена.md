@@ -53,65 +53,20 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   # переместить заголовок к верхнему краю кадра
         self.add(axes, cube, cap)   # добавить оси, куб и заголовок в сцену
         say(cap, "default phi=0° theta=0°")   # ничего не передано: старт — прямой вид
-        win.play(FadeIn(cube), run_time=0.5)   # плавно показать куб
-        win.play(Wait(1.4))   # пауза 1.4 с, чтобы увидеть вид по умолчанию
+        win.play(FadeIn(cube), run_time=1.0)   # плавно показать куб
+        win.play(Wait(2.3))   # пауза 2.3 с, чтобы увидеть вид по умолчанию
         self.set_to_default_angled_camera_orientation()   # применить сохранённый наклонный вид по умолчанию {phi:70°, theta:-135°}
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # перескок к классическому наклонному виду manim
+        win.play(Wait(2.5))   # перескок к классическому наклонному виду manim
         win.close()   # закрыть окно RTM
 
 
-class CtorAngled(ThreeDScene):
-    def __init__(self, **kwargs):
         # конструкторский параметр лишь сохраняется в self.default_angled_camera_orientation_kwargs; сам по себе никем не используется
-        super().__init__(
-            default_angled_camera_orientation_kwargs=
-            {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   # создать окно RTM
-        win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
-        self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
-        axes = ThreeDAxes()   # 3D-оси по умолчанию
-        cube = Cube(side_length=1.5).set_color(BLUE)   # синий куб как ориентир
-        cap = Text("", font_size=30, color=YELLOW)   # текст верхней подписи (содержимое меняется позже)
-        self.add_fixed_in_frame_mobjects(cap)   # прикрепить заголовок к экрану
-        cap.to_edge(UP)   # переместить заголовок к верхнему краю кадра
-        self.add(axes, cube, cap)   # добавить оси, куб и заголовок в сцену
-        say(cap, "ctor kwarg stored ... view unchanged")   # параметр конструктора передан, но его никто не читает
-        win.play(FadeIn(cube), run_time=0.5)   # плавно показать куб
-        win.play(Wait(1.4))   # всё ещё прямой вид: передача параметра сама по себе ни на что не влияет
-        self.set_to_default_angled_camera_orientation()   # только вызов этого метода читает и применяет его
-        say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # на этот раз перескок к пользовательскому phi=60° theta=-45°
-        win.close()   # закрыть окно RTM
 
 
-class CtorAmbient(ThreeDScene):
-    def __init__(self, **kwargs):
+
         # этот конструкторский параметр также лишь сохраняется в self.ambient_camera_rotation; в библиотеке его никто не читает (в upstream так же)
-        super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
-    def construct(self):
-        win = MLWindow(1920, 1080)   # создать окно RTM
-        win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
-        self.play = win.play   # методы сцены внутри вызывают self.play, поэтому сначала подключите его к окну
-        axes = ThreeDAxes()   # 3D-оси по умолчанию
-        cube = Cube(side_length=1.5).set_color(BLUE)   # синий куб как ориентир
-        cap = Text("", font_size=30, color=YELLOW)   # текст верхней подписи (содержимое меняется позже)
-        self.add_fixed_in_frame_mobjects(cap)   # прикрепить заголовок к экрану
-        cap.to_edge(UP)   # переместить заголовок к верхнему краю кадра
-        self.add(axes, cube, cap)   # добавить оси, куб и заголовок в сцену
-        self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   # сначала задать наклонный вид, чтобы было видно, вращается ли он
-        say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   # плавно показать куб
-        win.play(Wait(1.5))   # кадр не сдвигается: этот параметр никто не читает
-        self.begin_ambient_camera_rotation(rate=0.15)   # фоновое вращение работает только через метод
-        say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   # теперь он начинает поворачиваться
-        self.stop_ambient_camera_rotation()   # остановить
-        win.play(Wait(0.3))   # пауза 0.3 с и завершение
-        win.close()   # закрыть окно RTM
 ```
 
 Что делает этот код: три клипа подряд, все про параметры конструктора.
@@ -176,28 +131,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # мгновенно перескочить к новому виду, без анимации
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть результат
-
+        win.play(Wait(1.5))   #hold 2.4s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   # анимированно облететь к новым phi/theta
-        win.play(Wait(0.3))   # пауза 0.3 с
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
+        win.play(Wait(0.8))   # пауза 1.5 с, чтобы увидеть результат
+
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   # накренить кадр на 25° вокруг оси вида
-        win.play(Wait(0.3))   # пауза 0.3 с
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # накренить кадр на 25° вокруг оси вида
+        win.play(Wait(0.8))   # пауза 0.8 с
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   # приблизить в 1.8 раза
-        win.play(Wait(0.3))   # пауза 0.3 с
+        self.move_camera(zoom=1.8, run_time=1.5)   # приблизить в 1.8 раза
+        win.play(Wait(0.8))   # пауза 0.8 с
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   # переместить центр кадра на куб
-        win.play(Wait(0.6))   # пауза 0.6 с
+        self.move_camera(frame_center=cube, run_time=1.5)   # переместить центр кадра на куб
+        win.play(Wait(1.2))   # пауза 1.2 с
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # сбросить phi/theta/gamma/zoom за один шаг
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   # пауза 0.5 с и завершение
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -260,19 +215,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   # устойчиво облетать вертикальную ось, 0.15 радиана в секунду
-        win.play(Wait(1.6))   # продолжать ждать, пока он поворачивается, чтобы кадр вращался дальше
+        win.play(Wait(2.5))   # продолжать ждать, пока он поворачивается, чтобы кадр вращался дальше
         self.stop_ambient_camera_rotation()   # остановить (about должен совпадать с переданным в begin)
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   # переключиться на вращение вдоль полярного угла
-        win.play(Wait(1.6))   # продолжать ждать, пока он поворачивается
+        win.play(Wait(2.5))   # продолжать ждать, пока он поворачивается
         self.stop_ambient_camera_rotation(about="phi")   # остановить
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   # слегка покачивать вокруг текущего вида для ощущения глубины
+        win.play(Wait(2.5))   #keep waiting while it wobbles
+        self.stop_3dillusion_camera_rotation()   #stop
         win.play(Wait(1.6))   # продолжать ждать, пока он покачивается
-        self.stop_3dillusion_camera_rotation()   # остановить
-        win.play(Wait(0.3))   # пауза 0.3 с и завершение
         win.close()   # закрыть окно RTM
 ```
 
@@ -328,16 +283,24 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # метка: зафиксирована только ориентация, положение по-прежнему в 3D-пространстве
         self.add(axes, cube, tag)   # добавить оси, куб и метку в сцену (заголовок уже прикреплён)
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # задать наклонный вид
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть положение двух объектов
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть положение двух объектов
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # облететь на 90°: заголовок не двигается, метка смещается вместе с кубом в кадре
-        win.play(Wait(0.4))   # пауза 0.4 с
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # облететь на 90°: заголовок не двигается, метка смещается вместе с кубом в кадре
+        win.play(Wait(0.9))   # пауза 0.9 с
 
         self.remove_fixed_in_frame_mobjects(title)   # снять прикрепление к экрану
         self.remove_fixed_orientation_mobjects(tag)   # снять блокировку ориентации
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # облететь ещё раз: оба объекта становятся обычными 3D-объектами и наклоняются вместе с видом
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # облететь ещё раз: оба объекта становятся обычными 3D-объектами и наклоняются вместе с видом
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
+AXIS_CFG = {
+    "num_axis_pieces": 1,
+    "axis_config": {
+        "unit_size": 2,
+        "numbers_with_elongated_ticks": [0, 1, 2],
+        "stroke_width": 2,
+    },
+}
 ```
 
 Что делает этот код: сначала он задаёт наклонный вид, чтобы увидеть начальное состояние двух объектов — жёлтый заголовок приклеен к верху экрана, зелёная метка висит над кубом в 3D-пространстве.
@@ -442,9 +405,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # добавить оси, сферу и заголовок в сцену
         self.set_camera_to_default_position()   # вернуться к default_angled_camera_position (phi=70° theta=-110°)
         print("default view:", self.get_default_camera_position())   # вывести вид по умолчанию в консоль
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть наклонный вид по умолчанию
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   # облететь, чтобы показать ощущение глубины
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть наклонный вид по умолчанию
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # облететь, чтобы показать ощущение глубины
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрыть окно RTM
 ```
 

@@ -35,10 +35,10 @@ class ScaleDemo(Scene):
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # blue square
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # marker for the scaling pivot
         self.add(sq, anchor)   # add them to the scene
-        win.play(sq.animate.scale(1.6), run_time=0.6)   # by default scales up about its own center
-        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=0.6)   # scale about the red dot: the dot's position is unchanged
-        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=0.6)   # scale about the bottom edge: the bottom edge stays fixed
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(sq.animate.scale(1.6), run_time=1.2)   # by default scales up about its own center
+        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=1.2)   # scale about the red dot: the dot's position is unchanged
+        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=1.2)   # scale about the bottom edge: the bottom edge stays fixed
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 
@@ -89,11 +89,11 @@ class RotateDemo(Scene):
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # a rectangle: easy to see when it turns
         self.add(rect)   # add it to the scene
-        win.play(rect.animate.rotate(90 * DEGREES), run_time=0.6)   # turn 90° about its own center (radians = 90*DEGREES)
-        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=0.6)   # turn about a given point
-        win.play(Rotate(rect, angle=180 * DEGREES), run_time=0.8)   # "animate.rotate" only interpolates; for a continuous turn use the Rotate animation
-        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=0.6)   # rotate about the scene origin (0, 0, 0)
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(rect.animate.rotate(90 * DEGREES), run_time=1.2)   # turn 90° about its own center (radians = 90*DEGREES)
+        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=1.2)   # turn about a given point
+        win.play(Rotate(rect, angle=180 * DEGREES), run_time=1.5)   # "animate.rotate" only interpolates; for a continuous turn use the Rotate animation
+        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=1.2)   # rotate about the scene origin (0, 0, 0)
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 
@@ -138,9 +138,9 @@ class FlipDemo(Scene):
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # a line high on the right and low on the left: a mirror is easy to see
         self.add(s)   # add it to the scene
-        win.play(s.animate.flip(axis=UP), run_time=0.6)   # turn 180° about the vertical axis = a left-right mirror
-        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=0.6)   # turn 180° about the horizontal axis = an up-down mirror, pivot on the right
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(s.animate.flip(axis=UP), run_time=1.2)   # turn 180° about the vertical axis = a left-right mirror
+        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=1.2)   # turn 180° about the horizontal axis = an up-down mirror, pivot on the right
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 
@@ -183,10 +183,10 @@ class StretchDemo(Scene):
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # purple square
         self.add(sq)   # add it to the scene
-        win.play(sq.animate.stretch(2.2, 0), run_time=0.6)   # stretch horizontally only: dim=0
-        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=0.6)   # dim=1 squash, about the origin
-        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=0.6)   # stretch right, left end fixed
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(sq.animate.stretch(2.2, 0), run_time=1.2)   # stretch horizontally only: dim=0
+        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=1.2)   # dim=1 squash, about the origin
+        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=1.2)   # stretch right, left end fixed
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 

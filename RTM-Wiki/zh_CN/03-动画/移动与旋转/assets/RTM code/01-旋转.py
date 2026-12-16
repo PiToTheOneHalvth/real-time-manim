@@ -31,17 +31,17 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l1 = Text("Rotate(sq, angle=2*PI/3, about_point=PIVOT,", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=smooth)", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #签名标签
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   #旋转中心点
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   #蓝色方块
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.4)   #标签与图形淡入
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   #标签与图形淡入
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   #参数 “angle / about_point”
-                        run_time=1.6, rate_func=smooth))                        #参数 “run_time / rate_func”
-        win.play(Wait(0.6))   #停留看结果
+                        run_time=2.5, rate_func=smooth))                        #参数 “run_time / rate_func”
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -51,16 +51,16 @@ class RotatingAxisDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l1 = Text("Rotating(arrow, angle=180*DEGREES, axis=IN,", font_size=30, color=GREY_B)
-        l2 = Text("          run_time=1.4, rate_func=linear)", font_size=30, color=GREY_B)
+        l2 = Text("          run_time=2.3, rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #签名标签
         arrow = Arrow(ORIGIN, RIGHT * 2.0, buff=0, color=GOLD).shift(DOWN * 1.6)   #金色箭头
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.4)   #标签与箭头淡入
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.9)   #标签与箭头淡入
         win.play(Rotating(arrow, angle=180 * DEGREES, axis=IN,   #参数 “angle / axis=IN”（2D 画面反向转）
-                          run_time=1.4, rate_func=linear))       #参数 “run_time / rate_func”
-        win.play(Wait(0.6))   #停留看结果
+                          run_time=2.3, rate_func=linear))       #参数 “run_time / rate_func”
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -70,16 +70,16 @@ class RotatingEdgeDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         l1 = Text("Rotating(tri, angle=90*DEGREES, about_edge=UP,", font_size=30, color=GREY_B)
-        l2 = Text("           run_time=1.6, rate_func=rush_into)", font_size=30, color=GREY_B)
+        l2 = Text("           run_time=2.5, rate_func=rush_into)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #签名标签
         tri = Triangle(color=TEAL).scale(1.1).set_fill(TEAL, 0.5).shift(DOWN * 2.0)   #青色三角
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.4)   #标签与三角淡入
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.9)   #标签与三角淡入
         win.play(Rotating(tri, angle=90 * DEGREES, about_edge=UP,   #参数 “about_edge=UP”（上边缘当铰链）
-                          run_time=1.6, rate_func=rush_into))       #参数 “run_time / rate_func”
-        win.play(Wait(0.6))   #停留看结果
+                          run_time=2.5, rate_func=rush_into))       #参数 “run_time / rate_func”
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 

@@ -46,23 +46,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # 격자가 있는 좌표계
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # -2와 2에서 세로 점근선; 먼저 y를 ±60으로 잘라냅니다: 극 근처에서 부동소수점은 그릴 수 없는 1e14 정도의 거대한 값을 만듭니다
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # -2와 2에서 세로 점근선; 먼저 y를 ±60으로 잘라냅니다: 극 근처에서 부동소수점은 그릴 수 없는 1e14 정도의 거대한 값을 만듭니다
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 매개변수 요약 레이블
-        win.play(Create(ax), run_time=0.7)   # 좌표 격자를 그립니다
-        win.play(FadeIn(lab), run_time=0.3)   # 요약 레이블이 페이드 인합니다
+        win.play(Create(ax), run_time=1.3)   # 좌표 격자를 그립니다
+        win.play(FadeIn(lab), run_time=0.8)   # 요약 레이블이 페이드 인합니다
 
         bad = ax.plot(f, color=RED)   # 불연속점을 선언하지 않음: -2와 2에서 세로선이 "이어집니다"
-        win.play(Create(bad), run_time=1.0)   # 먼저 잘못된 방식을 봅니다
-        win.play(FadeOut(bad), run_time=0.4)   # 잘못된 방식을 제거합니다
+        win.play(Create(bad), run_time=1.7)   # 먼저 잘못된 방식을 봅니다
+        win.play(FadeOut(bad), run_time=0.9)   # 잘못된 방식을 제거합니다
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # 매개변수 "discontinuities"/"dt": 불연속점과 허용 오차를 선언합니다
                        color=GREEN, use_smoothing=False)   # 매개변수 "use_smoothing": 가파른 구간에서 스무딩을 끄는 것이 더 정확합니다
-        win.play(Create(good), run_time=1.2)   # 이제 올바른 방식을 봅니다
-        win.play(Wait(0.6))   # 0.6초 기다립니다
+        win.play(Create(good), run_time=2.0)   # 이제 올바른 방식을 봅니다
+        win.play(Wait(1.6))   # 1.6초 기다립니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -108,16 +108,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # 코사인 곡선
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # 사인 곡선
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 메서드 요약 레이블
-        win.play(Create(g1), run_time=0.9)   # 코사인 곡선을 그립니다
-        win.play(Create(g2), run_time=0.9)   # 사인 곡선을 그립니다 (반 격자 칸 위상 차이)
-        win.play(FadeIn(lab), run_time=0.4)   # 요약 레이블이 페이드 인합니다
-        win.play(Wait(0.6))   # 0.6초 기다립니다
+        win.play(Create(g1), run_time=1.6)   # 코사인 곡선을 그립니다
+        win.play(Create(g2), run_time=1.6)   # 사인 곡선을 그립니다 (반 격자 칸 위상 차이)
+        win.play(FadeIn(lab), run_time=0.9)   # 요약 레이블이 페이드 인합니다
+        win.play(Wait(1.6))   # 1.6초 기다립니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -181,7 +181,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # 정사각형 프레임, 리사주 도형이 왜곡되지 않도록
@@ -190,10 +190,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # 매개변수 "t_range"가 **kwargs를 통해 전달됩니다
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 매개변수 요약 레이블
-        win.play(Create(ax), run_time=0.6)   # 좌표계를 그립니다
-        win.play(Create(curve), run_time=1.4)   # 리사주 곡선을 그립니다
-        win.play(FadeIn(lab), run_time=0.4)   # 요약 레이블이 페이드 인합니다
-        win.play(Wait(0.6))   # 0.6초 기다립니다
+        win.play(Create(ax), run_time=1.2)   # 좌표계를 그립니다
+        win.play(Create(curve), run_time=2.3)   # 리사주 곡선을 그립니다
+        win.play(FadeIn(lab), run_time=0.9)   # 요약 레이블이 페이드 인합니다
+        win.play(Wait(1.6))   # 1.6초 기다립니다
         win.close()   # RTM 창을 닫습니다
 ```
 

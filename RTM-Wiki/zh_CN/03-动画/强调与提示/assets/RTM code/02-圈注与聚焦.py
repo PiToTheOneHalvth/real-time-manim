@@ -2,12 +2,12 @@
 
 演示参数（文档「参数」表逐条）：
     Circumscribe(mobject, shape=Rectangle, fade_in=False, fade_out=True, time_width=0.3,
-                 buff=SMALL_BUFF, color=PURE_YELLOW, run_time=1.6, stroke_width=6)      ✓
+                 buff=SMALL_BUFF, color=PURE_YELLOW, run_time=2.5, stroke_width=6)      ✓
     Circumscribe(mobject, shape=Circle, fade_in=True, buff=0.18, color=TEAL,
-                 stroke_width=6, run_time=1.6)                                           ✓
-    FocusOn(focus_point, opacity=0.4, color=PURPLE, run_time=1.4)                        ✓
+                 stroke_width=6, run_time=2.5)                                           ✓
+    FocusOn(focus_point, opacity=0.4, color=PURPLE, run_time=2.3)                        ✓
     Wiggle(mobject, scale_value=1.35, rotation_angle=0.03*TAU, n_wiggles=4,
-           scale_about_point=None, rotate_about_point=None, run_time=1.6)                ✓
+           scale_about_point=None, rotate_about_point=None, run_time=2.5)                ✓
 不演示：`Circumscribe` 的 `time_width` 光束分支 —— ✅ 已接入（2026-10-16 补全）：**显式传**时
         非 fade 分支改用 `ShowPassingFlash` 光束语义，**不传时**保持旧的 `Create` 渐进绘制；
         `fade_in` / `fade_out=True` 分支与 CE 一致**忽略**该参数（本页两条样例走的正是 fade 分支），
@@ -57,16 +57,16 @@ class Page_02_圈注与聚焦(Scene):
 
         title = Text("Circumscribe / FocusOn / Wiggle",
                      font_size=36, color=GREEN).to_edge(UP)   #标题只用 ASCII：两引擎字体回退才稳
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         lbl = Text("Circumscribe", font_size=46, color=GREEN).shift(DOWN * 1.6)
 
         # —— 步骤 1：Circumscribe(shape=Rectangle, fade_out=True) ——
         s1a = Text("Circumscribe(lbl, shape=Rectangle, fade_in=False,", font_size=28, color=GREY_B)
         s1b = Text("    fade_out=True, time_width=0.3, buff=SMALL_BUFF,", font_size=28, color=GREY_B)
-        s1c = Text("    color=PURE_YELLOW, run_time=1.6, stroke_width=6)", font_size=28, color=GREY_B)
+        s1c = Text("    color=PURE_YELLOW, run_time=2.5, stroke_width=6)", font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         cs1 = Circumscribe(
             lbl,                                     # 参数 mobject ✓
             shape=Rectangle,                         # 参数 shape=Rectangle（类，不是实例）✓
@@ -75,7 +75,7 @@ class Page_02_圈注与聚焦(Scene):
             time_width=0.3,                          # 参数 time_width=0.3（本例 fade_out=True：fade 分支忽略该参数）
             buff=SMALL_BUFF,                         # 参数 buff=SMALL_BUFF ✓
             color=PURE_YELLOW,                       # 参数 color=PURE_YELLOW ✓
-            run_time=1.6,                            # 参数 run_time=1.6 ✓（fade 模式自动平分两段）
+            run_time=2.5,                            # 参数 run_time=2.5 ✓（fade 模式自动平分两段）
             stroke_width=6,                          # 参数 stroke_width=6 ✓（默认 4）
         )
         # 手动把标签 lbl 放进场景（Circumscribe 的 .mobject 是 None、不携带文本）；
@@ -83,13 +83,13 @@ class Page_02_圈注与聚焦(Scene):
         # 这里的 self.add 变成幂等兜底，播完 clean_up_from_scene 仍会移除 _frame。
         self.add(lbl, cs1._frame)
         win.play(cs1)
-        win.play(FadeOut(sig1), run_time=0.4)
+        win.play(FadeOut(sig1), run_time=0.9)
 
         # —— 步骤 2：Circumscribe(shape=Circle, fade_in=True) ——
         s2a = Text("Circumscribe(lbl, shape=Circle, fade_in=True,", font_size=30, color=GREY_B)
-        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=1.6)", font_size=30, color=GREY_B)
+        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=2.5)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
         cs2 = Circumscribe(
             lbl,                                     # 参数 mobject ✓
             shape=Circle,                            # 参数 shape=Circle ✓（默认 Rectangle）
@@ -97,37 +97,37 @@ class Page_02_圈注与聚焦(Scene):
             buff=0.18,                               # 参数 buff=0.18 ✓（默认 SMALL_BUFF）
             color=TEAL,                              # 参数 color=TEAL ✓（默认 PURE_YELLOW）
             stroke_width=6,                          # 参数 stroke_width=6 ✓
-            run_time=1.6,                            # 参数 run_time=1.6 ✓
+            run_time=2.5,                            # 参数 run_time=2.5 ✓
         )
         self.add(cs2._frame)
         win.play(cs2)
-        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.4)
+        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.9)
 
         # —— 步骤 3：FocusOn(focus_point, opacity, color, run_time) ——
         s3a = Text("FocusOn(dot, opacity=0.4,", font_size=32, color=GREY_B)
-        s3b = Text("         color=PURPLE, run_time=1.4)", font_size=32, color=GREY_B)
+        s3b = Text("         color=PURPLE, run_time=2.3)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         dot = Dot(radius=0.1, color=PURPLE).next_to(sig3, DOWN, buff=1.2)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=0.9)
         self.add(dot)
         win.play(
             FocusOn(
                 dot,                                   # 参数 focus_point（传 mobject → 取中心）✓
                 opacity=0.4,                           # 参数 opacity=0.4 ✓（默认 0.2）
                 color=PURPLE,                          # 参数 color=PURPLE ✓（默认 GREY）
-                run_time=1.4,                          # 参数 run_time=1.4 ✓（默认 2）
+                run_time=2.3,                          # 参数 run_time=2.3 ✓（默认 2）
             ),
         )
-        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.4)
+        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.9)
 
         # —— 步骤 4：Wiggle(mobject, scale_value, rotation_angle, n_wiggles,
         #                   scale_about_point, rotate_about_point, run_time) ——
         s4a = Text("Wiggle(wig, scale_value=1.35, rotation_angle=0.03*TAU,", font_size=28, color=GREY_B)
         s4b = Text("        n_wiggles=4, scale_about_point=None,", font_size=28, color=GREY_B)
-        s4c = Text("        rotate_about_point=None, run_time=1.6)", font_size=28, color=GREY_B)
+        s4c = Text("        rotate_about_point=None, run_time=2.5)", font_size=28, color=GREY_B)
         sig4 = VGroup(s4a, s4b, s4c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         wig = Text("Wiggle", font_size=52, color=GREEN).next_to(sig4, DOWN, buff=0.9)
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
         self.add(wig)
         win.play(
             Wiggle(
@@ -137,13 +137,13 @@ class Page_02_圈注与聚焦(Scene):
                 n_wiggles=4,                           # 参数 n_wiggles=4 ✓（默认 6）
                 scale_about_point=None,                # 参数 scale_about_point=None ✓（用对象中心）
                 rotate_about_point=None,               # 参数 rotate_about_point=None ✓（用对象中心）
-                run_time=1.6,                          # 参数 run_time=1.6 ✓（默认 2）
+                run_time=2.5,                          # 参数 run_time=2.5 ✓（默认 2）
             ),
         )
-        win.play(FadeOut(sig4), FadeOut(wig), run_time=0.45)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig4), FadeOut(wig), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
 
 

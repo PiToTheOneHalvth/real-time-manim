@@ -42,9 +42,9 @@ class AddUpdaterDemo(Scene):
         lbl.add_updater(val)   #ajouté par défaut à la fin de la liste
         lbl.add_updater(pos, index=0, call_updater=True)   #inséré en tête et exécuté une fois immédiatement à l'attachement
         self.add(lbl)   #ajoute l'étiquette à la scène
-        win.play(Wait(1.0))   #maintient 1 seconde : le carré continue de tourner et le nombre continue de se rafraîchir
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #les updaters continuent de piloter pendant l'animation
-        win.play(Wait(0.4))   #attend 0,4 s
+        win.play(Wait(1.7))   #maintient 1.7 seconde : le carré continue de tourner et le nombre continue de se rafraîchir
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #les updaters continuent de piloter pendant l'animation
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -92,14 +92,14 @@ class RemoveClearDemo(Scene):
         sq.add_updater(spin)   #attache
         self.add(sq)   #ajout à la scène
         print("updaters after attach =", len(sq.get_updaters()))   #1
-        win.play(Wait(0.6))   #il commence à tourner
+        win.play(Wait(1.2))   #il commence à tourner
         sq.remove_updater(spin)   #retire par le même objet fonction
         print("updaters after remove =", len(sq.get_updaters()))   #0
         sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #attache une autre fonction anonyme : chute de 1 par seconde
-        win.play(Wait(0.5))   #il tombe
+        win.play(Wait(1.0))   #il tombe
         sq.clear_updaters()   #vide tous les updaters (récursif)
         print("updaters after clear =", len(sq.get_updaters()))   #0
-        win.play(Wait(0.4))   #attend 0,4 s
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -142,13 +142,13 @@ class SuspendDemo(Scene):
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #carré rouge
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #tourne de 120° par seconde
         self.add(sq)   #ajout à la scène
-        win.play(Wait(0.5))   #il commence à tourner
+        win.play(Wait(1.0))   #il commence à tourner
         sq.suspend_updating(recursive=True)   #pause : la fonction est toujours dans la liste, elle ne s'exécute simplement plus
-        win.play(Wait(0.5))   #il cesse de tourner
+        win.play(Wait(1.0))   #il cesse de tourner
         sq.resume_updating(recursive=True)   #reprise : s'exécute une fois immédiatement avec dt=0
-        win.play(Wait(0.3))   #il tourne de nouveau
+        win.play(Wait(0.8))   #il tourne de nouveau
         sq.update(dt=0, recursive=True)   #déclenche une fois à la main (nécessaire seulement hors de la boucle de rendu)
-        win.play(Wait(0.3))   #attend 0,3 s
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -197,8 +197,8 @@ class AlwaysDemo(Scene):
         tag = Text("tag", font_size=28, color=YELLOW)   #l'étiquette de suivi
         tag.always.next_to(sq, UP, buff=0.3)   #sucre syntaxique : équivalent à add_updater(..., call_updater=True)
         self.add(tag)   #ajout à la scène
-        win.play(sq.animate.shift(RIGHT * 2.5), run_time=0.8)   #l'étiquette suit tout du long
-        win.play(Wait(0.4))   #attend 0,4 s
+        win.play(sq.animate.shift(RIGHT * 2.5), run_time=1.5)   #l'étiquette suit tout du long
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -249,7 +249,7 @@ class QueryMatchDemo(Scene):
         d2.match_updaters(sq)   #copie la liste d'updaters de sq (uniquement ceux de sq)
         self.add(d2)   #ajout à la scène
         print("d2 updaters =", len(d2.get_updaters()))   #1
-        win.play(Wait(0.8))   #les deux tournent
+        win.play(Wait(1.6))   #les deux tournent
         win.close()   #ferme la fenêtre RTM
 ```
 

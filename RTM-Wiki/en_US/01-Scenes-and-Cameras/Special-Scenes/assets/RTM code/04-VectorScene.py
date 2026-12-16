@@ -16,7 +16,7 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 6)))
 
 from real_time_manim import (
-    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, VectorScene,
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -45,16 +45,16 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # draw the grid plane with Create
         self.plane = plane   # get_vector / add_vector both read self.plane, so hang it on by hand
-        win.play(Wait(0.6))   # pause 0.6s
+        win.play(Wait(1.2))   # pause 1.2s
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # take the grid away
         self.add_axes(animate=True, color=WHITE)   # draw the axes with Create
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(Wait(0.9))   # pause 0.9s
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # put i_hat / j_hat on screen, at the constructor's stroke width
-        win.play(Wait(0.8))   # pause 0.8s and finish
+        win.play(Wait(1.6))   # pause 1.5s and finish
         win.close()   # close the RTM window
 
 
@@ -82,12 +82,12 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # build the vector from coordinates, entering with GrowArrow
-        win.play(Wait(0.8))   # pause 0.8s
+        win.play(Wait(1.5))   # pause 1.5s
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # only build the Arrow: not added to the scene, not registered
         self.add(arrow)   # decide for yourself when to add it
-        win.play(Wait(0.8))   # pause 0.8s and finish
+        win.play(Wait(1.6))   # pause 1.5s and finish
         win.close()   # close the RTM window
 
 
@@ -106,18 +106,18 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # write the column matrix [2, 1] and register it in the foreground layer
-        win.play(Wait(0.8))   # pause 0.8s
+        win.play(Wait(1.5))   # pause 1.5s
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # Write a label next to the vector; a single character is typeset as the arrow letter v
-        win.play(Wait(0.8))   # pause 0.8s
+        win.play(Wait(1.5))   # pause 1.5s
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # only builds the label, plays no animation; all the parameters are here
             v, "w", at_tip=True, direction="right",
             rotate=False, color=GREEN, label_scale_factor=1.0)
         self.add(lab)   # add it to the scene yourself
-        win.play(Wait(0.8))   # pause 0.8s and finish
+        win.play(Wait(1.6))   # pause 1.5s and finish
         win.close()   # close the RTM window
 
 
@@ -136,14 +136,14 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # default: i_hat green (X_COLOR), j_hat red (Y_COLOR)
         labels = self.get_basis_vector_labels()   # the MathTex labels for i_hat / j_hat
         self.add(basis, labels)   # add them to the scene together
-        win.play(Wait(0.9))   # pause 0.9s
+        win.play(Wait(1.6))   # pause 1.6s
 
         self.remove(basis, labels)   # take the default-colour basis vectors away
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
         basis2 = self.get_basis_vectors(   # swap in manim's standard GREEN / RED (different from the defaults)
             i_hat_color=GREEN, j_hat_color=RED)
         self.add(basis2, labels)   # reuse the labels, only the colors changed
-        win.play(Wait(0.9))   # pause 0.9s and finish
+        win.play(Wait(1.6))   # pause 1.6s and finish
         win.close()   # close the RTM window
 
 
@@ -158,14 +158,18 @@ class CoordsDemo(VectorScene):
         self.add(cap)   # add it to the scene
         plane = self.add_plane(animate=False)   # put the grid on screen directly
         self.plane = plane   # nothing to do with the vectors, just a backdrop
+        say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
+        arrow = Vector([-1, 2], stroke_width=3,
+                       max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
+        win.play(Wait(1.0))   #hold 1.0s
 
-        say(cap, "vector_to_coords([-1, 2], integer_labels=True)")
-        self.vector_to_coords([-1, 2], integer_labels=True, clean_up=True)   # vector-to-coordinates decomposition, restored at the end
-        win.play(Wait(0.5))   # pause 0.5s
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
-        self.vector_to_coords([1.5, -1], integer_labels=False, clean_up=True)   # decimals get decimal labels
-        win.play(Wait(0.5))   # pause 0.5s and finish
+        arrow2 = Vector([1.5, -1], stroke_width=3,
+                        max_tip_length_to_length_ratio=0.15)
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #non-integers show decimal labels
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # close the RTM window
 
 

@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   #la boîte d'espace d'échantillonnage
         poly.divide_vertically(   #"divide_vertically" : découpe verticalement selon une liste de probabilités
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   #paramètre "colors" : jeu de couleurs (un dégradé est appliqué automatiquement)
             vect=RIGHT)   #paramètre "vect" : direction du découpage
         poly.add_title("Sample space")   #"add_title" : titre au-dessus de la boîte
-        win.play(Create(poly), run_time=0.8)   #dessine la boîte et les blocs découpés
-        win.play(Wait(0.5))   #attend 0.5s
+        win.play(Create(poly), run_time=1.5)   #dessine la boîte et les blocs découpés
+        win.play(Wait(1.0))   #attend 1.7s
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #attache une accolade à gauche du bloc 0
         t0 = b0.get_text("0.37")   #"get_text" : l'étiquette à côté de l'accolade
         b2 = Brace(poly.vertical_parts[2], RIGHT)   #en attache une à droite du bloc le plus à droite
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   #les deux étiquettes apparaissent l'une après l'autre
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   #attend 0.6s
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   #les deux étiquettes apparaissent l'une après l'autre
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   #attend 1.6s
         win.close()   #ferme la fenêtre RTM
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   #un espace d'échantillonnage plus plat
         grid.divide_horizontally(   #"divide_horizontally" : découpe horizontalement selon une liste de probabilités
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   #paramètre "vect" : direction du découpage
         grid.add_title("horizontal division")   #le titre indique la méthode de découpage (ne pas mettre de `_` dans le Tex)
-        win.play(Create(grid), run_time=0.8)   #dessine les trois blocs
-        win.play(Wait(0.5))   #attend 0.5s
+        win.play(Create(grid), run_time=1.5)   #dessine les trois blocs
+        win.play(Wait(1.0))   #attend 1.7s
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #une accolade à gauche de chaque ligne
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   #les trois accolades apparaissent ensemble
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   #les trois étiquettes apparaissent ensemble
-        win.play(Wait(0.6))   #attend 0.6s
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   #les trois accolades apparaissent ensemble
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   #les trois étiquettes apparaissent ensemble
+        win.play(Wait(1.6))   #attend 1.6s
         win.close()   #ferme la fenêtre RTM
 ```
 

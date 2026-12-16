@@ -38,19 +38,22 @@ class SmoothedHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         title = Text("02b-SmoothedVectorizedHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write the title
+        win.play(Write(title), run_time=1.0)   # write the title
 
-        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=1.8,", font_size=30, color=GREY_B)
+        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=2.9,", font_size=30, color=GREY_B)
         l2 = Text("                            rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # signature label
         c = Circle(radius=1.0, color=BLUE).set_fill(BLUE, 0.4).shift(DOWN * 1.5)   # blue circle
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.4)   # fade in the label and the circle
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.9)   # fade in the label and the circle
 
         def squash(x, y, z, t):   # parameter "homotopy": stretch x, squash y
             return (x * (1.0 + 0.9 * t), y * (1.0 - 0.45 * t), z)
+        note = Text("resampled every frame: edges slide along the curve -- inherent to the Smoothed class",
+                    font_size=22, color=GREY_B).to_edge(DOWN)   #say it up front so it does not look like a bug
+        self.add(note)
+        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=2.9, rate_func=linear))
+        win.play(Wait(1.6))   #hold to view the result
 
-        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=1.8, rate_func=linear))
-        win.play(Wait(0.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
 
@@ -94,16 +97,16 @@ class ComplexHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         title = Text("02b-ComplexHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write the title
+        win.play(Write(title), run_time=1.0)   # write the title
 
         l1 = Text("ComplexHomotopy(lambda z, t: z*e^(i*t*PI/2), sq,", font_size=30, color=GREY_B)
-        l2 = Text("                run_time=1.8)", font_size=30, color=GREY_B)
+        l2 = Text("                run_time=2.9)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # signature label
         sq = Square(side_length=1.6, color=RED).set_fill(RED, 0.4).shift(DOWN * 1.5)   # red square
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.4)   # fade in the label and the square
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.9)   # fade in the label and the square
         win.play(ComplexHomotopy(lambda z, t: z * np.exp(1j * t * np.pi / 2), sq,   # parameter "complex_homotopy" (rotation in the complex plane)
-                                 run_time=1.8))
-        win.play(Wait(0.6))   # hold to see the result
+                                 run_time=2.9))
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
 
@@ -149,17 +152,17 @@ class PhaseFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         title = Text("02b-PhaseFlow", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write the title
+        win.play(Write(title), run_time=1.0)   # write the title
 
         l1 = Text("PhaseFlow(lambda p: [-p[1]-1.3, p[0], 0], dot,", font_size=30, color=GREY_B)
-        l2 = Text("          virtual_time=1.2, run_time=2.0, rate_func=linear)", font_size=28, color=GREY_B)
+        l2 = Text("          virtual_time=1.2, run_time=3.2, rate_func=linear)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # signature label
         dot = Dot(radius=0.13, color=GREY_B).shift(LEFT * 1.9 + DOWN * 1.3)   # the dot pushed by the vector field
         center = Dot(radius=0.06, color=GREY_B).shift(DOWN * 1.3)   # the centre of rotation of the vector field
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.4)   # fade in the label and the dots
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.9)   # fade in the label and the dots
         win.play(PhaseFlow(lambda p: np.array([-p[1] - 1.3, p[0], 0.0]), dot,   # parameter "function" (the vector field)
-                           virtual_time=1.2, run_time=2.0, rate_func=linear))   # parameter "virtual_time / run_time / rate_func"
-        win.play(Wait(0.6))   # hold to see the result
+                           virtual_time=1.2, run_time=3.2, rate_func=linear))   # parameter "virtual_time / run_time / rate_func"
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
 

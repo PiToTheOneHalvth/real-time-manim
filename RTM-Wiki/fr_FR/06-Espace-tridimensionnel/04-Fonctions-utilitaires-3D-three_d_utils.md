@@ -56,11 +56,13 @@ class CornersDemo(ThreeDScene):
         a0 = Arrow3D(p0, p0 + 0.8 * n0, color=GREEN, thickness=0.05)   # flèche de normale au coin de départ
         a1 = Arrow3D(p1, p1 + 0.8 * n1, color=GREEN, thickness=0.05)   # flèche de normale au coin d'arrivée
         tag = Text("corners(red/yellow) normals(green)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(cube, d0, d1, a0, a1, tag)   # ajouter le cube, les marqueurs de coins et les flèches de normale à la scène
+        self.add(cube, d0, d1, a0, a1)   #add the cube, corner markers and normal arrows
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # définir une vue oblique
-        win.play(Wait(0.8))   # pause de 0,8 s pour voir les marqueurs
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # animer une orbite de 90°
-        win.play(Wait(0.4))   # pause de 0,4 s puis fin
+        win.play(Wait(1.5))   # pause de 0,8 s pour voir les marqueurs
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # animer une orbite de 90°
+        win.play(Wait(1.6))   # pause de 0,1.6 s puis fin
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -119,11 +121,13 @@ class FaceNormalsDemo(ThreeDScene):
             arrows.add(Arrow3D(p, p + 0.7 * n, color=GREEN, thickness=0.05))
         tag = Text("normals at idx 0 / %d / %d" % (end_idx // 2, end_idx),   # insérer les trois indices dans l'étiquette
                    font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(face, arrows, tag)   # ajouter cette face et les trois flèches à la scène (pas besoin du cube entier)
+        self.add(face, arrows)   #add this face and three arrows (do not need the whole cube)
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # définir une vue oblique
-        win.play(Wait(0.8))   # pause de 0,8 s pour voir les trois flèches de normale
-        self.move_camera(theta=-120 * DEGREES, run_time=1.2)   # animer une orbite de 90°
-        win.play(Wait(0.4))   # pause de 0,4 s puis fin
+        win.play(Wait(1.5))   # pause de 0,8 s pour voir les trois flèches de normale
+        self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # animer une orbite de 90°
+        win.play(Wait(1.6))   # pause de 0,1.6 s puis fin
         win.close()   # fermer la fenêtre RTM
 ```
 

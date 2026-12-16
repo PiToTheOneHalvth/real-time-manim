@@ -32,7 +32,7 @@ class BraceDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-Brace", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— direction：花括号在对象的哪一侧 ——
         group = VGroup()
@@ -42,16 +42,16 @@ class BraceDemo(Scene):
             lbl = br.get_text(name, buff=0.06)   #方法 “get_text”：kwargs 只会传给 put_at_tip（即 next_to 的 buff）
             lbl.scale(0.55).set_color(GREY_B)   #Tex 的字号/颜色要事后设（get_text 不吃这些 kwargs）
             group.add(sq, br, lbl)
-            win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=0.45)   #四种朝向依次出现
-        win.play(FadeOut(group), run_time=0.3)
+            win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   #四种朝向依次出现
+        win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness：与对象的间距、拐角尖锐度 ——
         sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   #参数 “buff / sharpness”
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   #方法 “get_text”
         lbl2.scale(0.6).set_color(GREY_B)
-        win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=0.6)
-        win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.25)
+        win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
+        win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
         # —— stroke_width / fill_opacity / background_stroke_width / background_stroke_color ——
         ln = Line(LEFT * 2.2, RIGHT * 2.2, color=BLUE)
@@ -59,24 +59,24 @@ class BraceDemo(Scene):
                     background_stroke_width=10, background_stroke_color=RED)   #参数 “stroke_width / fill_opacity / background_*”
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   #方法 “get_text”（Tex 是数学模式：字符串里别带下划线）
         lbl3.scale(0.5).set_color(GREY_B)
-        win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=0.7)
-        win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.25)
+        win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
+        win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— 方法：get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   #方法 “get_tex”：改用 MathTex 标签
         lbl4.scale(0.7).set_color(TEAL)
-        win.play(FadeIn(lbl4), run_time=0.4)
+        win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   #方法 “get_tip()”：拿到尖端坐标
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   #方法 “get_direction()”：拿到朝向向量
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
                    font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
-        win.play(FadeIn(dot), FadeIn(cap), run_time=0.4)
-        win.play(FadeOut(lbl4), run_time=0.25)   #尖端标签和 get_tex 标签同一位置，先收掉旧的
+        win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
+        win.play(FadeOut(lbl4), run_time=0.7)   #尖端标签和 get_tex 标签同一位置，先收掉旧的
         tag = Text("put_at_tip", font_size=22, color=PURPLE)
         br3.put_at_tip(tag)   #方法 “put_at_tip(mob)”：把对象放到尖端
-        win.play(FadeIn(tag), run_time=0.4)
-        win.play(Wait(0.4))   #停留看结果
+        win.play(FadeIn(tag), run_time=0.9)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -86,29 +86,29 @@ class BraceTextDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-BraceText", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 默认：label_constructor=Text，花括号在下方 ——
         sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
         bt = BraceText(sq, "方形", font_size=28)   #参数 “obj / text”
-        win.play(Create(sq), GrowFromCenter(bt), run_time=0.6)   #文字自动放在尖端外侧
+        win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   #文字自动放在尖端外侧
 
         # —— label_constructor：把标签换成 MathTex ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([0.6, 0.9, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   #参数 “label_constructor”
-        win.play(Create(sq2), GrowFromCenter(bt2), run_time=0.6)
+        win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config：朝向、间距、花括号样式 ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.4, -1.6, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   #参数 “brace_direction / buff / brace_config”
-        win.play(Create(sq3), GrowFromCenter(bt3), run_time=0.7)
+        win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— 花括号在上方、字号加大 ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([2.8, -2.2, 0])
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
         bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   #参数 “font_size”
-        win.play(Create(sq4), GrowFromCenter(bt4), run_time=0.7)
-        win.play(Wait(0.5))   #停留看结果
+        win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -118,29 +118,29 @@ class BraceLabelDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-BraceLabel", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 默认：label_constructor=MathTex ——
         sq = Square(side_length=2.0, color=BLUE).move_to([0, 0.6, 0])
         bl = BraceLabel(sq, r"2 \times 2")   #参数 “obj / text”
-        win.play(Create(sq), bl.creation_anim(), run_time=0.6)   #方法 “creation_anim”
+        win.play(Create(sq), bl.creation_anim(), run_time=1.2)   #方法 “creation_anim”
 
         # —— change_label：换掉标签文字 ——
         old_label = bl.label   #入场动画把旧标签单独加进了场景：换标签时要一起收掉
         bl.change_label(r"\sqrt{2}")   #方法 “change_label(*text)”
-        win.play(FadeOut(old_label), FadeIn(bl.label), run_time=0.5)
+        win.play(FadeOut(old_label), FadeIn(bl.label), run_time=1.0)
 
         # —— shift_brace：花括号换到另一侧（同时文字跟着走）——
         bl2 = BraceLabel(sq, "LEFT", brace_direction=LEFT, font_size=30,
                          brace_config={"color": TEAL})   #参数 “brace_direction / font_size / brace_config”
         bl.shift_brace(sq)   #方法 “shift_brace(obj)”：按对象重新贴一次
-        win.play(GrowFromCenter(bl2), run_time=0.6)   #左侧再来一个做对比
+        win.play(GrowFromCenter(bl2), run_time=1.2)   #左侧再来一个做对比
 
         # —— change_brace_label：换对象 + 换标签 ——
         sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   #方法 “change_brace_label(obj, *text)”
-        win.play(Create(sq2), run_time=0.5)
-        win.play(Wait(0.5))   #停留看结果
+        win.play(Create(sq2), run_time=1.0)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -150,7 +150,7 @@ class BraceBetweenDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-BraceBetweenPoints", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— direction=DOWN：横向两点的下方 ——
         a, b = LEFT * 4.0 + UP * 1.4, RIGHT * 1.0 + UP * 1.4
@@ -159,16 +159,16 @@ class BraceBetweenDemo(Scene):
         bb = BraceBetweenPoints(a, b, direction=DOWN, color=GREEN)   #参数 “point_1 / point_2 / direction”
         lbl = bb.get_text("distance")   #方法 “get_text”
         lbl.scale(0.6).set_color(GREY_B)
-        win.play(FadeIn(d1), FadeIn(d2), GrowFromCenter(bb), FadeIn(lbl), run_time=0.7)
+        win.play(FadeIn(d1), FadeIn(d2), GrowFromCenter(bb), FadeIn(lbl), run_time=1.3)
 
         # —— direction=UP：同一对点的上方 ——
         bb2 = BraceBetweenPoints(a, b, direction=UP, color=ORANGE)   #参数换成 UP
-        win.play(GrowFromCenter(bb2), run_time=0.5)
+        win.play(GrowFromCenter(bb2), run_time=1.0)
 
         # —— get_tex：用公式当标签；同一对象可以只加标签 ——
         lbl2 = bb2.get_tex(r"\Delta x")   #方法 “get_tex”
         lbl2.scale(0.7).set_color(TEAL)
-        win.play(FadeIn(lbl2), run_time=0.5)
+        win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— 竖直两点 + LEFT 朝向 ——
         c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
@@ -176,8 +176,8 @@ class BraceBetweenDemo(Scene):
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)
         win.play(FadeIn(Dot(c, color=YELLOW)), FadeIn(Dot(d, color=YELLOW)),
-                 GrowFromCenter(bb3), FadeIn(lbl3), run_time=0.7)
-        win.play(Wait(0.5))   #停留看结果
+                 GrowFromCenter(bb3), FadeIn(lbl3), run_time=1.3)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -187,29 +187,29 @@ class ArcBraceDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("16-ArcBrace", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         # —— 给一段圆弧加花括号：direction=RIGHT ——
         arc = Arc(radius=1.4, start_angle=0, angle=90 * DEGREES, color=BLUE).move_to([-3.2, 0.4, 0])
         ab = ArcBrace(arc, direction=RIGHT, color=ORANGE)   #参数 “arc / direction”
-        win.play(Create(arc), GrowFromCenter(ab), run_time=0.7)
+        win.play(Create(arc), GrowFromCenter(ab), run_time=1.3)
 
         # —— direction=LEFT：甩到弧的另一侧 ——
         ab2 = ArcBrace(arc, direction=LEFT, color=TEAL)   #参数换成 LEFT
-        win.play(GrowFromCenter(ab2), run_time=0.5)
+        win.play(GrowFromCenter(ab2), run_time=1.0)
 
         # —— 配自己的弧：更大的弧 + 标签 ——
         arc2 = Arc(radius=1.4, start_angle=90 * DEGREES, angle=90 * DEGREES, color=GREEN).move_to([3.2, 0.4, 0])
         ab3 = ArcBrace(arc2, direction=RIGHT, color=PURPLE)
         lbl = ab3.get_text("90 deg")   #方法 “get_text”
         lbl.scale(0.6).set_color(GREY_B)
-        win.play(Create(arc2), GrowFromCenter(ab3), FadeIn(lbl), run_time=0.7)
+        win.play(Create(arc2), GrowFromCenter(ab3), FadeIn(lbl), run_time=1.3)
 
         # —— arc=None：默认用单位圆 ——
         ab4 = ArcBrace(direction=RIGHT, color=RED).move_to([0, -2.2, 0])   #参数 “arc=None”
         cap = Text("arc=None（单位圆）", font_size=20, color=GREY_B).next_to(ab4, DOWN, buff=0.35)
-        win.play(GrowFromCenter(ab4), FadeIn(cap), run_time=0.7)
-        win.play(Wait(0.5))   #停留看结果
+        win.play(GrowFromCenter(ab4), FadeIn(cap), run_time=1.3)
+        win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 

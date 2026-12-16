@@ -39,9 +39,9 @@ class AddUpdaterDemo(Scene):
         lbl.add_updater(val)   #默认追加到列表末尾
         lbl.add_updater(pos, index=0, call_updater=True)   #插到开头，且挂载时立即执行一次
         self.add(lbl)   #标签进场景
-        win.play(Wait(1.0))   #停留 1 秒：方块持续旋转、数字持续刷新
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   #动画期间 updater 照常驱动
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(Wait(1.7))   #停留 1.7 秒：方块持续旋转、数字持续刷新
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #动画期间 updater 照常驱动
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -55,14 +55,14 @@ class RemoveClearDemo(Scene):
         sq.add_updater(spin)   #挂上
         self.add(sq)   #进场景
         print("挂载后 updaters =", len(sq.get_updaters()))   #1
-        win.play(Wait(0.6))   #转起来
+        win.play(Wait(1.2))   #转起来
         sq.remove_updater(spin)   #按同一个函数对象移除
         print("remove 后 updaters =", len(sq.get_updaters()))   #0
         sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #再挂一个匿名函数：每秒下落 1
-        win.play(Wait(0.5))   #往下掉
+        win.play(Wait(1.0))   #往下掉
         sq.clear_updaters()   #清空全部 updater（递归）
         print("clear 后 updaters =", len(sq.get_updaters()))   #0
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -74,13 +74,13 @@ class SuspendDemo(Scene):
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #红色方块
         sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #每秒转 120°
         self.add(sq)   #进场景
-        win.play(Wait(0.5))   #转起来
+        win.play(Wait(1.0))   #转起来
         sq.suspend_updating(recursive=True)   #暂停：函数还在列表里，只是不执行
-        win.play(Wait(0.5))   #停转
+        win.play(Wait(1.0))   #停转
         sq.resume_updating(recursive=True)   #恢复：立即以 dt=0 跑一遍
-        win.play(Wait(0.3))   #又转起来
+        win.play(Wait(0.8))   #又转起来
         sq.update(dt=0, recursive=True)   #手动触发一次（渲染循环之外才需要）
-        win.play(Wait(0.3))   #进行 0.3s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -94,8 +94,8 @@ class AlwaysDemo(Scene):
         tag = Text("tag", font_size=28, color=YELLOW)   #跟随标签
         tag.always.next_to(sq, UP, buff=0.3)   #语法糖：等价 add_updater(..., call_updater=True)
         self.add(tag)   #进场景
-        win.play(sq.animate.shift(RIGHT * 2.5), run_time=0.8)   #标签全程跟随
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(sq.animate.shift(RIGHT * 2.5), run_time=1.5)   #标签全程跟随
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -115,7 +115,7 @@ class QueryMatchDemo(Scene):
         d2.match_updaters(sq)   #照搬 sq 的 updater 列表（只搬 sq 自己的）
         self.add(d2)   #进场景
         print("d2 updaters =", len(d2.get_updaters()))   #1
-        win.play(Wait(0.8))   #两个都在转
+        win.play(Wait(1.6))   #两个都在转
         win.close()   #关闭 RTM 窗口
 
 

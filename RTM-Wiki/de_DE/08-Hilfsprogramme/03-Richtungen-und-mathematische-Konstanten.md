@@ -40,20 +40,20 @@ class DirectionDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("03-direction constants", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   #den Titel ausschreiben
 
         origin = Dot(ORIGIN, radius=0.07, color=WHITE)   #Ursprung ORIGIN
-        win.play(FadeIn(origin), run_time=0.3)   #zuerst den Ursprung zeigen
-        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN, buff=0.2)
-        win.play(FadeIn(lab0), run_time=0.25)   #Ursprungsbeschriftung
+        win.play(FadeIn(origin), run_time=0.8)   #zuerst den Ursprung zeigen
+        lab0 = Text("ORIGIN", font_size=16, color=WHITE).next_to(origin, DOWN + LEFT, buff=0.25)   #nudge down-left: all four arrows start here
+        win.play(FadeIn(lab0), run_time=0.7)   #Ursprungsbeschriftung
 
         mains = [("RIGHT", RIGHT, BLUE), ("UP", UP, GREEN),   #die vier Hauptrichtungen
                  ("LEFT", LEFT, RED), ("DOWN", DOWN, ORANGE)]
         for nm, d, c in mains:   #Pfeile der Reihe nach rechts → oben → links → unten zeichnen
             ar = Arrow(ORIGIN, 2.0 * d, buff=0, color=c, stroke_width=6)   #Richtungspfeil der Länge einer Einheit
             lb = Text(nm, font_size=20, color=c).next_to(ar.get_end(), d, buff=0.2)   #den Konstantennamen außerhalb des Pfeils schreiben
-            win.play(Create(ar), run_time=0.45)   #den Pfeil zeichnen
-            win.play(FadeIn(lb), run_time=0.2)   #dann seinen Namen hinzufügen
+            win.play(Create(ar), run_time=1.0)   #den Pfeil zeichnen
+            win.play(FadeIn(lb), run_time=0.7)   #dann seinen Namen hinzufügen
 
         diags = [("UR", UR), ("UL", UL), ("DL", DL), ("DR", DR)]   #die vier Diagonalrichtungen
         dgrp = VGroup()
@@ -61,11 +61,11 @@ class DirectionDemo(Scene):
             ar = Arrow(ORIGIN, 1.7 * d, buff=0, color=PURPLE, stroke_width=5)
             lb = Text(nm, font_size=18, color=PURPLE).next_to(ar.get_end(), d, buff=0.18)
             dgrp.add(ar, lb)
-        win.play(FadeIn(dgrp), run_time=0.5)   #die gesamte Gruppe der Diagonalpfeile blendet ein
+        win.play(FadeIn(dgrp), run_time=1.0)   #die gesamte Gruppe der Diagonalpfeile blendet ein
         note = Text("UR = UP + RIGHT   |   IN / OUT = Z axis", font_size=18,
                     color=GREY_B).to_edge(DOWN)   #Notiz zur Bildung der Diagonalen und zur Z-Achse
-        win.play(FadeIn(note), run_time=0.35)   #die Notiz blendet ein
-        win.play(Wait(0.6))   #0,6 s warten
+        win.play(FadeIn(note), run_time=0.8)   #die Notiz blendet ein
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -100,7 +100,7 @@ class CompassMathDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
         title = Text("03-compass_directions", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #den Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   #den Titel ausschreiben
 
         # —— linke Hälfte: compass_directions rotiert start_vect n mal ——
         c = [-3.6, -0.4, 0]   #Mittelpunkt der linken Figur
@@ -112,8 +112,8 @@ class CompassMathDemo(Scene):
         lab_l.move_to([-3.6, 1.7, 0])   #Titel der linken Figur
         lab_r = Text("dot[0] = start_vect", font_size=15, color=BLUE)
         lab_r.next_to(ring, DOWN, buff=0.35)   #der blaue Punkt ist die Startrichtung
-        win.play(Create(ring), FadeIn(lab_l), run_time=0.5)   #Hilfskreis und Titel
-        win.play(FadeIn(dots), FadeIn(lab_r), run_time=0.5)   #8 gleichmäßig verteilte Richtungspunkte
+        win.play(Create(ring), FadeIn(lab_l), run_time=1.0)   #Hilfskreis und Titel
+        win.play(FadeIn(dots), FadeIn(lab_r), run_time=1.0)   #8 gleichmäßig verteilte Richtungspunkte
         # —— rechte Hälfte: die drei mathematischen Konstanten TAU / PI / DEGREES ——
         cc = [3.0, 0.2, 0]   #Mittelpunkt der rechten Figur
         full = Arc(radius=1.5, start_angle=0, angle=TAU, arc_center=cc,
@@ -128,11 +128,11 @@ class CompassMathDemo(Scene):
             Text("45 * DEGREES = 0.78540", font_size=17, color=RED),
         ).arrange(DOWN, buff=0.18, aligned_edge=LEFT)   #drei Wertzeilen, gleiche Farben wie die drei Bögen
         vals.move_to([3.0, -2.4, 0])   #unter der rechten Figur platziert
-        win.play(Create(full), run_time=0.7)   #zuerst die volle Umdrehung zeichnen
-        win.play(Create(half), run_time=0.45)   #dann die halbe Umdrehung überlagern
-        win.play(Create(wedge), run_time=0.3)   #schließlich den 45°-Bogen
-        win.play(FadeIn(vals), run_time=0.45)   #die drei Wertzeilen blenden ein
-        win.play(Wait(0.6))   #0,6 s warten
+        win.play(Create(full), run_time=1.3)   #zuerst die volle Umdrehung zeichnen
+        win.play(Create(half), run_time=1.0)   #dann die halbe Umdrehung überlagern
+        win.play(Create(wedge), run_time=0.8)   #schließlich den 45°-Bogen
+        win.play(FadeIn(vals), run_time=1.0)   #die drei Wertzeilen blenden ein
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #das RTM-Fenster schließen
 ```
 

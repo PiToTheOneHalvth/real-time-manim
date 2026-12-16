@@ -210,6 +210,29 @@ class GlyphMixin:
             n = len(pts)
             n = (n // 4) * 4
             arr = flat
+            if n == 4:
+                # One cubic segment: native AddBezierPath rejects fewer than
+                # two segments (8 points).  A glyph cut to a tiny outline prefix
+                # (and a standalone dot on some fonts) is one cubic; split it
+                # into two exact halves at t=0.5 so the pen tip does not vanish
+                # for those frames.
+                p0x, p0y = flat[0], flat[1]
+                p1x, p1y = flat[3], flat[4]
+                p2x, p2y = flat[6], flat[7]
+                p3x, p3y = flat[9], flat[10]
+                m01x, m01y = (p0x + p1x) * 0.5, (p0y + p1y) * 0.5
+                m12x, m12y = (p1x + p2x) * 0.5, (p1y + p2y) * 0.5
+                m23x, m23y = (p2x + p3x) * 0.5, (p2y + p3y) * 0.5
+                ax, ay = (m01x + m12x) * 0.5, (m01y + m12y) * 0.5
+                bx, by = (m12x + m23x) * 0.5, (m12y + m23y) * 0.5
+                mx, my = (ax + bx) * 0.5, (ay + by) * 0.5
+                sub = (ctypes.c_float * 24)()
+                vals = (p0x, p0y, 0.0, m01x, m01y, 0.0, ax, ay, 0.0, mx, my, 0.0,
+                        mx, my, 0.0, bx, by, 0.0, m23x, m23y, 0.0, p3x, p3y, 0.0)
+                for i, v in enumerate(vals):
+                    sub[i] = v
+                arr = sub
+                n = 8
 
             # CE's two phases (see DrawBorderThenFill): the first half of a
             # glyph's own alpha draws the outline at full strength with no fill,
@@ -225,9 +248,29 @@ class GlyphMixin:
             # stroke has no per-vertex alpha and native adds a 1 px floor
             # (`half_w = width*0.5 + 0.5`), so shrinking the width to 0 left a
             # full-opacity rim that vanished in one frame -- the same snap the
-            # glyph-strip path had.  Submit the fill and the outline as two
-            # passes instead: width 1 (native's 2 px band) and the fade in
-            # `alpha`, which is the only channel tessellate_stroke honours.
+            # glyph-strip path had.  `stroke_fade` is CE's outline width in
+            # manim units / 2 (2 in the border phase, 4*(1-s)/2 in the fill
+            # phase).  Convert that to pixels exactly like every other stroke
+            # (`stroke_width * 0.01 * pixel_height / frame_height`); native's
+            # quad is `width + 1` px, so submit `target - 1` and fade a
+            # sub-pixel tail through `alpha` only once it is below 1 px.
+            #
+            # `_letter_alphas_precut`: manim's Write/ShowPartial already cut
+            # the glyph geometry (`pointwise_become_partial(outline, 0, 2s)`
+            # for the outline phase, full path for the fill phase).  Passing
+            # `stroke_progress` again cut the already-shortened path a second
+            # time, so the pen lagged visibly behind CE (at alpha 0.375 of a
+            # 2 s Write the outline had drawn 17.6 % of the glyph where CE had
+            # 42 %).  Draw the whole path manim handed us instead; RTM's own
+            # Write keeps the progressive cut because it never mutates points.
+            stroke_arg = (1.0 if mob.__dict__.get('_letter_alphas_precut', False)
+                          else stroke_progress)
+            try:
+                frame_h = self._unit_frame_height()
+                px_per_unit = (float(h) / float(frame_h)) if frame_h else 135.0
+            except Exception:
+                px_per_unit = float(h) / 8.0
+            target_px = (2.0 * stroke_fade) * 0.01 * px_per_unit
             sr, sg, sb = self._glyph_rgb(sub, base)
             if fill_alpha > 0.0:
                 self.dll.AddBezierPath(
@@ -237,12 +280,18 @@ class GlyphMixin:
                     1.0, 0, 1, alpha,
                     sr, sg, sb, 0.0, 0.0, 0.0, 0.0,
                 )
-            if stroke_fade > 0.001:
+            if target_px > 0.01:
+                if target_px >= 1.0:
+                    stroke_w_arg = target_px - 1.0
+                    stroke_alpha = alpha
+                else:
+                    stroke_w_arg = 0.0
+                    stroke_alpha = alpha * target_px
                 self.dll.AddBezierPath(
                     arr, n,
-                    sr, sg, sb, 1.0,
+                    sr, sg, sb, stroke_w_arg,
                     sr, sg, sb, 0.0,
-                    stroke_progress, 1, 0, alpha * stroke_fade,
+                    stroke_arg, 1, 0, stroke_alpha,
                     sr, sg, sb, 0.0, 0.0, 0.0, 0.0,
                 )
 

@@ -46,14 +46,14 @@ class GraphConfigDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-Graph-config", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
         lab = VGroup(
             Text("vertex_config={radius:0.16, color:YELLOW, 3:{color:RED}}",
                  font_size=26, color=GREY_B),
             Text("edge_config={stroke_width:5, color:BLUE, (1,3):{...:10}}",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # сводка параметров в две строки
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу с затуханием
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу с затуханием
         g = Graph(
             [1, 2, 3, 4, 5],                                   # пять вершин
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # шесть рёбер
@@ -66,8 +66,9 @@ class GraphConfigDemo(Scene):
                          (1, 3): {"stroke_width": 10,          # это ребро переопределено отдельно
                                   "color": ORANGE}},
         )
-        win.play(Create(g), run_time=1.0)   # рисуем весь граф штрих за штрихом
-        win.play(Wait(0.6))   # ждём 0.6 с
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=1.7)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # закрываем окно RTM
 ```
 
@@ -118,10 +119,10 @@ class GraphLayoutDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-Graph-layout", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
         lab = Text('layout="%s"' % self.LAYOUT, font_size=30, color=GREY_B)   # текущее имя компоновки
         lab.next_to(title, DOWN, buff=0.35)   # размещаем подпись сразу под заголовком
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу с затуханием
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу с затуханием
         g = Graph(
             [1, 2, 3, 4, 5, 6],                                        # вершины: любое хешируемое значение
             [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (1, 4)],  # рёбра: кортежи (u, v)
@@ -131,8 +132,9 @@ class GraphLayoutDemo(Scene):
             labels=True,                                               # параметр "labels"
             label_fill_color=BLACK,                                    # параметр "label_fill_color"
         )
-        win.play(Create(g), run_time=1.2)   # рисуем весь граф штрих за штрихом
-        win.play(Wait(0.6))   # ждём 0.6 с
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # закрываем окно RTM
 ```
 
@@ -183,13 +185,13 @@ class DiGraphTipDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-DiGraph-tip", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
         lab = Text(
             "tip_config=%s" % ("{tip_length:0.3, tip_width:0.26}"
                                if self.TIP else "{}"),
             font_size=28, color=GREY_B,
         ).next_to(title, DOWN, buff=0.35)   # показываем текущую конфигурацию наконечника
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу с затуханием
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу с затуханием
         d = DiGraph(
             [1, 2, 3, 4],                               # вершины
             [(1, 2), (2, 3), (1, 3), (3, 4), (4, 1)],   # направленные рёбра: u указывает на v
@@ -199,8 +201,9 @@ class DiGraphTipDemo(Scene):
             edge_config={"color": BLUE_E, "stroke_width": 5,   # общий стиль рёбер
                          "tip_config": self.TIP or {}},        # параметр "tip_config"
         )
-        win.play(Create(d), run_time=1.0)   # рисуем весь граф штрих за штрихом (наконечники перепозиционируются их updater)
-        win.play(Wait(0.6))   # ждём 0.6 с
+        d.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(d), run_time=1.7)   #draw the whole graph (arrows relocate via updater)
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # закрываем окно RTM
 ```
 
@@ -247,10 +250,10 @@ class FromNetworkxDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("01-Graph-from_networkx", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
         lab = Text('Graph.from_networkx(nx.wheel_graph(7), layout="spring")',
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # сводка параметров
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу с затуханием
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу с затуханием
         nxg = nx.wheel_graph(7)   # колесо networkx: центр 0 плюс внешнее кольцо 1..6
         g = Graph.from_networkx(
             nxg,                                                 # существующий граф networkx
@@ -258,8 +261,9 @@ class FromNetworkxDemo(Scene):
             labels=True, label_fill_color=BLACK,                # параметр "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # общий стиль вершин
         )
-        win.play(Create(g), run_time=1.2)   # рисуем весь граф штрих за штрихом
-        win.play(Wait(0.6))   # ждём 0.6 с
+        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        win.play(Create(g), run_time=2.0)   #draw the whole graph
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # закрываем окно RTM
 ```
 

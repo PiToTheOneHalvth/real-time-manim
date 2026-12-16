@@ -53,65 +53,20 @@ class CtorDefault(ThreeDScene):
         cap.to_edge(UP)   # den Titel an den oberen Rand des Frames verschieben
         self.add(axes, cube, cap)   # die Achsen, den Würfel und den Titel zur Szene hinzufügen
         say(cap, "default phi=0° theta=0°")   # nichts übergeben: der Start ist die frontale Ansicht
-        win.play(FadeIn(cube), run_time=0.5)   # den Würfel einblenden
-        win.play(Wait(1.4))   # 1.4s pausieren, um die Standardansicht zu sehen
+        win.play(FadeIn(cube), run_time=1.0)   # den Würfel einblenden
+        win.play(Wait(2.3))   # 2.3s pausieren, um die Standardansicht zu sehen
         self.set_to_default_angled_camera_orientation()   # die gespeicherte Standard-Schrägansicht {phi:70°, theta:-135°} anwenden
         say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # zur klassischen Schrägansicht von manim springen
+        win.play(Wait(2.5))   # zur klassischen Schrägansicht von manim springen
         win.close()   # das RTM-Fenster schließen
 
 
-class CtorAngled(ThreeDScene):
-    def __init__(self, **kwargs):
         # der Konstruktorparameter wird nur in self.default_angled_camera_orientation_kwargs gespeichert; niemand nutzt ihn für sich allein
-        super().__init__(
-            default_angled_camera_orientation_kwargs=
-            {"phi": 60 * DEGREES, "theta": -45 * DEGREES}, **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
-        win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
-        self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
-        axes = ThreeDAxes()   # Standard-3D-Achsen
-        cube = Cube(side_length=1.5).set_color(BLUE)   # ein blauer Würfel als Referenz
-        cap = Text("", font_size=30, color=YELLOW)   # Text der oberen Bildunterschrift (Inhalt wird später ersetzt)
-        self.add_fixed_in_frame_mobjects(cap)   # den Titel am Bildschirm festnageln
-        cap.to_edge(UP)   # den Titel an den oberen Rand des Frames verschieben
-        self.add(axes, cube, cap)   # die Achsen, den Würfel und den Titel zur Szene hinzufügen
-        say(cap, "ctor kwarg stored ... view unchanged")   # ein Konstruktorparameter wurde übergeben, aber niemand liest ihn
-        win.play(FadeIn(cube), run_time=0.5)   # den Würfel einblenden
-        win.play(Wait(1.4))   # weiterhin die frontale Ansicht: allein das Übergeben des Parameters hat keine Wirkung
-        self.set_to_default_angled_camera_orientation()   # erst der Aufruf dieser Methode liest und wendet ihn an
-        say(cap, "set_to_default_angled_camera_orientation()")
-        win.play(Wait(1.6))   # diesmal springt sie auf das benutzerdefinierte phi=60° theta=-45°
-        win.close()   # das RTM-Fenster schließen
 
 
-class CtorAmbient(ThreeDScene):
-    def __init__(self, **kwargs):
+
         # dieser Konstruktorparameter wird ebenfalls nur in self.ambient_camera_rotation gespeichert; niemand in der Bibliothek liest ihn (upstream verhält sich so)
-        super().__init__(ambient_camera_rotation={"theta": 0.15}, **kwargs)
 
-    def construct(self):
-        win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
-        win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
-        self.play = win.play   # Szenenmethoden rufen intern self.play auf, daher zuerst an das Fenster anbinden
-        axes = ThreeDAxes()   # Standard-3D-Achsen
-        cube = Cube(side_length=1.5).set_color(BLUE)   # ein blauer Würfel als Referenz
-        cap = Text("", font_size=30, color=YELLOW)   # Text der oberen Bildunterschrift (Inhalt wird später ersetzt)
-        self.add_fixed_in_frame_mobjects(cap)   # den Titel am Bildschirm festnageln
-        cap.to_edge(UP)   # den Titel an den oberen Rand des Frames verschieben
-        self.add(axes, cube, cap)   # die Achsen, den Würfel und den Titel zur Szene hinzufügen
-        self.set_camera_orientation(phi=65 * DEGREES, theta=-90 * DEGREES)   # zuerst eine Schrägansicht setzen, damit man erkennt, ob rotiert wird
-        say(cap, "ambient_camera_rotation ... no effect")
-        win.play(FadeIn(cube), run_time=0.5)   # den Würfel einblenden
-        win.play(Wait(1.5))   # der Frame bewegt sich nicht: niemand liest diesen Parameter
-        self.begin_ambient_camera_rotation(rate=0.15)   # Umgebungsrotation funktioniert nur über die Methode
-        say(cap, "begin_ambient_camera_rotation(rate=0.15)")
-        win.play(Wait(1.5))   # jetzt beginnt sie zu drehen
-        self.stop_ambient_camera_rotation()   # stoppen
-        win.play(Wait(0.3))   # 0.3s pausieren und abschließen
-        win.close()   # das RTM-Fenster schließen
 ```
 
 Was dieser Code tut: drei Clips hintereinander, alle zu Konstruktorparametern.
@@ -176,28 +131,28 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # sofort in eine neue Ansicht springen, ohne Animation
-        win.play(Wait(0.8))   # 0.8s pausieren, um das Ergebnis zu sehen
-
+        win.play(Wait(1.5))   #hold 2.4s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
-        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=1.2)   # den Orbit animiert auf das neue phi/theta bewegen
-        win.play(Wait(0.3))   # 0.3s pausieren
+        self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
+        win.play(Wait(0.8))   # 1.5s pausieren, um das Ergebnis zu sehen
+
 
         say(cap, "move_camera gamma=25°")
-        self.move_camera(gamma=25 * DEGREES, run_time=0.8)   # den Frame um 25° um die Blickachse rollen
-        win.play(Wait(0.3))   # 0.3s pausieren
+        self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # den Frame um 25° um die Blickachse rollen
+        win.play(Wait(0.8))   # 1.5s pausieren
 
         say(cap, "move_camera zoom=1.8")
-        self.move_camera(zoom=1.8, run_time=0.8)   # auf das 1.8-fache hineinzoomen
-        win.play(Wait(0.3))   # 0.3s pausieren
+        self.move_camera(zoom=1.8, run_time=1.5)   # auf das 1.8-fache hineinzoomen
+        win.play(Wait(0.8))   # 1.5s pausieren
 
         say(cap, "move_camera frame_center=cube")
-        self.move_camera(frame_center=cube, run_time=0.8)   # das Frame-Zentrum auf den Würfel verschieben
-        win.play(Wait(0.6))   # 0.6s pausieren
+        self.move_camera(frame_center=cube, run_time=1.5)   # das Frame-Zentrum auf den Würfel verschieben
+        win.play(Wait(1.2))   # 2.0s pausieren
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # phi/theta/gamma/zoom in einem Schritt zurücksetzen
                                     gamma=0, zoom=1, frame_center=ORIGIN)
-        win.play(Wait(0.5))   # 0.5s pausieren und abschließen
+        win.play(Wait(1.6))   # 1.6s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -260,19 +215,19 @@ class RotationDemo(ThreeDScene):
 
         say(cap, "ambient rate=0.15 about=theta")
         self.begin_ambient_camera_rotation(rate=0.15, about="theta")   # gleichmäßig um die vertikale Achse umlaufen, 0.15 Radiant pro Sekunde
-        win.play(Wait(1.6))   # weiter warten, während sie dreht, damit der Frame sich weiterdreht
+        win.play(Wait(2.5))   # weiter warten, während sie dreht, damit der Frame sich weiterdreht
         self.stop_ambient_camera_rotation()   # stoppen (about muss dem bei begin übergebenen entsprechen)
 
         say(cap, "ambient rate=0.2 about=phi")
         self.begin_ambient_camera_rotation(rate=0.2, about="phi")   # auf Drehung um die Polarwinkel-Richtung umschalten
-        win.play(Wait(1.6))   # weiter warten, während sie dreht
+        win.play(Wait(2.5))   # weiter warten, während sie dreht
         self.stop_ambient_camera_rotation(about="phi")   # stoppen
 
         say(cap, "3dillusion rate=1")
         self.begin_3dillusion_camera_rotation(rate=1)   # leicht um die aktuelle Ansicht wackeln für einen Tiefeneindruck
+        win.play(Wait(2.5))   #keep waiting while it wobbles
+        self.stop_3dillusion_camera_rotation()   #stop
         win.play(Wait(1.6))   # weiter warten, während es wackelt
-        self.stop_3dillusion_camera_rotation()   # stoppen
-        win.play(Wait(0.3))   # 0.3s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -328,16 +283,24 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # Beschriftung: nur die Orientierung fixiert, Position weiterhin im 3D-Raum
         self.add(axes, cube, tag)   # die Achsen, den Würfel und die Beschriftung zur Szene hinzufügen (der Titel ist bereits angeheftet)
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # eine Schrägansicht setzen
-        win.play(Wait(0.8))   # 0.8s pausieren, um die Position der beiden Objekte zu sehen
+        win.play(Wait(1.5))   # 2.4s pausieren, um die Position der beiden Objekte zu sehen
 
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   # um 90° umkreisen: der Titel bewegt sich nicht, die Beschriftung wandert mit dem Würfel im Frame
-        win.play(Wait(0.4))   # 0.4s pausieren
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # um 90° umkreisen: der Titel bewegt sich nicht, die Beschriftung wandert mit dem Würfel im Frame
+        win.play(Wait(0.9))   # 1.6s pausieren
 
         self.remove_fixed_in_frame_mobjects(title)   # die Bildschirmfixierung lösen
         self.remove_fixed_orientation_mobjects(tag)   # die Orientierungsfixierung lösen
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   # noch einmal umkreisen: beide Objekte werden gewöhnliche 3D-Objekte und kippen mit der Ansicht
-        win.play(Wait(0.4))   # 0.4s pausieren und abschließen
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # noch einmal umkreisen: beide Objekte werden gewöhnliche 3D-Objekte und kippen mit der Ansicht
+        win.play(Wait(1.6))   # 1.6s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
+AXIS_CFG = {
+    "num_axis_pieces": 1,
+    "axis_config": {
+        "unit_size": 2,
+        "numbers_with_elongated_ticks": [0, 1, 2],
+        "stroke_width": 2,
+    },
+}
 ```
 
 Was dieser Code tut: Zuerst setzt er eine Schrägansicht, um den Ausgangszustand der beiden Objekte zu sehen — der gelbe Titel klebt am oberen Bildschirmrand, die grüne Beschriftung hängt im 3D-Raum über dem Würfel.
@@ -442,9 +405,9 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # die Achsen, die Kugel und den Titel zur Szene hinzufügen
         self.set_camera_to_default_position()   # zurück zu default_angled_camera_position (phi=70° theta=-110°)
         print("default view:", self.get_default_camera_position())   # die Standardansicht auf der Konsole ausgeben
-        win.play(Wait(0.8))   # 0.8s pausieren, um die Standard-Schrägansicht zu sehen
-        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=1.4)   # umkreisen, um den Tiefeneindruck zu zeigen
-        win.play(Wait(0.4))   # 0.4s pausieren und abschließen
+        win.play(Wait(1.5))   # 2.4s pausieren, um die Standard-Schrägansicht zu sehen
+        self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # umkreisen, um den Tiefeneindruck zu zeigen
+        win.play(Wait(1.6))   # 1.6s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 

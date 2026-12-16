@@ -46,16 +46,16 @@ class WaitDemo(Scene):
         win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escrever o título
+        win.play(Write(title), run_time=1.0)   # escrever o título
 
-        lab = Text("win.play(Wait(1.0))   # run_time=1.0s",
+        lab = Text("win.play(Wait(1.7))   # run_time=1.7s",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # o quadrado azul durante a espera
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # o texto de dica de espera
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.4)   # o rótulo e o quadrado aparecem com fade in
-        win.play(Wait(1.0))   # parâmetro "run_time": espera 1 segundo sem fazer nada
-        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.4)   # o grupo inteiro desaparece com fade out para encerrar
-        win.play(Wait(0.6))   # pausa de 0,6 s
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # o rótulo e o quadrado aparecem com fade in
+        win.play(Wait(1.7))   # parâmetro "run_time": espera 1.7 segundo sem fazer nada
+        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # o grupo inteiro desaparece com fade out para encerrar
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -103,7 +103,7 @@ class ChangeSpeedDemo(Scene):
         win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escrever o título
+        win.play(Write(title), run_time=1.0)   # escrever o título
 
         lab3 = Text("ChangeSpeed(AnimationGroup(a.shift, b.shift),",
                     font_size=30, color=GREY_B)
@@ -114,14 +114,14 @@ class ChangeSpeedDemo(Scene):
         b = Dot(radius=0.14, color=BLUE).move_to(RIGHT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.4)   # o rótulo e os dois pontos colidindo aparecem com fade in
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.9)   # o rótulo e os dois pontos colidindo aparecem com fade in
         win.play(ChangeSpeed(
-            AnimationGroup(a.animate(run_time=1).shift(RIGHT * 6.4),
-                           b.animate(run_time=1).shift(LEFT * 6.4)),
+            AnimationGroup(a.animate(run_time=1.7).shift(RIGHT * 6.4),
+                           b.animate(run_time=1.7).shift(LEFT * 6.4)),
             speedinfo={0.3: 1, 0.5: 0.25, 1: 2},   # parâmetro "speedinfo": velocidade normal nos primeiros 30%, 0,25× no meio, 2× no final
             rate_func=linear,                      # parâmetro "rate_func"
             affects_speed_updaters=True))          # parâmetro "affects_speed_updaters"
-        win.play(Wait(0.6))   # pausa de 0,6 s
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -145,22 +145,22 @@ class ChangeSpeedUpdaterDemo(Scene):
         win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escrever o título
+        win.play(Write(title), run_time=1.0)   # escrever o título
 
         lab5 = Text("ChangeSpeed.add_updater(m, fn)  +  ChangeSpeed(",
                     font_size=30, color=GREY_B)
-        lab6 = Text("    Wait(1.6), speedinfo={0.3:1, 0.55:0.15, 1:1})",
+        lab6 = Text("    Wait(2.5), speedinfo={0.3:1, 0.55:0.15, 1:1})",
                     font_size=30, color=GREY_B)
         lab = VGroup(lab5, lab6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo de assinatura de duas linhas
         m = Dot(radius=0.14, color=YELLOW).move_to(LEFT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.4)   # o rótulo e a trilha aparecem com fade in
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.9)   # o rótulo e a trilha aparecem com fade in
         ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))   # parâmetro "ChangeSpeed.add_updater": anexa um updater que altera a velocidade
-        win.play(ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # parâmetro "speedinfo": câmera lenta de 0,15× no meio
+        win.play(ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # parâmetro "speedinfo": câmera lenta de 0,15× no meio
                              affects_speed_updaters=True))
         m.clear_updaters()   # desanexa o updater
-        win.play(Wait(0.6))   # pausa de 0,6 s
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -216,14 +216,14 @@ class AnimationDemo(Scene):
         win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escrever o título
+        win.play(Write(title), run_time=1.0)   # escrever o título
 
-        lab = Text("Animation(sq, run_time=1.2, rate_func=linear)  # placeholder",
+        lab = Text("Animation(sq, run_time=2.0, rate_func=linear)  # placeholder",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura
         sq = Square(side_length=1.3, color=GREEN).set_fill(GREEN, 0.5).next_to(lab, DOWN, buff=0.6)   # o quadrado verde que fica parado como placeholder
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.4)   # o rótulo e o quadrado aparecem com fade in
-        win.play(Animation(sq, run_time=1.2, rate_func=linear))   # parâmetro "mobject" / "run_time" / "rate_func": ocupa 1,2 segundos
-        win.play(Wait(0.6))   # pausa de 0,6 s
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.9)   # o rótulo e o quadrado aparecem com fade in
+        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # parâmetro "mobject" / "run_time" / "rate_func": ocupa 1,3.2 segundos
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -253,14 +253,14 @@ class RateFuncDemo(Scene):
         win = MLWindow(1920, 1080)   # criar uma janela RTM
         win.scene = self   # vincular a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escrever o título
+        win.play(Write(title), run_time=1.0)   # escrever o título
 
         cols = [RED, BLUE, GREEN, ORANGE]
         names1 = ["linear", "smooth", "rush_into", "rush_from"]
         funcs1 = [linear, smooth, rush_into, rush_from]
-        lab1 = Text("dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)",
+        lab1 = Text("dot.animate(run_time=2.9, rate_func=F).shift(RIGHT*6.4)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # o rótulo aparece com fade in vindo de baixo
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # o rótulo aparece com fade in vindo de baixo
         tracks = VGroup()
         labels1 = VGroup()
         dots1 = []
@@ -271,11 +271,11 @@ class RateFuncDemo(Scene):
             trk.set_stroke(opacity=0.4)
             tracks.add(trk)
             dots1.append(Dot(radius=0.12, color=cols[i]).move_to(trk.get_start()))
-        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.4)   # as quatro trilhas entram no lugar
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.9)   # as quatro trilhas entram no lugar
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs1)])   # parâmetro "rate_func" x4: executando juntos para separar as posições
-        win.play(Wait(0.4))   # pausa para ver o resultado
-        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.3)   # troca o rótulo
+        win.play(Wait(0.9))   # pausa para ver o resultado
+        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.8)   # troca o rótulo
         for d in dots1:   # colocá-los de volta no início sem animação: alterar os atributos diretamente
             d.move_to(LEFT * 3.2 + UP * d.get_center()[1])
         names2 = ["there_and_back", "exponential_decay", "squish(.35,.65)", "wiggle"]
@@ -285,10 +285,10 @@ class RateFuncDemo(Scene):
             labels2.add(Text(nm, font_size=26, color=cols[i]).move_to(LEFT * 5.6 + UP * (0.55 - i * 1.15)))
         lab2 = Text("reset: 4 more rate_funcs (round-trip / overshoot)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura do segundo lote
-        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.3)   # o rótulo do segundo lote aparece com fade in
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.8)   # o rótulo do segundo lote aparece com fade in
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs2)])   # parâmetro "rate_func" x4: ida e volta / decaimento / squish / oscilação
-        win.play(Wait(0.6))   # pausa de 0,6 s
+        win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 

@@ -43,9 +43,10 @@ class FamilyDemo(Scene):
         print("get_family =", len(outer.get_family()), [type(m).__name__ for m in outer.get_family()])   #自身+全部后代
         print("family_members_with_points =", [type(m).__name__ for m in outer.family_members_with_points()])   #只留有顶点的
         print("split =", [type(m).__name__ for m in outer.split()])   #自身(有点时)+直接子对象
+        win.play(FadeIn(outer), run_time=1.0)   #整棵树淡入，先让画面动起来
         for i, m in enumerate(outer.family_members_with_points()):   #真正会被 shift/scale 作用的对象
-            m.set_color([ORANGE, YELLOW, PURPLE][i])   #逐个染色：只有三个方块被染到
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+            win.play(m.animate.set_color([ORANGE, YELLOW, PURPLE][i]), run_time=0.9)   #逐个染色：只有三个方块被染到
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -63,8 +64,8 @@ class PointsDemo(Scene):
         print("空 Group：has_points =", g.has_points(), "has_no_points =", g.has_no_points(), "get_num_points =", g.get_num_points())   #全是“空”
         print("Square：has_points =", sq.has_points(), "get_num_points =", sq.get_num_points())   #方块自带顶点
         print("Text 本身 get_num_points =", txt.get_num_points(), "| 字形 =", [m.get_num_points() for m in txt.submobjects])   #点在字形里
-        win.play(FadeIn(sq), FadeIn(txt), run_time=0.5)   #淡入两个对象
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(sq), FadeIn(txt), run_time=1.0)   #淡入两个对象
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -75,14 +76,14 @@ class SetDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   #一个矩形
         self.add(rect)   #进场景
-        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=0.7)   #“set” 配合 animate：一次改多个属性
+        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=1.3)   #“set” 配合 animate：一次改多个属性
         rect.set(fill_opacity=1.0)   #不加 “animate” 就是瞬间改
         print("rect.width =", rect.width, "| rect.color =", rect.color)   #属性读取验证
         with warnings.catch_warnings(record=True) as w:   #兼容层的 get_foo / set_foo 会发警告
             warnings.simplefilter("always")
             rect.set_width(4.0)   #兼容层写法：能用但会发 DeprecationWarning
             print("兼容层警告 =", [str(x.message)[:24] for x in w])   #看一眼警告内容
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -100,8 +101,8 @@ class SetDefaultDemo(Scene):
         trio.arrange(RIGHT, buff=0.8)   #排成一行，大小差别一眼看出
         self.add(trio)   #进场景
         print("边长：", before.width, after.width, back.width)   #2.0 1.0 2.0
-        win.play(FadeIn(trio), run_time=0.6)   #整组淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(trio), run_time=1.2)   #整组淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -121,12 +122,12 @@ class HooksDemo(Scene):
         duo = VGroup(wc, c)   #两个圆一组
         duo.arrange(DOWN, buff=0.6)   #上下排好
         self.add(duo)   #进场景
-        win.play(FadeIn(duo), run_time=0.5)   #淡入：上面是宽椭圆
+        win.play(FadeIn(duo), run_time=1.0)   #淡入：上面是宽椭圆
         c.reset_points()   #清空所有顶点：圆消失
-        win.play(Wait(0.5))   #停 0.5s 看消失
+        win.play(Wait(1.0))   #停 1.0s 看消失
         c.generate_points()   #重新生成形状：默认圆在原点又出现
         c.init_colors()   #按 “color” 重新初始化样式
-        win.play(Wait(0.5))   #停 0.5s 看结果
+        win.play(Wait(1.6))   #停 1.6s 看结果
         win.close()   #关闭 RTM 窗口
 
 

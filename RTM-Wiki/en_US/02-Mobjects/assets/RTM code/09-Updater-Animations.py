@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Circle, Dot, DecimalNumber,
-    BLUE, RED, GREEN, YELLOW, PURPLE, WHITE,
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
     UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -38,10 +38,15 @@ class UpdateFromFuncDemo(Scene):
         def follow(m):   # called every frame during the animation: pin the label above the dot and show the dot's x coordinate
             m.move_to(dot.get_center() + UP * 1.2)
             m.set_value(round(float(dot.get_x()), 2))
+        cap = Text("no UpdateFromFunc yet: dot moves, readout stays", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #pass 1: deliberately not hooked up; the readout is dead
+        self.add(cap)
+        win.play(dot.animate.shift(RIGHT * 8.0), run_time=2.0)   #dot crosses the screen (label not hooked up yet)
+        cap.become(Text("with UpdateFromFunc: readout refreshes every frame", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=2.0)   #driven every frame for the whole animation
+        win.play(Wait(1.6))   #wait 1.6s
 
-        win.play(dot.animate.shift(RIGHT * 8.0), run_time=1.2)   # the dot crosses the screen (label not attached yet)
-        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=1.2)   # drive the label every frame for the whole animation
-        win.play(Wait(0.3))   # pause 0.3s
         win.close()   # close the RTM window
 
 
@@ -58,8 +63,8 @@ class UpdateAlphaDemo(Scene):
             m.set_color(interpolate_color(BLUE, RED, alpha))
             m.move_to(start + alpha * RIGHT * 3.0)
 
-        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.0)   # alpha goes 0→1 after rate_func
-        win.play(Wait(0.3))   # pause 0.3s
+        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.7)   # alpha goes 0→1 after rate_func
+        win.play(Wait(1.6))   # pause 0.8s
         win.close()   # close the RTM window
 
 
@@ -72,8 +77,8 @@ class MaintainDemo(Scene):
         sat = Circle(color=PURPLE, radius=0.35)   # satellite
         sat.next_to(ref, UP, buff=0.25)   # snap it above the reference first: this is the relative position to keep
         self.add(ref, sat)   # add to the scene
-        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=1.2)   # the relative position stays: they move together
-        win.play(Wait(0.3))   # pause 0.3s
+        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=2.0)   # the relative position stays: they move together
+        win.play(Wait(1.6))   # pause 0.8s
         win.close()   # close the RTM window
 
 

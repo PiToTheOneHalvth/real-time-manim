@@ -37,10 +37,10 @@ class ScreenRectDemo(Scene):
         s2 = ScreenRectangle(height=2.6, color=GREEN).next_to(s1, RIGHT, buff=0.5)   # uma comparação à direita
         self.add(s1, s2)   # adiciona à cena
         print("s1 width, height =", round(s1.width, 2), round(s1.height, 2))   #16:9
-        win.play(FadeIn(s1), FadeIn(s2), run_time=0.5)   # fade in
+        win.play(FadeIn(s1), FadeIn(s2), run_time=1.0)   # fade in
         s2.aspect_ratio = 1.0   # propriedade extra de leitura/escrita: torna-se um quadrado, altura inalterada (tem efeito instantâneo)
         print("s2 after =", round(s2.aspect_ratio, 2), round(s2.width, 2), round(s2.height, 2))   #1.0 2.6 2.6
-        win.play(Wait(0.5))   # pausa para ver o resultado
+        win.play(Wait(1.6))   # pausa para ver o resultado
         win.close()   # fecha a janela RTM
 ```
 
@@ -82,13 +82,13 @@ class FullScreenDemo(Scene):
         txt = Text("SCENE", font_size=48, color=WHITE)   # texto branco
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   # quadrado azul
         self.add(txt, sq)   # adiciona à cena
-        win.play(FadeIn(txt), FadeIn(sq), run_time=0.4)   # faz o conteúdo entrar com fade in
+        win.play(FadeIn(txt), FadeIn(sq), run_time=0.9)   # faz o conteúdo entrar com fade in
         mask = FullScreenRectangle(fill_opacity=0.7, color=BLACK)   # uma máscara de escurecimento cobrindo a tela inteira
         self.add(mask)   # adiciona à cena
-        win.play(FadeIn(mask), run_time=0.5)   # a máscara entra com fade in: a tela inteira escurece
-        win.play(Wait(0.4))   # pausa para ver o efeito da máscara
+        win.play(FadeIn(mask), run_time=1.0)   # a máscara entra com fade in: a tela inteira escurece
+        win.play(Wait(0.9))   # pausa para ver o efeito da máscara
         self.remove(mask)   # retira a máscara
-        win.play(Wait(0.3))   # pausa de 0.3s
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -138,14 +138,17 @@ class BannerDemo(Scene):
         banner.to_edge(DOWN, buff=0.8)   # coloca na parte inferior
         print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # atributos comuns
         self.add(banner)   # adiciona à cena
-        win.play(banner.create(run_time=1.2))   # forma do logo gira e entra + letra M surge com fade in
-        win.play(banner.expand(run_time=1.0, direction="center"))   # expande para o banner "manim" completo
+        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
+                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
+        self.add(cap)
+        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
+        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
         try:
             banner.expand(direction="up")   # uma direção ilegal levanta ValueError
         except ValueError as exc:
             print("expand illegal direction ->", str(exc)[:50])
         print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim só é montado após expandir
-        win.play(Wait(0.4))   # pausa de 0.4s
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 

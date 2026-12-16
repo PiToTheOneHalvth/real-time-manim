@@ -57,27 +57,27 @@ class AreaDemo(Scene):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("06-get_area", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # schreibt den Titel aus
+        win.play(Write(title), run_time=1.0)   # schreibt den Titel aus
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # Koordinatensystem mit Skalenbeschriftung
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # die Parabel
         lab = Text("get_area(x_range=(0,2)) + bounded_graph",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung zur Parameterübersicht
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
-        win.play(Create(quad), run_time=0.7)   # zeichnet die Parabel
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
+        win.play(Create(quad), run_time=1.3)   # zeichnet die Parabel
 
         area = ax.get_area(quad, x_range=(0, 2),   # "get_area": die Fläche von unter der Kurve bis zur x-Achse
                            color=(GREEN_B, GREEN_D), opacity=1)   # Parameter "color"/"opacity": einzelne Farbe, Verlaufsliste und Deckkraft
-        win.play(FadeIn(area), run_time=0.6)   # die grüne Verlaufsfläche blendet ein
-        win.play(FadeOut(area), run_time=0.3)   # entfernt sie, um Platz für die Demo zwischen zwei Kurven zu schaffen
+        win.play(FadeIn(area), run_time=1.2)   # die grüne Verlaufsfläche blendet ein
+        win.play(FadeOut(area), run_time=0.8)   # entfernt sie, um Platz für die Demo zwischen zwei Kurven zu schaffen
 
         bound = ax.plot(lambda x: 3, color=RED)   # die zweite Kurve y=3
         area2 = ax.get_area(quad, x_range=(-1.5, 1.5),   # "get_area" plus "bounded_graph": die Fläche zwischen den beiden Kurven
                             bounded_graph=bound, color=(BLUE_C, GREEN), opacity=0.6)
-        win.play(Create(bound), run_time=0.4)   # zeichnet die obere Begrenzungsgerade
-        win.play(FadeIn(area2), run_time=0.6)   # die Fläche zwischen den beiden Geraden blendet ein
-        win.play(Wait(0.6))   # wartet 0,6 s
+        win.play(Create(bound), run_time=0.9)   # zeichnet die obere Begrenzungsgerade
+        win.play(FadeIn(area2), run_time=1.2)   # die Fläche zwischen den beiden Geraden blendet ein
+        win.play(Wait(1.6))   # wartet 0,1.6 s
         win.close()   # schließt das RTM-Fenster
 ```
 
@@ -150,29 +150,29 @@ class RiemannDemo(Scene):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet die manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("06-get_riemann_rectangles", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # schreibt den Titel aus
+        win.play(Write(title), run_time=1.0)   # schreibt den Titel aus
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # Koordinatensystem mit Skalenbeschriftung
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # die approximierte Parabel
         lab = Text("dx=0.25 left  ->  dx=0.5 center",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung zur Parameterübersicht
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
-        win.play(Create(quad), run_time=0.7)   # zeichnet die Parabel
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # Koordinatensystem und Beschriftung erscheinen gemeinsam
+        win.play(Create(quad), run_time=1.3)   # zeichnet die Parabel
 
         rects = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],   # "get_riemann_rectangles": die Rechteckgruppe der Riemann-Summe
                                           dx=0.25,   # Parameter "dx": Rechteckbreite
                                           input_sample_type="left",   # Parameter "input_sample_type": Abtastung am linken Rand
                                           color=YELLOW)   # Parameter "color": einfarbige Füllung (negative Fläche automatisch farbinvertiert)
-        win.play(FadeIn(rects), run_time=0.6)   # die Rechtecke mit Abtastung am linken Rand blenden ein
-        win.play(FadeOut(rects), run_time=0.3)   # entfernt sie und wechselt zur Abtastung in der Mitte
+        win.play(FadeIn(rects), run_time=1.2)   # die Rechtecke mit Abtastung am linken Rand blenden ein
+        win.play(FadeOut(rects), run_time=0.8)   # entfernt sie und wechselt zur Abtastung in der Mitte
 
         rects2 = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],
                                            dx=0.5,   # breiter, also weniger Rechtecke
                                            input_sample_type="center",   # Abtastung in der Mitte
                                            color=(BLUE, GREEN))   # mehrfarbige Liste: ein Verlauf wird automatisch erzeugt
-        win.play(FadeIn(rects2), run_time=0.6)   # die Rechtecke mit Mittelabtastung + Verlauf blenden ein
-        win.play(Wait(0.6))   # wartet 0,6 s
+        win.play(FadeIn(rects2), run_time=1.2)   # die Rechtecke mit Mittelabtastung + Verlauf blenden ein
+        win.play(Wait(1.6))   # wartet 0,1.6 s
         win.close()   # schließt das RTM-Fenster
 ```
 

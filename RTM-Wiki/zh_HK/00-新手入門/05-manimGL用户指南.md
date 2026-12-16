@@ -34,9 +34,9 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口（默認 1920×1080@60；w、h、fps= 選別的）
         win.scene = self   #把場景綁定給窗口（必須）
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   #淡入一個圓，時長1秒
-        win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   #圓向右移
-        win.play(Wait(0.5))   #等待0.5秒
+        win.play(FadeIn(circle), run_time=1.7)   #淡入一個圓，時長1秒
+        win.play(circle.animate.shift(RIGHT * 3), run_time=1.7)   #圓向右移
+        win.play(Wait(1.6))   #等待0.5秒
         win.close()   #關閉窗口（必須，否則視頻不落盤）
 
 fast_record_scene(MyScene, "my_scene.mp4")#導出到項目目錄下的 my_scene.mp4

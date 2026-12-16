@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # paramètre "x_range" : plage de données et pas ; "length" : longueur totale 8
                          include_numbers=True, include_tip=True)   # paramètres "include_numbers"/"include_tip" : étiquettes numériques + flèche à l'extrémité
         dot = Dot(line.n2p(2), color=RED)   # utilise "n2p" pour convertir la valeur 2 en un point de la scène (voir 01b)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # étiquette décrivant les paramètres
-        win.play(Create(line), run_time=0.8)   # dessine toute la droite numérique (graduations, nombres, flèche)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # le point rouge et l'étiquette apparaissent en fondu
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # déplace le point rouge le long de l'axe jusqu'à la valeur -3
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # puis jusqu'à la valeur 3.5 (il peut s'arrêter entre deux graduations)
-        win.play(Wait(0.6))   # attend 0,6 s
+        win.play(Create(line), run_time=1.5)   # dessine toute la droite numérique (graduations, nombres, flèche)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # le point rouge et l'étiquette apparaissent en fondu
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # déplace le point rouge le long de l'axe jusqu'à la valeur -3
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # puis jusqu'à la valeur 3.5 (il peut s'arrêter entre deux graduations)
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         line = UnitInterval(unit_size=10)   # paramètre "unit_size" : 0~1 remplit 10 unités Manim
         line.add_numbers()   # un pas de 0,1 donne automatiquement des étiquettes à une décimale, et les graduations 0/1 sont allongées
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # étiquette décrivant les paramètres
-        win.play(Create(line), run_time=0.8)   # dessine la droite numérique pour [0,1]
-        win.play(FadeIn(lab), run_time=0.4)   # l'étiquette apparaît en fondu
-        win.play(Wait(0.6))   # attend 0,6 s
+        win.play(Create(line), run_time=1.5)   # dessine la droite numérique pour [0,1]
+        win.play(FadeIn(lab), run_time=0.9)   # l'étiquette apparaît en fondu
+        win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

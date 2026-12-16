@@ -52,10 +52,10 @@ class StreamLinesCreateDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02b-StreamLines-create", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
         lab = Text("sl.create(run_time=..., lag_ratio=...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   #签名标签
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   #标签从下方淡入
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   #场函数
         sl = StreamLines(
             func,                                   #参数 “func”
@@ -65,8 +65,8 @@ class StreamLinesCreateDemo(Scene):
             max_anchors_per_line=15,                #抽稀锚点：创建更快、线更顺
             virtual_time=1,                         #参数 “virtual_time”：轨迹模拟时长
         )
-        win.play(sl.create(run_time=1.4), run_time=1.4)   #逐条随机顺序画出
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(sl.create(run_time=2.3), run_time=2.3)   #逐条随机顺序画出
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 ```
 
@@ -97,10 +97,10 @@ class StreamLinesFlowDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("02b-StreamLines-flow", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
         lab = Text("start_animation(flow_speed=1.5, time_width=0.5) ... end_animation()",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   #签名标签
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   #标签从下方淡入
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   #场函数
         sl = StreamLines(
             func,                                   #参数 “func”
@@ -110,11 +110,11 @@ class StreamLinesFlowDemo(Scene):
             max_anchors_per_line=15,                #抽稀锚点
             virtual_time=1,                         #参数 “virtual_time”
         )
-        win.play(sl.create(run_time=0.8), run_time=0.8)   #先把流线画出来
+        win.play(sl.create(run_time=1.5), run_time=1.5)   #先把流线画出来
         self.add(sl)   #把 “sl” 收进场景：updater 挂在它身上，不 add 就整片黑屏
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   #参数 “flow_speed” / “time_width”
-        win.play(Wait(2.0))   #光点沿线持续流动 2 秒
-        win.play(sl.end_animation(), run_time=0.6)   #平滑收束持续动画
+        win.play(Wait(3.2))   #光点沿线持续流动 3.2 秒
+        win.play(sl.end_animation(), run_time=1.2)   #平滑收束持续动画
         win.close()   #关闭 RTM 窗口
 ```
 

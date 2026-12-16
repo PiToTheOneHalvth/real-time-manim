@@ -75,7 +75,7 @@ class C2PDemo(Scene):
         win = MLWindow(1920, 1080)   # crea una ventana RTM
         win.scene = self   # vincula la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("03-c2p-p2c", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribe el título
+        win.play(Write(title), run_time=1.0)   # escribe el título
 
         ax = Axes(x_range=[-4, 4, 1], y_range=[-3, 3, 1],
                   x_length=8, y_length=5, tips=False)   # sistema de coordenadas sin flechas
@@ -83,26 +83,26 @@ class C2PDemo(Scene):
         labels = ax.get_axis_labels("x", "y")   # nombres de los ejes
         lab = Text("p = ax.c2p(2, 1.5)   coords = ax.p2c(p)",
                    font_size=26, color=GREY_B).to_edge(DOWN)   # etiqueta con la descripción del método
-        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=0.8)   # el sistema de coordenadas y las etiquetas aparecen juntos
+        win.play(Create(ax), FadeIn(labels), FadeIn(lab), run_time=1.5)   # el sistema de coordenadas y las etiquetas aparecen juntos
 
         p = ax.c2p(2, 1.5)   # "c2p": coordenadas de datos -> coordenadas de pantalla, la única forma correcta de colocar elementos
         dot = Dot(p, color=GREEN)   # un punto verde en el resultado de c2p
         coords = ax.p2c(p)   # "p2c": coordenadas de pantalla -> coordenadas de datos (la inversa de c2p)
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # muestra en pantalla el resultado de la lectura inversa
-                       font_size=28, color=GREEN).next_to(dot, UR, buff=0.2)
-        win.play(FadeIn(dot), FadeIn(readout), run_time=0.5)   # el punto verde y el texto de lectura inversa aparecen con fundido
-        win.play(Wait(0.6))   # pausa de 0.6 s para ver el resultado de la lectura inversa
+                       font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
+        win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # el punto verde y el texto de lectura inversa aparecen con fundido
+        win.play(Wait(1.2))   # pausa de 1.2 s para ver el resultado de la lectura inversa
 
         q = ax @ (1, -2)   # la forma "@": equivalente a ax.c2p(1, -2)
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # autocomprobación de ida y vuelta: p2c(c2p(x)) == x
         dot2 = Dot(q, color=YELLOW)   # un punto amarillo en el resultado de @
         tag2 = Text("ax @ (1,-2)", font_size=26, color=YELLOW).next_to(dot2, DL, buff=0.2)
-        win.play(FadeIn(dot2), FadeIn(tag2), run_time=0.5)   # el punto amarillo y la etiqueta aparecen con fundido
+        win.play(FadeIn(dot2), FadeIn(tag2), run_time=1.0)   # el punto amarillo y la etiqueta aparecen con fundido
 
         batch = ax.c2p([-3, 0, 3], [-2, 0, 2])   # conversión por lotes: pase dos arreglos de igual longitud para calcular 3 puntos a la vez
         dots3 = VGroup(*[Dot(pt, color=BLUE) for pt in batch])   # tres puntos azules colocados sobre la diagonal
-        win.play(FadeIn(dots3), run_time=0.4)   # los tres puntos azules aparecen con fundido
-        win.play(Wait(0.6))   # espere 0.6 s
+        win.play(FadeIn(dots3), run_time=0.9)   # los tres puntos azules aparecen con fundido
+        win.play(Wait(1.6))   # espere 1.6 s
         win.close()   # cierra la ventana RTM
 ```
 

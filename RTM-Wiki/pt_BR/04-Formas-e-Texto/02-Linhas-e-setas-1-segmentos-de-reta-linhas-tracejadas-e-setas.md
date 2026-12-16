@@ -71,38 +71,38 @@ class LinesDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02-Line / DashedLine / TangentLine / Elbow", font_size=28, color=YELLOW)
         title.to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Line: start e end + path_arc curva a "linha reta" ——
         ln = Line([-5.6, 2.2, 0], [0.4, 2.2, 0], stroke_width=6, color=YELLOW)   # path_arc=0 padrão: reta
         c1 = Text("Line(start, end)", font_size=22, color=GREY_B).next_to(ln, DOWN, buff=0.15)
-        win.play(Create(ln), FadeIn(c1), run_time=0.6)   # desenha a linha reta + legenda
+        win.play(Create(ln), FadeIn(c1), run_time=1.2)   # desenha a linha reta + legenda
 
         ln2 = Line([-5.6, 0.9, 0], [0.4, 0.9, 0], path_arc=0.6, stroke_width=6, color=ORANGE)   # mesmos pontos extremos, path_arc≠0 a curva em um arco
         c2 = Text("Line(path_arc=0.6)", font_size=22, color=GREY_B).next_to(ln2, DOWN, buff=0.15)
-        win.play(Create(ln2), FadeIn(c2), run_time=0.6)   # desenha o arco + legenda
+        win.play(Create(ln2), FadeIn(c2), run_time=1.2)   # desenha o arco + legenda
 
         # —— DashedLine: dash_length / dashed_ratio ——
         dl = DashedLine([-5.6, -0.7, 0], [0.4, -0.7, 0], dash_length=0.15,
                        dashed_ratio=0.55, color=TEAL, stroke_width=5)   # traço 0.15, fração sólida 0.55
         c3 = Text("DashedLine(dash_length=0.15)", font_size=22, color=GREY_B).next_to(dl, DOWN, buff=0.15)
-        win.play(Create(dl), FadeIn(c3), run_time=0.6)   # desenha a linha tracejada + legenda
+        win.play(Create(dl), FadeIn(c3), run_time=1.2)   # desenha a linha tracejada + legenda
 
         # —— TangentLine: a tangente à curva em alpha ——
         arc = Arc(radius=1.0, start_angle=-PI / 3, angle=2 * PI / 3, color=BLUE, stroke_width=6)
         arc.shift([4.6, 1.9, 0])   # coloca um arco no canto superior direito
         tl = TangentLine(arc, 0.5, length=2.4, color=RED, stroke_width=6)   # a tangente no ponto médio do arco (alpha=0.5)
         c4 = Text("TangentLine(arc, 0.5)", font_size=22, color=GREY_B).move_to([4.6, 0.3, 0])   # abaixo da tangente
-        win.play(Create(arc), run_time=0.5)   # desenha o arco primeiro
-        win.play(Create(tl), FadeIn(c4), run_time=0.6)   # depois a tangente + legenda
+        win.play(Create(arc), run_time=1.0)   # desenha o arco primeiro
+        win.play(Create(tl), FadeIn(c4), run_time=1.2)   # depois a tangente + legenda
 
         # —— Elbow: um canto em ângulo reto (angle gira a direção) ——
         e1 = Elbow(width=0.5, angle=0, color=GREEN, stroke_width=6).shift([3.8, -1.9, 0])   # orientação original
         e2 = Elbow(width=0.5, angle=PI / 2, color=GREEN, stroke_width=6).shift([5.4, -1.9, 0])   # girado 90°
         c5 = Text("Elbow(angle=0 / PI/2)", font_size=22, color=GREY_B).move_to([4.6, -2.9, 0])
-        win.play(FadeIn(e1), FadeIn(e2), run_time=0.5)   # os dois cantos aparecem juntos
-        win.play(FadeIn(c5), run_time=0.3)   # faz a legenda aparecer
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(FadeIn(e1), FadeIn(e2), run_time=1.0)   # os dois cantos aparecem juntos
+        win.play(FadeIn(c5), run_time=0.8)   # faz a legenda aparecer
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -168,33 +168,33 @@ class ArrowsDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02-Arrow / Vector / DoubleArrow", font_size=30, color=YELLOW)
         title.to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Arrow: as razões são controladas automaticamente, uma linha curta nunca parece desequilibrada ——
         a1 = Arrow([-5.6, 2.0, 0], [0.6, 2.0, 0], color=BLUE, buff=0)   # comprimento comum
         c1 = Text("Arrow(start, end, buff=0)", font_size=22, color=GREY_B).next_to(a1, DOWN, buff=0.15)
-        win.play(Create(a1), FadeIn(c1), run_time=0.7)   # desenha a seta comum + legenda
+        win.play(Create(a1), FadeIn(c1), run_time=1.3)   # desenha a seta comum + legenda
 
         a2 = Arrow([-5.6, 0.6, 0], [-2.4, 0.6, 0], color=RED, buff=0, stroke_width=14)   # curta e grossa: a razão da ponta é limitada automaticamente
         c2 = Text("short arrow + stroke_width=14", font_size=22, color=GREY_B).next_to(a2, DOWN, buff=0.15)
-        win.play(Create(a2), FadeIn(c2), run_time=0.7)   # desenha a seta curta e grossa + legenda
+        win.play(Create(a2), FadeIn(c2), run_time=1.3)   # desenha a seta curta e grossa + legenda
 
         # —— DoubleArrow: uma ponta em ambas as extremidades ——
         da = DoubleArrow([3.4, 2.0, 0], [6.6, 2.0, 0], color=PURPLE, buff=0)   # de duas pontas (uma linha de cota, movida para a direita para abrir espaço para o rótulo de coordenadas)
         c3 = Text("DoubleArrow", font_size=22, color=GREY_B).next_to(da, DOWN, buff=0.15)
-        win.play(Create(da), FadeIn(c3), run_time=0.7)   # desenha a seta de duas pontas + legenda
+        win.play(Create(da), FadeIn(c3), run_time=1.3)   # desenha a seta de duas pontas + legenda
 
         # —— Vector: começa na origem + coordinate_label rotula as coordenadas ——
         v = Vector([2.4, 1.4, 0], color=GREEN).shift([-4.8, -1.7, 0])   # vetor de direção (da "origem" em direção ao destino)
         c4 = Text("Vector([2.4, 1.4])", font_size=22, color=GREY_B).move_to([-4.4, -3.0, 0])
-        win.play(Create(v), FadeIn(c4), run_time=0.7)   # desenha o vetor + legenda
+        win.play(Create(v), FadeIn(c4), run_time=1.3)   # desenha o vetor + legenda
 
         v2 = Vector([2, 1, 0], color=TEAL)   # coloca na origem: coordinate_label arredonda as coordenadas de mundo da extremidade
         lab = v2.coordinate_label(color=WHITE).next_to(v2.get_end(), UR, buff=0.2)   # rótulo (2, 1) ao lado da extremidade
         c5 = Text("coordinate_label()", font_size=22, color=GREY_B).move_to([1.4, -0.9, 0])
-        win.play(Create(v2), run_time=0.5)   # desenha o vetor
-        win.play(FadeIn(lab), FadeIn(c5), run_time=0.5)   # o rótulo de coordenadas + legenda
-        win.play(Wait(0.6))   # pausa de 0.6s
+        win.play(Create(v2), run_time=1.0)   # desenha o vetor
+        win.play(FadeIn(lab), FadeIn(c5), run_time=1.0)   # o rótulo de coordenadas + legenda
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 

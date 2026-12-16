@@ -89,26 +89,16 @@ class SceneFormDemo(Scene):
         self.add(label)   # das Label in die Szene einfügen
         win.play(Create(sq), run_time=0.8)   # das Quadrat zeichnen
         win.play(sq.animate.scale(1.2), run_time=0.6)   # das Quadrat vergrößern
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Wait(0.5))   # 0,0.5 s warten
         win.close()   # das RTM-Fenster schließen
 
 
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   # gleiche Szene, auf die Instanzform geändert
 
 
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   # gleiche Szene, auf die Callable-ohne-Argumente-Form geändert
 
 
-def run_callable():
-    SceneFormCallable().construct()   # Callable-ohne-Argumente-Form: eine Funktion ohne Argumente, die die Szene bis zum Ende ausführt
 
 
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   # Klasse: die häufigste Form
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   # Instanz: selbst erstellen und übergeben
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   # Callable ohne Argumente: der gesamte Ablauf wird von Ihnen geschrieben
 ```
 
 Was dieser Code tut: Die drei Unterklassen tauschen nur das Label gegen `scene = class` / `scene = instance` / `scene = callable` aus, und der Szeneninhalt ist exakt derselbe; anschließend zeichnen drei `fast_record_scene`-Aufrufe ihn in den drei Formen **Klasse, Instanz, Callable ohne Argumente** auf, und die drei erzeugten Clips entsprechen den drei Panels im Video.
@@ -140,7 +130,7 @@ class OutPathDemo(Scene):
         self.add(label)   # das Label in die Szene einfügen
         win.play(Create(sq), run_time=0.8)   # das Quadrat zeichnen
         win.play(sq.animate.scale(1.2), run_time=0.6)   # das Quadrat vergrößern
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Wait(0.5))   # 0,0.5 s warten
         win.close()   # das RTM-Fenster schließen
 
 
@@ -181,17 +171,12 @@ class FpsDemo(Scene):
         self.add(label)   # das Label in die Szene einfügen
         win.play(Create(sq), run_time=0.8)   # das Quadrat zeichnen
         win.play(sq.animate.scale(1.2), run_time=0.6)   # das Quadrat vergrößern
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Wait(0.5))   # 0,0.5 s warten
         win.close()   # das RTM-Fenster schließen
 
 
-class FpsDemo60(FpsDemo):
-    FPS = 60   # gleiche Szene, fordert 60 fps an
 
 
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   #fps=30: gibt 30 fps aus (auch das Frame-Raster wird auf 30 umgestellt)
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   #fps=60: gleiche Szene, 114 Frames
 ```
 
 Was dieser Code tut: Die beiden Clips unterscheiden sich nur in `fps=30` / `fps=60` im Aufruf (die Szene schreibt die Zahl nur auf das Label). Der Unterschied liegt ganz auf der Zeitachse: der 30-fps-Clip hat in 1,90 s nur 57 Frames, der 60-fps-Clip 114 Frames, und die Bewegung ist auf dem Bildschirm gleich schnell.
@@ -280,12 +265,22 @@ class RecordSceneDemo(Scene):
         self.add(label)   # das Label in die Szene einfügen
         win.play(Create(sq), run_time=0.8)   # das Quadrat zeichnen
         win.play(sq.animate.scale(1.2), run_time=0.6)   # das Quadrat vergrößern
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Wait(0.5))   # 0,0.5 s warten
         win.close()   # das RTM-Fenster schließen
 
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # Live-Aufzeichnung mit sichtbarem Fenster: ein Fenster anzeigen, nach Echtzeit ausführen
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
+    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
+    except FileExistsError as exc:
+        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 Was dieser Code tut: Der Szeneninhalt ist derselbe wie zuvor (das Label ist auf `record_scene = live window` geändert), aber die Aufzeichnung erfolgt über `record_scene` — Sie sehen, wie das Fenster wirklich erscheint und die Animation bis zum Ende abspielt, die Konsole gibt `[Record] Recording to ... at 60 fps` aus, und am Ende meldet sie `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -294,9 +289,7 @@ Das Timing des Ausgabevideos entspricht der realen Wiedergabe.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> Hinweis: Die **Framezahl der Live-Aufzeichnung ist nicht garantiert mit dem Offline-Rendering ausgerichtet** — sie richtet sich nach der Wanduhr (einschließlich Start-/Abschlusszeit des Fensters), und die Aufnahmegeschwindigkeit ist auch durch die Maschinenleistung begrenzt (auf dieser Maschine gemessen etwa 6,5 Bilder/Sekunde Aufnahme; der Clip wird nach tatsächlicher Dauer auf 60 fps umgelegt, daher ist das Bild etwas ruckelig, aber der Rhythmus stimmt: 130 Frames / 2,17 s, verglichen mit den 114 Frames / 1,90 s offline).
->
-> Für Frame-genaue reproduzierbare Ausgabe verwenden Sie `fast_record_scene`.
+> Hinweis: `record_scene` erfasst **Bild für Bild** — der Render-Thread liest pro gezeichnetem Frame einmal den Framebuffer und speist ihn direkt in den Encoder; die Frame-Anzahl entspricht daher dem Offline-Rendering (auf dieser Maschine gemessen: 114 Frames / 1,90 s, so lang wie der Offline-Clip). Dafür braucht es ein sichtbares Fenster; für exakte, reproduzierbare Ausgabe ohne Fenster `fast_record_scene` verwenden.
 
 ### Encoder-Parameter (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
 
@@ -438,21 +431,15 @@ class MLWindowDemo(Scene):
         self.add(label)   # das Label in die Szene einfügen
         win.play(Create(sq), run_time=0.8)   # das Quadrat zeichnen
         win.play(sq.animate.scale(1.2), run_time=0.6)   # das Quadrat vergrößern
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Wait(0.5))   # 0,0.5 s warten
         win.close()   # das RTM-Fenster schließen
 
 
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   # auf 1:1 umstellen: die Bildbreite folgt dem Pixel-Seitenverhältnis zu 8 (frame_width = 8 * w / h)
-    W, H = 1080, 1080   # quadratische Ausgabe: to_edge(UP) / Zentrierung bleiben wie bei ManimCE
 
 
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   #hidden=True: das Fenster erscheint nie (für Größen, die nicht auf den Bildschirm passen)
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   #1:1-Ausgabe: die Position zentrierter Elemente bestimmt frame_width
 ```
 
-Was dieser Code tut: `MLWindowDemo` fordert `MLWindow(1920, 1080)` an, `MLWindowBig` fordert `MLWindow(1080, 1080)`; beide laufen mit `hidden=True` (offline mit voller Geschwindigkeit, kein Popup), und das Label schreibt die angeforderte Größe auf das Bild.
+Was dieser Code tut: `MLWindowDemo` fordert `MLWindow(960, 540)` an, `MLWindowBig` fordert `MLWindow(1080, 1080)`; beide laufen mit `hidden=True` (offline mit voller Geschwindigkeit, kein Popup), und das Label schreibt die angeforderte Größe auf das Bild.
 
 960×540 (16:9):
 
@@ -535,7 +522,7 @@ Dieser Abschnitt hat keinen Clip: Jeder seiner Parameter teilt Name und Bedeutun
 
 Die Hintergrundfarbe ist der einzige verdrahtete Config-Schlüssel, siehe [01-Qualität-und-Ausgabe](01-Qualität-und-Ausgabe.md).
 
-Clip-Status: `scene_forms` 342 Frames / 5,70 s, `out_path` 114 Frames / 1,90 s, `fps-30` 57 Frames / 1,90 s (30 fps), `fps-60` 114 Frames / 1,90 s, `mlwindow-540` und `mlwindow-1080` je 114 Frames / 1,90 s; `record_scene` 130 Frames / 2,17 s. Die Bilder der beiden fps-Clips sind Frame für Frame deckungsgleich, nur die Framezahl unterscheidet sich — genau das ist der Beweis, dass die Bildrate wirklich übernommen wird.
+Clip-Status: `scene_forms` 342 Frames / 5,70 s, `out_path` 114 Frames / 1,90 s, `fps-30` 57 Frames / 1,90 s (30 fps), `fps-60` 114 Frames / 1,90 s, `mlwindow-540` und `mlwindow-1080` je 114 Frames / 1,90 s; `record_scene` 114 Frames / 1,90 s. Die Bilder der beiden fps-Clips sind Frame für Frame deckungsgleich, nur die Framezahl unterscheidet sich — genau das ist der Beweis, dass die Bildrate wirklich übernommen wird.
 
 ---
 

@@ -34,6 +34,7 @@ class Unwrite(Write):
                 sub_alpha = self.get_sub_alpha(alpha, idx, num_subs)
                 letter_alphas[i] = self.rate_func(1.0 - sub_alpha)
             mob._letter_alphas = letter_alphas
+            mob.__dict__.pop('_letter_alphas_precut', None)
         else:
             mob._vulkan_progress = self.rate_func(1.0 - alpha)
 

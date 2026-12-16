@@ -35,39 +35,39 @@ class ImageDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-ImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
         photo = os.path.join(ASSETS, "demo_photo.png")   # the "filename_or_array" parameter: the image path
 
         # —— default: scale_to_resolution=1080 ——
-        a = ImageMobject(photo).scale(1.1).move_to([-4.4, 0.9, 0])
+        a = ImageMobject(photo).scale_to_fit_width(3.6).move_to([-4.4, 0.9, 0])
         cap = Text("default", font_size=18, color=GREY_B).next_to(a, DOWN, buff=0.3)
-        win.play(FadeIn(a), FadeIn(cap), run_time=0.5)
+        win.play(FadeIn(a), FadeIn(cap), run_time=1.0)
 
         # —— scale_to_resolution turned down + NEAREST resampling: pixelation ——
         b = ImageMobject(photo, scale_to_resolution=120)   # the "scale_to_resolution" parameter
         b.set_resampling_algorithm(Image.Resampling.NEAREST)   # the "set_resampling_algorithm" method
-        b.scale(1.1).move_to([0, 0.9, 0])
+        b.scale_to_fit_width(3.6).move_to([0, 0.9, 0])
         cap2 = Text("scale_to_resolution=120 + NEAREST", font_size=18, color=GREY_B).next_to(b, DOWN, buff=0.3)
-        win.play(FadeIn(b), FadeIn(cap2), run_time=0.5)
+        win.play(FadeIn(b), FadeIn(cap2), run_time=1.0)
 
         # —— invert=True: invert the colours ——
-        c = ImageMobject(photo, invert=True).scale(1.1).move_to([4.4, 0.9, 0])   # the "invert" parameter
+        c = ImageMobject(photo, invert=True).scale_to_fit_width(3.6).move_to([4.4, 0.9, 0])   # the "invert" parameter
         cap3 = Text("invert=True", font_size=18, color=GREY_B).next_to(c, DOWN, buff=0.3)
-        win.play(FadeIn(c), FadeIn(cap3), run_time=0.5)
+        win.play(FadeIn(c), FadeIn(cap3), run_time=1.0)
 
         # —— set_opacity + image_mode: overlay semi-transparently on another one ——
-        d = ImageMobject(photo, image_mode="RGB").scale(1.1).move_to([-1.4, -1.9, 0])   # the "image_mode" parameter
-        e = ImageMobject(photo).scale(1.1).move_to([-0.2, -1.9, 0])   # the one underneath
+        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(3.0).move_to([-1.4, -1.9, 0])   # the "image_mode" parameter
+        e = ImageMobject(photo).scale_to_fit_width(3.0).move_to([-0.2, -1.9, 0])   # the one underneath
         d.set_opacity(0.5)   # the "set_opacity(alpha)" method
         cap4 = Text("set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.3)
-        win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=0.6)
+        win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=1.2)
 
         # —— get_pixel_array: print the shape of the pixel array as a reading ——
         arr = d.get_pixel_array()   # the "get_pixel_array()" method
         cap5 = Text("pixel_array %s %s" % (arr.shape, arr.dtype),
                     font_size=18, color=GREY_B).next_to(e, DOWN, buff=1.0)
-        win.play(FadeIn(cap5), run_time=0.4)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(FadeIn(cap5), run_time=0.9)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -77,27 +77,27 @@ class ImageFromCameraDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-ImageMobjectFromCamera", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— place a few objects in the scene first, then "photograph" them with the camera ——
         sq = Square(side_length=1.5, color=BLUE).move_to([-2.4, 1.4, 0])
         tri = Triangle(color=GREEN).scale(0.9).move_to([0.4, 1.4, 0])
         dot = Dot([2.6, 1.4, 0], color=ORANGE, radius=0.35)
-        win.play(Create(sq), Create(tri), FadeIn(dot), run_time=0.5)
+        win.play(Create(sq), Create(tri), FadeIn(dot), run_time=1.0)
         self.camera.capture_mobject(VGroup(sq, tri, dot))   # draw these three objects into the camera's pixel array
 
         # —— default_display_frame_config: specify the frame style at construction ——
         img = ImageMobjectFromCamera(self.camera,
                                      default_display_frame_config={"stroke_width": 6, "stroke_color": YELLOW, "buff": 0})   # the "camera / default_display_frame_config" parameters
         img.set(height=2.4).move_to([-3.6, -1.3, 0])
-        win.play(FadeIn(img), run_time=0.7)   # the frame is a thick yellow one
+        win.play(FadeIn(img), run_time=1.3)   # the frame is a thick yellow one
 
         # —— add_display_frame: add the frame afterwards (can override the style) ——
         img2 = ImageMobjectFromCamera(self.camera)   # the "camera" parameter
         img2.set(height=2.4).move_to([0.8, -1.3, 0])
         img2.add_display_frame(stroke_color=TEAL, buff=0.1)   # the "add_display_frame(**kwargs)" method
-        win.play(FadeIn(img2), run_time=0.7)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(FadeIn(img2), run_time=1.3)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -107,29 +107,29 @@ class AbstractImageDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-AbstractImageMobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
         photo = os.path.join(ASSETS, "demo_photo.png")
 
         # —— an abstract base class is not constructed directly: take a concrete instance and use its methods ——
         img = ImageMobject(photo, scale_to_resolution=200, pixel_array_dtype="uint8")   # the "scale_to_resolution / pixel_array_dtype" parameters
         img.set_resampling_algorithm(Image.Resampling.NEAREST)   # the "set_resampling_algorithm" method
-        img.scale(1.3).move_to([-3.4, 0.4, 0])
+        img.scale_to_fit_width(4.6).move_to([-3.4, 0.4, 0])   #fit to width: native width is pixels/100; scale(1.3) floods the screen
         arr = img.get_pixel_array()   # the "get_pixel_array()" method
         cap = Text("dtype=%s shape=%s" % (arr.dtype, arr.shape),
                    font_size=18, color=GREY_B).next_to(img, DOWN, buff=0.35)
-        win.play(FadeIn(img), FadeIn(cap), run_time=0.6)
+        win.play(FadeIn(img), FadeIn(cap), run_time=1.2)
 
         # —— set_color: tint the whole thing ——
         img.set_color(RED)   # the "set_color(color)" method
         cap2 = Text("set_color(RED)", font_size=18, color=GREY_B).next_to(cap, DOWN, buff=0.2)
-        win.play(FadeIn(cap2), run_time=0.4)
+        win.play(FadeIn(cap2), run_time=0.9)
 
         # —— the same image with a different resampling algorithm (BICUBIC): smoother edges ——
         img2 = ImageMobject(photo, scale_to_resolution=200, resampling_algorithm=Image.Resampling.BICUBIC)   # the "resampling_algorithm" parameter
         img2.set(height=img.height).move_to([2.6, 0.4, 0])
         cap3 = Text("resampling=BICUBIC", font_size=18, color=GREY_B).next_to(img2, DOWN, buff=0.35)
-        win.play(FadeIn(img2), FadeIn(cap3), run_time=0.5)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(FadeIn(img2), FadeIn(cap3), run_time=1.0)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -139,24 +139,24 @@ class SVGDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-SVGMobject", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
         icon_path = os.path.join(ASSETS, "demo_icon.svg")   # the "file_name" parameter
 
         # —— default: height=2, should_center=True ——
         i1 = SVGMobject(icon_path).move_to([-5.4, 0.9, 0])
-        win.play(FadeIn(i1), FadeIn(Text("default", font_size=18, color=GREY_B).next_to(i1, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i1), FadeIn(Text("default", font_size=18, color=GREY_B).next_to(i1, DOWN, buff=0.2)), run_time=1.0)
 
         # —— height / color: just change the height and unify the colour ——
         i2 = SVGMobject(icon_path, height=1.1, color=WHITE).move_to([-2.8, 0.9, 0])   # the "height / color" parameters
-        win.play(FadeIn(i2), FadeIn(Text("height=1.1 color=WHITE", font_size=18, color=GREY_B).next_to(i2, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i2), FadeIn(Text("height=1.1 color=WHITE", font_size=18, color=GREY_B).next_to(i2, DOWN, buff=0.2)), run_time=1.0)
 
         # —— width: scale by width (choose one of height and width) ——
         i3 = SVGMobject(icon_path, width=2.2).move_to([0.2, 0.9, 0])   # the "width" parameter
-        win.play(FadeIn(i3), FadeIn(Text("width=2.2", font_size=18, color=GREY_B).next_to(i3, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i3), FadeIn(Text("width=2.2", font_size=18, color=GREY_B).next_to(i3, DOWN, buff=0.2)), run_time=1.0)
 
         # —— should_center=False: no longer centred (the origin stays at the file's origin) ——
         i4 = SVGMobject(icon_path, height=1.1, should_center=False).move_to([2.6, 0.9, 0])   # the "should_center" parameter
-        win.play(FadeIn(i4), FadeIn(Text("should_center=False", font_size=18, color=GREY_B).next_to(i4, DOWN, buff=0.2)), run_time=0.5)
+        win.play(FadeIn(i4), FadeIn(Text("should_center=False", font_size=18, color=GREY_B).next_to(i4, DOWN, buff=0.2)), run_time=1.0)
 
         # —— the fill/stroke set + opacity ——
         i5 = SVGMobject(icon_path, height=1.5, opacity=0.6, fill_color=TEAL, fill_opacity=0.8,
@@ -178,7 +178,7 @@ class SVGDemo(Scene):
         i7[0].set_color(PURPLE)   # the first path (the star)
         i7[1].set_color(GREEN)   # the second path (the circle)
         win.play(FadeIn(i7), FadeIn(Text("i7[0] / i7[1] recoloured", font_size=18, color=GREY_B).next_to(i7, DOWN, buff=0.2)), run_time=0.6)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -188,32 +188,32 @@ class SVGPathDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("15-VMobjectFromSVGPath", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— path_obj must be an already-parsed svgelements.Path (passing a string directly raises) ——
         tri = VMobjectFromSVGPath(se.Path("M 0 0 L 2 0 L 2 2 Z"), color=TEAL).move_to([-4.4, 1.0, 0])   # the "path_obj" parameter
-        win.play(Create(tri), FadeIn(Text("se.Path(\"M 0 0 L 2 0 L 2 2 Z\")", font_size=18, color=GREY_B).next_to(tri, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(tri), FadeIn(Text("se.Path(\"M 0 0 L 2 0 L 2 2 Z\")", font_size=18, color=GREY_B).next_to(tri, DOWN, buff=0.25)), run_time=1.2)
 
         # —— long_lines: how long straight segments are split ——
         curve = VMobjectFromSVGPath(se.Path("M 0 0 C 1 0 2 1 2 2 L 5 2 Z"),
                                     long_lines=True, color=GOLD).move_to([-0.9, 1.0, 0])   # the "long_lines" parameter
-        win.play(Create(curve), FadeIn(Text("long_lines=True", font_size=18, color=GREY_B).next_to(curve, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(curve), FadeIn(Text("long_lines=True", font_size=18, color=GREY_B).next_to(curve, DOWN, buff=0.25)), run_time=1.2)
 
         # —— should_subdivide_sharp_curves: subdivide at sharp corners ——
         sharp = VMobjectFromSVGPath(se.Path("M 0 0 L 2 0 L 2 2 L 0 2 Z"),
                                     should_subdivide_sharp_curves=True, color=ORANGE).move_to([2.8, 1.0, 0])   # the "should_subdivide_sharp_curves" parameter
-        win.play(Create(sharp), FadeIn(Text("should_subdivide_sharp_curves=True", font_size=18, color=GREY_B).next_to(sharp, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(sharp), FadeIn(Text("should_subdivide_sharp_curves=True", font_size=18, color=GREY_B).next_to(sharp, DOWN, buff=0.25)), run_time=1.2)
 
         # —— should_remove_null_curves: drop zero-length segments ——
         nulls = VMobjectFromSVGPath(se.Path("M 0 0 L 0 0 L 2 0 L 2 0 L 2 2 Z"),
                                     should_remove_null_curves=True, color=PURPLE).move_to([-3.0, -2.0, 0])   # the "should_remove_null_curves" parameter
-        win.play(Create(nulls), FadeIn(Text("should_remove_null_curves=True", font_size=18, color=GREY_B).next_to(nulls, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(nulls), FadeIn(Text("should_remove_null_curves=True", font_size=18, color=GREY_B).next_to(nulls, DOWN, buff=0.25)), run_time=1.2)
 
         # —— a d copied out of an SVG file can be used the same way ——
         star = VMobjectFromSVGPath(se.Path("M 60 8 L 74 45 L 114 45 L 82 68 L 94 106 L 60 82 L 26 106 L 38 68 L 6 45 L 46 45 Z"),
                                    color=YELLOW).scale(0.02).move_to([1.2, -2.0, 0])
         win.play(Create(star), FadeIn(Text("d copied from demo_icon.svg", font_size=18, color=GREY_B).next_to(star, DOWN, buff=0.25)), run_time=0.6)
-        win.play(Wait(0.4))   # hold to see the result
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 

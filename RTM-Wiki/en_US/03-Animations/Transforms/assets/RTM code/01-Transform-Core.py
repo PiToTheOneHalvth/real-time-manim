@@ -74,7 +74,7 @@ class Page_01_Transform_Core(Scene):
         win.scene = self                          # param win.scene
 
         title = Text("Transform core · turn A into B", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. Transform: every documented parameter passed explicitly; source and target differ in shape / position / colour ---
         lab1 = VGroup(
@@ -84,8 +84,8 @@ class Page_01_Transform_Core(Scene):
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq = Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         circ = Circle(radius=0.8, color=GREEN).set_fill(GREEN, 0.6).move_to(RIGHT * 2.8 + DOWN * 0.4)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         win.play(                                                    # point-set interpolation plus an arc path
             Transform(sq, circ,                                     # params mobject / target_mobject ✓
                       path_func=None,                               # param path_func=None ✓ (the next step swaps in a custom function)
@@ -93,52 +93,52 @@ class Page_01_Transform_Core(Scene):
                       path_arc_axis=OUT,                            # param path_arc_axis ✓ (always the z-axis in 2D)
                       path_arc_centers=None,                        # param path_arc_centers ✓ (see "Not demonstrated")
                       replace_mobject_with_target_in_scene=False,   # param ✓ (default; when done the source stays in the scene)
-                      run_time=1.5),                                # param run_time / **kwargs ✓
-            run_time=1.5,
+                      run_time=2.4),                                # param run_time / **kwargs ✓
+            run_time=2.4,
         )
-        win.play(FadeOut(VGroup(lab1, sq)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab1, sq)), run_time=1.0)
 
         # --- 2. Transform's path_func: a custom interpolation path ---
         lab2 = VGroup(
             Text("Transform(sq2, tri, path_func=arc_up,", font_size=30, color=GREY_B),
-            Text("                      run_time=1.3)", font_size=30, color=GREY_B),
+            Text("                      run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq2 = Square(side_length=1.2, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         tri = Triangle(color=RED).scale(0.8).set_fill(RED, 0.6).move_to(RIGHT * 3.2 + DOWN * 1.2)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Create(sq2), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Create(sq2), run_time=1.0)
         win.play(                                     # the interpolated points arc up along the custom path, then come back down
-            Transform(sq2, tri, path_func=arc_up, run_time=1.3),
-            run_time=1.3,
+            Transform(sq2, tri, path_func=arc_up, run_time=2.1),
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(lab2, sq2)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab2, sq2)), run_time=1.0)
 
         # --- 3. ReplacementTransform: when done the source disappears and the target takes over the scene ---
         lab3 = VGroup(
             Text("ReplacementTransform(left, right,", font_size=30, color=GREY_B),
-            Text("                     run_time=1.2)", font_size=30, color=GREY_B),
+            Text("                     run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         left = Text("left", font_size=44, color=BLUE).move_to(LEFT * 3.2 + DOWN * 1.2)
         right = Text("right", font_size=44, color=GREEN).move_to(RIGHT * 3.2 + DOWN * 1.2)
         self.add(left)                              # put the source object into the scene first
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(ReplacementTransform(left, right, run_time=1.2), run_time=1.2)
-        win.play(FadeOut(VGroup(lab3, right)), run_time=0.5)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(ReplacementTransform(left, right, run_time=2.0), run_time=2.0)
+        win.play(FadeOut(VGroup(lab3, right)), run_time=1.0)
 
         # --- 4. MoveToTarget: call generate_target() to set up .target first, then play ---
         lab4 = VGroup(
             Text("sq3.generate_target(); sq3.target.shift(", font_size=30, color=GREY_B),
             Text("  RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)", font_size=30, color=GREY_B),
-            Text("MoveToTarget(sq3, run_time=1.3)", font_size=30, color=GREY_B),
+            Text("MoveToTarget(sq3, run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq3 = Square(side_length=0.9, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.4 + DOWN * 1.4)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
-        win.play(Create(sq3), run_time=0.5)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
+        win.play(Create(sq3), run_time=1.0)
         sq3.generate_target()                       # param mobject.target ✓ (set up the target state first)
         sq3.target.shift(RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)
-        win.play(MoveToTarget(sq3, run_time=1.3), run_time=1.3)
+        win.play(MoveToTarget(sq3, run_time=2.1), run_time=2.1)
 
-        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=1.2)
         win.close()                                 # param win.close()
 
 

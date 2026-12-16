@@ -46,12 +46,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # 3番目の面(側面)の色を変更
         pyramid.graph[4].set_color(RED)   # 頂点(最上部)の色を赤にする
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # コンソールで構造を確認
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   # ピラミッドとラベルをシーンに追加
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 斜めからの視点を設定
-        win.play(Wait(0.8))   # 色付きの面と頂点を見るために0.8秒停止
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   # 頂点をドラッグ: updaterが立体全体を変形させる
-        win.play(Wait(0.4))   # 0.4秒停止して終了
+        win.play(Wait(1.5))   # 色付きの面と頂点を見るために0.8秒停止
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # 頂点をドラッグ: updaterが立体全体を変形させる
+        win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -108,12 +106,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   # 属性アクセスのデモのために八面体を取る
         octa.graph[0].set_color(RED)   # 1つの頂点に色を付ける(graphは頂点のGraph)
         octa.faces[2].set_color(YELLOW)   # 1つの面に色を付ける(facesは面のVGroup)
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   # 4つの立体とラベルをシーンに追加
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #add the four solids to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # 斜めからの視点を設定
-        win.play(Wait(0.8))   # 4つの立体を見るために0.8秒停止
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   # 90°の軌道回転をアニメーション
-        win.play(Wait(0.4))   # 0.4秒停止して終了
+        win.play(Wait(1.5))   # 4つの立体を見るために0.8秒停止
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # 90°の軌道回転をアニメーション
+        win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -158,11 +158,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   # 凸包を多面体として自動計算
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   # 元の点を小さな赤い球でマーク
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   # 凸包、点、ラベルをシーンに追加
+        self.add(hull, dots)   #add the hull and its points to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 斜めからの視点を設定
-        win.play(Wait(0.8))   # 凸包の包絡面を見るために0.8秒停止
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90°の軌道回転をアニメーション
-        win.play(Wait(0.4))   # 0.4秒停止して終了
+        win.play(Wait(1.5))   # 凸包の包絡面を見るために0.8秒停止
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # 90°の軌道回転をアニメーション
+        win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 

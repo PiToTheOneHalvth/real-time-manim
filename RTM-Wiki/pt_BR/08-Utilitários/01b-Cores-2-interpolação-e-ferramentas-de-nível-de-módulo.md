@@ -33,7 +33,7 @@ class ColorInterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01b-interpolate", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         cols = [RED.interpolate(BLUE, i / 8) for i in range(9)]   #alpha dividido igualmente em 9 passos de 0 a 1
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 blocos de cor
@@ -47,9 +47,9 @@ class ColorInterpolateDemo(Scene):
         lm.next_to(sq[4], DOWN, buff=0.55)   #o bloco do meio = o mesmo resultado da forma de função
         self.add(lab, l0, l1, lm)   #adiciona os rótulos à cena primeiro (os blocos aparecem um a um depois)
         for m in sq:   #aparece bloco a bloco com alpha crescente para que a mudança de cor fique visível
-            win.play(FadeIn(m), run_time=0.12)
-        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=0.5)   #os três rótulos aparecem
-        win.play(Wait(0.6))   #espera 0.6s
+            win.play(FadeIn(m), run_time=0.4)
+        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=1.0)   #os três rótulos aparecem
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -126,7 +126,7 @@ class ColorHelpersDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("01b-ColorHelpers", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         random.seed(7)   #fixa a seed aleatória para que toda execução (em qualquer motor) desenhe as mesmas cores
         # —— linha 1: três funções de escolha de cor ——
@@ -156,10 +156,10 @@ class ColorHelpersDemo(Scene):
         ltx = Text("light bg -> black text", font_size=20,
                    color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #escolhe texto preto no painel claro
         self.add(gt, gh, mt)   #os rótulos entram primeiro
-        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=0.6)   #blocos e rótulos da linha 1
-        win.play(FadeIn(msw), FadeIn(mt), run_time=0.6)   #blocos e rótulos da linha 2
-        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=0.6)   #painéis de contraste da linha 3
-        win.play(Wait(0.6))   #espera 0.6s
+        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #blocos e rótulos da linha 1
+        win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #blocos e rótulos da linha 2
+        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=1.2)   #painéis de contraste da linha 3
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 

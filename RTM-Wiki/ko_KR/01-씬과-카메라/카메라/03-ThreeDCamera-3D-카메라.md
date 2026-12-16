@@ -60,51 +60,15 @@ class CtorAngleDemo(ThreeDScene):
         self.camera.add_fixed_in_frame_mobjects(cap)   #제목이 카메라와 함께 돌지 않도록 화면에 고정해요
         cap.to_edge(UP)   #제목을 화면 상단으로 옮겨요
         self.add(axes, cube, cap)   #축, 큐브, 제목을 씬에 추가해요
-        win.play(FadeIn(cube), run_time=0.5)   #큐브가 페이드 인돼요: 뷰는 이미 기울어져 있어요
-        win.play(Wait(1.2))   #1.2초 유지: 생성자 매개변수의 초기 뷰가 바로 적용돼요
+        win.play(FadeIn(cube), run_time=1.0)   #큐브가 페이드 인돼요: 뷰는 이미 기울어져 있어요
+        win.play(Wait(2.0))   #2.0초 유지: 생성자 매개변수의 초기 뷰가 바로 적용돼요
         win.close()   #RTM 창을 닫아요
 
 
-class CtorLightDemo(ThreeDScene):
-    def __init__(self, **kwargs):
         #partial로 "light_source_start_point"도 생성자에 전달해요: 빛이 오른쪽 위 앞으로 뒤집혀요
-        super().__init__(camera_class=partial(
-            ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
-        self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
-        axes = ThreeDAxes()   #기본 3D 축
-        cube = Cube(side_length=1.5).set_color(BLUE)   #기준으로 삼을 파란 큐브
-        cap = Text("ctor light=9U+7R+10O", font_size=30, color=YELLOW)   #상단 캡션
-        self.camera.add_fixed_in_frame_mobjects(cap)   #제목을 화면에 고정해요
-        cap.to_edge(UP)   #제목을 화면 상단으로 옮겨요
-        self.add(axes, cube, cap)   #축, 큐브, 제목을 씬에 추가해요
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #이전 세그먼트의 각도로 뷰를 명시적으로 되돌려 조명만 비교해요
-        win.play(FadeIn(cube), run_time=0.5)   #큐브가 페이드 인돼요: 밝은 면/어두운 면이 이전 세그먼트와 반대예요
-        win.play(Wait(1.0))   #1.0초 유지
-        win.close()   #RTM 창을 닫아요
 
 
-class CtorShadingDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
-        self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
-        axes = ThreeDAxes()   #기본 3D 축
-        cube = Cube(side_length=1.5).set_color(BLUE)   #기준으로 삼을 파란 큐브
-        cap = Text("should_apply_shading=True", font_size=30, color=YELLOW)   #상단 캡션
-        self.camera.add_fixed_in_frame_mobjects(cap)   #제목을 화면에 고정해요
-        cap.to_edge(UP)   #제목을 화면 상단으로 옮겨요
-        self.add(axes, cube, cap)   #축, 큐브, 제목을 씬에 추가해요
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #뷰를 명시적으로 설정해요
-        win.play(FadeIn(cube), run_time=0.5)   #큐브가 페이드 인돼요: 면마다 밝기가 달라요
-        win.play(Wait(0.7))   #0.7초 유지
-        self.camera.should_apply_shading = False   #셰이딩을 꺼요: 모든 면이 같은 색이 돼요
-        cap.become(Text("should_apply_shading=False", font_size=30, color=YELLOW).to_edge(UP))   #그에 맞게 캡션 텍스트를 바꿔요
-        win.play(Wait(1.0))   #1.0초 유지하며 단색이 된 모습을 봐요
-        win.close()   #RTM 창을 닫아요
+
 ```
 
 이 코드가 하는 일: 세 가지 대조 세그먼트예요.
@@ -173,54 +137,18 @@ class ViewZoomDemo(ThreeDScene):
         cam.add_fixed_in_frame_mobjects(info)   #판독값도 화면에 고정해요
         self.add(axes, cube, cap, info)   #축, 큐브, 제목, 판독값을 씬에 추가해요
         self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #뷰를 명시적으로 설정해요
-        win.play(FadeIn(cube), run_time=0.5)   #큐브가 페이드 인돼요
+        win.play(FadeIn(cube), run_time=1.0)   #큐브가 페이드 인돼요
         cam.set_focal_distance(18.0)   #초점 거리를 바꿔요: 즉시 적용돼요
         cam.set_zoom(1.15)   #줌을 바꿔요: 즉시 적용돼요
         info.become(Text("phi=%.2f theta=%.2f gamma=%.2f zoom=%.2f focal=%.1f" % (
             cam.get_phi(), cam.get_theta(), cam.get_gamma(), cam.get_zoom(), cam.get_focal_distance()),
             font_size=24, color=WHITE).next_to(cap, DOWN))   #판독값을 새로 고쳐요
-        win.play(Wait(1.2))   #1.2초 유지하며 확대된 화면을 봐요
+        win.play(Wait(2.0))   #2.0초 유지하며 확대된 화면을 봐요
         win.close()   #RTM 창을 닫아요
 
 
-class ViewTrackerDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
-        self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
-        cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
-        axes = ThreeDAxes()   #기본 3D 축
-        cube = Cube(side_length=1.5).set_color(BLUE)   #기준으로 삼을 파란 큐브
-        cap = Text("get_value_trackers()[1].animate.set_value(-1.2)", font_size=26, color=YELLOW)   #상단 캡션
-        cam.add_fixed_in_frame_mobjects(cap)   #제목을 화면에 고정해요
-        cap.to_edge(UP)   #제목을 화면 상단으로 옮겨요
-        self.add(axes, cube, cap)   #축, 큐브, 제목을 씬에 추가해요
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #뷰를 명시적으로 설정해요
-        trackers = cam.get_value_trackers()   #5개의 ValueTracker: phi, theta, focal_distance, gamma, zoom
-        win.play(FadeIn(cube), run_time=0.5)   #큐브가 페이드 인돼요
-        win.play(trackers[1].animate.set_value(-1.2), run_time=1.0)   #theta 트래커를 애니메이션해요: 카메라가 궤도를 돌아요
-        win.play(Wait(0.6))   #0.6초 유지하고 마무리해요
-        win.close()   #RTM 창을 닫아요
 
 
-class ViewAngleDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
-        self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
-        cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
-        axes = ThreeDAxes()   #기본 3D 축
-        cube = Cube(side_length=1.5).set_color(BLUE)   #기준으로 삼을 파란 큐브
-        cap = Text("set_phi(0.6) / set_gamma(0.25)", font_size=28, color=YELLOW)   #상단 캡션
-        cam.add_fixed_in_frame_mobjects(cap)   #제목을 화면에 고정해요
-        cap.to_edge(UP)   #제목을 화면 상단으로 옮겨요
-        self.add(axes, cube, cap)   #축, 큐브, 제목을 씬에 추가해요
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #뷰를 명시적으로 설정해요
-        win.play(FadeIn(cube), run_time=0.5)   #큐브가 페이드 인돼요
-        cam.set_phi(0.6)   #극각을 바꿔요: 즉시 적용돼요, 더 얕은 위에서 내려다보는 느낌이에요
-        cam.set_gamma(0.25)   #롤 각도를 바꿔요: 즉시 적용돼요, 화면이 뷰 축을 중심으로 회전해요
-        win.play(Wait(1.2))   #1.2초 유지하며 점프 후 뷰를 봐요
-        win.close()   #RTM 창을 닫아요
 ```
 
 이 코드가 하는 일: 각 세그먼트가 한 가지 사용법을 보여줘요.
@@ -282,13 +210,13 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #레이블: 방향만 잠기고 위치는 3D 공간에 남아 있어요
         self.add(axes, cube, tag, title)   #네 객체를 씬에 추가해요: 카메라의 add_fixed_*는 그리기 모드만 등록할 뿐, 대신 추가해 주지 않아요
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #뷰를 명시적으로 설정해요
-        win.play(Wait(0.8))   #0.8초 유지하며 두 객체의 위치를 봐요
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   #90° 궤도 운동: 제목은 꿈쩍도 하지 않고, 레이블은 큐브와 함께 화면을 가로질러 움직여요
-        win.play(Wait(0.4))   #0.4초 유지
+        win.play(Wait(1.5))   #1.5초 유지하며 두 객체의 위치를 봐요
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #90° 궤도 운동: 제목은 꿈쩍도 하지 않고, 레이블은 큐브와 함께 화면을 가로질러 움직여요
+        win.play(Wait(0.9))   #0.9초 유지
         cam.remove_fixed_in_frame_mobjects(title)   #화면 고정을 해제해요
         cam.remove_fixed_orientation_mobjects(tag)   #방향 잠금을 해제해요
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   #한 번 더 궤도 운동: 두 객체가 일반 3D 객체가 돼요
-        win.play(Wait(0.4))   #0.4초 유지하고 마무리해요
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #한 번 더 궤도 운동: 두 객체가 일반 3D 객체가 돼요
+        win.play(Wait(1.6))   #1.6초 유지하고 마무리해요
         win.close()   #RTM 창을 닫아요
 ```
 
@@ -347,31 +275,10 @@ class ProjectDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN)   #투영 결과를 화면에 올려요
         cam.add_fixed_in_frame_mobjects(info)   #판독값을 화면에 고정해요
         self.add(info)   #판독값을 씬에 추가해요
-        win.play(Wait(1.2))   #1.2초 유지하며 투영 값을 봐요
+        win.play(Wait(2.0))   #2.0초 유지하며 투영 값을 봐요
         win.close()   #RTM 창을 닫아요
 
 
-class ExponentialDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM 창을 만들어요
-        win.scene = self   #"self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
-        self.play = win.play   #씬 메서드가 내부적으로 self.play를 호출하므로, 먼저 창에 연결해요
-        cam = self.camera   #ThreeDScene에 내장된 ThreeDCamera
-        axes = ThreeDAxes()   #기본 3D 축
-        near = Cube(side_length=1.2).set_color(BLUE)   #가까운 큐브
-        far = Cube(side_length=1.2).set_color(GREEN).shift(DOWN * 2.5 + RIGHT * 2.5)   #먼 큐브
-        cap = Text("exponential_projection=False", font_size=28, color=YELLOW)   #상단 캡션
-        cam.add_fixed_in_frame_mobjects(cap)   #제목을 화면에 고정해요
-        cap.to_edge(UP)   #제목을 화면 상단으로 옮겨요
-        self.add(axes, near, far, cap)   #축, 두 큐브, 제목을 씬에 추가해요
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #뷰를 명시적으로 설정해요
-        cam.set_focal_distance(6.0)   #초점 거리를 6.0으로 당겨요: 원근이 강해져 두 투영의 차이가 드러나요
-        win.play(FadeIn(near, far), run_time=0.5)   #두 큐브가 페이드 인돼요
-        win.play(Wait(0.8))   #0.8초 유지하며 일반 투영을 봐요
-        cam.exponential_projection = True   #지수 투영으로 전환해요: 먼 객체가 더 이상 과도하게 확대되지 않아요
-        cap.become(Text("exponential_projection=True", font_size=28, color=YELLOW).to_edge(UP))   #그에 맞게 캡션 텍스트를 바꿔요
-        win.play(Wait(1.0))   #1.0초 유지하며 비교해요
-        win.close()   #RTM 창을 닫아요
 ```
 
 이 코드가 하는 일: 세그먼트 1은 원점과 두 단위 벡터 `RIGHT`, `UP`을 화면 좌표로 투영해 출력해요 — 투영은 **현재 뷰** 기준으로 계산되므로, 기울어진 뷰를 설정한 뒤에 물어봐야 의미가 있어요.

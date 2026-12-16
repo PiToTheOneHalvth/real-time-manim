@@ -46,7 +46,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # crea una ventana de RTM (por defecto 1920×1080@60; elija otro con w, h, fps=)
         win.scene = self   # vincula la escena a la ventana (obligatorio)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.0)   # dibuja el cuadrado durante 1 segundo
+        win.play(Create(sq), run_time=1.0)   # dibuja el cuadrado durante 1.7 segundo
         win.play(sq.animate.scale(1.5), run_time=1.0)   # amplía el cuadrado
         win.play(Wait(0.5))   # espera 0.5 segundos
         win.close()   # cierra la ventana (obligatorio, de lo contrario el vídeo nunca se guarda en disco)

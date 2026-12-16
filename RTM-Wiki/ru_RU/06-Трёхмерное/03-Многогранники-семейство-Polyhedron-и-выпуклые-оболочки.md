@@ -46,12 +46,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # перекрашиваем 3-ю грань (боковую)
         pyramid.graph[4].set_color(RED)   # окрашиваем вершину
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # подтверждаем структуру в консоли
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   # добавляем пирамиду и подпись в сцену
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # задаём косой вид
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть окрашенную грань и вершину
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   # тянем вершину: updater деформирует всё тело
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть окрашенную грань и вершину
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # тянем вершину: updater деформирует всё тело
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрываем окно RTM
 ```
 
@@ -108,12 +106,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   # берём октаэдр для демонстрации доступа к атрибутам
         octa.graph[0].set_color(RED)   # окрашиваем одну вершину (graph — это Graph вершин)
         octa.faces[2].set_color(YELLOW)   # окрашиваем одну грань (faces — это VGroup граней)
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   # добавляем четыре тела и подпись в сцену
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #add the four solids to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # задаём косой вид
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть четыре тела
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   # анимируем орбиту на 90°
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть четыре тела
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # анимируем орбиту на 90°
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрываем окно RTM
 ```
 
@@ -158,11 +158,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   # автоматически вычисляем выпуклую оболочку как многогранник
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   # отмечаем исходные точки маленькими красными сферами
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   # добавляем оболочку, точки и подпись в сцену
+        self.add(hull, dots)   #add the hull and its points to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # задаём косой вид
-        win.play(Wait(0.8))   # пауза 0.8 с, чтобы увидеть оболочку
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # анимируем орбиту на 90°
-        win.play(Wait(0.4))   # пауза 0.4 с и завершение
+        win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть оболочку
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # анимируем орбиту на 90°
+        win.play(Wait(1.6))   # пауза 1.6 с и завершение
         win.close()   # закрываем окно RTM
 ```
 

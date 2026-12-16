@@ -31,7 +31,10 @@ PAGE_DIR = None
 
 #: Importers whose names move into the twin's ``from manim import (...)``.
 _SOURCE_MODULES = {"real_time_manim", "real_time_manim.vulkan_bind",
-                   "real_time_manim.record"}
+                   "real_time_manim.record",
+                   # `TextDecimalNumber` lives in a submodule; the shim puts the
+                   # name on `manim`, so it belongs in the CE import list too.
+                   "real_time_manim.animations.text"}
 #: Names the shim provides, or that the CE file must not import from manim.
 _DROP_NAMES = {"MLWindow", "fast_record_scene", "record_scene"}
 
@@ -155,9 +158,12 @@ def build(page, assets):
     rtm_only = set(re.findall(
         r'\(\s*"([^"]+)"\s*,\s*[A-Za-z_]\w*\s*\)[^\n]*#\s*RTM-only',
         src[trailer_start:]))
-    scenes = [(f, c) for f, c in scenes if f not in rtm_only]
-    pairs = [(n, f) for n, f in pairs
-             if not rtm_only & {x.strip().strip('"') for x in f.split(",")}]
+    # The shim now maps the RTM-only names onto the closest ManimCE primitive
+    # (TypstMath -> Typst, TextDecimalNumber -> DecimalNumber, ShowPartial ->
+    # Create, ...), so those samples DO get a comparison twin.  Dropping them
+    # left `GROUPS = {}` and the published CE clip silently kept an old file.
+    if rtm_only:
+        print("  comparison-only samples kept:", ", ".join(sorted(rtm_only)))
 
     if single is not None:
         group_entries = [("all", "%s-manimce" % page, single.group(1))]
@@ -185,8 +191,10 @@ def build(page, assets):
         "sys.path.insert(0, HERE)\n\n",
         "sys.path.insert(0, %r)   # manimce_shim.py lives with the tools\n\n" % TOOLS_DIR,
         extra_block,
-        ce_imports,
+        # Before `from manim import (...)`: the shim patches the RTM-only names
+        # (TypstMath, ApplyPointwiseFunctionToCenter, ...) that CE lacks.
         "from manimce_shim import MLWindow, render, concat\n",
+        ce_imports,
         body,
         "\nGROUPS = {\n",
     ]
@@ -260,7 +268,10 @@ def main():
                         continue
                     if extra.endswith((".txt", ".log")):
                         continue
-                    shutil.copyfile(src_file, os.path.join(ce_dir, extra))
+                    try:
+                        shutil.copyfile(src_file, os.path.join(ce_dir, extra))
+                    except shutil.SameFileError:
+                        pass
                 built += 1
         print("wrote", built, "twins, skipped", skipped, "RTM-only pages")
         return

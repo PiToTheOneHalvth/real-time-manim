@@ -22,9 +22,9 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène à la fenêtre
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1 seconde
+        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1.7 seconde
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # déplace le cercle vers la droite
-        win.play(Wait(0.5))   # attend 0,5 seconde
+        win.play(Wait(0.5))   # attend 0,0.5 seconde
         win.close()   # ferme la fenêtre
 
 fast_record_scene(Demo, "demo.mp4")# exporte vers demo.mp4 dans le répertoire du projet
@@ -57,9 +57,9 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène à la fenêtre
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1 seconde
+        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1.7 seconde
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # déplace le cercle vers la droite
-        win.play(Wait(0.5))   # attend 0,5 seconde
+        win.play(Wait(0.5))   # attend 0,0.5 seconde
         win.close()   # ferme la fenêtre
 
 record_scene(Demo, "demo_live.mp4")# ouvre la fenêtre et joue en direct, en enregistrant vers demo_live.mp4
@@ -67,7 +67,7 @@ record_scene(Demo, "demo_live.mp4")# ouvre la fenêtre et joue en direct, en enr
 
 **Ce que vous verrez** : une vraie fenêtre s'ouvre et joue l'animation jusqu'au bout (`[Record] Recording to ... at 60 fps` au début, `[Record] Captured N frames in X.Xs ... encoding ...` à la fin). La durée du mp4 enregistré correspond à la lecture réelle.
 
-> Remarque : le nombre d'images de ce chemin **n'est pas garanti de correspondre au rendu hors ligne** — il dépend de l'horloge réelle (y compris le temps de démarrage/arrêt de la fenêtre), et la vitesse de capture est limitée par la machine (la capture mesurée est d'environ 6,5 images/seconde, et le résultat est re-temporisé à 60 fps selon sa durée réelle : la même animation fait 114 images / 1,90 s hors ligne mais 130 images / 2,17 s en direct). Pour une sortie reproductible et exacte à l'image près, utilisez `fast_record_scene`.
+> Remarque : `record_scene` capture **image par image** — le thread de rendu lit le framebuffer une fois par image dessinée et l'envoie directement à l'encodeur ; le nombre d'images correspond donc au rendu hors ligne (mesuré sur cette machine : 114 images / 1,90 s). Il faut une fenêtre visible ; pour une sortie exacte et reproductible sans fenêtre, utilisez `fast_record_scene`.
 
 ## 3. `FramePreview` — aperçu image par image (navigation, sans vidéo)
 
@@ -112,7 +112,7 @@ Pour récupérer et enregistrer une image précise directement depuis un script 
 from real_time_manim import FrameServer   # à ajouter en haut du fichier
 
 fs = FrameServer(Demo)            # exécute construct() une fois, sans rien dessiner
-fs.save_frame(1.5, "frame_1.5.png")# enregistre l'image à 1,5 seconde en PNG (~10 ms, toute image est aussi rapide)
+fs.save_frame(1.5, "frame_1.5.png")# enregistre l'image à 1,7.0 seconde en PNG (~10 ms, toute image est aussi rapide)
 fs.close()
 ```
 

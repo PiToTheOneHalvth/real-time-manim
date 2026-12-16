@@ -43,17 +43,17 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 작성합니다
+        win.play(Write(title), run_time=1.0)   # 제목을 작성합니다
 
         l1 = Text("Rotate(sq, angle=2*PI/3, about_point=PIVOT,", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=smooth)", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # 회전 중심
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # 파란 사각형
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.4)   # 라벨과 도형을 페이드 인합니다
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # 라벨과 도형을 페이드 인합니다
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # 매개변수 "angle / about_point"
-                        run_time=1.6, rate_func=smooth))                        # 매개변수 "run_time / rate_func"
-        win.play(Wait(0.6))   # 결과를 보기 위해 잠시 유지합니다
+                        run_time=2.5, rate_func=smooth))                        # 매개변수 "run_time / rate_func"
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -106,16 +106,16 @@ class RotatingAxisDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 작성합니다
+        win.play(Write(title), run_time=1.0)   # 제목을 작성합니다
 
         l1 = Text("Rotating(arrow, angle=180*DEGREES, axis=IN,", font_size=30, color=GREY_B)
-        l2 = Text("          run_time=1.4, rate_func=linear)", font_size=30, color=GREY_B)
+        l2 = Text("          run_time=2.3, rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         arrow = Arrow(ORIGIN, RIGHT * 2.0, buff=0, color=GOLD).shift(DOWN * 1.6)   # 금색 화살표
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.4)   # 라벨과 화살표를 페이드 인합니다
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.9)   # 라벨과 화살표를 페이드 인합니다
         win.play(Rotating(arrow, angle=180 * DEGREES, axis=IN,   # 매개변수 "angle / axis=IN" (2D 프레임에서 역방향 회전)
-                          run_time=1.4, rate_func=linear))       # 매개변수 "run_time / rate_func"
-        win.play(Wait(0.6))   # 결과를 보기 위해 잠시 유지합니다
+                          run_time=2.3, rate_func=linear))       # 매개변수 "run_time / rate_func"
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -137,16 +137,16 @@ class RotatingEdgeDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 작성합니다
+        win.play(Write(title), run_time=1.0)   # 제목을 작성합니다
 
         l1 = Text("Rotating(tri, angle=90*DEGREES, about_edge=UP,", font_size=30, color=GREY_B)
-        l2 = Text("           run_time=1.6, rate_func=rush_into)", font_size=30, color=GREY_B)
+        l2 = Text("           run_time=2.5, rate_func=rush_into)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         tri = Triangle(color=TEAL).scale(1.1).set_fill(TEAL, 0.5).shift(DOWN * 2.0)   # 청록색 삼각형
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.4)   # 라벨과 삼각형을 페이드 인합니다
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.9)   # 라벨과 삼각형을 페이드 인합니다
         win.play(Rotating(tri, angle=90 * DEGREES, about_edge=UP,   # 매개변수 "about_edge=UP" (상단 가장자리를 경첩으로)
-                          run_time=1.6, rate_func=rush_into))       # 매개변수 "run_time / rate_func"
-        win.play(Wait(0.6))   # 결과를 보기 위해 잠시 유지합니다
+                          run_time=2.5, rate_func=rush_into))       # 매개변수 "run_time / rate_func"
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 ```
 

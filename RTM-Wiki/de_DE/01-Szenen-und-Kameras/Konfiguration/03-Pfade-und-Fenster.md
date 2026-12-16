@@ -94,10 +94,10 @@ class ConfigToRtmDemo(Scene):
             Text("preview  ->  hidden=False", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(title, DOWN, buff=0.7)   # die vier Zeilen anordnen
         self.add(title)   # den Titel in die Szene einfügen
-        win.play(Write(title), run_time=0.7)   # den Titel schreiben
+        win.play(Write(title), run_time=1.3)   # den Titel schreiben
         for row in rows:   # die Zuordnungszeilen nacheinander auf den Bildschirm bringen
-            win.play(FadeIn(row, shift=UP * 0.15), run_time=0.4)   # eine Zeile einblenden
-        win.play(Wait(0.5))   # 0,5 s warten
+            win.play(FadeIn(row, shift=UP * 0.15), run_time=0.9)   # eine Zeile einblenden
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

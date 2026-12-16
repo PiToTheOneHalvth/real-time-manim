@@ -40,6 +40,7 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 class CtorBase(LinearTransformationScene):
     KW = {}            # サブクラスは LinearTransformationScene.__init__ に渡すコンストラクタパラメータをここに入力します
     LABEL = ""         # サブクラスはこのクリップのタイトルテキストを入力します
+    NOTE = ""          #subclasses fill in what to look at
     TRANSFORM = False  # True のサブクラスは最後に 1 回せん断を再生します
 
     def __init__(self, **kwargs):
@@ -52,33 +53,22 @@ class CtorBase(LinearTransformationScene):
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # 上部タイトルに現在のコンストラクタパラメータを表示
         cap.to_edge(UP)   # タイトルをフレーム上部へ
         self.add(cap)   # シーンに追加（setup が自動的にグリッドと基底ベクトルを追加）
-        win.play(Wait(1.3))   # 1.3 秒停止してデフォルトのステージングを確認
+        if self.NOTE:
+            note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            self.add(note)
+        win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
-            self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # 1 回の水平せん断: これでゴーストスイッチが見える
-            win.play(Wait(0.6))   # 0.6 秒停止してゴーストを確認
+            self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # 1 回の水平せん断: これでゴーストスイッチが見える
+            win.play(Wait(1.6))   # 1.6 秒停止してゴーストを確認
         win.close()   # RTM ウィンドウを閉じる
 
 
-class LtsPlain(CtorBase):
-    LABEL = "defaults (bg+fg plane, i_hat/j_hat)"   # デフォルトのステージング
-    KW = {}                                          # 空の dict = manim のデフォルト
 
 
-class LtsCoords(CtorBase):
-    LABEL = "show_coordinates=True"                 # 背景グリッドに目盛り数字を表示
-    KW = {"show_coordinates": True}
 
 
-class LtsBgOff(CtorBase):
-    LABEL = "include_background/foreground_plane=False"   # 両方のグリッドプレーンを消去
-    KW = {"include_background_plane": False,              # 背景プレーンをオフ
-          "include_foreground_plane": False}              # 手前プレーンをオフ: 基底ベクトルのみ残る
 
 
-class LtsGhost(CtorBase):
-    LABEL = "leave_ghost_vectors=True"              # 変換後の基底ベクトルのゴーストを残す
-    KW = {"leave_ghost_vectors": True}
-    TRANSFORM = True                                # このクリップは 1 回変換を再生
 ```
 
 このコードの動作: 基底クラスがコンストラクタパラメータを `KW` dict に集めて `LinearTransformationScene.__init__` に渡し、4 つのサブクラスがそれぞれ 1 段階ずつ変更します。
@@ -138,20 +128,20 @@ class ApplyDemo(LinearTransformationScene):
         self.add(cap)   # シーンに追加
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
-        self.apply_matrix([[1, 1], [0, 1]], run_time=1.2)   # 水平せん断：グリッド全体が右上に傾く
-        win.play(Wait(0.5))   # 0.5 秒停止
+        self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # 水平せん断：グリッド全体が右上に傾く
+        win.play(Wait(1.0))   # 1.0 秒停止
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
-        self.apply_inverse([[1, 1], [0, 1]], run_time=1.2)   # M の逆行列を適用して前のステップを元に戻す
-        win.play(Wait(0.5))   # 0.5 秒停止
+        self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # M の逆行列を適用して前のステップを元に戻す
+        win.play(Wait(1.0))   # 1.0 秒停止
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
-        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=1.2)   # M を渡し、その転置を適用（縦せん断）
-        win.play(Wait(0.5))   # 0.5 秒停止
+        self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # M を渡し、その転置を適用（縦せん断）
+        win.play(Wait(1.0))   # 1.0 秒停止
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
-        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=1.2)   # 逆転置を適用して元のグリッドへ
-        win.play(Wait(0.6))   # 0.6 秒停止して終了
+        self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # 逆転置を適用して元のグリッドへ
+        win.play(Wait(1.6))   # 1.6 秒停止して終了
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -220,12 +210,12 @@ class NonlinearDemo(LinearTransformationScene):
             return np.array([p[0], 3.0 * math.tanh(p[1] / 3.0), p[2]])   # tanh で有界に保つ
 
         say(cap, "apply_nonlinear_transformation(swirl)")
-        self.apply_nonlinear_transformation(swirl, run_time=1.6)   # まず平面を細分し、その後関数を適用
-        win.play(Wait(0.6))   # 0.6 秒停止
+        self.apply_nonlinear_transformation(swirl, run_time=2.5)   # まず平面を細分し、その後関数を適用
+        win.play(Wait(1.2))   # 1.2 秒停止
 
         say(cap, "apply_function(squash)")
-        self.apply_function(squash, run_time=1.6)   # 関数をすべての点に直接適用
-        win.play(Wait(0.6))   # 0.6 秒停止して終了
+        self.apply_function(squash, run_time=2.5)   # 関数をすべての点に直接適用
+        win.play(Wait(1.6))   # 1.6 秒停止して終了
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -305,29 +295,29 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # 大きな上部タイトル（自動的に背景バーが付き、手前レイヤーに参加）
                        scale_factor=0.9, animate=True)   # animate=True で内部で Write を再生
-        win.play(Wait(0.7))   # 0.7 秒停止
+        win.play(Wait(1.3))   # 1.3 秒停止
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # 単位正方形を描画（DrawBorderThenFill）
-        win.play(Wait(0.5))   # 0.5 秒停止
+        win.play(Wait(1.0))   # 1.0 秒停止
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # ベクトルを追加して moving_vectors に登録
-        win.play(Wait(0.6))   # 0.6 秒停止
+        win.play(Wait(1.2))   # 1.2 秒停止
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # 列行列の座標を書き出す
-        win.play(Wait(0.6))   # 0.6 秒停止
+        win.play(Wait(1.2))   # 1.2 秒停止
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # 変換時に自動書き換えされるラベル
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(0.6))   # 0.6 秒停止
+        win.play(Wait(1.2))   # 1.2 秒停止
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
-        self.apply_matrix([[0, -1], [1, 0]], run_time=1.4)   # 90° 回転：正方形が縦に、ベクトルが左上方向へ、ラベルが行列で書き換え
-        win.play(Wait(0.7))   # 0.7 秒停止して終了
+        self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # 90° 回転：正方形が縦に、ベクトルが左上方向へ、ラベルが行列で書き換え
+        win.play(Wait(1.6))   # 1.6 秒停止して終了
         win.close()   # RTM ウィンドウを閉じる
 ```
 

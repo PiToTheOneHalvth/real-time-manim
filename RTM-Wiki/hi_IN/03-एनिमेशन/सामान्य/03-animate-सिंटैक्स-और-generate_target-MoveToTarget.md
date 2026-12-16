@@ -86,7 +86,7 @@ class Page_03_animate_Syntax(Scene):
         win.scene = self                          # पैरामीटर win.scene
 
         title = Text("03-.animate syntax and MoveToTarget", font_size=44, color=YELLOW).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         sq = Square(side_length=1.4, color=BLUE).set_fill(BLUE, 0.5).shift(LEFT * 3.2 + DOWN * 1.9)
         ci = Circle(radius=0.7, color=GREEN).set_fill(GREEN, 0.5).shift(RIGHT * 3.2 + DOWN * 1.9)
@@ -94,42 +94,42 @@ class Page_03_animate_Syntax(Scene):
         # —— चरण 1: sq.animate.shift(...) ——
         l1 = Text("win.play(sq.animate.shift(RIGHT * 1.6))", font_size=30, color=GREY_B)
         l1.to_edge(UP).shift(DOWN * 1.05)
-        win.play(FadeIn(l1, shift=DOWN), FadeIn(sq), FadeIn(ci), run_time=0.4)
+        win.play(FadeIn(l1, shift=DOWN), FadeIn(sq), FadeIn(ci), run_time=0.9)
         win.play(sq.animate.shift(RIGHT * 1.6))                  # पैरामीटर .animate + चेन किया गया मेथड shift
-        win.play(Wait(0.2))
+        win.play(Wait(0.7))
 
         # —— चरण 2: .animate(...) के ठीक बाद kwargs, कई चेन किए गए मेथड ——
-        win.play(FadeOut(l1), run_time=0.3)
-        l2 = Text("win.play(sq.animate(run_time=1.3)", font_size=30, color=GREY_B)
+        win.play(FadeOut(l1), run_time=0.8)
+        l2 = Text("win.play(sq.animate(run_time=2.1)", font_size=30, color=GREY_B)
         l3 = Text("              .set_color(RED).rotate(PI/5))", font_size=30, color=GREY_B)
         sig2 = VGroup(l2, l3).arrange(DOWN, buff=0.06).to_edge(UP).shift(DOWN * 1.05)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.4)
-        win.play(sq.animate(run_time=1.3)                         # पैरामीटर .animate(run_time=…) (केवल एक बार पास किया जा सकता है)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
+        win.play(sq.animate(run_time=2.1)                         # पैरामीटर .animate(run_time=…) (केवल एक बार पास किया जा सकता है)
                  .set_color(RED)                                  # चेन किया गया मेथड 1
                  .rotate(PI / 5))                                 # चेन किया गया मेथड 2 (एक एनिमेशन में संयोजित)
-        win.play(Wait(0.2))
+        win.play(Wait(0.7))
 
         # —— चरण 3: .animate(...) में rate_func लिखा गया ——
-        win.play(FadeOut(sig2), run_time=0.3)
+        win.play(FadeOut(sig2), run_time=0.8)
         l4 = Text("win.play(sq.animate(rate_func=there_and_back).scale(0.55))",
                   font_size=30, color=GREY_B).to_edge(UP).shift(DOWN * 1.05)
-        win.play(FadeIn(l4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l4, shift=DOWN), run_time=0.9)
         win.play(sq.animate(rate_func=there_and_back).scale(0.55))   # पैरामीटर rate_func (बाहर जाता है और वापस आता है)
-        win.play(Wait(0.2))
+        win.play(Wait(0.7))
 
         # —— चरण 4: स्पष्ट generate_target() + MoveToTarget ——
-        win.play(FadeOut(l4), run_time=0.3)
+        win.play(FadeOut(l4), run_time=0.8)
         l5 = Text("ci.generate_target();  ci.target.set_fill(RED, 0.4)", font_size=28, color=GREY_B)
         l6 = Text("                 .shift(2 * RIGHT + UP).scale(0.5)", font_size=28, color=GREY_B)
-        l7 = Text("win.play(MoveToTarget(ci, run_time=1.2))", font_size=28, color=GREY_B)
+        l7 = Text("win.play(MoveToTarget(ci, run_time=2.0))", font_size=28, color=GREY_B)
         sig4 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).to_edge(UP).shift(DOWN * 1.05)
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
         ci.generate_target()                                      # पैरामीटर generate_target()
         ci.target.set_fill(RED, 0.4).shift(2 * RIGHT + UP).scale(0.5)
-        win.play(MoveToTarget(ci, run_time=1.2))                  # पैरामीटर MoveToTarget(mobject, run_time)
-        win.play(Wait(0.3))
+        win.play(MoveToTarget(ci, run_time=2.0))                  # पैरामीटर MoveToTarget(mobject, run_time)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(VGroup(title, sq, ci, sig4)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, sq, ci, sig4)), run_time=1.2)
         win.close()
 
 

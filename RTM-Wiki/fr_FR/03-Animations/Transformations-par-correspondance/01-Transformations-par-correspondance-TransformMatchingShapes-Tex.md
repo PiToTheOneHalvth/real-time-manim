@@ -15,7 +15,7 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 
 Correspond par **forme**. Il prend tous les submobjects porteurs de points des deux côtés, les normalise (les déplace à l'origine, fixe la hauteur à 1, conserve les coordonnées à 3 décimales) et en calcule l'empreinte : des empreintes égales comptent comme « la même forme » et se transforment l'une en l'autre ; les parties source non appariées disparaissent en fondu et les parties cible apparaissent en fondu.
 
-Un usage typique consiste à réarranger des lettres comme `Text("the morse code")` → `Text("here come dots")`.
+Un usage typique consiste à réarranger des lettres comme `Text("abcdef")` → `Text("uvwxyz")`.
 
 | Paramètre | Type | Défaut | Description |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Un usage typique consiste à réarranger des lettres comme `Text("the morse code
 
 #### Exemple : correspondance par défaut des mêmes formes (`path_arc` le long d'un arc)
 
-`the morse code` est réarrangé en `here come dots`. Avec les paramètres par défaut, les lettres de même forme s'échangent le long d'un arc tandis que les parties de forme différente disparaissent en fondu et les nouvelles lettres apparaissent en fondu.
+`abcdef` est réarrangé en `uvwxyz`. Avec les paramètres par défaut, les lettres de même forme s'échangent le long d'un arc tandis que les parties de forme différente disparaissent en fondu et les nouvelles lettres apparaissent en fondu.
 
 ```python
 from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
@@ -41,16 +41,16 @@ class ShapesDefaultDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-ShapesDefault", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l1 = Text("TransformMatchingShapes(src, tar, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
         l2 = Text("    fade_transform_mismatches=False, key_map=None, path_arc=PI/2)",
                   font_size=28, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature sur deux lignes
-        src = Text("the morse code", font_size=44).next_to(lab1, DOWN, buff=0.8)   # source : la phrase à réarranger
-        tar = Text("here come dots", font_size=44).move_to(src)   # cible : la phrase réarrangée
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        src = Text("abcdef", font_size=44).next_to(lab1, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar = Text("uvwxyz", font_size=44).move_to(src)   # target: the rearranged sentence
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         self.add(src)   # ajoute d'abord la source à la scène (elle est supprimée à la fin et la cible prend le relais)
         win.play(
             TransformMatchingShapes(                # paramètre "mobject" (source, supprimée à la fin)
@@ -61,9 +61,9 @@ class ShapesDefaultDemo(Scene):
                 key_map=None,                       # paramètre "key_map" : None, pas d'appariement manuel
                 path_arc=PI / 2,                    # paramètre "path_arc" (**kwargs) : les parties de même forme se déplacent le long d'un arc
             ),
-            run_time=2.6,
+            run_time=4.0,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -84,13 +84,13 @@ class ShapesMismatchDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-ShapesMismatch", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l3 = Text("TransformMatchingShapes(src, tar, transform_mismatches=True, ...)",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # étiquette de signature
-        src2 = Text("the morse code", font_size=44).next_to(l3, DOWN, buff=0.8)   # source : la phrase à réarranger
-        tar2 = Text("here come dots", font_size=44).move_to(src2)   # cible : la phrase réarrangée
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        src2 = Text("abcdef", font_size=44).next_to(l3, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar2 = Text("uvwxyz", font_size=44).move_to(src2)   # target: the rearranged sentence
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         self.add(src2)   # ajoute d'abord la source à la scène (elle est supprimée à la fin et la cible prend le relais)
         win.play(
             TransformMatchingShapes(                # paramètre "mobject" (source, supprimée à la fin)
@@ -101,9 +101,9 @@ class ShapesMismatchDemo(Scene):
                 key_map=None,                       # paramètre "key_map" : None, pas d'appariement manuel
                 path_arc=PI / 2,                    # paramètre "path_arc" (**kwargs) : les parties de même forme se déplacent le long d'un arc
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -124,7 +124,7 @@ class ShapesKeyMapDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-ShapesKeyMap", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l4 = Text("key_map = {shape_key('c'): shape_key('h')}  # manual key pairing",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # étiquette de signature
@@ -133,7 +133,7 @@ class ShapesKeyMapDemo(Scene):
         lab2 = VGroup(l4, l5)
         src3 = Text("cat", font_size=52, color=GREY_B).next_to(lab2, DOWN, buff=0.8).shift(LEFT * 2.0)   # mot source cat
         tar3 = Text("hat", font_size=52, color=GREY_B).move_to(src3)   # mot cible hat (seule la première lettre change)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         self.add(src3)   # ajoute d'abord la source à la scène (elle est supprimée à la fin et la cible prend le relais)
         key_map = {
             TransformMatchingShapes.get_mobject_key(src3[0]):   # la clé de forme de la lettre source "c"
@@ -148,9 +148,9 @@ class ShapesKeyMapDemo(Scene):
                 key_map=key_map,                    # paramètre "key_map" (appariement forcé "c" -> "h")
                 path_arc=PI / 2,                    # paramètre "path_arc" (**kwargs) : les parties de même forme se déplacent le long d'un arc
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -192,7 +192,7 @@ class MatchingTexDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("01-MatchingTex", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l6 = Text("TransformMatchingTex(eq1, eq2, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
@@ -201,7 +201,7 @@ class MatchingTexDemo(Scene):
         lab3 = VGroup(l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature sur deux lignes
         eq1 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").next_to(lab3, DOWN, buff=0.8)   # formule source x²+y²=z²
         eq2 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # formule cible x²=z²−y²
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu depuis le bas
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu depuis le bas
         self.add(eq1)   # ajoute d'abord la formule source à la scène (elle est supprimée à la fin et la cible prend le relais)
         win.play(
             TransformMatchingTex(                  # paramètre "mobject" (source, supprimée à la fin)
@@ -211,14 +211,16 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=True,     # paramètre "fade_transform_mismatches" : True, les parties de forme différente utilisent FadeTransformPieces
                 key_map=None,                       # paramètre "key_map" : None, pas d'appariement manuel
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
         # comparaison avec le comportement par défaut de la même transformation : les parties de forme différente disparaissent / apparaissent directement en fondu
         eq3 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").move_to(eq1)   # comparaison : la formule source est remise en place
         eq4 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # comparaison : la même formule cible
-        l8 = Text("(default) transform_mismatches=False, fade_transform_mismatches=False",
-                  font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # étiquette de comparaison
-        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=0.5)   # échange l'étiquette et laisse le résultat céder la place
+        l8 = VGroup(
+            Text("(default) transform_mismatches=False,", font_size=28, color=GREY_B),
+            Text("          fade_transform_mismatches=False", font_size=28, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #comparison label: two lines so it is not clipped
+        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=1.0)   #swap labels; the result makes room
         self.add(eq3)   # ajoute la formule source de la comparaison à la scène
         win.play(
             TransformMatchingTex(                  # paramètre "mobject" (source, supprimée à la fin)
@@ -228,9 +230,9 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=False,    # paramètre "fade_transform_mismatches" : False, les parties de forme différente disparaissent et apparaissent directement en fondu
                 key_map=None,                       # paramètre "key_map" : None, pas d'appariement manuel
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

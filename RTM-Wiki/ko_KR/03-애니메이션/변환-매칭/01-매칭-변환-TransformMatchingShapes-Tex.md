@@ -15,7 +15,7 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 
 **모양**을 기준으로 일치시킵니다. 양쪽에서 점을 포함하는 모든 하위 객체를 가져와 정규화하고(원점으로 이동, 높이를 1로 설정, 좌표를 소수점 3자리까지 유지) 해시합니다. 해시가 같은 것은 "같은 모양"으로 간주되어 서로 변환되고, 일치하지 않는 소스 부분은 페이드아웃되고 타겟 부분은 페이드인됩니다.
 
-대표적인 사용 예는 `Text("the morse code")` → `Text("here come dots")`처럼 글자를 재배열하는 것입니다.
+대표적인 사용 예는 `Text("abcdef")` → `Text("uvwxyz")`처럼 글자를 재배열하는 것입니다.
 
 | 매개변수 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 
 #### 예제: 기본 같은 모양 일치 (호를 따라 path_arc)
 
-`the morse code`가 `here come dots`로 재배열됩니다. 기본 매개변수에서는 같은 모양의 글자가 호를 따라 교체되고, 다른 모양의 부분은 페이드아웃되고 새 글자가 페이드인됩니다.
+`abcdef`가 `uvwxyz`로 재배열됩니다. 기본 매개변수에서는 같은 모양의 글자가 호를 따라 교체되고, 다른 모양의 부분은 페이드아웃되고 새 글자가 페이드인됩니다.
 
 ```python
 from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
@@ -41,16 +41,16 @@ class ShapesDefaultDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ShapesDefault", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l1 = Text("TransformMatchingShapes(src, tar, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
         l2 = Text("    fade_transform_mismatches=False, key_map=None, path_arc=PI/2)",
                   font_size=28, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄짜리 시그니처 라벨
-        src = Text("the morse code", font_size=44).next_to(lab1, DOWN, buff=0.8)   # 소스: 재배열할 문장
-        tar = Text("here come dots", font_size=44).move_to(src)   # 타겟: 재배열된 문장
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드인
+        src = Text("abcdef", font_size=44).next_to(lab1, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar = Text("uvwxyz", font_size=44).move_to(src)   # target: the rearranged sentence
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드인
         self.add(src)   # 소스를 먼저 씬에 추가 (완료되면 제거되고 타겟이 이어받음)
         win.play(
             TransformMatchingShapes(                # 매개변수 "mobject" (소스, 완료되면 제거됨)
@@ -61,9 +61,9 @@ class ShapesDefaultDemo(Scene):
                 key_map=None,                       # 매개변수 "key_map": None, 수동 짝짓기 없음
                 path_arc=PI / 2,                    # 매개변수 "path_arc" (**kwargs): 같은 모양의 부분이 호를 따라 이동
             ),
-            run_time=2.6,
+            run_time=4.0,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -84,13 +84,13 @@ class ShapesMismatchDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ShapesMismatch", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l3 = Text("TransformMatchingShapes(src, tar, transform_mismatches=True, ...)",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
-        src2 = Text("the morse code", font_size=44).next_to(l3, DOWN, buff=0.8)   # 소스: 재배열할 문장
-        tar2 = Text("here come dots", font_size=44).move_to(src2)   # 타겟: 재배열된 문장
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드인
+        src2 = Text("abcdef", font_size=44).next_to(l3, DOWN, buff=0.8)   # source: the sentence to rearrange
+        tar2 = Text("uvwxyz", font_size=44).move_to(src2)   # target: the rearranged sentence
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드인
         self.add(src2)   # 소스를 먼저 씬에 추가 (완료되면 제거되고 타겟이 이어받음)
         win.play(
             TransformMatchingShapes(                # 매개변수 "mobject" (소스, 완료되면 제거됨)
@@ -101,9 +101,9 @@ class ShapesMismatchDemo(Scene):
                 key_map=None,                       # 매개변수 "key_map": None, 수동 짝짓기 없음
                 path_arc=PI / 2,                    # 매개변수 "path_arc" (**kwargs): 같은 모양의 부분이 호를 따라 이동
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -124,7 +124,7 @@ class ShapesKeyMapDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ShapesKeyMap", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l4 = Text("key_map = {shape_key('c'): shape_key('h')}  # manual key pairing",
                   font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
@@ -133,7 +133,7 @@ class ShapesKeyMapDemo(Scene):
         lab2 = VGroup(l4, l5)
         src3 = Text("cat", font_size=52, color=GREY_B).next_to(lab2, DOWN, buff=0.8).shift(LEFT * 2.0)   # 소스 단어 cat
         tar3 = Text("hat", font_size=52, color=GREY_B).move_to(src3)   # 타겟 단어 hat (첫 글자만 변경됨)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드인
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드인
         self.add(src3)   # 소스를 먼저 씬에 추가 (완료되면 제거되고 타겟이 이어받음)
         key_map = {
             TransformMatchingShapes.get_mobject_key(src3[0]):   # 소스 글자 "c"의 모양 키
@@ -148,9 +148,9 @@ class ShapesKeyMapDemo(Scene):
                 key_map=key_map,                    # 매개변수 "key_map" ("c" -> "h" 강제 짝짓기)
                 path_arc=PI / 2,                    # 매개변수 "path_arc" (**kwargs): 같은 모양의 부분이 호를 따라 이동
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -192,7 +192,7 @@ class MatchingTexDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-MatchingTex", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         l6 = Text("TransformMatchingTex(eq1, eq2, transform_mismatches=False,",
                   font_size=28, color=GREY_B)
@@ -201,7 +201,7 @@ class MatchingTexDemo(Scene):
         lab3 = VGroup(l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄짜리 시그니처 라벨
         eq1 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").next_to(lab3, DOWN, buff=0.8)   # 소스 수식 x²+y²=z²
         eq2 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # 타겟 수식 x²=z²−y²
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드인
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드인
         self.add(eq1)   # 소스 수식을 먼저 씬에 추가 (완료되면 제거되고 타겟이 이어받음)
         win.play(
             TransformMatchingTex(                  # 매개변수 "mobject" (소스, 완료되면 제거됨)
@@ -211,14 +211,16 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=True,     # 매개변수 "fade_transform_mismatches": True, 다른 모양의 부분은 FadeTransformPieces 사용
                 key_map=None,                       # 매개변수 "key_map": None, 수동 짝짓기 없음
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
         # 같은 변환의 기본 동작과 비교: 다른 모양의 부분은 직접 페이드아웃/인
         eq3 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2").move_to(eq1)   # 비교: 소스 수식을 다시 가져옴
         eq4 = MathTex("{{x}}^2", "=", "{{z}}^2", "-", "{{y}}^2").move_to(eq1)   # 비교: 같은 타겟 수식
-        l8 = Text("(default) transform_mismatches=False, fade_transform_mismatches=False",
-                  font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 비교 라벨
-        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=0.5)   # 라벨 교체 및 결과 제거
+        l8 = VGroup(
+            Text("(default) transform_mismatches=False,", font_size=28, color=GREY_B),
+            Text("          fade_transform_mismatches=False", font_size=28, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #comparison label: two lines so it is not clipped
+        win.play(FadeOut(VGroup(lab3, eq2)), FadeIn(l8, shift=DOWN), run_time=1.0)   #swap labels; the result makes room
         self.add(eq3)   # 비교용 소스 수식을 씬에 추가
         win.play(
             TransformMatchingTex(                  # 매개변수 "mobject" (소스, 완료되면 제거됨)
@@ -228,9 +230,9 @@ class MatchingTexDemo(Scene):
                 fade_transform_mismatches=False,    # 매개변수 "fade_transform_mismatches": False, 다른 모양의 부분은 직접 페이드아웃/인
                 key_map=None,                       # 매개변수 "key_map": None, 수동 짝짓기 없음
             ),
-            run_time=2.4,
+            run_time=3.7,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 

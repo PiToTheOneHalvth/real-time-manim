@@ -32,7 +32,7 @@ class PathArcDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         xs0, xs1 = -1.8, 1.8   # общие начальная и конечная x трёх дорожек (одинаковая длина хорды)
         lanes = [
@@ -49,16 +49,16 @@ class PathArcDemo(Scene):
             s1 = Circle(radius=0.12, color=GREY_B, stroke_width=2).move_to([xs1, y, 0])   # конечное кольцо
             dot = Dot([xs0, y, 0], radius=0.14, color=c)   # стартующая точка
             target = Dot([xs1, y, 0], radius=0.14, color=c)   # целевая точка в конце
-            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.4)   # сначала позиции дорожек
+            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.9)   # сначала позиции дорожек
             movers.append((dot, target, arc))
-        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.3)   # три точки занимают позиции
+        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.8)   # три точки занимают позиции
         win.play(*[Transform(m, t, path_func=path_along_arc(a) if a else None,
-                             run_time=1.6)
+                             run_time=2.5)
                    for m, t, a in movers])   # одна хорда × три path_func, стартующие вместе
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   # нижняя заметка
-        win.play(FadeIn(note), run_time=0.35)   # заметка появляется
-        win.play(Wait(0.6))   # ждать 0.6s
+        win.play(FadeIn(note), run_time=0.8)   # заметка появляется
+        win.play(Wait(1.6))   # ждать 1.6s
         win.close()   # закрыть окно RTM
 ```
 
@@ -123,18 +123,18 @@ class SequenceDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   # четыре точки слева (неправильный четырёхугольник)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
         head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   # заголовок левого рисунка
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   # четыре вершины
-        win.play(FadeIn(head), FadeIn(dots), run_time=0.5)   # сначала заголовок и вершины
+        win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   # сначала заголовок и вершины
         edges = [Line(a, b, color=BLUE, stroke_width=4)   # соседние пары: (1,2)(2,3)(3,4)(4,1)
                  for a, b in adjacent_pairs(pts)]   # последняя пара (4,1) добавляется автоматически, замыкая четырёхугольник
         for e in edges:
-            win.play(Create(e), run_time=0.35)   # рисовать четыре ребра по одному (четвёртое возвращается к началу)
+            win.play(Create(e), run_time=0.8)   # рисовать четыре ребра по одному (четвёртое возвращается к началу)
 
         vals = VGroup(
             Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
@@ -142,11 +142,11 @@ class SequenceDemo(Scene):
             Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # три строки значений справа
         vals.move_to([1.9, 0.3, 0])
-        win.play(FadeIn(vals), run_time=0.6)   # три строки значений появляются
+        win.play(FadeIn(vals), run_time=1.2)   # три строки значений появляются
         note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
                     font_size=17, color=YELLOW).to_edge(DOWN)   # дедупликация с сохранением последнего вхождения
-        win.play(FadeIn(note), run_time=0.35)   # нижняя заметка появляется
-        win.play(Wait(0.6))   # ждать 0.6s
+        win.play(FadeIn(note), run_time=0.8)   # нижняя заметка появляется
+        win.play(Wait(1.6))   # ждать 1.6s
         win.close()   # закрыть окно RTM
 ```
 

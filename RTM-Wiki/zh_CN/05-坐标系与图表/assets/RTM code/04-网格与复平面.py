@@ -30,7 +30,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   #参数 “background_line_style”：主网格线样式
@@ -38,9 +38,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #参数说明标签
-        win.play(Create(plane), run_time=1.2)   #画出主网格 + 淡色细分线
-        win.play(FadeIn(lab), run_time=0.3)   #说明标签淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Create(plane), run_time=2.0)   #画出主网格 + 淡色细分线
+        win.play(FadeIn(lab), run_time=0.8)   #说明标签淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -50,7 +50,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   #范围/步长参数与 NumberPlane 相同
@@ -61,11 +61,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   #“get_vector”：原点 -> (1,-2) 的箭头
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #方法说明标签
-        win.play(Create(cplane), run_time=1.0)   #画出复平面（含 i 标签）
-        win.play(FadeIn(lab), run_time=0.3)   #说明标签淡入
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   #黄点与 “2+i” 标签出场
-        win.play(GrowArrow(vec), run_time=0.6)   #绿色箭头从原点长出来
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(Create(cplane), run_time=1.7)   #画出复平面（含 i 标签）
+        win.play(FadeIn(lab), run_time=0.8)   #说明标签淡入
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   #黄点与 “2+i” 标签出场
+        win.play(GrowArrow(vec), run_time=1.2)   #绿色箭头从原点长出来
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

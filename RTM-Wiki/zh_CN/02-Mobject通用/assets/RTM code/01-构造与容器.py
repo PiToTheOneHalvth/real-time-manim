@@ -36,8 +36,8 @@ class CtorDemo(Scene):
         self.add(front, back)   #先加 “front” 后加 “back”，但层级大的仍然显示在上
         print("color =", back.color, "| name =", back.name, "| dim =", back.dim)   #颜色、名字、点坐标维度
         print("target =", front.target, "| z_index =", front.z_index, back.z_index)   #target 缓存默认为空
-        win.play(FadeIn(front), FadeIn(back), run_time=0.6)   #两个方块一起淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(front), FadeIn(back), run_time=1.2)   #两个方块一起淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -59,8 +59,8 @@ class GroupDemo(Scene):
             VGroup(Mobject())   #“VGroup” 只收矢量对象
         except TypeError as exc:   #裸 “Mobject” 没有矢量数据
             print("VGroup 拒收非矢量对象 ->", exc)
-        win.play(FadeIn(g), run_time=0.6)   #整组淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(g), run_time=1.2)   #整组淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -74,14 +74,14 @@ class AddRemoveDemo(Scene):
         g = Group(box)   #先把方块放进 “Group”
         g.add(disc)   #add：圆盘加到列表尾部，显示在方块上面
         self.add(g)   #整组进场景
-        win.play(FadeIn(g), run_time=0.5)   #淡入：圆盘盖住方块中心
+        win.play(FadeIn(g), run_time=1.0)   #淡入：圆盘盖住方块中心
         g.remove(disc)   #remove：圆盘退出组，画面里只剩方块
-        win.play(Wait(0.4))   #停 0.4s 看结果
+        win.play(Wait(0.9))   #停 0.9s 看结果
         g.add_to_back(disc)   #add_to_back：圆盘插到列表头部，显示在方块下面
-        win.play(Wait(0.4))   #停 0.4s 看结果
+        win.play(Wait(0.9))   #停 0.9s 看结果
         g.remove(disc)   #先拿走：insert 不去重，已存在时会多出一份引用
         g.insert(1, disc)   #insert：按索引插入到尾部，圆盘又盖住方块
-        win.play(Wait(0.4))   #停 0.4s 看结果
+        win.play(Wait(1.6))   #停 1.6s 看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -96,11 +96,11 @@ class IndexingDemo(Scene):
         self.add(g)   #整组进场景
         print("len(g) =", len(g))   #子对象个数
         print("g[0] =", type(g[0]).__name__, "| g[1:3] =", type(g[1:3]).__name__)   #切片返回同类型新组
-        win.play(g[2].animate.shift(UP * 1.2), run_time=0.5)   #索引取出的子对象可以直接动画
+        win.play(g[2].animate.shift(UP * 1.2), run_time=1.0)   #索引取出的子对象可以直接动画
         part = g[1:3]   #切片出中间两个方块
-        win.play(part.animate.set_color(ORANGE), run_time=0.5)   #只改这两个的颜色
+        win.play(part.animate.set_color(ORANGE), run_time=1.0)   #只改这两个的颜色
         print("迭代 =", [type(m).__name__ for m in g])   #for 循环依次取出子对象
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

@@ -30,23 +30,23 @@ class PlotDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05-plot", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = NumberPlane(x_range=[-3, 3, 1], y_range=[-4, 4, 1])   # coordinate system with a grid
-        f = lambda x: max(-60, min(60, (x**2 - 2) / (x**2 - 4)))   # vertical asymptotes at -2 and 2; clamp y to ±60 first: near the poles floating point produces huge values of 1e14 that cannot be drawn
+        f = lambda x: max(-8, min(8, (x**2 - 2) / (x**2 - 4)))   # vertical asymptotes at -2 and 2; clamp y to ±60 first: near the poles floating point produces huge values of 1e14 that cannot be drawn
         lab = Text("plot(discontinuities=[-2,2], dt=0.1)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter summary label
-        win.play(Create(ax), run_time=0.7)   # draw the coordinate grid
-        win.play(FadeIn(lab), run_time=0.3)   # the summary label fades in
+        win.play(Create(ax), run_time=1.3)   # draw the coordinate grid
+        win.play(FadeIn(lab), run_time=0.8)   # the summary label fades in
 
         bad = ax.plot(f, color=RED)   # no discontinuity points declared: at -2 and 2 a vertical line "joins them up"
-        win.play(Create(bad), run_time=1.0)   # look at the wrong way first
-        win.play(FadeOut(bad), run_time=0.4)   # remove the wrong way
+        win.play(Create(bad), run_time=1.7)   # look at the wrong way first
+        win.play(FadeOut(bad), run_time=0.9)   # remove the wrong way
 
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # parameters "discontinuities"/"dt": declare the discontinuity points and the tolerance
                        color=GREEN, use_smoothing=False)   # parameter "use_smoothing": turning smoothing off on steep stretches is more truthful
-        win.play(Create(good), run_time=1.2)   # now look at the right way
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(good), run_time=2.0)   # now look at the right way
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 
@@ -56,16 +56,16 @@ class FunctionGraphDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05-FunctionGraph", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # cosine curve
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # sine curve
         lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # method summary label
-        win.play(Create(g1), run_time=0.9)   # draw the cosine curve
-        win.play(Create(g2), run_time=0.9)   # draw the sine curve (half a grid cell out of phase)
-        win.play(FadeIn(lab), run_time=0.4)   # the summary label fades in
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(g1), run_time=1.6)   # draw the cosine curve
+        win.play(Create(g2), run_time=1.6)   # draw the sine curve (half a grid cell out of phase)
+        win.play(FadeIn(lab), run_time=0.9)   # the summary label fades in
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 
@@ -75,7 +75,7 @@ class ParametricCurveDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("05-parametric_curve", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         ax = Axes(x_range=[-2, 2, 1], y_range=[-2, 2, 1],
                   x_length=6, y_length=6)   # square framing, so the Lissajous figure is not distorted
@@ -84,10 +84,10 @@ class ParametricCurveDemo(Scene):
             t_range=[0, TAU], color=ORANGE)   # the parameter "t_range" is passed through **kwargs
         lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter summary label
-        win.play(Create(ax), run_time=0.6)   # draw the coordinate system
-        win.play(Create(curve), run_time=1.4)   # draw the Lissajous curve
-        win.play(FadeIn(lab), run_time=0.4)   # the summary label fades in
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(ax), run_time=1.2)   # draw the coordinate system
+        win.play(Create(curve), run_time=2.3)   # draw the Lissajous curve
+        win.play(FadeIn(lab), run_time=0.9)   # the summary label fades in
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 

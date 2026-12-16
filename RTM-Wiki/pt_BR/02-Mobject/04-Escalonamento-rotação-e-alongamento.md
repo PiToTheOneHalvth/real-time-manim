@@ -35,10 +35,10 @@ class ScaleDemo(Scene):
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # quadrado azul
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # marcador do pivô de escala
         self.add(sq, anchor)   # adiciona-os à cena
-        win.play(sq.animate.scale(1.6), run_time=0.6)   # por padrão, escala em relação ao próprio centro
-        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=0.6)   # escala em relação ao ponto vermelho: a posição do ponto não muda
-        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=0.6)   # escala em relação à borda inferior: a borda inferior permanece fixa
-        win.play(Wait(0.4))   # pausa de 0,4s
+        win.play(sq.animate.scale(1.6), run_time=1.2)   # por padrão, escala em relação ao próprio centro
+        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=1.2)   # escala em relação ao ponto vermelho: a posição do ponto não muda
+        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=1.2)   # escala em relação à borda inferior: a borda inferior permanece fixa
+        win.play(Wait(1.6))   # pausa de 0,1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -89,11 +89,11 @@ class RotateDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # um retângulo: fácil de ver quando gira
         self.add(rect)   # adiciona-o à cena
-        win.play(rect.animate.rotate(90 * DEGREES), run_time=0.6)   # gira 90° em relação ao próprio centro (radianos = 90*DEGREES)
-        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=0.6)   # gira em relação a um ponto dado
-        win.play(Rotate(rect, angle=180 * DEGREES), run_time=0.8)   # "animate.rotate" apenas interpola; para um giro contínuo use a animação Rotate
-        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=0.6)   # rotaciona em relação à origem da cena (0, 0, 0)
-        win.play(Wait(0.4))   # pausa de 0,4s
+        win.play(rect.animate.rotate(90 * DEGREES), run_time=1.2)   # gira 90° em relação ao próprio centro (radianos = 90*DEGREES)
+        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=1.2)   # gira em relação a um ponto dado
+        win.play(Rotate(rect, angle=180 * DEGREES), run_time=1.5)   # "animate.rotate" apenas interpola; para um giro contínuo use a animação Rotate
+        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=1.2)   # rotaciona em relação à origem da cena (0, 0, 0)
+        win.play(Wait(1.6))   # pausa de 0,1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -138,9 +138,9 @@ class FlipDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # uma linha alta à direita e baixa à esquerda: um espelhamento é fácil de ver
         self.add(s)   # adiciona-a à cena
-        win.play(s.animate.flip(axis=UP), run_time=0.6)   # gira 180° em relação ao eixo vertical = um espelhamento esquerda-direita
-        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=0.6)   # gira 180° em relação ao eixo horizontal = um espelhamento cima-baixo, pivô à direita
-        win.play(Wait(0.4))   # pausa de 0,4s
+        win.play(s.animate.flip(axis=UP), run_time=1.2)   # gira 180° em relação ao eixo vertical = um espelhamento esquerda-direita
+        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=1.2)   # gira 180° em relação ao eixo horizontal = um espelhamento cima-baixo, pivô à direita
+        win.play(Wait(1.6))   # pausa de 0,1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -183,10 +183,10 @@ class StretchDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # quadrado roxo
         self.add(sq)   # adiciona-o à cena
-        win.play(sq.animate.stretch(2.2, 0), run_time=0.6)   # alonga apenas na horizontal: dim=0
-        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=0.6)   # achatamento em dim=1, em relação à origem
-        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=0.6)   # alonga para a direita, extremidade esquerda fixa
-        win.play(Wait(0.4))   # pausa de 0,4s
+        win.play(sq.animate.stretch(2.2, 0), run_time=1.2)   # alonga apenas na horizontal: dim=0
+        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=1.2)   # achatamento em dim=1, em relação à origem
+        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=1.2)   # alonga para a direita, extremidade esquerda fixa
+        win.play(Wait(1.6))   # pausa de 0,1.6s
         win.close()   # fecha a janela RTM
 ```
 

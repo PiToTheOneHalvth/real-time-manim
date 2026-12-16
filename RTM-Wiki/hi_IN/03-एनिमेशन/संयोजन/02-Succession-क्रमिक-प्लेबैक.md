@@ -38,23 +38,23 @@ class SuccessionDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         title = Text("02-Succession", font_size=34, color=YELLOW).to_edge(UP)   #पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखें
 
         l1 = Text("Succession(sq1.animate.move_to(sq2),", font_size=30, color=GREY_B)
-        l2 = Text("           sq2.animate.move_to(sq3), Wait(0.6),", font_size=30, color=GREY_B)
-        l3 = Text("           sq3.animate(run_time=0.8).set_color(RED))", font_size=30, color=GREY_B)
+        l2 = Text("           sq2.animate.move_to(sq3), Wait(1.2),", font_size=30, color=GREY_B)
+        l3 = Text("           sq3.animate(run_time=1.5).set_color(RED))", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #सिग्नेचर लेबल
         sq1 = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).shift(LEFT * 3.6 + DOWN * 2.1)   #नीला वर्ग
         sq2 = Square(side_length=1.1, color=GREEN).set_fill(GREEN, 0.5).shift(DOWN * 2.1)   #हरा वर्ग
         sq3 = Square(side_length=1.1, color=GREY_B).shift(RIGHT * 3.6 + DOWN * 2.1)   #धूसर वर्ग
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq1, sq2, sq3)), run_time=0.4)   #लेबल और वर्ग फ़ेड इन होते हैं
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq1, sq2, sq3)), run_time=0.9)   #लेबल और वर्ग फ़ेड इन होते हैं
         win.play(Succession(                                      #पैरामीटर "*animations" (4 चाइल्ड एनीमेशन)
-            sq1.animate(run_time=1.0).move_to(sq2.get_center()),
-            sq2.animate(run_time=1.0).move_to(sq3.get_center()),
-            Wait(0.6),                                            #पैरामीटर "*animations" (Wait सीधे खाली खंड के रूप में)
-            sq3.animate(run_time=0.8).set_color(RED),
+            sq1.animate(run_time=1.7).move_to(sq2.get_center()),
+            sq2.animate(run_time=1.7).move_to(sq3.get_center()),
+            Wait(1.2),                                            #पैरामीटर "*animations" (Wait सीधे खाली खंड के रूप में)
+            sq3.animate(run_time=1.5).set_color(RED),
         ))
-        win.play(Wait(0.6))   #परिणाम देखने के लिए रुकें
+        win.play(Wait(1.6))   #परिणाम देखने के लिए रुकें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -80,20 +80,20 @@ class SuccessionRateFuncDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim विंडो को "win" नामक RTM विंडो से बाइंड करें
         title = Text("02-SuccessionRateFunc", font_size=34, color=YELLOW).to_edge(UP)   #पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   #शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   #शीर्षक लिखें
 
         l1 = Text("Succession(a.animate.shift(UP), b.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("           rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #सिग्नेचर लेबल
         a = Circle(radius=0.55, color=RED).set_fill(RED, 0.5).shift(LEFT * 2.2 + DOWN * 2.3)   #लाल वृत्त
         b = Circle(radius=0.55, color=BLUE).set_fill(BLUE, 0.5).shift(RIGHT * 2.2 + DOWN * 2.3)   #नीला वृत्त
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(a, b)), run_time=0.4)   #लेबल और वृत्त फ़ेड इन होते हैं
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(a, b)), run_time=0.9)   #लेबल और वृत्त फ़ेड इन होते हैं
         win.play(Succession(                                      #पैरामीटर "rate_func" (पूरे सीरियल टाइमलाइन पर लागू)
-            a.animate(run_time=1.0).shift(UP * 1.6),
-            b.animate(run_time=1.0).shift(UP * 1.6),
+            a.animate(run_time=1.7).shift(UP * 1.6),
+            b.animate(run_time=1.7).shift(UP * 1.6),
             rate_func=smooth,
         ))
-        win.play(Wait(0.6))   #परिणाम देखने के लिए रुकें
+        win.play(Wait(1.6))   #परिणाम देखने के लिए रुकें
         win.close()   #RTM विंडो बंद करें
 ```
 

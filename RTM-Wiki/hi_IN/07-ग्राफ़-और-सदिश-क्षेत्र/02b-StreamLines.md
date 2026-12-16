@@ -52,10 +52,10 @@ class StreamLinesCreateDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-StreamLines-create", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
         lab = Text("sl.create(run_time=..., lag_ratio=...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # सिग्नेचर लेबल
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फेड-इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फेड-इन होता है
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # क्षेत्र फ़ंक्शन
         sl = StreamLines(
             func,                                   # पैरामीटर "func"
@@ -65,8 +65,8 @@ class StreamLinesCreateDemo(Scene):
             max_anchors_per_line=15,                # एंकर डेसिमेट करें: तेज़ निर्माण, चिकनी रेखाएँ
             virtual_time=1,                         # पैरामीटर "virtual_time": सिम्युलेटेड ट्रेस अवधि
         )
-        win.play(sl.create(run_time=1.4), run_time=1.4)   # पंक्तियों को यादृच्छिक क्रम में एक-एक करके खींचें
-        win.play(Wait(0.6))   # 0.6 सेकंड प्रतीक्षा करें
+        win.play(sl.create(run_time=2.3), run_time=2.3)   # पंक्तियों को यादृच्छिक क्रम में एक-एक करके खींचें
+        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -97,10 +97,10 @@ class StreamLinesFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02b-StreamLines-flow", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखकर दिखाएँ
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
         lab = Text("start_animation(flow_speed=1.5, time_width=0.5) ... end_animation()",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # सिग्नेचर लेबल
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # लेबल नीचे से फेड-इन होता है
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फेड-इन होता है
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # क्षेत्र फ़ंक्शन
         sl = StreamLines(
             func,                                   # पैरामीटर "func"
@@ -110,11 +110,11 @@ class StreamLinesFlowDemo(Scene):
             max_anchors_per_line=15,                # एंकर डेसिमेट करें
             virtual_time=1,                         # पैरामीटर "virtual_time"
         )
-        win.play(sl.create(run_time=0.8), run_time=0.8)   # पहले स्ट्रीम लाइनें खींचें
+        win.play(sl.create(run_time=1.5), run_time=1.5)   # पहले स्ट्रीम लाइनें खींचें
         self.add(sl)   # "sl" को स्वयं दृश्य में डालें: updater इसी पर रहता है, और add के बिना पूरा क्षेत्र काला रहता है
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   # पैरामीटर "flow_speed" / "time_width"
-        win.play(Wait(2.0))   # प्रकाश बिंदु 2 सेकंड तक पंक्तियों के साथ बहता रहता है
-        win.play(sl.end_animation(), run_time=0.6)   # सतत एनिमेशन को सहजता से विंड डाउन करें
+        win.play(Wait(3.2))   # प्रकाश बिंदु 3.2 सेकंड तक पंक्तियों के साथ बहता रहता है
+        win.play(sl.end_animation(), run_time=1.2)   # सतत एनिमेशन को सहजता से विंड डाउन करें
         win.close()   # RTM विंडो बंद करें
 ```
 

@@ -31,17 +31,17 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write the title
+        win.play(Write(title), run_time=1.0)   # write the title
 
         l1 = Text("Rotate(sq, angle=2*PI/3, about_point=PIVOT,", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=smooth)", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # signature label
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # rotation centre
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # blue square
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.4)   # fade in the label and the shapes
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # fade in the label and the shapes
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # parameter "angle / about_point"
-                        run_time=1.6, rate_func=smooth))                        # parameter "run_time / rate_func"
-        win.play(Wait(0.6))   # hold to see the result
+                        run_time=2.5, rate_func=smooth))                        # parameter "run_time / rate_func"
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -51,16 +51,16 @@ class RotatingAxisDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write the title
+        win.play(Write(title), run_time=1.0)   # write the title
 
         l1 = Text("Rotating(arrow, angle=180*DEGREES, axis=IN,", font_size=30, color=GREY_B)
-        l2 = Text("          run_time=1.4, rate_func=linear)", font_size=30, color=GREY_B)
+        l2 = Text("          run_time=2.3, rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # signature label
         arrow = Arrow(ORIGIN, RIGHT * 2.0, buff=0, color=GOLD).shift(DOWN * 1.6)   # gold arrow
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.4)   # fade in the label and the arrow
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.9)   # fade in the label and the arrow
         win.play(Rotating(arrow, angle=180 * DEGREES, axis=IN,   # parameter "angle / axis=IN" (reverse turn in the 2D frame)
-                          run_time=1.4, rate_func=linear))       # parameter "run_time / rate_func"
-        win.play(Wait(0.6))   # hold to see the result
+                          run_time=2.3, rate_func=linear))       # parameter "run_time / rate_func"
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 
@@ -70,16 +70,16 @@ class RotatingEdgeDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write the title
+        win.play(Write(title), run_time=1.0)   # write the title
 
         l1 = Text("Rotating(tri, angle=90*DEGREES, about_edge=UP,", font_size=30, color=GREY_B)
-        l2 = Text("           run_time=1.6, rate_func=rush_into)", font_size=30, color=GREY_B)
+        l2 = Text("           run_time=2.5, rate_func=rush_into)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # signature label
         tri = Triangle(color=TEAL).scale(1.1).set_fill(TEAL, 0.5).shift(DOWN * 2.0)   # teal triangle
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.4)   # fade in the label and the triangle
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.9)   # fade in the label and the triangle
         win.play(Rotating(tri, angle=90 * DEGREES, about_edge=UP,   # parameter "about_edge=UP" (the top edge as a hinge)
-                          run_time=1.6, rate_func=rush_into))       # parameter "run_time / rate_func"
-        win.play(Wait(0.6))   # hold to see the result
+                          run_time=2.5, rate_func=rush_into))       # parameter "run_time / rate_func"
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
 

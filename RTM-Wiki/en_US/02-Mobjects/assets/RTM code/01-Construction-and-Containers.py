@@ -36,8 +36,8 @@ class CtorDemo(Scene):
         self.add(front, back)   # "front" added before "back", but the higher layer still shows on top
         print("color =", back.color, "| name =", back.name, "| dim =", back.dim)   # color, name, vertex-coordinate dimension
         print("target =", front.target, "| z_index =", front.z_index, back.z_index)   # the target cache is empty by default
-        win.play(FadeIn(front), FadeIn(back), run_time=0.6)   # fade in both squares together
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(FadeIn(front), FadeIn(back), run_time=1.2)   # fade in both squares together
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 
@@ -59,8 +59,8 @@ class GroupDemo(Scene):
             VGroup(Mobject())   # "VGroup" accepts only vector objects
         except TypeError as exc:   # a bare "Mobject" has no vector data
             print("VGroup rejects non-vector objects ->", exc)
-        win.play(FadeIn(g), run_time=0.6)   # fade in the whole group
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(FadeIn(g), run_time=1.2)   # fade in the whole group
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 
@@ -74,14 +74,14 @@ class AddRemoveDemo(Scene):
         g = Group(box)   # put the square into a "Group" first
         g.add(disc)   # add: the disc appends to the tail, showing above the square
         self.add(g)   # add the whole group to the scene
-        win.play(FadeIn(g), run_time=0.5)   # fade in: the disc covers the square's center
+        win.play(FadeIn(g), run_time=1.0)   # fade in: the disc covers the square's center
         g.remove(disc)   # remove: the disc leaves the group, only the square is left on screen
-        win.play(Wait(0.4))   # pause 0.4s to see the result
+        win.play(Wait(0.9))   # pause 0.9s to see the result
         g.add_to_back(disc)   # add_to_back: the disc prepends to the head, showing below the square
-        win.play(Wait(0.4))   # pause 0.4s to see the result
+        win.play(Wait(0.9))   # pause 0.9s to see the result
         g.remove(disc)   # take it off first: insert does not de-duplicate, an existing object gains a second reference
         g.insert(1, disc)   # insert: insert by index at the tail, the disc covers the square again
-        win.play(Wait(0.4))   # pause 0.4s to see the result
+        win.play(Wait(1.6))   # pause 0.9s to see the result
         win.close()   # close the RTM window
 
 
@@ -96,11 +96,11 @@ class IndexingDemo(Scene):
         self.add(g)   # add the whole group to the scene
         print("len(g) =", len(g))   # child count
         print("g[0] =", type(g[0]).__name__, "| g[1:3] =", type(g[1:3]).__name__)   # a slice returns a new group of the same type
-        win.play(g[2].animate.shift(UP * 1.2), run_time=0.5)   # a child pulled out by index can be animated directly
+        win.play(g[2].animate.shift(UP * 1.2), run_time=1.0)   # a child pulled out by index can be animated directly
         part = g[1:3]   # slice out the two middle squares
-        win.play(part.animate.set_color(ORANGE), run_time=0.5)   # recolor only these two
+        win.play(part.animate.set_color(ORANGE), run_time=1.0)   # recolor only these two
         print("iteration =", [type(m).__name__ for m in g])   # a for loop yields the children in order
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 

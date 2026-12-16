@@ -107,7 +107,7 @@ class Page_02_play與wait參數(Scene):
         win.play(
             Create(sq),                          # 參數 *anims 之 Create
             FadeIn(ci, scale=0.5),               # 參數 *anims 之 FadeIn(scale)
-            run_time=1.6,                        # 參數 **kwargs: run_time（兩個動畫都被拉到 1.6s）
+            run_time=1.6,                        # 參數 **kwargs: run_time（兩個動畫都被拉到 2.5s）
             rate_func=linear,                    # 參數 **kwargs: rate_func
         )
         win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.4)

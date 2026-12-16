@@ -33,9 +33,9 @@ class BackgroundColorDemo(Scene):
                      color=self.TXT).to_edge(UP)   #上屏显示当前背景色
         sq = Square(side_length=2.0, color=WHITE).set_fill(WHITE, 0.8).set_stroke(width=4)   #白色方块：和背景拉开反差
         self.add(label)   #把标签放进场景
-        win.play(Create(sq), run_time=0.8)   #画出白色方块
-        win.play(sq.animate.scale(1.25), run_time=0.6)   #方块再放大一点
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Create(sq), run_time=1.5)   #画出白色方块
+        win.play(sq.animate.scale(1.25), run_time=1.2)   #方块再放大一点
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

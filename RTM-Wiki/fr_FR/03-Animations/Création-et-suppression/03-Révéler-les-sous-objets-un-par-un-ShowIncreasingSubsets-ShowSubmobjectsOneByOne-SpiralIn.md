@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # les quatre formes révélées une à une
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu par le bas
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu par le bas
         self.add(g1)   # les sous-objets sont mis à set_opacity(0) à la construction, donc on ajoute d'abord à la scène
         win.play(
             ShowIncreasingSubsets(                  # paramètre « group »
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # paramètre « suspend_mobject_updating »
                 int_func=np.floor,                  # paramètre « int_func » : arrondit le nombre révélé
                 reverse_rate_function=False,        # paramètre « reverse_rate_function »
-                run_time=2.0,                       # paramètre « run_time »
+                run_time=3.2,                       # paramètre « run_time »
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # les quatre formes clignotant tour à tour
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu par le bas
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu par le bas
         self.add(g2)   # mis à 0 à la construction, donc on ajoute d'abord à la scène
         win.play(
             ShowSubmobjectsOneByOne(                # paramètre « group »
                 g2,
                 int_func=np.ceil,                   # paramètre « int_func » : la fonction d'arrondi
-                run_time=2.0,                       # paramètre « run_time »
+                run_time=3.2,                       # paramètre « run_time »
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrit le titre
+        win.play(Write(title), run_time=1.0)   # écrit le titre
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature sur deux lignes
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # les quatre formes arrivant en spirale
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # l'étiquette apparaît en fondu par le bas
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # l'étiquette apparaît en fondu par le bas
         # ne pas ajouter à l'avance : SpiralIn déplace les sous-objets au départ de la spirale à la construction et entre dans la scène comme introducer
         win.play(
             SpiralIn(g3,                            # paramètre « shapes »
                      scale_factor=6,                # paramètre « scale_factor » : non par défaut, 8
                      fade_in_fraction=0.3,          # paramètre « fade_in_fraction »
-                     run_time=1.8),                 # paramètre « run_time »
-            run_time=1.8,
+                     run_time=2.9),                 # paramètre « run_time »
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

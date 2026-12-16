@@ -26,7 +26,7 @@ Ein gelber Punkt durchquert den Bildschirm. Im zweiten Play bewegt sich der Punk
 
 ```python
 from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT
+    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromFunc
 
@@ -42,10 +42,15 @@ class UpdateFromFuncDemo(Scene):
         def follow(m):   # wird während der Animation in jedem Frame aufgerufen: Label über dem Punkt fixieren und die x-Koordinate des Punkts anzeigen
             m.move_to(dot.get_center() + UP * 1.2)
             m.set_value(round(float(dot.get_x()), 2))
+        cap = Text("no UpdateFromFunc yet: dot moves, readout stays", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #pass 1: deliberately not hooked up; the readout is dead
+        self.add(cap)
+        win.play(dot.animate.shift(RIGHT * 8.0), run_time=2.0)   #dot crosses the screen (label not hooked up yet)
+        cap.become(Text("with UpdateFromFunc: readout refreshes every frame", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=2.0)   #driven every frame for the whole animation
+        win.play(Wait(1.6))   #wait 2.5s
 
-        win.play(dot.animate.shift(RIGHT * 8.0), run_time=1.2)   # der Punkt durchquert den Bildschirm (Label noch nicht gekoppelt)
-        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=1.2)   # das Label während der gesamten Animation in jedem Frame steuern
-        win.play(Wait(0.3))   # 0,3 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -83,7 +88,7 @@ Ein blaues Quadrat bewegt sich in 1 Sekunde vom Zentrum nach rechts, während se
 
 ```python
 from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT
+    BLUE, RED, RIGHT, UpdateFromAlphaFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
@@ -99,8 +104,8 @@ class UpdateAlphaDemo(Scene):
             m.set_color(interpolate_color(BLUE, RED, alpha))
             m.move_to(start + alpha * RIGHT * 3.0)
 
-        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.0)   # alpha läuft nach rate_func von 0→1
-        win.play(Wait(0.3))   # 0,3 s pausieren
+        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.7)   # alpha läuft nach rate_func von 0→1
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -137,7 +142,7 @@ Ein kleiner violetter Kreis sitzt zunächst über einem grünen Quadrat; spielt 
 
 ```python
 from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT
+    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import MaintainPositionRelativeTo
 
@@ -149,8 +154,8 @@ class MaintainDemo(Scene):
         sat = Circle(color=PURPLE, radius=0.35)   # Satellit
         sat.next_to(ref, UP, buff=0.25)   # zunächst über der Referenz einrasten: das ist die zu haltende relative Position
         self.add(ref, sat)   # zur Szene hinzufügen
-        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=1.2)   # die relative Position bleibt erhalten: beide bewegen sich gemeinsam
-        win.play(Wait(0.3))   # 0,3 s pausieren
+        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=2.0)   # die relative Position bleibt erhalten: beide bewegen sich gemeinsam
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

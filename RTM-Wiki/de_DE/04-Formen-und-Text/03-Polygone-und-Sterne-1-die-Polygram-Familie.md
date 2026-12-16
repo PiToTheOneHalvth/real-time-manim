@@ -48,34 +48,34 @@ class PolygonsDemo(Scene):
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Polygram: eine Eckpunktgruppe = ein Positionsargument, eine verdrehte Reihenfolge kann sich selbst schneiden ——
         pb = Polygram([[-5.6, 2.0, 0], [-2.6, 0.8, 0], [-3.6, 2.0, 0], [-4.6, 0.8, 0]],
                       color=TEAL, stroke_width=5)   # Eckpunkte verschränkt "oben links → unten rechts → oben rechts → unten links"
         cap1 = Text("Polygram (crossed order)", font_size=20, color=GREY_B).move_to([-4.6, 0.4, 0])
-        win.play(Create(pb), FadeIn(cap1), run_time=0.7)   # die Fliege zeichnen + Beschriftung
+        win.play(Create(pb), FadeIn(cap1), run_time=1.3)   # die Fliege zeichnen + Beschriftung
 
         # —— Polygon: verbindet in Eckpunktreihenfolge, schließt und kann gefüllt werden ——
         pg = Polygon([-1.6, 2.0, 0], [1.6, 2.0, 0], [0.9, 0.7, 0], [-0.7, 0.7, 0],
                      color=GREEN, fill_opacity=0.55, stroke_width=5)   # ein unregelmäßiges Viereck mit vier Eckpunkten
         cap2 = Text("Polygon(*vertices)", font_size=20, color=GREY_B).move_to([0, 0.4, 0])
-        win.play(Create(pg), FadeIn(cap2), run_time=0.7)   # das Viereck zeichnen + Beschriftung
+        win.play(Create(pg), FadeIn(cap2), run_time=1.3)   # das Viereck zeichnen + Beschriftung
 
         # —— Triangle: ein gleichseitiges Dreieck (die Spezialisierung für n=3) ——
         tri = Triangle(radius=1.2, color=BLUE, fill_opacity=0.55).shift([4.6, 1.5, 0])   # gleichseitiges Dreieck
         cap3 = Text("Triangle()", font_size=20, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(tri), FadeIn(cap3), run_time=0.6)   # das Dreieck zeichnen + Beschriftung
+        win.play(Create(tri), FadeIn(cap3), run_time=1.2)   # das Dreieck zeichnen + Beschriftung
 
         # —— RegularPolygon: die Form ändert sich, sobald sich n ändert ——
         r4 = RegularPolygon(n=4, radius=1.1, color=PURPLE, fill_opacity=0.55).shift([-4.6, -1.5, 0])   # n=4
         r6 = RegularPolygon(n=6, radius=1.1, color=ORANGE, fill_opacity=0.55).shift([0, -1.5, 0])   # n=6
         r8 = RegularPolygon(n=8, radius=1.1, color=BLUE, fill_opacity=0.55).shift([4.6, -1.5, 0])   # n=8
         cap4 = Text("RegularPolygon(n=4 / 6 / 8)", font_size=22, color=GREY_B).move_to([0, -2.8, 0])
-        win.play(Create(r4), run_time=0.45)   # n=4 zeichnen
-        win.play(Create(r6), run_time=0.45)   # n=6 zeichnen
-        win.play(Create(r8), FadeIn(cap4), run_time=0.45)   # n=8 zeichnen + Beschriftung
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Create(r4), run_time=1.0)   # n=4 zeichnen
+        win.play(Create(r6), run_time=1.0)   # n=6 zeichnen
+        win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # n=8 zeichnen + Beschriftung
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -139,43 +139,43 @@ class StarsRoundDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene "self" an das RTM-Fenster "win" binden
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
-                     font_size=24, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+                     font_size=22, color=YELLOW).to_edge(UP, buff=0.2)   # page title
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Erste Reihe: drei Sterne ——
-        s5 = Star(n=5, outer_radius=1.5, inner_radius=0.6, color=GOLD, fill_opacity=0.9)
-        s5.shift([-4.7, 1.5, 0])   # ein Pentagramm mit manuell vorgegebenem Innenradius
-        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, 0.4, 0])
-        win.play(Create(s5), FadeIn(cap1), run_time=0.6)   # das goldene Pentagramm zeichnen + Beschriftung
+        s5 = Star(n=5, outer_radius=1.1, inner_radius=0.45, color=GOLD, fill_opacity=0.9)
+        s5.shift([-4.7, 1.3, 0])   # ein Pentagramm mit manuell vorgegebenem Innenradius
+        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, -0.05, 0])
+        win.play(Create(s5), FadeIn(cap1), run_time=1.2)   # das goldene Pentagramm zeichnen + Beschriftung
 
-        rp = RegularPolygram(5, density=2, radius=1.4, color=TEAL, stroke_width=5)
-        rp.shift([-0.6, 1.5, 0])   # die Pentagramm-Basisklasse: jeden zweiten Punkt verbinden (Kreuzungslinien eingebaut)
-        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, 0.4, 0])
-        win.play(Create(rp), FadeIn(cap2), run_time=0.6)   # das Pentagramm-Drahtgitter zeichnen + Beschriftung
+        rp = RegularPolygram(5, density=2, radius=1.1, color=TEAL, stroke_width=5)
+        rp.shift([-0.6, 1.3, 0])   # die Pentagramm-Basisklasse: jeden zweiten Punkt verbinden (Kreuzungslinien eingebaut)
+        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, -0.05, 0])
+        win.play(Create(rp), FadeIn(cap2), run_time=1.2)   # das Pentagramm-Drahtgitter zeichnen + Beschriftung
 
-        s7 = Star(n=7, outer_radius=1.4, density=3, color=BLUE, fill_opacity=0.6)
-        s7.shift([4.6, 1.5, 0])   # siebenzackiger Stern: inner_radius wird aus density abgeleitet
-        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(s7), FadeIn(cap3), run_time=0.6)   # den siebenzackigen Stern zeichnen + Beschriftung
+        s7 = Star(n=7, outer_radius=1.1, density=3, color=BLUE, fill_opacity=0.6)
+        s7.shift([4.6, 1.3, 0])   # siebenzackiger Stern: inner_radius wird aus density abgeleitet
+        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, -0.05, 0])
+        win.play(Create(s7), FadeIn(cap3), run_time=1.2)   # den siebenzackigen Stern zeichnen + Beschriftung
 
         # —— Zweite Reihe: identische Trapeze, die sich nur im Eckenradius unterscheiden ——
         t1 = Polygon([-5.9, -0.7, 0], [-3.3, -0.7, 0], [-3.7, -2.5, 0], [-5.5, -2.5, 0],
                      color=ORANGE, fill_opacity=0.55).round_corners(0.15)   # leichte Rundung
         cap4 = Text("round_corners(0.15)", font_size=19, color=GREY_B).move_to([-4.6, -2.85, 0])
-        win.play(Create(t1), FadeIn(cap4), run_time=0.6)   # das leicht abgerundete Trapez zeichnen + Beschriftung
+        win.play(Create(t1), FadeIn(cap4), run_time=1.2)   # das leicht abgerundete Trapez zeichnen + Beschriftung
 
         t2 = Polygon([-2.7, -0.7, 0], [-0.1, -0.7, 0], [-0.5, -2.5, 0], [-2.3, -2.5, 0],
                      color=PURPLE, fill_opacity=0.55).round_corners(0.55)   # starke Rundung
         cap5 = Text("round_corners(0.55)", font_size=19, color=GREY_B).move_to([-1.4, -2.85, 0])
-        win.play(Create(t2), FadeIn(cap5), run_time=0.6)   # das stark abgerundete Trapez zeichnen + Beschriftung
+        win.play(Create(t2), FadeIn(cap5), run_time=1.2)   # das stark abgerundete Trapez zeichnen + Beschriftung
 
         # —— get_vertices(): jeden Eckpunkt markieren ——
         hexa = RegularPolygon(n=6, radius=1.1, color=BLUE, fill_opacity=0.3).shift([4.6, -1.6, 0])   # ein leeres Sechseck
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in hexa.get_vertices()])   # gelbe Punkte an den Eckpunkten platzieren
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
-        win.play(Create(hexa), run_time=0.5)   # zuerst das Sechseck zeichnen
-        win.play(FadeIn(dots), FadeIn(cap6), run_time=0.5)   # die gelben Eckpunkt-Punkte + Beschriftung
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Create(hexa), run_time=1.0)   # zuerst das Sechseck zeichnen
+        win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # die gelben Eckpunkt-Punkte + Beschriftung
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

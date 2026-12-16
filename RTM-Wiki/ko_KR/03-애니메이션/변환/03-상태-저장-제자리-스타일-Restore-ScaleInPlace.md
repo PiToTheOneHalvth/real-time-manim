@@ -58,6 +58,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
+    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace는 RTM의 내보내기 목록에 없어요. 번들된 ManimCE와 함께 real_time_manim에서 가져와요. 테스트 완료했어요.
 from real_time_manim import Restore, ScaleInPlace
@@ -78,7 +79,7 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.scene = self                          # 매개변수 win.scene
 
         title = Text("Saving state / in-place style", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. save_state() + .animate으로 망쳐 놓기 ---
         lab1 = VGroup(
@@ -86,33 +87,40 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
             Text("sq.animate.set_color(PURPLE).scale(1.8)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq = Square(side_length=1.4, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 3.2 + DOWN * 1.2)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         sq.save_state()                            # 매개변수 save_state() ✓ (Restore의 전제 조건)
-        win.play(sq.animate.set_color(PURPLE).scale(1.8), run_time=1.1)   # 매개변수 .animate ✓
-        win.play(FadeOut(lab1), run_time=0.45)
+        win.play(sq.animate.set_color(PURPLE).scale(1.8), run_time=1.8)   # 매개변수 .animate ✓
+        win.play(FadeOut(lab1), run_time=1.0)
 
         # --- 2. Restore: 가장 최근의 save_state()로 돌아가기 ---
-        lab2 = Text("Restore(sq, run_time=1.2, rate_func=smooth)",
+        lab2 = Text("Restore(sq, run_time=2.0, rate_func=smooth)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Restore(sq, run_time=1.2, rate_func=smooth), run_time=1.2)   # 매개변수 Restore(mobject) ✓
-        win.play(FadeOut(VGroup(lab2, sq)), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Restore(sq, run_time=2.0, rate_func=smooth), run_time=2.0)   # 매개변수 Restore(mobject) ✓
+        win.play(FadeOut(VGroup(lab2, sq)), run_time=1.0)
 
         # --- 3. ScaleInPlace: 제자리 크기 조절, 배율이 명확하게 읽혀요 ---
         lab3 = VGroup(
-            Text("ScaleInPlace(txt, 1.8, run_time=1.0)", font_size=30, color=GREY_B),
-            Text("ScaleInPlace(txt, 0.6, run_time=1.0)", font_size=30, color=GREY_B),
+            Text("ScaleInPlace(txt, 1.8, run_time=1.7)", font_size=30, color=GREY_B),
+            Text("ScaleInPlace(txt, 0.6, run_time=1.7)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         txt = Text("ScaleInPlace", font_size=40, color=GREEN).move_to(DOWN * 1.3)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(Write(txt), run_time=0.6)
-        win.play(ScaleInPlace(txt, 1.8, run_time=1.0, rate_func=smooth), run_time=1.0)   # 매개변수 scale_factor=1.8 ✓
-        win.play(ScaleInPlace(txt, 0.6, run_time=1.0, rate_func=smooth), run_time=1.0)   # 매개변수 scale_factor=0.6 ✓
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(Write(txt), run_time=1.2)
+        win.play(ScaleInPlace(txt, 1.8, run_time=1.7, rate_func=smooth), run_time=1.7)   # 매개변수 scale_factor=1.8 ✓
+        win.play(ScaleInPlace(txt, 0.6, run_time=1.7, rate_func=smooth), run_time=1.7)   # 매개변수 scale_factor=0.6 ✓
 
-        win.play(Wait(0.5))
-        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=0.6)
+        win.play(Wait(1.0))
+        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # 매개변수 win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_03_Saving_State_and_Style_Transform,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 이 코드가 하는 일: 먼저 파란색 사각형을 만들고 아직 "정상"인 상태에서 `save_state()`를 호출해요. 그런 다음 `.animate`를 사용하여 보라색으로 바꾸고 1.8배 확대해요 (망쳐 놓는 단계). 그다음 `Restore(sq)` 한 번으로 사각형을 보관된 크기, 색상, 위치로 되돌려요. 세 번째 부분에서는 녹색 텍스트에 `ScaleInPlace`를 사용하여 먼저 1.8배 확대한 후 0.6배로 축소해요 — 배율이 인자에 직접 적혀 있기 때문에 목표 크기를 직접 계산할 필요가 없어요.

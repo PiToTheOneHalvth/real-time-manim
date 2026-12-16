@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # self라는 이름의 manim 씬을 win이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # 하나씩 드러낼 네 개의 도형
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인됩니다
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인됩니다
         self.add(g1)   # 생성 시점에 서브몹젝트가 set_opacity(0)으로 설정되므로 씬에 먼저 추가합니다
         win.play(
             ShowIncreasingSubsets(                  # "group" 매개변수
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # "suspend_mobject_updating" 매개변수
                 int_func=np.floor,                  # "int_func" 매개변수: 드러난 개수를 반올림
                 reverse_rate_function=False,        # "reverse_rate_function" 매개변수
-                run_time=2.0,                       # "run_time" 매개변수
+                run_time=3.2,                       # "run_time" 매개변수
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # self라는 이름의 manim 씬을 win이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 서명 라벨
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # 순서대로 깜빡일 네 개의 도형
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인됩니다
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인됩니다
         self.add(g2)   # 생성 시점에 0으로 설정되므로 씬에 먼저 추가합니다
         win.play(
             ShowSubmobjectsOneByOne(                # "group" 매개변수
                 g2,
                 int_func=np.ceil,                   # "int_func" 매개변수: 반올림 함수
-                run_time=2.0,                       # "run_time" 매개변수
+                run_time=3.2,                       # "run_time" 매개변수
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # self라는 이름의 manim 씬을 win이라는 이름의 RTM 창에 바인딩합니다
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄짜리 서명 라벨
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # 나선을 따라 날아 들어올 네 개의 도형
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인됩니다
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인됩니다
         # 미리 추가하지 않습니다: SpiralIn은 생성 시점에 서브몹젝트를 나선 시작점으로 이동시키고 인트로듀서로 씬에 들어갑니다
         win.play(
             SpiralIn(g3,                            # "shapes" 매개변수
                      scale_factor=6,                # "scale_factor" 매개변수: 기본값 8 대신 6
                      fade_in_fraction=0.3,          # "fade_in_fraction" 매개변수
-                     run_time=1.8),                 # "run_time" 매개변수
-            run_time=1.8,
+                     run_time=2.9),                 # "run_time" 매개변수
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫습니다
 ```
 

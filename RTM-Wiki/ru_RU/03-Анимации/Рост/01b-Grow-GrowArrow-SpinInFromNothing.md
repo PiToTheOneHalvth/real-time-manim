@@ -80,50 +80,50 @@ class Page_01b_Arrows_and_Spin_In(Scene):
         win.scene = self
 
         title = Text("Grow: GrowArrow / SpinInFromNothing", font_size=42, color=YELLOW).to_edge(UP)
-        win.play(Write(title, run_time=0.8), run_time=0.8)
+        win.play(Write(title, run_time=1.5), run_time=1.5)
 
         # --- 1. GrowArrow: стрелка растёт от начала к кончику ---
-        l1 = Text("GrowArrow(arrow, point_color=RED, run_time=1.7)",
+        l1 = Text("GrowArrow(arrow, point_color=RED, run_time=2.6)",
                   font_size=32, color=GREY_B).next_to(title, DOWN, buff=0.5)
         arr = Arrow(ORIGIN + LEFT * 3.2 + DOWN * 1.0, ORIGIN + RIGHT * 1.2 + DOWN * 1.0,
                     buff=0, color=GOLD, stroke_width=6).next_to(l1, DOWN, buff=0.9).shift(LEFT * 1.0)
-        win.play(FadeIn(l1, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l1, shift=DOWN), run_time=0.9)
         win.play(
             GrowArrow(arr,                          # параметр arrow
                       point_color=RED,              # параметр point_color=RED (красноватая в начале, возвращается к золотому по мере роста)
-                      run_time=1.7),                # параметр **kwargs(run_time)
-            run_time=1.7,
+                      run_time=2.6),                # параметр **kwargs(run_time)
+            run_time=2.6,
         )
-        win.play(FadeOut(VGroup(l1, arr)), run_time=0.5)
+        win.play(FadeOut(VGroup(l1, arr)), run_time=1.0)
 
         # --- 2. SpinInFromNothing: рост с вращением (angle не по умолчанию: дополнительный полный оборот) ---
         l2 = Text("SpinInFromNothing(mobject, angle=2*PI, point_color=BLUE)",
                   font_size=32, color=GREY_B).next_to(title, DOWN, buff=0.5)
         star = Star(n=5, outer_radius=1.0, color=PURPLE).next_to(l2, DOWN, buff=0.8).shift(LEFT * 2.2)
-        win.play(FadeIn(l2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l2, shift=DOWN), run_time=0.9)
         win.play(
             SpinInFromNothing(                      # параметр mobject
                 star,
                 angle=2 * PI,                       # параметр angle=2*PI (дополнительный полный оборот во время роста)
                 point_color=BLUE,                   # параметр point_color=BLUE
-                run_time=1.9),                      # параметр **kwargs(run_time)
-            run_time=1.9,
+                run_time=3.0),                      # параметр **kwargs(run_time)
+            run_time=3.0,
         )
         # для контраста: малый поворот при значении по умолчанию angle=PI/2
         l3 = Text("SpinInFromNothing(mobject, angle=PI/2)   # default angle for comparison",
                   font_size=32, color=GREY_B).next_to(l2, DOWN, buff=1.9).shift(RIGHT * 2.4)
         ci = Circle(radius=0.6, color=GREY_B).next_to(l3, DOWN, buff=0.6)
-        win.play(FadeIn(VGroup(l3, ci), shift=DOWN), run_time=0.4)
+        win.play(FadeIn(VGroup(l3, ci), shift=DOWN), run_time=0.9)
         win.play(
             SpinInFromNothing(                      # параметр mobject
                 ci,
                 angle=PI / 2,                       # параметр angle=PI/2 (= значение по умолчанию, только 90°)
-                run_time=1.5),                      # параметр **kwargs(run_time)
-            run_time=1.5,
+                run_time=2.4),                      # параметр **kwargs(run_time)
+            run_time=2.4,
         )
 
-        win.play(Wait(0.5))
-        win.play(FadeOut(VGroup(title, star, l3, ci)), run_time=0.6)
+        win.play(Wait(1.0))
+        win.play(FadeOut(VGroup(title, star, l3, ci)), run_time=1.2)
         win.close()
 
 

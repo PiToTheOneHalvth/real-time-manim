@@ -32,7 +32,7 @@ class PathArcDemo(Scene):
         win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster "self" an das RTM-Fenster "win"
         title = Text("04b-path_along_arc", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   #Titel ausschreiben
 
         xs0, xs1 = -1.8, 1.8   #gemeinsames Start- und Ende-x der drei Spuren (gleiche Sehnenlänge)
         lanes = [
@@ -49,16 +49,16 @@ class PathArcDemo(Scene):
             s1 = Circle(radius=0.12, color=GREY_B, stroke_width=2).move_to([xs1, y, 0])   #Endring
             dot = Dot([xs0, y, 0], radius=0.14, color=c)   #startender Punkt
             target = Dot([xs1, y, 0], radius=0.14, color=c)   #Zielpunkt am Ende
-            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.4)   #zuerst die Spurpositionen
+            win.play(FadeIn(VGroup(track, lab, s0, s1)), run_time=0.9)   #zuerst die Spurpositionen
             movers.append((dot, target, arc))
-        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.3)   #die drei Punkte nehmen ihre Position ein
+        win.play(FadeIn(VGroup(*[m for m, _, _ in movers])), run_time=0.8)   #die drei Punkte nehmen ihre Position ein
         win.play(*[Transform(m, t, path_func=path_along_arc(a) if a else None,
-                             run_time=1.6)
+                             run_time=2.5)
                    for m, t, a in movers])   #eine Sehne × drei path_funcs starten gemeinsam
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   #Notiz unten
-        win.play(FadeIn(note), run_time=0.35)   #Notiz blendet ein
-        win.play(Wait(0.6))   #0,6 s warten
+        win.play(FadeIn(note), run_time=0.8)   #Notiz blendet ein
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #RTM-Fenster schließen
 ```
 
@@ -123,18 +123,18 @@ class SequenceDemo(Scene):
         win = MLWindow(1920, 1080)   #erstellt ein RTM-Fenster
         win.scene = self   #bindet das manim-Fenster "self" an das RTM-Fenster "win"
         title = Text("04b-iterables_functions", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
-        win.play(Write(title), run_time=0.5)   #Titel ausschreiben
+        win.play(Write(title), run_time=1.0)   #Titel ausschreiben
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #vier Punkte links (ein unregelmäßiges Viereck)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
         head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #Titel der linken Abbildung
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #vier Eckpunkte
-        win.play(FadeIn(head), FadeIn(dots), run_time=0.5)   #zuerst Titel und Eckpunkte positionieren
+        win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #zuerst Titel und Eckpunkte positionieren
         edges = [Line(a, b, color=BLUE, stroke_width=4)   #benachbarte Paare: (1,2)(2,3)(3,4)(4,1)
                  for a, b in adjacent_pairs(pts)]   #das letzte Paar (4,1) kommt automatisch hinzu und schließt das Viereck
         for e in edges:
-            win.play(Create(e), run_time=0.35)   #die vier Kanten nacheinander zeichnen (die vierte kehrt zum Start zurück)
+            win.play(Create(e), run_time=0.8)   #die vier Kanten nacheinander zeichnen (die vierte kehrt zum Start zurück)
 
         vals = VGroup(
             Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
@@ -142,11 +142,11 @@ class SequenceDemo(Scene):
             Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #drei Wertzeilen rechts
         vals.move_to([1.9, 0.3, 0])
-        win.play(FadeIn(vals), run_time=0.6)   #die drei Wertzeilen blenden ein
+        win.play(FadeIn(vals), run_time=1.2)   #die drei Wertzeilen blenden ein
         note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
                     font_size=17, color=YELLOW).to_edge(DOWN)   #Deduplizierung, die das letzte Vorkommen behält
-        win.play(FadeIn(note), run_time=0.35)   #Notiz unten blendet ein
-        win.play(Wait(0.6))   #0,6 s warten
+        win.play(FadeIn(note), run_time=0.8)   #Notiz unten blendet ein
+        win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #RTM-Fenster schließen
 ```
 

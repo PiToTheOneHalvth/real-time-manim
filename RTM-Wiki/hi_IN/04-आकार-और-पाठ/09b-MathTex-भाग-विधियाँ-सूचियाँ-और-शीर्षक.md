@@ -37,7 +37,7 @@ class ColorByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-set_color_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— वही सूत्र, तीनों में से प्रत्येक को एक बार रंगा गया (हर बार एक "tex / color" युग्म) ——
         pairs = [("x", RED), ("y", GREEN), ("z", BLUE)]   # "tex / color" पैरामीटर
@@ -46,7 +46,7 @@ class ColorByTexDemo(Scene):
             eq.set_color_by_tex(tex, col)   # "tex = भाग टेक्स्ट / color = लक्ष्य रंग" पैरामीटर
             eq.move_to([-4.2 + i * 4.2, 0.9, 0])
             cap = Text('set_color_by_tex("%s")' % tex, font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-            win.play(Write(eq), FadeIn(cap), run_time=0.6)   # x को लाल, y को हरा, z को नीला बारी-बारी रंगें
+            win.play(Write(eq), FadeIn(cap), run_time=1.2)   # x को लाल, y को हरा, z को नीला बारी-बारी रंगें
 
         # —— एक ही भाग को अलग-अलग सूत्रों में अलग रंगा जा सकता है ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=52)
@@ -54,8 +54,8 @@ class ColorByTexDemo(Scene):
         eq2.set_color_by_tex("z", PURPLE)   # एक बार और, बैंगनी
         eq2.move_to([-1.6, -1.7, 0])
         cap2 = Text('x->ORANGE  z->PURPLE', font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # दो बार श्रृंखलाबद्ध
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रोकें
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # दो बार श्रृंखलाबद्ध
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -98,22 +98,22 @@ class ColorMapDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-set_color_by_tex_to_color_map", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— विधि रूप: एक बार में एक शब्दकोश पास करें ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_color_by_tex_to_color_map({"x": RED, "y": GREEN, "z": BLUE})   # "texs_to_color_map" पैरामीटर
         eq.move_to([0, 0.9, 0])
         cap = Text("set_color_by_tex_to_color_map({...})", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)   # एक साथ तीन भाग रंगें
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)   # एक साथ तीन भाग रंगें
 
         # —— निर्माण-आर्ग्युमेंट रूप: पूरी तरह बराबर, बस इसे MathTex(...) में लिखें ——
         eq2 = MathTex("{{a}}^2", "+", "{{b}}^2", "=", "{{c}}^2", font_size=72,
                       tex_to_color_map={"a": ORANGE, "b": TEAL, "c": PURPLE})   # "tex_to_color_map" पैरामीटर
         eq2.move_to([0, -1.7, 0])
         cap2 = Text("MathTex(..., tex_to_color_map={...})", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # बनते समय ही रंगा गया
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रोकें
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # बनते समय ही रंगा गया
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -158,22 +158,22 @@ class GetPartDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-get_part_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— प्राप्त उप-ऑब्जेक्ट को अलग से एनिमेट किया जा सकता है (यहाँ बॉक्स बनाकर) ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72).move_to([0, 0.9, 0])
         part = eq.get_part_by_tex("y")   # "tex = भाग टेक्स्ट" पैरामीटर
         box = Rectangle(width=part.width + 0.3, height=part.height + 0.3,
                         color=YELLOW).move_to(part.get_center())   # केवल "y" पर बॉक्स
-        win.play(Write(eq), run_time=0.6)   # पहले सूत्र लिखें
-        win.play(Create(box), run_time=0.5)   # प्राप्त भाग पर बॉक्स बनाएँ
+        win.play(Write(eq), run_time=1.2)   # पहले सूत्र लिखें
+        win.play(Create(box), run_time=1.0)   # प्राप्त भाग पर बॉक्स बनाएँ
 
         # —— प्राप्त भाग को अलग से हिलाया भी जा सकता है ——
         eq2 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72).move_to([0, -1.7, 0])
         part2 = eq2.get_part_by_tex("b")
-        win.play(Write(eq2), run_time=0.6)
-        win.play(part2.animate.shift(UP * 1.2), run_time=0.6)   # "b" को अलग से उठाएँ
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रोकें
+        win.play(Write(eq2), run_time=1.2)
+        win.play(part2.animate.shift(UP * 1.2), run_time=1.2)   # "b" को अलग से उठाएँ
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -218,29 +218,29 @@ class OpacityByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-set_opacity_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— अपारदर्शिता डिफ़ॉल्ट 0.5; remaining_opacity के बिना बाकी कुछ नहीं बदलता ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_opacity_by_tex("y")   # केवल "tex" पैरामीटर: डिफ़ॉल्ट रूप से opacity=0.5
         eq.move_to([-2.2, 0.9, 0])
         cap = Text("set_opacity_by_tex('y')", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)
 
         # —— opacity स्पष्ट + remaining_opacity: फोकस चमकीला, बाकी गहरा ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq2.set_opacity_by_tex("y", opacity=1.0, remaining_opacity=0.25)   # "opacity / remaining_opacity" पैरामीटर
         eq2.move_to([2.2, 0.9, 0])
         cap2 = Text("opacity=1.0 remaining=0.25", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.4)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)
 
         # —— एक ही सूत्र पर दो कॉल: बारी-बारी अलग भाग हाइलाइट करें ——
         eq3 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72)
         eq3.set_opacity_by_tex("b", opacity=1.0, remaining_opacity=0.3)
         eq3.move_to([0, -1.7, 0])
         cap3 = Text("highlight 'b'", font_size=18, color=GREY_B).next_to(eq3, DOWN, buff=0.35)
-        win.play(Write(eq3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रोकें
+        win.play(Write(eq3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -288,20 +288,20 @@ class PartsDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-MathTexPart", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— उप-ऑब्जेक्ट्स पर पुनरावृत्ति: प्रत्येक MathTexPart का अपना .tex_string होता है ——
         eq = MathTex(r"{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=64)
         eq.move_to([0, 1.4, 0])
-        win.play(Write(eq), run_time=0.8)   # पहले सूत्र लिखें
+        win.play(Write(eq), run_time=1.5)   # पहले सूत्र लिखें
 
         labels = VGroup()   # नीचे बारी-बारी प्रत्येक भाग का tex_string छापें
         for i, part in enumerate(eq.submobjects):
             txt = getattr(part, "tex_string", "(no tex_string)")   # "tex_string" विशेषता
             labels.add(Text("%d: %s" % (i, txt), font_size=18, color=GREY_B))
         labels.arrange(DOWN, buff=0.08).next_to(eq, DOWN, buff=0.35)
-        win.play(FadeIn(labels), run_time=0.6)   # भाग टेक्स्ट एक-एक करके सूचीबद्ध करें
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रोकें
+        win.play(FadeIn(labels), run_time=1.2)   # भाग टेक्स्ट एक-एक करके सूचीबद्ध करें
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -348,13 +348,13 @@ class BulletedListDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("09b-BulletedList", font_size=30, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— buff अपने डिफ़ॉल्ट पर, dot_scale_factor अपने डिफ़ॉल्ट 2 पर ——
         bl = BulletedList("first item", "second item", "third item",
                           font_size=40)   # "*items" पैरामीटर
         bl.move_to([-3.2, 0.9, 0])
-        win.play(Write(bl), run_time=0.7)   # डिफ़ॉल्ट स्पेसिंग और बिंदु आकार
+        win.play(Write(bl), run_time=1.3)   # डिफ़ॉल्ट स्पेसिंग और बिंदु आकार
 
         # —— buff कसा गया + dot_scale_factor बड़ा किया गया ——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
@@ -362,20 +362,20 @@ class BulletedListDemo(Scene):
                            dot_scale_factor=4)   # "dot_scale_factor" पैरामीटर: बिंदु बड़ा करना
         bl2.move_to([2.6, 0.9, 0])
         cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
-        win.play(Write(bl2), FadeIn(cap2), run_time=0.7)
+        win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but: "इंडेक्स" के अनुसार एक को छोड़कर हर आइटम धुँधला करें ——
         bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
-        win.play(Write(bl3), run_time=0.6)
+        win.play(Write(bl3), run_time=1.2)
         bl3.fade_all_but(1, opacity=0.25)   # "index_or_string=1" पैरामीटर: केवल आइटम 1 जैसा है वैसा रहता है
         win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.4)
+                 run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   # पैरामीटर को 2 पर बदलें: अब आइटम 0 और 1 धुँधले
         win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.4)
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रोकें
+                 run_time=0.9)
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
 
@@ -427,24 +427,24 @@ class TitleDemo(Scene):
 
         # —— डिफ़ॉल्ट: स्क्रीन जितनी चौड़ी अंडरलाइन के साथ आता है ——
         t1 = Title("Chapter 1")   # "*text_parts" पैरामीटर
-        win.play(Write(t1), run_time=0.6)   # डिफ़ॉल्ट अंडरलाइन स्क्रीन की चौड़ाई भरती है
-        win.play(FadeOut(t1), run_time=0.3)
+        win.play(Write(t1), run_time=1.2)   # डिफ़ॉल्ट अंडरलाइन स्क्रीन की चौड़ाई भरती है
+        win.play(FadeOut(t1), run_time=0.8)
 
         # —— match_underline_width_to_text: अंडरलाइन केवल टेक्स्ट जितनी चौड़ी ——
         t2 = Title("Chapter 2", match_underline_width_to_text=True)   # "match_underline_width_to_text=True" पैरामीटर
-        win.play(Write(t2), run_time=0.6)
-        win.play(FadeOut(t2), run_time=0.3)
+        win.play(Write(t2), run_time=1.2)
+        win.play(FadeOut(t2), run_time=0.8)
 
         # —— include_underline=False: बिल्कुल अंडरलाइन नहीं ——
         t3 = Title("Chapter 3", include_underline=False)   # "include_underline=False" पैरामीटर
-        win.play(Write(t3), run_time=0.6)
-        win.play(FadeOut(t3), run_time=0.3)
+        win.play(Write(t3), run_time=1.2)
+        win.play(FadeOut(t3), run_time=0.8)
 
         # —— underline_buff: अंडरलाइन और टेक्स्ट के बीच का अंतराल ——
         t4 = Title("Chapter 4", match_underline_width_to_text=True,
                    underline_buff=0.55)   # "underline_buff=0.55" पैरामीटर (डिफ़ॉल्ट रूप से MED_SMALL_BUFF)
-        win.play(Write(t4), run_time=0.8)   # अंडरलाइन टेक्स्ट से स्पष्ट रूप से दूर बैठती है
-        win.play(Wait(0.5))   # परिणाम देखने के लिए रोकें
+        win.play(Write(t4), run_time=1.5)   # अंडरलाइन टेक्स्ट से स्पष्ट रूप से दूर बैठती है
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

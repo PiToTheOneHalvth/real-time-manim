@@ -62,34 +62,21 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #左側のターゲット
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #右側のターゲット
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #ビューファインダーの高さと幅（画像内に配置: ズームイン後、端に張り付くラベルは画面外に出ます）
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #2つの正方形と表示をシーンに追加
-        win.play(FadeIn(a, b), run_time=0.5)   #2つの正方形がフェードイン: この時点ではまだデフォルトのフレーム
-        win.play(Wait(0.4))   #0.4秒保持
+        win.play(FadeIn(a, b), run_time=1.0)   #2つの正方形がフェードイン: この時点ではまだデフォルトのフレーム
+        win.play(Wait(0.9))   #0.9秒保持
         cam.frame_height = self.HEIGHT   #高さを変更
         cam.frame_width = self.HEIGHT * 16 / 9   #16:9 に合わせて幅を変更: ペアでの代入のみが比例ズームになります
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #表示を更新
-        win.play(Wait(1.0))   #1.0秒保持してズームインした画像を見る
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #refresh the readout
+        win.play(Wait(1.7))   #hold 1.7s to see the zoomed picture
         win.close()   #RTM ウィンドウを閉じる
 
 
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
-        win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
-        cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #左側のターゲット
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #右側のターゲット
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #ビューファインダー中心
-        self.add(a, b, info)   #2つの正方形と表示をシーンに追加
-        win.play(FadeIn(a, b), run_time=0.5)   #2つの正方形がフェードイン
-        win.play(Wait(0.4))   #0.4秒保持
-        cam.frame_center = b   #ビューファインダーの中心を赤い正方形に移動（座標配列も受け付けます）
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #表示を更新
-        win.play(Wait(1.0))   #1.0秒保持: カメラが右へパン
-        win.close()   #RTM ウィンドウを閉じる
 ```
 
 このコードの動作: 最初のセグメントでは、デフォルトのフレーム（`8.00 × 14.22`）で5ユニット離れた2つの正方形を表示し、その後 `frame_height` を 4.0、`frame_width` を 16:9 の 7.11 に設定します。両方を代入することがクリーンな比例ズームになります。画像は即座に 2 倍のクローズアップになり、表示も同時に更新されます。
@@ -142,41 +129,13 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #下の小さな点
         )   #3つのオブジェクトを1つのグループに
         self.add(group)   #3つのオブジェクトをシーンに追加
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #アニメーションで3つのオブジェクトをちょうど収めるようにズームイン
-        win.play(Wait(0.6))   #0.6秒保持
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #アニメーションで3つのオブジェクトをちょうど収めるようにズームイン
+        win.play(Wait(1.6))   #1.6秒保持
         win.close()   #RTM ウィンドウを閉じる
 
 
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
-        win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
-        cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #左側の正方形
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #右側の円
-            Dot(color=YELLOW).shift(DOWN * 2),   #下の小さな点
-        )   #3つのオブジェクトを1つのグループに
-        self.add(group)   #3つのオブジェクトをシーンに追加
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False: 即座に反映され、画像が直接そこへジャンプ
-        win.play(Wait(1.0))   #1.0秒保持
-        win.close()   #RTM ウィンドウを閉じる
 
 
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
-        win.scene = self   #manim のウィンドウ "self" を RTM のウィンドウ "win" にバインド
-        cam = self.camera   #MovingCameraScene に組み込まれた可動カメラ
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #左に遠い正方形
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #右側の円
-        self.add(sq, circ)   #正方形と円をシーンに追加
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #まず円にズームイン: 正方形はフレーム外へ
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #正方形は画面外なので無視され、カメラは動かない
-        win.play(Wait(0.5))   #0.5秒保持
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #制限なし: 正方形も考慮され、カメラがズームアウト
-        win.play(Wait(0.5))   #0.5秒保持して終了
-        win.close()   #RTM ウィンドウを閉じる
 ```
 
 このコードの動作: ビデオには順番に3つのセグメントがあります。

@@ -83,6 +83,7 @@ from real_time_manim import (
     Text,
     VGroup,
     Write,
+    ApplyComplexFunction, ApplyMatrix, ApplyPointwiseFunctionToCenter,
 )
 # The three classes below are not in RTM's export list; import them from real_time_manim with the bundled ManimCE; tested and working
 # (ApplyPointwiseFunctionToCenter's __init__ is fixed up by real_time_manim.compat at import time)
@@ -103,52 +104,61 @@ class Page_02b_More_Function_Driven(Scene):
         win.scene = self                          # param win.scene
 
         title = Text("More function-driven transforms: centre / complex / matrix", font_size=42, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. ApplyPointwiseFunctionToCenter: only the centre point changes, the shape stays put ---
         lab1 = VGroup(
             Text("ApplyPointwiseFunctionToCenter(", font_size=30, color=GREY_B),
-            Text("  lambda c: c + UP * 2.2, d, run_time=1.2)", font_size=30, color=GREY_B),
+            Text("  lambda c: c + UP * 2.2, d, run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         d = Dot(radius=0.16, color=YELLOW).move_to(LEFT * 3.0 + DOWN * 1.5)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(d), run_time=0.4)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(d), run_time=0.9)
         win.play(                                   # the centre is repositioned by the given rule
             ApplyPointwiseFunctionToCenter(lambda c: c + UP * 2.2, d,
-                                           run_time=1.2),   # param run_time ✓ (default 3.0)
-            run_time=1.2,
+                                           run_time=2.0),   # param run_time ✓ (default 3.0)
+            run_time=2.0,
         )
-        win.play(FadeOut(VGroup(lab1, d)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab1, d)), run_time=1.0)
 
         # --- 2. ApplyComplexFunction: a conformal map by a complex function (relative to ORIGIN) ---
         lab2 = VGroup(
             Text("ApplyComplexFunction(lambda z: np.exp(z),", font_size=30, color=GREY_B),
-            Text("                     sq, run_time=1.5)", font_size=30, color=GREY_B),
+            Text("                     sq, run_time=2.4)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq = Square(side_length=2.2, color=GREEN).set_fill(GREEN, 0.5).move_to(ORIGIN + DOWN * 0.6)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         win.play(ApplyComplexFunction(lambda z: np.exp(z), sq,   # params function + mobject ✓
-                                      run_time=1.5), run_time=1.5)
-        win.play(FadeOut(VGroup(lab2, sq)), run_time=0.5)
+                                      run_time=2.4), run_time=2.4)
+        win.play(FadeOut(VGroup(lab2, sq)), run_time=1.0)
 
         # --- 3. ApplyMatrix: a 2x2 linear transform about a custom anchor ---
         lab3 = VGroup(
             Text("ApplyMatrix([[1, 1], [0, 2 / 3]], txt,", font_size=30, color=GREY_B),
-            Text("  about_point=DOWN * 2.6, run_time=1.4)", font_size=30, color=GREY_B),
+            Text("  about_point=DOWN * 2.6, run_time=2.3)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         txt = Text("Hello", font_size=48, color=BLUE).move_to(LEFT * 1.6 + DOWN * 1.0)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(Write(txt), run_time=0.6)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(Write(txt), run_time=1.2)
         win.play(                                   # p' = (p - about_point) @ matrix.T + about_point
             ApplyMatrix([[1, 1], [0, 2 / 3]], txt,   # param matrix ✓ (2x2 is padded to 3x3 automatically)
                         about_point=DOWN * 2.6,      # param about_point ✓ (non-default ORIGIN)
-                        run_time=1.4),               # param run_time ✓ (default 3.0)
-            run_time=1.4,
+                        run_time=2.3),               # param run_time ✓ (default 3.0)
+            run_time=2.3,
         )
 
-        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # param win.close()
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_02b_More_Function_Driven,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "02b-More-Function-Driven.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 What this code does: three segments, one kind of "function-driven" transform each.

@@ -37,10 +37,10 @@ class ScreenRectDemo(Scene):
         s2 = ScreenRectangle(height=2.6, color=GREEN).next_to(s1, RIGHT, buff=0.5)   # a comparison on the right
         self.add(s1, s2)   # add to the scene
         print("s1 width, height =", round(s1.width, 2), round(s1.height, 2))   #16:9
-        win.play(FadeIn(s1), FadeIn(s2), run_time=0.5)   # fade in
+        win.play(FadeIn(s1), FadeIn(s2), run_time=1.0)   # fade in
         s2.aspect_ratio = 1.0   # extra read/write property: becomes a square, height unchanged (takes effect instantly)
         print("s2 after =", round(s2.aspect_ratio, 2), round(s2.width, 2), round(s2.height, 2))   #1.0 2.6 2.6
-        win.play(Wait(0.5))   # pause to see the result
+        win.play(Wait(1.6))   # pause to see the result
         win.close()   # close the RTM window
 ```
 
@@ -82,13 +82,13 @@ class FullScreenDemo(Scene):
         txt = Text("SCENE", font_size=48, color=WHITE)   # white text
         sq = Square(color=BLUE, side_length=1.5).shift(DOWN * 1.5)   # blue square
         self.add(txt, sq)   # add to the scene
-        win.play(FadeIn(txt), FadeIn(sq), run_time=0.4)   # fade the content in
+        win.play(FadeIn(txt), FadeIn(sq), run_time=0.9)   # fade the content in
         mask = FullScreenRectangle(fill_opacity=0.7, color=BLACK)   # a dimming mask covering the whole screen
         self.add(mask)   # add to the scene
-        win.play(FadeIn(mask), run_time=0.5)   # the mask fades in: the whole screen dims
-        win.play(Wait(0.4))   # pause to see the mask effect
+        win.play(FadeIn(mask), run_time=1.0)   # the mask fades in: the whole screen dims
+        win.play(Wait(0.9))   # pause to see the mask effect
         self.remove(mask)   # take the mask off
-        win.play(Wait(0.3))   # pause 0.3s
+        win.play(Wait(1.6))   # pause 0.8s
         win.close()   # close the RTM window
 ```
 
@@ -138,14 +138,17 @@ class BannerDemo(Scene):
         banner.to_edge(DOWN, buff=0.8)   # put it at the bottom
         print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # common attributes
         self.add(banner)   # add to the scene
-        win.play(banner.create(run_time=1.2))   # logo shape spins in + letter M fades in
-        win.play(banner.expand(run_time=1.0, direction="center"))   # expand into the full "manim" banner
+        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
+                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
+        self.add(cap)
+        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
+        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
         try:
             banner.expand(direction="up")   # an illegal direction raises ValueError
         except ValueError as exc:
             print("expand illegal direction ->", str(exc)[:50])
         print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim is mounted only after expanding
-        win.play(Wait(0.4))   # pause 0.4s
+        win.play(Wait(1.6))   # pause 0.9s
         win.close()   # close the RTM window
 ```
 

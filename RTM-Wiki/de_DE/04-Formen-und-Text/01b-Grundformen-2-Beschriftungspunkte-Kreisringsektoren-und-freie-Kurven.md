@@ -57,34 +57,34 @@ class DotsEllipseDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01b-AnnotationDot / LabeledDot / Ellipse", font_size=30, color=YELLOW)
         title.to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— AnnotationDot: ein Hervorhebungspunkt mit weißer Kontur (gegenüber dem Standard-Dot) ——
         ad = AnnotationDot().move_to([-4.2, 0.6, 0])   # Standard: blaue Füllung, weiße Kontur 5, Radius 0.104 (kein Positionsargument, nach dem Erzeugen verschieben)
         d = Dot([-2.7, 0.6, 0])   # zum Vergleich: der kleine weiße Standard-Dot (Radius 0.08, keine Kontur)
         l1 = Text("AnnotationDot vs Dot", font_size=22, color=GREY_B)
         l1.move_to([-3.45, -0.15, 0])   # die Beschriftung unter den beiden Punkten zentrieren
-        win.play(FadeIn(ad), FadeIn(d), run_time=0.5)   # beide Punkte zusammen einblenden
-        win.play(FadeIn(l1), run_time=0.3)   # die Beschriftung einblenden
+        win.play(FadeIn(ad), FadeIn(d), run_time=1.0)   # beide Punkte zusammen einblenden
+        win.play(FadeIn(l1), run_time=0.8)   # die Beschriftung einblenden
 
         # —— LabeledDot: ein Punkt mit einer Beschriftung in seiner Mitte (ein String wird automatisch als MathTex gerendert) ——
         ld1 = LabeledDot("x").shift([0, 0.7, 0])   # der Radius passt sich der Beschriftung an
         ld2 = LabeledDot("42", radius=0.55).shift(DOWN * 1.15)   # Radius manuell angegeben
         l2 = Text("LabeledDot(label, radius)", font_size=22, color=GREY_B)
         l2.move_to([0, -2.35, 0])   # die Beschriftung unter den beiden Beschriftungspunkten platzieren
-        win.play(FadeIn(ld1), run_time=0.5)   # ein Beschriftungspunkt mit angepasstem Radius
-        win.play(FadeIn(ld2), run_time=0.5)   # ein Beschriftungspunkt mit manuellem Radius
-        win.play(FadeIn(l2), run_time=0.3)   # die Beschriftung einblenden
+        win.play(FadeIn(ld1), run_time=1.0)   # ein Beschriftungspunkt mit angepasstem Radius
+        win.play(FadeIn(ld2), run_time=1.0)   # ein Beschriftungspunkt mit manuellem Radius
+        win.play(FadeIn(l2), run_time=0.8)   # die Beschriftung einblenden
 
         # —— Ellipse: width / height, die beiden Achsenlängen ——
         e1 = Ellipse(width=4.2, height=1.6, color=PURPLE).shift([4.3, 0.9, 0])   # flache Ellipse
         e2 = Ellipse(width=1.6, height=3.0, color=TEAL).shift([4.3, -1.4, 0])   # hohe Ellipse
         l3 = Text("Ellipse(width=, height=)", font_size=22, color=GREY_B)
         l3.move_to([4.3, -3.4, 0])   # die Beschriftung unter den beiden Ellipsen platzieren
-        win.play(Create(e1), run_time=0.6)   # die flache Ellipse zeichnen
-        win.play(Create(e2), run_time=0.6)   # die hohe Ellipse zeichnen
-        win.play(FadeIn(l3), run_time=0.3)   # die Beschriftung einblenden
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Create(e1), run_time=1.2)   # die flache Ellipse zeichnen
+        win.play(Create(e2), run_time=1.2)   # die hohe Ellipse zeichnen
+        win.play(FadeIn(l3), run_time=0.8)   # die Beschriftung einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -169,41 +169,41 @@ class SectorsDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         title = Text("01b-AnnularSector / Sector / Annulus / Bezier / ArcPolygon",
                      font_size=24, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # den Titel schreiben
+        win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
         # —— Erste Reihe: drei gefüllte Blöcke „Kreisringsektor / Ring“ ——
         asec = AnnularSector(inner_radius=0.5, outer_radius=1.2, angle=2.0,
                              start_angle=PI / 2, color=ORANGE).shift(LEFT * 4.4 + UP * 0.9)   # Kreisringsektor
         cap1 = Text("AnnularSector", font_size=20, color=GREY_B).next_to(asec, DOWN, buff=0.3)
-        win.play(Create(asec), FadeIn(cap1), run_time=0.6)   # den Kreisringsektor zeichnen
+        win.play(Create(asec), FadeIn(cap1), run_time=1.2)   # den Kreisringsektor zeichnen
 
         sec = Sector(radius=0.95, angle=TAU / 3, color=RED).shift(UP * 0.9)   # voll gefüllter Sektor (ein Tortenstück)
         cap2 = Text("Sector", font_size=20, color=GREY_B).next_to(sec, DOWN, buff=0.3)
-        win.play(Create(sec), FadeIn(cap2), run_time=0.6)   # den voll gefüllten Sektor zeichnen
+        win.play(Create(sec), FadeIn(cap2), run_time=1.2)   # den voll gefüllten Sektor zeichnen
 
         ann = Annulus(inner_radius=0.4, outer_radius=1.0, color=GREEN).shift(RIGHT * 4.4 + UP * 0.9)   # Ring (Donut)
         cap3 = Text("Annulus", font_size=20, color=GREY_B).next_to(ann, DOWN, buff=0.3)
-        win.play(Create(ann), FadeIn(cap3), run_time=0.6)   # den Ring zeichnen
+        win.play(Create(ann), FadeIn(cap3), run_time=1.2)   # den Ring zeichnen
 
         # —— Zweite Reihe: eine handgezeichnete Bézier-Kurve und ein Polygon mit Bögen zwischen seinen Eckpunkten ——
         cb = CubicBezier([-6.2, -2.6, 0], [-4.9, -0.9, 0], [-3.9, -3.5, 0], [-2.7, -1.8, 0],
                          color=PURPLE, stroke_width=6)   # zwei Ankerpunkte + zwei Steuerhandles
         cap4 = Text("CubicBezier(4 pts)", font_size=20, color=GREY_B).move_to([-4.45, -3.7, 0])
-        win.play(Create(cb), FadeIn(cap4), run_time=0.6)   # die S-förmige Bézier-Kurve zeichnen
+        win.play(Create(cb), FadeIn(cap4), run_time=1.2)   # die S-förmige Bézier-Kurve zeichnen
 
         ap = ArcPolygon([-1.7, -2.9, 0], [0, -1.5, 0], [1.7, -2.9, 0],
                         angle=PI / 6, color=BLUE, stroke_width=6)   # drei Eckpunkte, Kanten durch Bögen verbunden
         cap5 = Text("ArcPolygon(angle=PI/6)", font_size=20, color=GREY_B).move_to([0, -3.7, 0])
-        win.play(Create(ap), FadeIn(cap5), run_time=0.6)   # das bogenkantige Dreieck zeichnen
+        win.play(Create(ap), FadeIn(cap5), run_time=1.2)   # das bogenkantige Dreieck zeichnen
 
         a1 = ArcBetweenPoints([2.7, -2.9, 0], [4.4, -1.6, 0], angle=-PI / 3, color=TEAL)   # der erste Bogen, nach oben gewölbt
         a2 = ArcBetweenPoints([4.4, -1.6, 0], [6.1, -2.9, 0], angle=PI / 3, color=TEAL)   # der zweite Bogen, nach unten durchhängend
         apa = ArcPolygonFromArcs(a1, a2)   # die beiden Bögen Ende an Ende zu einem Objekt verbinden
         cap6 = Text("ArcPolygonFromArcs", font_size=20, color=GREY_B).move_to([4.4, -3.7, 0])
-        win.play(Create(a1), run_time=0.4)   # den ersten Bogen zeichnen
-        win.play(Create(a2), run_time=0.4)   # dann den zweiten
-        win.play(FadeIn(cap6), run_time=0.3)   # die Beschriftung einblenden
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Create(a1), run_time=0.9)   # den ersten Bogen zeichnen
+        win.play(Create(a2), run_time=0.9)   # dann den zweiten
+        win.play(FadeIn(cap6), run_time=0.8)   # die Beschriftung einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

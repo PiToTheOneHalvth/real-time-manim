@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # 낮은 해상도: 렌더링 시간을 줄이면서 면이 읽기 쉽게 유지됩니다
         self.add(surf)   # 곡면을 씬에 추가합니다
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # 비스듬한 시점을 설정합니다
-        win.play(Wait(0.8))   # 기본 파란색 체커보드를 보기 위해 0.8초 대기
+        win.play(Wait(1.5))   # 기본 파란색 체커보드를 보기 위해 1.5초 대기
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # 메서드: 체커보드를 제자리에서 다시 색칠
-        win.play(Wait(0.6))   # 새 색상을 보기 위해 0.6초 대기
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # 90° 궤도 회전 애니메이션
-        win.play(Wait(0.4))   # 0.4초 대기 후 종료
+        win.play(Wait(1.2))   # 새 색상을 보기 위해 1.2초 대기
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # 90° 궤도 회전 애니메이션
+        win.play(Wait(1.6))   # 1.6초 대기 후 종료
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_range가 위쪽 반구를 잘라냅니다
         half.set_color(RED)   # 다시 색칠: Surface 하위 클래스의 "color=" 매개변수는 효과가 없습니다. 생성 후 set_color를 호출하세요
         half.shift(RIGHT * 2.5)   # 오른쪽에 배치합니다
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # 왼쪽 하단 라벨
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # 오른쪽 하단 라벨
-        self.add(full, half, tag1, tag2)   # 두 구와 라벨을 씬에 추가합니다
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점을 설정합니다
-        win.play(Wait(0.8))   # 구면 캡 모양을 보기 위해 0.8초 대기
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90° 궤도 회전 애니메이션
-        win.play(Wait(0.4))   # 0.4초 대기 후 종료
+        win.play(Wait(1.5))   # 구면 캡 모양을 보기 위해 1.5초 대기
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° 궤도 회전 애니메이션
+        win.play(Wait(1.6))   # 1.6초 대기 후 종료
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_range가 튜브의 절반을 잘라냅니다
         half.set_color(GREEN)   # 다시 색칠: Surface 하위 클래스의 "color=" 매개변수는 효과가 없습니다. 생성 후 set_color를 호출하세요
         half.shift(RIGHT * 2.5)   # 오른쪽에 배치합니다
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # 왼쪽 하단 라벨
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # 오른쪽 하단 라벨
-        self.add(full, half, tag1, tag2)   # 두 토러스와 라벨을 씬에 추가합니다
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점을 설정합니다
-        win.play(Wait(0.8))   # 반쪽 튜브 단면을 보기 위해 0.8초 대기
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90° 궤도 회전 애니메이션
-        win.play(Wait(0.4))   # 0.4초 대기 후 종료
+        win.play(Wait(1.5))   # 반쪽 튜브 단면을 보기 위해 1.5초 대기
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° 궤도 회전 애니메이션
+        win.play(Wait(1.6))   # 1.6초 대기 후 종료
         win.close()   # RTM 창을 닫습니다
 ```
 

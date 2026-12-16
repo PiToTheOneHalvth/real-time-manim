@@ -51,29 +51,29 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         l1 = Text("Create(mobject, lag_ratio=0.3, introducer=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.3, rate_func=smooth, remover=False, ...)",
+        l2 = Text("         run_time=2.1, rate_func=smooth, remover=False, ...)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo de duas linhas da assinatura de "Create"
         obj1 = Text("Create", font_size=52, color=BLUE).next_to(lab1, DOWN, buff=0.7)   # as letras desenhadas traço por traço
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # o rótulo surge de baixo
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # o rótulo surge de baixo
         win.play(
             Create(obj1,                               # parâmetro "mobject"
                    lag_ratio=0.3,                      # parâmetro "lag_ratio": as letras são desenhadas uma após a outra
                    introducer=True,                    # parâmetro "introducer"
-                   run_time=1.3,                       # parâmetro "run_time"
+                   run_time=2.1,                       # parâmetro "run_time"
                    rate_func=smooth,                   # parâmetro "rate_func"
                    remover=False,                      # parâmetro "remover": mantido após o desenho
                    name="Create(Text)",                # parâmetro "name"
                    suspend_mobject_updating=True,      # parâmetro "suspend_mobject_updating"
                    reverse_rate_function=False,        # parâmetro "reverse_rate_function"
                    use_override=True),                 # parâmetro "use_override"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # pausa 0.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -121,26 +121,26 @@ class WriteDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         l3 = Text("Write(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.5, lag_ratio=0.2, stroke_width=2, ...)",
+        l4 = Text("        run_time=2.4, lag_ratio=0.2, stroke_width=2, ...)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo de duas linhas da assinatura de "Write"
         obj2 = Text("Hello Manim", font_size=48, color=GREEN).next_to(lab2, DOWN, buff=0.7)   # o texto sendo escrito
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # o rótulo surge de baixo
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # o rótulo surge de baixo
         win.play(
             Write(obj2,                                # parâmetro "vmobject"
                   rate_func=linear,                    # parâmetro "rate_func": escrita à mão em velocidade constante
                   reverse=False,                       # parâmetro "reverse": escreve na ordem direta
-                  run_time=1.5,                        # parâmetro "run_time": substitui o valor automático
+                  run_time=2.4,                        # parâmetro "run_time": substitui o valor automático
                   lag_ratio=0.2,                       # parâmetro "lag_ratio": substitui o valor automático
                   stroke_width=2,                      # parâmetro "stroke_width"
                   stroke_color=None),                  # parâmetro "stroke_color"
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(Wait(0.6))   # pausa 0.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -185,9 +185,9 @@ class BorderFillDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
-        l5 = Text("DrawBorderThenFill(vmobject, run_time=1.8,",
+        l5 = Text("DrawBorderThenFill(vmobject, run_time=2.9,",
                   font_size=30, color=GREY_B)
         l6 = Text("    rate_func=double_smooth, stroke_width=6,",
                   font_size=30, color=GREY_B)
@@ -196,18 +196,18 @@ class BorderFillDemo(Scene):
         lab3 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # rótulo de três linhas da assinatura
         obj3 = (Square(side_length=1.8, color=ORANGE)
                 .set_fill(ORANGE, 1.0).next_to(lab3, DOWN, buff=0.6))   # o quadrado laranja preenchido
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # o rótulo surge de baixo
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # o rótulo surge de baixo
         win.play(
             DrawBorderThenFill(                        # parâmetro "vmobject"
                 obj3,
-                run_time=1.8,                          # parâmetro "run_time"
+                run_time=2.9,                          # parâmetro "run_time"
                 rate_func=double_smooth,               # parâmetro "rate_func": uma passada de suavização por estágio
                 stroke_width=6,                        # parâmetro "stroke_width": um contorno mais espesso
                 stroke_color=BLUE,                     # parâmetro "stroke_color": um contorno azul
                 introducer=True),                      # parâmetro "introducer"
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # pausa 0.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -250,19 +250,19 @@ class ShowPartialDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
-        l8 = Text("ShowPartial(mobject, run_time=1.3, introducer=True)",
+        l8 = Text("ShowPartial(mobject, run_time=2.1, introducer=True)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # rótulo da assinatura
         obj4 = Circle(radius=0.7, color=GREEN).next_to(l8, DOWN, buff=0.7)   # o círculo desenhado quadro a quadro
-        win.play(FadeIn(l8, shift=DOWN), run_time=0.4)   # o rótulo surge de baixo
+        win.play(FadeIn(l8, shift=DOWN), run_time=0.9)   # o rótulo surge de baixo
         win.play(
             ShowPartial(obj4,                          # parâmetro "mobject"
-                        run_time=1.3,                  # parâmetro "run_time"
+                        run_time=2.1,                  # parâmetro "run_time"
                         introducer=True),              # parâmetro "introducer"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # pausa 0.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 

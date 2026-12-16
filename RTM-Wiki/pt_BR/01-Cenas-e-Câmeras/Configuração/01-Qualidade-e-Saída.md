@@ -88,22 +88,19 @@ class BackgroundColorDemo(Scene):
     TXT = "#e8e4d8"   # cor do rótulo: um fundo claro precisa de uma cor escura para continuar legível
 
     def construct(self):
-        win = MLWindow(960, 540)   # cria uma janela RTM
+        win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
         self.camera.background_color = self.BG   # entrega "background_color" à câmera: essa é a cor de limpeza
         label = Text("background_color = %s" % self.BG, font_size=38,
                      color=self.TXT).to_edge(UP)   # mostra a cor de fundo atual na tela
         sq = Square(side_length=2.0, color=WHITE).set_fill(WHITE, 0.8).set_stroke(width=4)   # quadrado branco: contraste com o fundo
         self.add(label)   # coloca o rótulo na cena
-        win.play(Create(sq), run_time=0.8)   # desenha o quadrado branco
-        win.play(sq.animate.scale(1.25), run_time=0.6)   # aumenta um pouco o quadrado
-        win.play(Wait(0.5))   # espera 0,5s
+        win.play(Create(sq), run_time=1.5)   # desenha o quadrado branco
+        win.play(sq.animate.scale(1.25), run_time=1.2)   # aumenta um pouco o quadrado
+        win.play(Wait(1.6))   # espera 0,1.6s
         win.close()   # fecha a janela RTM
 
 
-class BackgroundColorLight(BackgroundColorDemo):
-    BG = "#e8e4d8"    # mesma cena, basta trocar "background_color" para branco-sujo
-    TXT = "#12233a"   # troca o rótulo de volta para azul-escuro
 ```
 
 O que este código faz: ele abre uma janela RTM e vincula a cena a ela, depois define `self.camera.background_color` como azul-escuro — a partir desse quadro a cor de limpeza da tela inteira passa a ser essa.

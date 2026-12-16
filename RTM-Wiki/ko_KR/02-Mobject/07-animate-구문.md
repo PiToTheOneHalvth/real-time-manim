@@ -39,13 +39,13 @@ class AnimateBasicDemo(Scene):
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   # 빨간 사각형
         self.add(s)   # 씬에 추가
-        win.play(s.animate.shift(RIGHT * 1.6), run_time=0.5)   # 가장 평범한 ".animate": 이동
-        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=0.6)   # 체이닝: 두 단계가 하나의 애니메이션
-        win.play(s.animate(run_time=0.8, rate_func=there_and_back).shift(DOWN), run_time=0.8)   # ".animate" 바로 뒤의 play 매개변수
+        win.play(s.animate.shift(RIGHT * 1.6), run_time=1.0)   # 가장 평범한 ".animate": 이동
+        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=1.2)   # 체이닝: 두 단계가 하나의 애니메이션
+        win.play(s.animate(run_time=1.5, rate_func=there_and_back).shift(DOWN), run_time=1.5)   # ".animate" 바로 뒤의 play 매개변수
         rect = Rectangle(width=2.0, height=1.0, color=ORANGE, fill_opacity=0.6).shift(RIGHT * 3.5)   # 주황색 직사각형
         self.add(rect)   # 씬에 추가
-        win.play(rect.animate.set(width=5.0), run_time=0.5)   # animate와 함께 set: 목표 크기로 조정
-        win.play(Wait(0.4))   # 0.4초 대기
+        win.play(rect.animate.set(width=5.0), run_time=1.0)   # animate와 함께 set: 목표 크기로 조정
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -100,18 +100,6 @@ class PulseSquare(Square):   # 사용자 정의 하위 클래스: 일반 메서�
         return Transform(self, target, **anim_args)   # 애니메이션 반환: 부드럽게 형태 변환
 
 
-class OverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTM 창 생성
-        win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
-        ds = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   # 왼쪽: 직접 호출
-        ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   # 오른쪽: animate를 통해 호출
-        self.add(ds, ds2)   # 씬에 추가
-        ds.pulse(1.4)   # 직접 호출 → 일반 메서드를 통과(즉시 커짐)
-        win.play(Wait(0.5))   # 즉시 변경 확인
-        win.play(ds2.animate.pulse(1.4), run_time=0.6)   # ".animate" 호출 → 반환된 애니메이션으로 대체(부드러움)
-        win.play(Wait(0.4))   # 0.4초 대기
-        win.close()   # RTM 창 닫기
 ```
 
 이 코드가 하는 일: `PulseSquare.pulse(1.4)`는 보통 '직접 `scale`'일 뿐입니다. 왼쪽 블록은 직접 호출되어 한 프레임 안에 커집니다.
@@ -154,18 +142,6 @@ class FlashSquare(Square):   # 레지스트리를 위한 단순 전달 클래스
     pass
 
 
-class AddOverrideDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # RTM 창 생성
-        win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
-        FlashSquare.add_animation_override(FadeIn, lambda mobject, **kwargs: FadeOut(mobject))   # 등록: FadeIn이 FadeOut이 됨
-        print("override_for(FadeIn) =", FlashSquare.animation_override_for(FadeIn))   # 조회: 등록된 함수 가져오기
-        print("override_for(Transform) =", FlashSquare.animation_override_for(Transform))   # 등록된 적 없음: None
-        sq = FlashSquare(color=TEAL, side_length=1.4, fill_opacity=0.7)   # 청록색 사각형
-        self.add(sq)   # 씬에 추가
-        win.play(FadeIn(sq), run_time=0.6)   # 코드는 FadeIn이지만 레지스트리가 FadeOut으로 교체(보이는 객체가 그 자리에서 페이드아웃)
-        win.play(Wait(0.4))   # 0.4초 대기
-        win.close()   # RTM 창 닫기
 ```
 
 이 코드가 하는 일: 총 세 단계입니다.

@@ -69,7 +69,7 @@ class PolarDemo(Scene):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("07-PolarPlane", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         plane = PolarPlane(size=5,   #paramètre "size" : diamètre du plan
                            azimuth_units="PI radians",   #paramètre "azimuth_units" : étiqueter les angles azimutaux en fractions de π
@@ -79,9 +79,9 @@ class PolarDemo(Scene):
                                       theta_range=[0, TAU], color=ORANGE)   #rose à cinq pétales
         lab = Text("plot_polar_graph(2*sin(5*theta))",
                    font_size=18, color=GREY_B).to_edge(DOWN, buff=0.3)   #étiquette de légende de la méthode
-        win.play(Create(plane), FadeIn(lab), run_time=1.0)   #le plan polaire (avec étiquettes) et la légende apparaissent ensemble
-        win.play(Create(rose), run_time=1.2)   #trace la courbe de la rose
-        win.play(Wait(0.6))   #attend 0,6 s
+        win.play(Create(plane), FadeIn(lab), run_time=1.7)   #le plan polaire (avec étiquettes) et la légende apparaissent ensemble
+        win.play(Create(rose), run_time=2.0)   #trace la courbe de la rose
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 
 
@@ -153,7 +153,7 @@ class ThreeDAxesDemo(ThreeDScene):
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   #move_camera appelle self.play en interne, donc branchez-le d'abord
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        win.play(Write(title), run_time=1.0)   #écrit le titre
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-4, 4, 1),   #plage de données des trois axes
                         x_length=7, y_length=7, z_length=5)   #longueur à l'écran de chaque axe
@@ -162,10 +162,10 @@ class ThreeDAxesDemo(ThreeDScene):
         d2 = Dot(ax.c2p(-2, 2, -3), color=GREEN)
         lab = Text("ThreeDAxes + c2p(1,1,2) / c2p(-2,2,-3)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #étiquette de légende de la méthode
-        win.play(Create(ax), FadeIn(lab), run_time=0.8)   #les axes 3D et la légende apparaissent ensemble
-        win.play(FadeIn(d1), FadeIn(d2), run_time=0.4)   #les deux points de l'espace apparaissent en fondu
-        self.move_camera(theta=-0.6, phi=1.1, run_time=1.0)   #"move_camera" : tourne vers une vue 3D pour montrer la profondeur
-        win.play(Wait(0.6))   #attend 0,6 s
+        win.play(Create(ax), FadeIn(lab), run_time=1.5)   #les axes 3D et la légende apparaissent ensemble
+        win.play(FadeIn(d1), FadeIn(d2), run_time=0.9)   #les deux points de l'espace apparaissent en fondu
+        self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #"move_camera" : tourne vers une vue 3D pour montrer la profondeur
+        win.play(Wait(1.6))   #attend 0,1.6 s
         win.close()   #ferme la fenêtre RTM
 
 
@@ -217,17 +217,19 @@ class SurfaceDemo(ThreeDScene):
         win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         self.play = win.play   #move_camera appelle self.play en interne, donc branchez-le d'abord
         title = Text("07-plot_surface", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
-        win.play(Write(title), run_time=0.5)   #écrit le titre
+        self.add_fixed_in_frame_mobjects(title)   #pin the title to the screen: text stays upright when the camera turns
+        win.play(Write(title), run_time=1.0)   #write the title
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-2, 2, 1))   #plage de données des trois axes
         surf = ax.plot_surface(lambda u, v: np.sin(u) * np.cos(v),   #"plot_surface" : surface paramétrique
                                u_range=(-3, 3), v_range=(-3, 3), resolution=(12, 12))   #plages u/v et résolution de la grille
         lab = Text("plot_surface(sin(u)*cos(v))",
                    font_size=24, color=GREY_B).to_edge(DOWN)   #étiquette de légende de la méthode
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   #les axes et la légende apparaissent ensemble
-        win.play(FadeIn(surf), run_time=0.6)   #la surface apparaît en fondu
-        self.move_camera(theta=-0.6, phi=1.1, run_time=1.0)   #tourne vers une vue 3D pour montrer l'ondulation de la surface
-        win.play(Wait(0.6))   #attend 0,6 s
+        self.add_fixed_in_frame_mobjects(lab)   #pin the caption too, so the camera cannot tilt it
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and caption arrive together
+        win.play(FadeIn(surf), run_time=1.2)   #fade the surface in
+        self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #turn to a 3D view to see the surface
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   #ferme la fenêtre RTM
 ```
 

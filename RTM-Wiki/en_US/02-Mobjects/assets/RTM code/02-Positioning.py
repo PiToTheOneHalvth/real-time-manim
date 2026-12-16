@@ -33,10 +33,10 @@ class ShiftDemo(Scene):
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.6)   # blue square
         self.add(sq)   # add it to the scene
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=0.5)   # translate along one vector: right 2
-        win.play(sq.animate.shift(UP * 1.2, LEFT * 4.0), run_time=0.6)   # several vectors: summed internally, moving left 4 and up 1.2
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   # translate along one vector: right 2
+        win.play(sq.animate.shift(UP * 1.2, LEFT * 4.0), run_time=1.2)   # several vectors: summed internally, moving left 4 and up 1.2
         sq.shift(DOWN * 2.4, RIGHT * 1.2)   # without "animate" the move is instant: down 2.4 + right 1.2
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 
@@ -49,10 +49,10 @@ class MoveToDemo(Scene):
         dot.move_to(LEFT * 3.0 + UP * 1.6)   # put the target point in the upper left
         sq = Square(color=RED, side_length=1.2, fill_opacity=0.6)   # the square to move
         self.add(dot, sq)   # add both to the scene
-        win.play(sq.animate.move_to(dot), run_time=0.6)   # default center-to-center
-        win.play(sq.animate.move_to(RIGHT * 3.0 + UP * 1.6, aligned_edge=UR), run_time=0.6)   # align its own top-right corner to the target point
-        win.play(sq.animate.move_to(RIGHT * 3.0 + DOWN * 1.8, coor_mask=np.array([1, 0, 0])), run_time=0.6)   # align x only, y stays put
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(sq.animate.move_to(dot), run_time=1.2)   # default center-to-center
+        win.play(sq.animate.move_to(RIGHT * 3.0 + UP * 1.6, aligned_edge=UR), run_time=1.2)   # align its own top-right corner to the target point
+        win.play(sq.animate.move_to(RIGHT * 3.0 + DOWN * 1.8, coor_mask=np.array([1, 0, 0])), run_time=1.2)   # align x only, y stays put
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 
@@ -70,8 +70,8 @@ class NextToDemo(Scene):
         duo.arrange(DOWN, buff=0.2)   # stack them vertically
         duo.next_to(box, LEFT, buff=0.3, submobject_to_align=duo[1])   # attach by its own second child
         self.add(right, up, low, duo)   # add the four neighbors to the scene
-        win.play(FadeIn(right), FadeIn(up), run_time=0.5)   # fade in the right and top neighbors
-        win.play(FadeIn(low), FadeIn(duo), run_time=0.5)   # fade in the bottom-aligned one and the left group
+        win.play(FadeIn(right), FadeIn(up), run_time=1.0)   # fade in the right and top neighbors
+        win.play(FadeIn(low), FadeIn(duo), run_time=1.0)   # fade in the bottom-aligned one and the left group
         ref = VGroup(Square(color=TEAL, side_length=0.6), Square(color=TEAL, side_length=0.6))   # reference group: two children
         ref.arrange(RIGHT, buff=0.2).shift(DOWN * 2.3)   # put it at the bottom
         self.add(ref)   # add it to the scene
@@ -79,8 +79,8 @@ class NextToDemo(Scene):
         tag.arrange(RIGHT, buff=0.1)   # line them up in a row
         tag.next_to(ref, UP, buff=0.25, index_of_submobject_to_align=1)   # both self and the reference align by their 2nd child
         self.add(tag)   # add it to the scene
-        win.play(FadeIn(ref), FadeIn(tag), run_time=0.5)   # fade in the reference group and the marker
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(FadeIn(ref), FadeIn(tag), run_time=1.0)   # fade in the reference group and the marker
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 
@@ -101,8 +101,8 @@ class EdgeCornerDemo(Scene):
         side.to_edge(LEFT, buff=0.3)   # snap to the left edge: the y coordinate is unaffected
         corner.to_corner(UR, buff=0.5)   # snap to the top-right corner, margin 0.5
         self.add(top, bottom, side, corner)   # add them all to the scene
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=0.6)   # fade in the four squares
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   # fade in the four squares
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 
@@ -114,14 +114,14 @@ class CenterAlignDemo(Scene):
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # blue square
         sq.shift(LEFT * 3.2 + UP * 1.4)   # move it to the upper left first
         self.add(sq)   # add it to the scene
-        win.play(sq.animate.center(), run_time=0.6)   # center: back to the origin (0, 0, 0)
+        win.play(sq.animate.center(), run_time=1.2)   # center: back to the origin (0, 0, 0)
         big = Square(color=RED, side_length=2.0, fill_opacity=0.4)   # the big reference square
         big.shift(RIGHT * 3.2)   # put it on the right
         small = Square(color=YELLOW, side_length=1.0)   # the small square to align
         small.shift(RIGHT * 3.2 + UP * 1.8)   # place it a little higher first
         self.add(big, small)   # add them to the scene
-        win.play(small.animate.align_to(big, UP), run_time=0.6)   # align_to: top edges flush, x unmoved
-        win.play(Wait(0.5))   # pause 0.5s
+        win.play(small.animate.align_to(big, UP), run_time=1.2)   # align_to: top edges flush, x unmoved
+        win.play(Wait(1.6))   # pause 1.0s
         win.close()   # close the RTM window
 
 

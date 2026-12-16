@@ -47,16 +47,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # フレーム左側の青い四角形
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # フレーム右側の赤い四角形
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   # 1行目: 現在のカメラクラス名
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   # 2行目: ビューフレームの有無
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # 1行目: 現在のカメラクラス名
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # 2行目: ビューフレームの有無
         ).arrange(DOWN, buff=0.1)   # 2行を縦に並べる
         head.move_to(left)   # 左の四角形の中に2行を配置。カメラがズームインすると一緒に拡大される
         self.add(left, right, head)   # 3つのオブジェクトをシーンに追加
-        win.play(FadeIn(left), run_time=0.4)   # 左の四角形をフェードイン
+        win.play(FadeIn(left), run_time=0.9)   # 左の四角形をフェードイン
         if hasattr(self.camera, "frame"):   # "MovingCamera" だけが "frame" を持つ。通常の "Camera" はこの分岐に入らない
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   # フレームを幅4に縮めて左へ移動 = ズームイン
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   # フレームを幅14に拡大して中央へ戻す = ズームアウト
-        win.play(Wait(0.5))   # 0.5秒待つ
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # フレームを幅4に縮めて左へ移動 = ズームイン
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # フレームを幅14に拡大して中央へ戻す = ズームアウト
+        win.play(Wait(1.6))   # 1.6秒待つ
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -96,12 +96,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   # インデックスリスト 0〜4 を準備
         random.shuffle(order)   # シャッフル。結果はコンストラクタ引数 "random_seed" で決まる
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   # 5色
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   # シャッフルされたインデックスから四角形を構築
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   # 左から右へ1列。色順 = シャッフル順
-        self.add(tag, g)   # ラベルと四角形の列をシーンに追加
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #create squares in shuffled order
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #lay out left to right; colour order = shuffled order
+        order_txt = Text("shuffle order = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #print the order too, so it is easy to compare
+        self.add(tag, g, order_txt)   #add the label, the row of squares and the order note
         print("random_seed=%d shuffled order =" % self.SEED, order)   # 比較のため順序をコンソールに出力
-        win.play(FadeIn(g), run_time=0.5)   # 列全体をフェードイン
-        win.play(Wait(0.5))   # 0.5秒待つ
+        win.play(FadeIn(g), run_time=1.0)   # 列全体をフェードイン
+        win.play(Wait(1.6))   # 1.6秒待つ
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -150,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインドする
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # 左のターゲット
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # 右のターゲット
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # 左のターゲット
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # 右のターゲット
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # 現在のビューフレーム幅を表示
 
         def pin(m):   # ラベルをビューフレームの下端に保ち、フレーム幅に合わせてスケールするため、画面上のサイズは変わらない
@@ -164,12 +166,12 @@ class FrameDemo(MovingCameraScene):
         print("initial frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # 既定の高さ8.0、幅14.222
         self.camera.frame.save_state()   # 現在の全体表示状態を記憶し、後で Restore で戻せるようにする
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   # 幅のみ変更 = ズームのみ。フレーム中心は動かない
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   # 中心のみ変更 = パンのみ。ズームは変わらない
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   # 幅のみ変更 = ズームのみ。フレーム中心は動かない
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   # 中心のみ変更 = パンのみ。ズームは変わらない
         print("after frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # 幅は上で設定した値のままで、中心は a に移動
-        win.play(Restore(self.camera.frame), run_time=0.8)   # save_state から全体表示に戻る
-        win.play(Wait(0.5))   # 0.5秒待つ
+        win.play(Restore(self.camera.frame), run_time=1.5)   # save_state から全体表示に戻る
+        win.play(Wait(1.6))   # 1.6秒待つ
         win.close()   # RTM ウィンドウを閉じる
 ```
 

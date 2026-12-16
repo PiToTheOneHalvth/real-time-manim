@@ -58,29 +58,21 @@ class ZoomBase(ZoomedScene):
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         target = make_target()   # el objetivo pequeño al que hacer zoom
         self.add(target)   # añadirlo a la escena (es demasiado pequeño para leerlo aquí)
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # el título superior muestra los parámetros actuales del constructor
+        corner = self.KW.get("zoomed_display_corner", UP + RIGHT)   #which corner the zoom window sits in
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(
+            DOWN if corner[1] > 0 else UP)   #caption on the opposite side from the zoom window
         self.add(cap)   # añadirlo a la escena (en una escena 2D el texto está fijado a la pantalla por defecto)
         self.activate_zooming(animate=False)   # activar el zoom: la ventana pequeña aparece al instante, sin animación
         self.zoomed_camera.frame.move_to(target)   # colocar el marco de visión de la lupa sobre el objetivo
-        win.play(Wait(0.8))   # pausar 0.8 s para ver el resultado del zoom
-        win.play(target.animate.shift(RIGHT * 1.2), run_time=1.2)   # mover el objetivo a la derecha, fuera del marco de visión
-        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=0.8)   # el marco de visión lo sigue
-        win.play(Wait(0.4))   # pausar 0.4 s y terminar
+        win.play(Wait(1.5))   # pausar 1.5 s para ver el resultado del zoom
+        win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   # mover el objetivo a la derecha, fuera del marco de visión
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   # el marco de visión lo sigue
+        win.play(Wait(1.6))   # pausar 1.6 s y terminar
         win.close()   # cerrar la ventana RTM
 
 
-class ZoomA(ZoomBase):
-    LABEL = "zoom_factor=0.15 display 3x3 corner=UP+RIGHT"   # el paso por defecto: marco al 15 %
-    KW = {"zoom_factor": 0.15,
-          "zoomed_display_height": 3, "zoomed_display_width": 3,
-          "zoomed_display_corner": UP + RIGHT}
 
 
-class ZoomB(ZoomBase):
-    LABEL = "zoom_factor=0.08 display 4x2.5 corner=DOWN+LEFT"   # el paso más agresivo: marco al 8 % = aproximadamente 12x de zoom
-    KW = {"zoom_factor": 0.08,
-          "zoomed_display_height": 2.5, "zoomed_display_width": 4,
-          "zoomed_display_corner": DOWN + LEFT, "zoomed_display_corner_buff": 0.3}
 ```
 
 Qué hace este código: cada clip coloca un objetivo demasiado pequeño para leerlo (texto pequeño + dos puntos pequeños), `activate_zooming(animate=False)` hace que la ventana pequeña aparezca al instante y, después, el marco de visión del zoom se mueve con `move_to` sobre el objetivo —la ventana pequeña muestra inmediatamente la imagen ampliada. A continuación, el objetivo se desplaza a la derecha fuera del marco de visión (la ventana queda en blanco) y el marco de visión se mueve con `animate.move_to` detrás de él para volver a alinearse.
@@ -138,22 +130,18 @@ class ZoomActivateBase(ZoomedScene):
         self.play = win.play   # con animate=True, activate_zooming llama internamente a self.play, así que conéctelo primero a la ventana
         target = make_target()   # el objetivo pequeño al que hacer zoom
         self.add(target)   # añadirlo a la escena
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(UP)   # el título superior muestra el valor de animate
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   # top title shows the value of animate
         self.add(cap)   # añadirlo a la escena
         self.activate_zooming(animate=self.ANIMATE)   # False = la ventana pequeña aparece al instante; True = acercar primero la cámara y luego hacer emerger la ventana
         self.zoomed_camera.frame.move_to(target)   # colocar el marco de visión de la lupa sobre el objetivo
-        win.play(Wait(0.8))   # pausar 0.8 s para ver el resultado del zoom
+        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #target moves right: the zoom window follows
+        win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #the frame follows
+        win.play(Wait(1.6))   #hold 1.6s to view the zoomed result
         win.close()   # cerrar la ventana RTM
 
 
-class ZoomNoAnim(ZoomActivateBase):
-    ANIMATE = False   # la ventana pequeña aparece directamente
-    LABEL = "activate_zooming(animate=False)"
 
 
-class ZoomAnim(ZoomActivateBase):
-    ANIMATE = True   # reproducir las animaciones de entrada
-    LABEL = "activate_zooming(animate=True)"
 ```
 
 Qué hace este código: la clase base fija `zoom_factor` en `0.15` y permite que solo las subclases cambien `ANIMATE`. En el primer clip `animate=False`: la ventana pequeña aparece en un fotograma y el marco de visión va directamente al objetivo y comienza a hacer zoom; en el segundo `animate=True`: primero reproduce "la cámara se acerca" (el marco de visión se encoge de pantalla completa al tamaño del zoom), luego "la ventana pequeña emerge" (la ventana se despliega desde la esquina), y solo cuando terminan las animaciones se alinea con el objetivo.
@@ -212,8 +200,8 @@ class ManualZoomDemo(ZoomedScene):
 
         # hacer a mano los tres pasos de activate_zooming(animate=True), marcando usted mismo el ritmo:
         self.renderer.camera.add_image_mobject_from_camera(self.zoomed_display)   # (1) registrar la ventana pequeña en la cámara principal
-        win.play(self.get_zoom_in_animation(run_time=1.2))   # (2) "la cámara se acerca": el marco de visión se encoge de pantalla completa al tamaño del zoom
-        win.play(self.get_zoomed_display_pop_out_animation(run_time=0.8))   # (3) "la ventana pequeña emerge": se despliega desde la posición de la ventana
+        win.play(self.get_zoom_in_animation(run_time=2.0))   # (2) "la cámara se acerca": el marco de visión se encoge de pantalla completa al tamaño del zoom
+        win.play(self.get_zoomed_display_pop_out_animation(run_time=1.5))   # (3) "la ventana pequeña emerge": se despliega desde la posición de la ventana
         self.add_foreground_mobjects(self.zoomed_camera.frame, self.zoomed_display)   # poner el marco de visión y la ventana pequeña encima
 
         ratio = self.get_zoom_factor()   # relación de zoom = altura del marco de visión del zoom / altura de la ventana pequeña
@@ -222,7 +210,7 @@ class ManualZoomDemo(ZoomedScene):
                    font_size=28, color=YELLOW).to_edge(UP)
         self.add(cap)   # añadirlo a la escena
         self.zoomed_camera.frame.move_to(target)   # colocar el marco de visión de la lupa sobre el objetivo
-        win.play(Wait(0.8))   # pausar 0.8 s para ver el resultado del zoom
+        win.play(Wait(1.6))   # pausar 1.6 s para ver el resultado del zoom
         win.close()   # cerrar la ventana RTM
 ```
 

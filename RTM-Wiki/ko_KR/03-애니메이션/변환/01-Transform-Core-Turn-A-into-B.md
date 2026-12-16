@@ -128,7 +128,7 @@ class Page_01_Transform_Core(Scene):
         win.scene = self                          # param win.scene
 
         title = Text("Transform core · turn A into B", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. Transform: every documented parameter passed explicitly; source and target differ in shape / position / colour ---
         # --- 1. Transform: 모든 문서화된 매개변수를 명시적으로 전달; 소스와 대상은 모양/위치/색상이 다릅니다 ---
@@ -139,8 +139,8 @@ class Page_01_Transform_Core(Scene):
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq = Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         circ = Circle(radius=0.8, color=GREEN).set_fill(GREEN, 0.6).move_to(RIGHT * 2.8 + DOWN * 0.4)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         win.play(                                                    # point-set interpolation plus an arc path
             # 점 집합 보간 + 호 경로
             Transform(sq, circ,                                     # params mobject / target_mobject ✓
@@ -155,60 +155,67 @@ class Page_01_Transform_Core(Scene):
                       # 매개변수 path_arc_centers ✓ ("시연되지 않음" 참조)
                       replace_mobject_with_target_in_scene=False,   # param ✓ (default; when done the source stays in the scene)
                       # 매개변수 ✓ (기본값; 완료 시 소스가 씬에 남음)
-                      run_time=1.5),                                # param run_time / **kwargs ✓
+                      run_time=2.4),                                # param run_time / **kwargs ✓
                       # 매개변수 run_time / **kwargs ✓
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(FadeOut(VGroup(lab1, sq)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab1, sq)), run_time=1.0)
 
         # --- 2. Transform's path_func: a custom interpolation path ---
         # --- 2. Transform의 path_func: 사용자 정의 보간 경로 ---
         lab2 = VGroup(
             Text("Transform(sq2, tri, path_func=arc_up,", font_size=30, color=GREY_B),
-            Text("                      run_time=1.3)", font_size=30, color=GREY_B),
+            Text("                      run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq2 = Square(side_length=1.2, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.6 + DOWN * 1.2)
         tri = Triangle(color=RED).scale(0.8).set_fill(RED, 0.6).move_to(RIGHT * 3.2 + DOWN * 1.2)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Create(sq2), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Create(sq2), run_time=1.0)
         win.play(                                     # the interpolated points arc up along the custom path, then come back down
             # 보간된 점들이 사용자 정의 경로를 따라 위로 호를 그린 후 다시 내려옵니다
-            Transform(sq2, tri, path_func=arc_up, run_time=1.3),
-            run_time=1.3,
+            Transform(sq2, tri, path_func=arc_up, run_time=2.1),
+            run_time=2.1,
         )
-        win.play(FadeOut(VGroup(lab2, sq2)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab2, sq2)), run_time=1.0)
 
         # --- 3. ReplacementTransform: when done the source disappears and the target takes over the scene ---
         # --- 3. ReplacementTransform: 완료 시 소스가 사라지고 대상이 씬을 넘겨받습니다 ---
         lab3 = VGroup(
             Text("ReplacementTransform(left, right,", font_size=30, color=GREY_B),
-            Text("                     run_time=1.2)", font_size=30, color=GREY_B),
+            Text("                     run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         left = Text("left", font_size=44, color=BLUE).move_to(LEFT * 3.2 + DOWN * 1.2)
         right = Text("right", font_size=44, color=GREEN).move_to(RIGHT * 3.2 + DOWN * 1.2)
         self.add(left)                              # put the source object into the scene first
         # 소스 객체를 먼저 씬에 추가합니다
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(ReplacementTransform(left, right, run_time=1.2), run_time=1.2)
-        win.play(FadeOut(VGroup(lab3, right)), run_time=0.5)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(ReplacementTransform(left, right, run_time=2.0), run_time=2.0)
+        win.play(FadeOut(VGroup(lab3, right)), run_time=1.0)
 
         # --- 4. MoveToTarget: call generate_target() to set up .target first, then play ---
         # --- 4. MoveToTarget: 먼저 generate_target()을 호출하여 .target을 설정한 후 재생합니다 ---
         lab4 = VGroup(
             Text("sq3.generate_target(); sq3.target.shift(", font_size=30, color=GREY_B),
             Text("  RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)", font_size=30, color=GREY_B),
-            Text("MoveToTarget(sq3, run_time=1.3)", font_size=30, color=GREY_B),
+            Text("MoveToTarget(sq3, run_time=2.1)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq3 = Square(side_length=0.9, color=YELLOW).set_fill(YELLOW, 0.6).move_to(LEFT * 3.4 + DOWN * 1.4)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
-        win.play(Create(sq3), run_time=0.5)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
+        win.play(Create(sq3), run_time=1.0)
         sq3.generate_target()                       # param mobject.target ✓ (set up the target state first)
         # 매개변수 mobject.target ✓ (대상 상태를 먼저 설정합니다)
         sq3.target.shift(RIGHT * 3).scale(1.6).set_fill(GREEN, 0.6)
-        win.play(MoveToTarget(sq3, run_time=1.3), run_time=1.3)
+        win.play(MoveToTarget(sq3, run_time=2.1), run_time=2.1)
 
-        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=1.2)
         win.close()                                 # param win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_01_Transform_Core,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Transform-Core.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
         # 매개변수 win.close()
 ```
 

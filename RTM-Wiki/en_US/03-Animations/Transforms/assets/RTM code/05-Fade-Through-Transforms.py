@@ -66,39 +66,39 @@ class Page_05_Fade_Through_Transforms(Scene):
         win.scene = self                          # param win.scene
 
         title = Text("Fade-out / fade-in transforms", font_size=44, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. FadeTransform: the source fades out while the target fades in (and is stretched to the source's size) ---
         lab1 = VGroup(
             Text("FadeTransform(rect, circ, stretch=True,", font_size=30, color=GREY_B),
-            Text("              dim_to_match=1, run_time=1.2)", font_size=30, color=GREY_B),
+            Text("              dim_to_match=1, run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         rect = Rectangle(width=4.0, height=1.0, color=BLUE).set_fill(BLUE, 0.5).move_to(LEFT * 2.4 + DOWN * 1.4)
         circ = Circle(radius=1.1, color=GREEN).set_fill(GREEN, 0.5).move_to(RIGHT * 3.0 + DOWN * 1.4)
         self.add(rect)                             # put the source object into the scene first
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
         win.play(
             FadeTransform(rect, circ, stretch=True, dim_to_match=1,   # params stretch / dim_to_match ✓
-                          run_time=1.2),                               # param run_time ✓
-            run_time=1.2,
+                          run_time=2.0),                               # param run_time ✓
+            run_time=2.0,
         )
-        win.play(FadeOut(VGroup(lab1, circ)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab1, circ)), run_time=1.0)
 
         # --- 2. FadeTransform: dim_to_match only takes effect when stretch=False (0 = match along x) ---
         lab2 = VGroup(
             Text("FadeTransform(rect2, tri, stretch=False,", font_size=30, color=GREY_B),
-            Text("              dim_to_match=0, run_time=1.2)", font_size=30, color=GREY_B),
+            Text("              dim_to_match=0, run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         rect2 = Rectangle(width=4.5, height=0.8, color=RED).set_fill(RED, 0.5).move_to(LEFT * 2.4 + DOWN * 1.4)
         tri = Triangle(color=YELLOW).scale(1.1).set_fill(YELLOW, 0.5).move_to(RIGHT * 3.0 + DOWN * 1.4)
         self.add(rect2)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
         win.play(
             FadeTransform(rect2, tri, stretch=False, dim_to_match=0,  # params stretch=False / dim_to_match=0 ✓
-                          run_time=1.2),
-            run_time=1.2,
+                          run_time=2.0),
+            run_time=2.0,
         )
-        win.play(FadeOut(VGroup(lab2, tri)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab2, tri)), run_time=1.0)
 
         # --- 3. FadeTransformPieces: submobjects are paired one by one and cross-faded ---
         lab3 = VGroup(
@@ -110,32 +110,32 @@ class Page_05_Fade_Through_Transforms(Scene):
         grp2 = VGroup(Circle(radius=0.5, color=RED),
                       Triangle(color=YELLOW).scale(0.55).shift(RIGHT * 1.6)).move_to(RIGHT * 3.0 + DOWN * 1.4)
         self.add(grp)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
         # note: the sample keeps the older form - RTM's FadeTransformPieces is an AnimationGroup,
         #     so run_time / rate_func go at play level (since 2026-10-16 the constructor also takes run_time; both work).
         win.play(FadeTransformPieces(grp, grp2, stretch=True, dim_to_match=1),   # params stretch / dim_to_match ✓
-                 run_time=1.5,                                                    # param run_time ✓ (play level)
+                 run_time=2.4,                                                    # param run_time ✓ (play level)
                  rate_func=smooth)                                               # param rate_func ✓
-        win.play(FadeOut(VGroup(lab3, grp2)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab3, grp2)), run_time=1.0)
 
         # --- 4. TransformAnimations: the two animations themselves interpolate into each other ---
         lab4 = VGroup(
             Text("TransformAnimations(MCreate(sq),", font_size=30, color=GREY_B),
-            Text("  MFadeOut(sq), run_time=1.5,", font_size=30, color=GREY_B),
+            Text("  MFadeOut(sq), run_time=2.4,", font_size=30, color=GREY_B),
             Text("  rate_func=squish_rate_func(smooth))", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.3)
         sq = Square(side_length=1.8, color=GREEN).set_fill(GREEN, 0.5).move_to(LEFT * 2.8 + DOWN * 1.4)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.6)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.2)
         win.play(                                   # the two animations themselves interpolate into each other
             TransformAnimations(MCreate(sq), MFadeOut(sq),          # params start_anim / end_anim ✓
                                 rate_func=squish_rate_func(smooth), # param rate_func ✓ (non-default)
-                                run_time=1.5),                      # param run_time ✓ (non-default)
-            run_time=1.5,
+                                run_time=2.4),                      # param run_time ✓ (non-default)
+            run_time=2.4,
         )
 
-        win.play(Wait(0.4))
-        win.play(FadeOut(VGroup(title, lab4)), run_time=0.6)
+        win.play(Wait(0.9))
+        win.play(FadeOut(VGroup(title, lab4)), run_time=1.2)
         win.close()                                 # param win.close()
 
 

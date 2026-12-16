@@ -32,7 +32,7 @@ class ColorInterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01b-interpolate", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         cols = [RED.interpolate(BLUE, i / 8) for i in range(9)]   #alpha 从 0 到 1 均分 9 档
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 个色块
@@ -46,9 +46,9 @@ class ColorInterpolateDemo(Scene):
         lm.next_to(sq[4], DOWN, buff=0.55)   #正中那块 = 函数式写法的同一个结果
         self.add(lab, l0, l1, lm)   #先把标签放进场景（色块稍后逐块淡入）
         for m in sq:   #按 alpha 从小到大逐块淡入，肉眼看到颜色一路渐变
-            win.play(FadeIn(m), run_time=0.12)
-        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=0.5)   #三处标签淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+            win.play(FadeIn(m), run_time=0.4)
+        win.play(FadeIn(lab), FadeIn(l0), FadeIn(l1), FadeIn(lm), run_time=1.0)   #三处标签淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -58,7 +58,7 @@ class ColorHelpersDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01b-ColorHelpers", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         random.seed(7)   #固定随机种子，保证每次运行（含两引擎）取到同一批随机色
         # —— 第一行：三个取色函数 ——
@@ -88,10 +88,10 @@ class ColorHelpersDemo(Scene):
         ltx = Text("light bg -> black text", font_size=20,
                    color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #浅底上挑出黑字
         self.add(gt, gh, mt)   #标签先进场
-        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=0.6)   #第一行色块与标签
-        win.play(FadeIn(msw), FadeIn(mt), run_time=0.6)   #第二行色块与标签
-        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=0.6)   #第三行对照底板
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #第一行色块与标签
+        win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #第二行色块与标签
+        win.play(FadeIn(VGroup(dark, dtx, lite, ltx)), run_time=1.2)   #第三行对照底板
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

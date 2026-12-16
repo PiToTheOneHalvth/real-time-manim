@@ -61,34 +61,21 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #a câmera móvel embutida da MovingCameraScene
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #o alvo à esquerda
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #o alvo à direita
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #a altura e a largura do visor (posicionado dentro da imagem: após o zoom, um rótulo colado à borda sai da tela)
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #adiciona os dois quadrados e a leitura à cena
-        win.play(FadeIn(a, b), run_time=0.5)   #os dois quadrados aparecem com fade: neste momento ainda o quadro padrão
-        win.play(Wait(0.4))   #mantém por 0.4s
+        win.play(FadeIn(a, b), run_time=1.0)   #os dois quadrados aparecem com fade: neste momento ainda o quadro padrão
+        win.play(Wait(0.9))   #mantém por 1.6s
         cam.frame_height = self.HEIGHT   #altera a altura
         cam.frame_width = self.HEIGHT * 16 / 9   #altera a largura para combinar em 16:9: só uma atribuição em par dá um zoom proporcional
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #atualiza a leitura
-        win.play(Wait(1.0))   #mantém por 1.0s para ver a imagem ampliada
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #refresh the readout
+        win.play(Wait(1.7))   #hold 1.7s to see the zoomed picture
         win.close()   #fecha a janela RTM
 
 
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        cam = self.camera   #a câmera móvel embutida da MovingCameraScene
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #o alvo à esquerda
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #o alvo à direita
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #centro do visor
-        self.add(a, b, info)   #adiciona os dois quadrados e a leitura à cena
-        win.play(FadeIn(a, b), run_time=0.5)   #os dois quadrados aparecem com fade
-        win.play(Wait(0.4))   #mantém por 0.4s
-        cam.frame_center = b   #move o centro do visor para o quadrado vermelho (um array de coordenadas também é aceito)
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #atualiza a leitura
-        win.play(Wait(1.0))   #mantém por 1.0s: a câmera faz pan para a direita
-        win.close()   #fecha a janela RTM
 ```
 
 O que este código faz: o primeiro trecho mostra dois quadrados afastados por 5 unidades no quadro padrão (`8.00 × 14.22`), depois define `frame_height` como 4.0 e `frame_width` como 7.11 em 16:9 — atribuir ambos é o que dá um zoom proporcional limpo, a imagem se torna instantaneamente um close de 2×, e a leitura se atualiza em sincronia.
@@ -141,41 +128,13 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #o pequeno ponto abaixo
         )   #os três objetos como um único grupo
         self.add(group)   #adiciona os três objetos à cena
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #dá zoom com uma animação para enquadrar exatamente os três objetos
-        win.play(Wait(0.6))   #mantém por 0.6s
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #dá zoom com uma animação para enquadrar exatamente os três objetos
+        win.play(Wait(1.6))   #mantém por 1.6s
         win.close()   #fecha a janela RTM
 
 
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        cam = self.camera   #a câmera móvel embutida da MovingCameraScene
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #o quadrado à esquerda
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #o círculo à direita
-            Dot(color=YELLOW).shift(DOWN * 2),   #o pequeno ponto abaixo
-        )   #os três objetos como um único grupo
-        self.add(group)   #adiciona os três objetos à cena
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False: tem efeito imediato, a imagem salta direto para lá
-        win.play(Wait(1.0))   #mantém por 1.0s
-        win.close()   #fecha a janela RTM
 
 
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #cria uma janela RTM
-        win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
-        cam = self.camera   #a câmera móvel embutida da MovingCameraScene
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #um quadrado bem à esquerda
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #o círculo à direita
-        self.add(sq, circ)   #adiciona o quadrado e o círculo à cena
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #dá zoom no círculo primeiro: o quadrado sai do quadro
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #o quadrado está fora da tela e é ignorado: a câmera não se move
-        win.play(Wait(0.5))   #mantém por 0.5s
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #sem restrição: o quadrado também conta, então a câmera se afasta
-        win.play(Wait(0.5))   #mantém por 0.5s e encerra
-        win.close()   #fecha a janela RTM
 ```
 
 O que este código faz: o vídeo tem três trechos em sequência.

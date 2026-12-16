@@ -118,31 +118,31 @@ class Page_04_Swapping_and_Copy_Transforms(Scene):
         win.scene = self                          # param win.scene
 
         title = Text("Swapping / copy transforms", font_size=42, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. Swap: two objects swap places along an arc ---
         lab1 = VGroup(
             Text("Swap(a, b, path_arc=180 * DEGREES,", font_size=30, color=GREY_B),
-            Text("     run_time=1.2)", font_size=30, color=GREY_B),
+            Text("     run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         a = Text("A", font_size=52, color=BLUE).move_to(LEFT * 3.5 + DOWN * 1.3)
         b = Text("B", font_size=52, color=GREEN).move_to(RIGHT * 3.5 + DOWN * 1.3)
         self.add(a, b)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Swap(a, b, path_arc=180 * DEGREES, run_time=1.2), run_time=1.2)   # params *mobjects / path_arc ✓
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Swap(a, b, path_arc=180 * DEGREES, run_time=2.0), run_time=2.0)   # params *mobjects / path_arc ✓
         # note: in RTM, objects added to the scene with self.add must each be FadeOut-ed
         #     separately (a VGroup fade only affects members added by a win.play animation), so here they are faded out one by one.
-        win.play(FadeOut(lab1), FadeOut(a), FadeOut(b), run_time=0.5)
+        win.play(FadeOut(lab1), FadeOut(a), FadeOut(b), run_time=1.0)
 
         # --- 2. TransformFromCopy: the original stays, the target evolves out ---
-        lab2 = Text("TransformFromCopy(eq1, eq2, run_time=1.2, rate_func=smooth)",
+        lab2 = Text("TransformFromCopy(eq1, eq2, run_time=2.0, rate_func=smooth)",
                     font_size=28, color=GREY_B).next_to(title, DOWN, buff=0.4)
         eq1 = MathTex("x = 1").move_to(LEFT * 3.2 + DOWN * 1.3)
         eq2 = MathTex("x^2 = 1").move_to(RIGHT * 3.2 + DOWN * 1.3)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Write(eq1), run_time=0.6)
-        win.play(TransformFromCopy(eq1, eq2, run_time=1.2, rate_func=smooth), run_time=1.2)   # param ✓ (the original stays)
-        win.play(FadeOut(lab2), FadeOut(eq1), FadeOut(eq2), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Write(eq1), run_time=1.2)
+        win.play(TransformFromCopy(eq1, eq2, run_time=2.0, rate_func=smooth), run_time=2.0)   # param ✓ (the original stays)
+        win.play(FadeOut(lab2), FadeOut(eq1), FadeOut(eq2), run_time=1.0)
 
         # --- 3. ClockwiseTransform: the point swaps along a clockwise half-arc ---
         lab3 = Text("ClockwiseTransform(p, q.copy(), path_arc=-np.pi)",
@@ -150,9 +150,9 @@ class Page_04_Swapping_and_Copy_Transforms(Scene):
         p = Dot(radius=0.16, color=YELLOW).move_to(LEFT * 3.2 + DOWN * 1.3)
         q = Dot(radius=0.16, color=ORANGE).move_to(RIGHT * 3.2 + DOWN * 1.3)
         self.add(p, q)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(ClockwiseTransform(p, q.copy(), path_arc=-np.pi, run_time=1.2), run_time=1.2)   # param path_arc ✓
-        win.play(FadeOut(lab3), FadeOut(p), FadeOut(q), run_time=0.5)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(ClockwiseTransform(p, q.copy(), path_arc=-np.pi, run_time=2.0), run_time=2.0)   # param path_arc ✓
+        win.play(FadeOut(lab3), FadeOut(p), FadeOut(q), run_time=1.0)
 
         # --- 4. CounterclockwiseTransform: swap along a counterclockwise half-arc (opposite direction to (3)) ---
         lab4 = VGroup(
@@ -162,25 +162,34 @@ class Page_04_Swapping_and_Copy_Transforms(Scene):
         p2 = Dot(radius=0.16, color=RED).move_to(LEFT * 3.2 + DOWN * 1.3)
         q2 = Dot(radius=0.16, color=PURPLE).move_to(RIGHT * 3.2 + DOWN * 1.3)
         self.add(p2, q2)
-        win.play(FadeIn(lab4, shift=DOWN), run_time=0.4)
-        win.play(CounterclockwiseTransform(p2, q2.copy(), path_arc=np.pi, run_time=1.2), run_time=1.2)   # param ✓
-        win.play(FadeOut(lab4), FadeOut(p2), FadeOut(q2), run_time=0.5)
+        win.play(FadeIn(lab4, shift=DOWN), run_time=0.9)
+        win.play(CounterclockwiseTransform(p2, q2.copy(), path_arc=np.pi, run_time=2.0), run_time=2.0)   # param ✓
+        win.play(FadeOut(lab4), FadeOut(p2), FadeOut(q2), run_time=1.0)
 
         # --- 5. CyclicReplace: three objects rotate into each other's slots ---
         lab5 = VGroup(
             Text("CyclicReplace(c1, c2, c3,", font_size=30, color=GREY_B),
-            Text("              path_arc=90 * DEGREES, run_time=1.4)", font_size=30, color=GREY_B),
+            Text("              path_arc=90 * DEGREES, run_time=2.3)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         c1 = Text("1", font_size=48, color=BLUE).move_to(LEFT * 3.5 + DOWN * 1.3)
         c2 = Text("2", font_size=48, color=GREEN).move_to(DOWN * 1.3)
         c3 = Text("3", font_size=48, color=ORANGE).move_to(RIGHT * 3.5 + DOWN * 1.3)
         self.add(c1, c2, c3)
-        win.play(FadeIn(lab5, shift=DOWN), run_time=0.4)
-        win.play(CyclicReplace(c1, c2, c3, path_arc=90 * DEGREES, run_time=1.4), run_time=1.4)   # param ✓
+        win.play(FadeIn(lab5, shift=DOWN), run_time=0.9)
+        win.play(CyclicReplace(c1, c2, c3, path_arc=90 * DEGREES, run_time=2.3), run_time=2.3)   # param ✓
 
         win.play(FadeOut(title), FadeOut(lab5),
-                 FadeOut(c1), FadeOut(c2), FadeOut(c3), run_time=0.6)
+                 FadeOut(c1), FadeOut(c2), FadeOut(c3), run_time=1.2)
         win.close()                                 # param win.close()
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_04_Swapping_and_Copy_Transforms,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "04-Swapping-and-Copy-Transforms.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 What this code does: five segments showing five kinds of "swap / copy".

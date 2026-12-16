@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # niedrige Auflösung: hält die Renderzeit niedrig, während die Flächen lesbar bleiben
         self.add(surf)   # die Oberfläche zur Szene hinzufügen
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # eine schräge Ansicht einstellen
-        win.play(Wait(0.8))   # 0,8 s pausieren, um das blaue Standard-Schachbrettmuster zu sehen
+        win.play(Wait(1.5))   # 0,8 s pausieren, um das blaue Standard-Schachbrettmuster zu sehen
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # Methode: das Schachbrettmuster an Ort und Stelle umfärben
-        win.play(Wait(0.6))   # 0,6 s pausieren, um die neuen Farben zu sehen
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # einen 90°-Umlauf animieren
-        win.play(Wait(0.4))   # 0,4 s pausieren und abschließen
+        win.play(Wait(1.2))   # 0,6 s pausieren, um die neuen Farben zu sehen
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # einen 90°-Umlauf animieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_range schneidet die obere Halbkugel heraus
         half.set_color(RED)   # umfärben: der Parameter "color=" einer Surface-Unterklasse hat keine Wirkung; set_color nach der Konstruktion aufrufen
         half.shift(RIGHT * 2.5)   # rechts platzieren
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # Beschriftung unten links
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # Beschriftung unten rechts
-        self.add(full, half, tag1, tag2)   # die beiden Kugeln und Beschriftungen zur Szene hinzufügen
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # eine schräge Ansicht einstellen
-        win.play(Wait(0.8))   # 0,8 s pausieren, um die Kugelkappenform zu sehen
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # einen 90°-Umlauf animieren
-        win.play(Wait(0.4))   # 0,4 s pausieren und abschließen
+        win.play(Wait(1.5))   # 0,8 s pausieren, um die Kugelkappenform zu sehen
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # einen 90°-Umlauf animieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_range schneidet die halbe Röhre heraus
         half.set_color(GREEN)   # umfärben: der Parameter "color=" einer Surface-Unterklasse hat keine Wirkung; set_color nach der Konstruktion aufrufen
         half.shift(RIGHT * 2.5)   # rechts platzieren
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # Beschriftung unten links
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # Beschriftung unten rechts
-        self.add(full, half, tag1, tag2)   # die beiden Tori und Beschriftungen zur Szene hinzufügen
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # eine schräge Ansicht einstellen
-        win.play(Wait(0.8))   # 0,8 s pausieren, um den Querschnitt der halben Röhre zu sehen
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # einen 90°-Umlauf animieren
-        win.play(Wait(0.4))   # 0,4 s pausieren und abschließen
+        win.play(Wait(1.5))   # 0,8 s pausieren, um den Querschnitt der halben Röhre zu sehen
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # einen 90°-Umlauf animieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren und abschließen
         win.close()   # das RTM-Fenster schließen
 ```
 

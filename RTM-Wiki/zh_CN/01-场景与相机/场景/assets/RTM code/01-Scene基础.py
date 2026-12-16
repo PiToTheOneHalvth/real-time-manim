@@ -50,8 +50,8 @@ class CtorDemo(Scene):
         row = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   #按洗牌后的下标创建方块
         row.arrange(RIGHT, buff=0.3).to_edge(DOWN)   #从左到右排成一行，颜色顺序 = 洗牌顺序
         self.add(info, row)   #把标签和这一行方块放进场景
-        win.play(FadeIn(row), run_time=0.5)   #整行淡入
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(FadeIn(row), run_time=1.0)   #整行淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -72,8 +72,8 @@ class LifeDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #屏幕标题
         self.add(title)   #把标题放进场景
-        win.play(Create(self.square), run_time=0.8)   #画出 setup() 里准备好的方块
-        win.play(Wait(0.5))   #进行 0.5s 的等待
+        win.play(Create(self.square), run_time=1.5)   #画出 setup() 里准备好的方块
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -90,8 +90,8 @@ class TimeDemo(Scene):
 
         label.add_updater(show_time)   #mobject 级 updater：RTM 每帧都会驱动它
         self.add(sq, label)   #把方块和标签放进场景
-        win.play(sq.animate.shift(RIGHT * 4), run_time=0.8, rate_func=linear)   #方块匀速右移
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(sq.animate.shift(RIGHT * 4), run_time=1.5, rate_func=linear)   #方块匀速右移
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

@@ -74,15 +74,15 @@ class BackgroundDemo(Scene):
         sq = Square(color=BLUE).set_fill(BLUE, 0.8)   # синий квадрат для ориентира
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   # подпись вверху
         self.add(sq, cap)   # добавить квадрат и подпись в сцену
-        win.play(FadeIn(sq), run_time=0.5)   # квадрат появляется: в этот момент фон всё ещё чёрный по умолчанию
-        win.play(Wait(0.4))   # удерживать 0.4 с
+        win.play(FadeIn(sq), run_time=1.0)   # квадрат появляется: в этот момент фон всё ещё чёрный по умолчанию
+        win.play(Wait(0.9))   # удерживать 0.9 с
         self.camera.background_color = "#1E3A5F"   # изменить цвет фона: присваивание применяется сразу
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   # заменить текст подписи на цвет фона
-        win.play(Wait(0.8))   # удерживать 0.8 с, чтобы увидеть тёмно-синий фон
+        win.play(Wait(1.5))   # удерживать 1.5 с, чтобы увидеть тёмно-синий фон
         self.camera.background_opacity = 0.6   # изменить непрозрачность фона: доступно для чтения и записи
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   # прочитать непрозрачность обратно: на выходе непрозрачный MP4
         self.add(info)   # добавить показание в сцену
-        win.play(Wait(0.8))   # удерживать 0.8 с: изображение не становится прозрачным
+        win.play(Wait(1.6))   # удерживать 1.6 с: изображение не становится прозрачным
         win.close()   # закрыть окно RTM
 ```
 
@@ -132,12 +132,12 @@ class IsInFrameDemo(Scene):
         info = Text("square=%s  circle=%s" % (self.camera.is_in_frame(near), self.camera.is_in_frame(far)),
                     font_size=28, color=WHITE).next_to(cap, DOWN)   # первый набор показаний: квадрат True, круг False
         self.add(near, far, cap, info)   # добавить четыре объекта в сцену
-        win.play(FadeIn(near), run_time=0.5)   # квадрат появляется
-        win.play(Wait(0.5))   # удерживать 0.5 с
-        win.play(near.animate.shift(RIGHT * 8.5), run_time=0.8)   # вытолкнуть квадрат за пределы видоискателя
+        win.play(FadeIn(near), run_time=1.0)   # квадрат появляется
+        win.play(Wait(1.0))   # удерживать 1.0 с
+        win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   # вытолкнуть квадрат за пределы видоискателя
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   # второй набор показаний: квадрат становится False
-        win.play(Wait(0.8))   # удерживать 0.8 с и завершить
+        win.play(Wait(1.6))   # удерживать 1.6 с и завершить
         win.close()   # закрыть окно RTM
 ```
 
@@ -182,10 +182,10 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   # низкий z-порядок: рисуется сверху только при отрисовке строго в порядке добавления
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   # подпись вверху
         self.add(a, b, cap)   # добавить a, затем b в сцену
-        win.play(Wait(1.0))   # удерживать 1.0 с: синий сверху (отрисовка сортируется по z_index)
+        win.play(Wait(1.7))   # удерживать 1.7 с: синий сверху (отрисовка сортируется по z_index)
         self.camera.use_z_index = False   # отключить z-порядок: переключиться на отрисовку в порядке добавления
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   # соответственно заменить текст подписи
-        win.play(Wait(1.0))   # удерживать 1.0 с: красный сверху (более поздние добавления рисуются сверху)
+        win.play(Wait(1.7))   # удерживать 1.7 с: красный сверху (более поздние добавления рисуются сверху)
         win.close()   # закрыть окно RTM
 ```
 

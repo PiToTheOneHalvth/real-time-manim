@@ -56,7 +56,7 @@ class ArcDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-Arc family", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— Arc: radius / start_angle / angle / arc_center ——
         arc = Arc(radius=1.2, start_angle=0, angle=PI, color=BLUE, stroke_width=8,
@@ -64,8 +64,8 @@ class ArcDemo(Scene):
         cdot = Dot([-4.6, -1.0, 0], radius=0.06, color=YELLOW)   # punto del centro = arc_center
         l1 = Text("Arc(angle=PI)", font_size=24, color=GREY_B)   # etiqueta del arco
         l1.next_to(arc, DOWN, buff=0.3)   # colocarla justo debajo del arco
-        win.play(Create(arc), FadeIn(cdot), run_time=0.8)   # dibujar el arco y marcar el centro con un punto
-        win.play(FadeIn(l1), run_time=0.3)   # hacer aparecer la etiqueta con fundido
+        win.play(Create(arc), FadeIn(cdot), run_time=1.5)   # dibujar el arco y marcar el centro con un punto
+        win.play(FadeIn(l1), run_time=0.8)   # hacer aparecer la etiqueta con fundido
 
         # —— ArcBetweenPoints: angle controla la dirección y el tamaño de la curvatura ——
         ab1 = ArcBetweenPoints([-1.7, -0.3, 0], [1.7, -0.3, 0], angle=PI / 2,
@@ -74,8 +74,8 @@ class ArcDemo(Scene):
                                color=ORANGE, stroke_width=8)   # ángulo negativo (sentido horario): se arquea formando una colina
         lu = Text("angle=+PI/2", font_size=24, color=GREY_B).next_to(ab1, UP, buff=0.15)
         ld = Text("angle=-PI/2", font_size=24, color=GREY_B).next_to(ab2, DOWN, buff=0.15)
-        win.play(Create(ab1), FadeIn(lu), run_time=0.7)   # arco de ángulo positivo + etiqueta superior
-        win.play(Create(ab2), FadeIn(ld), run_time=0.7)   # arco de ángulo negativo + etiqueta inferior
+        win.play(Create(ab1), FadeIn(lu), run_time=1.3)   # arco de ángulo positivo + etiqueta superior
+        win.play(Create(ab2), FadeIn(ld), run_time=1.3)   # arco de ángulo negativo + etiqueta inferior
 
         # —— TangentialArc: arco de esquina para dos líneas que se cruzan (corner elige el cuadrante) ——
         ln1 = DashedLine([3.1, -1.0, 0], [6.1, -1.0, 0], color=GREY_B)   # línea horizontal que participa en la intersección
@@ -83,9 +83,9 @@ class ArcDemo(Scene):
         ta = TangentialArc(ln1, ln2, radius=0.9, corner=(1, 1), color=TEAL)   # arco de esquina en la intersección
         lt = Text("TangentialArc(corner=(1,1))", font_size=22, color=GREY_B)
         lt.next_to(ln1, DOWN, buff=0.25)   # colocarla debajo de la línea discontinua horizontal para que no se superponga con las líneas auxiliares
-        win.play(Create(ln1), Create(ln2), run_time=0.6)   # dibujar primero las dos líneas auxiliares
-        win.play(Create(ta), FadeIn(lt), run_time=0.7)   # después el arco de esquina + etiqueta
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Create(ln1), Create(ln2), run_time=1.2)   # dibujar primero las dos líneas auxiliares
+        win.play(Create(ta), FadeIn(lt), run_time=1.3)   # después el arco de esquina + etiqueta
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -134,24 +134,24 @@ class CurvedArrowDemo(Scene):
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-CurvedArrow / CurvedDoubleArrow", font_size=32, color=YELLOW)
         title.to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         ca1 = CurvedArrow([-3.2, 1.4, 0], [3.2, 1.4, 0], color=BLUE, stroke_width=6)   # angle por defecto=TAU/4: se hunde formando un valle
         l1 = Text("CurvedArrow (default angle)", font_size=24, color=GREY_B)
         l1.next_to(ca1, UP, buff=0.1)   # colocar la etiqueta encima de la flecha
-        win.play(Create(ca1), FadeIn(l1), run_time=0.8)   # dibujar la flecha curva con la curvatura por defecto
+        win.play(Create(ca1), FadeIn(l1), run_time=1.5)   # dibujar la flecha curva con la curvatura por defecto
 
         ca2 = CurvedArrow([-3.2, -0.4, 0], [3.2, -0.4, 0], angle=-TAU / 4,
                           color=GREEN, stroke_width=6)   # ángulo negativo: la curvatura se invierte (se arquea formando una colina)
         l2 = Text("CurvedArrow(angle=-TAU/4)", font_size=24, color=GREY_B)
         l2.next_to(ca2, DOWN, buff=0.15)   # colocar la etiqueta debajo (la curva es alta en el centro y baja en los extremos)
-        win.play(Create(ca2), FadeIn(l2), run_time=0.8)   # dibujar la flecha curva con curvatura inversa
+        win.play(Create(ca2), FadeIn(l2), run_time=1.5)   # dibujar la flecha curva con curvatura inversa
 
         cda = CurvedDoubleArrow([-3.2, -2.3, 0], [3.2, -2.3, 0], color=RED, stroke_width=6)   # una punta en cada extremo
         l3 = Text("CurvedDoubleArrow", font_size=24, color=GREY_B)
         l3.next_to(cda, UP, buff=0.2)   # colocar la etiqueta dentro del valle (el lado cóncavo, para que permanezca en pantalla)
-        win.play(Create(cda), FadeIn(l3), run_time=0.8)   # dibujar la flecha curva de dos puntas
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Create(cda), FadeIn(l3), run_time=1.5)   # dibujar la flecha curva de dos puntas
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -203,7 +203,7 @@ class CircleDotDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("01-Circle / Dot", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         # —— Circle.surround(): escalar un círculo hasta que encierre cualquier objeto ——
         sq = Square(side_length=1.3, color=GREEN, fill_opacity=0.4).shift(LEFT * 4.2)   # el cuadrado que se va a encerrar
@@ -211,17 +211,17 @@ class CircleDotDemo(Scene):
         l1 = Text("Circle.surround()", font_size=24, color=GREY_B)
         l1.next_to(sq, DOWN, buff=0.5)   # colocar la etiqueta debajo del cuadrado
         self.add(sq)   # añadir primero el cuadrado a la escena de forma estática
-        win.play(FadeIn(cir), run_time=0.5)   # ver primero el círculo pequeño que no encierra nada
-        win.play(cir.animate.surround(sq), run_time=0.8)   # el círculo se mueve y escala hasta encerrar justo el cuadrado (margen de 1.2x)
-        win.play(FadeIn(l1), run_time=0.3)   # hacer aparecer la etiqueta con fundido
+        win.play(FadeIn(cir), run_time=1.0)   # ver primero el círculo pequeño que no encierra nada
+        win.play(cir.animate.surround(sq), run_time=1.5)   # el círculo se mueve y escala hasta encerrar justo el cuadrado (margen de 1.2x)
+        win.play(FadeIn(l1), run_time=0.8)   # hacer aparecer la etiqueta con fundido
         pdot = Dot(cir.point_at_angle(45 * DEGREES), radius=0.07, color=YELLOW)   # tomar un punto a 45° sobre el círculo
-        win.play(FadeIn(pdot), run_time=0.3)   # marcar ese punto del círculo con un punto
+        win.play(FadeIn(pdot), run_time=0.8)   # marcar ese punto del círculo con un punto
 
         # —— valores por defecto de Circle: radius=None significa 1, color=RED ——
         red_c = Circle().shift(RIGHT * 3.0)   # por defecto: radio 1, trazo rojo
         l2 = Text("Circle() default: r=1, RED", font_size=24, color=GREY_B)
         l2.next_to(red_c, DOWN, buff=0.35)   # colocar la etiqueta debajo del círculo rojo
-        win.play(Create(red_c), FadeIn(l2), run_time=0.7)   # dibujar el círculo rojo por defecto
+        win.play(Create(red_c), FadeIn(l2), run_time=1.3)   # dibujar el círculo rojo por defecto
 
         # —— Dot: point / radius / color / fill_opacity ——
         d1 = Dot(point=[0.6, -2.5, 0])   # por defecto: radio 0.08, relleno blanco
@@ -229,9 +229,9 @@ class CircleDotDemo(Scene):
         d3 = Dot(point=[3.8, -2.5, 0], radius=0.12, color=TEAL, fill_opacity=0.5)   # un punto verde azulado semitransparente
         l3 = Text("Dot(radius=...)", font_size=24, color=GREY_B)
         l3.next_to(d2, DOWN, buff=0.4)   # colocar la etiqueta debajo del punto central (lejos de la etiqueta del círculo rojo)
-        win.play(FadeIn(d1), FadeIn(d2), FadeIn(d3), run_time=0.5)   # hacer aparecer los tres puntos juntos con fundido
-        win.play(FadeIn(l3), run_time=0.3)   # hacer aparecer la etiqueta con fundido
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(FadeIn(d1), FadeIn(d2), FadeIn(d3), run_time=1.0)   # hacer aparecer los tres puntos juntos con fundido
+        win.play(FadeIn(l3), run_time=0.8)   # hacer aparecer la etiqueta con fundido
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

@@ -30,7 +30,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   # parameter "background_line_style": style of the main grid lines
@@ -38,9 +38,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # parameter summary label
-        win.play(Create(plane), run_time=1.2)   # draw the main grid + faded subdivision lines
-        win.play(FadeIn(lab), run_time=0.3)   # the summary label fades in
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(plane), run_time=2.0)   # draw the main grid + faded subdivision lines
+        win.play(FadeIn(lab), run_time=0.8)   # the summary label fades in
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 
@@ -50,7 +50,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   # range/step parameters are the same as for NumberPlane
@@ -61,11 +61,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   # "get_vector": an arrow from the origin to (1,-2)
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # method summary label
-        win.play(Create(cplane), run_time=1.0)   # draw the complex plane (including the i labels)
-        win.play(FadeIn(lab), run_time=0.3)   # the summary label fades in
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   # the yellow dot and the "2+i" label enter
-        win.play(GrowArrow(vec), run_time=0.6)   # the green arrow grows out of the origin
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(cplane), run_time=1.7)   # draw the complex plane (including the i labels)
+        win.play(FadeIn(lab), run_time=0.8)   # the summary label fades in
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   # the yellow dot and the "2+i" label enter
+        win.play(GrowArrow(vec), run_time=1.2)   # the green arrow grows out of the origin
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 
 

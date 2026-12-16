@@ -32,13 +32,13 @@ class AnimateBasicDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         s = Square(color=RED, side_length=1.2, fill_opacity=0.6).shift(LEFT * 3.5)   #红色方块
         self.add(s)   #进场景
-        win.play(s.animate.shift(RIGHT * 1.6), run_time=0.5)   #最普通的 “.animate”：平移
-        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=0.6)   #链式：一个动画两步
-        win.play(s.animate(run_time=0.8, rate_func=there_and_back).shift(DOWN), run_time=0.8)   #play 参数紧跟 “.animate”
+        win.play(s.animate.shift(RIGHT * 1.6), run_time=1.0)   #最普通的 “.animate”：平移
+        win.play(s.animate.scale(1.5).rotate(PI / 6), run_time=1.2)   #链式：一个动画两步
+        win.play(s.animate(run_time=1.5, rate_func=there_and_back).shift(DOWN), run_time=1.5)   #play 参数紧跟 “.animate”
         rect = Rectangle(width=2.0, height=1.0, color=ORANGE, fill_opacity=0.6).shift(RIGHT * 3.5)   #橙色矩形
         self.add(rect)   #进场景
-        win.play(rect.animate.set(width=5.0), run_time=0.5)   #set 配合 animate：按目标尺寸调
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(rect.animate.set(width=5.0), run_time=1.0)   #set 配合 animate：按目标尺寸调
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -63,9 +63,9 @@ class OverrideDemo(Scene):
         ds2 = PulseSquare(color=PURPLE, side_length=1.2, fill_opacity=0.6).shift(RIGHT * 3.5)   #右边：animate 调用
         self.add(ds, ds2)   #进场景
         ds.pulse(1.4)   #直接调用 → 走普通方法（瞬间变大）
-        win.play(Wait(0.5))   #看清瞬间变化
-        win.play(ds2.animate.pulse(1.4), run_time=0.6)   #“.animate” 调用 → 被替换成返回的动画（平滑）
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(Wait(1.0))   #看清瞬间变化
+        win.play(ds2.animate.pulse(1.4), run_time=1.2)   #“.animate” 调用 → 被替换成返回的动画（平滑）
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -83,8 +83,8 @@ class AddOverrideDemo(Scene):
         print("override_for(Transform) =", FlashSquare.animation_override_for(Transform))   #没注册过：None
         sq = FlashSquare(color=TEAL, side_length=1.4, fill_opacity=0.7)   #青色方块
         self.add(sq)   #进场景
-        win.play(FadeIn(sq), run_time=0.6)   #写的是 FadeIn，注册表把它换成了 FadeOut（可见对象当场淡出）
-        win.play(Wait(0.4))   #进行 0.4s 的等待
+        win.play(FadeIn(sq), run_time=1.2)   #写的是 FadeIn，注册表把它换成了 FadeOut（可见对象当场淡出）
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

@@ -42,39 +42,39 @@ class LabelDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("04b-Label", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         # —— défaut : texte blanc + la boîte d'arrière-plan par défaut ——
         l1 = Label("x")   # le paramètre "label" : une chaîne est rendue avec MathTex
         l1.move_to([-4.2, 1.2, 0])
-        cap1 = Text('Label("x")', font_size=18, color=GREY_B).next_to(l1, DOWN, buff=0.3)
-        win.play(FadeIn(l1), FadeIn(cap1), run_time=0.5)
+        cap1 = Text("default", font_size=20, color=GREY_B).next_to(l1, DOWN, buff=0.3)
+        win.play(FadeIn(l1), FadeIn(cap1), run_time=1.0)
 
         # —— label_config : effectif uniquement pour les libellés sous forme de chaîne (couleur / taille de police) ——
         l2 = Label("y", label_config={"color": RED, "font_size": 72})   # le paramètre "label_config"
         l2.move_to([-0.6, 1.2, 0])
-        cap2 = Text('label_config={"color": RED, "font_size": 72}', font_size=18, color=GREY_B).next_to(l2, DOWN, buff=0.3)
-        win.play(FadeIn(l2), FadeIn(cap2), run_time=0.5)
+        cap2 = Text("label_config", font_size=20, color=GREY_B).next_to(l2, DOWN, buff=0.3)
+        win.play(FadeIn(l2), FadeIn(cap2), run_time=1.0)
 
         # —— box_config : couleur et opacité de la boîte d'arrière-plan ——
         l3 = Label("z", box_config={"color": TEAL, "fill_opacity": 0.8})   # le paramètre "box_config"
         l3.move_to([3.0, 1.2, 0])
-        cap3 = Text('box_config={"color": TEAL, "fill_opacity": 0.8}', font_size=18, color=GREY_B).next_to(l3, DOWN, buff=0.3)
-        win.play(FadeIn(l3), FadeIn(cap3), run_time=0.5)
+        cap3 = Text("box_config", font_size=20, color=GREY_B).next_to(l3, DOWN, buff=0.3)
+        win.play(FadeIn(l3), FadeIn(cap3), run_time=1.0)
 
         # —— frame_config : couleur et largeur de trait du cadre ——
         l4 = Label("w", frame_config={"color": ORANGE, "stroke_width": 6})   # le paramètre "frame_config"
         l4.move_to([-4.2, -1.0, 0])
-        cap4 = Text('frame_config={"color": ORANGE, "stroke_width": 6}', font_size=18, color=GREY_B).next_to(l4, DOWN, buff=0.3)
-        win.play(FadeIn(l4), FadeIn(cap4), run_time=0.5)
+        cap4 = Text("frame_config", font_size=20, color=GREY_B).next_to(l4, DOWN, buff=0.3)
+        win.play(FadeIn(l4), FadeIn(cap4), run_time=1.0)
 
         # —— lorsque label n'est pas une chaîne, *_config n'est pas lu : utilisez un mobject déjà prêt comme libellé ——
         l5 = Label(Text("hi", color=YELLOW, font_size=40),
                    label_config={"color": RED})   # le paramètre "label" recevant un Mobject : la config est ignorée
         l5.move_to([-0.6, -1.0, 0])
         cap5 = Text("Label(Text(...))  config ignored", font_size=18, color=GREY_B).next_to(l5, DOWN, buff=0.3)
-        win.play(FadeIn(l5), FadeIn(cap5), run_time=0.5)
-        win.play(Wait(0.4))   # attendre pour voir le résultat
+        win.play(FadeIn(l5), FadeIn(cap5), run_time=1.0)
+        win.play(Wait(1.6))   # attendre pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
 
@@ -129,14 +129,14 @@ class LabeledLineDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("04b-LabeledLine", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         # —— label_position : ratio de la position du libellé le long de la ligne (0 début à 1 fin) ——
         for i, pos in enumerate([0.2, 0.5, 0.8]):   # le paramètre "label_position"
             ln = LabeledLine("3cm", start=[-4.4, 1.5 - i * 1.5, 0], end=[-0.4, 1.5 - i * 1.5, 0],
                              label_position=pos)   # les paramètres "start / end doivent être des arguments nommés"
-            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(ln, RIGHT, buff=0.4)
-            win.play(Create(ln), FadeIn(cap), run_time=0.5)   # le libellé glisse le long de la ligne
+            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(ln, UP, buff=0.45)
+            win.play(Create(ln), FadeIn(cap), run_time=1.0)   # le libellé glisse le long de la ligne
 
         # —— le trio label_config / box_config / frame_config ——
         ln2 = LabeledLine("L", start=[1.6, 0.4, 0], end=[5.4, 0.4, 0],
@@ -144,14 +144,14 @@ class LabeledLineDemo(Scene):
                           box_config={"color": TEAL, "fill_opacity": 0.8},
                           frame_config={"color": ORANGE, "stroke_width": 5})
         cap2 = Text("label/box/frame_config", font_size=18, color=GREY_B).next_to(ln2, DOWN, buff=0.4)
-        win.play(Create(ln2), FadeIn(cap2), run_time=0.6)
+        win.play(Create(ln2), FadeIn(cap2), run_time=1.2)
 
         # —— la même ligne peut aussi recevoir un mobject déjà prêt comme libellé ——
         ln3 = LabeledLine(Text("Tetra", color=YELLOW, font_size=32),
                           start=[1.6, -1.4, 0], end=[5.4, -1.4, 0], label_position=0.35)
         cap3 = Text("label=Text(...)  label_position=0.35", font_size=18, color=GREY_B).next_to(ln3, DOWN, buff=0.4)
-        win.play(Create(ln3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.4))   # attendre pour voir le résultat
+        win.play(Create(ln3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   # attendre pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
 
@@ -201,14 +201,14 @@ class LabeledArrowDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("04b-LabeledArrow", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         # —— le même ensemble de paramètres que LabeledLine, seule la forme est une flèche ——
         for i, pos in enumerate([0.2, 0.6]):   # le paramètre "label_position"
             arr = LabeledArrow("5m", start=[-4.4, 1.2 - i * 1.9, 0], end=[0.4, 1.2 - i * 1.9, 0],
                                label_position=pos, color=GOLD)   # la couleur et les autres continuent d'être transmis à Arrow
-            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(arr, DOWN, buff=0.35)
-            win.play(Create(arr), FadeIn(cap), run_time=0.6)
+            cap = Text("label_position=%.1f" % pos, font_size=18, color=GREY_B).next_to(arr, UP, buff=0.35)   #caption above the arrow, clear of the on-line label box
+            win.play(Create(arr), FadeIn(cap), run_time=1.2)
 
         # —— le trio de configuration fonctionne ici aussi ——
         arr2 = LabeledArrow("A", start=[2.0, 0.2, 0], end=[5.6, 0.2, 0],
@@ -216,8 +216,8 @@ class LabeledArrowDemo(Scene):
                             box_config={"color": PURPLE, "fill_opacity": 0.8},
                             frame_config={"color": YELLOW, "stroke_width": 5})
         cap2 = Text("label/box/frame_config", font_size=18, color=GREY_B).next_to(arr2, DOWN, buff=0.4)
-        win.play(Create(arr2), FadeIn(cap2), run_time=0.6)
-        win.play(Wait(0.4))   # attendre pour voir le résultat
+        win.play(Create(arr2), FadeIn(cap2), run_time=1.2)
+        win.play(Wait(1.6))   # attendre pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
 
@@ -268,26 +268,26 @@ class LabeledPolygramDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("04b-LabeledPolygram", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         # —— un groupe de sommets (un anneau fermé) : le libellé se place automatiquement à l'endroit le plus « spacieux » à l'intérieur du polygone ——
         ring = [[-5.4, -0.4, 0], [-3.4, -0.4, 0], [-4.4, 1.6, 0]]   # le paramètre "*vertex_groups" : chaque groupe est un anneau de sommets
         tri = LabeledPolygram(ring, label="A", color=TEAL)   # le paramètre "label"
         win.play(Create(tri), FadeIn(Text("one ring, label=\"A\"", font_size=18, color=GREY_B).next_to(tri, DOWN, buff=0.35)),
-                 run_time=0.6)
+                 run_time=1.2)
 
         # —— precision : la précision de recherche de l'algorithme PolyLabel, qui doit correspondre à l'échelle de la figure ——
         square = [[-1.8, -0.6, 0], [1.4, -0.6, 0], [1.4, 1.6, 0], [-1.8, 1.6, 0]]
         big = LabeledPolygram(square, label="B", precision=0.5, color=GREEN)   # le paramètre "precision=0.5"
         win.play(Create(big), FadeIn(Text("precision=0.5", font_size=18, color=GREY_B).next_to(big, DOWN, buff=0.35)),
-                 run_time=0.6)
+                 run_time=1.2)
 
         # —— plusieurs groupes de sommets : chaque anneau se ferme tout seul et le libellé se place dans le plus grand ——
         two = LabeledPolygram([[3.2, 0.2, 0], [5.6, 0.2, 0], [4.4, 1.8, 0]],   # premier anneau : le grand triangle
                               [[6.0, 0.2, 0], [6.8, 0.2, 0], [6.4, 0.8, 0]],   # second anneau : le petit triangle
                               label="2x", color=ORANGE)   # le paramètre "*vertex_groups" : deux anneaux
         win.play(Create(two), FadeIn(Text("two rings, label=\"2x\"", font_size=18, color=GREY_B).next_to(two, DOWN, buff=0.35)),
-                 run_time=0.6)
+                 run_time=1.2)
 
         # —— le trio de configuration du libellé : label_config / box_config / frame_config ——
         poly = LabeledPolygram([[-5.4, -2.6, 0], [-3.4, -2.6, 0], [-4.4, -1.0, 0]],
@@ -296,8 +296,8 @@ class LabeledPolygramDemo(Scene):
                                box_config={"color": TEAL, "fill_opacity": 0.8},
                                frame_config={"color": ORANGE, "stroke_width": 5})
         win.play(Create(poly), FadeIn(Text("label/box/frame_config", font_size=18, color=GREY_B).next_to(poly, DOWN, buff=0.35)),
-                 run_time=0.6)
-        win.play(Wait(0.5))   # attendre pour voir le résultat
+                 run_time=1.2)
+        win.play(Wait(1.6))   # attendre pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 ```
 

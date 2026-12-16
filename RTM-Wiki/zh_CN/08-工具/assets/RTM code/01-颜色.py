@@ -31,7 +31,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   #十六进制串 / 0~255 整数元组 / 整数
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   #预定义色名 / 色名 + “alpha” 参数
@@ -44,9 +44,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   #色块下方：to_hex() 结果
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   #说明下方那行是 to_hex 出来的
         self.add(sw, src, hx, hint)   #把色块、两行标签与说明放进场景
-        win.play(FadeIn(sw), run_time=0.6)   #整排色块淡入
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   #写法与十六进制结果两行标签淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(FadeIn(sw), run_time=1.2)   #整排色块淡入
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   #写法与十六进制结果两行标签淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -56,7 +56,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         base = ManimColor("RED")   #基准色：预定义色名 “RED”
         cols = [base.lighter(0.6), base.lighter(0.3), base,   #往白方向提亮两档 + 原色
@@ -68,9 +68,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   #色块上方标注 blend 写法
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   #强调“返回新对象”
         self.add(sw, src, note)   #把色块、标签与说明放进场景
-        win.play(FadeIn(sw), run_time=0.6)   #整排色块淡入
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   #标签与说明淡入
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        win.play(FadeIn(sw), run_time=1.2)   #整排色块淡入
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   #标签与说明淡入
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 
@@ -80,7 +80,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
-        win.play(Write(title), run_time=0.5)   #写出标题
+        win.play(Write(title), run_time=1.0)   #写出标题
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   #三段参考色展开成 6 个颜色
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   #6 个大色块
@@ -95,10 +95,10 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   #细条上方标注调用写法
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   #两条只有个数不同
-        self.add(sq6, lab6, sq14, lab14, note)   #把两条渐变条与说明放进场景
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   #粗条先出
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   #细条与说明再出
-        win.play(Wait(0.6))   #进行 0.6s 的等待
+        # 不要先 self.add 再 FadeIn：那样每个对象会“先瞬间出现、再淡入一次”，看起来像出现两遍
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #粗条先出
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #细条与说明再出
+        win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 
 

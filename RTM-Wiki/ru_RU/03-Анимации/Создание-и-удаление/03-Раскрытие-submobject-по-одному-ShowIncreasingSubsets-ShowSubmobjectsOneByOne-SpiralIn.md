@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # четыре фигуры, раскрываемые по одной
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # подпись появляется снизу
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # подпись появляется снизу
         self.add(g1)   # при создании submobject получают set_opacity(0), поэтому сначала добавить в сцену
         win.play(
             ShowIncreasingSubsets(                  # параметр "group"
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # параметр "suspend_mobject_updating"
                 int_func=np.floor,                  # параметр "int_func": округлить количество раскрытых
                 reverse_rate_function=False,        # параметр "reverse_rate_function"
-                run_time=2.0,                       # параметр "run_time"
+                run_time=3.2,                       # параметр "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # пауза 0,6 с
+        win.play(Wait(1.6))   # пауза 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # подпись с сигнатурой
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # четыре фигуры, мигающие по очереди
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # подпись появляется снизу
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # подпись появляется снизу
         self.add(g2)   # при создании обнуляются, поэтому сначала добавить в сцену
         win.play(
             ShowSubmobjectsOneByOne(                # параметр "group"
                 g2,
                 int_func=np.ceil,                   # параметр "int_func": функция округления
-                run_time=2.0,                       # параметр "run_time"
+                run_time=3.2,                       # параметр "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # пауза 0,6 с
+        win.play(Wait(1.6))   # пауза 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # двухстрочная подпись с сигнатурой
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # четыре фигуры, влетающие по спирали
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # подпись появляется снизу
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # подпись появляется снизу
         # не добавлять заранее: SpiralIn при создании перемещает submobject в начало спирали и появляется в сцене как introducer
         win.play(
             SpiralIn(g3,                            # параметр "shapes"
                      scale_factor=6,                # параметр "scale_factor": не по умолчанию 8
                      fade_in_fraction=0.3,          # параметр "fade_in_fraction"
-                     run_time=1.8),                 # параметр "run_time"
-            run_time=1.8,
+                     run_time=2.9),                 # параметр "run_time"
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # пауза 0,6 с
+        win.play(Wait(1.6))   # пауза 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 

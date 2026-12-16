@@ -47,19 +47,21 @@ class CodeDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("11-Code", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.4)   # escreve o título
+        win.play(Write(title), run_time=0.9)   # escreve o título
 
         # —— code_string + language: tab_width=4 padrão, números de linha ativos, fundo rectangle ——
         c1 = Code(code_string="def f(x):\n    return x ** 2\n\nprint(f(3))",
                   language="python")   # os parâmetros "code_string / language"
         c1.scale(0.75).move_to([0, 0.9, 0])
-        win.play(Write(c1), FadeIn(cap('language="python"', c1)), run_time=0.8)
+        win.play(Write(c1), FadeIn(cap('language="python"', c1)), run_time=1.5)
 
         # —— tab_width / add_line_numbers / line_numbers_from ——
         c2 = Code(code_string="a = 1\nif a:\n\tprint(a)",
                   language="python", tab_width=8,   # o parâmetro "tab_width"
                   add_line_numbers=True, line_numbers_from=10)   # os parâmetros "add_line_numbers / line_numbers_from"
         c2.scale(0.75).move_to([-3.6, -1.9, 0])
+        cap2 = Text("tab_width=8, numbering from 10", font_size=18, color=GREY_B).next_to(c2, UP, buff=0.3)
+        win.play(Write(c2), FadeIn(cap2), run_time=1.3)
         win.play(Write(c2), FadeIn(cap("tab_width=8, line numbers from 10", c2)), run_time=0.7)
 
         # —— background="window" + formatter_style: um fundo estilo janela e esquema de cores ——
@@ -67,7 +69,8 @@ class CodeDemo(Scene):
                   language="python", background="window",   # o parâmetro "background"
                   formatter_style="monokai")   # o parâmetro "formatter_style"
         c3.scale(0.75).move_to([3.4, -1.9, 0])
-        win.play(Write(c3), FadeIn(cap('background="window", style="monokai"', c3)), run_time=0.7)
+        cap3 = Text('background="window"', font_size=18, color=GREY_B).next_to(c3, DOWN, buff=0.3)
+        win.play(Write(c3), FadeIn(cap3), run_time=1.3)
 
         # —— background_config / paragraph_config: repassando estilos ——
         c4 = Code(code_string="s = 'hi'",
@@ -75,8 +78,8 @@ class CodeDemo(Scene):
                   background_config={"stroke_color": TEAL, "fill_opacity": 0.3},   # o parâmetro "background_config"
                   paragraph_config={"font": "monospace"})   # o parâmetro "paragraph_config"
         c4.scale(0.75).move_to([0, -3.2, 0])
-        win.play(Write(c4), run_time=0.6)
-        win.play(Wait(0.5))   # segura para ver o resultado
+        win.play(Write(c4), run_time=1.2)
+        win.play(Wait(1.6))   # segura para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -126,22 +129,22 @@ class StylesDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("11-Code.get_styles_list", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.4)   # escreve o título
+        win.play(Write(title), run_time=0.9)   # escreve o título
 
         styles = Code.get_styles_list()   # o método "get_styles_list()": retorna todos os nomes de esquema de cores disponíveis
         # —— os seis primeiros nomes entram na tela um a um (o que também mostra que há muito mais do que os poucos usuais) ——
         names = VGroup(*[Text(s, font_size=22, color=GREY_B) for s in styles[:6]])
         names.arrange(DOWN, buff=0.18).move_to([-4.2, 0.4, 0])
         cnt = Text("%d styles" % len(styles), font_size=24, color=TEAL).next_to(names, DOWN, buff=0.4)
-        win.play(FadeIn(names), FadeIn(cnt), run_time=0.7)
+        win.play(FadeIn(names), FadeIn(cnt), run_time=1.3)
 
         # —— o mesmo bloco de código em três estilos, para ver a diferença de relance ——
         for i, style in enumerate(("vim", "monokai", "friendly")):
             code = Code(code_string="def f(x):\n    return x ** 2",
                         language="python", formatter_style=style)   # o parâmetro "formatter_style"
             code.scale(0.6).move_to([0.6 + (i % 2) * 3.2, 0.9 - i * 1.9, 0])
-            win.play(Write(code), FadeIn(cap(style, code, buff=0.2, size=16)), run_time=0.6)
-        win.play(Wait(0.5))   # segura para ver o resultado
+            win.play(Write(code), FadeIn(cap(style, code, buff=0.2, size=16)), run_time=1.2)
+        win.play(Wait(1.6))   # segura para ver o resultado
         win.close()   # fecha a janela RTM
 ```
 

@@ -48,21 +48,22 @@ class FadeInDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン「self」をRTMウィンドウ「win」にバインド
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #write the title
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
+                  font_size=24, color=GREY_B)
+        l2 = Text("        lag_ratio=0.0, name='FadeIn')",
+                  font_size=24, color=GREY_B)
+        l3 = Text("FadeIn(c, target_position=ORIGIN)", font_size=24, color=GREY_B)
+        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #two-line "FadeIn" signature label
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行の「FadeIn」シグネチャラベル
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # デモオブジェクト「sq」
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # デモオブジェクト「ci」
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
         win.play(
             FadeIn(sq,                               # 「*mobjects」の1つ
                    shift=DOWN,                       # 引数「shift」: 下から入場
                    scale=0.5,                        # 引数「scale」: 半分のサイズから元のサイズへ成長
-                   run_time=1.1,                     # 引数「run_time」
+                   run_time=1.8,                     # 引数「run_time」
                    lag_ratio=0.0,                    # 引数「lag_ratio」
                    name="FadeIn(Square)",            # 引数「name」
                    suspend_mobject_updating=True,    # 引数「suspend_mobject_updating」
@@ -70,10 +71,10 @@ class FadeInDemo(Scene):
                    use_override=True),               # 引数「use_override」
             FadeIn(ci,                               # 「*mobjects」の2つ目（別インスタンス）
                    target_position=ORIGIN,           # 引数「target_position」: 中央から漂って入場
-                   run_time=1.1),                    # 引数「run_time」
-            run_time=1.1, rate_func=smooth,          # playレベルの「rate_func」
+                   run_time=1.8),                    # 引数「run_time」
+            run_time=1.8, rate_func=smooth,          # playレベルの「rate_func」
         )
-        win.play(Wait(0.6))   # 0.6秒間停止
+        win.play(Wait(1.6))   # 1.6秒間停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -130,9 +131,9 @@ class FadeOutDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン「self」をRTMウィンドウ「win」にバインド
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.1,",
+        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
                   font_size=30, color=GREY_B)
         l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
                   font_size=30, color=GREY_B)
@@ -140,23 +141,23 @@ class FadeOutDemo(Scene):
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # フェードアウトするオブジェクト「sq」
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # フェードアウトするオブジェクト「ci」
         self.add(lab1, sq, ci)   # デモオブジェクトをまず静的にシーンへ配置（このサンプルの主役は「FadeOut」）
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.0)   FadeOut(ci, scale=0.3, ...)",
+        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # スワップ用ラベル（lab1と同じ位置）
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.4)   # 古いラベルがフェードアウトし、新しいラベルがその場でスワップイン
+        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # 古いラベルがフェードアウトし、新しいラベルがその場でスワップイン
         win.play(
             FadeOut(sq,                              # 「*mobjects」の1つ
                     shift=UP,                        # 引数「shift」: 上へ漂流退場
-                    run_time=1.0,                    # 引数「run_time」
+                    run_time=1.7,                    # 引数「run_time」
                     lag_ratio=0.0),                  # 引数「lag_ratio」
             FadeOut(ci,                              # 「*mobjects」の2つ目
                     scale=0.3,                       # 引数「scale」: フェードアウト中に0.3倍へ縮小
                     target_position=ORIGIN,          # 引数「target_position」: 中央へ向かってフェード
-                    run_time=1.0,                    # 引数「run_time」
+                    run_time=1.7,                    # 引数「run_time」
                     name="FadeOut(Circle)"),         # 引数「name」
-            run_time=1.0, rate_func=linear,          # playレベルの「rate_func」
+            run_time=1.7, rate_func=linear,          # playレベルの「rate_func」
         )
-        win.play(FadeOut(l3), run_time=0.4)   # ラベルもフェードアウト
-        win.play(Wait(0.6))   # 0.6秒間停止
+        win.play(FadeOut(l3), run_time=0.9)   # ラベルもフェードアウト
+        win.play(Wait(1.6))   # 1.6秒間停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -189,7 +190,7 @@ class SwapGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimシーン「self」をRTMウィンドウ「win」にバインド
         title = Text("01-AnimationGroup swap", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l4 = Text("AnimationGroup(FadeOut(x, shift=UP), FadeIn(y1, y2, shift=UP))",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 組み合わせシグネチャラベル
@@ -198,17 +199,17 @@ class SwapGroupDemo(Scene):
         ya = Circle(radius=0.5, color=YELLOW).move_to(x)   # スワップインオブジェクト1: 「x」の元の位置に重ねる
         yb = (Triangle(color=GREEN).scale(0.9)
               .next_to(l4, DOWN, buff=0.7).shift(RIGHT * 2.0))   # スワップインオブジェクト2
-        win.play(FadeIn(l4, shift=DOWN), run_time=0.4)   # ラベルが下からフェードイン
-        win.play(Create(x), run_time=0.7)   # スワップアウトする正方形をまず描く
+        win.play(FadeIn(l4, shift=DOWN), run_time=0.9)   # ラベルが下からフェードイン
+        win.play(Create(x), run_time=1.3)   # スワップアウトする正方形をまず描く
         win.play(
             AnimationGroup(
                 FadeOut(x, shift=UP),                # スワップアウト: 上へ漂流退場
                 FadeIn(ya, yb, shift=UP),            # スワップイン: 新しいオブジェクトが下からフェードイン
                 lag_ratio=0.0,                       # 引数「lag_ratio」: 同時に上下する
             ),
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.8))   # 0.8秒間停止
+        win.play(Wait(1.6))   # 1.6秒間停止
         win.close()   # RTMウィンドウを閉じる
 ```
 

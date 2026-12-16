@@ -34,11 +34,11 @@ class RescaleDemo(Scene):
         win.scene = self   #vincular la ventana de manim llamada "self" a la ventana RTM llamada "win"
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.5)   #un cuadrado de 1×1
         self.add(sq)   #añadir a la escena
-        win.play(sq.animate.rescale_to_fit(4.0, 0), run_time=0.6)   #establecer el ancho en 4.0: stretch=False, proporcional
+        win.play(sq.animate.rescale_to_fit(4.0, 0), run_time=1.2)   #establecer el ancho en 4.0: stretch=False, proporcional
         print("after proportional: width =", round(sq.width, 2), "height =", round(sq.height, 2))   #4.0 4.0
-        win.play(sq.animate.rescale_to_fit(1.0, 1, stretch=True), run_time=0.6)   #forzar la altura a 1.0: aplastar solo esta dimensión
+        win.play(sq.animate.rescale_to_fit(1.0, 1, stretch=True), run_time=1.2)   #forzar la altura a 1.0: aplastar solo esta dimensión
         print("after stretch: width =", round(sq.width, 2), "height =", round(sq.height, 2))   #4.0 1.0
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -81,13 +81,17 @@ class FitDemo(Scene):
         b = Rectangle(width=1.0, height=1.0, color=RED, fill_opacity=0.4)   #derecha: la pareja que distorsiona
         b.shift(RIGHT * 4.0 + UP * 1.4)
         self.add(a, b)   #añadir a la escena
-        win.play(a.animate.scale_to_fit_width(3.0), run_time=0.6)   #proporcional: un ancho de 3 hace que la altura también sea 3
+        cap = Text("scale_to_fit_width(3.0) -> uniform, height becomes 3", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #left: uniform scale
+        self.add(cap)
+        win.play(a.animate.scale_to_fit_width(3.0), run_time=1.2)   #uniform: width 3 makes height 3
+        win.play(Wait(0.6))   #pause: it is 3×3 now
+        cap.become(Text("scale_to_fit_height(1.0) -> uniform, width returns to 1", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
         a.scale_to_fit_height(1.0)   #proporcional: establecer la altura en 1; el ancho vuelve también a 1
         print("after scale_to_fit:", round(a.width, 2), round(a.height, 2))   #1.0 1.0
-        win.play(b.animate.stretch_to_fit_width(3.0), run_time=0.6)   #estirar solo el ancho, altura sin cambios
         b.stretch_to_fit_height(1.0)   #aplastar solo la altura
         print("after stretch_to_fit:", round(b.width, 2), round(b.height, 2))   #3.0 1.0
-        win.play(Wait(0.4))   #esperar 0.4 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -126,9 +130,9 @@ class PoseDemo(Scene):
         flat = Triangle(color=GREY, fill_opacity=0.3).shift(RIGHT * 3.2)   #la referencia sin posar
         self.add(tri, flat)   #añadir a la escena
         print("before pose: width =", round(tri.width, 2))   #ancho antes de posar
-        win.play(tri.animate.pose_at_angle(), run_time=0.7)   #equivalente a rotate(TAU/14, RIGHT + UP)
+        win.play(tri.animate.pose_at_angle(), run_time=1.3)   #equivalente a rotate(TAU/14, RIGHT + UP)
         print("after pose: width =", round(tri.width, 2), "height =", round(tri.height, 2))   #más pequeño tras la proyección oblicua
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -176,26 +180,26 @@ class ApplyDemo(Scene):
         c1 = Circle(radius=0.8, color=BLUE, fill_opacity=0.4)   #primer círculo: deformar primero en el origen
         self.add(c1)   #añadir a la escena
         win.play(c1.animate.apply_function(
-            lambda p: np.array([p[0], p[1] + 0.55 * p[0], p[2]])), run_time=0.6)   #mapeo por punto: y aumenta con x = un cizallamiento
-        win.play(c1.animate.move_to(LEFT * 4.2 + UP * 1.4), run_time=0.4)   #tras deformar, moverlo a la parte superior izquierda
+            lambda p: np.array([p[0], p[1] + 0.55 * p[0], p[2]])), run_time=1.2)   #mapeo por punto: y aumenta con x = un cizallamiento
+        win.play(c1.animate.move_to(LEFT * 4.2 + UP * 1.4), run_time=0.9)   #tras deformar, moverlo a la parte superior izquierda
         c2 = Circle(radius=0.8, color=RED, fill_opacity=0.4)   #segundo círculo: también primero en el origen
         self.add(c2)   #añadir a la escena
         win.play(c2.animate.apply_matrix(
-            np.array([[1.0, 0.45, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])), run_time=0.6)   #transformación lineal: cizallamiento
-        win.play(c2.animate.move_to(UP * 1.4), run_time=0.4)   #tras deformar, moverlo al centro superior
+            np.array([[1.0, 0.45, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])), run_time=1.2)   #transformación lineal: cizallamiento
+        win.play(c2.animate.move_to(UP * 1.4), run_time=0.9)   #tras deformar, moverlo al centro superior
         c3 = Circle(radius=0.8, color=GREEN, fill_opacity=0.4)   #tercer círculo: también primero en el origen
         self.add(c3)   #añadir a la escena
         win.play(c3.animate.apply_complex_function(
-            lambda z: np.exp(z) * 0.5), run_time=0.6)   #mapeo complejo: el círculo se convierte en una forma de judía
-        win.play(c3.animate.move_to(RIGHT * 4.2 + UP * 1.4), run_time=0.4)   #tras deformar, moverlo a la parte superior derecha
+            lambda z: np.exp(z) * 0.5), run_time=1.2)   #mapeo complejo: el círculo se convierte en una forma de judía
+        win.play(c3.animate.move_to(RIGHT * 4.2 + UP * 1.4), run_time=0.9)   #tras deformar, moverlo a la parte superior derecha
         d1 = Dot(color=YELLOW, radius=0.13).shift(LEFT * 3.0 + DOWN * 1.6)   #un punto cuyo centro se mueve solo
         self.add(d1)   #añadir a la escena
-        win.play(d1.animate.apply_function_to_position(lambda p: p + RIGHT * 1.6), run_time=0.5)   #mover solo su propio centro
+        win.play(d1.animate.apply_function_to_position(lambda p: p + RIGHT * 1.6), run_time=1.0)   #mover solo su propio centro
         pair = VGroup(Dot(color=TEAL, radius=0.13), Dot(color=TEAL, radius=0.13))   #dos submobjects
         pair.arrange(RIGHT, buff=0.4).shift(RIGHT * 1.2 + DOWN * 1.6)
         self.add(pair)   #añadir a la escena
-        win.play(pair.animate.apply_function_to_submobject_positions(lambda p: p + UP * 0.8), run_time=0.5)   #desplazar el centro de cada submobject en su propia cantidad
-        win.play(Wait(0.4))   #esperar 0.4 s
+        win.play(pair.animate.apply_function_to_submobject_positions(lambda p: p + UP * 0.8), run_time=1.0)   #desplazar el centro de cada submobject en su propia cantidad
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -246,10 +250,10 @@ class PointsFuncDemo(Scene):
         ln.shift(UP * 1.5)
         self.add(ln)   #añadir a la escena
         win.play(ln.animate.apply_points_function_about_point(
-            lambda pts: pts * 1.6, about_point=ln.get_center()), run_time=0.6)   #procesar puntos en bloque: escalar 1.6 alrededor del centro
+            lambda pts: pts * 1.6, about_point=ln.get_center()), run_time=1.2)   #procesar puntos en bloque: escalar 1.6 alrededor del centro
         win.play(ln.animate.apply_points_function_about_point(
-            lambda pts: pts + np.array([0.0, -1.4, 0.0]), about_point=ORIGIN), run_time=0.6)   #traslación en bloque: desplazar todo hacia abajo
-        win.play(Wait(0.4))   #esperar 0.4 s
+            lambda pts: pts + np.array([0.0, -1.4, 0.0]), about_point=ORIGIN), run_time=1.2)   #traslación en bloque: desplazar todo hacia abajo
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -289,11 +293,11 @@ class RepeatRevDemo(Scene):
         mark = Dot(color=RED, radius=0.09).move_to(arc.point_from_proportion(0.25))   #un marcador al 25% de la trayectoria
         self.add(arc, mark)   #añadir a la escena
         arc.reverse_points()   #invertir la dirección de la trayectoria: inicio y final se intercambian (el aspecto del arco no cambia)
-        win.play(mark.animate.move_to(arc.point_from_proportion(0.25)), run_time=0.5)   #el punto al 25% salta al otro extremo con la dirección
+        win.play(mark.animate.move_to(arc.point_from_proportion(0.25)), run_time=1.0)   #el punto al 25% salta al otro extremo con la dirección
         print("points before repeat =", len(arc.points))   #el número de puntos tras la inversión
         arc.repeat(2)   #repetir la secuencia de vértices dos veces: el aspecto no cambia
         print("points after repeat =", len(arc.points))   #duplicado
-        win.play(Wait(0.5))   #esperar 0.5 s
+        win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM
 ```
 

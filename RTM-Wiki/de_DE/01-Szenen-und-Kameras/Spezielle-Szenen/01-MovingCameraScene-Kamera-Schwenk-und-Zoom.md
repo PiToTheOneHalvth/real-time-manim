@@ -47,16 +47,16 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # blaues Quadrat links im Frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # rotes Quadrat rechts im Frame
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=28, color=YELLOW),   # Zeile 1: der Name der aktuellen Kamera-Klasse
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=22, color=GREEN),   # Zeile 2: gibt es einen Sicht-Frame
+            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # Zeile 1: der Name der aktuellen Kamera-Klasse
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # Zeile 2: gibt es einen Sicht-Frame
         ).arrange(DOWN, buff=0.1)   # die beiden Zeilen vertikal stapeln
         head.move_to(left)   # die beiden Zeilen ins linke Quadrat legen; sie skalieren beim Hineinzoomen der Kamera mit
         self.add(left, right, head)   # die drei Objekte zur Szene hinzufügen
-        win.play(FadeIn(left), run_time=0.4)   # das linke Quadrat einblenden
+        win.play(FadeIn(left), run_time=0.9)   # das linke Quadrat einblenden
         if hasattr(self.camera, "frame"):   # nur "MovingCamera" hat "frame"; eine einfache "Camera" betritt diesen Zweig nie
-            win.play(self.camera.frame.animate.set(width=4.0).move_to(left), run_time=0.8)   # Frame auf 4 verkleinern und nach links bewegen = hineinzoomen
-            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=0.8)   # Frame auf 14 vergrößern und wieder zentrieren = herauszoomen
-        win.play(Wait(0.5))   # 0,5 s warten
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # Frame auf 4 verkleinern und nach links bewegen = hineinzoomen
+            win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # Frame auf 14 vergrößern und wieder zentrieren = herauszoomen
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -96,12 +96,14 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   # eine Indexliste 0~4 vorbereiten
         random.shuffle(order)   # mischen; das Ergebnis wird durch den Konstruktorparameter "random_seed" bestimmt
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   # fünf Farben
-        g = VGroup(*[Square(color=colors[i], side_length=0.9) for i in order])   # Quadrate aus den gemischten Indizes bauen
-        g.arrange(RIGHT, buff=0.3).to_edge(DOWN)   # eine Reihe von links nach rechts; Farbreihenfolge = Mischreihenfolge
-        self.add(tag, g)   # die Beschriftung und die Quadratreihe zur Szene hinzufügen
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #create squares in shuffled order
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #lay out left to right; colour order = shuffled order
+        order_txt = Text("shuffle order = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #print the order too, so it is easy to compare
+        self.add(tag, g, order_txt)   #add the label, the row of squares and the order note
         print("random_seed=%d shuffled order =" % self.SEED, order)   # die Reihenfolge zum Vergleich in der Konsole ausgeben
-        win.play(FadeIn(g), run_time=0.5)   # die ganze Reihe einblenden
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(FadeIn(g), run_time=1.0)   # die ganze Reihe einblenden
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -150,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
-        a = Square(color=BLUE, side_length=1.5).shift(LEFT * 1.5)   # das linke Ziel
-        b = Square(color=RED, side_length=1.5).shift(RIGHT * 1.5)   # das rechte Ziel
+        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # das linke Ziel
+        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # das rechte Ziel
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # die aktuelle Breite des Sicht-Frames anzeigen
 
         def pin(m):   # die Beschriftung am unteren Rand des Sicht-Frames halten und mit der Frame-Breite skalieren, damit ihre Bildschirmgröße nie ändert
@@ -164,12 +166,12 @@ class FrameDemo(MovingCameraScene):
         print("initial frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # Standard: height 8.0, width 14.222
         self.camera.frame.save_state()   # den aktuellen (Vollansicht-)Zustand merken, damit Restore ihn später zurückholen kann
-        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=0.8)   # nur die Breite ändern = nur zoomen, die Frame-Mitte bleibt stehen
-        win.play(self.camera.frame.animate.move_to(a), run_time=0.8)   # nur die Mitte ändern = nur schwenken, der Zoom ändert sich nicht
+        win.play(self.camera.frame.animate.set(width=self.WIDTH), run_time=1.5)   # nur die Breite ändern = nur zoomen, die Frame-Mitte bleibt stehen
+        win.play(self.camera.frame.animate.move_to(a), run_time=1.5)   # nur die Mitte ändern = nur schwenken, der Zoom ändert sich nicht
         print("after frame: height=%.3f width=%.3f" % (
             self.camera.frame.height, self.camera.frame.width))   # die Breite ist noch der oben gesetzte Wert, die Mitte ist zu a gewandert
-        win.play(Restore(self.camera.frame), run_time=0.8)   # aus save_state zurück zur Vollansicht
-        win.play(Wait(0.5))   # 0,5 s warten
+        win.play(Restore(self.camera.frame), run_time=1.5)   # aus save_state zurück zur Vollansicht
+        win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 

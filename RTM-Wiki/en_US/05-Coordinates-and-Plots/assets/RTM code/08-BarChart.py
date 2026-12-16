@@ -29,7 +29,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         chart = BarChart(values=[-4, 6, -2, 3],   #parameter "values": may be negative; negative bars point down automatically
                          bar_names=["one", "two", "three", "four"],   #parameter "bar_names": x-axis labels
@@ -37,9 +37,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #on-screen length of both axes
                          x_axis_config={"font_size": 24})   #forwarded to Axes: x-axis tick font size
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": top-of-bar value labels (only returns; add them yourself)
-        win.play(FadeIn(chart), run_time=0.8)   #the whole coordinate system and the bars fade in
-        win.play(FadeIn(labels), run_time=0.4)   #the value labels fade in
-        win.play(Wait(0.8))   #wait 0.8s
+        win.play(FadeIn(chart), run_time=1.5)   #the whole coordinate system and the bars fade in
+        win.play(FadeIn(labels), run_time=0.9)   #the value labels fade in
+        win.play(Wait(1.6))   #wait 1.5s
         win.close()   #close the RTM window
 
 
@@ -49,7 +49,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         chart = BarChart(values=[3, 4, 2],   #starting bar heights
                          bar_names=["A", "B", "C"],
@@ -58,12 +58,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #place the caption below the title
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #the coordinate system and the caption appear together
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #the coordinate system and the caption appear together
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #"change_bar_values": change bar heights in place
-                 run_time=1.0)   #smooth transition through .animate
+                 run_time=1.7)   #smooth transition through .animate
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #change them again
-        win.play(Wait(0.6))   #wait 0.6s
+                 run_time=1.7)   #change them again
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 
 

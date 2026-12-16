@@ -37,7 +37,7 @@ class ColorByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena do manim chamada "self" à janela RTM chamada "win"
         title = Text("09b-set_color_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— a mesma fórmula, cada uma das três colorida uma vez (um par "tex / color" por vez) ——
         pairs = [("x", RED), ("y", GREEN), ("z", BLUE)]   # os parâmetros "tex / color"
@@ -46,7 +46,7 @@ class ColorByTexDemo(Scene):
             eq.set_color_by_tex(tex, col)   # os parâmetros "tex = texto da parte / color = cor de destino"
             eq.move_to([-4.2 + i * 4.2, 0.9, 0])
             cap = Text('set_color_by_tex("%s")' % tex, font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-            win.play(Write(eq), FadeIn(cap), run_time=0.6)   # colore x de vermelho, y de verde, z de azul em sequência
+            win.play(Write(eq), FadeIn(cap), run_time=1.2)   # colore x de vermelho, y de verde, z de azul em sequência
 
         # —— uma mesma parte pode ser colorida de forma diferente em fórmulas diferentes ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=52)
@@ -54,8 +54,8 @@ class ColorByTexDemo(Scene):
         eq2.set_color_by_tex("z", PURPLE)   # mais uma vez, roxo
         eq2.move_to([-1.6, -1.7, 0])
         cap2 = Text('x->ORANGE  z->PURPLE', font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # encadeado duas vezes
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # encadeado duas vezes
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -98,22 +98,22 @@ class ColorMapDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena do manim chamada "self" à janela RTM chamada "win"
         title = Text("09b-set_color_by_tex_to_color_map", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— forma de método: passa um dicionário de uma vez ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_color_by_tex_to_color_map({"x": RED, "y": GREEN, "z": BLUE})   # o parâmetro "texs_to_color_map"
         eq.move_to([0, 0.9, 0])
         cap = Text("set_color_by_tex_to_color_map({...})", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)   # colore três partes de uma vez
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)   # colore três partes de uma vez
 
         # —— forma de argumento de construção: totalmente equivalente, basta escrevê-lo em MathTex(...) ——
         eq2 = MathTex("{{a}}^2", "+", "{{b}}^2", "=", "{{c}}^2", font_size=72,
                       tex_to_color_map={"a": ORANGE, "b": TEAL, "c": PURPLE})   # o parâmetro "tex_to_color_map"
         eq2.move_to([0, -1.7, 0])
         cap2 = Text("MathTex(..., tex_to_color_map={...})", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.35)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)   # colorido conforme é construído
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)   # colorido conforme é construído
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -158,22 +158,22 @@ class GetPartDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena do manim chamada "self" à janela RTM chamada "win"
         title = Text("09b-get_part_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— o subobjeto obtido pode ser animado sozinho (aqui, com uma caixa) ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72).move_to([0, 0.9, 0])
         part = eq.get_part_by_tex("y")   # o parâmetro "tex = texto da parte"
         box = Rectangle(width=part.width + 0.3, height=part.height + 0.3,
                         color=YELLOW).move_to(part.get_center())   # coloca uma caixa apenas no "y"
-        win.play(Write(eq), run_time=0.6)   # escreve a fórmula primeiro
-        win.play(Create(box), run_time=0.5)   # coloca uma caixa na parte que foi obtida
+        win.play(Write(eq), run_time=1.2)   # escreve a fórmula primeiro
+        win.play(Create(box), run_time=1.0)   # coloca uma caixa na parte que foi obtida
 
         # —— a parte obtida também pode ser movida sozinha ——
         eq2 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72).move_to([0, -1.7, 0])
         part2 = eq2.get_part_by_tex("b")
-        win.play(Write(eq2), run_time=0.6)
-        win.play(part2.animate.shift(UP * 1.2), run_time=0.6)   # levanta o "b" sozinho
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Write(eq2), run_time=1.2)
+        win.play(part2.animate.shift(UP * 1.2), run_time=1.2)   # levanta o "b" sozinho
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -218,29 +218,29 @@ class OpacityByTexDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena do manim chamada "self" à janela RTM chamada "win"
         title = Text("09b-set_opacity_by_tex", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— a opacidade assume 0.5 por padrão; sem remaining_opacity nada mais muda ——
         eq = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq.set_opacity_by_tex("y")   # apenas o parâmetro "tex": opacity=0.5 por padrão
         eq.move_to([-2.2, 0.9, 0])
         cap = Text("set_opacity_by_tex('y')", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.4)
-        win.play(Write(eq), FadeIn(cap), run_time=0.6)
+        win.play(Write(eq), FadeIn(cap), run_time=1.2)
 
         # —— opacidade explícita + remaining_opacity: o foco claro, o restante mais escuro ——
         eq2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
         eq2.set_opacity_by_tex("y", opacity=1.0, remaining_opacity=0.25)   # os parâmetros "opacity / remaining_opacity"
         eq2.move_to([2.2, 0.9, 0])
         cap2 = Text("opacity=1.0 remaining=0.25", font_size=18, color=GREY_B).next_to(eq2, DOWN, buff=0.4)
-        win.play(Write(eq2), FadeIn(cap2), run_time=0.6)
+        win.play(Write(eq2), FadeIn(cap2), run_time=1.2)
 
         # —— duas chamadas na mesma fórmula: destaca partes diferentes em sequência ——
         eq3 = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72)
         eq3.set_opacity_by_tex("b", opacity=1.0, remaining_opacity=0.3)
         eq3.move_to([0, -1.7, 0])
         cap3 = Text("highlight 'b'", font_size=18, color=GREY_B).next_to(eq3, DOWN, buff=0.35)
-        win.play(Write(eq3), FadeIn(cap3), run_time=0.6)
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Write(eq3), FadeIn(cap3), run_time=1.2)
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -288,20 +288,20 @@ class PartsDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena do manim chamada "self" à janela RTM chamada "win"
         title = Text("09b-MathTexPart", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— iterando subobjetos: cada MathTexPart carrega seu próprio .tex_string ——
         eq = MathTex(r"{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=64)
         eq.move_to([0, 1.4, 0])
-        win.play(Write(eq), run_time=0.8)   # escreve a fórmula primeiro
+        win.play(Write(eq), run_time=1.5)   # escreve a fórmula primeiro
 
         labels = VGroup()   # imprime o tex_string de cada parte abaixo em sequência
         for i, part in enumerate(eq.submobjects):
             txt = getattr(part, "tex_string", "(no tex_string)")   # o atributo "tex_string"
             labels.add(Text("%d: %s" % (i, txt), font_size=18, color=GREY_B))
         labels.arrange(DOWN, buff=0.08).next_to(eq, DOWN, buff=0.35)
-        win.play(FadeIn(labels), run_time=0.6)   # lista os textos das partes um por um
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(FadeIn(labels), run_time=1.2)   # lista os textos das partes um por um
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -348,13 +348,13 @@ class BulletedListDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena do manim chamada "self" à janela RTM chamada "win"
         title = Text("09b-BulletedList", font_size=30, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— buff no padrão, dot_scale_factor no padrão 2 ——
         bl = BulletedList("first item", "second item", "third item",
                           font_size=40)   # o parâmetro "*items"
         bl.move_to([-3.2, 0.9, 0])
-        win.play(Write(bl), run_time=0.7)   # espaçamento e tamanho de ponto padrão
+        win.play(Write(bl), run_time=1.3)   # espaçamento e tamanho de ponto padrão
 
         # —— buff reduzido + dot_scale_factor ampliado ——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
@@ -362,20 +362,20 @@ class BulletedListDemo(Scene):
                            dot_scale_factor=4)   # o parâmetro "dot_scale_factor": ampliação do ponto
         bl2.move_to([2.6, 0.9, 0])
         cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
-        win.play(Write(bl2), FadeIn(cap2), run_time=0.7)
+        win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but: escurece todos os itens exceto um, por "índice" ——
         bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
-        win.play(Write(bl3), run_time=0.6)
+        win.play(Write(bl3), run_time=1.2)
         bl3.fade_all_but(1, opacity=0.25)   # o parâmetro "index_or_string=1": apenas o item 1 permanece como está
         win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.4)
+                 run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   # muda o parâmetro para 2: agora escurece os itens 0 e 1
         win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
                              font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.4)
-        win.play(Wait(0.5))   # mantém para ver o resultado
+                 run_time=0.9)
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
 
@@ -427,24 +427,24 @@ class TitleDemo(Scene):
 
         # —— padrão: vem com um sublinhado tão largo quanto a tela ——
         t1 = Title("Chapter 1")   # o parâmetro "*text_parts"
-        win.play(Write(t1), run_time=0.6)   # o sublinhado padrão abrange a largura da tela
-        win.play(FadeOut(t1), run_time=0.3)
+        win.play(Write(t1), run_time=1.2)   # o sublinhado padrão abrange a largura da tela
+        win.play(FadeOut(t1), run_time=0.8)
 
         # —— match_underline_width_to_text: o sublinhado tem apenas a largura do texto ——
         t2 = Title("Chapter 2", match_underline_width_to_text=True)   # o parâmetro "match_underline_width_to_text=True"
-        win.play(Write(t2), run_time=0.6)
-        win.play(FadeOut(t2), run_time=0.3)
+        win.play(Write(t2), run_time=1.2)
+        win.play(FadeOut(t2), run_time=0.8)
 
         # —— include_underline=False: nenhum sublinhado ——
         t3 = Title("Chapter 3", include_underline=False)   # o parâmetro "include_underline=False"
-        win.play(Write(t3), run_time=0.6)
-        win.play(FadeOut(t3), run_time=0.3)
+        win.play(Write(t3), run_time=1.2)
+        win.play(FadeOut(t3), run_time=0.8)
 
         # —— underline_buff: a distância entre o sublinhado e o texto ——
         t4 = Title("Chapter 4", match_underline_width_to_text=True,
                    underline_buff=0.55)   # o parâmetro "underline_buff=0.55" (MED_SMALL_BUFF por padrão)
-        win.play(Write(t4), run_time=0.8)   # o sublinhado fica visivelmente mais longe do texto
-        win.play(Wait(0.5))   # mantém para ver o resultado
+        win.play(Write(t4), run_time=1.5)   # o sublinhado fica visivelmente mais longe do texto
+        win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 ```
 

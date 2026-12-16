@@ -38,19 +38,22 @@ class SmoothedHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimウィンドウを "win" という名前のRTMウィンドウにバインド
         title = Text("02b-SmoothedVectorizedHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
-        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=1.8,", font_size=30, color=GREY_B)
+        l1 = Text("SmoothedVectorizedHomotopy(squash, c, run_time=2.9,", font_size=30, color=GREY_B)
         l2 = Text("                            rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
         c = Circle(radius=1.0, color=BLUE).set_fill(BLUE, 0.4).shift(DOWN * 1.5)   # 青い円
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.4)   # ラベルと円をフェードイン
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(c), run_time=0.9)   # ラベルと円をフェードイン
 
         def squash(x, y, z, t):   # パラメータ "homotopy": xを引き伸ばし、yを押しつぶす
             return (x * (1.0 + 0.9 * t), y * (1.0 - 0.45 * t), z)
+        note = Text("resampled every frame: edges slide along the curve -- inherent to the Smoothed class",
+                    font_size=22, color=GREY_B).to_edge(DOWN)   #say it up front so it does not look like a bug
+        self.add(note)
+        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=2.9, rate_func=linear))
+        win.play(Wait(1.6))   #hold to view the result
 
-        win.play(SmoothedVectorizedHomotopy(squash, c, run_time=1.8, rate_func=linear))
-        win.play(Wait(0.6))   # 結果を見るために保持
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -94,16 +97,16 @@ class ComplexHomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimウィンドウを "win" という名前のRTMウィンドウにバインド
         title = Text("02b-ComplexHomotopy", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         l1 = Text("ComplexHomotopy(lambda z, t: z*e^(i*t*PI/2), sq,", font_size=30, color=GREY_B)
-        l2 = Text("                run_time=1.8)", font_size=30, color=GREY_B)
+        l2 = Text("                run_time=2.9)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
         sq = Square(side_length=1.6, color=RED).set_fill(RED, 0.4).shift(DOWN * 1.5)   # 赤い正方形
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.4)   # ラベルと正方形をフェードイン
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(sq), run_time=0.9)   # ラベルと正方形をフェードイン
         win.play(ComplexHomotopy(lambda z, t: z * np.exp(1j * t * np.pi / 2), sq,   # パラメータ "complex_homotopy"（複素平面での回転）
-                                 run_time=1.8))
-        win.play(Wait(0.6))   # 結果を見るために保持
+                                 run_time=2.9))
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -149,17 +152,17 @@ class PhaseFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self" という名前のmanimウィンドウを "win" という名前のRTMウィンドウにバインド
         title = Text("02b-PhaseFlow", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書く
+        win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         l1 = Text("PhaseFlow(lambda p: [-p[1]-1.3, p[0], 0], dot,", font_size=30, color=GREY_B)
-        l2 = Text("          virtual_time=1.2, run_time=2.0, rate_func=linear)", font_size=28, color=GREY_B)
+        l2 = Text("          virtual_time=1.2, run_time=3.2, rate_func=linear)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
         dot = Dot(radius=0.13, color=GREY_B).shift(LEFT * 1.9 + DOWN * 1.3)   # ベクトル場に押されるドット
         center = Dot(radius=0.06, color=GREY_B).shift(DOWN * 1.3)   # ベクトル場の回転の中心
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.4)   # ラベルとドットをフェードイン
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(dot, center)), run_time=0.9)   # ラベルとドットをフェードイン
         win.play(PhaseFlow(lambda p: np.array([-p[1] - 1.3, p[0], 0.0]), dot,   # パラメータ "function"（ベクトル場）
-                           virtual_time=1.2, run_time=2.0, rate_func=linear))   # パラメータ "virtual_time / run_time / rate_func"
-        win.play(Wait(0.6))   # 結果を見るために保持
+                           virtual_time=1.2, run_time=3.2, rate_func=linear))   # パラメータ "virtual_time / run_time / rate_func"
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTMウィンドウを閉じる
 ```
 

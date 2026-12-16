@@ -63,7 +63,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("08-BarChart", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         chart = BarChart(values=[-4, 6, -2, 3],   #引数 "values": 負の値でも可。負のバーは自動的に下向き
                          bar_names=["one", "two", "three", "four"],   #引数 "bar_names": x 軸ラベル
@@ -71,9 +71,9 @@ class BasicDemo(Scene):
                          y_length=5.5, x_length=10,   #両軸の画面上の長さ
                          x_axis_config={"font_size": 24})   #Axes に転送: x 軸目盛りのフォントサイズ
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": バー上端の値ラベル（返すだけ。自分で追加）
-        win.play(FadeIn(chart), run_time=0.8)   #座標系全体とバーがフェードイン
-        win.play(FadeIn(labels), run_time=0.4)   #値ラベルがフェードイン
-        win.play(Wait(0.8))   #0.8 秒待つ
+        win.play(FadeIn(chart), run_time=1.5)   #座標系全体とバーがフェードイン
+        win.play(FadeIn(labels), run_time=0.9)   #値ラベルがフェードイン
+        win.play(Wait(1.6))   #1.6 秒待つ
         win.close()   #RTM ウィンドウを閉じる
 ```
 
@@ -105,7 +105,7 @@ class ChangeValuesDemo(Scene):
         win = MLWindow(1920, 1080)   #RTM ウィンドウを作成
         win.scene = self   #「self」という名前の manim ウィンドウを「win」という名前の RTM ウィンドウにバインド
         title = Text("08-change_bar_values", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         chart = BarChart(values=[3, 4, 2],   #開始時のバーの高さ
                          bar_names=["A", "B", "C"],
@@ -114,12 +114,12 @@ class ChangeValuesDemo(Scene):
                          x_axis_config={"font_size": 24})
         lab = Text("chart.animate.change_bar_values(...)", font_size=24,
                    color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #タイトルの下にキャプションを配置
-        win.play(FadeIn(chart), FadeIn(lab), run_time=0.8)   #座標系とキャプションが同時に表示される
+        win.play(FadeIn(chart), FadeIn(lab), run_time=1.5)   #座標系とキャプションが同時に表示される
         win.play(chart.animate.change_bar_values([7, 5, 3]),   #"change_bar_values": バーの高さをその場で変更
-                 run_time=1.0)   #.animate による滑らかな遷移
+                 run_time=1.7)   #.animate による滑らかな遷移
         win.play(chart.animate.change_bar_values([1, 2, 9]),
-                 run_time=1.0)   #再び変更
-        win.play(Wait(0.6))   #0.6 秒待つ
+                 run_time=1.7)   #再び変更
+        win.play(Wait(1.6))   #1.6 秒待つ
         win.close()   #RTM ウィンドウを閉じる
 ```
 

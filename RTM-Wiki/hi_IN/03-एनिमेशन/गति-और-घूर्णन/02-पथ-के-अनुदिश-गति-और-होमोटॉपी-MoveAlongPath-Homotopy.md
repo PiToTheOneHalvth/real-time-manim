@@ -39,16 +39,16 @@ class MoveAlongPathDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02-MoveAlongPath", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
-        sig = Text("MoveAlongPath(dot, path, run_time=2.0, rate_func=linear)",
+        sig = Text("MoveAlongPath(dot, path, run_time=3.2, rate_func=linear)",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         path = Circle(radius=1.9, color=GREY_B).shift(DOWN * 0.9)   # धूसर वृत्ताकार पथ
         dot = Dot(radius=0.14, color=ORANGE).move_to(path.point_from_proportion(0.0))   # प्रारंभ बिंदु पर नारंगी बिंदु
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(dot), run_time=0.4)   # लेबल और बिंदु को फ़ेड इन करें
-        win.play(Create(path, run_time=0.8, rate_func=linear))   # पथ खींचें (ताकि प्रक्षेपपथ दिखाई दे)
-        win.play(MoveAlongPath(dot, path, run_time=2.0, rate_func=linear))   # पैरामीटर "path / run_time / rate_func"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रुकें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(dot), run_time=0.9)   # लेबल और बिंदु को फ़ेड इन करें
+        win.play(Create(path, run_time=1.5, rate_func=linear))   # पथ खींचें (ताकि प्रक्षेपपथ दिखाई दे)
+        win.play(MoveAlongPath(dot, path, run_time=3.2, rate_func=linear))   # पैरामीटर "path / run_time / rate_func"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -97,18 +97,18 @@ class HomotopyDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim विंडो को "win" नामक RTM विंडो से बाँधें
         title = Text("02-Homotopy", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
-        sig = Text("Homotopy(wave, rect, run_time=2.0, rate_func=linear)",
+        sig = Text("Homotopy(wave, rect, run_time=3.2, rate_func=linear)",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         rect = Rectangle(width=4.4, height=1.6, color=YELLOW).set_fill(YELLOW, 0.35).shift(DOWN * 1.2)   # पीला आयत
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(rect), run_time=0.4)   # लेबल और आयत को फ़ेड इन करें
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(rect), run_time=0.9)   # लेबल और आयत को फ़ेड इन करें
 
         def wave(x, y, z, t):   # पैरामीटर "homotopy": (x, y, z, t) -> (x', y', z')
             return (x, y + 0.45 * np.sin(2.2 * x + 2.0 * np.pi * t), z)
 
-        win.play(Homotopy(wave, rect, run_time=2.0, rate_func=linear))   # पैरामीटर "homotopy / run_time / rate_func"
-        win.play(Wait(0.6))   # परिणाम देखने के लिए रुकें
+        win.play(Homotopy(wave, rect, run_time=3.2, rate_func=linear))   # पैरामीटर "homotopy / run_time / rate_func"
+        win.play(Wait(1.6))   # परिणाम देखने के लिए रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 

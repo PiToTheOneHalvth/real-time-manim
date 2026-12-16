@@ -38,9 +38,9 @@ class AddDemo(Scene):
         self.add(back)   #adições anteriores são desenhadas embaixo
         self.add(mid, top)   #adições posteriores as cobrem; você pode passar várias de uma vez
         self.add(Text("add order = paint order", font_size=36, color=WHITE).to_edge(UP))   #o texto adicionado por último fica no topo
-        win.play(Wait(0.5))   #segura 0.5s para ver quem cobre quem
-        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=0.5)   #um objeto recém-adicionado por uma animação vai direto para o topo
-        win.play(Wait(0.5))   #espera mais 0.5s
+        win.play(Wait(1.0))   #segura 1.7s para ver quem cobre quem
+        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=1.0)   #um objeto recém-adicionado por uma animação vai direto para o topo
+        win.play(Wait(1.6))   #espera mais 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -77,9 +77,9 @@ class RemoveDemo(Scene):
         back = Square(color=BLUE, side_length=2.5)   #o quadrado coberto
         front = Circle(color=RED, radius=1.6)   #o círculo por cima
         self.add(back, front)   #coloca na tela o círculo cobrindo o quadrado
-        win.play(Wait(0.5))   #primeiro veja claramente que "o círculo cobre o quadrado"
+        win.play(Wait(1.0))   #primeiro veja claramente que "o círculo cobre o quadrado"
         self.remove(front)   #retira o círculo da tela, revelando o quadrado por baixo
-        win.play(Wait(0.5))   #espera mais 0.5s para ver o efeito
+        win.play(Wait(1.6))   #espera mais 1.6s para ver o efeito
         win.close()   #fecha a janela RTM
 ```
 
@@ -116,10 +116,10 @@ class ClearDemo(Scene):
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #coloca um quadrado
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #coloca um círculo
         self.add(Text("before clear", font_size=40, color=YELLOW).to_edge(UP))   #adiciona um título
-        win.play(Wait(0.5))   #primeiro veja o que está na tela
+        win.play(Wait(1.0))   #primeiro veja o que está na tela
         self.clear()   #limpeza com uma tecla: tanto mobjects quanto foreground_mobjects saem da tela
         self.add(Text("after clear", font_size=40, color=GREEN).to_edge(UP))   #coloca um novo título
-        win.play(Wait(0.5))   #só o novo título permanece na tela
+        win.play(Wait(1.6))   #só o novo título permanece na tela
         win.close()   #fecha a janela RTM
 ```
 
@@ -162,20 +162,20 @@ class ZorderDemo(Scene):
         red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #o quadrado vermelho adicionado depois, cobrindo o azul
         title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #o título a colocar por cima
         self.add(blue, red)   #vermelho acima, azul abaixo
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_front(blue)   #move o quadrado azul para o topo
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_back(blue)   #empurra o quadrado azul de volta para o fundo
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.add(title)   #primeiro coloca o título na tela como um objeto comum
-        sweep = Circle(color=GREEN, radius=2.8, fill_opacity=1).shift(LEFT * 9 + UP * 3.5)   #um grande círculo sólido que varrerá o título
+        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #um grande círculo sólido que varrerá o título
         self.add(sweep)   #o círculo adicionado depois, cobrindo o título
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=0.8)   #o grande círculo varre e cobre o título
+        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #o grande círculo varre e cobre o título
         self.add_foreground_mobject(title)   #registra o título como primeiro plano: ele flutua direto para o topo
-        win.play(Wait(0.5))   #segura 0.5s: o título cobre o círculo
+        win.play(Wait(1.0))   #segura 1.7s: o título cobre o círculo
         self.remove_foreground_mobject(title)   #desregistra o primeiro plano; mas o título já foi movido para o fim da lista pelo add, então ainda está por cima
         self.bring_to_back(title)   #para voltar para baixo você ainda precisa empurrá-lo você mesmo
-        win.play(Wait(0.5))   #segura 0.5s: o título é coberto pelo círculo novamente
+        win.play(Wait(1.6))   #segura 1.6s: o título é coberto pelo círculo novamente
         win.close()   #fecha a janela RTM
 ```
 
@@ -225,10 +225,10 @@ class ReplaceDemo(Scene):
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #o ponto vermelho ao lado, como controle
         self.add(tri, dot)   #coloca os dois objetos na tela
         print("before replace: top-level = %d" % len(self.get_top_level_mobjects()))   #utilitário de consulta get_top_level_mobjects
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.replace(tri, Square(color=ORANGE, side_length=1.8).shift(LEFT * 2.5))   #troca o triângulo por um quadrado no lugar
         print("after replace: top-level = %d" % len(self.get_top_level_mobjects()))   #a contagem não muda; é apenas substituído no lugar
-        win.play(Wait(0.5))
+        win.play(Wait(1.6))
         win.close()   #fecha a janela RTM
 ```
 

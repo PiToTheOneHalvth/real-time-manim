@@ -126,18 +126,18 @@ class Page_01_Writing_and_Unwriting(Scene):
 
         title = Text("AddTextLetterByLetter / RemoveTextLetterByLetter",
                      font_size=34, color=GREEN).to_edge(UP)   # title केवल ASCII का उपयोग करता है: दोनों इंजनों में फ़ॉन्ट फ़ॉलबैक विश्वसनीय रहता है
-        win.play(Write(title), run_time=0.85)
+        win.play(Write(title), run_time=1.5)
 
         # —— चरण 1: AddTextLetterByLetter(...) ——
         s1a = Text("AddTextLetterByLetter(txt, suspend_mobject_updating=False,",
                    font_size=28, color=GREY_B)
         s1b = Text("    int_func=np.ceil, rate_func=linear, time_per_char=0.25,",
                    font_size=28, color=GREY_B)
-        s1c = Text("    run_time=2.4, reverse_rate_function=False, introducer=True)",
+        s1c = Text("    run_time=3.7, reverse_rate_function=False, introducer=True)",
                    font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         a01 = Text("Typing...", font_size=50, color=BLUE).next_to(sig1, DOWN, buff=0.9)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         win.play(
             AddTextLetterByLetter(
                 a01,                                   # पैरामीटर text ✓ (केवल Text समर्थित है)
@@ -145,25 +145,25 @@ class Page_01_Writing_and_Unwriting(Scene):
                 int_func=np.ceil,                      # पैरामीटर int_func=np.ceil ✓ (पहुँचते ही दिखाया जाता है)
                 rate_func=linear,                      # पैरामीटर rate_func=linear ✓ (एकसमान टाइपिंग गति)
                 time_per_char=0.25,                    # पैरामीटर time_per_char=0.25 ✓ (डिफ़ॉल्ट 0.1)
-                run_time=2.4,                          # पैरामीटर run_time=2.4 ✓ (यदि पास नहीं किया गया, तो अक्षरों की संख्या से गणना की जाती है)
+                run_time=3.7,                          # पैरामीटर run_time=2.4 ✓ (यदि पास नहीं किया गया, तो अक्षरों की संख्या से गणना की जाती है)
                 reverse_rate_function=False,           # पैरामीटर reverse_rate_function=False ✓
                 introducer=True,                       # पैरामीटर introducer=True ✓ (play से पहले दृश्य में जोड़ा जाता है)
             ),
         )
-        win.play(Wait(0.3))
-        win.play(FadeOut(sig1), FadeOut(a01), run_time=0.45)
+        win.play(Wait(0.8))
+        win.play(FadeOut(sig1), FadeOut(a01), run_time=1.0)
 
         # —— चरण 2: RemoveTextLetterByLetter(...) ——
         s2a = Text("RemoveTextLetterByLetter(txt, suspend_mobject_updating=False,",
                    font_size=28, color=GREY_B)
         s2b = Text("    int_func=np.ceil, rate_func=linear, time_per_char=0.2,",
                    font_size=28, color=GREY_B)
-        s2c = Text("    run_time=2.0, reverse_rate_function=True, introducer=False,",
+        s2c = Text("    run_time=3.2, reverse_rate_function=True, introducer=False,",
                    font_size=28, color=GREY_B)
         s2d = Text("    remover=True)", font_size=28, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c, s2d).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         b01 = Text("Vanishing", font_size=50, color=RED).next_to(sig2, DOWN, buff=0.7)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
         self.add(b01)                                  # पैरामीटर introducer=False → पहले हाथ से दृश्य में जोड़ा गया
         win.play(
             RemoveTextLetterByLetter(
@@ -172,17 +172,22 @@ class Page_01_Writing_and_Unwriting(Scene):
                 int_func=np.ceil,                      # पैरामीटर int_func=np.ceil ✓
                 rate_func=linear,                      # पैरामीटर rate_func=linear ✓
                 time_per_char=0.2,                     # पैरामीटर time_per_char=0.2 ✓
-                run_time=2.0,                          # पैरामीटर run_time=2.0 ✓
+                run_time=3.2,                          # पैरामीटर run_time=2.0 ✓
                 reverse_rate_function=True,            # पैरामीटर reverse_rate_function=True ✓ (पैरेंट के False के विपरीत)
                 introducer=False,                      # पैरामीटर introducer=False ✓ (पैरेंट के True के विपरीत)
                 remover=True,                          # पैरामीटर remover=True ✓ (पूरा होने पर दृश्य से हटा दिया जाता है)
             ),
         )
-        win.play(FadeOut(sig2), run_time=0.45)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig2), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_01_Writing_and_Unwriting,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Writing-and-Unwriting.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: यह पहले शीर्षक लिखता है, फिर टाइपिंग के दो सेगमेंट प्रदर्शित करता है।

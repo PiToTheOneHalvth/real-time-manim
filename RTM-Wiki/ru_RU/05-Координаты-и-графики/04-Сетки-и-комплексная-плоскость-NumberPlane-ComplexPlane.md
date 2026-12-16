@@ -43,7 +43,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   # параметр "background_line_style": стиль основных линий сетки
@@ -51,9 +51,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # метка-сводка параметров
-        win.play(Create(plane), run_time=1.2)   # рисуем основную сетку + бледные линии подразбиения
-        win.play(FadeIn(lab), run_time=0.3)   # метка-сводка появляется с плавным проявлением
-        win.play(Wait(0.6))   # ждём 0.6 с
+        win.play(Create(plane), run_time=2.0)   # рисуем основную сетку + бледные линии подразбиения
+        win.play(FadeIn(lab), run_time=0.8)   # метка-сводка появляется с плавным проявлением
+        win.play(Wait(1.6))   # ждём 1.6 с
         win.close()   # закрываем окно RTM
 ```
 
@@ -95,7 +95,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # создаём окно RTM
         win.scene = self   # привязываем сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # выводим заголовок
+        win.play(Write(title), run_time=1.0)   # выводим заголовок
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   # параметры диапазона/шага те же, что у NumberPlane
@@ -106,11 +106,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   # "get_vector": стрелка из начала координат к (1,-2)
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # метка-сводка методов
-        win.play(Create(cplane), run_time=1.0)   # рисуем комплексную плоскость (включая подписи с i)
-        win.play(FadeIn(lab), run_time=0.3)   # метка-сводка появляется с плавным проявлением
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   # входят жёлтая точка и подпись "2+i"
-        win.play(GrowArrow(vec), run_time=0.6)   # зелёная стрелка вырастает из начала координат
-        win.play(Wait(0.6))   # ждём 0.6 с
+        win.play(Create(cplane), run_time=1.7)   # рисуем комплексную плоскость (включая подписи с i)
+        win.play(FadeIn(lab), run_time=0.8)   # метка-сводка появляется с плавным проявлением
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   # входят жёлтая точка и подпись "2+i"
+        win.play(GrowArrow(vec), run_time=1.2)   # зелёная стрелка вырастает из начала координат
+        win.play(Wait(1.6))   # ждём 1.6 с
         win.close()   # закрываем окно RTM
 ```
 

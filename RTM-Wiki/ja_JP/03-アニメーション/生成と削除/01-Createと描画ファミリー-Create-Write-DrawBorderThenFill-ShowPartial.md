@@ -51,29 +51,29 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインドする
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l1 = Text("Create(mobject, lag_ratio=0.3, introducer=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.3, rate_func=smooth, remover=False, ...)",
+        l2 = Text("         run_time=2.1, rate_func=smooth, remover=False, ...)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行の"Create"シグネチャラベル
         obj1 = Text("Create", font_size=52, color=BLUE).next_to(lab1, DOWN, buff=0.7)   # ストロークごとに描かれる文字
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # ラベルが下からフェードインする
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # ラベルが下からフェードインする
         win.play(
             Create(obj1,                               # 引数 "mobject"
                    lag_ratio=0.3,                      # 引数 "lag_ratio": 文字が1つずつ描かれる
                    introducer=True,                    # 引数 "introducer"
-                   run_time=1.3,                       # 引数 "run_time"
+                   run_time=2.1,                       # 引数 "run_time"
                    rate_func=smooth,                   # 引数 "rate_func"
                    remover=False,                      # 引数 "remover": 描画後も保持される
                    name="Create(Text)",                # 引数 "name"
                    suspend_mobject_updating=True,      # 引数 "suspend_mobject_updating"
                    reverse_rate_function=False,        # 引数 "reverse_rate_function"
                    use_override=True),                 # 引数 "use_override"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -121,26 +121,26 @@ class WriteDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインドする
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         l3 = Text("Write(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.5, lag_ratio=0.2, stroke_width=2, ...)",
+        l4 = Text("        run_time=2.4, lag_ratio=0.2, stroke_width=2, ...)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 2行の"Write"シグネチャラベル
         obj2 = Text("Hello Manim", font_size=48, color=GREEN).next_to(lab2, DOWN, buff=0.7)   # 書き出されるテキスト
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # ラベルが下からフェードインする
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # ラベルが下からフェードインする
         win.play(
             Write(obj2,                                # 引数 "vmobject"
                   rate_func=linear,                    # 引数 "rate_func": 一定速度の手書き
                   reverse=False,                       # 引数 "reverse": 正順で書く
-                  run_time=1.5,                        # 引数 "run_time": 自動値を上書きする
+                  run_time=2.4,                        # 引数 "run_time": 自動値を上書きする
                   lag_ratio=0.2,                       # 引数 "lag_ratio": 自動値を上書きする
                   stroke_width=2,                      # 引数 "stroke_width"
                   stroke_color=None),                  # 引数 "stroke_color"
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -185,9 +185,9 @@ class BorderFillDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインドする
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
-        l5 = Text("DrawBorderThenFill(vmobject, run_time=1.8,",
+        l5 = Text("DrawBorderThenFill(vmobject, run_time=2.9,",
                   font_size=30, color=GREY_B)
         l6 = Text("    rate_func=double_smooth, stroke_width=6,",
                   font_size=30, color=GREY_B)
@@ -196,18 +196,18 @@ class BorderFillDemo(Scene):
         lab3 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 3行のシグネチャラベル
         obj3 = (Square(side_length=1.8, color=ORANGE)
                 .set_fill(ORANGE, 1.0).next_to(lab3, DOWN, buff=0.6))   # 塗りつぶされたオレンジ色の正方形
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # ラベルが下からフェードインする
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # ラベルが下からフェードインする
         win.play(
             DrawBorderThenFill(                        # 引数 "vmobject"
                 obj3,
-                run_time=1.8,                          # 引数 "run_time"
+                run_time=2.9,                          # 引数 "run_time"
                 rate_func=double_smooth,               # 引数 "rate_func": 各段階で1回のスムージング
                 stroke_width=6,                        # 引数 "stroke_width": より太い輪郭
                 stroke_color=BLUE,                     # 引数 "stroke_color": 青い輪郭
                 introducer=True),                      # 引数 "introducer"
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -250,19 +250,19 @@ class ShowPartialDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインドする
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
-        l8 = Text("ShowPartial(mobject, run_time=1.3, introducer=True)",
+        l8 = Text("ShowPartial(mobject, run_time=2.1, introducer=True)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # シグネチャラベル
         obj4 = Circle(radius=0.7, color=GREEN).next_to(l8, DOWN, buff=0.7)   # フレームごとに描かれる円
-        win.play(FadeIn(l8, shift=DOWN), run_time=0.4)   # ラベルが下からフェードインする
+        win.play(FadeIn(l8, shift=DOWN), run_time=0.9)   # ラベルが下からフェードインする
         win.play(
             ShowPartial(obj4,                          # 引数 "mobject"
-                        run_time=1.3,                  # 引数 "run_time"
+                        run_time=2.1,                  # 引数 "run_time"
                         introducer=True),              # 引数 "introducer"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0.6秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 

@@ -34,7 +34,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다 (기본 1920×1080@60; w, h, fps=로 다른 값 선택)
         win.scene = self   # 씬을 창에 바인딩합니다 (필수)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # 1초 동안 원을 페이드 인합니다
+        win.play(FadeIn(circle), run_time=1.0)   # 1.7초 동안 원을 페이드 인합니다
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # 원을 오른쪽으로 이동합니다
         win.play(Wait(0.5))   # 0.5초 대기합니다
         win.close()   # 창을 닫습니다 (필수, 그렇지 않으면 비디오가 디스크에 저장되지 않습니다)

@@ -62,34 +62,21 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #la caméra mobile intégrée à MovingCameraScene
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #la cible de gauche
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #la cible de droite
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #la hauteur et la largeur du viseur (placées dans l'image : après un zoom avant, une étiquette collée au bord sort de l'écran)
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #ajoute les deux carrés et la lecture à la scène
-        win.play(FadeIn(a, b), run_time=0.5)   #les deux carrés apparaissent en fondu : à ce stade encore le frame par défaut
-        win.play(Wait(0.4))   #pause 0.4s
+        win.play(FadeIn(a, b), run_time=1.0)   #les deux carrés apparaissent en fondu : à ce stade encore le frame par défaut
+        win.play(Wait(0.9))   #pause 1.6s
         cam.frame_height = self.HEIGHT   #change la hauteur
         cam.frame_width = self.HEIGHT * 16 / 9   #change la largeur pour correspondre en 16:9 : seule une affectation par paire donne un zoom proportionnel
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #rafraîchit la lecture
-        win.play(Wait(1.0))   #pause 1.0s pour voir l'image zoomée
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #refresh the readout
+        win.play(Wait(1.7))   #hold 1.7s to see the zoomed picture
         win.close()   #ferme la fenêtre RTM
 
 
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
-        win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
-        cam = self.camera   #la caméra mobile intégrée à MovingCameraScene
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #la cible de gauche
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #la cible de droite
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #centre du viseur
-        self.add(a, b, info)   #ajoute les deux carrés et la lecture à la scène
-        win.play(FadeIn(a, b), run_time=0.5)   #les deux carrés apparaissent en fondu
-        win.play(Wait(0.4))   #pause 0.4s
-        cam.frame_center = b   #place le centre du viseur sur le carré rouge (un tableau de coordonnées est aussi accepté)
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #rafraîchit la lecture
-        win.play(Wait(1.0))   #pause 1.0s : la caméra fait un panoramique vers la droite
-        win.close()   #ferme la fenêtre RTM
 ```
 
 Ce que fait ce code : le premier segment montre d'abord deux carrés espacés de 5 unités au frame par défaut (`8.00 × 14.22`), puis fixe `frame_height` à 4.0 et `frame_width` à 7.11 en 16:9 — affecter les deux est ce qui donne un unique zoom proportionnel propre, l'image devient instantanément un gros plan 2×, et la lecture se rafraîchit en phase.
@@ -142,41 +129,13 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #le petit point en dessous
         )   #les trois objets en un seul groupe
         self.add(group)   #ajoute les trois objets à la scène
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #zoome avec une animation pour cadrer exactement les trois objets
-        win.play(Wait(0.6))   #pause 0.6s
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #zoome avec une animation pour cadrer exactement les trois objets
+        win.play(Wait(1.6))   #pause 1.6s
         win.close()   #ferme la fenêtre RTM
 
 
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
-        win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
-        cam = self.camera   #la caméra mobile intégrée à MovingCameraScene
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #le carré de gauche
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #le cercle de droite
-            Dot(color=YELLOW).shift(DOWN * 2),   #le petit point en dessous
-        )   #les trois objets en un seul groupe
-        self.add(group)   #ajoute les trois objets à la scène
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False : prend effet immédiatement, l'image saute directement là
-        win.play(Wait(1.0))   #pause 1.0s
-        win.close()   #ferme la fenêtre RTM
 
 
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #crée une fenêtre RTM
-        win.scene = self   #lie la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
-        cam = self.camera   #la caméra mobile intégrée à MovingCameraScene
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #un carré loin à gauche
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #le cercle de droite
-        self.add(sq, circ)   #ajoute le carré et le cercle à la scène
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #zoome d'abord sur le cercle : le carré sort du cadre
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #le carré est hors écran et ignoré : la caméra ne bouge pas
-        win.play(Wait(0.5))   #pause 0.5s
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #sans restriction : le carré compte aussi, donc la caméra dézoome
-        win.play(Wait(0.5))   #pause 0.5s et on termine
-        win.close()   #ferme la fenêtre RTM
 ```
 
 Ce que fait ce code : la vidéo comporte trois segments successifs.

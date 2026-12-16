@@ -50,13 +50,13 @@ class ArrowVectorFieldDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
         lab = Text(
             "color=RED, length_func=lambda x: x/3, vector_config={stroke_width:2}"
             if self.TUNED else "default: color=norm gradient, length_func=0.45*sigmoid",
             font_size=24, color=GREY_B,
         ).next_to(title, DOWN, buff=0.3)   # 現在のコンストラクタパラメータを表示
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 場関数: 位置 -> ベクトル
         if self.TUNED:
             vf = ArrowVectorField(
@@ -71,8 +71,8 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # 引数 "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # サンプリンググリッド
             )
-        win.play(FadeIn(vf), run_time=0.8)   # 矢印場全体がフェードイン
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(FadeIn(vf), run_time=1.5)   # 矢印場全体がフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -138,28 +138,29 @@ class NudgeDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
         lab = VGroup(
             Text("vf.nudge(dot, dt=1, substeps=20)   # one RK4 step",
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # 2行のシグネチャラベル
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 場関数
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
                               opacity=0.4)   # 背景として半透明の場
+        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
         dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # 開始点
-        win.play(FadeIn(vf), FadeIn(dot), run_time=0.5)   # 場と赤いドットがフェードイン
+        win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # 場と赤いドットがフェードイン
         start = dot.get_center().copy()   # 開始点を記憶
         vf.nudge(dot, dt=1, substeps=20)   # 引数 "dt" / "substeps": 1回の大きなRK4ステップ（瞬時、アニメーションなし）
         step = Line(start, dot.get_center(), stroke_width=4, color=ORANGE)   # このステップの変位を描画
-        win.play(Create(step), run_time=0.4)   # オレンジの線分が1ステップの変位を示す
-        win.play(Wait(0.3))   # 0.3秒待機
+        win.play(Create(step), run_time=0.9)   # オレンジの線分が1ステップの変位を示す
+        win.play(Wait(0.8))   # 0.8秒待機
         dot.add_updater(vf.get_nudge_updater(speed=1))   # 引数 "speed": 場に沿った連続的な流れに切り替え
-        win.play(Wait(2.0))   # 赤いドットが場に沿って2秒間流れる
+        win.play(Wait(3.2))   # 赤いドットが場に沿って2秒間流れる
         dot.clear_updaters()   # アップデータを外す。ドットは停止
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -197,18 +198,18 @@ class SubmobjectMoveDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # シグネチャラベル
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # ラベルが下からフェードイン
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 場関数
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
                               color=GREEN)   # やや疎らな緑の矢印グリッド
-        win.play(FadeIn(vf), run_time=0.5)   # 矢印場全体がフェードイン
+        win.play(FadeIn(vf), run_time=1.0)   # 矢印場全体がフェードイン
         vf.start_submobject_movement(speed=1.5)   # 引数 "speed": すべての矢印が場に沿って一緒にドリフト
-        win.play(Wait(2.0))   # 2秒間ドリフト
+        win.play(Wait(3.2))   # 3.2秒間ドリフト
         vf.stop_submobject_movement()   # 現在位置で停止
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 

@@ -36,13 +36,16 @@ class CubeDemo(ThreeDScene):
         a = Cube(side_length=2, fill_opacity=0.75, fill_color=BLUE)   #默认参数：边长 2、半透明蓝、无描边
         b = Cube(side_length=1.2, fill_color=GREEN, fill_opacity=1.0, stroke_width=6)   #实心绿、描边加粗
         b.next_to(a, RIGHT, buff=1.2)   #摆在默认立方体右边
-        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN)   #左下角标注
-        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN)   #右下角标注
-        self.add(a, b, tag1, tag2)   #把两个立方体和标签放进场景
+        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #左下角标注
+        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #右下角标注
+        self.add(a, b)   #把两个立方体放进场景
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #标签钉在屏幕上：不随相机转，也不会被立体挡住
+        tag1.move_to([-4.0, -2.9, 0])   #左下
+        tag2.move_to([4.0, -2.9, 0])   #右下
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   #摆好斜视角
-        win.play(Wait(0.8))   #停 0.8s 看清立体效果
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   #带动画环绕 90°，看到另一侧
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 1.5s 看清立体效果
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   #带动画环绕 90°，看到另一侧
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 
@@ -57,13 +60,16 @@ class PrismDemo(ThreeDScene):
         a = Prism(dimensions=[3, 2, 1])   #默认三边长 [x, y, z] = [3, 2, 1]
         b = Prism(dimensions=[1, 1, 3], fill_color=RED, fill_opacity=0.6)   #瘦高的红色棱柱
         b.next_to(a, RIGHT, buff=1.2)   #摆在默认棱柱右边
-        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN)   #左下角标注
-        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN)   #右下角标注
-        self.add(a, b, tag1, tag2)   #把两个棱柱和标签放进场景
+        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #左下角标注
+        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #右下角标注
+        self.add(a, b)   #把两个棱柱放进场景
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #标签钉在屏幕上：不随相机转，也不会被立体挡住
+        tag1.move_to([-4.0, -2.9, 0])   #左下
+        tag2.move_to([4.0, -2.9, 0])   #右下
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   #摆好斜视角
-        win.play(Wait(0.8))   #停 0.8s 看清三边长差异
-        self.move_camera(theta=-150 * DEGREES, run_time=1.4)   #带动画环绕 90°
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 1.5s 看清三边长差异
+        self.move_camera(theta=-150 * DEGREES, run_time=2.3)   #带动画环绕 90°
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 
@@ -78,13 +84,18 @@ class Dot3DDemo(ThreeDScene):
         big = Dot3D(2 * UR, radius=0.5, color=RED)   #大号红球标记一个三维点
         rough = Dot3D(LEFT * 2.5 + DOWN, radius=0.4, color=GREEN, resolution=(4, 2))   #极低分辨率：棱角分明
         smooth = Dot3D(RIGHT * 2.5 + DOWN, radius=0.4, color=GREEN)   #默认 (8, 8)：圆滑一些
-        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN)   #左下角标注
-        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN)   #右下角标注
-        self.add(big, rough, smooth, tag1, tag2)   #把三个小球和标签放进场景
+        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN, buff=1.0)   #左下角标注
+        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN, buff=1.0)   #右下角标注
+        self.add(big, rough, smooth)   #把三个小球放进场景
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #标签钉在屏幕上：不随相机转，也不会被立体挡住
+        tag1.move_to([-4.0, -2.9, 0])   #左下
+        tag2.move_to([4.0, -2.9, 0])   #右下
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   #摆好斜视角
-        win.play(Wait(0.8))   #停 0.8s 对比分辨率
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   #带动画环绕 90°
-        win.play(Wait(0.4))   #停 0.4s 收工
+        win.play(Wait(1.5))   #停 1.5s 对比分辨率
+        win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #放大看 (4,2)：棱角清晰可见
+                 smooth.animate.scale(2.2).shift(UP * 0.35),   #同样放大看 (8,8)：边缘圆滑
+                 run_time=2.0)
+        win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
 
 

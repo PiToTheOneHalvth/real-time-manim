@@ -48,34 +48,34 @@ class PolygonsDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Polygram: um grupo de vértices = um argumento posicional, uma ordem embaralhada pode se auto-intersectar ——
         pb = Polygram([[-5.6, 2.0, 0], [-2.6, 0.8, 0], [-3.6, 2.0, 0], [-4.6, 0.8, 0]],
                       color=TEAL, stroke_width=5)   # vértices intercalados "superior-esquerdo → inferior-direito → superior-direito → inferior-esquerdo"
         cap1 = Text("Polygram (crossed order)", font_size=20, color=GREY_B).move_to([-4.6, 0.4, 0])
-        win.play(Create(pb), FadeIn(cap1), run_time=0.7)   # desenha a gravata-borboleta + legenda
+        win.play(Create(pb), FadeIn(cap1), run_time=1.3)   # desenha a gravata-borboleta + legenda
 
         # —— Polygon: une na ordem dos vértices, fecha e pode ser preenchido ——
         pg = Polygon([-1.6, 2.0, 0], [1.6, 2.0, 0], [0.9, 0.7, 0], [-0.7, 0.7, 0],
                      color=GREEN, fill_opacity=0.55, stroke_width=5)   # um quadrilátero irregular com quatro vértices
         cap2 = Text("Polygon(*vertices)", font_size=20, color=GREY_B).move_to([0, 0.4, 0])
-        win.play(Create(pg), FadeIn(cap2), run_time=0.7)   # desenha o quadrilátero + legenda
+        win.play(Create(pg), FadeIn(cap2), run_time=1.3)   # desenha o quadrilátero + legenda
 
         # —— Triangle: um triângulo equilátero (a especialização n=3) ——
         tri = Triangle(radius=1.2, color=BLUE, fill_opacity=0.55).shift([4.6, 1.5, 0])   # triângulo equilátero
         cap3 = Text("Triangle()", font_size=20, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(tri), FadeIn(cap3), run_time=0.6)   # desenha o triângulo + legenda
+        win.play(Create(tri), FadeIn(cap3), run_time=1.2)   # desenha o triângulo + legenda
 
         # —— RegularPolygon: a forma muda assim que n muda ——
         r4 = RegularPolygon(n=4, radius=1.1, color=PURPLE, fill_opacity=0.55).shift([-4.6, -1.5, 0])   # n=4
         r6 = RegularPolygon(n=6, radius=1.1, color=ORANGE, fill_opacity=0.55).shift([0, -1.5, 0])   # n=6
         r8 = RegularPolygon(n=8, radius=1.1, color=BLUE, fill_opacity=0.55).shift([4.6, -1.5, 0])   # n=8
         cap4 = Text("RegularPolygon(n=4 / 6 / 8)", font_size=22, color=GREY_B).move_to([0, -2.8, 0])
-        win.play(Create(r4), run_time=0.45)   # desenha n=4
-        win.play(Create(r6), run_time=0.45)   # desenha n=6
-        win.play(Create(r8), FadeIn(cap4), run_time=0.45)   # desenha n=8 + legenda
-        win.play(Wait(0.6))   # pausa 0,6s
+        win.play(Create(r4), run_time=1.0)   # desenha n=4
+        win.play(Create(r6), run_time=1.0)   # desenha n=6
+        win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # desenha n=8 + legenda
+        win.play(Wait(1.6))   # pausa 0,1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -139,43 +139,43 @@ class StarsRoundDemo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
-                     font_size=24, color=YELLOW).to_edge(UP)   # título da página
-        win.play(Write(title), run_time=0.5)   # escreve o título
+                     font_size=22, color=YELLOW).to_edge(UP, buff=0.2)   # page title
+        win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— Primeira linha: três estrelas ——
-        s5 = Star(n=5, outer_radius=1.5, inner_radius=0.6, color=GOLD, fill_opacity=0.9)
-        s5.shift([-4.7, 1.5, 0])   # um pentagrama com raio interno dado à mão
-        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, 0.4, 0])
-        win.play(Create(s5), FadeIn(cap1), run_time=0.6)   # desenha o pentagrama dourado + legenda
+        s5 = Star(n=5, outer_radius=1.1, inner_radius=0.45, color=GOLD, fill_opacity=0.9)
+        s5.shift([-4.7, 1.3, 0])   # um pentagrama com raio interno dado à mão
+        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, -0.05, 0])
+        win.play(Create(s5), FadeIn(cap1), run_time=1.2)   # desenha o pentagrama dourado + legenda
 
-        rp = RegularPolygram(5, density=2, radius=1.4, color=TEAL, stroke_width=5)
-        rp.shift([-0.6, 1.5, 0])   # a classe base do pentagrama: une um ponto sim, outro não (linhas cruzadas já embutidas)
-        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, 0.4, 0])
-        win.play(Create(rp), FadeIn(cap2), run_time=0.6)   # desenha o wireframe do pentagrama + legenda
+        rp = RegularPolygram(5, density=2, radius=1.1, color=TEAL, stroke_width=5)
+        rp.shift([-0.6, 1.3, 0])   # a classe base do pentagrama: une um ponto sim, outro não (linhas cruzadas já embutidas)
+        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, -0.05, 0])
+        win.play(Create(rp), FadeIn(cap2), run_time=1.2)   # desenha o wireframe do pentagrama + legenda
 
-        s7 = Star(n=7, outer_radius=1.4, density=3, color=BLUE, fill_opacity=0.6)
-        s7.shift([4.6, 1.5, 0])   # estrela de sete pontas: inner_radius deixado para density derivar
-        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(s7), FadeIn(cap3), run_time=0.6)   # desenha a estrela de sete pontas + legenda
+        s7 = Star(n=7, outer_radius=1.1, density=3, color=BLUE, fill_opacity=0.6)
+        s7.shift([4.6, 1.3, 0])   # estrela de sete pontas: inner_radius deixado para density derivar
+        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, -0.05, 0])
+        win.play(Create(s7), FadeIn(cap3), run_time=1.2)   # desenha a estrela de sete pontas + legenda
 
         # —— Segunda linha: trapézios idênticos, diferindo apenas no raio do canto ——
         t1 = Polygon([-5.9, -0.7, 0], [-3.3, -0.7, 0], [-3.7, -2.5, 0], [-5.5, -2.5, 0],
                      color=ORANGE, fill_opacity=0.55).round_corners(0.15)   # arredondamento leve
         cap4 = Text("round_corners(0.15)", font_size=19, color=GREY_B).move_to([-4.6, -2.85, 0])
-        win.play(Create(t1), FadeIn(cap4), run_time=0.6)   # desenha o trapézio levemente arredondado + legenda
+        win.play(Create(t1), FadeIn(cap4), run_time=1.2)   # desenha o trapézio levemente arredondado + legenda
 
         t2 = Polygon([-2.7, -0.7, 0], [-0.1, -0.7, 0], [-0.5, -2.5, 0], [-2.3, -2.5, 0],
                      color=PURPLE, fill_opacity=0.55).round_corners(0.55)   # arredondamento acentuado
         cap5 = Text("round_corners(0.55)", font_size=19, color=GREY_B).move_to([-1.4, -2.85, 0])
-        win.play(Create(t2), FadeIn(cap5), run_time=0.6)   # desenha o trapézio fortemente arredondado + legenda
+        win.play(Create(t2), FadeIn(cap5), run_time=1.2)   # desenha o trapézio fortemente arredondado + legenda
 
         # —— get_vertices(): marca cada vértice ——
         hexa = RegularPolygon(n=6, radius=1.1, color=BLUE, fill_opacity=0.3).shift([4.6, -1.6, 0])   # um hexágono em branco
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in hexa.get_vertices()])   # coloca pontos amarelos nos vértices
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
-        win.play(Create(hexa), run_time=0.5)   # desenha o hexágono primeiro
-        win.play(FadeIn(dots), FadeIn(cap6), run_time=0.5)   # os pontos amarelos dos vértices + legenda
-        win.play(Wait(0.6))   # pausa 0,6s
+        win.play(Create(hexa), run_time=1.0)   # desenha o hexágono primeiro
+        win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # os pontos amarelos dos vértices + legenda
+        win.play(Wait(1.6))   # pausa 0,1.6s
         win.close()   # fecha a janela RTM
 ```
 

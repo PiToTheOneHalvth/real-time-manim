@@ -36,9 +36,9 @@ class CopyDemo(Scene):
         twin = sq.copy()   #copie profonde : une copie indépendante qui n'entre pas automatiquement dans la scène
         twin.set_color(RED).shift(RIGHT * 2.0)   #recolorer la copie et l'éloigner : indépendante de l'original
         self.add(twin)   #ajouter la copie à la scène
-        win.play(FadeIn(twin), run_time=0.5)   #faire apparaître la copie en fondu
-        win.play(sq.animate.set_color(GREEN), run_time=0.5)   #recolorer l'original : la copie ne bouge pas du tout
-        win.play(Wait(0.4))   #attendre 0.4s
+        win.play(FadeIn(twin), run_time=1.0)   #faire apparaître la copie en fondu
+        win.play(sq.animate.set_color(GREEN), run_time=1.0)   #recolorer l'original : la copie ne bouge pas du tout
+        win.play(Wait(1.6))   #attendre 1.6s
         win.close()   #fermer la fenêtre RTM
 ```
 
@@ -85,13 +85,13 @@ class BecomeDemo(Scene):
         circ = Circle(radius=0.9, color=ORANGE, fill_opacity=0.7)   #cercle
         self.add(circ)   #ajouter à la scène
         rect = Rectangle(width=3.0, height=1.4, color=PURPLE, fill_opacity=0.7).shift(RIGHT * 3.2)   #le rectangle cible est à droite
-        win.play(circ.animate.become(rect), run_time=0.6)   #la forme et la position deviennent toutes deux celles de la cible
+        win.play(circ.animate.become(rect), run_time=1.2)   #la forme et la position deviennent toutes deux celles de la cible
         print("after become: width =", round(circ.width, 2), "position =", circ.get_center().round(2))   #3.0, il s'est déplacé vers la droite
         dot = Circle(radius=0.3, color=TEAL).shift(LEFT * 3.2)   #le petit cercle cible est à gauche
         win.play(circ.animate.become(dot, match_center=True, stretch=True),
-                 run_time=0.5)   #stretch étire la cible jusqu'à ses propres 3.0×1.4 (petit cercle → ellipse), match_center maintient la position en place
+                 run_time=1.0)   #stretch étire la cible jusqu'à ses propres 3.0×1.4 (petit cercle → ellipse), match_center maintient la position en place
         print("after stretch+center:", round(circ.width, 2), round(circ.height, 2), circ.get_center().round(2))   #3.0 1.4, position inchangée
-        win.play(Wait(0.4))   #attendre 0.4s
+        win.play(Wait(1.6))   #attendre 1.6s
         win.close()   #fermer la fenêtre RTM
 ```
 
@@ -134,9 +134,9 @@ class SaveRestoreDemo(Scene):
         sq = Square(color=BLUE, side_length=1.4, fill_opacity=0.7).shift(LEFT * 3.0)   #carré bleu
         self.add(sq)   #ajouter à la scène
         sq.save_state()   #enregistrer position/taille/couleur/structure dans saved_state
-        win.play(sq.animate.scale(1.8).set_color(GREEN).shift(RIGHT * 3.0), run_time=0.7)   #agrandir, passer au vert, déplacer vers la droite
-        win.play(sq.animate.restore(), run_time=0.6)   #restaurer l'état au moment de l'enregistrement
-        win.play(Wait(0.4))   #attendre 0.4s
+        win.play(sq.animate.scale(1.8).set_color(GREEN).shift(RIGHT * 3.0), run_time=1.3)   #agrandir, passer au vert, déplacer vers la droite
+        win.play(sq.animate.restore(), run_time=1.2)   #restaurer l'état au moment de l'enregistrement
+        win.play(Wait(1.6))   #attendre 1.6s
         win.close()   #fermer la fenêtre RTM
 ```
 
@@ -175,8 +175,8 @@ class TargetDemo(Scene):
         self.add(sq)   #ajouter à la scène
         sq.generate_target(use_deepcopy=False)   #générer l'instantané self.target (l'objet lui-même ne disparaît pas)
         sq.target.shift(RIGHT * 3.0).scale(1.6).set_color(TEAL)   #agencer la forme cible sur l'instantané
-        win.play(MoveToTarget(sq), run_time=0.7)   #animer l'objet vers la forme cible
-        win.play(Wait(0.4))   #attendre 0.4s
+        win.play(MoveToTarget(sq), run_time=1.3)   #animer l'objet vers la forme cible
+        win.play(Wait(1.6))   #attendre 1.6s
         win.close()   #fermer la fenêtre RTM
 ```
 
@@ -216,13 +216,13 @@ class InterpolateDemo(Scene):
         win.scene = self   #lier la fenêtre manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=GREEN, side_length=1.2)   #carré vert
         self.add(sq)   #ajouter à la scène
-        win.play(Wait(0.4))   #voir l'état de départ
+        win.play(Wait(0.9))   #voir l'état de départ
         s1 = sq.copy()   #état de départ
         s2 = sq.copy().shift(RIGHT * 2.5).scale(1.5).rotate(PI / 4)   #état final
         sq.interpolate(s1, s2, 0.5, path_func=straight_path())   #prendre directement l'état interpolé à alpha=0.5 (instantanément)
-        win.play(Wait(0.5))   #voir l'état intermédiaire
-        win.play(sq.animate.become(s2), run_time=0.4)   #puis animer vers l'état final pour comparaison
-        win.play(Wait(0.3))   #attendre 0.3s
+        win.play(Wait(1.0))   #voir l'état intermédiaire
+        win.play(sq.animate.become(s2), run_time=0.9)   #puis animer vers l'état final pour comparaison
+        win.play(Wait(1.6))   #attendre 1.6s
         win.close()   #fermer la fenêtre RTM
 ```
 
@@ -270,13 +270,13 @@ class MatchSizeDemo(Scene):
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.0)   #la comparaison proportionnelle
         m2 = Square(color=RED, side_length=1.8).shift(LEFT * 1.0)   #la comparaison étirée
         self.add(ref, m1, m2)   #ajouter à la scène
-        win.play(m1.animate.match_width(ref), run_time=0.5)   #mettre à l'échelle proportionnellement à la largeur de la référence
+        win.play(m1.animate.match_width(ref), run_time=1.0)   #mettre à l'échelle proportionnellement à la largeur de la référence
         print("after match_width:", round(m1.width, 2), round(m1.height, 2))   #2.6 2.6
-        win.play(m2.animate.match_dim_size(ref, 1, stretch=True), run_time=0.5)   #match_dim_size : dim=1, n'écraser que cette dimension
+        win.play(m2.animate.match_dim_size(ref, 1, stretch=True), run_time=1.0)   #match_dim_size : dim=1, n'écraser que cette dimension
         print("after match_dim_size:", round(m2.width, 2), round(m2.height, 2))   #1.8 1.0
         m2.match_depth(ref)   #match_depth : une opération sans effet sûre pour les objets plats (toutes les longueurs de dimension valent 0)
         print("after match_depth:", round(m2.width, 2), round(m2.height, 2))   #inchangé
-        win.play(Wait(0.4))   #attendre 0.4s
+        win.play(Wait(1.6))   #attendre 1.6s
         win.close()   #fermer la fenêtre RTM
 ```
 
@@ -327,16 +327,15 @@ class MatchPosDemo(Scene):
         m1 = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + DOWN * 1.5)   #la comparaison d'alignement en x
         m2 = Square(color=RED, side_length=1.0).shift(LEFT * 1.5 + DOWN * 1.5)   #la comparaison d'alignement du bord en y
         self.add(ref, m1, m2)   #ajouter à la scène
-        win.play(m1.animate.match_x(ref), run_time=0.5)   #match_x : aligner x sur le centre de la référence
-        win.play(m2.animate.match_coord(ref, 1, direction=DOWN), run_time=0.5)   #match_coord : dim=1, aligner sur le bord inférieur
+        win.play(m1.animate.match_x(ref), run_time=1.0)   #match_x : aligner x sur le centre de la référence
+        win.play(m2.animate.match_coord(ref, 1, direction=DOWN), run_time=1.0)   #match_coord : dim=1, aligner sur le bord inférieur
         print("ref centre =", ref.get_center().round(2), "| m1 centre =", m1.get_center().round(2))   #x est identique
         mp = Circle(color=TEAL, radius=0.4).shift(LEFT * 3.5 + UP * 1.5)   #le cercle à remodeler
-        self.add(mp)   #ajouter à la scène
-        win.play(mp.animate.match_points(ref), run_time=0.5)   #match_points : copier purement et simplement les sommets de la référence (forme et taille changent toutes deux)
+        win.play(FadeIn(mp), mp.animate.match_points(ref), run_time=1.0)   #fade in first, then copy the points -- don't let it pop in
         print("after match_points width =", round(mp.width, 2))   #1.6, identique à la référence
         mp.align_points(ref)   #align_points : aligner les nombres de sommets (un prérequis de l'interpolation)
         print("points after align_points =", mp.get_num_points(), ref.get_num_points())   #les deux identiques
-        win.play(Wait(0.4))   #attendre 0.4s
+        win.play(Wait(1.6))   #attendre 1.6s
         win.close()   #fermer la fenêtre RTM
 ```
 

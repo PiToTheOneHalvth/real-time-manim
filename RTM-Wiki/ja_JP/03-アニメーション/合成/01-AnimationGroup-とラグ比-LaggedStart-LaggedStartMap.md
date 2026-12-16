@@ -48,7 +48,7 @@ class AnimationGroupDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #"self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-AnimationGroup", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         l1 = Text("AnimationGroup(sq.animate.shift(UP),", font_size=30, color=GREY_B)
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
@@ -57,7 +57,7 @@ class AnimationGroupDemo(Scene):
         sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 2.1)   #赤い正方形
         ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 2.1)   #青い円
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 2.1)   #緑の三角形
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.4)   #ラベルと図形がフェードイン
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #ラベルと図形がフェードイン
         ag = AnimationGroup(                                      #引数 "*animations" (3つの .animate ビルダー)
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -67,7 +67,7 @@ class AnimationGroupDemo(Scene):
         )
         ag.run_time = 1.8                                         #引数 "run_time" (属性代入で全体の時間軸を1.8秒に引き伸ばす)
         win.play(ag)   #3つのアクションが順番に開始
-        win.play(Wait(0.6))   #結果を確認するために待機
+        win.play(Wait(1.6))   #結果を確認するために待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -117,21 +117,21 @@ class LaggedStartDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #"self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-LaggedStart", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         l1 = Text("LaggedStart(*[FadeIn(d, shift=DOWN) for d in dots],", font_size=30, color=GREY_B)
-        l2 = Text("            lag_ratio=0.3, run_time=1.6)", font_size=30, color=GREY_B)
+        l2 = Text("            lag_ratio=0.3, run_time=2.5)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #シグネチャラベル
         cols = [RED, YELLOW, GREEN, BLUE, PURPLE]   #5つのレーンの色
         dots = VGroup(*[Dot(radius=0.18, color=c).shift(LEFT * 4.4 + RIGHT * 2.2 * i + DOWN * 1.8)   #5つの色付きドット
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(sig, shift=DOWN), run_time=0.4)   #ラベルがフェードイン
+        win.play(FadeIn(sig, shift=DOWN), run_time=0.9)   #ラベルがフェードイン
         win.play(LaggedStart(                                    #引数 "*animations" (異なる色の5つの FadeIn)
             *[FadeIn(d, shift=DOWN) for d in dots],
             lag_ratio=0.3,                                       #引数 "lag_ratio" (ストリーミングスタッガー)
-            run_time=1.6,                                        #引数 "run_time"
+            run_time=2.5,                                        #引数 "run_time"
         ))
-        win.play(Wait(0.6))   #結果を確認するために待機
+        win.play(Wait(1.6))   #結果を確認するために待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
@@ -176,22 +176,22 @@ class LaggedStartMapDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #"self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
         title = Text("01-LaggedStartMap", font_size=34, color=YELLOW).to_edge(UP)   #ページタイトル
-        win.play(Write(title), run_time=0.5)   #タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   #タイトルを書き出す
 
         l1 = Text("LaggedStartMap(ApplyMethod, words,", font_size=30, color=GREY_B)
         l2 = Text("   lambda m: (m.set_color, YELLOW),", font_size=30, color=GREY_B)
-        l3 = Text("   lag_ratio=0.15, run_time=2.0, rate_func=there_and_back)", font_size=28, color=GREY_B)
+        l3 = Text("   lag_ratio=0.15, run_time=3.2, rate_func=there_and_back)", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #シグネチャラベル
         words = Text("manim", font_size=64, color=GREY_B).shift(DOWN * 1.9)   #文字ごとに染められる単語
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.4)   #ラベルと単語がフェードイン
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(words), run_time=0.9)   #ラベルと単語がフェードイン
         win.play(LaggedStartMap(                                 #引数 "animation_class / mobject / arg_creator"
             ApplyMethod, words,
             lambda m: (m.set_color, YELLOW),                     #引数 "arg_creator" (サブ mobject -> 引数タプル)
             lag_ratio=0.15,                                      #引数 "lag_ratio"
-            run_time=2.0,                                        #引数 "run_time"
+            run_time=3.2,                                        #引数 "run_time"
             rate_func=there_and_back,                            #引数 "**kwargs" (各子アニメーションにそのまま渡される)
         ))
-        win.play(Wait(0.6))   #結果を確認するために待機
+        win.play(Wait(1.6))   #結果を確認するために待機
         win.close()   #RTMウィンドウを閉じる
 ```
 

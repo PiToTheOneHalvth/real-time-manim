@@ -48,34 +48,34 @@ class PolygonsDemo(Scene):
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("03-Polygram / Polygon / RegularPolygon / Triangle", font_size=26, color=YELLOW)
         title.to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # написать заголовок
+        win.play(Write(title), run_time=1.0)   # написать заголовок
 
         # —— Polygram: одна группа вершин = один позиционный аргумент, перепутанный порядок может привести к самопересечению ——
         pb = Polygram([[-5.6, 2.0, 0], [-2.6, 0.8, 0], [-3.6, 2.0, 0], [-4.6, 0.8, 0]],
                       color=TEAL, stroke_width=5)   # вершины чередуются «верхний левый → нижний правый → верхний правый → нижний левый»
         cap1 = Text("Polygram (crossed order)", font_size=20, color=GREY_B).move_to([-4.6, 0.4, 0])
-        win.play(Create(pb), FadeIn(cap1), run_time=0.7)   # нарисовать «бант» + подпись
+        win.play(Create(pb), FadeIn(cap1), run_time=1.3)   # нарисовать «бант» + подпись
 
         # —— Polygon: соединяет в порядке вершин, замыкается и может быть залит ——
         pg = Polygon([-1.6, 2.0, 0], [1.6, 2.0, 0], [0.9, 0.7, 0], [-0.7, 0.7, 0],
                      color=GREEN, fill_opacity=0.55, stroke_width=5)   # неправильный четырёхугольник с четырьмя вершинами
         cap2 = Text("Polygon(*vertices)", font_size=20, color=GREY_B).move_to([0, 0.4, 0])
-        win.play(Create(pg), FadeIn(cap2), run_time=0.7)   # нарисовать четырёхугольник + подпись
+        win.play(Create(pg), FadeIn(cap2), run_time=1.3)   # нарисовать четырёхугольник + подпись
 
         # —— Triangle: равносторонний треугольник (специализация n=3) ——
         tri = Triangle(radius=1.2, color=BLUE, fill_opacity=0.55).shift([4.6, 1.5, 0])   # равносторонний треугольник
         cap3 = Text("Triangle()", font_size=20, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(tri), FadeIn(cap3), run_time=0.6)   # нарисовать треугольник + подпись
+        win.play(Create(tri), FadeIn(cap3), run_time=1.2)   # нарисовать треугольник + подпись
 
         # —— RegularPolygon: форма меняется, как только меняется n ——
         r4 = RegularPolygon(n=4, radius=1.1, color=PURPLE, fill_opacity=0.55).shift([-4.6, -1.5, 0])   # n=4
         r6 = RegularPolygon(n=6, radius=1.1, color=ORANGE, fill_opacity=0.55).shift([0, -1.5, 0])   # n=6
         r8 = RegularPolygon(n=8, radius=1.1, color=BLUE, fill_opacity=0.55).shift([4.6, -1.5, 0])   # n=8
         cap4 = Text("RegularPolygon(n=4 / 6 / 8)", font_size=22, color=GREY_B).move_to([0, -2.8, 0])
-        win.play(Create(r4), run_time=0.45)   # нарисовать n=4
-        win.play(Create(r6), run_time=0.45)   # нарисовать n=6
-        win.play(Create(r8), FadeIn(cap4), run_time=0.45)   # нарисовать n=8 + подпись
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Create(r4), run_time=1.0)   # нарисовать n=4
+        win.play(Create(r6), run_time=1.0)   # нарисовать n=6
+        win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # нарисовать n=8 + подпись
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -139,43 +139,43 @@ class StarsRoundDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("03-Star / RegularPolygram / round_corners / get_vertices",
-                     font_size=24, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # написать заголовок
+                     font_size=22, color=YELLOW).to_edge(UP, buff=0.2)   # page title
+        win.play(Write(title), run_time=1.0)   # написать заголовок
 
         # —— Первый ряд: три звезды ——
-        s5 = Star(n=5, outer_radius=1.5, inner_radius=0.6, color=GOLD, fill_opacity=0.9)
-        s5.shift([-4.7, 1.5, 0])   # пентаграмма с вручную заданным внутренним радиусом
-        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, 0.4, 0])
-        win.play(Create(s5), FadeIn(cap1), run_time=0.6)   # нарисовать золотую пентаграмму + подпись
+        s5 = Star(n=5, outer_radius=1.1, inner_radius=0.45, color=GOLD, fill_opacity=0.9)
+        s5.shift([-4.7, 1.3, 0])   # пентаграмма с вручную заданным внутренним радиусом
+        cap1 = Text("Star(inner_radius=0.6)", font_size=19, color=GREY_B).move_to([-4.7, -0.05, 0])
+        win.play(Create(s5), FadeIn(cap1), run_time=1.2)   # нарисовать золотую пентаграмму + подпись
 
-        rp = RegularPolygram(5, density=2, radius=1.4, color=TEAL, stroke_width=5)
-        rp.shift([-0.6, 1.5, 0])   # базовый класс пентаграммы: соединять каждую вторую точку (пересекающиеся линии встроены)
-        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, 0.4, 0])
-        win.play(Create(rp), FadeIn(cap2), run_time=0.6)   # нарисовать каркас пентаграммы + подпись
+        rp = RegularPolygram(5, density=2, radius=1.1, color=TEAL, stroke_width=5)
+        rp.shift([-0.6, 1.3, 0])   # базовый класс пентаграммы: соединять каждую вторую точку (пересекающиеся линии встроены)
+        cap2 = Text("RegularPolygram(density=2)", font_size=19, color=GREY_B).move_to([-0.6, -0.05, 0])
+        win.play(Create(rp), FadeIn(cap2), run_time=1.2)   # нарисовать каркас пентаграммы + подпись
 
-        s7 = Star(n=7, outer_radius=1.4, density=3, color=BLUE, fill_opacity=0.6)
-        s7.shift([4.6, 1.5, 0])   # семиконечная звезда: inner_radius оставлен для вывода из density
-        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, 0.4, 0])
-        win.play(Create(s7), FadeIn(cap3), run_time=0.6)   # нарисовать семиконечную звезду + подпись
+        s7 = Star(n=7, outer_radius=1.1, density=3, color=BLUE, fill_opacity=0.6)
+        s7.shift([4.6, 1.3, 0])   # семиконечная звезда: inner_radius оставлен для вывода из density
+        cap3 = Text("Star(n=7, density=3)", font_size=19, color=GREY_B).move_to([4.6, -0.05, 0])
+        win.play(Create(s7), FadeIn(cap3), run_time=1.2)   # нарисовать семиконечную звезду + подпись
 
         # —— Второй ряд: одинаковые трапеции, отличающиеся только радиусом скругления ——
         t1 = Polygon([-5.9, -0.7, 0], [-3.3, -0.7, 0], [-3.7, -2.5, 0], [-5.5, -2.5, 0],
                      color=ORANGE, fill_opacity=0.55).round_corners(0.15)   # лёгкое скругление
         cap4 = Text("round_corners(0.15)", font_size=19, color=GREY_B).move_to([-4.6, -2.85, 0])
-        win.play(Create(t1), FadeIn(cap4), run_time=0.6)   # нарисовать слегка скруглённую трапецию + подпись
+        win.play(Create(t1), FadeIn(cap4), run_time=1.2)   # нарисовать слегка скруглённую трапецию + подпись
 
         t2 = Polygon([-2.7, -0.7, 0], [-0.1, -0.7, 0], [-0.5, -2.5, 0], [-2.3, -2.5, 0],
                      color=PURPLE, fill_opacity=0.55).round_corners(0.55)   # сильное скругление
         cap5 = Text("round_corners(0.55)", font_size=19, color=GREY_B).move_to([-1.4, -2.85, 0])
-        win.play(Create(t2), FadeIn(cap5), run_time=0.6)   # нарисовать сильно скруглённую трапецию + подпись
+        win.play(Create(t2), FadeIn(cap5), run_time=1.2)   # нарисовать сильно скруглённую трапецию + подпись
 
         # —— get_vertices(): отметить каждую вершину ——
         hexa = RegularPolygon(n=6, radius=1.1, color=BLUE, fill_opacity=0.3).shift([4.6, -1.6, 0])   # пустой шестиугольник
         dots = VGroup(*[Dot(p, radius=0.07, color=YELLOW) for p in hexa.get_vertices()])   # разместить жёлтые точки в вершинах
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
-        win.play(Create(hexa), run_time=0.5)   # сначала нарисовать шестиугольник
-        win.play(FadeIn(dots), FadeIn(cap6), run_time=0.5)   # жёлтые точки вершин + подпись
-        win.play(Wait(0.6))   # пауза 0.6 с
+        win.play(Create(hexa), run_time=1.0)   # сначала нарисовать шестиугольник
+        win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # жёлтые точки вершин + подпись
+        win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрыть окно RTM
 ```
 

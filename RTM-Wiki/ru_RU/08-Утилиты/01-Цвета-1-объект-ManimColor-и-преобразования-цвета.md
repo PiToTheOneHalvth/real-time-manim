@@ -60,7 +60,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   # hex-строка / кортеж int 0-255 / int
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   # предопределённое имя цвета / имя цвета + параметр "alpha"
@@ -73,9 +73,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   # под каждым блоком: результат to_hex()
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   # примечание: нижняя строка получена из to_hex
         self.add(sw, src, hx, hint)   # добавить блоки, обе строки подписей и подсказку в сцену
-        win.play(FadeIn(sw), run_time=0.6)   # появляется весь ряд блоков
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   # появляются строки исходных форм и hex-результатов
-        win.play(Wait(0.6))   # подождать 0,6 с
+        win.play(FadeIn(sw), run_time=1.2)   # появляется весь ряд блоков
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   # появляются строки исходных форм и hex-результатов
+        win.play(Wait(1.6))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -133,7 +133,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         base = ManimColor("RED")   # базовый цвет: предопределённое имя "RED"
         cols = [base.lighter(0.6), base.lighter(0.3), base,   # два шага к белому + оригинал
@@ -145,9 +145,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   # подписать вызов blend над каждым блоком
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   # подчеркнуть, что "возвращается новый объект"
         self.add(sw, src, note)   # добавить блоки, подписи и примечание в сцену
-        win.play(FadeIn(sw), run_time=0.6)   # появляется весь ряд блоков
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   # появляются подписи и примечание
-        win.play(Wait(0.6))   # подождать 0,6 с
+        win.play(FadeIn(sw), run_time=1.2)   # появляется весь ряд блоков
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   # появляются подписи и примечание
+        win.play(Wait(1.6))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -187,7 +187,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   # развернуть три опорных цвета в 6
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   # 6 крупных цветных блоков
@@ -202,10 +202,9 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   # подписать вызов над тонкой шкалой
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   # два ряда отличаются только количеством
-        self.add(sq6, lab6, sq14, lab14, note)   # добавить обе шкалы и примечание в сцену
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   # сначала толстая шкала
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   # затем тонкая шкала и примечание
-        win.play(Wait(0.6))   # подождать 0,6 с
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #coarse bar first
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #fine bar and note next
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # закрыть окно RTM
 ```
 

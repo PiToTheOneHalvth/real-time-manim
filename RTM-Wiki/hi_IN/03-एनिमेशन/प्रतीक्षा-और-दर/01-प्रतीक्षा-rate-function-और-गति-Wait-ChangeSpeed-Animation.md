@@ -46,16 +46,16 @@ class WaitDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
-        lab = Text("win.play(Wait(1.0))   # run_time=1.0s",
+        lab = Text("win.play(Wait(1.7))   # run_time=1.7s",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # प्रतीक्षा के दौरान नीला वर्ग
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # प्रतीक्षा संकेत पाठ
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.4)   # लेबल और वर्ग फ़ेड इन होते हैं
-        win.play(Wait(1.0))   # पैरामीटर "run_time": कुछ न करते हुए 1 सेकंड प्रतीक्षा करें
-        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.4)   # समाप्त करने के लिए पूरा समूह फ़ेड आउट होता है
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # लेबल और वर्ग फ़ेड इन होते हैं
+        win.play(Wait(1.7))   # पैरामीटर "run_time": कुछ न करते हुए 1.7 सेकंड प्रतीक्षा करें
+        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # समाप्त करने के लिए पूरा समूह फ़ेड आउट होता है
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -103,7 +103,7 @@ class ChangeSpeedDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         lab3 = Text("ChangeSpeed(AnimationGroup(a.shift, b.shift),",
                     font_size=30, color=GREY_B)
@@ -114,14 +114,14 @@ class ChangeSpeedDemo(Scene):
         b = Dot(radius=0.14, color=BLUE).move_to(RIGHT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.4)   # लेबल और दो टकराते बिंदु फ़ेड इन होते हैं
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.9)   # लेबल और दो टकराते बिंदु फ़ेड इन होते हैं
         win.play(ChangeSpeed(
-            AnimationGroup(a.animate(run_time=1).shift(RIGHT * 6.4),
-                           b.animate(run_time=1).shift(LEFT * 6.4)),
+            AnimationGroup(a.animate(run_time=1.7).shift(RIGHT * 6.4),
+                           b.animate(run_time=1.7).shift(LEFT * 6.4)),
             speedinfo={0.3: 1, 0.5: 0.25, 1: 2},   # पैरामीटर "speedinfo": पहले 30% के लिए सामान्य गति, बीच में 0.25x, अंत में 2x
             rate_func=linear,                      # पैरामीटर "rate_func"
             affects_speed_updaters=True))          # पैरामीटर "affects_speed_updaters"
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -145,22 +145,22 @@ class ChangeSpeedUpdaterDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         lab5 = Text("ChangeSpeed.add_updater(m, fn)  +  ChangeSpeed(",
                     font_size=30, color=GREY_B)
-        lab6 = Text("    Wait(1.6), speedinfo={0.3:1, 0.55:0.15, 1:1})",
+        lab6 = Text("    Wait(2.5), speedinfo={0.3:1, 0.55:0.15, 1:1})",
                     font_size=30, color=GREY_B)
         lab = VGroup(lab5, lab6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो-पंक्ति सिग्नेचर लेबल
         m = Dot(radius=0.14, color=YELLOW).move_to(LEFT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.4)   # लेबल और ट्रैक फ़ेड इन होते हैं
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.9)   # लेबल और ट्रैक फ़ेड इन होते हैं
         ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))   # पैरामीटर "ChangeSpeed.add_updater": गति-परिवर्तक updater संलग्न करें
-        win.play(ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # पैरामीटर "speedinfo": बीच में 0.15x स्लो मोशन
+        win.play(ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # पैरामीटर "speedinfo": बीच में 0.15x स्लो मोशन
                              affects_speed_updaters=True))
         m.clear_updaters()   # updater को अलग करें
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -216,14 +216,14 @@ class AnimationDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
-        lab = Text("Animation(sq, run_time=1.2, rate_func=linear)  # placeholder",
+        lab = Text("Animation(sq, run_time=2.0, rate_func=linear)  # placeholder",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         sq = Square(side_length=1.3, color=GREEN).set_fill(GREEN, 0.5).next_to(lab, DOWN, buff=0.6)   # प्लेसहोल्डर के रूप में स्थिर रहने वाला हरा वर्ग
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.4)   # लेबल और वर्ग फ़ेड इन होते हैं
-        win.play(Animation(sq, run_time=1.2, rate_func=linear))   # पैरामीटर "mobject" / "run_time" / "rate_func": 1.2 सेकंड लेता है
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.9)   # लेबल और वर्ग फ़ेड इन होते हैं
+        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # पैरामीटर "mobject" / "run_time" / "rate_func": 2.0 सेकंड लेता है
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -253,14 +253,14 @@ class RateFuncDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         cols = [RED, BLUE, GREEN, ORANGE]
         names1 = ["linear", "smooth", "rush_into", "rush_from"]
         funcs1 = [linear, smooth, rush_into, rush_from]
-        lab1 = Text("dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)",
+        lab1 = Text("dot.animate(run_time=2.9, rate_func=F).shift(RIGHT*6.4)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         tracks = VGroup()
         labels1 = VGroup()
         dots1 = []
@@ -271,11 +271,11 @@ class RateFuncDemo(Scene):
             trk.set_stroke(opacity=0.4)
             tracks.add(trk)
             dots1.append(Dot(radius=0.12, color=cols[i]).move_to(trk.get_start()))
-        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.4)   # चारों ट्रैक स्थान पर आ जाते हैं
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.9)   # चारों ट्रैक स्थान पर आ जाते हैं
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs1)])   # पैरामीटर "rate_func" x4: स्थितियों को अलग करने के लिए एक साथ चलना
-        win.play(Wait(0.4))   # परिणाम देखने के लिए रोकें
-        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.3)   # लेबल बदलें
+        win.play(Wait(0.9))   # परिणाम देखने के लिए रोकें
+        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.8)   # लेबल बदलें
         for d in dots1:   # उन्हें बिना एनिमेशन के शुरुआत में वापस रखें: सीधे एट्रिब्यूट बदलें
             d.move_to(LEFT * 3.2 + UP * d.get_center()[1])
         names2 = ["there_and_back", "exponential_decay", "squish(.35,.65)", "wiggle"]
@@ -285,10 +285,10 @@ class RateFuncDemo(Scene):
             labels2.add(Text(nm, font_size=26, color=cols[i]).move_to(LEFT * 5.6 + UP * (0.55 - i * 1.15)))
         lab2 = Text("reset: 4 more rate_funcs (round-trip / overshoot)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # दूसरे बैच का सिग्नेचर लेबल
-        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.3)   # दूसरे बैच का लेबल फ़ेड इन होता है
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.8)   # दूसरे बैच का लेबल फ़ेड इन होता है
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs2)])   # पैरामीटर "rate_func" x4: राउंड-ट्रिप / डिके / स्क्विश / वॉबल
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

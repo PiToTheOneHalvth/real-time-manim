@@ -44,9 +44,10 @@ class FamilyDemo(Scene):
         print("get_family =", len(outer.get_family()), [type(m).__name__ for m in outer.get_family()])   # self + tous les descendants
         print("family_members_with_points =", [type(m).__name__ for m in outer.family_members_with_points()])   # uniquement ceux qui possèdent des sommets
         print("split =", [type(m).__name__ for m in outer.split()])   # self (s’il a des points) + enfants directs
+        win.play(FadeIn(outer), run_time=1.0)   #fade the whole tree in, so something moves
         for i, m in enumerate(outer.family_members_with_points()):   # les objets sur lesquels shift/scale agissent réellement
-            m.set_color([ORANGE, YELLOW, PURPLE][i])   # les colore un par un : seuls les trois carrés sont colorés
-        win.play(Wait(0.6))   # pause de 0,6 s
+            win.play(m.animate.set_color([ORANGE, YELLOW, PURPLE][i]), run_time=0.9)   # color them one by one: only the three squares get colored
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -98,8 +99,8 @@ class PointsDemo(Scene):
         print("empty Group: has_points =", g.has_points(), "has_no_points =", g.has_no_points(), "get_num_points =", g.get_num_points())   # tout est « vide »
         print("Square: has_points =", sq.has_points(), "get_num_points =", sq.get_num_points())   # le carré possède des sommets
         print("Text itself get_num_points =", txt.get_num_points(), "| glyphs =", [m.get_num_points() for m in txt.submobjects])   # les points sont dans les glyphes
-        win.play(FadeIn(sq), FadeIn(txt), run_time=0.5)   # fondu d’entrée des deux objets
-        win.play(Wait(0.5))   # pause de 0,5 s
+        win.play(FadeIn(sq), FadeIn(txt), run_time=1.0)   # fondu d’entrée des deux objets
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -138,14 +139,14 @@ class SetDemo(Scene):
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   # un rectangle
         self.add(rect)   # l’ajoute à la scène
-        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=0.7)   # « set » avec animate : change plusieurs attributs à la fois
+        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=1.3)   # « set » avec animate : change plusieurs attributs à la fois
         rect.set(fill_opacity=1.0)   # sans « animate », le changement est instantané
         print("rect.width =", rect.width, "| rect.color =", rect.color)   # vérifie en relisant les attributs
         with warnings.catch_warnings(record=True) as w:   # l’ancien get_foo / set_foo émet un avertissement
             warnings.simplefilter("always")
             rect.set_width(4.0)   # style ancien : fonctionne mais émet un DeprecationWarning
             print("legacy warning =", [str(x.message)[:24] for x in w])   # jette un œil au texte de l’avertissement
-        win.play(Wait(0.5))   # pause de 0,5 s
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -189,8 +190,8 @@ class SetDefaultDemo(Scene):
         trio.arrange(RIGHT, buff=0.8)   # les aligne pour que la différence de taille soit évidente
         self.add(trio)   # les ajoute à la scène
         print("side length:", before.width, after.width, back.width)   # 2.0 1.0 2.0
-        win.play(FadeIn(trio), run_time=0.6)   # fondu d’entrée du groupe entier
-        win.play(Wait(0.5))   # pause de 0,5 s
+        win.play(FadeIn(trio), run_time=1.2)   # fondu d’entrée du groupe entier
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -233,22 +234,6 @@ class WideCircle(Circle):   # sous-classe personnalisée : modifie la forme dans
         self.stretch(1.6, 0)   # puis l’étire horizontalement en une « ellipse large »
 
 
-class HooksDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # crée une fenêtre RTM
-        win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
-        wc = WideCircle(radius=0.9, color=GREEN)   # sous-classe personnalisée : étirée après génération
-        c = Circle(radius=0.9, color=BLUE)   # un cercle ordinaire pour comparaison
-        duo = VGroup(wc, c)   # les deux cercles regroupés
-        duo.arrange(DOWN, buff=0.6)   # les empile verticalement
-        self.add(duo)   # les ajoute à la scène
-        win.play(FadeIn(duo), run_time=0.5)   # fondu d’entrée : l’ellipse large est en haut
-        c.reset_points()   # vide tous les sommets : le cercle disparaît
-        win.play(Wait(0.5))   # pause de 0,5 s pour le voir disparaître
-        c.generate_points()   # régénère la forme : le cercle par défaut réapparaît à l’origine
-        c.init_colors()   # réinitialise le style à partir de « color »
-        win.play(Wait(0.5))   # pause de 0,5 s pour voir le résultat
-        win.close()   # ferme la fenêtre RTM
 ```
 
 Ce que fait ce code : le `WideCircle` personnalisé surcharge `generate_points`, en générant d’abord le cercle par défaut puis en l’étirant de 1,6× horizontalement, de sorte que l’objet du haut à l’écran est une ellipse large et le cercle ordinaire du bas sert de comparaison. Les trois hooks sont ensuite appelés dans l’ordre sur le cercle ordinaire :

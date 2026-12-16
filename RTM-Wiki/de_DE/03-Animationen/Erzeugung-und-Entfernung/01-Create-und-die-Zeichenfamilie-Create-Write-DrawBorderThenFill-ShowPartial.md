@@ -51,29 +51,29 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene „self“ an das RTM-Fenster „win“ binden
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # Titel schreiben
+        win.play(Write(title), run_time=1.0)   # Titel schreiben
 
         l1 = Text("Create(mobject, lag_ratio=0.3, introducer=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.3, rate_func=smooth, remover=False, ...)",
+        l2 = Text("         run_time=2.1, rate_func=smooth, remover=False, ...)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # zweizeilige „Create“-Signaturbeschriftung
         obj1 = Text("Create", font_size=52, color=BLUE).next_to(lab1, DOWN, buff=0.7)   # die Strich für Strich gezeichneten Buchstaben
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # Beschriftung blendet von unten ein
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # Beschriftung blendet von unten ein
         win.play(
             Create(obj1,                               # Parameter „mobject“
                    lag_ratio=0.3,                      # Parameter „lag_ratio“: Buchstaben werden nacheinander gezeichnet
                    introducer=True,                    # Parameter „introducer“
-                   run_time=1.3,                       # Parameter „run_time“
+                   run_time=2.1,                       # Parameter „run_time“
                    rate_func=smooth,                   # Parameter „rate_func“
                    remover=False,                      # Parameter „remover“: nach dem Zeichnen beibehalten
                    name="Create(Text)",                # Parameter „name“
                    suspend_mobject_updating=True,      # Parameter „suspend_mobject_updating“
                    reverse_rate_function=False,        # Parameter „reverse_rate_function“
                    use_override=True),                 # Parameter „use_override“
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # RTM-Fenster schließen
 ```
 
@@ -121,26 +121,26 @@ class WriteDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene „self“ an das RTM-Fenster „win“ binden
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # Titel schreiben
+        win.play(Write(title), run_time=1.0)   # Titel schreiben
 
         l3 = Text("Write(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.5, lag_ratio=0.2, stroke_width=2, ...)",
+        l4 = Text("        run_time=2.4, lag_ratio=0.2, stroke_width=2, ...)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # zweizeilige „Write“-Signaturbeschriftung
         obj2 = Text("Hello Manim", font_size=48, color=GREEN).next_to(lab2, DOWN, buff=0.7)   # der zu schreibende Text
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # Beschriftung blendet von unten ein
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # Beschriftung blendet von unten ein
         win.play(
             Write(obj2,                                # Parameter „vmobject“
                   rate_func=linear,                    # Parameter „rate_func“: Handschrift mit konstanter Geschwindigkeit
                   reverse=False,                       # Parameter „reverse“: in Vorwärtsreihenfolge schreiben
-                  run_time=1.5,                        # Parameter „run_time“: überschreibt den automatischen Wert
+                  run_time=2.4,                        # Parameter „run_time“: überschreibt den automatischen Wert
                   lag_ratio=0.2,                       # Parameter „lag_ratio“: überschreibt den automatischen Wert
                   stroke_width=2,                      # Parameter „stroke_width“
                   stroke_color=None),                  # Parameter „stroke_color“
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # RTM-Fenster schließen
 ```
 
@@ -185,9 +185,9 @@ class BorderFillDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene „self“ an das RTM-Fenster „win“ binden
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # Titel schreiben
+        win.play(Write(title), run_time=1.0)   # Titel schreiben
 
-        l5 = Text("DrawBorderThenFill(vmobject, run_time=1.8,",
+        l5 = Text("DrawBorderThenFill(vmobject, run_time=2.9,",
                   font_size=30, color=GREY_B)
         l6 = Text("    rate_func=double_smooth, stroke_width=6,",
                   font_size=30, color=GREY_B)
@@ -196,18 +196,18 @@ class BorderFillDemo(Scene):
         lab3 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # dreizeilige Signaturbeschriftung
         obj3 = (Square(side_length=1.8, color=ORANGE)
                 .set_fill(ORANGE, 1.0).next_to(lab3, DOWN, buff=0.6))   # das gefüllte orangefarbene Quadrat
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # Beschriftung blendet von unten ein
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # Beschriftung blendet von unten ein
         win.play(
             DrawBorderThenFill(                        # Parameter „vmobject“
                 obj3,
-                run_time=1.8,                          # Parameter „run_time“
+                run_time=2.9,                          # Parameter „run_time“
                 rate_func=double_smooth,               # Parameter „rate_func“: ein Glättungsdurchlauf pro Stufe
                 stroke_width=6,                        # Parameter „stroke_width“: eine dickere Kontur
                 stroke_color=BLUE,                     # Parameter „stroke_color“: eine blaue Kontur
                 introducer=True),                      # Parameter „introducer“
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # RTM-Fenster schließen
 ```
 
@@ -250,19 +250,19 @@ class ShowPartialDemo(Scene):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene „self“ an das RTM-Fenster „win“ binden
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
-        win.play(Write(title), run_time=0.5)   # Titel schreiben
+        win.play(Write(title), run_time=1.0)   # Titel schreiben
 
-        l8 = Text("ShowPartial(mobject, run_time=1.3, introducer=True)",
+        l8 = Text("ShowPartial(mobject, run_time=2.1, introducer=True)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # Signaturbeschriftung
         obj4 = Circle(radius=0.7, color=GREEN).next_to(l8, DOWN, buff=0.7)   # der Frame für Frame gezeichnete Kreis
-        win.play(FadeIn(l8, shift=DOWN), run_time=0.4)   # Beschriftung blendet von unten ein
+        win.play(FadeIn(l8, shift=DOWN), run_time=0.9)   # Beschriftung blendet von unten ein
         win.play(
             ShowPartial(obj4,                          # Parameter „mobject“
-                        run_time=1.3,                  # Parameter „run_time“
+                        run_time=2.1,                  # Parameter „run_time“
                         introducer=True),              # Parameter „introducer“
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0,6 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # RTM-Fenster schließen
 ```
 

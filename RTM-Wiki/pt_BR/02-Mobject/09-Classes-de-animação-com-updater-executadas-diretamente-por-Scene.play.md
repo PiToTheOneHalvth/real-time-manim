@@ -26,7 +26,7 @@ Um ponto amarelo atravessa a tela. No segundo play o ponto volta e `UpdateFromFu
 
 ```python
 from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT
+    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromFunc
 
@@ -42,10 +42,15 @@ class UpdateFromFuncDemo(Scene):
         def follow(m):   # chamada a cada quadro durante a animação: fixa o rótulo acima do ponto e mostra a coordenada x do ponto
             m.move_to(dot.get_center() + UP * 1.2)
             m.set_value(round(float(dot.get_x()), 2))
+        cap = Text("no UpdateFromFunc yet: dot moves, readout stays", font_size=24,
+                   color=GREY_B).to_edge(DOWN)   #pass 1: deliberately not hooked up; the readout is dead
+        self.add(cap)
+        win.play(dot.animate.shift(RIGHT * 8.0), run_time=2.0)   #dot crosses the screen (label not hooked up yet)
+        cap.become(Text("with UpdateFromFunc: readout refreshes every frame", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=2.0)   #driven every frame for the whole animation
+        win.play(Wait(1.6))   #wait 2.5s
 
-        win.play(dot.animate.shift(RIGHT * 8.0), run_time=1.2)   # o ponto atravessa a tela (rótulo ainda não vinculado)
-        win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=1.2)   # conduz o rótulo a cada quadro durante toda a animação
-        win.play(Wait(0.3))   # pausa 0.3s
         win.close()   # fecha a janela RTM
 ```
 
@@ -83,7 +88,7 @@ Um quadrado azul se move do centro para a direita ao longo de 1 segundo enquanto
 
 ```python
 from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT
+    BLUE, RED, RIGHT, UpdateFromAlphaFunc
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import UpdateFromAlphaFunc, interpolate_color
 
@@ -99,8 +104,8 @@ class UpdateAlphaDemo(Scene):
             m.set_color(interpolate_color(BLUE, RED, alpha))
             m.move_to(start + alpha * RIGHT * 3.0)
 
-        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.0)   # alpha vai de 0→1 após rate_func
-        win.play(Wait(0.3))   # pausa 0.3s
+        win.play(UpdateFromAlphaFunc(sq, morph, suspend_mobject_updating=False), run_time=1.7)   # alpha vai de 0→1 após rate_func
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -137,7 +142,7 @@ Um pequeno círculo roxo fica inicialmente acima de um quadrado verde; executar 
 
 ```python
 from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT
+    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim import MaintainPositionRelativeTo
 
@@ -149,8 +154,8 @@ class MaintainDemo(Scene):
         sat = Circle(color=PURPLE, radius=0.35)   # satélite
         sat.next_to(ref, UP, buff=0.25)   # encaixa-o acima da referência primeiro: esta é a posição relativa a manter
         self.add(ref, sat)   # adiciona à cena
-        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=1.2)   # a posição relativa se mantém: eles se movem juntos
-        win.play(Wait(0.3))   # pausa 0.3s
+        win.play(MaintainPositionRelativeTo(sat, ref), ref.animate.shift(RIGHT * 7.0), run_time=2.0)   # a posição relativa se mantém: eles se movem juntos
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 

@@ -62,34 +62,21 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #बाईं ओर का लक्ष्य
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #दाईं ओर का लक्ष्य
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #व्यूफ़ाइंडर की ऊँचाई और चौड़ाई (चित्र के अंदर रखा गया: ज़ूम इन करने पर किनारे से चिपका लेबल स्क्रीन से बाहर चला जाता है)
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #दोनों वर्ग और रीडिंग दृश्य में जोड़ें
-        win.play(FadeIn(a, b), run_time=0.5)   #दोनों वर्ग फ़ेड इन होते हैं: इस समय अभी भी डिफ़ॉल्ट फ़्रेम
-        win.play(Wait(0.4))   #0.4s रोकें
+        win.play(FadeIn(a, b), run_time=1.0)   #दोनों वर्ग फ़ेड इन होते हैं: इस समय अभी भी डिफ़ॉल्ट फ़्रेम
+        win.play(Wait(0.9))   #1.6s रोकें
         cam.frame_height = self.HEIGHT   #ऊँचाई बदलें
         cam.frame_width = self.HEIGHT * 16 / 9   #चौड़ाई को 16:9 पर मिलाने के लिए बदलें: केवल जोड़ी में असाइन करने से आनुपातिक ज़ूम मिलता है
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #रीडिंग रीफ़्रेश करें
-        win.play(Wait(1.0))   #ज़ूम-इन चित्र देखने के लिए 1.0s रोकें
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #refresh the readout
+        win.play(Wait(1.7))   #hold 1.7s to see the zoomed picture
         win.close()   #RTM विंडो बंद करें
 
 
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
-        cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #बाईं ओर का लक्ष्य
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #दाईं ओर का लक्ष्य
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #व्यूफ़ाइंडर केंद्र
-        self.add(a, b, info)   #दोनों वर्ग और रीडिंग दृश्य में जोड़ें
-        win.play(FadeIn(a, b), run_time=0.5)   #दोनों वर्ग फ़ेड इन होते हैं
-        win.play(Wait(0.4))   #0.4s रोकें
-        cam.frame_center = b   #व्यूफ़ाइंडर केंद्र को लाल वर्ग पर ले जाएँ (निर्देशांक सरणी भी स्वीकार होती है)
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #रीडिंग रीफ़्रेश करें
-        win.play(Wait(1.0))   #1.0s रोकें: कैमरा दाईं ओर पैन करता है
-        win.close()   #RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: पहला सेगमेंट पहले डिफ़ॉल्ट फ़्रेम (`8.00 × 14.22`) पर 5 इकाई की दूरी पर दो वर्ग दिखाता है, फिर `frame_height` को 4.0 और `frame_width` को 16:9 पर 7.11 सेट करता है — दोनों असाइन करने से ही एक साफ़ आनुपातिक ज़ूम मिलता है, चित्र तुरंत 2× क्लोज़-अप बन जाता है, और रीडिंग साथ-साथ रीफ़्रेश हो जाती है।
@@ -142,41 +129,13 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #नीचे का छोटा बिंदु
         )   #तीनों ऑब्जेक्ट एक समूह के रूप में
         self.add(group)   #तीनों ऑब्जेक्ट दृश्य में जोड़ें
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #एनीमेशन के साथ ज़ूम इन करें ताकि तीनों ऑब्जेक्ट ठीक से फ़्रेम हों
-        win.play(Wait(0.6))   #0.6s रोकें
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #एनीमेशन के साथ ज़ूम इन करें ताकि तीनों ऑब्जेक्ट ठीक से फ़्रेम हों
+        win.play(Wait(1.6))   #1.6s रोकें
         win.close()   #RTM विंडो बंद करें
 
 
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
-        cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #बाईं ओर का वर्ग
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #दाईं ओर का वृत्त
-            Dot(color=YELLOW).shift(DOWN * 2),   #नीचे का छोटा बिंदु
-        )   #तीनों ऑब्जेक्ट एक समूह के रूप में
-        self.add(group)   #तीनों ऑब्जेक्ट दृश्य में जोड़ें
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False: तुरंत प्रभावी होता है, चित्र सीधे वहाँ पहुँच जाता है
-        win.play(Wait(1.0))   #1.0s रोकें
-        win.close()   #RTM विंडो बंद करें
 
 
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #manim विंडो "self" को RTM विंडो "win" से बाँधें
-        cam = self.camera   #MovingCameraScene का अंतर्निहित चलायमान कैमरा
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #बहुत बाईं ओर का एक वर्ग
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #दाईं ओर का वृत्त
-        self.add(sq, circ)   #वर्ग और वृत्त को दृश्य में जोड़ें
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #पहले वृत्त पर ज़ूम इन करें: वर्ग फ़्रेम से बाहर चला जाता है
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #वर्ग स्क्रीन से बाहर है और अनदेखा किया जाता है: कैमरा हिलता नहीं
-        win.play(Wait(0.5))   #0.5s रोकें
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #बिना किसी प्रतिबंध के: वर्ग भी गिना जाता है, इसलिए कैमरा ज़ूम आउट करता है
-        win.play(Wait(0.5))   #0.5s रोकें और समाप्त करें
-        win.close()   #RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: वीडियो में क्रम से तीन खंड हैं।

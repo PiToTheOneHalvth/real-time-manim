@@ -57,27 +57,27 @@ class AreaDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("06-get_area", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # système de coordonnées avec les numéros de graduation
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # la parabole
         lab = Text("get_area(x_range=(0,2)) + bounded_graph",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(quad), run_time=0.7)   # dessiner la parabole
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
+        win.play(Create(quad), run_time=1.3)   # dessiner la parabole
 
         area = ax.get_area(quad, x_range=(0, 2),   # « get_area » : l'aire sous la courbe jusqu'à l'axe des x
                            color=(GREEN_B, GREEN_D), opacity=1)   # paramètres « color »/« opacity » : couleur unique, liste de dégradé et opacité
-        win.play(FadeIn(area), run_time=0.6)   # l'aire en dégradé vert apparaît en fondu
-        win.play(FadeOut(area), run_time=0.3)   # la retirer pour faire de la place à la démonstration de l'aire entre deux courbes
+        win.play(FadeIn(area), run_time=1.2)   # l'aire en dégradé vert apparaît en fondu
+        win.play(FadeOut(area), run_time=0.8)   # la retirer pour faire de la place à la démonstration de l'aire entre deux courbes
 
         bound = ax.plot(lambda x: 3, color=RED)   # la deuxième courbe y=3
         area2 = ax.get_area(quad, x_range=(-1.5, 1.5),   # « get_area » plus « bounded_graph » : l'aire entre les deux courbes
                             bounded_graph=bound, color=(BLUE_C, GREEN), opacity=0.6)
-        win.play(Create(bound), run_time=0.4)   # dessiner la ligne de limite supérieure
-        win.play(FadeIn(area2), run_time=0.6)   # l'aire entre les deux lignes apparaît en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(Create(bound), run_time=0.9)   # dessiner la ligne de limite supérieure
+        win.play(FadeIn(area2), run_time=1.2)   # l'aire entre les deux lignes apparaît en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -150,29 +150,29 @@ class RiemannDemo(Scene):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("06-get_riemann_rectangles", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         ax = Axes(x_range=[-3, 3, 1], y_range=[-2, 6, 1],
                   x_length=9, y_length=5.5).add_coordinates()   # système de coordonnées avec les numéros de graduation
         quad = ax.plot(lambda x: 0.5 * x**2 - 0.5, color=BLUE)   # la parabole à approximer
         lab = Text("dx=0.25 left  ->  dx=0.5 center",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
-        win.play(Create(ax), FadeIn(lab), run_time=0.6)   # le système de coordonnées et l'étiquette entrent ensemble
-        win.play(Create(quad), run_time=0.7)   # dessiner la parabole
+        win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
+        win.play(Create(quad), run_time=1.3)   # dessiner la parabole
 
         rects = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],   # « get_riemann_rectangles » : le groupe de rectangles de somme de Riemann
                                           dx=0.25,   # paramètre « dx » : largeur des rectangles
                                           input_sample_type="left",   # paramètre « input_sample_type » : échantillonnage à l'extrémité gauche
                                           color=YELLOW)   # paramètre « color » : remplissage d'une seule couleur (l'aire négative est automatiquement inversée en couleur)
-        win.play(FadeIn(rects), run_time=0.6)   # les rectangles à l'extrémité gauche apparaissent en fondu
-        win.play(FadeOut(rects), run_time=0.3)   # les retirer et passer à l'échantillonnage au point milieu
+        win.play(FadeIn(rects), run_time=1.2)   # les rectangles à l'extrémité gauche apparaissent en fondu
+        win.play(FadeOut(rects), run_time=0.8)   # les retirer et passer à l'échantillonnage au point milieu
 
         rects2 = ax.get_riemann_rectangles(quad, x_range=[-2.5, 2.5],
                                            dx=0.5,   # plus larges, donc il y a moins de rectangles
                                            input_sample_type="center",   # échantillonnage au point milieu
                                            color=(BLUE, GREEN))   # liste multicolore : un dégradé est créé automatiquement
-        win.play(FadeIn(rects2), run_time=0.6)   # les rectangles au point milieu + dégradé apparaissent en fondu
-        win.play(Wait(0.6))   # attendre 0,6 s
+        win.play(FadeIn(rects2), run_time=1.2)   # les rectangles au point milieu + dégradé apparaissent en fondu
+        win.play(Wait(1.6))   # attendre 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

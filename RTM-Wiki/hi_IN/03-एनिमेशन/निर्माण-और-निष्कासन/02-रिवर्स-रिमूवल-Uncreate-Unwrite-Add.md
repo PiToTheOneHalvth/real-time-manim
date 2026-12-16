@@ -42,26 +42,26 @@ class UncreateDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-Uncreate", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l1 = Text("Uncreate(mobject, reverse_rate_function=True, remover=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         lag_ratio=1.0, run_time=1.2, rate_func=smooth)",
+        l2 = Text("         lag_ratio=1.0, run_time=2.0, rate_func=smooth)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो पंक्तियों वाला "Uncreate" सिग्नेचर लेबल
         sq = Square(side_length=1.6, color=BLUE).next_to(lab1, DOWN, buff=0.6)   # नीला वर्ग जिसे पहले खींचना और बाद में मिटाना है
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
-        win.play(Create(sq, run_time=1.0), run_time=1.0)   # पहले वर्ग खींचें
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(Create(sq, run_time=1.7), run_time=1.7)   # पहले वर्ग खींचें
         win.play(
             Uncreate(sq,                            # पैरामीटर "mobject"
                      reverse_rate_function=True,    # पैरामीटर "reverse_rate_function": उल्टी दिशा में चलाएँ
                      remover=True,                  # पैरामीटर "remover": मिटने के बाद दृश्य से हटा दिया जाता है
                      lag_ratio=1.0,                 # पैरामीटर "lag_ratio"
-                     run_time=1.2,                  # पैरामीटर "run_time"
+                     run_time=2.0,                  # पैरामीटर "run_time"
                      rate_func=smooth),             # पैरामीटर "rate_func"
-            run_time=1.2,
+            run_time=2.0,
         )
-        win.play(Wait(0.6))   # 0.6 सेकंड रुकें
+        win.play(Wait(1.6))   # 1.6 सेकंड रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -108,25 +108,25 @@ class UnwriteDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-Unwrite", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l3 = Text("Unwrite(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.4, lag_ratio=0.2)",
+        l4 = Text("        run_time=2.3, lag_ratio=0.2)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो पंक्तियों वाला "Unwrite" सिग्नेचर लेबल
         txt = Text("Goodbye Manim", font_size=44, color=GREEN).next_to(lab2, DOWN, buff=0.6)   # वह टेक्स्ट जिसे पहले लिखना और बाद में मिटाना है
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
-        win.play(Write(txt, rate_func=linear, run_time=1.0), run_time=1.0)   # पहले टेक्स्ट लिखें
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(Write(txt, rate_func=linear, run_time=1.7), run_time=1.7)   # पहले टेक्स्ट लिखें
         win.play(
             Unwrite(txt,                            # पैरामीटर "vmobject"
                     rate_func=linear,               # पैरामीटर "rate_func": स्थिर गति से हाथ से मिटाना
                     reverse=False,                  # पैरामीटर "reverse": गैर-डिफ़ॉल्ट, शुरुआत से मिटाएँ
-                    run_time=1.4,                   # पैरामीटर "run_time"
+                    run_time=2.3,                   # पैरामीटर "run_time"
                     lag_ratio=0.2),                 # पैरामीटर "lag_ratio"
-            run_time=1.4,
+            run_time=2.3,
         )
-        win.play(Wait(0.6))   # 0.6 सेकंड रुकें
+        win.play(Wait(1.6))   # 1.6 सेकंड रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -169,7 +169,7 @@ class AddDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-Add", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक लिखें
+        win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         l5 = Text("Add(*mobjects, run_time=0.0 instant / 0.5 hold) in Succession",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
@@ -178,16 +178,16 @@ class AddDemo(Scene):
         dot_a = Circle(radius=0.16, color=GREEN).move_to(rect.get_left() + RIGHT * 0.7)   # पहला बिंदु जिसे जोड़ा जाना है
         dot_b = Circle(radius=0.16, color=RED).move_to(rect.get_center() + RIGHT * 0.7)   # दूसरा बिंदु जिसे जोड़ा जाना है
         dot_c = Circle(radius=0.16, color=BLUE).move_to(rect.get_right() + LEFT * 0.7)   # "dot_b" के साथ उसी समूह में जोड़ा जाता है
-        win.play(FadeIn(l5, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
-        win.play(Create(rect, run_time=0.8), run_time=0.8)   # पीला बॉक्स खींचें
+        win.play(FadeIn(l5, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(Create(rect, run_time=1.5), run_time=1.5)   # पीला बॉक्स खींचें
         win.play(
             Succession(
                 Add(dot_a, run_time=0.0),           # पैरामीटर "run_time=0.0": तुरंत जोड़ा जाता है
-                Wait(0.4),                          # 0.4 सेकंड का अंतराल
-                Add(dot_b, dot_c, run_time=0.5),    # 1 से अधिक को Group में लपेटा जाता है; run_time=0.5 आधे सेकंड तक होल्ड करता है
+                Wait(0.9),                          # 0.9 सेकंड का अंतराल
+                Add(dot_b, dot_c, run_time=1.0),    # 1.7 से अधिक को Group में लपेटा जाता है; run_time=0.5 आधे सेकंड तक होल्ड करता है
             ),
         )
-        win.play(Wait(0.6))   # 0.6 सेकंड रुकें
+        win.play(Wait(1.6))   # 1.6 सेकंड रुकें
         win.close()   # RTM विंडो बंद करें
 ```
 

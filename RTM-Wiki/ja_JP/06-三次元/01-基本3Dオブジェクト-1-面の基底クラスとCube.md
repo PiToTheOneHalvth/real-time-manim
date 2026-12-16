@@ -54,13 +54,16 @@ class CubeDemo(ThreeDScene):
         a = Cube(side_length=2, fill_opacity=0.75, fill_color=BLUE)   # 既定値：辺長2、半透明の青、ストロークなし
         b = Cube(side_length=1.2, fill_color=GREEN, fill_opacity=1.0, stroke_width=6)   # 不透明の緑、太いストローク
         b.next_to(a, RIGHT, buff=1.2)   # 既定の立方体の右に配置
-        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN)   # 左下のラベル
-        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN)   # 右下のラベル
-        self.add(a, b, tag1, tag2)   # 2つの立方体とラベルをシーンに追加
+        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cubes to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 斜めからの視点に設定
-        win.play(Wait(0.8))   # 0.8秒停止して3D効果を見る
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90度の周回アニメーションで反対側を見る
-        win.play(Wait(0.4))   # 0.4秒停止して終了
+        win.play(Wait(1.5))   # 1.5秒停止して3D効果を見る
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # 90度の周回アニメーションで反対側を見る
+        win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -110,13 +113,16 @@ class PrismDemo(ThreeDScene):
         a = Prism(dimensions=[3, 2, 1])   # 既定の辺長 [x, y, z] = [3, 2, 1]
         b = Prism(dimensions=[1, 1, 3], fill_color=RED, fill_opacity=0.6)   # 背が高く細い赤のプリズム
         b.next_to(a, RIGHT, buff=1.2)   # 既定のプリズムの右に配置
-        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN)   # 左下のラベル
-        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN)   # 右下のラベル
-        self.add(a, b, tag1, tag2)   # 2つのプリズムとラベルをシーンに追加
+        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two prisms to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # 斜めからの視点に設定
-        win.play(Wait(0.8))   # 0.8秒停止して辺長の違いを見る
-        self.move_camera(theta=-150 * DEGREES, run_time=1.4)   # 90度の周回アニメーション
-        win.play(Wait(0.4))   # 0.4秒停止して終了
+        win.play(Wait(1.5))   # 1.5秒停止して辺長の違いを見る
+        self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # 90度の周回アニメーション
+        win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -161,13 +167,18 @@ class Dot3DDemo(ThreeDScene):
         big = Dot3D(2 * UR, radius=0.5, color=RED)   # 3D点をマークする大きな赤い球
         rough = Dot3D(LEFT * 2.5 + DOWN, radius=0.4, color=GREEN, resolution=(4, 2))   # 非常に低い解像度：鋭いファセット
         smooth = Dot3D(RIGHT * 2.5 + DOWN, radius=0.4, color=GREEN)   # 既定の (8, 8)：少し滑らか
-        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN)   # 左下のラベル
-        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN)   # 右下のラベル
-        self.add(big, rough, smooth, tag1, tag2)   # 3つの球とラベルをシーンに追加
+        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN, buff=1.0)   #bottom-right label
+        self.add(big, rough, smooth)   #add the three dots to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # 斜めからの視点に設定
-        win.play(Wait(0.8))   # 0.8秒停止して解像度を比較
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90度の周回アニメーション
-        win.play(Wait(0.4))   # 0.4秒停止して終了
+        win.play(Wait(1.5))   #hold 2.4s to compare resolutions
+        win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
+                 smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
+                 run_time=2.0)
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # RTMウィンドウを閉じる
 ```
 

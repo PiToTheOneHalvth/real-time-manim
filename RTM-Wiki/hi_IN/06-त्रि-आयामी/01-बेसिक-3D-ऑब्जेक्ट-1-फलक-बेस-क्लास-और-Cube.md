@@ -54,13 +54,16 @@ class CubeDemo(ThreeDScene):
         a = Cube(side_length=2, fill_opacity=0.75, fill_color=BLUE)   # डिफ़ॉल्ट: भुजा लंबाई 2, पारदर्शी नीला, कोई स्ट्रोक नहीं
         b = Cube(side_length=1.2, fill_color=GREEN, fill_opacity=1.0, stroke_width=6)   # ठोस हरा, मोटा स्ट्रोक
         b.next_to(a, RIGHT, buff=1.2)   # इसे डिफ़ॉल्ट क्यूब के दाईं ओर रखें
-        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN)   # नीचे-बाएँ लेबल
-        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN)   # नीचे-दाएँ लेबल
-        self.add(a, b, tag1, tag2)   # दोनों क्यूब और लेबल दृश्य में जोड़ें
+        tag1 = Text("default", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("solid + stroke", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two cubes to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिर्यक दृश्य सेट करें
-        win.play(Wait(0.8))   # 3D प्रभाव देखने के लिए 0.8s रुकें
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # दूसरा पक्ष देखने के लिए 90° परिक्रमा का एनिमेशन
-        win.play(Wait(0.4))   # 0.4s रुकें और समाप्त करें
+        win.play(Wait(1.5))   # 3D प्रभाव देखने के लिए 2.4s रुकें
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # दूसरा पक्ष देखने के लिए 90° परिक्रमा का एनिमेशन
+        win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -110,13 +113,16 @@ class PrismDemo(ThreeDScene):
         a = Prism(dimensions=[3, 2, 1])   # डिफ़ॉल्ट भुजा लंबाइयाँ [x, y, z] = [3, 2, 1]
         b = Prism(dimensions=[1, 1, 3], fill_color=RED, fill_opacity=0.6)   # लंबा पतला लाल प्रिज़्म
         b.next_to(a, RIGHT, buff=1.2)   # इसे डिफ़ॉल्ट प्रिज़्म के दाईं ओर रखें
-        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN)   # नीचे-बाएँ लेबल
-        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN)   # नीचे-दाएँ लेबल
-        self.add(a, b, tag1, tag2)   # दोनों प्रिज़्म और लेबल दृश्य में जोड़ें
+        tag1 = Text("[3, 2, 1]", font_size=26, color=GREY_B).next_to(a, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("[1, 1, 3]", font_size=26, color=GREY_B).next_to(b, DOWN, buff=1.0)   #bottom-right label
+        self.add(a, b)   #add the two prisms to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # तिर्यक दृश्य सेट करें
-        win.play(Wait(0.8))   # भुजा लंबाई का अंतर देखने के लिए 0.8s रुकें
-        self.move_camera(theta=-150 * DEGREES, run_time=1.4)   # 90° परिक्रमा का एनिमेशन
-        win.play(Wait(0.4))   # 0.4s रुकें और समाप्त करें
+        win.play(Wait(1.5))   # भुजा लंबाई का अंतर देखने के लिए 2.4s रुकें
+        self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # 90° परिक्रमा का एनिमेशन
+        win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -161,13 +167,18 @@ class Dot3DDemo(ThreeDScene):
         big = Dot3D(2 * UR, radius=0.5, color=RED)   # 3D बिंदु चिह्नित करने वाला बड़ा लाल गोला
         rough = Dot3D(LEFT * 2.5 + DOWN, radius=0.4, color=GREEN, resolution=(4, 2))   # अत्यंत कम रेज़ोल्यूशन: तीखे फलक
         smooth = Dot3D(RIGHT * 2.5 + DOWN, radius=0.4, color=GREEN)   # डिफ़ॉल्ट (8, 8): थोड़ा अधिक चिकना
-        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN)   # नीचे-बाएँ लेबल
-        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN)   # नीचे-दाएँ लेबल
-        self.add(big, rough, smooth, tag1, tag2)   # तीनों गोले और लेबल दृश्य में जोड़ें
+        tag1 = Text("res=(4,2)", font_size=26, color=GREY_B).next_to(rough, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("default (8,8)", font_size=26, color=GREY_B).next_to(smooth, DOWN, buff=1.0)   #bottom-right label
+        self.add(big, rough, smooth)   #add the three dots to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # तिर्यक दृश्य सेट करें
-        win.play(Wait(0.8))   # रेज़ोल्यूशन की तुलना के लिए 0.8s रुकें
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # 90° परिक्रमा का एनिमेशन
-        win.play(Wait(0.4))   # 0.4s रुकें और समाप्त करें
+        win.play(Wait(1.5))   #hold 2.4s to compare resolutions
+        win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
+                 smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
+                 run_time=2.0)
+        win.play(Wait(1.6))   #hold 1.6s to finish
         win.close()   # RTM विंडो बंद करें
 ```
 

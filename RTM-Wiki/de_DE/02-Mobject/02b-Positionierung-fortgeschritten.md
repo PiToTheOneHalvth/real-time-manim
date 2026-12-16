@@ -35,8 +35,8 @@ class BorderDemo(Scene):
         a.align_on_border(UP, buff=0.4)   # der kritische Punkt rastet an der oberen Grenze ein, Rand 0,4
         b.align_on_border(DR, buff=0.4)   # der kritische Punkt rastet an der unteren rechten Ecke ein
         self.add(a, b)   # zur Szene hinzufügen
-        win.play(FadeIn(a), FadeIn(b), run_time=0.6)   # beide Quadrate einblenden
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(FadeIn(a), FadeIn(b), run_time=1.2)   # beide Quadrate einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -78,13 +78,13 @@ class CoordsDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         sq = Square(color=BLUE, side_length=1.2, fill_opacity=0.6)   # blaues Quadrat
         self.add(sq)   # zur Szene hinzufügen
-        win.play(sq.animate.set_x(-3.0), run_time=0.5)   # set_x: x auf -3 gesetzt, y unverändert
-        win.play(sq.animate.set_y(1.5), run_time=0.5)   # set_y: y auf 1.5 gesetzt, x unverändert
-        win.play(sq.animate.set_coord(2.5, 0), run_time=0.5)   # set_coord: dim=0, d. h. x auf 2.5 gesetzt
+        win.play(sq.animate.set_x(-3.0), run_time=1.0)   # set_x: x auf -3 gesetzt, y unverändert
+        win.play(sq.animate.set_y(1.5), run_time=1.0)   # set_y: y auf 1.5 gesetzt, x unverändert
+        win.play(sq.animate.set_coord(2.5, 0), run_time=1.0)   # set_coord: dim=0, d. h. x auf 2.5 gesetzt
         sq.set_x(0.0, direction=LEFT)   # direction=LEFT: x der linken Kante auf 0 setzen (die Mitte bleibt bei 0.6 stehen)
         sq.set_z(0.5)   # set_z: z-Koordinate ändern, in einem 2D-Frame unsichtbar
         print("get_z =", sq.get_z())   # prüfen, ob z wirklich 0.5 geworden ist
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -126,10 +126,10 @@ class ArrangeDemo(Scene):
         row = VGroup(*[Square(color=c, side_length=0.8) for c in (RED, BLUE, GREEN)])   # drei Quadrate
         row.arrange(RIGHT, buff=0.35)   # Standard center=True: das Ganze zentrieren
         self.add(row)   # zur Szene hinzufügen
-        win.play(FadeIn(row), run_time=0.5)   # die Zeile einblenden
-        win.play(row.animate.arrange(DOWN, buff=0.6), run_time=0.6)   # in eine Spalte ändern, Abstand 0,6
-        win.play(row.animate.arrange(RIGHT, buff=1.0, center=False), run_time=0.6)   # center=False: nicht erneut zentrieren
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(FadeIn(row), run_time=1.0)   # die Zeile einblenden
+        win.play(row.animate.arrange(DOWN, buff=0.6), run_time=1.2)   # in eine Spalte ändern, Abstand 0,6
+        win.play(row.animate.arrange(RIGHT, buff=1.0, center=False), run_time=1.2)   # center=False: nicht erneut zentrieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -182,9 +182,9 @@ class GridDemo(Scene):
         cells = VGroup(*[Square(color=c, side_length=0.7) for c in colors])   # sechs Quadrate
         cells.arrange_in_grid(rows=2, cols=3, buff=(0.4, 0.8))   # 2 Zeilen, 3 Spalten, Zeilenabstand 0,4, Spaltenabstand 0,8
         self.add(cells)   # zur Szene hinzufügen
-        win.play(FadeIn(cells), run_time=0.6)   # das Raster einblenden: Rot, Orange, Gelb in der ersten Zeile
-        win.play(cells.animate.arrange_in_grid(rows=3, cols=2, flow_order="dr"), run_time=0.7)   # 3 Zeilen, 2 Spalten, spaltenweise füllen
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(FadeIn(cells), run_time=1.2)   # das Raster einblenden: Rot, Orange, Gelb in der ersten Zeile
+        win.play(cells.animate.arrange_in_grid(rows=3, cols=2, flow_order="dr"), run_time=1.3)   # 3 Zeilen, 2 Spalten, spaltenweise füllen
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -233,12 +233,12 @@ class SurroundReplaceDemo(Scene):
         frame = Rectangle(color=RED)   # ein leeres Rechteck
         frame.surround(txt, buff=0.25)   # surround: den Text anhand der Breite umschließen, Rand 0,25
         self.add(frame)   # zur Szene hinzufügen
-        win.play(FadeIn(frame), run_time=0.5)   # den Rahmen einblenden
+        win.play(FadeIn(frame), run_time=1.0)   # den Rahmen einblenden
         panel = Rectangle(width=1.0, height=1.0, color=BLUE, fill_opacity=0.4)   # ein kleines Quadrat
         panel.replace(txt, stretch=True)   # replace: gleiche Mitte, Breite und Höhe unabhängig voneinander an den Text angepasst
         self.add(panel)   # zur Szene hinzufügen
-        win.play(FadeIn(panel), run_time=0.5)   # die Hintergrundplatte einblenden
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(FadeIn(panel), run_time=1.0)   # die Hintergrundplatte einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -281,8 +281,8 @@ class PutEndsDemo(Scene):
         p1 = Dot(color=RED, radius=0.1).move_to(LEFT * 3 + DOWN * 1.5)   # Zielstart
         p2 = Dot(color=RED, radius=0.1).move_to(RIGHT * 1 + UP * 2)   # Zielende
         self.add(line, p1, p2)   # zur Szene hinzufügen
-        win.play(line.animate.put_start_and_end_on(p1.get_center(), p2.get_center()), run_time=0.7)   # skalieren + drehen + verschieben, um beide Enden auf den zwei Punkten zu fixieren
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(line.animate.put_start_and_end_on(p1.get_center(), p2.get_center()), run_time=1.3)   # skalieren + drehen + verschieben, um beide Enden auf den zwei Punkten zu fixieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -322,9 +322,9 @@ class OffScreenDemo(Scene):
         sq.shift(LEFT * 12)   # weit außerhalb des Frames verschieben
         print("is_off_screen =", sq.is_off_screen())   # True: vollständig außerhalb des Frames
         self.add(sq)   # zur Szene hinzufügen
-        win.play(sq.animate.shift_onto_screen(buff=0.5), run_time=0.7)   # zurück auf den Bildschirm ziehen, Rand 0,5
+        win.play(sq.animate.shift_onto_screen(buff=0.5), run_time=1.3)   # zurück auf den Bildschirm ziehen, Rand 0,5
         print("is_off_screen after pulling back =", sq.is_off_screen())   # False
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -367,9 +367,9 @@ class SpaceOutDemo(Scene):
         g = VGroup(*[Square(color=BLUE, side_length=0.7) for _ in range(3)])   # drei Quadrate
         g.arrange(RIGHT, buff=0.05)   # fast aneinanderliegend
         self.add(g)   # zur Szene hinzufügen
-        win.play(g.animate.space_out_submobjects(1.8), run_time=0.6)   # factor>1: nur der Abstand wird größer, die Quadrate wachsen nicht
-        win.play(g.animate.space_out_submobjects(0.5), run_time=0.6)   # factor<1: zusammenziehen
-        win.play(Wait(0.4))   # 0,4 s pausieren
+        win.play(g.animate.space_out_submobjects(1.8), run_time=1.2)   # factor>1: nur der Abstand wird größer, die Quadrate wachsen nicht
+        win.play(g.animate.space_out_submobjects(0.5), run_time=1.2)   # factor<1: zusammenziehen
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

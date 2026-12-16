@@ -60,51 +60,15 @@ class CtorAngleDemo(ThreeDScene):
         self.camera.add_fixed_in_frame_mobjects(cap)   #शीर्षक को स्क्रीन पर पिन करें ताकि वह कैमरा के साथ न घूमे
         cap.to_edge(UP)   #शीर्षक को चित्र के ऊपर ले जाएँ
         self.add(axes, cube, cap)   #अक्ष, क्यूब और शीर्षक को दृश्य में जोड़ें
-        win.play(FadeIn(cube), run_time=0.5)   #क्यूब फ़ेड-इन होता है: व्यू पहले से तिरछा है
-        win.play(Wait(1.2))   #1.2s रोकें: कंस्ट्रक्टर पैरामीटर से प्रारंभिक व्यू सीधे प्रभावी होता है
+        win.play(FadeIn(cube), run_time=1.0)   #क्यूब फ़ेड-इन होता है: व्यू पहले से तिरछा है
+        win.play(Wait(2.0))   #2.0s रोकें: कंस्ट्रक्टर पैरामीटर से प्रारंभिक व्यू सीधे प्रभावी होता है
         win.close()   #RTM विंडो बंद करें
 
 
-class CtorLightDemo(ThreeDScene):
-    def __init__(self, **kwargs):
         #partial के साथ "light_source_start_point" भी कंस्ट्रक्टर में पास करें: प्रकाश ऊपर-दाएँ-सामने की ओर पलट जाता है
-        super().__init__(camera_class=partial(
-            ThreeDCamera, light_source_start_point=9 * UP + 7 * RIGHT + 10 * OUT), **kwargs)
-
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
-        self.play = win.play   #एक scene विधि अंदर से self.play को कॉल करती है, इसलिए पहले इसे विंडो से जोड़ें
-        axes = ThreeDAxes()   #डिफ़ॉल्ट 3D अक्ष
-        cube = Cube(side_length=1.5).set_color(BLUE)   #संदर्भ के लिए एक नीला क्यूब
-        cap = Text("ctor light=9U+7R+10O", font_size=30, color=YELLOW)   #ऊपर कैप्शन
-        self.camera.add_fixed_in_frame_mobjects(cap)   #शीर्षक को स्क्रीन पर पिन करें
-        cap.to_edge(UP)   #शीर्षक को चित्र के ऊपर ले जाएँ
-        self.add(axes, cube, cap)   #अक्ष, क्यूब और शीर्षक को दृश्य में जोड़ें
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #केवल लाइटिंग की तुलना करने के लिए व्यू को स्पष्ट रूप से पिछले खंड के कोण पर वापस सेट करें
-        win.play(FadeIn(cube), run_time=0.5)   #क्यूब फ़ेड-इन होता है: इसके हल्के/गहरे फलक पिछले खंड के विपरीत हैं
-        win.play(Wait(1.0))   #1.0s रोकें
-        win.close()   #RTM विंडो बंद करें
 
 
-class CtorShadingDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
-        self.play = win.play   #एक scene विधि अंदर से self.play को कॉल करती है, इसलिए पहले इसे विंडो से जोड़ें
-        axes = ThreeDAxes()   #डिफ़ॉल्ट 3D अक्ष
-        cube = Cube(side_length=1.5).set_color(BLUE)   #संदर्भ के लिए एक नीला क्यूब
-        cap = Text("should_apply_shading=True", font_size=30, color=YELLOW)   #ऊपर कैप्शन
-        self.camera.add_fixed_in_frame_mobjects(cap)   #शीर्षक को स्क्रीन पर पिन करें
-        cap.to_edge(UP)   #शीर्षक को चित्र के ऊपर ले जाएँ
-        self.add(axes, cube, cap)   #अक्ष, क्यूब और शीर्षक को दृश्य में जोड़ें
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #व्यू को स्पष्ट रूप से सेट करें
-        win.play(FadeIn(cube), run_time=0.5)   #क्यूब फ़ेड-इन होता है: फलकों की चमक अलग-अलग है
-        win.play(Wait(0.7))   #0.7s रोकें
-        self.camera.should_apply_shading = False   #शेडिंग बंद करें: सभी फलक एक ही रंग के हो जाते हैं
-        cap.become(Text("should_apply_shading=False", font_size=30, color=YELLOW).to_edge(UP))   #तदनुसार कैप्शन टेक्स्ट बदलें
-        win.play(Wait(1.0))   #सपाट रंग देखने के लिए 1.0s रोकें
-        win.close()   #RTM विंडो बंद करें
+
 ```
 
 यह कोड क्या करता है: तीन तुलनात्मक खंड।
@@ -173,54 +137,18 @@ class ViewZoomDemo(ThreeDScene):
         cam.add_fixed_in_frame_mobjects(info)   #रीडिंग्स को भी स्क्रीन पर पिन करें
         self.add(axes, cube, cap, info)   #अक्ष, क्यूब, शीर्षक और रीडिंग्स को दृश्य में जोड़ें
         self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #व्यू को स्पष्ट रूप से सेट करें
-        win.play(FadeIn(cube), run_time=0.5)   #क्यूब फ़ेड-इन होता है
+        win.play(FadeIn(cube), run_time=1.0)   #क्यूब फ़ेड-इन होता है
         cam.set_focal_distance(18.0)   #फ़ोकल लंबाई बदलें: तुरंत प्रभावी होती है
         cam.set_zoom(1.15)   #ज़ूम बदलें: तुरंत प्रभावी होता है
         info.become(Text("phi=%.2f theta=%.2f gamma=%.2f zoom=%.2f focal=%.1f" % (
             cam.get_phi(), cam.get_theta(), cam.get_gamma(), cam.get_zoom(), cam.get_focal_distance()),
             font_size=24, color=WHITE).next_to(cap, DOWN))   #रीडिंग्स रीफ़्रेश करें
-        win.play(Wait(1.2))   #ज़ूम-इन चित्र देखने के लिए 1.2s रोकें
+        win.play(Wait(2.0))   #ज़ूम-इन चित्र देखने के लिए 2.0s रोकें
         win.close()   #RTM विंडो बंद करें
 
 
-class ViewTrackerDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
-        self.play = win.play   #एक scene विधि अंदर से self.play को कॉल करती है, इसलिए पहले इसे विंडो से जोड़ें
-        cam = self.camera   #ThreeDScene का अंतर्निहित ThreeDCamera
-        axes = ThreeDAxes()   #डिफ़ॉल्ट 3D अक्ष
-        cube = Cube(side_length=1.5).set_color(BLUE)   #संदर्भ के लिए एक नीला क्यूब
-        cap = Text("get_value_trackers()[1].animate.set_value(-1.2)", font_size=26, color=YELLOW)   #ऊपर कैप्शन
-        cam.add_fixed_in_frame_mobjects(cap)   #शीर्षक को स्क्रीन पर पिन करें
-        cap.to_edge(UP)   #शीर्षक को चित्र के ऊपर ले जाएँ
-        self.add(axes, cube, cap)   #अक्ष, क्यूब और शीर्षक को दृश्य में जोड़ें
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #व्यू को स्पष्ट रूप से सेट करें
-        trackers = cam.get_value_trackers()   #5 ValueTrackers: phi, theta, focal_distance, gamma, zoom
-        win.play(FadeIn(cube), run_time=0.5)   #क्यूब फ़ेड-इन होता है
-        win.play(trackers[1].animate.set_value(-1.2), run_time=1.0)   #theta tracker को animate करें: कैमरा चक्कर लगाता है
-        win.play(Wait(0.6))   #0.6s रोकें और समाप्त करें
-        win.close()   #RTM विंडो बंद करें
 
 
-class ViewAngleDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
-        self.play = win.play   #एक scene विधि अंदर से self.play को कॉल करती है, इसलिए पहले इसे विंडो से जोड़ें
-        cam = self.camera   #ThreeDScene का अंतर्निहित ThreeDCamera
-        axes = ThreeDAxes()   #डिफ़ॉल्ट 3D अक्ष
-        cube = Cube(side_length=1.5).set_color(BLUE)   #संदर्भ के लिए एक नीला क्यूब
-        cap = Text("set_phi(0.6) / set_gamma(0.25)", font_size=28, color=YELLOW)   #ऊपर कैप्शन
-        cam.add_fixed_in_frame_mobjects(cap)   #शीर्षक को स्क्रीन पर पिन करें
-        cap.to_edge(UP)   #शीर्षक को चित्र के ऊपर ले जाएँ
-        self.add(axes, cube, cap)   #अक्ष, क्यूब और शीर्षक को दृश्य में जोड़ें
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #व्यू को स्पष्ट रूप से सेट करें
-        win.play(FadeIn(cube), run_time=0.5)   #क्यूब फ़ेड-इन होता है
-        cam.set_phi(0.6)   #ध्रुवीय कोण बदलें: तुरंत प्रभावी होता है, अधिक उथला टॉप-डाउन रूप
-        cam.set_gamma(0.25)   #रोल कोण बदलें: तुरंत प्रभावी होता है, चित्र व्यू अक्ष के चारों ओर घूमता है
-        win.play(Wait(1.2))   #जंप के बाद का व्यू देखने के लिए 1.2s रोकें
-        win.close()   #RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: प्रत्येक खंड एक प्रकार का उपयोग दिखाता है।
@@ -282,13 +210,13 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #लेबल: केवल ओरिएंटेशन लॉक है, स्थिति 3D स्पेस में रहती है
         self.add(axes, cube, tag, title)   #चारों ऑब्जेक्ट्स को दृश्य में जोड़ें: कैमरे का add_fixed_* केवल ड्रॉ मोड रजिस्टर करता है, आपके लिए जोड़ता नहीं
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #व्यू को स्पष्ट रूप से सेट करें
-        win.play(Wait(0.8))   #दोनों ऑब्जेक्ट्स की स्थिति देखने के लिए 0.8s रोकें
-        self.move_camera(theta=-140 * DEGREES, run_time=1.6)   #90° चक्कर: शीर्षक टस से मस नहीं होता, लेबल क्यूब के साथ चित्र में आगे बढ़ता है
-        win.play(Wait(0.4))   #0.4s रोकें
+        win.play(Wait(1.5))   #दोनों ऑब्जेक्ट्स की स्थिति देखने के लिए 2.4s रोकें
+        self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #90° चक्कर: शीर्षक टस से मस नहीं होता, लेबल क्यूब के साथ चित्र में आगे बढ़ता है
+        win.play(Wait(0.9))   #1.6s रोकें
         cam.remove_fixed_in_frame_mobjects(title)   #स्क्रीन पिनिंग पूर्ववत करें
         cam.remove_fixed_orientation_mobjects(tag)   #ओरिएंटेशन लॉक पूर्ववत करें
-        self.move_camera(theta=-190 * DEGREES, run_time=1.4)   #एक बार और परिक्रमा: दोनों ऑब्जेक्ट्स साधारण 3D ऑब्जेक्ट्स बन जाते हैं
-        win.play(Wait(0.4))   #0.4s रोकें और समाप्त करें
+        self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #एक बार और परिक्रमा: दोनों ऑब्जेक्ट्स साधारण 3D ऑब्जेक्ट्स बन जाते हैं
+        win.play(Wait(1.6))   #1.6s रोकें और समाप्त करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -347,31 +275,10 @@ class ProjectDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN)   #प्रोजेक्शन परिणाम स्क्रीन पर रखें
         cam.add_fixed_in_frame_mobjects(info)   #रीडिंग्स को स्क्रीन पर पिन करें
         self.add(info)   #रीडिंग्स को दृश्य में जोड़ें
-        win.play(Wait(1.2))   #प्रोजेक्शन मान देखने के लिए 1.2s रोकें
+        win.play(Wait(2.0))   #प्रोजेक्शन मान देखने के लिए 2.0s रोकें
         win.close()   #RTM विंडो बंद करें
 
 
-class ExponentialDemo(ThreeDScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
-        win.scene = self   #"self" नाम की manim विंडो को "win" नाम की RTM विंडो से बाइंड करें
-        self.play = win.play   #एक scene विधि अंदर से self.play को कॉल करती है, इसलिए पहले इसे विंडो से जोड़ें
-        cam = self.camera   #ThreeDScene का अंतर्निहित ThreeDCamera
-        axes = ThreeDAxes()   #डिफ़ॉल्ट 3D अक्ष
-        near = Cube(side_length=1.2).set_color(BLUE)   #पास वाला क्यूब
-        far = Cube(side_length=1.2).set_color(GREEN).shift(DOWN * 2.5 + RIGHT * 2.5)   #दूर वाला क्यूब
-        cap = Text("exponential_projection=False", font_size=28, color=YELLOW)   #ऊपर कैप्शन
-        cam.add_fixed_in_frame_mobjects(cap)   #शीर्षक को स्क्रीन पर पिन करें
-        cap.to_edge(UP)   #शीर्षक को चित्र के ऊपर ले जाएँ
-        self.add(axes, near, far, cap)   #अक्ष, दोनों क्यूब और शीर्षक को दृश्य में जोड़ें
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-60 * DEGREES)   #व्यू को स्पष्ट रूप से सेट करें
-        cam.set_focal_distance(6.0)   #फ़ोकल लंबाई पास खींचें: मजबूत परिप्रेक्ष्य, ताकि दोनों प्रोजेक्शन का अंतर दिखे
-        win.play(FadeIn(near, far), run_time=0.5)   #दोनों क्यूब फ़ेड-इन होते हैं
-        win.play(Wait(0.8))   #साधारण प्रोजेक्शन देखने के लिए 0.8s रोकें
-        cam.exponential_projection = True   #एक्सपोनेंशियल प्रोजेक्शन पर स्विच करें: दूर की वस्तुएँ अब अधिक बड़ी नहीं दिखतीं
-        cap.become(Text("exponential_projection=True", font_size=28, color=YELLOW).to_edge(UP))   #तदनुसार कैप्शन टेक्स्ट बदलें
-        win.play(Wait(1.0))   #तुलना करने के लिए 1.0s रोकें
-        win.close()   #RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: खंड 1 मूल बिंदु और दो इकाई सदिशों `RIGHT` तथा `UP` को स्क्रीन निर्देशांकों में प्रोजेक्ट करके प्रिंट करता है — ध्यान दें कि प्रोजेक्शन **वर्तमान व्यू** के लिए गणना किया जाता है, इसलिए तिरछा व्यू सेट होने के बाद ही इसे पूछना अर्थपूर्ण है।

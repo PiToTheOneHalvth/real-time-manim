@@ -35,10 +35,10 @@ class ScaleDemo(Scene):
         sq = Square(color=BLUE, side_length=1.6, fill_opacity=0.5)   # carré bleu
         anchor = Dot(color=RED, radius=0.08).move_to(RIGHT * 2.5)   # marqueur du pivot de mise à l'échelle
         self.add(sq, anchor)   # les ajoute à la scène
-        win.play(sq.animate.scale(1.6), run_time=0.6)   # par défaut, met à l'échelle autour de son propre centre
-        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=0.6)   # met à l'échelle autour du point rouge : la position du point reste inchangée
-        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=0.6)   # met à l'échelle autour du bord inférieur : le bord inférieur reste fixe
-        win.play(Wait(0.4))   # pause 0,4 s
+        win.play(sq.animate.scale(1.6), run_time=1.2)   # par défaut, met à l'échelle autour de son propre centre
+        win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=1.2)   # met à l'échelle autour du point rouge : la position du point reste inchangée
+        win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=1.2)   # met à l'échelle autour du bord inférieur : le bord inférieur reste fixe
+        win.play(Wait(1.6))   # pause 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -89,11 +89,11 @@ class RotateDemo(Scene):
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         rect = Rectangle(width=2.4, height=1.0, color=GREEN, fill_opacity=0.5)   # un rectangle : facile à voir quand il tourne
         self.add(rect)   # l'ajoute à la scène
-        win.play(rect.animate.rotate(90 * DEGREES), run_time=0.6)   # tourne de 90° autour de son propre centre (radians = 90*DEGREES)
-        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=0.6)   # tourne autour d'un point donné
-        win.play(Rotate(rect, angle=180 * DEGREES), run_time=0.8)   # "animate.rotate" ne fait qu'interpoler ; pour une rotation continue, utilisez l'animation Rotate
-        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=0.6)   # tourne autour de l'origine de la scène (0, 0, 0)
-        win.play(Wait(0.4))   # pause 0,4 s
+        win.play(rect.animate.rotate(90 * DEGREES), run_time=1.2)   # tourne de 90° autour de son propre centre (radians = 90*DEGREES)
+        win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=1.2)   # tourne autour d'un point donné
+        win.play(Rotate(rect, angle=180 * DEGREES), run_time=1.5)   # "animate.rotate" ne fait qu'interpoler ; pour une rotation continue, utilisez l'animation Rotate
+        win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=1.2)   # tourne autour de l'origine de la scène (0, 0, 0)
+        win.play(Wait(1.6))   # pause 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -138,9 +138,9 @@ class FlipDemo(Scene):
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         s = Line(LEFT * 2, RIGHT * 2 + UP * 1.2, color=YELLOW)   # une ligne haute à droite et basse à gauche : un miroir est facile à voir
         self.add(s)   # l'ajoute à la scène
-        win.play(s.animate.flip(axis=UP), run_time=0.6)   # tourne de 180° autour de l'axe vertical = un miroir gauche-droite
-        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=0.6)   # tourne de 180° autour de l'axe horizontal = un miroir haut-bas, pivot à droite
-        win.play(Wait(0.4))   # pause 0,4 s
+        win.play(s.animate.flip(axis=UP), run_time=1.2)   # tourne de 180° autour de l'axe vertical = un miroir gauche-droite
+        win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=1.2)   # tourne de 180° autour de l'axe horizontal = un miroir haut-bas, pivot à droite
+        win.play(Wait(1.6))   # pause 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -183,10 +183,10 @@ class StretchDemo(Scene):
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         sq = Square(color=PURPLE, side_length=1.4, fill_opacity=0.5)   # carré violet
         self.add(sq)   # l'ajoute à la scène
-        win.play(sq.animate.stretch(2.2, 0), run_time=0.6)   # étire horizontalement uniquement : dim=0
-        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=0.6)   # écrasement selon dim=1, autour de l'origine
-        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=0.6)   # étire vers la droite, extrémité gauche fixe
-        win.play(Wait(0.4))   # pause 0,4 s
+        win.play(sq.animate.stretch(2.2, 0), run_time=1.2)   # étire horizontalement uniquement : dim=0
+        win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=1.2)   # écrasement selon dim=1, autour de l'origine
+        win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=1.2)   # étire vers la droite, extrémité gauche fixe
+        win.play(Wait(1.6))   # pause 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

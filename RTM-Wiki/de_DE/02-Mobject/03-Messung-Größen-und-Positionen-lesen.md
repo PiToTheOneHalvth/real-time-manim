@@ -33,11 +33,11 @@ class SizeDemo(Scene):
         rect = Rectangle(width=4.0, height=2.0, color=BLUE, fill_opacity=0.4)   # ein 4×2-Rechteck
         self.add(rect)   # zur Szene hinzufügen
         print("initial: width =", rect.width, "height =", rect.height, "depth =", rect.depth)   # 4.0 2.0 0.0
-        win.play(rect.animate.set(width=2.0), run_time=0.6)   # Zuweisen von "width" = eine uniforme Skalierung
+        win.play(rect.animate.set(width=2.0), run_time=1.2)   # Zuweisen von "width" = eine uniforme Skalierung
         print("after width=2.0: width =", rect.width, "height =", rect.height)   # 2.0 1.0: die Höhe skaliert ebenfalls gleichmäßig
-        win.play(rect.animate.set(height=3.0), run_time=0.6)   # Zuweisen von "height": gleichmäßiges Hochskalieren
+        win.play(rect.animate.set(height=3.0), run_time=1.2)   # Zuweisen von "height": gleichmäßiges Hochskalieren
         print("after height=3.0: width =", rect.width, "height =", rect.height)   # 6.0 3.0
-        win.play(Wait(0.4))   # 0.4 s pausieren
+        win.play(Wait(1.6))   # 1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -86,8 +86,8 @@ class EdgesDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   # einen roten Punkt auf den kritischen Punkt setzen
             print(name, "=", p.round(2))   # die Koordinate zur Prüfung ausgeben
         self.add(marks)   # die Markierungen zur Szene hinzufügen
-        win.play(FadeIn(marks), run_time=0.5)   # die fünf roten Punkte einblenden
-        win.play(Wait(0.5))   # 0.5 s pausieren
+        win.play(FadeIn(marks), run_time=1.0)   # die fünf roten Punkte einblenden
+        win.play(Wait(1.6))   # 1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -141,8 +141,8 @@ class CoordsGetDemo(Scene):
             marks.add(Dot(color=RED, radius=0.08).move_to(p))   # einen roten Punkt auf den kritischen Punkt setzen
             print(name, "=", p.round(2))   # die Koordinate zur Prüfung ausgeben
         self.add(marks)   # die Markierungen zur Szene hinzufügen
-        win.play(FadeIn(marks), run_time=0.5)   # die roten Punkte einblenden
-        win.play(Wait(0.4))   # 0.4 s pausieren
+        win.play(FadeIn(marks), run_time=1.0)   # die roten Punkte einblenden
+        win.play(Wait(1.6))   # 1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -185,8 +185,13 @@ class MeasurePointsDemo(Scene):
         print("get_all_points =", pts.shape)   # (32, 3)
         cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   # ein kleiner roter Punkt auf jedem Vertex
         self.add(cloud)   # die Punktwolke zur Szene hinzufügen
-        win.play(FadeIn(cloud), run_time=0.6)   # die Punktwolke einblenden: die Bézier-Kontrollpunkte
-        win.play(Wait(0.4))   # 0.4 s pausieren
+        cap = VGroup(
+            Text("length_over_dim = 2.40 / 2.40 / 0 (width / height / depth)", font_size=24, color=GREY_B),
+            Text("red dots = get_all_points() Bézier control points; handles lie off the circle", font_size=24, color=GREY_B),
+        ).arrange(DOWN, buff=0.12, aligned_edge=LEFT).to_edge(DOWN)   #spell out the measured values and why the red dots miss the circle
+        self.add(cap)
+        win.play(FadeIn(cloud), FadeIn(cap), run_time=1.2)   #fade in the point cloud: Bézier control points
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -251,8 +256,8 @@ class StatsDemo(Scene):
         print("reduce_across_dimension(max, 0) =", c.reduce_across_dimension(max, 0))   # Maximum über x reduzieren
         print("get_merged_array('points') =", c.get_merged_array("points").shape)   # Verkettung der Vertices der Familie
         print("get_points_defining_boundary =", c.get_points_defining_boundary().shape)   # Kontur-Stichprobenpunkte
-        win.play(FadeIn(marks), run_time=0.5)   # die roten Punkte einblenden
-        win.play(Wait(0.4))   # 0.4 s pausieren
+        win.play(FadeIn(marks), run_time=1.0)   # die roten Punkte einblenden
+        win.play(Wait(1.6))   # 1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 

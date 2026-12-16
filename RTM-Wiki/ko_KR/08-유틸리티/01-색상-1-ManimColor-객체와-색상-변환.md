@@ -60,7 +60,7 @@ class ColorParseDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ManimColor", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         vals = [ManimColor("#FF8800"), ManimColor((255, 0, 0)), ManimColor(0x00FF00),   # 16진수 문자열 / 0-255 정수 튜플 / 정수
                 ManimColor("RED"), ManimColor("BLUE", alpha=0.4)]   # 미리 정의된 색상 이름 / 색상 이름 + "alpha" 매개변수
@@ -73,9 +73,9 @@ class ColorParseDemo(Scene):
                       for c, m in zip(vals, sw)])   # 각 블록 아래: to_hex() 결과
         hint = Text("to_hex() -> '#RRGGBB'", font_size=22, color=YELLOW).to_edge(DOWN)   # 아래 행이 to_hex에서 나온다는 안내
         self.add(sw, src, hx, hint)   # 블록, 두 라벨 행, 안내를 씬에 추가
-        win.play(FadeIn(sw), run_time=0.6)   # 블록 전체 행 페이드 인
-        win.play(FadeIn(src), FadeIn(hx), run_time=0.6)   # 소스 형태와 16진수 결과 행 페이드 인
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(FadeIn(sw), run_time=1.2)   # 블록 전체 행 페이드 인
+        win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   # 소스 형태와 16진수 결과 행 페이드 인
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -133,7 +133,7 @@ class ColorDepthDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-darker-lighter", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         base = ManimColor("RED")   # 기본 색상: 미리 정의된 이름 "RED"
         cols = [base.lighter(0.6), base.lighter(0.3), base,   # 흰색 쪽으로 두 단계 + 원본
@@ -145,9 +145,9 @@ class ColorDepthDemo(Scene):
                        for s, m in zip(labs, sw)])   # 각 블록 위에 blend 호출 라벨 표시
         note = Text("new object, original unchanged", font_size=20, color=YELLOW).to_edge(DOWN)   # "새 객체 반환" 강조
         self.add(sw, src, note)   # 블록, 라벨, 안내를 씬에 추가
-        win.play(FadeIn(sw), run_time=0.6)   # 블록 전체 행 페이드 인
-        win.play(FadeIn(src), FadeIn(note), run_time=0.6)   # 라벨과 안내 페이드 인
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(FadeIn(sw), run_time=1.2)   # 블록 전체 행 페이드 인
+        win.play(FadeIn(src), FadeIn(note), run_time=1.2)   # 라벨과 안내 페이드 인
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -187,7 +187,7 @@ class ColorGradientDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩
         title = Text("01-color_gradient", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 쓰기
+        win.play(Write(title), run_time=1.0)   # 제목 쓰기
 
         ramp6 = color_gradient([RED, YELLOW, BLUE], 6)   # 세 참조 색상을 6개로 확장
         sq6 = VGroup(*[Square(side_length=0.7, stroke_width=1).set_fill(c, 1) for c in ramp6])   # 6개의 큰 색상 블록
@@ -202,10 +202,9 @@ class ColorGradientDemo(Scene):
         lab14.next_to(sq14, UP, buff=0.22)   # 얇은 램프 위에 호출 라벨 표시
         note = Text("same reference colors, different length_of_output", font_size=19,
                     color=YELLOW).to_edge(DOWN)   # 두 행은 개수만 다름
-        self.add(sq6, lab6, sq14, lab14, note)   # 두 램프와 안내를 씬에 추가
-        win.play(FadeIn(sq6), FadeIn(lab6), run_time=0.6)   # 먼저 두꺼운 램프
-        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=0.6)   # 다음으로 얇은 램프와 안내
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(FadeIn(sq6), FadeIn(lab6), run_time=1.2)   #coarse bar first
+        win.play(FadeIn(sq14), FadeIn(lab14), FadeIn(note), run_time=1.2)   #fine bar and note next
+        win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM 창 닫기
 ```
 

@@ -41,11 +41,11 @@ class AddSoundDemo(Scene):
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   #a scene method calls self.play internally, so wire it up first
         beep = os.path.join(os.path.dirname(os.path.abspath(__file__)), "beep.wav")   #the demo "beep"
-        self.add_sound(beep, time_offset=0.5, gain=self.GAIN)   #beep once 0.5s in (louder)
+        self.add_sound(beep, time_offset=0.5, gain=self.GAIN)   #beep once 1.0s in (louder)
         dot = Circle(radius=0.9, color=ORANGE)   #a circle
         self.add(dot)   #put the circle on screen
-        win.play(Create(dot), run_time=1.0)   #draw this circle over 1.0s
-        self.add_sound(beep, time_offset=0, gain=0)   #beep once more right now (at 1.0s), with no gain, as a control
+        win.play(Create(dot), run_time=1.0)   #draw this circle over 1.7s
+        self.add_sound(beep, time_offset=0, gain=0)   #beep once more right now (at 1.7s), with no gain, as a control
         win.play(Indicate(dot), run_time=0.6)   #Indicate the circle to emphasize it, keeping time with the second sound
         win.play(Wait(0.6))   #wait 0.6s, leaving room for the sound's tail
         win.close()   #close the RTM window

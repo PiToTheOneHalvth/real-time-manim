@@ -43,7 +43,7 @@ class NumberPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩합니다
         title = Text("04-NumberPlane", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 써 넣습니다
+        win.play(Write(title), run_time=1.0)   # 제목을 써 넣습니다
 
         plane = NumberPlane(
             background_line_style={"stroke_color": TEAL, "stroke_width": 4, "stroke_opacity": 0.6},   # 매개변수 "background_line_style": 주 그리드 선의 스타일
@@ -51,9 +51,9 @@ class NumberPlaneDemo(Scene):
         )
         lab = Text("faded_line_ratio=2  (each cell -> 4)",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 매개변수 요약 라벨
-        win.play(Create(plane), run_time=1.2)   # 주 그리드 + 흐린 보조선을 그립니다
-        win.play(FadeIn(lab), run_time=0.3)   # 요약 라벨이 페이드 인합니다
-        win.play(Wait(0.6))   # 0.6초 동안 기다립니다
+        win.play(Create(plane), run_time=2.0)   # 주 그리드 + 흐린 보조선을 그립니다
+        win.play(FadeIn(lab), run_time=0.8)   # 요약 라벨이 페이드 인합니다
+        win.play(Wait(1.6))   # 1.6초 동안 기다립니다
         win.close()   # RTM 창을 닫습니다
 ```
 
@@ -95,7 +95,7 @@ class ComplexPlaneDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩합니다
         title = Text("04-ComplexPlane", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 써 넣습니다
+        win.play(Write(title), run_time=1.0)   # 제목을 써 넣습니다
 
         cplane = ComplexPlane(
             x_range=[-3, 3, 1], y_range=[-3, 3, 1],   # 범위/간격 매개변수는 NumberPlane과 동일합니다
@@ -106,11 +106,11 @@ class ComplexPlaneDemo(Scene):
         vec = cplane.get_vector([1, -2], color=GREEN)   # "get_vector": 원점에서 (1,-2)까지의 화살표
         lab = Text("n2p(2+1j) + get_vector([1,-2])",
                    font_size=24, color=GREY_B).to_edge(DOWN)   # 메서드 요약 라벨
-        win.play(Create(cplane), run_time=1.0)   # 복소 평면을 그립니다 (i 라벨 포함)
-        win.play(FadeIn(lab), run_time=0.3)   # 요약 라벨이 페이드 인합니다
-        win.play(FadeIn(d1), Write(label), run_time=0.6)   # 노란 점과 "2+i" 라벨이 등장합니다
-        win.play(GrowArrow(vec), run_time=0.6)   # 녹색 화살표가 원점에서 자라납니다
-        win.play(Wait(0.6))   # 0.6초 동안 기다립니다
+        win.play(Create(cplane), run_time=1.7)   # 복소 평면을 그립니다 (i 라벨 포함)
+        win.play(FadeIn(lab), run_time=0.8)   # 요약 라벨이 페이드 인합니다
+        win.play(FadeIn(d1), Write(label), run_time=1.2)   # 노란 점과 "2+i" 라벨이 등장합니다
+        win.play(GrowArrow(vec), run_time=1.2)   # 녹색 화살표가 원점에서 자라납니다
+        win.play(Wait(1.6))   # 1.6초 동안 기다립니다
         win.close()   # RTM 창을 닫습니다
 ```
 

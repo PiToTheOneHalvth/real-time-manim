@@ -89,26 +89,16 @@ class SceneFormDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,5s
+        win.play(Wait(0.5))   # espera 0,0.5s
         win.close()   # fecha a janela RTM
 
 
-class SceneFormInstance(SceneFormDemo):
-    TAG = "scene = instance"   # mesma cena, alterada para a forma de instância
 
 
-class SceneFormCallable(SceneFormDemo):
-    TAG = "scene = callable"   # mesma cena, alterada para a forma de callable sem argumentos
 
 
-def run_callable():
-    SceneFormCallable().construct()   # forma de callable sem argumentos: uma função que não recebe argumentos, executa a cena até o fim
 
 
-if __name__ == "__main__" and ("scene_forms" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(SceneFormDemo, out_path="scene_class.mp4", verbose=True)   # classe: a forma mais comum
-    fast_record_scene(SceneFormInstance(), out_path="scene_instance.mp4", verbose=True)   # instância: construa você mesmo e passe
-    fast_record_scene(run_callable, out_path="scene_callable.mp4", verbose=True)   # callable sem argumentos: todo o fluxo é escrito por você
 ```
 
 O que este código faz: as três subclasses apenas trocam o rótulo para `scene = class` / `scene = instance` / `scene = callable`, e o conteúdo da cena é exatamente o mesmo; então três chamadas `fast_record_scene` a gravam nas três formas **classe, instância, callable sem argumentos**, e os três clipes produzidos correspondem aos três painéis do vídeo.
@@ -140,7 +130,7 @@ class OutPathDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,5s
+        win.play(Wait(0.5))   # espera 0,0.5s
         win.close()   # fecha a janela RTM
 
 
@@ -181,17 +171,12 @@ class FpsDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,5s
+        win.play(Wait(0.5))   # espera 0,0.5s
         win.close()   # fecha a janela RTM
 
 
-class FpsDemo60(FpsDemo):
-    FPS = 60   #o mesmo cenário, pedindo 60 fps
 
 
-if __name__ == "__main__" and ("fps" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(FpsDemo, out_path="fps_30.mp4", fps=30, verbose=True)   #fps=30: sai a 30 fps (a grade de quadros também vira 30)
-    fast_record_scene(FpsDemo60, out_path="fps_60.mp4", fps=60, verbose=True)   #fps=60: o mesmo cenário, 114 quadros
 ```
 
 O que este código faz: os dois clipes só diferem em `fps=30` / `fps=60` na chamada (a cena apenas imprime o número no rótulo). A diferença está toda na linha do tempo: o de 30 fps tem 57 quadros em 1,90 s e o de 60 fps tem 114, com a mesma velocidade de movimento na tela.
@@ -280,12 +265,22 @@ class RecordSceneDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,5s
+        win.play(Wait(0.5))   # espera 0,0.5s
         win.close()   # fecha a janela RTM
 
 
 if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
     record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # gravação ao vivo com janela visível: abre uma janela, executa em tempo real
+if __name__ == "__main__" and "probes" in sys.argv[1:]:
+    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
+    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
+    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
+    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
+    try:
+        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
+    except FileExistsError as exc:
+        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
+    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 O que este código faz: o conteúdo da cena é o mesmo de antes (o rótulo é trocado para `record_scene = live window`), mas a gravação passa por `record_scene` — você verá a janela realmente aparecer e tocar a animação até o fim, o console imprime `[Record] Recording to ... at 60 fps`, e ao final ele reporta `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -294,9 +289,7 @@ A temporização do vídeo de saída corresponde à reprodução real.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> Nota: a **contagem de quadros da gravação ao vivo não tem garantia de alinhamento com a renderização offline** — ela segue o relógio de parede (incluindo o tempo de inicialização/finalização da janela), e a velocidade de captura também é limitada pelo desempenho da máquina (nesta máquina, medida em cerca de 6,5 quadros/segundo de captura; o clipe é reorganizado para 60fps pela duração real, então a imagem fica um pouco tremida mas o ritmo está correto: 130 quadros / 2,17s, em comparação com os 114 quadros / 1,90s offline).
->
-> Para saída reproduzível em nível de quadro, use `fast_record_scene`.
+> Nota: `record_scene` captura **quadro a quadro** — a thread de renderização lê o framebuffer uma vez por quadro desenhado e o envia direto ao codificador, então a contagem coincide com a renderização offline (medido nesta máquina: 114 quadros / 1,90 s). Precisa de uma janela visível; para saída exata e reproduzível sem janela, use `fast_record_scene`.
 
 ### Parâmetros do codificador (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
 
@@ -438,21 +431,15 @@ class MLWindowDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,5s
+        win.play(Wait(0.5))   # espera 0,0.5s
         win.close()   # fecha a janela RTM
 
 
-class MLWindowBig(MLWindowDemo):
-    SIZE = "MLWindow(1080, 1080)"   #muda para 1:1: a largura do quadro vira 8 conforme a razão de pixels (frame_width = 8 * w / h)
-    W, H = 1080, 1080   #saída quadrada: to_edge(UP) / centralização continuam iguais aos do ManimCE
 
 
-if __name__ == "__main__" and ("mlwindow" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(MLWindowDemo, out_path="mlwin_small.mp4", hidden=True, verbose=True)   #hidden=True: a janela nunca aparece (use sempre em tamanhos que não cabem na tela)
-    fast_record_scene(MLWindowBig, out_path="mlwin_big.mp4", hidden=True, verbose=True)   #saída 1:1: a posição dos elementos centrais é decidida por frame_width
 ```
 
-O que este código faz: `MLWindowDemo` pede `MLWindow(1920, 1080)` e `MLWindowBig` pede `MLWindow(1080, 1080)`; as duas gravações usam `hidden=True` (offline em velocidade máxima, sem popup), e o rótulo escreve na tela o tamanho pedido.
+O que este código faz: `MLWindowDemo` pede `MLWindow(960, 540)` e `MLWindowBig` pede `MLWindow(1080, 1080)`; as duas gravações usam `hidden=True` (offline em velocidade máxima, sem popup), e o rótulo escreve na tela o tamanho pedido.
 
 960×540 (16:9):
 
@@ -535,7 +522,7 @@ Esta seção não tem clipe: cada um de seus parâmetros compartilha o nome e o 
 
 A cor de fundo é a única chave de config conectada, veja [01-Qualidade-e-Saída](01-Qualidade-e-Saída.md).
 
-Status dos clipes: `scene_forms` 342 quadros / 5,70s, `out_path` 114 quadros / 1,90s, `fps-30` 57 quadros / 1,90s (30 fps), `fps-60` 114 quadros / 1,90s, `mlwindow-540` e `mlwindow-1080` 114 quadros / 1,90s cada; `record_scene` 130 quadros / 2,17s. Os dois clipes de fps ficam alinhados quadro a quadro e só diferem no número de quadros — que é justamente a prova de que a taxa foi realmente adotada.
+Status dos clipes: `scene_forms` 342 quadros / 5,70s, `out_path` 114 quadros / 1,90s, `fps-30` 57 quadros / 1,90s (30 fps), `fps-60` 114 quadros / 1,90s, `mlwindow-540` e `mlwindow-1080` 114 quadros / 1,90s cada; `record_scene` 114 quadros / 1,90s. Os dois clipes de fps ficam alinhados quadro a quadro e só diferem no número de quadros — que é justamente a prova de que a taxa foi realmente adotada.
 
 ---
 

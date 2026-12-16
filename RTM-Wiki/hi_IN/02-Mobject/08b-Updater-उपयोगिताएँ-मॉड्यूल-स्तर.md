@@ -35,8 +35,8 @@ class AlwaysRedrawDemo(Scene):
         self.add(track)   #दृश्य में जोड़ें
         bead = always_redraw(lambda: Dot(color=RED, radius=0.12).move_to(LEFT * 3.0 + alpha.get_value() * RIGHT))   #हर फ़्रेम पर वर्तमान मान से बिंदु पुनः आरेखित करें
         self.add(bead)   #दृश्य में जोड़ें (लौटाया गया मान updater जुड़ा हुआ वस्तु है)
-        win.play(alpha.animate.set_value(6.0), run_time=1.0)   #ट्रैकर चलाएँ: बिंदु पटरी पर स्थिर गति से चलता है
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(alpha.animate.set_value(6.0), run_time=1.7)   #ट्रैकर चलाएँ: बिंदु पटरी पर स्थिर गति से चलता है
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -87,8 +87,8 @@ class AlwaysFnDemo(Scene):
         tag2 = Text("f_always", font_size=24, color=GREEN)   #नीचे वाला लेबल
         f_always(tag2.next_to, lambda: sq, lambda: DOWN, buff=0.3)   #f_always: आर्ग्युमेंट जेनरेटर हर फ़्रेम पर पुनः मूल्यांकित होते हैं
         self.add(tag2)   #दृश्य में जोड़ें
-        win.play(sq.animate.shift(RIGHT * 2.5), run_time=0.8)   #दोनों लेबल, एक ऊपर एक नीचे, पूरे समय अनुसरण करते हैं
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(sq.animate.shift(RIGHT * 2.5), run_time=1.5)   #दोनों लेबल, एक ऊपर एक नीचे, पूरे समय अनुसरण करते हैं
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -142,9 +142,9 @@ class AlwaysShiftRotateDemo(Scene):
         print("assert_is_mobject_method -> None")
         always_shift(tri, direction=RIGHT, rate=1.0)   #दाईं ओर स्थिर अनुवाद: प्रति सेकंड 1.0 इकाई
         always_rotate(tri, rate=PI / 2)   #स्थिर स्व-घूर्णन: प्रति सेकंड 90°
-        win.play(Wait(1.2))   #एक साथ चलना और घूमना
+        win.play(Wait(2.0))   #एक साथ चलना और घूमना
         tri.clear_updaters()   #दोनों updater एक साथ रोकें
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
@@ -191,13 +191,13 @@ class AnimUpdaterDemo(Scene):
         sq = Square(color=BLUE, side_length=1.0).shift(LEFT * 3.5 + UP * 1.5)   #बाएँ: एक पूरे चक्कर के बाद समाप्त होता है
         self.add(sq)   #दृश्य में जोड़ें
         turn_animation_into_updater(Rotate(sq, angle=TAU), cycle=False, delay=0)   #एनिमेशन को updater में बदलें: यह दृश्य समय के साथ आगे बढ़ता है
-        win.play(Wait(0.9))   #इसे स्वयं एक पूरा चक्कर पूरा करते देखें
+        win.play(Wait(1.6))   #इसे स्वयं एक पूरा चक्कर पूरा करते देखें
         sq2 = Square(color=ORANGE, side_length=1.0).shift(RIGHT * 3.5 + UP * 1.5)   #दाएँ: अनंत लूप करता है
         self.add(sq2)   #दृश्य में जोड़ें
         cycle_animation(Rotate(sq2, angle=TAU))   #cycle=True का संक्षिप्त रूप: यह अनंत घूमता रहता है
-        win.play(Wait(0.9))   #इसे घूमते रहते देखें
+        win.play(Wait(1.6))   #इसे घूमते रहते देखें
         sq2.clear_updaters()   #इसे रोकें
-        win.play(Wait(0.4))   #0.4 सेकंड प्रतीक्षा करें
+        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 

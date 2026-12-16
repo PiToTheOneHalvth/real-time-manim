@@ -51,29 +51,29 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक Write करें
+        win.play(Write(title), run_time=1.0)   # शीर्षक Write करें
 
         l1 = Text("Create(mobject, lag_ratio=0.3, introducer=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.3, rate_func=smooth, remover=False, ...)",
+        l2 = Text("         run_time=2.1, rate_func=smooth, remover=False, ...)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो-पंक्ति "Create" सिग्नेचर लेबल
         obj1 = Text("Create", font_size=52, color=BLUE).next_to(lab1, DOWN, buff=0.7)   # स्ट्रोक दर स्ट्रोक खींचे जाने वाले अक्षर
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         win.play(
             Create(obj1,                               # पैरामीटर "mobject"
                    lag_ratio=0.3,                      # पैरामीटर "lag_ratio": अक्षर एक के बाद एक खींचे जाते हैं
                    introducer=True,                    # पैरामीटर "introducer"
-                   run_time=1.3,                       # पैरामीटर "run_time"
+                   run_time=2.1,                       # पैरामीटर "run_time"
                    rate_func=smooth,                   # पैरामीटर "rate_func"
                    remover=False,                      # पैरामीटर "remover": खींचे जाने के बाद बना रहता है
                    name="Create(Text)",                # पैरामीटर "name"
                    suspend_mobject_updating=True,      # पैरामीटर "suspend_mobject_updating"
                    reverse_rate_function=False,        # पैरामीटर "reverse_rate_function"
                    use_override=True),                 # पैरामीटर "use_override"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -121,26 +121,26 @@ class WriteDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक Write करें
+        win.play(Write(title), run_time=1.0)   # शीर्षक Write करें
 
         l3 = Text("Write(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.5, lag_ratio=0.2, stroke_width=2, ...)",
+        l4 = Text("        run_time=2.4, lag_ratio=0.2, stroke_width=2, ...)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # दो-पंक्ति "Write" सिग्नेचर लेबल
         obj2 = Text("Hello Manim", font_size=48, color=GREEN).next_to(lab2, DOWN, buff=0.7)   # लिखा जा रहा टेक्स्ट
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         win.play(
             Write(obj2,                                # पैरामीटर "vmobject"
                   rate_func=linear,                    # पैरामीटर "rate_func": स्थिर-गति handwriting
                   reverse=False,                       # पैरामीटर "reverse": सीधे क्रम में लिखें
-                  run_time=1.5,                        # पैरामीटर "run_time": स्वचालित मान को override करता है
+                  run_time=2.4,                        # पैरामीटर "run_time": स्वचालित मान को override करता है
                   lag_ratio=0.2,                       # पैरामीटर "lag_ratio": स्वचालित मान को override करता है
                   stroke_width=2,                      # पैरामीटर "stroke_width"
                   stroke_color=None),                  # पैरामीटर "stroke_color"
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -185,9 +185,9 @@ class BorderFillDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक Write करें
+        win.play(Write(title), run_time=1.0)   # शीर्षक Write करें
 
-        l5 = Text("DrawBorderThenFill(vmobject, run_time=1.8,",
+        l5 = Text("DrawBorderThenFill(vmobject, run_time=2.9,",
                   font_size=30, color=GREY_B)
         l6 = Text("    rate_func=double_smooth, stroke_width=6,",
                   font_size=30, color=GREY_B)
@@ -196,18 +196,18 @@ class BorderFillDemo(Scene):
         lab3 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # तीन-पंक्ति सिग्नेचर लेबल
         obj3 = (Square(side_length=1.8, color=ORANGE)
                 .set_fill(ORANGE, 1.0).next_to(lab3, DOWN, buff=0.6))   # भरा हुआ नारंगी वर्ग
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         win.play(
             DrawBorderThenFill(                        # पैरामीटर "vmobject"
                 obj3,
-                run_time=1.8,                          # पैरामीटर "run_time"
+                run_time=2.9,                          # पैरामीटर "run_time"
                 rate_func=double_smooth,               # पैरामीटर "rate_func": प्रत्येक चरण में एक smoothing pass
                 stroke_width=6,                        # पैरामीटर "stroke_width": अधिक मोटा outline
                 stroke_color=BLUE,                     # पैरामीटर "stroke_color": नीला outline
                 introducer=True),                      # पैरामीटर "introducer"
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -250,19 +250,19 @@ class ShowPartialDemo(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   # पेज शीर्षक
-        win.play(Write(title), run_time=0.5)   # शीर्षक Write करें
+        win.play(Write(title), run_time=1.0)   # शीर्षक Write करें
 
-        l8 = Text("ShowPartial(mobject, run_time=1.3, introducer=True)",
+        l8 = Text("ShowPartial(mobject, run_time=2.1, introducer=True)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         obj4 = Circle(radius=0.7, color=GREEN).next_to(l8, DOWN, buff=0.7)   # फ़्रेम दर फ़्रेम खींचा जाने वाला वृत्त
-        win.play(FadeIn(l8, shift=DOWN), run_time=0.4)   # लेबल नीचे से फ़ेड इन होता है
+        win.play(FadeIn(l8, shift=DOWN), run_time=0.9)   # लेबल नीचे से फ़ेड इन होता है
         win.play(
             ShowPartial(obj4,                          # पैरामीटर "mobject"
-                        run_time=1.3,                  # पैरामीटर "run_time"
+                        run_time=2.1,                  # पैरामीटर "run_time"
                         introducer=True),              # पैरामीटर "introducer"
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   # 0.6s रोकें
+        win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

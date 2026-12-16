@@ -362,10 +362,13 @@ static void tessellate_stroke(BezierPathObj *bp) {
                 }
                 float cnx = (-ty / tlen) * half_w * wind;
                 float cny = (tx / tlen) * half_w * wind;
-                if (g_vertex_count + 3 > g_rtm_budgets.max_vertices) return;
+                if (g_vertex_count + 6 > g_rtm_budgets.max_vertices) return;
                 PushVertex(prev_x, prev_y, nr, ng, nb, bp->alpha);
                 PushVertex(prev_x - prev_nx, prev_y - prev_ny, nr, ng, nb, bp->alpha);
                 PushVertex(px - cnx, py - cny, nr, ng, nb, bp->alpha);
+                PushVertex(prev_x, prev_y, nr, ng, nb, bp->alpha);
+                PushVertex(px + cnx, py + cny, nr, ng, nb, bp->alpha);
+                PushVertex(prev_x + prev_nx, prev_y + prev_ny, nr, ng, nb, bp->alpha);
                 prev_x = px; prev_y = py;
                 prev_nx = cnx; prev_ny = cny;
                 has_prev = 1;
@@ -376,7 +379,7 @@ static void tessellate_stroke(BezierPathObj *bp) {
             float ny = (tx / tlen) * half_w * wind;
 
             if (has_prev) {
-                if (g_vertex_count + 6 > g_rtm_budgets.max_vertices) return;
+                if (g_vertex_count + 12 > g_rtm_budgets.max_vertices) return;
                 PushVertex(prev_x, prev_y, nr, ng, nb, bp->alpha);
                 PushVertex(prev_x - prev_nx, prev_y - prev_ny, nr, ng, nb, bp->alpha);
                 PushVertex(px, py, nr, ng, nb, bp->alpha);
@@ -384,6 +387,18 @@ static void tessellate_stroke(BezierPathObj *bp) {
                 PushVertex(prev_x - prev_nx, prev_y - prev_ny, nr, ng, nb, bp->alpha);
                 PushVertex(px - nx, py - ny, nr, ng, nb, bp->alpha);
                 PushVertex(px, py, nr, ng, nb, bp->alpha);
+
+                /* The other half of the centered stroke.  Without these six
+                   vertices the strip covered only one side of the contour
+                   (centerline -> -normal), so a 2.7 px Write outline came out
+                   at half thickness and shifted half a pixel sideways. */
+                PushVertex(prev_x, prev_y, nr, ng, nb, bp->alpha);
+                PushVertex(px, py, nr, ng, nb, bp->alpha);
+                PushVertex(prev_x + prev_nx, prev_y + prev_ny, nr, ng, nb, bp->alpha);
+
+                PushVertex(prev_x + prev_nx, prev_y + prev_ny, nr, ng, nb, bp->alpha);
+                PushVertex(px, py, nr, ng, nb, bp->alpha);
+                PushVertex(px + nx, py + ny, nr, ng, nb, bp->alpha);
             }
 
             prev_x = px; prev_y = py;

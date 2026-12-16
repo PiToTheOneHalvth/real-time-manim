@@ -46,7 +46,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # создаёт окно RTM (по умолчанию 1920×1080@60; через w, h, fps= можно выбрать другие)
         win.scene = self   # привязывает сцену к окну (обязательно)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.0)   # рисует квадрат за 1 секунду
+        win.play(Create(sq), run_time=1.0)   # рисует квадрат за 1.7 секунду
         win.play(sq.animate.scale(1.5), run_time=1.0)   # увеличивает квадрат
         win.play(Wait(0.5))   # ждёт 0.5 секунды
         win.close()   # закрывает окно (обязательно, иначе видео никогда не попадёт на диск)

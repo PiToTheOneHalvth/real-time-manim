@@ -41,8 +41,8 @@ class CtorDemo(Scene):
         self.add(front, back)   # "front" को "back" से पहले जोड़ा गया, लेकिन ऊँची लेयर फिर भी ऊपर दिखती है
         print("color =", back.color, "| name =", back.name, "| dim =", back.dim)   # रंग, नाम, वर्टेक्स-निर्देशांक आयाम
         print("target =", front.target, "| z_index =", front.z_index, back.z_index)   # target कैश डिफ़ॉल्ट रूप से खाली है
-        win.play(FadeIn(front), FadeIn(back), run_time=0.6)   # दोनों वर्गों को साथ में फ़ेड इन करें
-        win.play(Wait(0.5))   # 0.5 सेकंड रोकें
+        win.play(FadeIn(front), FadeIn(back), run_time=1.2)   # दोनों वर्गों को साथ में फ़ेड इन करें
+        win.play(Wait(1.6))   # 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -97,8 +97,8 @@ class GroupDemo(Scene):
             VGroup(Mobject())   # "VGroup" केवल वेक्टर ऑब्जेक्ट स्वीकार करता है
         except TypeError as exc:   # खाली "Mobject" में वेक्टर डेटा नहीं होता
             print("VGroup rejects non-vector objects ->", exc)
-        win.play(FadeIn(g), run_time=0.6)   # पूरे समूह को फ़ेड इन करें
-        win.play(Wait(0.5))   # 0.5 सेकंड रोकें
+        win.play(FadeIn(g), run_time=1.2)   # पूरे समूह को फ़ेड इन करें
+        win.play(Wait(1.6))   # 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -149,14 +149,14 @@ class AddRemoveDemo(Scene):
         g = Group(box)   # पहले वर्ग को "Group" में रखें
         g.add(disc)   # add: डिस्क पूँछ में जुड़ती है, वर्ग के ऊपर दिखती है
         self.add(g)   # पूरे समूह को दृश्य में जोड़ें
-        win.play(FadeIn(g), run_time=0.5)   # फ़ेड इन: डिस्क वर्ग के केंद्र को ढकती है
+        win.play(FadeIn(g), run_time=1.0)   # फ़ेड इन: डिस्क वर्ग के केंद्र को ढकती है
         g.remove(disc)   # remove: डिस्क समूह छोड़ देती है, स्क्रीन पर केवल वर्ग बचता है
-        win.play(Wait(0.4))   # परिणाम देखने के लिए 0.4 सेकंड रोकें
+        win.play(Wait(0.9))   # परिणाम देखने के लिए 0.9 सेकंड रोकें
         g.add_to_back(disc)   # add_to_back: डिस्क सिरे पर जुड़ती है, वर्ग के नीचे दिखती है
-        win.play(Wait(0.4))   # परिणाम देखने के लिए 0.4 सेकंड रोकें
+        win.play(Wait(0.9))   # परिणाम देखने के लिए 0.9 सेकंड रोकें
         g.remove(disc)   # पहले इसे हटाएँ: insert डी-डुप्लिकेट नहीं करता, मौजूदा ऑब्जेक्ट को दूसरा संदर्भ मिल जाता है
         g.insert(1, disc)   # insert: इंडेक्स से पूँछ में सम्मिलित करें, डिस्क फिर वर्ग को ढकती है
-        win.play(Wait(0.4))   # परिणाम देखने के लिए 0.4 सेकंड रोकें
+        win.play(Wait(1.6))   # परिणाम देखने के लिए 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -210,11 +210,11 @@ class IndexingDemo(Scene):
         self.add(g)   # पूरे समूह को दृश्य में जोड़ें
         print("len(g) =", len(g))   # चिल्ड संख्या
         print("g[0] =", type(g[0]).__name__, "| g[1:3] =", type(g[1:3]).__name__)   # स्लाइस उसी प्रकार का नया समूह लौटाता है
-        win.play(g[2].animate.shift(UP * 1.2), run_time=0.5)   # इंडेक्स से निकाला गया चिल्ड सीधे एनिमेट किया जा सकता है
+        win.play(g[2].animate.shift(UP * 1.2), run_time=1.0)   # इंडेक्स से निकाला गया चिल्ड सीधे एनिमेट किया जा सकता है
         part = g[1:3]   # बीच के दो वर्ग स्लाइस करें
-        win.play(part.animate.set_color(ORANGE), run_time=0.5)   # केवल इन दोनों का रंग बदलें
+        win.play(part.animate.set_color(ORANGE), run_time=1.0)   # केवल इन दोनों का रंग बदलें
         print("iteration =", [type(m).__name__ for m in g])   # for लूप क्रम से चिल्ड्रन देता है
-        win.play(Wait(0.5))   # 0.5 सेकंड रोकें
+        win.play(Wait(1.6))   # 1.6 सेकंड रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 

@@ -46,16 +46,16 @@ class TypstDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.4)   # escribir el título
+        win.play(Write(title), run_time=0.9)   # escribir el título
 
         # —— por defecto: font_size=48, centrado; sintaxis Typst ($...$ contiene las matemáticas) ——
         t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # los parámetros "typst_code / font_size"
-        win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=0.7)
+        win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width: color general y trazo ——
         t2 = Typst("bold text #text(fill: red)[red]", font_size=40,
                    color=TEAL, stroke_width=1).move_to([0, -0.2, 0])   # los parámetros "color / stroke_width"
-        win.play(Write(t2), FadeIn(cap("color=TEAL, stroke_width=1", t2)), run_time=0.7)
+        win.play(Write(t2), FadeIn(cap("color=TEAL, stroke_width=1", t2)), run_time=1.3)
 
         # —— typst_preamble: anteponer definiciones a todo el bloque (aquí define un color) ——
         t3 = Typst("#let hot = rgb(\"#ff6600\")\nA #text(fill: hot)[hot] word",
@@ -66,8 +66,8 @@ class TypstDemo(Scene):
         # —— should_center / height: sin centrar, escalado por altura ——
         t4 = Typst("H", font_size=72, should_center=False, height=1.2)   # los parámetros "should_center / height"
         t4.move_to([4.6, 1.4, 0])
-        win.play(Write(t4), FadeIn(cap("height=1.2", t4)), run_time=0.6)
-        win.play(Wait(0.5))   # mantener para ver el resultado
+        win.play(Write(t4), FadeIn(cap("height=1.2", t4)), run_time=1.2)
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -116,7 +116,7 @@ class TypstMathDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.4)   # escribir el título
+        win.play(Write(title), run_time=0.9)   # escribir el título
 
         # —— por defecto: escribir la expresión directamente (se envuelve en $ ... $ automáticamente) ——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   # el parámetro "math_expression"
@@ -125,14 +125,14 @@ class TypstMathDemo(Scene):
         # —— los demás parámetros se pasan a Typst: color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,
                        color=ORANGE).move_to([0, -0.4, 0])   # el parámetro "**kwargs (color)"
-        win.play(Write(m2), FadeIn(cap("color=ORANGE", m2)), run_time=0.8)
+        win.play(Write(m2), FadeIn(cap("color=ORANGE", m2)), run_time=1.5)
 
         # —— fracciones / raíces cuadradas / matrices ——
         m3 = TypstMath("mat(1, 2; 3, 4)", font_size=40).move_to([-3.4, -2.2, 0])
         m4 = TypstMath("sqrt(2) approx 1.414", font_size=40).move_to([2.6, -2.2, 0])
-        win.play(Write(m3), FadeIn(cap("mat(1, 2; 3, 4)", m3)), run_time=0.7)
-        win.play(Write(m4), FadeIn(cap("sqrt(2)", m4)), run_time=0.7)
-        win.play(Wait(0.5))   # mantener para ver el resultado
+        win.play(Write(m3), FadeIn(cap("mat(1, 2; 3, 4)", m3)), run_time=1.3)
+        win.play(Write(m4), FadeIn(cap("sqrt(2)", m4)), run_time=1.3)
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
 
@@ -181,21 +181,21 @@ class AutoRouteDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("10-Typst autoroute", font_size=30, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.4)   # escribir el título
+        win.play(Write(title), run_time=0.9)   # escribir el título
 
         # —— MathTex escribe LaTeX como de costumbre; RTM lo convierte internamente a composición Typst (no hace falta LaTeX local) ——
         mt = MathTex(r"\frac{a}{b} + \sqrt{x}").move_to([0, 1.0, 0])   # el parámetro "MathTex (enrutado automático)"
-        win.play(Write(mt), FadeIn(cap("MathTex(\\frac{a}{b}+\\sqrt{x})", mt)), run_time=0.8)
+        win.play(Write(mt), FadeIn(cap("MathTex(\\frac{a}{b}+\\sqrt{x})", mt)), run_time=1.5)
 
         # —— la misma fórmula escrita con TypstMath, misma forma y posición ——
         tm = TypstMath("a/b + sqrt(x)", font_size=48).move_to([0, -0.6, 0])
-        win.play(Write(tm), FadeIn(cap("TypstMath(a/b + sqrt(x))", tm)), run_time=0.8)
+        win.play(Write(tm), FadeIn(cap("TypstMath(a/b + sqrt(x))", tm)), run_time=1.5)
 
         # —— el coloreado de partes y otras interfaces de MathTex siguen funcionando como de costumbre ——
         mt2 = MathTex(r"E = mc^2").move_to([0, -2.2, 0])
         mt2[0].set_color(YELLOW)
         win.play(Write(mt2), FadeIn(cap("MathTex part colouring as usual", mt2)), run_time=0.8)
-        win.play(Wait(0.5))   # mantener para ver el resultado
+        win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 ```
 

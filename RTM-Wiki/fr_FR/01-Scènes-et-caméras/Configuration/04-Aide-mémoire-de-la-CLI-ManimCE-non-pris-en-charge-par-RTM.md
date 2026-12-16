@@ -105,7 +105,7 @@ class QualityTiersDemo(Scene):
         self.add(rows)   # place les cinq niveaux de qualité dans la scène
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   # fait apparaître les cinq niveaux de qualité en fondu
         win.play(Write(note), run_time=0.7)   ##écrire la sortie par défaut de RTM
-        win.play(Wait(0.5))   # attend 0,5 s
+        win.play(Wait(0.5))   # attend 0,0.5 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -142,7 +142,7 @@ class CliEquivDemo(Scene):
         win.play(FadeIn(cli, shift=UP * 0.2), run_time=0.6)   # d'abord la ligne de commande
         win.play(FadeIn(same), run_time=0.4)   # puis la note au milieu
         win.play(FadeIn(call, shift=DOWN * 0.2), run_time=0.6)   # enfin l'appel RTM
-        win.play(Wait(0.5))   # attend 0,5 s
+        win.play(Wait(0.5))   # attend 0,0.5 s
         win.close()   # ferme la fenêtre RTM
 ```
 

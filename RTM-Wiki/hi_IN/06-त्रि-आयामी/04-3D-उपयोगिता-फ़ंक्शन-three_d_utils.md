@@ -56,11 +56,13 @@ class CornersDemo(ThreeDScene):
         a0 = Arrow3D(p0, p0 + 0.8 * n0, color=GREEN, thickness=0.05)   # प्रारंभ कोने पर अभिलंब तीर
         a1 = Arrow3D(p1, p1 + 0.8 * n1, color=GREEN, thickness=0.05)   # अंत कोने पर अभिलंब तीर
         tag = Text("corners(red/yellow) normals(green)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(cube, d0, d1, a0, a1, tag)   # क्यूब, कोने मार्कर और अभिलंब तीर दृश्य में जोड़ें
+        self.add(cube, d0, d1, a0, a1)   #add the cube, corner markers and normal arrows
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # मार्कर देखने के लिए 0.8s रोकें
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # 90° की परिक्रमा एनिमेट करें
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.5))   # मार्कर देखने के लिए 2.4s रोकें
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° की परिक्रमा एनिमेट करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
@@ -119,11 +121,13 @@ class FaceNormalsDemo(ThreeDScene):
             arrows.add(Arrow3D(p, p + 0.7 * n, color=GREEN, thickness=0.05))
         tag = Text("normals at idx 0 / %d / %d" % (end_idx // 2, end_idx),   # तीनों सूचकांक लेबल में डालें
                    font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(face, arrows, tag)   # इस फलक और तीन तीरों को दृश्य में जोड़ें (पूरे क्यूब की आवश्यकता नहीं)
+        self.add(face, arrows)   #add this face and three arrows (do not need the whole cube)
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(0.8))   # तीन अभिलंब तीर देखने के लिए 0.8s रोकें
-        self.move_camera(theta=-120 * DEGREES, run_time=1.2)   # 90° की परिक्रमा एनिमेट करें
-        win.play(Wait(0.4))   # 0.4s रोकें और समाप्त करें
+        win.play(Wait(1.5))   # तीन अभिलंब तीर देखने के लिए 2.4s रोकें
+        self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # 90° की परिक्रमा एनिमेट करें
+        win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 

@@ -47,19 +47,21 @@ class CodeDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("11-Code", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         # —— code_string + language: default tab_width=4, line numbers on, rectangle background ——
         c1 = Code(code_string="def f(x):\n    return x ** 2\n\nprint(f(3))",
                   language="python")   # the "code_string / language" parameters
         c1.scale(0.75).move_to([0, 0.9, 0])
-        win.play(Write(c1), FadeIn(cap('language="python"', c1)), run_time=0.8)
+        win.play(Write(c1), FadeIn(cap('language="python"', c1)), run_time=1.5)
 
         # —— tab_width / add_line_numbers / line_numbers_from ——
         c2 = Code(code_string="a = 1\nif a:\n\tprint(a)",
                   language="python", tab_width=8,   # the "tab_width" parameter
                   add_line_numbers=True, line_numbers_from=10)   # the "add_line_numbers / line_numbers_from" parameters
         c2.scale(0.75).move_to([-3.6, -1.9, 0])
+        cap2 = Text("tab_width=8, numbering from 10", font_size=18, color=GREY_B).next_to(c2, UP, buff=0.3)
+        win.play(Write(c2), FadeIn(cap2), run_time=1.3)
         win.play(Write(c2), FadeIn(cap("tab_width=8, line numbers from 10", c2)), run_time=0.7)
 
         # —— background="window" + formatter_style: a window-style background and colour scheme ——
@@ -67,7 +69,8 @@ class CodeDemo(Scene):
                   language="python", background="window",   # the "background" parameter
                   formatter_style="monokai")   # the "formatter_style" parameter
         c3.scale(0.75).move_to([3.4, -1.9, 0])
-        win.play(Write(c3), FadeIn(cap('background="window", style="monokai"', c3)), run_time=0.7)
+        cap3 = Text('background="window"', font_size=18, color=GREY_B).next_to(c3, DOWN, buff=0.3)
+        win.play(Write(c3), FadeIn(cap3), run_time=1.3)
 
         # —— background_config / paragraph_config: passing styles through ——
         c4 = Code(code_string="s = 'hi'",
@@ -75,12 +78,9 @@ class CodeDemo(Scene):
                   background_config={"stroke_color": TEAL, "fill_opacity": 0.3},   # the "background_config" parameter
                   paragraph_config={"font": "monospace"})   # the "paragraph_config" parameter
         c4.scale(0.75).move_to([0, -3.2, 0])
-        win.play(Write(c4), run_time=0.6)
-        win.play(Wait(0.5))   # hold to see the result
+        win.play(Write(c4), run_time=1.2)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
-
-
-# ===== Sample 2: Code.get_styles_list —— the available colour schemes =====
 ```
 
 What this code does: each of the four code blocks demonstrates one group of parameters.
@@ -126,22 +126,22 @@ class StylesDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("11-Code.get_styles_list", font_size=30, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.4)   # write the title
+        win.play(Write(title), run_time=0.9)   # write the title
 
         styles = Code.get_styles_list()   # the "get_styles_list()" method: returns every available colour-scheme name
         # —— the first six names go on screen one by one (which also shows there are far more than the usual few) ——
         names = VGroup(*[Text(s, font_size=22, color=GREY_B) for s in styles[:6]])
         names.arrange(DOWN, buff=0.18).move_to([-4.2, 0.4, 0])
         cnt = Text("%d styles" % len(styles), font_size=24, color=TEAL).next_to(names, DOWN, buff=0.4)
-        win.play(FadeIn(names), FadeIn(cnt), run_time=0.7)
+        win.play(FadeIn(names), FadeIn(cnt), run_time=1.3)
 
         # —— the same code block in three styles, to see the difference at a glance ——
         for i, style in enumerate(("vim", "monokai", "friendly")):
             code = Code(code_string="def f(x):\n    return x ** 2",
                         language="python", formatter_style=style)   # the "formatter_style" parameter
             code.scale(0.6).move_to([0.6 + (i % 2) * 3.2, 0.9 - i * 1.9, 0])
-            win.play(Write(code), FadeIn(cap(style, code, buff=0.2, size=16)), run_time=0.6)
-        win.play(Wait(0.5))   # hold to see the result
+            win.play(Write(code), FadeIn(cap(style, code, buff=0.2, size=16)), run_time=1.2)
+        win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
 

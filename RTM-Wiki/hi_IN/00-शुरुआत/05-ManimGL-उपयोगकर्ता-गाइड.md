@@ -34,7 +34,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # एक RTM विंडो बनाएँ (डिफ़ॉल्ट 1920×1080@60; w, h, fps= से कुछ और चुनें)
         win.scene = self   # दृश्य को विंडो से बाँधें (आवश्यक)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # 1 सेकंड में वृत्त को फ़ेड इन करें
+        win.play(FadeIn(circle), run_time=1.0)   # 1.7 सेकंड में वृत्त को फ़ेड इन करें
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # वृत्त को दाईं ओर खिसकाएँ
         win.play(Wait(0.5))   # 0.5 सेकंड प्रतीक्षा करें
         win.close()   # विंडो बंद करें (आवश्यक, अन्यथा वीडियो कभी डिस्क पर नहीं पहुँचेगा)

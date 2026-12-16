@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   #the sample-space box
         poly.divide_vertically(   #"divide_vertically": split vertically by a probability list
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   #parameter "colors": color scheme (a gradient is applied automatically)
             vect=RIGHT)   #parameter "vect": split direction
         poly.add_title("Sample space")   #"add_title": title above the box
-        win.play(Create(poly), run_time=0.8)   #draw the box and the split blocks
-        win.play(Wait(0.5))   #wait 0.5s
+        win.play(Create(poly), run_time=1.5)   #draw the box and the split blocks
+        win.play(Wait(1.0))   #wait 1.0s
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #attach a brace on the left of block 0
         t0 = b0.get_text("0.37")   #"get_text": the label next to the brace
         b2 = Brace(poly.vertical_parts[2], RIGHT)   #attach one on the right of the rightmost block
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   #the two labels fade in one after another
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   #the two labels fade in one after another
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   #page title
-        win.play(Write(title), run_time=0.5)   #write out the title
+        win.play(Write(title), run_time=1.0)   #write out the title
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   #a flatter sample space
         grid.divide_horizontally(   #"divide_horizontally": split horizontally by a probability list
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   #parameter "vect": split direction
         grid.add_title("horizontal division")   #the title states the split method (do not put `_` in the Tex)
-        win.play(Create(grid), run_time=0.8)   #draw the three blocks
-        win.play(Wait(0.5))   #wait 0.5s
+        win.play(Create(grid), run_time=1.5)   #draw the three blocks
+        win.play(Wait(1.0))   #wait 1.0s
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #one brace on the left of each row
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   #the three braces fade in together
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   #the three labels fade in together
-        win.play(Wait(0.6))   #wait 0.6s
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   #the three braces fade in together
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   #the three labels fade in together
+        win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window
 ```
 

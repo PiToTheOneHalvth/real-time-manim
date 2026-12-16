@@ -107,24 +107,18 @@ class WaitDemo(Scene):
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #RTM形式：win.play(Wait(秒数))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #manim形式：self.play経由で転送され、0.5秒待機
+            self.wait(0.5)   #manim形式：self.play経由で転送され、1.0秒待機
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #画面をフリーズするポーズ、0.3秒待機
+            self.pause(0.3)   #画面をフリーズするポーズ、0.8秒待機
         else:
             self.wait_until(lambda: True, max_time=0.3)   #条件付き待機。条件は最初のフレーム後に真なので、待機は即終了
         win.close()   #RTMウィンドウを閉じる
 
 
-class WaitSelf(WaitDemo):
-    FLAVOR = "self_wait"   #self.wait に切り替え
 
 
-class WaitPause(WaitDemo):
-    FLAVOR = "self_pause"   #self.pause に切り替え
 
 
-class WaitUntil(WaitDemo):
-    FLAVOR = "wait_until"   #self.wait_until に切り替え
 ```
 
 このコードの動作：画面上部に使用中の待機形式が表示され、正方形が0.3秒でフェードインし、その後 `FLAVOR` によって4つの待機のうち1つが選択され、その間画面は完全にフリーズします。
@@ -179,16 +173,18 @@ class UpdaterDemo(Scene):
         self.play = win.play   #シーンメソッドが内部で self.play を呼ぶため、最初に結線
         mob = Square(color=BLUE).shift(LEFT * 3 + DOWN * 2)   #mobject レベルアップデータで駆動される正方形
         via_scene = Square(color=RED).shift(RIGHT * 3 + DOWN * 2)   #シーンレベルアップデータで駆動される正方形
-        self.add(mob, via_scene)   #両方の正方形を画面に配置
-        self.add(Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP))   #左側のラベル
-        self.add(Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP))   #右側のラベル
+        lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
+        lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
+        self.add(mob, via_scene, lbl1, lbl2)   #label on the right
         mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject レベル：RTMが毎フレーム駆動し、正方形は上に動き続ける
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #シーンレベル：RTMが毎フレーム駆動
             via_scene.shift(UP * 0.03)
+            lbl2.shift(UP * 0.03)   #caption moves with the square
 
         self.add_updater(scene_updater)   #関数をシーンに登録
-        win.play(Wait(0.5))   #0.5秒待機：青い正方形と赤い正方形の両方が上に動く
+        win.play(Wait(0.5))   #1.0秒待機：青い正方形と赤い正方形の両方が上に動く
         self.remove_updater(scene_updater)   #シーンレベルアップデータを削除
         mob.clear_updaters()   #mobject レベルアップデータを削除し、青い正方形が停止
         win.play(Wait(0.5))   #さらに0.5秒待機：どちらの正方形も動かない

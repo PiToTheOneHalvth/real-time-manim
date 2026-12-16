@@ -36,7 +36,7 @@ class OpacityDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-set_opacity", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         # —— 세 가지 불투명도 수준: 0.25 / 0.6 / 1.0 (호출하지 않으면 1.0) ——
         for i, op in enumerate([0.25, 0.6, 1.0]):
@@ -44,7 +44,7 @@ class OpacityDemo(Scene):
             sq.move_to([-4.0 + i * 1.8, 1.3, 0])
             sq.set_opacity(op)   # "opacity" 매개변수: 채우기와 획이 함께 변경됩니다
             cap = Text("opacity=%.2f" % op, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # 하나씩 그리기 + 캡션
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # 하나씩 그리기 + 캡션
 
         # —— family: 동일한 VGroup에서 True는 하위 객체도 변경하고, False는 컨테이너만 변경합니다 ——
         g1 = VGroup(Square(side_length=0.9, color=GREEN).set_fill(GREEN, 0.9),
@@ -52,15 +52,15 @@ class OpacityDemo(Scene):
         g1.arrange(RIGHT, buff=0.3).move_to([-2.6, -1.4, 0])
         g1.set_opacity(0.3, family=True)   # "family=True" 매개변수: 컨테이너와 하위 객체가 함께 감소합니다
         cap1 = Text("family=True", font_size=18, color=GREY_B).next_to(g1, DOWN, buff=0.2)
-        win.play(FadeIn(g1), FadeIn(cap1), run_time=0.5)   # 두 하위 객체가 페이드아웃됩니다
+        win.play(FadeIn(g1), FadeIn(cap1), run_time=1.0)   # 두 하위 객체가 페이드아웃됩니다
 
         g2 = VGroup(Square(side_length=0.9, color=ORANGE).set_fill(ORANGE, 0.9),
                     Circle(radius=0.5, color=ORANGE).set_fill(ORANGE, 0.9))
         g2.arrange(RIGHT, buff=0.3).move_to([2.6, -1.4, 0])
         g2.set_opacity(0.3, family=False)   # "family=False" 매개변수: 컨테이너만 변경됩니다
         cap2 = Text("family=False", font_size=18, color=GREY_B).next_to(g2, DOWN, buff=0.2)
-        win.play(FadeIn(g2), FadeIn(cap2), run_time=0.5)   # 하위 객체는 자신의 0.9를 유지합니다
-        win.play(Wait(0.5))   # 두 그룹을 비교하기 위해 잠시 유지합니다
+        win.play(FadeIn(g2), FadeIn(cap2), run_time=1.0)   # 하위 객체는 자신의 0.9를 유지합니다
+        win.play(Wait(1.6))   # 두 그룹을 비교하기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -110,7 +110,7 @@ class SheenDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-set_sheen", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         # —— factor의 세 가지 수준 ——
         for i, f in enumerate([0.0, 0.6, 1.5]):
@@ -118,21 +118,21 @@ class SheenDemo(Scene):
             sq.move_to([-4.0 + i * 1.7, 1.3, 0])
             sq.set_sheen(f, direction=UP)   # "factor / direction=UP" 매개변수
             cap = Text("factor=%.1f" % f, font_size=18, color=GREY_B).next_to(sq, DOWN, buff=0.2)
-            win.play(Create(sq), FadeIn(cap), run_time=0.45)   # 0은 꺼짐 / 0.6 / 1.5
+            win.play(Create(sq), FadeIn(cap), run_time=1.0)   # 0은 꺼짐 / 0.6 / 1.5
 
         # —— 방향을 RIGHT로 전환하여 광택이 왼쪽에서 오른쪽으로 이동합니다 ——
         sq2 = Square(side_length=1.2, color=TEAL).set_fill(TEAL, 1.0).move_to([1.4, -1.2, 0])
         sq2.set_sheen(1.0, direction=RIGHT)   # "direction=RIGHT" 매개변수
         cap2 = Text("direction=RIGHT", font_size=18, color=GREY_B).next_to(sq2, DOWN, buff=0.2)
-        win.play(Create(sq2), FadeIn(cap2), run_time=0.5)
+        win.play(Create(sq2), FadeIn(cap2), run_time=1.0)
 
         # —— set_sheen_direction: 방향만 변경하고 강도는 마지막 factor를 재사용합니다 ——
         sq3 = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 1.0).move_to([4.4, -1.2, 0])
         sq3.set_sheen(1.0, direction=UP)   # 먼저 UP을 사용합니다
         sq3.set_sheen_direction(DOWN)   # 그 다음 방향만 변경합니다 (family는 기본값 True)
         cap3 = Text("set_sheen_direction(DOWN)", font_size=18, color=GREY_B).next_to(sq3, DOWN, buff=0.2)
-        win.play(Create(sq3), FadeIn(cap3), run_time=0.5)
-        win.play(Wait(0.5))   # 그라데이션 방향을 보기 위해 잠시 유지합니다
+        win.play(Create(sq3), FadeIn(cap3), run_time=1.0)
+        win.play(Wait(1.6))   # 그라데이션 방향을 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -176,7 +176,7 @@ class MakeSmoothDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-make_smooth", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         verts = [[-3.2, 1.0, 0], [-1.6, -0.6, 0], [-0.2, 1.2, 0], [1.4, -0.4, 0]]   # 폴리라인의 정점들
         raw = Polygon(*verts, color=GREY_B, stroke_width=5)   # 원본 (모서리가 있음)
@@ -186,9 +186,9 @@ class MakeSmoothDemo(Scene):
         smoothed.shift(DOWN * 1.4)
         cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
         cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
-        win.play(Create(raw), FadeIn(cap1), run_time=0.6)   # 먼저 폴리라인을 봅니다
-        win.play(Create(smoothed), FadeIn(cap2), run_time=0.6)   # 그 다음 평활화된 동일 경로
-        win.play(Wait(0.5))   # 비교를 위해 잠시 유지합니다
+        win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # 먼저 폴리라인을 봅니다
+        win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # 그 다음 평활화된 동일 경로
+        win.play(Wait(1.6))   # 비교를 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -230,7 +230,7 @@ class MakeJaggedDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-make_jagged", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         circle = Circle(radius=1.2, color=BLUE).set_fill(BLUE, 0.3)   # 원은 처음부터 부드럽습니다
         circle.move_to(LEFT * 2.2 + DOWN * 0.6)
@@ -239,9 +239,9 @@ class MakeJaggedDemo(Scene):
         jagged.move_to(RIGHT * 2.2 + DOWN * 0.6)
         cap1 = Text("Circle (smooth)", font_size=20, color=BLUE).next_to(circle, UP, buff=0.25)
         cap2 = Text("make_jagged()", font_size=20, color=ORANGE).next_to(jagged, UP, buff=0.25)
-        win.play(Create(circle), FadeIn(cap1), run_time=0.6)   # 먼저 원을 봅니다
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # 그 다음 같은 반지름의 "폴리라인 원"
-        win.play(Wait(0.5))   # 비교를 위해 잠시 유지합니다
+        win.play(Create(circle), FadeIn(cap1), run_time=1.2)   # 먼저 원을 봅니다
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # 그 다음 같은 반지름의 "폴리라인 원"
+        win.play(Wait(1.6))   # 비교를 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -287,7 +287,7 @@ class PartialDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-pointwise_become_partial", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         # —— 동일한 원, [a, b] 구간을 한 번에 하나씩, 네 번 잘라내기 ——
         spans = [(0.0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1.0)]   # "a / b" 매개변수
@@ -298,7 +298,7 @@ class PartialDemo(Scene):
             part.set_stroke(TEAL, 6)
             part.move_to([-4.0 + i * 2.2, 1.2, 0])
             cap = Text("[%.2f, %.2f]" % (a, b), font_size=18, color=GREY_B).next_to(part, DOWN, buff=0.25)
-            win.play(Create(part), FadeIn(cap), run_time=0.45)   # 네 개의 1/4 호
+            win.play(Create(part), FadeIn(cap), run_time=1.0)   # 네 개의 1/4 호
 
         # —— [0, 1]은 전체 경로 (소스 객체와 동일한 길이) ——
         src = Circle(radius=0.9, color=GOLD, stroke_width=6)
@@ -306,8 +306,8 @@ class PartialDemo(Scene):
         whole.pointwise_become_partial(src, 0, 1)   # a=0, b=1: 전체 경로
         whole.set_stroke(GOLD, 6).move_to([-1.0, -1.4, 0])
         cap = Text("[0, 1] = whole path", font_size=18, color=GREY_B).next_to(whole, DOWN, buff=0.25)
-        win.play(Create(whole), FadeIn(cap), run_time=0.5)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 유지합니다
+        win.play(Create(whole), FadeIn(cap), run_time=1.0)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -353,24 +353,24 @@ class GetWidthDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-get_stroke_width", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         ln = Line([-4.4, 1.0, 0], [-0.4, 1.0, 0], color=BLUE, stroke_width=4)   # 초기 획 너비는 4
         info = Text("get_stroke_width() = %.1f" % ln.get_stroke_width(), font_size=24, color=WHITE)
         info.next_to(ln, DOWN, buff=0.4)
-        win.play(Create(ln), FadeIn(info), run_time=0.5)   # 판독값은 4.0
+        win.play(Create(ln), FadeIn(info), run_time=1.0)   # 판독값은 4.0
 
         ln.set_stroke(width=14)   # 획 너비 변경
         info.become(Text("after set_stroke(width=14) = %.1f" % ln.get_stroke_width(),
                          font_size=24, color=WHITE).next_to(ln, DOWN, buff=0.4))
-        win.play(Create(ln), run_time=0.4)   # 선이 두꺼워집니다
-        win.play(FadeIn(info), run_time=0.3)   # 판독값이 14.0이 됩니다
+        win.play(Create(ln), run_time=0.9)   # 선이 두꺼워집니다
+        win.play(FadeIn(info), run_time=0.8)   # 판독값이 14.0이 됩니다
 
         # —— background=True: "배경 획 너비"를 읽습니다 (기본값 0, 설정된 적 없으면 0) ——
         info2 = Text("get_stroke_width(background=True) = %.1f" % ln.get_stroke_width(background=True),
                      font_size=24, color=ORANGE).next_to(info, DOWN, buff=0.25)
-        win.play(FadeIn(info2), run_time=0.4)   # "background=True" 매개변수
-        win.play(Wait(0.5))   # 판독값을 보기 위해 잠시 유지합니다
+        win.play(FadeIn(info2), run_time=0.9)   # "background=True" 매개변수
+        win.play(Wait(1.6))   # 판독값을 보기 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -414,7 +414,7 @@ class CapStyleDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-set_cap_style", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         from manim import CapStyleType   # 세 가지 끝선 스타일의 열거형
         styles = [("ROUND", CapStyleType.ROUND), ("BUTT", CapStyleType.BUTT),
@@ -424,8 +424,8 @@ class CapStyleDemo(Scene):
                       color=TEAL, stroke_width=40)   # 두꺼운 선만 끝선이 보입니다
             ln.set_cap_style(style)   # "cap_style=CapStyleType.%s" 매개변수 % name
             cap = Text("CapStyleType.%s" % name, font_size=20, color=GREY_B).next_to(ln, RIGHT, buff=0.4)
-            win.play(Create(ln), FadeIn(cap), run_time=0.5)   # 세 끝선이 차례로 나타납니다
-        win.play(Wait(0.5))   # 비교를 위해 잠시 유지합니다
+            win.play(Create(ln), FadeIn(cap), run_time=1.0)   # 세 끝선이 차례로 나타납니다
+        win.play(Wait(1.6))   # 비교를 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -469,7 +469,7 @@ class AnchorModeDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-change_anchor_mode", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         verts = [[-3.0, 0.8, 0], [-1.4, -0.8, 0], [0.2, 1.0, 0], [1.8, -0.6, 0]]
         smooth = Polygon(*verts, color=GREEN, stroke_width=5)
@@ -480,9 +480,9 @@ class AnchorModeDemo(Scene):
         jagged.shift(DOWN * 1.2 + LEFT * 1.4)
         cap1 = Text('mode="smooth"', font_size=20, color=GREEN).next_to(smooth, RIGHT, buff=0.4)
         cap2 = Text('mode="jagged"', font_size=20, color=ORANGE).next_to(jagged, RIGHT, buff=0.4)
-        win.play(Create(smooth), FadeIn(cap1), run_time=0.6)   # 부드러운 모드
-        win.play(Create(jagged), FadeIn(cap2), run_time=0.6)   # 모서리 모드
-        win.play(Wait(0.5))   # 비교를 위해 잠시 유지합니다
+        win.play(Create(smooth), FadeIn(cap1), run_time=1.2)   # 부드러운 모드
+        win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   # 모서리 모드
+        win.play(Wait(1.6))   # 비교를 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -528,33 +528,33 @@ class ApplyFunctionDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 생성합니다
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩합니다
         title = Text("07b-apply_function", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 씁니다
+        win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
         # —— 점별 왜곡: x를 바꾸는 사인파 ——
         wave = lambda p: p + 0.35 * np.sin(p[1] * PI) * RIGHT   # "function" 매개변수: 점별로 x 변경
         a = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.6).move_to([-3.6, 1.2, 0])
         a.apply_function(wave)   # "function" 매개변수
         cap1 = Text("apply_function(wave)", font_size=18, color=GREY_B).next_to(a, DOWN, buff=0.25)
-        win.play(Create(a), FadeIn(cap1), run_time=0.5)   # 사각형이 물결 모서리로 뒤틀립니다
+        win.play(Create(a), FadeIn(cap1), run_time=1.0)   # 사각형이 물결 모서리로 뒤틀립니다
 
         # —— 모든 것을 확대: p * 1.5 ——
         b = Square(side_length=1.2, color=GREEN).set_fill(GREEN, 0.6).move_to([1.2, 1.2, 0])
         b.apply_function(lambda p: p * 1.5)   # "function" 매개변수: 균일 스케일
         cap2 = Text("function = p * 1.5", font_size=18, color=GREY_B).next_to(b, DOWN, buff=0.25)
-        win.play(Create(b), FadeIn(cap2), run_time=0.5)   # 사각형 전체가 커집니다
+        win.play(Create(b), FadeIn(cap2), run_time=1.0)   # 사각형 전체가 커집니다
 
         # —— 스케일 + 이동: p * 0.8 + UP * 0.4 ——
         c = Square(side_length=1.2, color=RED).set_fill(RED, 0.6).move_to([1.2, -1.4, 0])
         c.apply_function(lambda p: p * 0.8 + UP * 0.4)   # "function" 매개변수: 스케일 후 위로 이동
-        cap3 = Text("function = p * 0.8 + UP * 0.4", font_size=18, color=GREY_B).next_to(c, DOWN, buff=0.25)
-        win.play(Create(c), FadeIn(cap3), run_time=0.5)   # 축소되고 위로 이동
+        cap3 = Text("function = p * 0.8 + UP*0.4", font_size=18, color=GREY_B).next_to(c, UP, buff=0.3)   #caption on top; the bottom belongs to the purple square
+        win.play(Create(c), FadeIn(cap3), run_time=1.0)   # 축소되고 위로 이동
 
         # —— 하나의 좌표만 변경: y 압축 ——
         d = Square(side_length=1.2, color=PURPLE).set_fill(PURPLE, 0.6).move_to([4.2, -1.4, 0])
         d.apply_function(lambda p: p * [1.0, 0.5, 1.0])   # "function" 매개변수: y만 압축
         cap4 = Text("function = p * [1, 0.5, 1]", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.25)
-        win.play(Create(d), FadeIn(cap4), run_time=0.5)   # 사각형이 찌그러집니다
-        win.play(Wait(0.5))   # 비교를 위해 잠시 유지합니다
+        win.play(Create(d), FadeIn(cap4), run_time=1.0)   # 사각형이 찌그러집니다
+        win.play(Wait(1.6))   # 비교를 위해 잠시 유지합니다
         win.close()   # RTM 창을 닫습니다
 ```
 

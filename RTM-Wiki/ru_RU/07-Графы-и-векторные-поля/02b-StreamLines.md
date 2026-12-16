@@ -52,10 +52,10 @@ class StreamLinesCreateDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("02b-StreamLines-create", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # написать заголовок
+        win.play(Write(title), run_time=1.0)   # написать заголовок
         lab = Text("sl.create(run_time=..., lag_ratio=...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # подпись с сигнатурой
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # функция поля
         sl = StreamLines(
             func,                                   # параметр "func"
@@ -65,8 +65,8 @@ class StreamLinesCreateDemo(Scene):
             max_anchors_per_line=15,                # проредить опорные точки: быстрее построение, плавнее линии
             virtual_time=1,                         # параметр "virtual_time": моделируемая длительность следа
         )
-        win.play(sl.create(run_time=1.4), run_time=1.4)   # нарисовать линии по одной в случайном порядке
-        win.play(Wait(0.6))   # подождать 0.6 с
+        win.play(sl.create(run_time=2.3), run_time=2.3)   # нарисовать линии по одной в случайном порядке
+        win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -97,10 +97,10 @@ class StreamLinesFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать сцену manim с именем "self" к окну RTM с именем "win"
         title = Text("02b-StreamLines-flow", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # написать заголовок
+        win.play(Write(title), run_time=1.0)   # написать заголовок
         lab = Text("start_animation(flow_speed=1.5, time_width=0.5) ... end_animation()",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # подпись с сигнатурой
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # функция поля
         sl = StreamLines(
             func,                                   # параметр "func"
@@ -110,11 +110,11 @@ class StreamLinesFlowDemo(Scene):
             max_anchors_per_line=15,                # проредить опорные точки
             virtual_time=1,                         # параметр "virtual_time"
         )
-        win.play(sl.create(run_time=0.8), run_time=0.8)   # сначала нарисовать линии тока
+        win.play(sl.create(run_time=1.5), run_time=1.5)   # сначала нарисовать линии тока
         self.add(sl)   # поместить сам "sl" в сцену: updater живёт на нём, и без add всё поле будет чёрным
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   # параметры "flow_speed" / "time_width"
-        win.play(Wait(2.0))   # светящаяся точка продолжает течь вдоль линий 2 секунды
-        win.play(sl.end_animation(), run_time=0.6)   # плавно погасить непрерывную анимацию
+        win.play(Wait(3.2))   # светящаяся точка продолжает течь вдоль линий 3.2 секунды
+        win.play(sl.end_animation(), run_time=1.2)   # плавно погасить непрерывную анимацию
         win.close()   # закрыть окно RTM
 ```
 

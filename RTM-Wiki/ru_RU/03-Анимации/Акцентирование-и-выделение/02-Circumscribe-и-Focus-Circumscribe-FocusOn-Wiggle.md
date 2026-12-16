@@ -136,16 +136,16 @@ class Page_02_Circumscribe_and_Focus(Scene):
 
         title = Text("Circumscribe / FocusOn / Wiggle",
                      font_size=36, color=GREEN).to_edge(UP)   # заголовок использует только ASCII: запасной шрифт остаётся надёжным в обоих движках
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         lbl = Text("Circumscribe", font_size=46, color=GREEN).shift(DOWN * 1.6)
 
         # —— шаг 1: Circumscribe(shape=Rectangle, fade_out=True) ——
         s1a = Text("Circumscribe(lbl, shape=Rectangle, fade_in=False,", font_size=28, color=GREY_B)
         s1b = Text("    fade_out=True, time_width=0.3, buff=SMALL_BUFF,", font_size=28, color=GREY_B)
-        s1c = Text("    color=PURE_YELLOW, run_time=1.6, stroke_width=6)", font_size=28, color=GREY_B)
+        s1c = Text("    color=PURE_YELLOW, run_time=2.5, stroke_width=6)", font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.45)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
         cs1 = Circumscribe(
             lbl,                                     # параметр mobject ✓
             shape=Rectangle,                         # параметр shape=Rectangle (класс, а не экземпляр) ✓
@@ -154,7 +154,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
             time_width=0.3,                          # параметр time_width=0.3 (здесь fade_out=True: ветка затухания игнорирует этот параметр)
             buff=SMALL_BUFF,                         # параметр buff=SMALL_BUFF ✓
             color=PURE_YELLOW,                       # параметр color=PURE_YELLOW ✓
-            run_time=1.6,                            # параметр run_time=1.6 ✓ (в режиме затухания он делится поровну между двумя половинами)
+            run_time=2.5,                            # параметр run_time=1.6 ✓ (в режиме затухания он делится поровну между двумя половинами)
             stroke_width=6,                          # параметр stroke_width=6 ✓ (по умолчанию 4)
         )
         # добавляем метку lbl в сцену вручную (у Circumscribe .mobject равен None и не содержит текста);
@@ -162,13 +162,13 @@ class Page_02_Circumscribe_and_Focus(Scene):
         # поэтому self.add здесь становится идемпотентным запасным вариантом; clean_up_from_scene по-прежнему удаляет _frame по завершении.
         self.add(lbl, cs1._frame)
         win.play(cs1)
-        win.play(FadeOut(sig1), run_time=0.4)
+        win.play(FadeOut(sig1), run_time=0.9)
 
         # —— шаг 2: Circumscribe(shape=Circle, fade_in=True) ——
         s2a = Text("Circumscribe(lbl, shape=Circle, fade_in=True,", font_size=30, color=GREY_B)
-        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=1.6)", font_size=30, color=GREY_B)
+        s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=2.5)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
         cs2 = Circumscribe(
             lbl,                                     # параметр mobject ✓
             shape=Circle,                            # параметр shape=Circle ✓ (по умолчанию Rectangle)
@@ -176,37 +176,37 @@ class Page_02_Circumscribe_and_Focus(Scene):
             buff=0.18,                               # параметр buff=0.18 ✓ (по умолчанию SMALL_BUFF)
             color=TEAL,                              # параметр color=TEAL ✓ (по умолчанию PURE_YELLOW)
             stroke_width=6,                          # параметр stroke_width=6 ✓
-            run_time=1.6,                            # параметр run_time=1.6 ✓
+            run_time=2.5,                            # параметр run_time=1.6 ✓
         )
         self.add(cs2._frame)
         win.play(cs2)
-        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.4)
+        win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.9)
 
         # —— шаг 3: FocusOn(focus_point, opacity, color, run_time) ——
         s3a = Text("FocusOn(dot, opacity=0.4,", font_size=32, color=GREY_B)
-        s3b = Text("         color=PURPLE, run_time=1.4)", font_size=32, color=GREY_B)
+        s3b = Text("         color=PURPLE, run_time=2.3)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         dot = Dot(radius=0.1, color=PURPLE).next_to(sig3, DOWN, buff=1.2)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig3, shift=DOWN), run_time=0.9)
         self.add(dot)
         win.play(
             FocusOn(
                 dot,                                   # параметр focus_point (передача mobject → его центр) ✓
                 opacity=0.4,                           # параметр opacity=0.4 ✓ (по умолчанию 0.2)
                 color=PURPLE,                          # параметр color=PURPLE ✓ (по умолчанию GREY)
-                run_time=1.4,                          # параметр run_time=1.4 ✓ (по умолчанию 2)
+                run_time=2.3,                          # параметр run_time=1.4 ✓ (по умолчанию 2)
             ),
         )
-        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.4)
+        win.play(FadeOut(sig3), FadeOut(dot), run_time=0.9)
 
         # —— шаг 4: Wiggle(mobject, scale_value, rotation_angle, n_wiggles,
         #                   scale_about_point, rotate_about_point, run_time) ——
         s4a = Text("Wiggle(wig, scale_value=1.35, rotation_angle=0.03*TAU,", font_size=28, color=GREY_B)
         s4b = Text("        n_wiggles=4, scale_about_point=None,", font_size=28, color=GREY_B)
-        s4c = Text("        rotate_about_point=None, run_time=1.6)", font_size=28, color=GREY_B)
+        s4c = Text("        rotate_about_point=None, run_time=2.5)", font_size=28, color=GREY_B)
         sig4 = VGroup(s4a, s4b, s4c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         wig = Text("Wiggle", font_size=52, color=GREEN).next_to(sig4, DOWN, buff=0.9)
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
         self.add(wig)
         win.play(
             Wiggle(
@@ -216,14 +216,19 @@ class Page_02_Circumscribe_and_Focus(Scene):
                 n_wiggles=4,                           # параметр n_wiggles=4 ✓ (по умолчанию 6)
                 scale_about_point=None,                # параметр scale_about_point=None ✓ (использует центр объекта)
                 rotate_about_point=None,               # параметр rotate_about_point=None ✓ (использует центр объекта)
-                run_time=1.6,                          # параметр run_time=1.6 ✓ (по умолчанию 2)
+                run_time=2.5,                          # параметр run_time=1.6 ✓ (по умолчанию 2)
             ),
         )
-        win.play(FadeOut(sig4), FadeOut(wig), run_time=0.45)
-        win.play(Wait(0.3))
+        win.play(FadeOut(sig4), FadeOut(wig), run_time=1.0)
+        win.play(Wait(0.8))
 
-        win.play(FadeOut(title), run_time=0.5)
+        win.play(FadeOut(title), run_time=1.0)
         win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(Page_02_Circumscribe_and_Focus,
+                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Circumscribe-and-Focus.mp4"),
+                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Что делает этот код: он записывает заголовок, размещает зелёный текст «Circumscribe», затем демонстрирует четыре сегмента.

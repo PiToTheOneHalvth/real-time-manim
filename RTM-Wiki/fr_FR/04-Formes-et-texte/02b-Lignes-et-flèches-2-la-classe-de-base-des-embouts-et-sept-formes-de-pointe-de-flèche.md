@@ -57,42 +57,42 @@ class TipsBaseDemo(Scene):
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("02b-add_tip / get_tip / tip_length", font_size=30, color=YELLOW)
         title.to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         # —— les lignes n'ont pas d'embout par défaut, add_tip() en installe un sur place ——
         ln1 = Line([-5.5, 2.0, 0], [0.5, 2.0, 0], color=BLUE, stroke_width=7)   # Line n'a pas d'embout par défaut
         c1 = Text("Line (no tip yet)", font_size=22, color=GREY_B).next_to(ln1, DOWN, buff=0.15)
-        win.play(Create(ln1), FadeIn(c1), run_time=0.6)   # dessiner la ligne nue + la légende
+        win.play(Create(ln1), FadeIn(c1), run_time=1.2)   # dessiner la ligne nue + la légende
 
         # —— tip_length est donné à la construction ; get_tip() récupère l'objet embout ——
         ln2 = Line([-5.5, 0.75, 0], [0.5, 0.75, 0], color=RED, stroke_width=7, tip_length=0.6)   # donner tip_length à la construction
         c2 = Text("tip_length=0.6 + add_tip() + get_tip()", font_size=20, color=GREY_B)
         c2.next_to(ln2, DOWN, buff=0.15)   # la légende est en dessous
-        win.play(Create(ln2), run_time=0.5)   # dessiner d'abord la ligne nue
-        win.play(ln2.animate.add_tip(), run_time=0.5)   # installer l'embout avec tip_length=0.6
+        win.play(Create(ln2), run_time=1.0)   # dessiner d'abord la ligne nue
+        win.play(ln2.animate.add_tip(), run_time=1.0)   # installer l'embout avec tip_length=0.6
         tip = ln2.get_tip()   # récupérer l'embout qui vient d'être installé (get_tip ne prend aucun argument)
-        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.4)   # colorer l'embout en jaune pour prouver qu'il a été récupéré
+        win.play(tip.animate.set_color(YELLOW), FadeIn(c2), run_time=0.9)   # colorer l'embout en jaune pour prouver qu'il a été récupéré
 
         # —— at_start : installer l'embout à l'extrémité de départ ——
         ln3 = Line([-5.5, -0.5, 0], [0.5, -0.5, 0], color=GREEN, stroke_width=7)   # le début est à gauche
         c3 = Text("add_tip(at_start=True)", font_size=22, color=GREY_B).next_to(ln3, DOWN, buff=0.15)
-        win.play(Create(ln3), run_time=0.4)   # dessiner d'abord la ligne nue
-        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=0.5)   # installer l'embout à l'extrémité gauche
+        win.play(Create(ln3), run_time=0.9)   # dessiner d'abord la ligne nue
+        win.play(ln3.animate.add_tip(at_start=True), FadeIn(c3), run_time=1.0)   # installer l'embout à l'extrémité gauche
 
         # —— tip= : fournir directement une instance d'embout prête à l'emploi ——
         ln4 = Line([-5.5, -1.75, 0], [0.5, -1.75, 0], color=TEAL, stroke_width=7)   # sur le point d'installer un embout carré
         c4 = Text("add_tip(tip=ArrowSquareTip(...))", font_size=18, color=GREY_B)
         c4.next_to(ln4, DOWN, buff=0.15)   # la légende est en dessous
-        win.play(Create(ln4), run_time=0.4)   # dessiner d'abord la ligne nue
-        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=0.5)   # installer l'instance d'embout carré prête à l'emploi
+        win.play(Create(ln4), run_time=0.9)   # dessiner d'abord la ligne nue
+        win.play(ln4.animate.add_tip(tip=ArrowSquareTip(length=0.42)), FadeIn(c4), run_time=1.0)   # installer l'instance d'embout carré prête à l'emploi
 
         # —— tout arc peut aussi recevoir un embout (une pointe de flèche à la queue de l'arc) ——
         arc = Arc(radius=1.1, start_angle=-PI / 4, angle=PI / 2, color=YELLOW, stroke_width=7)
         arc.shift([4.6, 1.0, 0])   # un arc en haut à droite
         c5 = Text("arc.add_tip(tip_length=0.3)", font_size=22, color=GREY_B).move_to([4.6, -0.6, 0])
-        win.play(Create(arc), run_time=0.5)   # dessiner d'abord l'arc
-        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=0.5)   # installer un embout à la queue de l'arc + légende
-        win.play(Wait(0.6))   # pause de 0,6 s
+        win.play(Create(arc), run_time=1.0)   # dessiner d'abord l'arc
+        win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=1.0)   # installer un embout à la queue de l'arc + légende
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
@@ -153,7 +153,7 @@ class TipShapesDemo(Scene):
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
         title = Text("02b-7 tip shapes (tip_shape=...)", font_size=30, color=YELLOW)
         title.to_edge(UP)   # titre de la page
-        win.play(Write(title), run_time=0.5)   # écrire le titre
+        win.play(Write(title), run_time=1.0)   # écrire le titre
 
         names = ["StealthTip", "ArrowTriangleTip", "ArrowTriangleFilledTip",
                  "ArrowCircleTip", "ArrowCircleFilledTip",
@@ -166,8 +166,8 @@ class TipShapesDemo(Scene):
             a = Arrow([-5.2, y, 0], [2.2, y, 0], buff=0, stroke_width=6,
                       tip_shape=shape)   # tip_shape prend une "classe", sans parenthèses
             lab = Text(name, font_size=22, color=GREY_B).next_to(a, RIGHT, buff=0.3)
-            win.play(Create(a), FadeIn(lab), run_time=0.45)   # dessiner la flèche + la légende du nom de classe
-        win.play(Wait(0.6))   # pause de 0,6 s
+            win.play(Create(a), FadeIn(lab), run_time=1.0)   # dessiner la flèche + la légende du nom de classe
+        win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 

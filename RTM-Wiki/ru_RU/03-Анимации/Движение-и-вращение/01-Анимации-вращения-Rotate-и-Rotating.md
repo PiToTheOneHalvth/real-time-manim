@@ -43,17 +43,17 @@ class RotateDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-Rotate", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # написать заголовок
+        win.play(Write(title), run_time=1.0)   # написать заголовок
 
         l1 = Text("Rotate(sq, angle=2*PI/3, about_point=PIVOT,", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=smooth)", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=smooth)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # подпись с сигнатурой
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # центр вращения
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # синий квадрат
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.4)   # плавно показать подпись и фигуры
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # плавно показать подпись и фигуры
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # параметр "angle / about_point"
-                        run_time=1.6, rate_func=smooth))                        # параметр "run_time / rate_func"
-        win.play(Wait(0.6))   # пауза, чтобы увидеть результат
+                        run_time=2.5, rate_func=smooth))                        # параметр "run_time / rate_func"
+        win.play(Wait(1.6))   # пауза, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 ```
 
@@ -106,16 +106,16 @@ class RotatingAxisDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-RotatingAxis", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # написать заголовок
+        win.play(Write(title), run_time=1.0)   # написать заголовок
 
         l1 = Text("Rotating(arrow, angle=180*DEGREES, axis=IN,", font_size=30, color=GREY_B)
-        l2 = Text("          run_time=1.4, rate_func=linear)", font_size=30, color=GREY_B)
+        l2 = Text("          run_time=2.3, rate_func=linear)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # подпись с сигнатурой
         arrow = Arrow(ORIGIN, RIGHT * 2.0, buff=0, color=GOLD).shift(DOWN * 1.6)   # золотая стрелка
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.4)   # плавно показать подпись и стрелку
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(arrow), run_time=0.9)   # плавно показать подпись и стрелку
         win.play(Rotating(arrow, angle=180 * DEGREES, axis=IN,   # параметр "angle / axis=IN" (обратное вращение в 2D-кадре)
-                          run_time=1.4, rate_func=linear))       # параметр "run_time / rate_func"
-        win.play(Wait(0.6))   # пауза, чтобы увидеть результат
+                          run_time=2.3, rate_func=linear))       # параметр "run_time / rate_func"
+        win.play(Wait(1.6))   # пауза, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 ```
 
@@ -137,16 +137,16 @@ class RotatingEdgeDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать окно manim с именем "self" к окну RTM с именем "win"
         title = Text("01-RotatingEdge", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # написать заголовок
+        win.play(Write(title), run_time=1.0)   # написать заголовок
 
         l1 = Text("Rotating(tri, angle=90*DEGREES, about_edge=UP,", font_size=30, color=GREY_B)
-        l2 = Text("           run_time=1.6, rate_func=rush_into)", font_size=30, color=GREY_B)
+        l2 = Text("           run_time=2.5, rate_func=rush_into)", font_size=30, color=GREY_B)
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # подпись с сигнатурой
         tri = Triangle(color=TEAL).scale(1.1).set_fill(TEAL, 0.5).shift(DOWN * 2.0)   # бирюзовый треугольник
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.4)   # плавно показать подпись и треугольник
+        win.play(FadeIn(sig, shift=DOWN), FadeIn(tri), run_time=0.9)   # плавно показать подпись и треугольник
         win.play(Rotating(tri, angle=90 * DEGREES, about_edge=UP,   # параметр "about_edge=UP" (верхний край как шарнир)
-                          run_time=1.6, rate_func=rush_into))       # параметр "run_time / rate_func"
-        win.play(Wait(0.6))   # пауза, чтобы увидеть результат
+                          run_time=2.5, rate_func=rush_into))       # параметр "run_time / rate_func"
+        win.play(Wait(1.6))   # пауза, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 ```
 

@@ -63,7 +63,7 @@ class LogBaseDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("10-LogBase", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         ax = Axes(x_range=[0, 10, 1], y_range=[-2, 6, 1], tips=False,   #intervalo de dados dos dois eixos
                   axis_config={"include_numbers": True},   #os dois eixos exibem números nas marcações
@@ -73,9 +73,9 @@ class LogBaseDemo(Scene):
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #coloca a legenda abaixo do título
-        win.play(Create(ax), FadeIn(lab), run_time=0.8)   #os eixos e a legenda aparecem juntos
-        win.play(Create(graph), run_time=0.8)   #desenha a curva
-        win.play(Wait(0.8))   #espera 0,8s
+        win.play(Create(ax), FadeIn(lab), run_time=1.5)   #os eixos e a legenda aparecem juntos
+        win.play(Create(graph), run_time=1.5)   #desenha a curva
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -109,19 +109,19 @@ class LinearBaseDemo(Scene):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         title = Text("10-LinearBase", font_size=34, color=YELLOW).to_edge(UP)   #título da página
-        win.play(Write(title), run_time=0.5)   #escreve o título
+        win.play(Write(title), run_time=1.0)   #escreve o título
 
         base = NumberLine(x_range=[0, 6, 1], length=9,   #escala padrão: LinearBase(scale_factor=1.0)
                           include_numbers=True).shift(UP * 0.9 + LEFT * 0.6)
         wide = NumberLine(x_range=[0, 6, 1], length=9,   #parâmetro "scale_factor": multiplica todas as marcações por 1.5
-                          scaling=LinearBase(scale_factor=1.5),
-                          include_numbers=True).shift(DOWN * 0.9)
+                          scaling=LinearBase(scale_factor=1.5)).shift(DOWN * 0.9)
+        wide.add_numbers(num_decimal_places=1)   #tick values are 1.5 / 3 / 4.5...; labels need one decimal
         la = Text("LinearBase(scale_factor=1.0)  # default", font_size=22,
                   color=GREY_B).next_to(base, UP, buff=0.25)
         lb = Text("LinearBase(scale_factor=1.5)", font_size=22,
                   color=GREY_B).next_to(wide, DOWN, buff=0.25)
-        win.play(Create(base), Create(wide), FadeIn(la), FadeIn(lb), run_time=0.8)   #as duas retas numéricas aparecem juntas
-        win.play(Wait(0.8))   #espera 0,8s
+        win.play(Create(base), Create(wide), FadeIn(la), FadeIn(lb), run_time=1.5)   #as duas retas numéricas aparecem juntas
+        win.play(Wait(1.6))   #espera 0,1.6s
         win.close()   #fecha a janela RTM
 ```
 

@@ -51,11 +51,11 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # low resolution: keeps render time down while the faces stay readable
         self.add(surf)   # add the surface to the scene
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the default blue checkerboard
+        win.play(Wait(1.5))   # pause 1.5s to see the default blue checkerboard
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # method: recolor the checkerboard in place
-        win.play(Wait(0.6))   # pause 0.6s to see the new colors
-        self.move_camera(theta=-150 * DEGREES, run_time=1.2)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.2))   # pause 1.2s to see the new colors
+        self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 
@@ -119,13 +119,16 @@ class SphereDemo(ThreeDScene):
         half = Sphere(radius=1, resolution=(24, 12), v_range=(0, PI / 2))   # v_range cuts out the upper hemisphere
         half.set_color(RED)   # recolor: the "color=" parameter of a Surface subclass has no effect; call set_color after construction
         half.shift(RIGHT * 2.5)   # place it on the right
-        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN)   # bottom-left label
-        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN)   # bottom-right label
-        self.add(full, half, tag1, tag2)   # add the two spheres and labels to the scene
+        tag1 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI/2)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two spheres to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the spherical-cap shape
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the spherical-cap shape
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 
@@ -173,13 +176,16 @@ class TorusDemo(ThreeDScene):
         half = Torus(major_radius=1.6, minor_radius=0.5, v_range=(0, PI))   # v_range cuts out half the tube
         half.set_color(GREEN)   # recolor: the "color=" parameter of a Surface subclass has no effect; call set_color after construction
         half.shift(RIGHT * 2.5)   # place it on the right
-        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN)   # bottom-left label
-        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN)   # bottom-right label
-        self.add(full, half, tag1, tag2)   # add the two tori and labels to the scene
+        tag1 = Text("full ring", font_size=24, color=GREY_B).next_to(full, DOWN, buff=1.0)   #bottom-left label
+        tag2 = Text("v_range=(0,PI)", font_size=24, color=GREY_B).next_to(half, DOWN, buff=1.0)   #bottom-right label
+        self.add(full, half)   #add the two tori to the scene
+        self.add_fixed_in_frame_mobjects(tag1, tag2)   #pin labels to the screen: no tilt, never hidden by solids
+        tag1.move_to([-4.0, -2.9, 0])   #bottom-left
+        tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
-        win.play(Wait(0.8))   # pause 0.8s to see the half-tube cross-section
-        self.move_camera(theta=-135 * DEGREES, run_time=1.2)   # animate a 90° orbit
-        win.play(Wait(0.4))   # pause 0.4s and finish
+        win.play(Wait(1.5))   # pause 1.5s to see the half-tube cross-section
+        self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # animate a 90° orbit
+        win.play(Wait(1.6))   # pause 0.9s and finish
         win.close()   # close the RTM window
 ```
 

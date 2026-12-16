@@ -44,9 +44,10 @@ class FamilyDemo(Scene):
         print("get_family =", len(outer.get_family()), [type(m).__name__ for m in outer.get_family()])   # Selbst + alle Nachfahren
         print("family_members_with_points =", [type(m).__name__ for m in outer.family_members_with_points()])   # nur diejenigen, die Vertices besitzen
         print("split =", [type(m).__name__ for m in outer.split()])   # Selbst (falls es Punkte hat) + direkte Kinder
+        win.play(FadeIn(outer), run_time=1.0)   #fade the whole tree in, so something moves
         for i, m in enumerate(outer.family_members_with_points()):   # die Objekte, auf die shift/scale tatsächlich wirken
-            m.set_color([ORANGE, YELLOW, PURPLE][i])   # sie einzeln einfärben: nur die drei Quadrate werden eingefärbt
-        win.play(Wait(0.6))   # 0,6 s pausieren
+            win.play(m.animate.set_color([ORANGE, YELLOW, PURPLE][i]), run_time=0.9)   # color them one by one: only the three squares get colored
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -98,8 +99,8 @@ class PointsDemo(Scene):
         print("empty Group: has_points =", g.has_points(), "has_no_points =", g.has_no_points(), "get_num_points =", g.get_num_points())   # durchweg "leer"
         print("Square: has_points =", sq.has_points(), "get_num_points =", sq.get_num_points())   # das Quadrat besitzt Vertices
         print("Text itself get_num_points =", txt.get_num_points(), "| glyphs =", [m.get_num_points() for m in txt.submobjects])   # die Punkte liegen in den Glyphen
-        win.play(FadeIn(sq), FadeIn(txt), run_time=0.5)   # beide Objekte einblenden
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(FadeIn(sq), FadeIn(txt), run_time=1.0)   # beide Objekte einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -138,14 +139,14 @@ class SetDemo(Scene):
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         rect = Rectangle(width=3.0, height=1.4, color=BLUE, fill_opacity=0.6)   # ein Rechteck
         self.add(rect)   # es zur Szene hinzufügen
-        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=0.7)   # "set" mit animate: mehrere Attribute gleichzeitig ändern
+        win.play(rect.animate.set(width=5.0, color=ORANGE), run_time=1.3)   # "set" mit animate: mehrere Attribute gleichzeitig ändern
         rect.set(fill_opacity=1.0)   # ohne "animate" wirkt die Änderung sofort
         print("rect.width =", rect.width, "| rect.color =", rect.color)   # durch Zurücklesen der Attribute überprüfen
         with warnings.catch_warnings(record=True) as w:   # das veraltete get_foo / set_foo gibt eine Warnung aus
             warnings.simplefilter("always")
             rect.set_width(4.0)   # veralteter Stil: funktioniert, gibt aber eine DeprecationWarning aus
             print("legacy warning =", [str(x.message)[:24] for x in w])   # einen Blick auf den Warnungstext werfen
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -189,8 +190,8 @@ class SetDefaultDemo(Scene):
         trio.arrange(RIGHT, buff=0.8)   # anordnen, damit der Größenunterschied deutlich wird
         self.add(trio)   # sie zur Szene hinzufügen
         print("side length:", before.width, after.width, back.width)   # 2.0 1.0 2.0
-        win.play(FadeIn(trio), run_time=0.6)   # die gesamte Gruppe einblenden
-        win.play(Wait(0.5))   # 0,5 s pausieren
+        win.play(FadeIn(trio), run_time=1.2)   # die gesamte Gruppe einblenden
+        win.play(Wait(1.6))   # 0,1.6 s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
@@ -233,22 +234,6 @@ class WideCircle(Circle):   # benutzerdefinierte Unterklasse: die Form in einem 
         self.stretch(1.6, 0)   # dann horizontal zu einer "breiten Ellipse" strecken
 
 
-class HooksDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
-        win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
-        wc = WideCircle(radius=0.9, color=GREEN)   # benutzerdefinierte Unterklasse: nach der Erzeugung gestreckt
-        c = Circle(radius=0.9, color=BLUE)   # ein einfacher Kreis zum Vergleich
-        duo = VGroup(wc, c)   # die beiden Kreise als eine Gruppe
-        duo.arrange(DOWN, buff=0.6)   # sie vertikal stapeln
-        self.add(duo)   # sie zur Szene hinzufügen
-        win.play(FadeIn(duo), run_time=0.5)   # einblenden: die breite Ellipse ist oben
-        c.reset_points()   # alle Vertices löschen: der Kreis verschwindet
-        win.play(Wait(0.5))   # 0,5 s pausieren, um das Verschwinden zu sehen
-        c.generate_points()   # die Form neu erzeugen: der Standardkreis erscheint wieder am Ursprung
-        c.init_colors()   # den Stil aus "color" neu initialisieren
-        win.play(Wait(0.5))   # 0,5 s pausieren, um das Ergebnis zu sehen
-        win.close()   # das RTM-Fenster schließen
 ```
 
 Was dieser Code tut: Die benutzerdefinierte `WideCircle` überschreibt `generate_points`, erzeugt zuerst den Standardkreis und streckt ihn dann horizontal um das 1,6-Fache, sodass das obere Objekt auf dem Bildschirm eine breite Ellipse und der untere einfache Kreis der Vergleich ist. Anschließend werden die drei Hooks der Reihe nach auf dem einfachen Kreis aufgerufen:

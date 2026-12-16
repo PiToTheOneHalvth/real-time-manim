@@ -40,27 +40,27 @@ class HighlightDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-add_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목을 씁니다
+        win.play(Write(title), run_time=0.9)   # 제목을 씁니다
 
         t = Table([["a", "b"], ["c", "d"]], include_outer_lines=True,
                   element_to_mobject=Text, element_to_mobject_config={"font_size": 34})
         t.scale(0.9).move_to([0, 0.6, 0])
-        win.play(Write(t), FadeIn(cap("Table([[a,b],[c,d]])", t)), run_time=0.7)
+        win.play(Write(t), FadeIn(cap("Table([[a,b],[c,d]])", t)), run_time=1.3)
 
         # —— pos는 (row, column) (1부터 시작) 로 찾고, color는 하이라이트 블록의 색입니다 ——
         t.add_highlighted_cell((1, 2), color=YELLOW)   # "pos / color" 매개변수
-        win.play(Write(t), run_time=0.5)
+        win.play(Write(t), run_time=1.0)
         c1 = Text("add_highlighted_cell((1, 2), YELLOW)",
                   font_size=18, color=GREY_B).move_to([0, -1.5, 0])
-        win.play(FadeIn(c1), run_time=0.4)
+        win.play(FadeIn(c1), run_time=0.9)
 
         # —— **kwargs는 배경 블록에 전달됩니다 (예: fill_opacity) ——
         t.add_highlighted_cell((2, 1), color=BLUE, fill_opacity=0.4)   # "**kwargs" 매개변수
-        win.play(Write(t), run_time=0.5)
+        win.play(Write(t), run_time=1.0)
         newc = Text("add_highlighted_cell((2, 1), BLUE, fill_opacity=0.4)",
                     font_size=18, color=GREY_B).move_to([0, -2.1, 0])
-        win.play(FadeIn(newc), run_time=0.4)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 멈춥니다
+        win.play(FadeIn(newc), run_time=0.9)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 멈춥니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -106,27 +106,27 @@ class GetCellDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목을 씁니다
+        win.play(Write(title), run_time=0.9)   # 제목을 씁니다
 
         t = Table([["1", "2"], ["3", "4"]], include_outer_lines=True,
                   element_to_mobject=Text, element_to_mobject_config={"font_size": 34})
         t.scale(0.9).move_to([0, 0.6, 0])
-        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=0.7)
+        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=1.3)
 
         # —— get_cell: 셀 다각형을 가져와서 단독으로 스타일 변경 ——
         cell = t.get_cell((1, 2))   # "pos" 매개변수
-        win.play(cell.animate.set_fill(RED, 0.45), run_time=0.6)
+        win.play(cell.animate.set_fill(RED, 0.45), run_time=1.2)
         c1 = Text("get_cell((1, 2)) -> Polygon",
                   font_size=18, color=GREY_B).move_to([0, -1.5, 0])
-        win.play(FadeIn(c1), run_time=0.4)
+        win.play(FadeIn(c1), run_time=0.9)
 
         # —— get_highlighted_cell: "이미 하이라이트된" 배경 블록을 직접 가져오기 ——
         hl = t.get_highlighted_cell((2, 2), color=TEAL)   # "pos / color" 매개변수
-        win.play(FadeIn(hl), run_time=0.5)
+        win.play(FadeIn(hl), run_time=1.0)
         newc = Text("get_highlighted_cell((2, 2), TEAL)",
                     font_size=18, color=GREY_B).move_to([0, -2.1, 0])
-        win.play(FadeIn(newc), run_time=0.4)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 멈춥니다
+        win.play(FadeIn(newc), run_time=0.9)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 멈춥니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -173,27 +173,27 @@ class GetCellDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-get_cell / get_highlighted_cell", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목을 씁니다
+        win.play(Write(title), run_time=0.9)   # 제목을 씁니다
 
         t = Table([["1", "2"], ["3", "4"]], include_outer_lines=True,
                   element_to_mobject=Text, element_to_mobject_config={"font_size": 34})
         t.scale(0.9).move_to([0, 0.6, 0])
-        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=0.7)
+        win.play(Write(t), FadeIn(cap("Table([[1,2],[3,4]])", t)), run_time=1.3)
 
         # —— get_cell: 셀 다각형을 가져와서 단독으로 스타일 변경 ——
         cell = t.get_cell((1, 2))   # "pos" 매개변수
-        win.play(cell.animate.set_fill(RED, 0.45), run_time=0.6)
+        win.play(cell.animate.set_fill(RED, 0.45), run_time=1.2)
         c1 = Text("get_cell((1, 2)) -> Polygon",
                   font_size=18, color=GREY_B).move_to([0, -1.5, 0])
-        win.play(FadeIn(c1), run_time=0.4)
+        win.play(FadeIn(c1), run_time=0.9)
 
         # —— get_highlighted_cell: "이미 하이라이트된" 배경 블록을 직접 가져오기 ——
         hl = t.get_highlighted_cell((2, 2), color=TEAL)   # "pos / color" 매개변수
-        win.play(FadeIn(hl), run_time=0.5)
+        win.play(FadeIn(hl), run_time=1.0)
         newc = Text("get_highlighted_cell((2, 2), TEAL)",
                     font_size=18, color=GREY_B).move_to([0, -2.1, 0])
-        win.play(FadeIn(newc), run_time=0.4)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 멈춥니다
+        win.play(FadeIn(newc), run_time=0.9)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 멈춥니다
         win.close()   # RTM 창을 닫습니다
 
 
@@ -243,7 +243,7 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창을 만듭니다
         win.scene = self   # 이름이 "self"인 manim 씬을 이름이 "win"인 RTM 창에 바인딩합니다
         title = Text("14b-Table.create", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목을 씁니다
+        win.play(Write(title), run_time=0.9)   # 제목을 씁니다
 
         # —— 기본 create(): 선은 Create, 라벨은 Write, 요소는 Create, 항목은 FadeIn ——
         t1 = Table([["a", "b"], ["c", "d"]], include_outer_lines=True,
@@ -257,8 +257,8 @@ class CreateDemo(Scene):
         t2.scale(0.8).move_to([0, -1.8, 0])
         win.play(FadeOut(t1),
                  t2.create(lag_ratio=0.15, line_animation=Write),   # "lag_ratio / line_animation" 매개변수
-                 FadeIn(cap("create(lag_ratio=0.15, line_animation=Write)", t2)), run_time=1.2)
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 멈춥니다
+                 FadeIn(cap("create(lag_ratio=0.15, line_animation=Write)", t2)), run_time=2.0)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 멈춥니다
         win.close()   # RTM 창을 닫습니다
 ```
 

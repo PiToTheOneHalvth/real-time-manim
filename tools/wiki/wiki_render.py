@@ -20,6 +20,7 @@ import argparse
 import importlib.util
 import os
 import shutil
+import struct
 import subprocess
 import sys
 
@@ -28,6 +29,70 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 RTM_OUT = "RTM output"
+
+
+def _needs_faststart(path):
+    """True when an mp4's top-level ``moov`` box sits after ``mdat``.
+
+    ``ffmpeg -movflags +faststart`` moves the index to the front; a file that
+    already has it there needs no remux.  Walking only the top-level boxes is
+    O(number of boxes), so the publish pass can call :func:`faststart` on every
+    clip cheaply.  Non-mp4 bytes (the unit tests' placeholder files) report
+    ``False`` instead of being handed to ffmpeg.
+    """
+    try:
+        size = os.path.getsize(path)
+        pos = 0
+        moov = mdat = None
+        with open(path, "rb") as fh:
+            while pos + 8 <= size:
+                fh.seek(pos)
+                header = fh.read(8)
+                if len(header) < 8:
+                    break
+                length = struct.unpack(">I", header[:4])[0]
+                kind = header[4:8]
+                if length == 1:
+                    ext = fh.read(8)
+                    if len(ext) < 8:
+                        break
+                    length = struct.unpack(">Q", ext)[0]
+                elif length == 0:
+                    length = size - pos
+                if length < 8:
+                    break
+                if kind == b"moov" and moov is None:
+                    moov = pos
+                elif kind == b"mdat" and mdat is None:
+                    mdat = pos
+                pos += length
+        return moov is not None and mdat is not None and moov > mdat
+    except OSError:
+        return False
+
+
+def faststart(path):
+    """Move the mp4 index to the front (`moov` before `mdat`).
+
+    The recorders pipe frames straight into ffmpeg, which writes the index
+    last.  A browser that cannot range-request the tail of the file shows the
+    clip as 0:00 and cannot seek until it is fully buffered -- that is the
+    "some RTM clips are 0s" report.  A stream copy fixes the layout without
+    touching one pixel.  Already-faststarted files are left alone.
+    """
+    if not _needs_faststart(path):
+        return
+    tmp = path + ".faststart.mp4"
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path,
+                        "-c", "copy", "-movflags", "+faststart", tmp],
+                       check=True)
+        os.replace(tmp, path)
+    except Exception as exc:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        print(f"  !! faststart failed for {path}: {exc}", file=sys.stderr)
+
 
 
 def _load(path):
@@ -156,6 +221,7 @@ def render(page_py, fragments, keep_going=False, verbose=False,
             subprocess.run(
                 ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat",
                  "-safe", "0", "-i", lst, "-c", "copy", dst], check=True)
+        faststart(dst)
         refreshed.append(dst)
         claimed.add(os.path.basename(dst))
         print(f"  -> {dst}  ({os.path.getsize(dst)} bytes)")
@@ -208,6 +274,7 @@ def render(page_py, fragments, keep_going=False, verbose=False,
                 dst = os.path.join(rtm_out, name)
                 if os.path.getmtime(src) >= os.path.getmtime(dst):
                     shutil.copy2(src, dst)
+                    faststart(dst)
                     refreshed.append(dst)
                     print(f"  -> {dst}  ({os.path.getsize(dst)} bytes, scene clip)")
 
@@ -223,6 +290,7 @@ def render(page_py, fragments, keep_going=False, verbose=False,
             if os.path.getmtime(stray) >= os.path.getmtime(dst):
                 os.makedirs(rtm_out, exist_ok=True)
                 shutil.move(stray, dst)
+                faststart(dst)
                 refreshed.append(dst)
                 print(f"  -> {dst}  ({os.path.getsize(dst)} bytes, single-clip page)")
 
@@ -237,6 +305,20 @@ def render(page_py, fragments, keep_going=False, verbose=False,
                       os.path.join(here, page_name(out_name) + ".mp4")):
             if os.path.exists(stray):
                 os.remove(stray)
+
+    # Some page scripts write a clip straight into `assets/RTM output/`:
+    # single-clip pages whose `__main__` calls fast_record_scene with that
+    # output path, and custom `SAMPLES`/extra-scene publishes.  Those never
+    # pass through the copy/branch above, so they kept ffmpeg's trailing moov
+    # index (Windows/browser reports 0:00 until the whole file is fetched).
+    # Normalise every mp4 in the page's output directory; already-correct
+    # files are a quick box-header no-op.
+    if os.path.isdir(rtm_out):
+        for name in sorted(os.listdir(rtm_out)):
+            if name.endswith(".mp4"):
+                clip = os.path.join(rtm_out, name)
+                if os.path.isfile(clip):
+                    faststart(clip)
     return refreshed
 
 

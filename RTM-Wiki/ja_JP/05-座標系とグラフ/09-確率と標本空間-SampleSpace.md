@@ -69,7 +69,7 @@ class VerticalDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimウィンドウ "self" をRTMウィンドウ "win" にバインド
         title = Text("09-SampleSpace", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         poly = SampleSpace(width=2, height=2, stroke_width=5, fill_opacity=0.1)   # 標本空間ボックス
         poly.divide_vertically(   # "divide_vertically": 確率リストで垂直分割
@@ -77,16 +77,16 @@ class VerticalDemo(Scene):
             colors=[BLACK, WHITE, GRAY],   # 引数 "colors": 色スキーム（自動でグラデーション適用）
             vect=RIGHT)   # 引数 "vect": 分割方向
         poly.add_title("Sample space")   # "add_title": ボックスの上にタイトル
-        win.play(Create(poly), run_time=0.8)   # ボックスと分割ブロックを描画
-        win.play(Wait(0.5))   # 0.5秒待機
+        win.play(Create(poly), run_time=1.5)   # ボックスと分割ブロックを描画
+        win.play(Wait(1.0))   # 1.0秒待機
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   # ブロック0の左側にブレースを付ける
         t0 = b0.get_text("0.37")   # "get_text": ブレースの横のラベル
         b2 = Brace(poly.vertical_parts[2], RIGHT)   # 右端ブロックの右側に付ける
         t2 = b2.get_text("0.50")
-        win.play(FadeIn(b0), FadeIn(t0), run_time=0.4)   # 2つのラベルが順番にフェードイン
-        win.play(FadeIn(b2), FadeIn(t2), run_time=0.4)
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(FadeIn(b0), FadeIn(t0), run_time=0.9)   # 2つのラベルが順番にフェードイン
+        win.play(FadeIn(b2), FadeIn(t2), run_time=0.9)
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
@@ -120,7 +120,7 @@ class HorizontalDemo(Scene):
         win = MLWindow(1920, 1080)   # RTMウィンドウを作成
         win.scene = self   # manimウィンドウ "self" をRTMウィンドウ "win" にバインド
         title = Text("09-divide_horizontally", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.5)   # タイトルを書き出す
+        win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
         grid = SampleSpace(height=2.5, width=3, fill_opacity=0.6)   # より平たい標本空間
         grid.divide_horizontally(   # "divide_horizontally": 確率リストで水平分割
@@ -128,15 +128,15 @@ class HorizontalDemo(Scene):
             colors=[GREEN_E, BLUE_E],
             vect=DOWN)   # 引数 "vect": 分割方向
         grid.add_title("horizontal division")   # タイトルは分割方法を示す（Tex内に `_` を入れない）
-        win.play(Create(grid), run_time=0.8)   # 3つのブロックを描画
-        win.play(Wait(0.5))   # 0.5秒待機
+        win.play(Create(grid), run_time=1.5)   # 3つのブロックを描画
+        win.play(Wait(1.0))   # 1.0秒待機
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   # 各行の左側にブレース
         texts = [braces[i].get_text(labels[i]) for i in range(3)]
-        win.play(*[FadeIn(b) for b in braces], run_time=0.4)   # 3つのブレースが同時にフェードイン
-        win.play(*[FadeIn(t) for t in texts], run_time=0.4)   # 3つのラベルが同時にフェードイン
-        win.play(Wait(0.6))   # 0.6秒待機
+        win.play(*[FadeIn(b) for b in braces], run_time=0.9)   # 3つのブレースが同時にフェードイン
+        win.play(*[FadeIn(t) for t in texts], run_time=0.9)   # 3つのラベルが同時にフェードイン
+        win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 

@@ -45,7 +45,7 @@ class IncreasingSubsetsDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de Manim llamada "self" a la ventana RTM llamada "win"
         title = Text("03-ShowIncreasingSubsets", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         l1 = Text("ShowIncreasingSubsets(group, suspend_mobject_updating=False,",
                   font_size=30, color=GREY_B)
@@ -57,7 +57,7 @@ class IncreasingSubsetsDemo(Scene):
                     Triangle(color=ORANGE).scale(0.6),
                     Circle(radius=0.35, color=RED),
                     ).arrange(RIGHT, buff=0.7).next_to(lab1, DOWN, buff=0.6)   # las cuatro formas que se revelan una a una
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # la etiqueta entra con un fundido desde abajo
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # la etiqueta entra con un fundido desde abajo
         self.add(g1)   # los submobjects se establecen a set_opacity(0) en la construcción, así que añadir primero a la escena
         win.play(
             ShowIncreasingSubsets(                  # parámetro "group"
@@ -65,11 +65,11 @@ class IncreasingSubsetsDemo(Scene):
                 suspend_mobject_updating=False,     # parámetro "suspend_mobject_updating"
                 int_func=np.floor,                  # parámetro "int_func": redondear el número revelado
                 reverse_rate_function=False,        # parámetro "reverse_rate_function"
-                run_time=2.0,                       # parámetro "run_time"
+                run_time=3.2,                       # parámetro "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -111,26 +111,26 @@ class OneByOneDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de Manim llamada "self" a la ventana RTM llamada "win"
         title = Text("03-ShowSubmobjectsOneByOne", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
-        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=2.0)",
+        l3 = Text("ShowSubmobjectsOneByOne(group, int_func=np.ceil, run_time=3.2)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # etiqueta de firma
         g2 = VGroup(Circle(radius=0.35, color=YELLOW),
                     Square(side_length=0.9, color=RED),
                     Triangle(color=BLUE).scale(0.6),
                     Circle(radius=0.35, color=GREEN),
                     ).arrange(RIGHT, buff=0.7).next_to(l3, DOWN, buff=0.6)   # las cuatro formas que parpadean por turnos
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)   # la etiqueta entra con un fundido desde abajo
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)   # la etiqueta entra con un fundido desde abajo
         self.add(g2)   # se establecen a 0 en la construcción, así que añadir primero a la escena
         win.play(
             ShowSubmobjectsOneByOne(                # parámetro "group"
                 g2,
                 int_func=np.ceil,                   # parámetro "int_func": la función de redondeo
-                run_time=2.0,                       # parámetro "run_time"
+                run_time=3.2,                       # parámetro "run_time"
             ),
-            run_time=2.0,
+            run_time=3.2,
         )
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -175,11 +175,11 @@ class SpiralInDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana RTM
         win.scene = self   # vincular la escena de Manim llamada "self" a la ventana RTM llamada "win"
         title = Text("03-SpiralIn", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
 
         l5 = Text("SpiralIn(shapes, scale_factor=6, fade_in_fraction=0.3,",
                   font_size=30, color=GREY_B)
-        l6 = Text("        run_time=1.8)",
+        l6 = Text("        run_time=2.9)",
                   font_size=30, color=GREY_B)
         lab3 = VGroup(l5, l6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # etiqueta de firma de dos líneas
         g3 = VGroup(Circle(radius=0.4, color=GREEN),
@@ -187,16 +187,16 @@ class SpiralInDemo(Scene):
                     Triangle(color=RED).scale(0.7),
                     Circle(radius=0.4, color=ORANGE),
                     ).arrange(RIGHT, buff=0.7).next_to(lab3, DOWN, buff=0.6)   # las cuatro formas que entran volando siguiendo una espiral
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   # la etiqueta entra con un fundido desde abajo
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   # la etiqueta entra con un fundido desde abajo
         # no añadir con antelación: SpiralIn mueve los submobjects al inicio de la espiral en la construcción y entra en la escena como introductor
         win.play(
             SpiralIn(g3,                            # parámetro "shapes"
                      scale_factor=6,                # parámetro "scale_factor": distinto del valor predeterminado 8
                      fade_in_fraction=0.3,          # parámetro "fade_in_fraction"
-                     run_time=1.8),                 # parámetro "run_time"
-            run_time=1.8,
+                     run_time=2.9),                 # parámetro "run_time"
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   # pausar 0.6 s
+        win.play(Wait(1.6))   # pausar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 

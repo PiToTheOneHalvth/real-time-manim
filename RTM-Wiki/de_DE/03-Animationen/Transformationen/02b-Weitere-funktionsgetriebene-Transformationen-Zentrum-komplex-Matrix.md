@@ -83,6 +83,7 @@ from real_time_manim import (
     Text,
     VGroup,
     Write,
+    ApplyComplexFunction, ApplyMatrix, ApplyPointwiseFunctionToCenter,
 )
 # Die drei folgenden Klassen stehen nicht in der Exportliste von RTM; sie sind zusammen mit dem mitgelieferten ManimCE aus real_time_manim zu importieren; getestet und funktionsfähig
 # (das __init__ von ApplyPointwiseFunctionToCenter wird beim Import von real_time_manim.compat korrigiert)
@@ -103,52 +104,59 @@ class Page_02b_More_Function_Driven(Scene):
         win.scene = self                          # Parameter win.scene
 
         title = Text("More function-driven transforms: centre / complex / matrix", font_size=42, color=ORANGE).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # --- 1. ApplyPointwiseFunctionToCenter: nur der Mittelpunkt ändert sich, die Form bleibt an Ort und Stelle ---
         lab1 = VGroup(
             Text("ApplyPointwiseFunctionToCenter(", font_size=30, color=GREY_B),
-            Text("  lambda c: c + UP * 2.2, d, run_time=1.2)", font_size=30, color=GREY_B),
+            Text("  lambda c: c + UP * 2.2, d, run_time=2.0)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         d = Dot(radius=0.16, color=YELLOW).move_to(LEFT * 3.0 + DOWN * 1.5)
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)
-        win.play(Create(d), run_time=0.4)
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)
+        win.play(Create(d), run_time=0.9)
         win.play(                                   # das Zentrum wird nach der angegebenen Regel neu positioniert
             ApplyPointwiseFunctionToCenter(lambda c: c + UP * 2.2, d,
-                                           run_time=1.2),   # Parameter run_time ✓ (Standardwert 3.0)
-            run_time=1.2,
+                                           run_time=2.0),   # Parameter run_time ✓ (Standardwert 3.0)
+            run_time=2.0,
         )
-        win.play(FadeOut(VGroup(lab1, d)), run_time=0.5)
+        win.play(FadeOut(VGroup(lab1, d)), run_time=1.0)
 
         # --- 2. ApplyComplexFunction: eine konforme Abbildung durch eine komplexe Funktion (relativ zu ORIGIN) ---
         lab2 = VGroup(
             Text("ApplyComplexFunction(lambda z: np.exp(z),", font_size=30, color=GREY_B),
-            Text("                     sq, run_time=1.5)", font_size=30, color=GREY_B),
+            Text("                     sq, run_time=2.4)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         sq = Square(side_length=2.2, color=GREEN).set_fill(GREEN, 0.5).move_to(ORIGIN + DOWN * 0.6)
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)
-        win.play(Create(sq), run_time=0.5)
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)
+        win.play(Create(sq), run_time=1.0)
         win.play(ApplyComplexFunction(lambda z: np.exp(z), sq,   # Parameter function + mobject ✓
-                                      run_time=1.5), run_time=1.5)
-        win.play(FadeOut(VGroup(lab2, sq)), run_time=0.5)
+                                      run_time=2.4), run_time=2.4)
+        win.play(FadeOut(VGroup(lab2, sq)), run_time=1.0)
 
         # --- 3. ApplyMatrix: eine lineare 2x2-Transformation um einen benutzerdefinierten Anker ---
         lab3 = VGroup(
             Text("ApplyMatrix([[1, 1], [0, 2 / 3]], txt,", font_size=30, color=GREY_B),
-            Text("  about_point=DOWN * 2.6, run_time=1.4)", font_size=30, color=GREY_B),
+            Text("  about_point=DOWN * 2.6, run_time=2.3)", font_size=30, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.35)
         txt = Text("Hello", font_size=48, color=BLUE).move_to(LEFT * 1.6 + DOWN * 1.0)
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)
-        win.play(Write(txt), run_time=0.6)
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)
+        win.play(Write(txt), run_time=1.2)
         win.play(                                   # p' = (p - about_point) @ matrix.T + about_point
             ApplyMatrix([[1, 1], [0, 2 / 3]], txt,   # Parameter matrix ✓ (2x2 wird automatisch zu 3x3 erweitert)
                         about_point=DOWN * 2.6,      # Parameter about_point ✓ (vom Standard abweichendes ORIGIN)
-                        run_time=1.4),               # Parameter run_time ✓ (Standardwert 3.0)
-            run_time=1.4,
+                        run_time=2.3),               # Parameter run_time ✓ (Standardwert 3.0)
+            run_time=2.3,
         )
 
-        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # Parameter win.close()
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    fast_record_scene(
+        Page_02b_More_Function_Driven,
+        out_path=os.path.join(os.path.dirname(here), "RTM output", "02b-More-Function-Driven.mp4"),
+        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
+    )
 ```
 
 Was dieser Code tut: drei Abschnitte, jeweils eine Art „funktionsgetriebene“ Transformation.

@@ -50,17 +50,17 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         tracker = ValueTracker(0.0)   # valeur initiale 0
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # étiquette d'affichage
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   # readout label
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   # lit la valeur à chaque image et l'affiche
         self.add(lbl, tracker)   # le tracker doit être ajouté à la scène pour être piloté
-        win.play(tracker.animate.set_value(5.0), run_time=0.8)   # changement de valeur animé : 0 → 5
-        win.play(tracker.animate.increment_value(-2.0), run_time=0.6)   # incrément animé : -2
+        win.play(tracker.animate.set_value(5.0), run_time=1.5)   # changement de valeur animé : 0 → 5
+        win.play(tracker.animate.increment_value(-2.0), run_time=1.2)   # incrément animé : -2
         tracker += 2.0   # change la valeur sur place instantanément (la version sur place de +=)
         print("after += :", tracker.get_value())   #5.0
         print("(tracker * 3).get_value() =", (tracker * 3).get_value())   #* → un nouvel objet, l'original est inchangé
         print("- / / / // / % / ** =", (tracker - 1).get_value(), (tracker / 2).get_value(), (tracker // 2).get_value(), (tracker % 2).get_value(), (tracker ** 2).get_value())   #chaque opérateur arithmétique → un nouveau ValueTracker
         print("bool(tracker) =", bool(tracker))   #bool est équivalent à bool(get_value())
-        win.play(Wait(0.5))   # pause 0,5 s
+        win.play(Wait(1.6))   # pause 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -101,13 +101,13 @@ class InterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
         tracker = ValueTracker(0.0)   # tracker de nombre
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # étiquette d'affichage
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   # readout label
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   # lit la valeur à chaque image et l'affiche
         self.add(lbl, tracker)   # ajoute à la scène
-        win.play(tracker.animate.set_value(4.0), run_time=0.6)   # anime d'abord vers 4.0
+        win.play(tracker.animate.set_value(4.0), run_time=1.2)   # anime d'abord vers 4.0
         tracker.interpolate(ValueTracker(0.0), ValueTracker(2.0), 0.5, path_func=straight_path())   # prend directement l'interpolation de 0 et 2 à 0.5 (instantané)
         print("after interpolate =", tracker.get_value())   #1.0
-        win.play(Wait(0.5))   # pause 0,5 s
+        win.play(Wait(1.6))   # pause 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
@@ -153,13 +153,17 @@ class ComplexDemo(Scene):
         ct = ComplexValueTracker(-2 + 1j)   # tracker complexe : la valeur est stockée en interne sous la forme [real, imaginary, 0]
         cdot = Dot(color=BLUE, radius=0.12)   # point bleu
         cdot.add_updater(lambda x: x.move_to(ct.points))   # le point suit directement la coordonnée interne
-        self.add(cdot, ct)   # ajoute à la scène
-        win.play(ct.animate.set_value(3 + 2j), run_time=1.0)   # changement de valeur animé : le point se déplace de (-2, 1) à (3, 2)
+        lab = Text("z = -2.0 +1.0i", font_size=44, color=YELLOW).move_to(UP * 2.6)   #complex readout
+        lab.add_updater(lambda m: m.become(
+            Text("z = %.1f %+.1fi" % (ct.get_value().real, ct.get_value().imag),
+                 font_size=44, color=YELLOW).move_to(UP * 2.6)))   #write real/imaginary part every frame
+        self.add(cdot, ct, lab)   #add to the scene
+        win.play(ct.animate.set_value(3 + 2j), run_time=1.7)   #animate the value: dot walks (-2, 1) -> (3, 2)
         cdot.clear_updaters()   # arrête le suivi
         print("ct.get_value() =", ct.get_value())   #3+2j
         #impossible à démontrer : les opérations comme ct * 1j / ct + 1
         #    TypeError: float() argument must be a string or a real number, not 'complex'
-        win.play(Wait(0.4))   # pause 0,4 s
+        win.play(Wait(1.6))   # pause 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 

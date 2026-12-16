@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # parameter "x_range": data range and step; "length": total length 8
                          include_numbers=True, include_tip=True)   # parameters "include_numbers"/"include_tip": number labels + end arrow
         dot = Dot(line.n2p(2), color=RED)   # use "n2p" to turn the value 2 into a scene point (see 01b)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # parameter description label
-        win.play(Create(line), run_time=0.8)   # draw the whole number line (ticks, numbers, arrow)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # the red dot and the label fade in
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # move the red dot along the axis to the value -3
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # then to the value 3.5 (it can stop between ticks)
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(line), run_time=1.5)   # draw the whole number line (ticks, numbers, arrow)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # the red dot and the label fade in
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # move the red dot along the axis to the value -3
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # then to the value 3.5 (it can stop between ticks)
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # page title
-        win.play(Write(title), run_time=0.5)   # write out the title
+        win.play(Write(title), run_time=1.0)   # write out the title
 
         line = UnitInterval(unit_size=10)   # parameter "unit_size": 0~1 fills 10 Manim units
         line.add_numbers()   # a 0.1 step automatically gives one-decimal labels, and 0/1 ticks are elongated
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # parameter description label
-        win.play(Create(line), run_time=0.8)   # draw the number line for [0,1]
-        win.play(FadeIn(lab), run_time=0.4)   # the label fades in
-        win.play(Wait(0.6))   # wait for 0.6 s
+        win.play(Create(line), run_time=1.5)   # draw the number line for [0,1]
+        win.play(FadeIn(lab), run_time=0.9)   # the label fades in
+        win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 ```
 

@@ -50,13 +50,13 @@ class ArrowVectorFieldDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-ArrowVectorField", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
         lab = Text(
             "color=RED, length_func=lambda x: x/3, vector_config={stroke_width:2}"
             if self.TUNED else "default: color=norm gradient, length_func=0.45*sigmoid",
             font_size=24, color=GREY_B,
         ).next_to(title, DOWN, buff=0.3)   # показать текущие параметры конструктора
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # функция поля: позиция -> вектор
         if self.TUNED:
             vf = ArrowVectorField(
@@ -71,8 +71,8 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # параметр "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # сетка сэмплирования
             )
-        win.play(FadeIn(vf), run_time=0.8)   # всё поле стрелок появляется с растворением
-        win.play(Wait(0.6))   # подождать 0,6 с
+        win.play(FadeIn(vf), run_time=1.5)   # всё поле стрелок появляется с растворением
+        win.play(Wait(1.6))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -138,28 +138,29 @@ class NudgeDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-VectorField-nudge", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
         lab = VGroup(
             Text("vf.nudge(dot, dt=1, substeps=20)   # one RK4 step",
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # двухстрочная подпись с сигнатурой
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # функция поля
         vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
                               opacity=0.4)   # полупрозрачное поле как фон
+        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
         dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # начальная точка
-        win.play(FadeIn(vf), FadeIn(dot), run_time=0.5)   # поле и красная точка появляются с растворением
+        win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # поле и красная точка появляются с растворением
         start = dot.get_center().copy()   # запомнить начальную точку
         vf.nudge(dot, dt=1, substeps=20)   # параметры "dt" / "substeps": один большой шаг RK4 (мгновенно, без анимации)
         step = Line(start, dot.get_center(), stroke_width=4, color=ORANGE)   # нарисовать смещение этого шага
-        win.play(Create(step), run_time=0.4)   # оранжевый отрезок отмечает смещение за один шаг
-        win.play(Wait(0.3))   # подождать 0,3 с
+        win.play(Create(step), run_time=0.9)   # оранжевый отрезок отмечает смещение за один шаг
+        win.play(Wait(0.8))   # подождать 0,4.6 с
         dot.add_updater(vf.get_nudge_updater(speed=1))   # параметр "speed": переключиться на непрерывное течение вдоль поля
-        win.play(Wait(2.0))   # красная точка течёт вдоль поля 2 секунды
+        win.play(Wait(3.2))   # красная точка течёт вдоль поля 3.2 секунды
         dot.clear_updaters()   # отсоединить updater; точка останавливается
-        win.play(Wait(0.6))   # подождать 0,6 с
+        win.play(Wait(1.6))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
@@ -197,18 +198,18 @@ class SubmobjectMoveDemo(Scene):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
-        win.play(Write(title), run_time=0.5)   # вывести заголовок
+        win.play(Write(title), run_time=1.0)   # вывести заголовок
         lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # подпись с сигнатурой
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # подпись появляется снизу
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # функция поля
         vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
                               color=GREEN)   # слегка более разреженная сетка зелёных стрелок
-        win.play(FadeIn(vf), run_time=0.5)   # всё поле стрелок появляется с растворением
+        win.play(FadeIn(vf), run_time=1.0)   # всё поле стрелок появляется с растворением
         vf.start_submobject_movement(speed=1.5)   # параметр "speed": все стрелки дрейфуют вдоль поля вместе
-        win.play(Wait(2.0))   # дрейф в течение 2 секунд
+        win.play(Wait(3.2))   # дрейф в течение 3.2 секунд
         vf.stop_submobject_movement()   # остановиться в текущей позиции
-        win.play(Wait(0.6))   # подождать 0,6 с
+        win.play(Wait(1.6))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 

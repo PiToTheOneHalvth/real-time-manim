@@ -46,12 +46,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # recolore a 3ª face (uma face lateral)
         pyramid.graph[4].set_color(RED)   # colore o vértice do ápice
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # confirma a estrutura no console
-        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN)
-        self.add(pyramid, tag)   # adiciona a pirâmide e o rótulo à cena
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(0.8))   # pausa de 0,8 s para ver a face e o vértice coloridos
-        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.0)   # arrasta o ápice: o updater deforma o sólido inteiro
-        win.play(Wait(0.4))   # pausa de 0,4 s e finaliza
+        win.play(Wait(1.5))   # pausa de 0,8 s para ver a face e o vértice coloridos
+        win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # arrasta o ápice: o updater deforma o sólido inteiro
+        win.play(Wait(1.6))   # pausa de 0,1.6 s e finaliza
         win.close()   # fecha a janela RTM
 ```
 
@@ -108,12 +106,14 @@ class PlatonicDemo(ThreeDScene):
         octa = solids[1]   # pega o octaedro para demonstrar o acesso a atributos
         octa.graph[0].set_color(RED)   # colore um vértice (graph é o Graph de vértices)
         octa.faces[2].set_color(YELLOW)   # colore uma face (faces é o VGroup de faces)
-        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN)
-        self.add(solids, tag)   # adiciona os quatro sólidos e o rótulo à cena
+        tag = Text("tetra / octa / icosa / dodeca", font_size=24, color=GREY_B).next_to(solids, DOWN, buff=1.0)
+        self.add(solids)   #add the four solids to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(0.8))   # pausa de 0,8 s para ver os quatro sólidos
-        self.move_camera(theta=-120 * DEGREES, run_time=1.4)   # anima uma órbita de 90°
-        win.play(Wait(0.4))   # pausa de 0,4 s e finaliza
+        win.play(Wait(1.5))   # pausa de 0,8 s para ver os quatro sólidos
+        self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # anima uma órbita de 90°
+        win.play(Wait(1.6))   # pausa de 0,1.6 s e finaliza
         win.close()   # fecha a janela RTM
 ```
 
@@ -158,11 +158,13 @@ class HullDemo(ThreeDScene):
         hull = ConvexHull3D(*pts, faces_config={"fill_opacity": 0.4, "fill_color": GREEN})   # calcula automaticamente a envoltória convexa como um poliedro
         dots = VGroup(*[Dot3D(p, radius=0.08, color=RED) for p in pts])   # marca os pontos originais com pequenas esferas vermelhas
         tag = Text("ConvexHull3D(*points)", font_size=24, color=GREY_B).to_edge(DOWN)
-        self.add(hull, dots, tag)   # adiciona a envoltória, os pontos e o rótulo à cena
+        self.add(hull, dots)   #add the hull and its points to the scene
+        self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
+        tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(0.8))   # pausa de 0,8 s para ver a envoltória
-        self.move_camera(theta=-135 * DEGREES, run_time=1.4)   # anima uma órbita de 90°
-        win.play(Wait(0.4))   # pausa de 0,4 s e finaliza
+        win.play(Wait(1.5))   # pausa de 0,8 s para ver a envoltória
+        self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # anima uma órbita de 90°
+        win.play(Wait(1.6))   # pausa de 0,1.6 s e finaliza
         win.close()   # fecha a janela RTM
 ```
 

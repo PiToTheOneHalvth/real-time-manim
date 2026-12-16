@@ -42,7 +42,7 @@ class VGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         title = Text("06-VGroup", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書く
+        win.play(Write(title), run_time=0.9)   # タイトルを書く
 
         # —— 構築: 3 つの図形をまとめる ——
         vg = VGroup(Circle(radius=0.5, color=BLUE),
@@ -50,18 +50,18 @@ class VGroupDemo(Scene):
                     Triangle(color=ORANGE).scale(0.5))   # "*vmobjects" パラメータ
         vg.arrange(RIGHT, buff=0.4).move_to([-3.4, 1.2, 0])   # "arrange(direction, buff)" メソッド
         cap = Text("VGroup(circle, square, triangle)", font_size=18, color=GREY_B).next_to(vg, DOWN, buff=0.35)
-        win.play(Create(vg), FadeIn(cap), run_time=0.6)
+        win.play(Create(vg), FadeIn(cap), run_time=1.2)
 
         # —— グループ全体の変形: セット全体が一緒に動く ——
-        win.play(vg.animate.shift(RIGHT * 1.2).scale(1.15), run_time=0.7)   # グループ全体を右にずらして拡大
+        win.play(vg.animate.shift(RIGHT * 1.2).scale(1.15), run_time=1.3)   # グループ全体を右にずらして拡大
 
         # —— add / remove: いつでもサブモブジェクトを追加・削除(キャプションはその場で更新、テキストが重ならない) ——
         vg.add(Dot([1.6, 0, 0], color=RED, radius=0.14))   # "add(*vmobjects)" メソッド
         cap.become(Text("add(Dot)", font_size=18, color=GREY_B).next_to(vg, DOWN, buff=0.35))
-        win.play(FadeIn(vg[-1]), run_time=0.5)
+        win.play(FadeIn(vg[-1]), run_time=1.0)
         vg.remove(vg[1])   # "remove(*vmobjects)" メソッド: 正方形を取り出す
         cap.become(Text("remove(square)", font_size=18, color=GREY_B).next_to(vg, DOWN, buff=0.35))
-        win.play(FadeOut(vg[1].copy().move_to(vg[1])), run_time=0.5)
+        win.play(FadeOut(vg[1].copy().move_to(vg[1])), run_time=1.0)
 
         # —— インデックスと個別の色付け: vg[i] はサブモブジェクト ——
         vg2 = VGroup(*[Dot(point=[-4.0 + i * 0.9, -1.4, 0], radius=0.16) for i in range(7)])
@@ -69,12 +69,12 @@ class VGroupDemo(Scene):
         vg2[3].set_color(TEAL)
         vg2[-1].set_color(GOLD)
         cap2 = Text("vg2[0] / vg2[3] / vg2[-1] coloured individually", font_size=18, color=GREY_B).next_to(vg2, DOWN, buff=0.4)
-        win.play(FadeIn(vg2), FadeIn(cap2), run_time=0.6)
+        win.play(FadeIn(vg2), FadeIn(cap2), run_time=1.2)
 
         # —— グループ全体のスタイル: 全サブモブジェクトに一度に作用 ——
-        win.play(vg2.animate.set_color_by_gradient(BLUE, PURPLE), run_time=0.7)
+        win.play(vg2.animate.set_color_by_gradient(BLUE, PURPLE), run_time=1.3)
         cap2.become(Text("set_color_by_gradient applies to all", font_size=18, color=GREY_B).next_to(vg2, DOWN, buff=0.4))
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -125,7 +125,7 @@ class VDictDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         title = Text("06-VDict", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書く
+        win.play(Write(title), run_time=0.9)   # タイトルを書く
 
         # —— 辞書形式 + show_keys=True: 各サブモブジェクトの横にキーが表示される ——
         vd = VDict({"c": Circle(radius=0.55, color=BLUE),
@@ -133,38 +133,38 @@ class VDictDemo(Scene):
                    show_keys=True)   # "mapping_or_iterable / show_keys" パラメータ
         vd.arrange(RIGHT, buff=1.1).move_to([-3.2, 1.2, 0])
         cap = Text('VDict({"c":…, "s":…}, show_keys=True)', font_size=18, color=GREY_B).next_to(vd, DOWN, buff=0.4)
-        win.play(FadeIn(vd), FadeIn(cap), run_time=0.6)
+        win.play(FadeIn(vd), FadeIn(cap), run_time=1.2)
 
         # —— キーと値のリスト形式 + show_keys=False ——
         vd2 = VDict([("tri", Triangle(color=ORANGE).scale(0.55)),
                      ("dot", Dot([0.5, 0, 0], color=RED, radius=0.16))],
                     show_keys=False)   # "mapping_or_iterable" パラメータにイテラブルを指定
         vd2.arrange(RIGHT, buff=1.0).move_to([1.6, 1.2, 0])
-        win.play(FadeIn(vd2), FadeIn(Text('[("tri",…), ("dot",…)] show_keys=False', font_size=18, color=GREY_B).next_to(vd2, DOWN, buff=0.4)), run_time=0.6)
+        win.play(FadeIn(vd2), FadeIn(Text('[("tri",…), ("dot",…)] show_keys=False', font_size=18, color=GREY_B).next_to(vd2, DOWN, buff=0.4)), run_time=1.2)
 
         # —— キーによる取得: vd["c"] でそのサブモブジェクトを取得 ——
         vd["c"].set_color(YELLOW)   # インデックス/キーでサブモブジェクトを取得
         cap.become(Text('vd["c"].set_color(YELLOW)', font_size=18, color=GREY_B).next_to(vd, DOWN, buff=0.4))
-        win.play(Wait(0.4), run_time=0.4)
+        win.play(Wait(0.9), run_time=0.9)
 
         # —— add / add_key_value_pair / remove: いつでも追加・削除(インデックスではなくキーによることに注意) ——
         vd3 = VDict({"t": Triangle(color=TEAL).scale(0.5),
                      "d": Dot([0.6, 0, 0], color=PURPLE, radius=0.14)})
         vd3.arrange(RIGHT, buff=0.9).move_to([-3.2, -1.6, 0])
-        win.play(FadeIn(vd3), run_time=0.5)
+        win.play(FadeIn(vd3), run_time=1.0)
         vd3.add({"s2": Square(side_length=0.6, color=GREEN)})   # "add(mapping)" メソッド
         vd3.add_key_value_pair("c2", Circle(radius=0.32, color=BLUE))   # "add_key_value_pair(key, value)" メソッド
         vd3.arrange(RIGHT, buff=0.7).move_to([-3.2, -1.6, 0])
         cap3 = Text('add + add_key_value_pair + remove("t")', font_size=18, color=GREY_B).next_to(vd3, DOWN, buff=0.4)
-        win.play(FadeIn(vd3["s2"]), FadeIn(vd3["c2"]), FadeIn(cap3), run_time=0.5)   # キーで取得: vd3["s2"]
+        win.play(FadeIn(vd3["s2"]), FadeIn(vd3["c2"]), FadeIn(cap3), run_time=1.0)   # キーで取得: vd3["s2"]
         vd3.remove("t")   # "remove(key)" メソッド
         vd3.arrange(RIGHT, buff=0.7).move_to([-3.2, -1.6, 0])
 
         # —— get_all_submobjects: サブモブジェクトをリストし、まとめて動かす ——
         subs = vd3.get_all_submobjects()   # "get_all_submobjects()" メソッド
-        win.play(vd3.animate.shift(RIGHT * 0.8), run_time=0.6)
+        win.play(vd3.animate.shift(RIGHT * 0.8), run_time=1.2)
         cap3.become(Text("get_all_submobjects() -> %d items" % len(subs), font_size=18, color=GREY_B).next_to(vd3, DOWN, buff=0.4))
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -218,37 +218,37 @@ class DashedDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         title = Text("06-DashedVMobject", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書く
+        win.play(Write(title), run_time=0.9)   # タイトルを書く
 
         # —— num_dashes: 破線セグメントの数 (10 対 40) ——
         base = Circle(radius=0.85, color=BLUE)
         d10 = DashedVMobject(base, num_dashes=10, color=BLUE).move_to([-4.6, 1.3, 0])   # "vmobject / num_dashes" パラメータ
         d40 = DashedVMobject(base, num_dashes=40, color=TEAL).move_to([-1.8, 1.3, 0])
-        win.play(FadeIn(d10), FadeIn(Text("num_dashes=10", font_size=18, color=GREY_B).next_to(d10, DOWN, buff=0.25)), run_time=0.5)
-        win.play(FadeIn(d40), FadeIn(Text("num_dashes=40", font_size=18, color=GREY_B).next_to(d40, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(d10), FadeIn(Text("num_dashes=10", font_size=18, color=GREY_B).next_to(d10, DOWN, buff=0.25)), run_time=1.0)
+        win.play(FadeIn(d40), FadeIn(Text("num_dashes=40", font_size=18, color=GREY_B).next_to(d40, DOWN, buff=0.25)), run_time=1.0)
 
         # —— dashed_ratio: 実線部分の割合 (0.5 対 0.1) ——
         d50 = DashedVMobject(base, num_dashes=20, dashed_ratio=0.5, color=ORANGE).move_to([1.2, 1.3, 0])   # "dashed_ratio" パラメータ
         ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.0, 1.3, 0])
-        win.play(FadeIn(d50), FadeIn(Text("dashed_ratio=0.5", font_size=18, color=GREY_B).next_to(d50, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(d50), FadeIn(Text("dashed_ratio=0.5", font_size=18, color=GREY_B).next_to(d50, DOWN, buff=0.25)), run_time=1.0)
         win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=0.5)
 
         # —— dash_offset: 開始オフセット (パス上のどこから破線が始まるか) ——
         off0 = DashedVMobject(base, num_dashes=12, color=GREEN).move_to([-4.6, -1.6, 0])   # "dash_offset" パラメータ、既定値 0
         off5 = DashedVMobject(base, num_dashes=12, dash_offset=0.5, color=PURPLE).move_to([-1.8, -1.6, 0])
-        win.play(FadeIn(off0), FadeIn(Text("dash_offset=0", font_size=18, color=GREY_B).next_to(off0, DOWN, buff=0.25)), run_time=0.5)
-        win.play(FadeIn(off5), FadeIn(Text("dash_offset=0.5", font_size=18, color=GREY_B).next_to(off5, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(off0), FadeIn(Text("dash_offset=0", font_size=18, color=GREY_B).next_to(off0, DOWN, buff=0.25)), run_time=1.0)
+        win.play(FadeIn(off5), FadeIn(Text("dash_offset=0.5", font_size=18, color=GREY_B).next_to(off5, DOWN, buff=0.25)), run_time=1.0)
 
         # —— equal_lengths=False: セグメントが不均等 (長いものは弧長比例に従う) ——
         circle = Circle(radius=0.85, color=BLUE).move_to([1.2, -1.6, 0])
         eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([1.2, -1.6, 0])   # "equal_lengths" パラメータ
-        win.play(FadeIn(eq), FadeIn(Text("equal_lengths=False", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(eq), FadeIn(Text("equal_lengths=False", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.25)), run_time=1.0)
 
         # —— 円に限らない: どんなベクターオブジェクトでも破線化できる ——
         rr = DashedVMobject(Rectangle(width=2.4, height=1.2, color=RED), num_dashes=24,
                             dashed_ratio=0.6, color=RED).move_to([4.0, -1.6, 0])
         win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=0.5)
-        win.play(Wait(0.4))   # 結果を見るために保持
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -305,14 +305,14 @@ class VectorizedPointDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         title = Text("06-VectorizedPoint", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書く
+        win.play(Write(title), run_time=0.9)   # タイトルを書く
 
         # —— 既定: 完全に見えないが、非常に小さい「報告サイズ」を占める ——
         p = VectorizedPoint(location=[-4.6, 1.5, 0])   # "location" パラメータ
         box = Rectangle(width=p.width + 0.4, height=p.height + 0.4,
                         color=GREY_B).move_to(p.get_location())
         cap = Text("default 0.01 x 0.01", font_size=16, color=GREY_B).next_to(box, DOWN, buff=0.3)
-        win.play(Create(box), FadeIn(cap), run_time=0.6)
+        win.play(Create(box), FadeIn(cap), run_time=1.2)
 
         # —— artificial_width / artificial_height: 「報告サイズ」を拡大 ——
         p2 = VectorizedPoint(location=[-1.6, 1.5, 0], artificial_width=0.8,
@@ -320,7 +320,7 @@ class VectorizedPointDemo(Scene):
         box2 = Rectangle(width=p2.width + 0.2, height=p2.height + 0.2,
                          color=GREY_B).move_to(p2.get_location())
         cap2 = Text("artificial 0.8 x 0.5", font_size=16, color=GREY_B).next_to(box2, DOWN, buff=0.3)
-        win.play(Create(box2), FadeIn(cap2), run_time=0.6)
+        win.play(Create(box2), FadeIn(cap2), run_time=1.2)
 
         # —— color / fill_opacity / stroke_width: 小さな可視ドットとして描画も可能 ——
         p3 = VectorizedPoint(location=[1.6, 1.5, 0], color=RED, fill_opacity=1.0,
@@ -328,17 +328,17 @@ class VectorizedPointDemo(Scene):
                              artificial_height=0.06)   # "color / fill_opacity / stroke_width" パラメータ
         dot = Dot(p3.get_location(), color=YELLOW, radius=0.05)
         cap3 = Text("visible (fill_opacity=1)", font_size=16, color=GREY_B).next_to(p3.get_location(), DOWN, buff=0.35)
-        win.play(FadeIn(dot), FadeIn(cap3), run_time=0.6)
+        win.play(FadeIn(dot), FadeIn(cap3), run_time=1.2)
 
         # —— get_location / set_location: アンカーとして動かす ——
         target = Dot([-3.0, -1.9, 0], color=TEAL, radius=0.1)
         p.set_location([-3.0, -1.9, 0])   # "set_location(new_loc)" メソッド
-        win.play(FadeIn(target), run_time=0.4)
+        win.play(FadeIn(target), run_time=0.9)
 
         # —— アンカーを使って別のオブジェクトを配置: ボックスを現在の位置に移動 ——
-        win.play(box.animate.move_to(p.get_location()), run_time=0.8)   # "get_location()" メソッド
+        win.play(box.animate.move_to(p.get_location()), run_time=1.5)   # "get_location()" メソッド
         cap.become(Text("set_location + get_location: the box follows the anchor", font_size=16, color=GREY_B).next_to(target, DOWN, buff=0.4))
-        win.play(Wait(0.5))   # 結果を見るために保持
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
 
@@ -389,35 +389,35 @@ class CurvesDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # manim シーン "self" を RTM ウィンドウ "win" にバインド
         title = Text("06-CurvesAsSubmobjects", font_size=30, color=YELLOW).to_edge(UP)   # ページタイトル
-        win.play(Write(title), run_time=0.4)   # タイトルを書く
+        win.play(Write(title), run_time=0.9)   # タイトルを書く
 
         # —— 円は複数のベジェ曲線セグメントで構成される: 分割すると一つずつ数えられる ——
         cs = CurvesAsSubmobjects(Circle(radius=1.1, color=BLUE))   # "vmobject" パラメータ
         cs.move_to([-3.4, 0.4, 0])
         cap = Text("circle -> %d segments" % len(cs), font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8)
-        win.play(Create(cs), FadeIn(cap), run_time=0.7)
+        win.play(Create(cs), FadeIn(cap), run_time=1.3)
 
         # —— セグメントごとの色付け: 各セグメントは個別のサブモブジェクト ——
         colors = [RED, ORANGE, YELLOW, GREEN, TEAL, BLUE, PURPLE, GOLD]
+        cap.become(Text("set_color per segment: each is its own submobject", font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8))
         for i, part in enumerate(cs):
-            part.set_color(colors[i % len(colors)])
+            win.play(part.animate.set_color(colors[i % len(colors)]), run_time=0.5)
+        win.play(*[part.animate.shift(DR * 0.22 * (i % 3)) for i, part in enumerate(cs)],
+                 run_time=1.2)
         cap.become(Text("per-segment set_color", font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8))
-        win.play(Wait(0.4), run_time=0.4)
 
         # —— セグメントごとのアニメーション: 各セグメントを少し離して、独立していることを示す ——
-        for i, part in enumerate(cs):
-            part.shift(DR * 0.22 * (i % 3))
 
         # —— より複雑なオブジェクトの分割: `Star` の複数セグメントの直線もセグメントごとに色付け可能 ——
         star = Star(outer_radius=1.2, color=TEAL)
         cs2 = CurvesAsSubmobjects(star)   # "vmobject" パラメータ
         cs2.scale(0.85).move_to([2.6, 0.4, 0])
         cap2 = Text("Star -> %d segments" % len(cs2), font_size=18, color=GREY_B).next_to(cs2, DOWN, buff=0.4)
-        win.play(Create(cs2), FadeIn(cap2), run_time=0.8)
+        win.play(Create(cs2), FadeIn(cap2), run_time=1.5)
 
         # —— 分割セグメントへのグラデーション: セグメントごとの色付けがより便利 ——
-        win.play(cs2.animate.set_color_by_gradient(ORANGE, PURPLE), run_time=0.8)
-        win.play(Wait(0.4))   # 結果を見るために保持
+        win.play(cs2.animate.set_color_by_gradient(ORANGE, PURPLE), run_time=1.5)
+        win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 ```
 

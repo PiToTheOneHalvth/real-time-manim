@@ -66,18 +66,18 @@ class NumberLineBasicDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "win"이라는 RTM 창에 "self"라는 manim 씬을 바인딩
         title = Text("01-NumberLine", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 출력
+        win.play(Write(title), run_time=1.0)   # 제목을 출력
 
         line = NumberLine(x_range=[-4, 4, 1], length=8,   # 매개변수 "x_range": 데이터 범위와 간격; "length": 총 길이 8
                          include_numbers=True, include_tip=True)   # 매개변수 "include_numbers"/"include_tip": 숫자 라벨 + 끝 화살표
         dot = Dot(line.n2p(2), color=RED)   # "n2p"를 사용해 값 2를 씬 좌표로 변환 (01b 참조)
         lab = Text("x_range=[-4,4,1]  length=8  tip+numbers",
                    font_size=26, color=GREY_B).next_to(line, DOWN, buff=0.6)   # 매개변수 설명 라벨
-        win.play(Create(line), run_time=0.8)   # 수직선 전체를 그림 (눈금, 숫자, 화살표)
-        win.play(FadeIn(dot), FadeIn(lab), run_time=0.4)   # 빨간 점과 라벨이 페이드 인
-        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.0)   # 빨간 점을 축을 따라 값 -3으로 이동
-        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.0)   # 그 다음 값 3.5로 이동 (눈금 사이에서 멈출 수 있음)
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Create(line), run_time=1.5)   # 수직선 전체를 그림 (눈금, 숫자, 화살표)
+        win.play(FadeIn(dot), FadeIn(lab), run_time=0.9)   # 빨간 점과 라벨이 페이드 인
+        win.play(dot.animate.move_to(line.n2p(-3)), run_time=1.7)   # 빨간 점을 축을 따라 값 -3으로 이동
+        win.play(dot.animate.move_to(line.n2p(3.5)), run_time=1.7)   # 그 다음 값 3.5로 이동 (눈금 사이에서 멈출 수 있음)
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
@@ -125,15 +125,15 @@ class UnitIntervalDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "win"이라는 RTM 창에 "self"라는 manim 씬을 바인딩
         title = Text("01-UnitInterval", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목을 출력
+        win.play(Write(title), run_time=1.0)   # 제목을 출력
 
         line = UnitInterval(unit_size=10)   # 매개변수 "unit_size": 0~1이 10 Manim 단위를 채움
         line.add_numbers()   # 0.1 간격이 자동으로 소수 한 자리 라벨을 만들고, 0/1 눈금이 길게 표시됩니다
         lab = Text("UnitInterval(unit_size=10)", font_size=28,
                    color=GREY_B).next_to(line, DOWN, buff=0.6)   # 매개변수 설명 라벨
-        win.play(Create(line), run_time=0.8)   # [0,1]용 수직선을 그림
-        win.play(FadeIn(lab), run_time=0.4)   # 라벨이 페이드 인
-        win.play(Wait(0.6))   # 0.6초 대기
+        win.play(Create(line), run_time=1.5)   # [0,1]용 수직선을 그림
+        win.play(FadeIn(lab), run_time=0.9)   # 라벨이 페이드 인
+        win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 

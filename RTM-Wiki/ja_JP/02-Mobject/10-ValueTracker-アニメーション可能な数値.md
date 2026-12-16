@@ -50,17 +50,17 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # self という名前の manim シーンを win という名前の RTM ウィンドウにバインド
         tracker = ValueTracker(0.0)   # 初期値 0
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # 読み出しラベル
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   # readout label
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   # 毎フレーム値を読み取って表示
         self.add(lbl, tracker)   # 駆動されるために tracker をシーンに追加する必要がある
-        win.play(tracker.animate.set_value(5.0), run_time=0.8)   # 値の変化をアニメーション: 0 → 5
-        win.play(tracker.animate.increment_value(-2.0), run_time=0.6)   # 増分のアニメーション: -2
+        win.play(tracker.animate.set_value(5.0), run_time=1.5)   # 値の変化をアニメーション: 0 → 5
+        win.play(tracker.animate.increment_value(-2.0), run_time=1.2)   # 増分のアニメーション: -2
         tracker += 2.0   # その場で即座に値を変更 (+= のインプレース版)
         print("after += :", tracker.get_value())   #5.0
         print("(tracker * 3).get_value() =", (tracker * 3).get_value())   # * → 新しいオブジェクト。元は不変
         print("- / / / // / % / ** =", (tracker - 1).get_value(), (tracker / 2).get_value(), (tracker // 2).get_value(), (tracker % 2).get_value(), (tracker ** 2).get_value())   # 各算術演算子 → 新しい ValueTracker
         print("bool(tracker) =", bool(tracker))   # bool は bool(get_value()) と等価
-        win.play(Wait(0.5))   # 0.5秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -101,13 +101,13 @@ class InterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # self という名前の manim シーンを win という名前の RTM ウィンドウにバインド
         tracker = ValueTracker(0.0)   # 数値トラッカー
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.8).to_edge(UP, buff=0.5)   # 読み出しラベル
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   # readout label
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   # 毎フレーム値を読み取って表示
         self.add(lbl, tracker)   # シーンに追加
-        win.play(tracker.animate.set_value(4.0), run_time=0.6)   # まず 4.0 にアニメーション
+        win.play(tracker.animate.set_value(4.0), run_time=1.2)   # まず 4.0 にアニメーション
         tracker.interpolate(ValueTracker(0.0), ValueTracker(2.0), 0.5, path_func=straight_path())   # 0 と 2 の 0.5 での補間を直接取得（即座に）
         print("after interpolate =", tracker.get_value())   #1.0
-        win.play(Wait(0.5))   # 0.5秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTM ウィンドウを閉じる
 ```
 
@@ -153,13 +153,17 @@ class ComplexDemo(Scene):
         ct = ComplexValueTracker(-2 + 1j)   # 複素トラッカー: 値は内部的に [実部, 虚部, 0] として格納
         cdot = Dot(color=BLUE, radius=0.12)   # 青いドット
         cdot.add_updater(lambda x: x.move_to(ct.points))   # ドットが内部座標を直接追従
-        self.add(cdot, ct)   # シーンに追加
-        win.play(ct.animate.set_value(3 + 2j), run_time=1.0)   # 値の変化をアニメーション: ドットが (-2, 1) から (3, 2) へ移動
+        lab = Text("z = -2.0 +1.0i", font_size=44, color=YELLOW).move_to(UP * 2.6)   #complex readout
+        lab.add_updater(lambda m: m.become(
+            Text("z = %.1f %+.1fi" % (ct.get_value().real, ct.get_value().imag),
+                 font_size=44, color=YELLOW).move_to(UP * 2.6)))   #write real/imaginary part every frame
+        self.add(cdot, ct, lab)   #add to the scene
+        win.play(ct.animate.set_value(3 + 2j), run_time=1.7)   #animate the value: dot walks (-2, 1) -> (3, 2)
         cdot.clear_updaters()   # 追従を停止
         print("ct.get_value() =", ct.get_value())   #3+2j
         #実演不可: ct * 1j / ct + 1 などの算術
         #    TypeError: float() argument must be a string or a real number, not 'complex'
-        win.play(Wait(0.4))   # 0.4秒停止
+        win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTM ウィンドウを閉じる
 ```
 

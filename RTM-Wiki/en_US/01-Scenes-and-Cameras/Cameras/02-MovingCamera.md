@@ -62,33 +62,18 @@ class FrameScaleDemo(MovingCameraScene):
         cam = self.camera   #MovingCameraScene's built-in movable camera
         a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5)   #the target on the left
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #the target on the right
-        info = Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6)   #the viewfinder's height and width (placed inside the picture: after zooming in, an edge-hugging label goes off screen)
+        info = MathTex(r"\text{frame: } %.2f \times %.2f"
+                       % (cam.frame_height, cam.frame_width),
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #add the two squares and the reading to the scene
-        win.play(FadeIn(a, b), run_time=0.5)   #the two squares fade in: at this point still the default frame
-        win.play(Wait(0.4))   #hold 0.4s
+        win.play(FadeIn(a, b), run_time=1.0)   #the two squares fade in: at this point still the default frame
+        win.play(Wait(0.9))   #hold 0.9s
         cam.frame_height = self.HEIGHT   #change the height
         cam.frame_width = self.HEIGHT * 16 / 9   #change the width to match at 16:9: only a paired assignment gives a proportional zoom
-        info.become(Text("frame: %.2f x %.2f" % (cam.frame_height, cam.frame_width),
-                    font_size=28, color=WHITE).move_to(UP * 1.6))   #refresh the reading
-        win.play(Wait(1.0))   #hold 1.0s to see the zoomed-in picture
-        win.close()   #close the RTM window
-
-
-class FrameCenterDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #create an RTM window
-        win.scene = self   #bind the manim window named "self" to the RTM window named "win"
-        cam = self.camera   #MovingCameraScene's built-in movable camera
-        a = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 4)   #the target on the left
-        b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 4)   #the target on the right
-        info = Text("frame_center = ORIGIN", font_size=28, color=WHITE).to_edge(UP)   #viewfinder center
-        self.add(a, b, info)   #add the two squares and the reading to the scene
-        win.play(FadeIn(a, b), run_time=0.5)   #the two squares fade in
-        win.play(Wait(0.4))   #hold 0.4s
-        cam.frame_center = b   #move the viewfinder center onto the red square (a coordinate array is accepted too)
-        info.become(Text("frame_center = red square", font_size=28, color=WHITE).to_edge(UP))   #refresh the reading
-        win.play(Wait(1.0))   #hold 1.0s: the camera pans to the right
+        info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
+                            % (cam.frame_height, cam.frame_width),
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #refresh the readout
+        win.play(Wait(1.7))   #hold 1.7s to see the zoomed picture
         win.close()   #close the RTM window
 ```
 
@@ -142,40 +127,8 @@ class AutoZoomAnimDemo(MovingCameraScene):
             Dot(color=YELLOW).shift(DOWN * 2),   #the small dot below
         )   #the three objects as one group
         self.add(group)   #add the three objects to the scene
-        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.0)   #zoom in with an animation to exactly frame the three objects
-        win.play(Wait(0.6))   #hold 0.6s
-        win.close()   #close the RTM window
-
-
-class AutoZoomNoAnimDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #create an RTM window
-        win.scene = self   #bind the manim window named "self" to the RTM window named "win"
-        cam = self.camera   #MovingCameraScene's built-in movable camera
-        group = VGroup(
-            Square(color=BLUE).set_stroke(width=4).shift(LEFT * 2.5),   #the square on the left
-            Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5),   #the circle on the right
-            Dot(color=YELLOW).shift(DOWN * 2),   #the small dot below
-        )   #the three objects as one group
-        self.add(group)   #add the three objects to the scene
-        cam.auto_zoom(group, margin=0.5, animate=False)   #animate=False: takes effect at once, the picture jumps straight there
-        win.play(Wait(1.0))   #hold 1.0s
-        win.close()   #close the RTM window
-
-
-class AutoZoomOnlyDemo(MovingCameraScene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #create an RTM window
-        win.scene = self   #bind the manim window named "self" to the RTM window named "win"
-        cam = self.camera   #MovingCameraScene's built-in movable camera
-        sq = Square(color=BLUE).set_stroke(width=4).shift(LEFT * 5)   #a square far to the left
-        circ = Circle(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #the circle on the right
-        self.add(sq, circ)   #add the square and the circle to the scene
-        win.play(cam.auto_zoom(circ, margin=0.4), run_time=0.8)   #zoom in on the circle first: the square leaves the frame
-        win.play(cam.auto_zoom([circ, sq], margin=0.4, only_mobjects_in_frame=True), run_time=0.8)   #the square is off screen and ignored: the camera does not move
-        win.play(Wait(0.5))   #hold 0.5s
-        win.play(cam.auto_zoom([circ, sq], margin=0.4), run_time=0.8)   #with no restriction: the square counts too, so the camera zooms out
-        win.play(Wait(0.5))   #hold 0.5s and wrap up
+        win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #zoom in with an animation to exactly frame the three objects
+        win.play(Wait(1.6))   #hold 1.2s
         win.close()   #close the RTM window
 ```
 

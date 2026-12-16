@@ -52,10 +52,10 @@ class StreamLinesCreateDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana de RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02b-StreamLines-create", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
         lab = Text("sl.create(run_time=..., lag_ratio=...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # etiqueta de firma
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # la etiqueta aparece desde abajo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # la etiqueta aparece desde abajo
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # función de campo
         sl = StreamLines(
             func,                                   # parámetro "func"
@@ -65,8 +65,8 @@ class StreamLinesCreateDemo(Scene):
             max_anchors_per_line=15,                # diezmar anclas: construcción más rápida y líneas más suaves
             virtual_time=1,                         # parámetro "virtual_time": duración simulada de la traza
         )
-        win.play(sl.create(run_time=1.4), run_time=1.4)   # dibujar las líneas una a una en orden aleatorio
-        win.play(Wait(0.6))   # esperar 0.6 s
+        win.play(sl.create(run_time=2.3), run_time=2.3)   # dibujar las líneas una a una en orden aleatorio
+        win.play(Wait(1.6))   # esperar 1.6 s
         win.close()   # cerrar la ventana RTM
 ```
 
@@ -97,10 +97,10 @@ class StreamLinesFlowDemo(Scene):
         win = MLWindow(1920, 1080)   # crear una ventana de RTM
         win.scene = self   # vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         title = Text("02b-StreamLines-flow", font_size=34, color=YELLOW).to_edge(UP)   # título de la página
-        win.play(Write(title), run_time=0.5)   # escribir el título
+        win.play(Write(title), run_time=1.0)   # escribir el título
         lab = Text("start_animation(flow_speed=1.5, time_width=0.5) ... end_animation()",
                    font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.3)   # etiqueta de firma
-        win.play(FadeIn(lab, shift=DOWN), run_time=0.3)   # la etiqueta aparece desde abajo
+        win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # la etiqueta aparece desde abajo
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # función de campo
         sl = StreamLines(
             func,                                   # parámetro "func"
@@ -110,11 +110,11 @@ class StreamLinesFlowDemo(Scene):
             max_anchors_per_line=15,                # diezmar anclas
             virtual_time=1,                         # parámetro "virtual_time"
         )
-        win.play(sl.create(run_time=0.8), run_time=0.8)   # dibujar primero las líneas de corriente
+        win.play(sl.create(run_time=1.5), run_time=1.5)   # dibujar primero las líneas de corriente
         self.add(sl)   # poner el propio "sl" en la escena: el updater vive en él y, sin add, todo el campo se ve negro
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   # parámetros "flow_speed" / "time_width"
-        win.play(Wait(2.0))   # el punto de luz sigue fluyendo por las líneas durante 2 segundos
-        win.play(sl.end_animation(), run_time=0.6)   # desacelerar suavemente la animación continua
+        win.play(Wait(3.2))   # el punto de luz sigue fluyendo por las líneas durante 3.2 segundos
+        win.play(sl.end_animation(), run_time=1.2)   # desacelerar suavemente la animación continua
         win.close()   # cerrar la ventana RTM
 ```
 

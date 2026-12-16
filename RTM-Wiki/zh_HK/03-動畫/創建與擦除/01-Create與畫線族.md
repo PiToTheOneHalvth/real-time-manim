@@ -51,29 +51,29 @@ class CreateDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-Create", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         l1 = Text("Create(mobject, lag_ratio=0.3, introducer=True,",
                   font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.3, rate_func=smooth, remover=False, ...)",
+        l2 = Text("         run_time=2.1, rate_func=smooth, remover=False, ...)",
                   font_size=30, color=GREY_B)
         lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #兩行 “Create” 簽名標籤
         obj1 = Text("Create", font_size=52, color=BLUE).next_to(lab1, DOWN, buff=0.7)   #被逐筆畫出的字
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   #標籤從下方淡入
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   #標籤從下方淡入
         win.play(
             Create(obj1,                               #參數 “mobject”
                    lag_ratio=0.3,                      #參數 “lag_ratio”：字母依次畫
                    introducer=True,                    #參數 “introducer”
-                   run_time=1.3,                       #參數 “run_time”
+                   run_time=2.1,                       #參數 “run_time”
                    rate_func=smooth,                   #參數 “rate_func”
                    remover=False,                      #參數 “remover”：畫完保留
                    name="Create(Text)",                #參數 “name”
                    suspend_mobject_updating=True,      #參數 “suspend_mobject_updating”
                    reverse_rate_function=False,        #參數 “reverse_rate_function”
                    use_override=True),                 #參數 “use_override”
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -121,26 +121,26 @@ class WriteDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-Write", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
         l3 = Text("Write(vmobject, rate_func=linear, reverse=False,",
                   font_size=30, color=GREY_B)
-        l4 = Text("        run_time=1.5, lag_ratio=0.2, stroke_width=2, ...)",
+        l4 = Text("        run_time=2.4, lag_ratio=0.2, stroke_width=2, ...)",
                   font_size=30, color=GREY_B)
         lab2 = VGroup(l3, l4).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #兩行 “Write” 簽名標籤
         obj2 = Text("Hello Manim", font_size=48, color=GREEN).next_to(lab2, DOWN, buff=0.7)   #被寫出的字
-        win.play(FadeIn(lab2, shift=DOWN), run_time=0.4)   #標籤從下方淡入
+        win.play(FadeIn(lab2, shift=DOWN), run_time=0.9)   #標籤從下方淡入
         win.play(
             Write(obj2,                                #參數 “vmobject”
                   rate_func=linear,                    #參數 “rate_func”：勻速手寫
                   reverse=False,                       #參數 “reverse”：正序書寫
-                  run_time=1.5,                        #參數 “run_time”：覆蓋自動值
+                  run_time=2.4,                        #參數 “run_time”：覆蓋自動值
                   lag_ratio=0.2,                       #參數 “lag_ratio”：覆蓋自動值
                   stroke_width=2,                      #參數 “stroke_width”
                   stroke_color=None),                  #參數 “stroke_color”
-            run_time=1.5,
+            run_time=2.4,
         )
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -185,9 +185,9 @@ class BorderFillDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-DrawBorderThenFill", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
-        l5 = Text("DrawBorderThenFill(vmobject, run_time=1.8,",
+        l5 = Text("DrawBorderThenFill(vmobject, run_time=2.9,",
                   font_size=30, color=GREY_B)
         l6 = Text("    rate_func=double_smooth, stroke_width=6,",
                   font_size=30, color=GREY_B)
@@ -196,18 +196,18 @@ class BorderFillDemo(Scene):
         lab3 = VGroup(l5, l6, l7).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #三行簽名標籤
         obj3 = (Square(side_length=1.8, color=ORANGE)
                 .set_fill(ORANGE, 1.0).next_to(lab3, DOWN, buff=0.6))   #帶填充的橙色方塊
-        win.play(FadeIn(lab3, shift=DOWN), run_time=0.4)   #標籤從下方淡入
+        win.play(FadeIn(lab3, shift=DOWN), run_time=0.9)   #標籤從下方淡入
         win.play(
             DrawBorderThenFill(                        #參數 “vmobject”
                 obj3,
-                run_time=1.8,                          #參數 “run_time”
+                run_time=2.9,                          #參數 “run_time”
                 rate_func=double_smooth,               #參數 “rate_func”：兩段各一次平滑
                 stroke_width=6,                        #參數 “stroke_width”：輪廓更粗
                 stroke_color=BLUE,                     #參數 “stroke_color”：藍色輪廓
                 introducer=True),                      #參數 “introducer”
-            run_time=1.8,
+            run_time=2.9,
         )
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -250,19 +250,19 @@ class ShowPartialDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-ShowPartial", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.5)   #寫出標題
+        win.play(Write(title), run_time=1.0)   #寫出標題
 
-        l8 = Text("ShowPartial(mobject, run_time=1.3, introducer=True)",
+        l8 = Text("ShowPartial(mobject, run_time=2.1, introducer=True)",
                   font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   #簽名標籤
         obj4 = Circle(radius=0.7, color=GREEN).next_to(l8, DOWN, buff=0.7)   #被逐幀畫出的圓
-        win.play(FadeIn(l8, shift=DOWN), run_time=0.4)   #標籤從下方淡入
+        win.play(FadeIn(l8, shift=DOWN), run_time=0.9)   #標籤從下方淡入
         win.play(
             ShowPartial(obj4,                          #參數 “mobject”
-                        run_time=1.3,                  #參數 “run_time”
+                        run_time=2.1,                  #參數 “run_time”
                         introducer=True),              #參數 “introducer”
-            run_time=1.3,
+            run_time=2.1,
         )
-        win.play(Wait(0.6))   #進行 0.6s 的等待
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 

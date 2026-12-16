@@ -46,16 +46,16 @@ class WaitDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-Wait", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 표시
+        win.play(Write(title), run_time=1.0)   # 제목 표시
 
-        lab = Text("win.play(Wait(1.0))   # run_time=1.0s",
+        lab = Text("win.play(Wait(1.7))   # run_time=1.7s",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # 대기 중 파란 사각형
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # 대기 힌트 텍스트
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.4)   # 라벨과 사각형 페이드 인
-        win.play(Wait(1.0))   # 매개변수 "run_time": 아무것도 하지 않고 1초 대기
-        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.4)   # 전체 그룹 페이드 아웃으로 마무리
-        win.play(Wait(0.6))   # 0.6초 일시 정지
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # 라벨과 사각형 페이드 인
+        win.play(Wait(1.7))   # 매개변수 "run_time": 아무것도 하지 않고 1.7초 대기
+        win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # 전체 그룹 페이드 아웃으로 마무리
+        win.play(Wait(1.6))   # 1.6초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 
@@ -103,7 +103,7 @@ class ChangeSpeedDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ChangeSpeed", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 표시
+        win.play(Write(title), run_time=1.0)   # 제목 표시
 
         lab3 = Text("ChangeSpeed(AnimationGroup(a.shift, b.shift),",
                     font_size=30, color=GREY_B)
@@ -114,14 +114,14 @@ class ChangeSpeedDemo(Scene):
         b = Dot(radius=0.14, color=BLUE).move_to(RIGHT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.4)   # 라벨과 충돌하는 두 점 페이드 인
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(a, b, trk)), run_time=0.9)   # 라벨과 충돌하는 두 점 페이드 인
         win.play(ChangeSpeed(
-            AnimationGroup(a.animate(run_time=1).shift(RIGHT * 6.4),
-                           b.animate(run_time=1).shift(LEFT * 6.4)),
+            AnimationGroup(a.animate(run_time=1.7).shift(RIGHT * 6.4),
+                           b.animate(run_time=1.7).shift(LEFT * 6.4)),
             speedinfo={0.3: 1, 0.5: 0.25, 1: 2},   # 매개변수 "speedinfo": 처음 30%는 보통 속도, 중간은 0.25배, 끝은 2배
             rate_func=linear,                      # 매개변수 "rate_func"
             affects_speed_updaters=True))          # 매개변수 "affects_speed_updaters"
-        win.play(Wait(0.6))   # 0.6초 일시 정지
+        win.play(Wait(1.6))   # 1.6초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 
@@ -145,22 +145,22 @@ class ChangeSpeedUpdaterDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-ChangeSpeed-updater", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 표시
+        win.play(Write(title), run_time=1.0)   # 제목 표시
 
         lab5 = Text("ChangeSpeed.add_updater(m, fn)  +  ChangeSpeed(",
                     font_size=30, color=GREY_B)
-        lab6 = Text("    Wait(1.6), speedinfo={0.3:1, 0.55:0.15, 1:1})",
+        lab6 = Text("    Wait(2.5), speedinfo={0.3:1, 0.55:0.15, 1:1})",
                     font_size=30, color=GREY_B)
         lab = VGroup(lab5, lab6).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 두 줄 시그니처 라벨
         m = Dot(radius=0.14, color=YELLOW).move_to(LEFT * 3.2 + DOWN * 1.2)
         trk = Line(LEFT * 3.2 + DOWN * 1.2, RIGHT * 3.2 + DOWN * 1.2, stroke_width=2, color=GREY_B)
         trk.set_stroke(opacity=0.4)
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.4)   # 라벨과 트랙 페이드 인
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(VGroup(m, trk)), run_time=0.9)   # 라벨과 트랙 페이드 인
         ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))   # 매개변수 "ChangeSpeed.add_updater": 속도 변경에 반응하는 업데이터 부착
-        win.play(ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # 매개변수 "speedinfo": 중간에 0.15배 슬로 모션
+        win.play(ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # 매개변수 "speedinfo": 중간에 0.15배 슬로 모션
                              affects_speed_updaters=True))
         m.clear_updaters()   # 업데이터 제거
-        win.play(Wait(0.6))   # 0.6초 일시 정지
+        win.play(Wait(1.6))   # 1.6초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 
@@ -216,14 +216,14 @@ class AnimationDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-Animation", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 표시
+        win.play(Write(title), run_time=1.0)   # 제목 표시
 
-        lab = Text("Animation(sq, run_time=1.2, rate_func=linear)  # placeholder",
+        lab = Text("Animation(sq, run_time=2.0, rate_func=linear)  # placeholder",
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         sq = Square(side_length=1.3, color=GREEN).set_fill(GREEN, 0.5).next_to(lab, DOWN, buff=0.6)   # 자리 표시자로 가만히 있는 초록 사각형
-        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.4)   # 라벨과 사각형 페이드 인
-        win.play(Animation(sq, run_time=1.2, rate_func=linear))   # 매개변수 "mobject" / "run_time" / "rate_func": 1.2초 차지
-        win.play(Wait(0.6))   # 0.6초 일시 정지
+        win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.9)   # 라벨과 사각형 페이드 인
+        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # 매개변수 "mobject" / "run_time" / "rate_func": 2.0초 차지
+        win.play(Wait(1.6))   # 1.6초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 
@@ -253,14 +253,14 @@ class RateFuncDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩
         title = Text("01-rate_func", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.5)   # 제목 표시
+        win.play(Write(title), run_time=1.0)   # 제목 표시
 
         cols = [RED, BLUE, GREEN, ORANGE]
         names1 = ["linear", "smooth", "rush_into", "rush_from"]
         funcs1 = [linear, smooth, rush_into, rush_from]
-        lab1 = Text("dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)",
+        lab1 = Text("dot.animate(run_time=2.9, rate_func=F).shift(RIGHT*6.4)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
-        win.play(FadeIn(lab1, shift=DOWN), run_time=0.4)   # 라벨이 아래에서 페이드 인
+        win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   # 라벨이 아래에서 페이드 인
         tracks = VGroup()
         labels1 = VGroup()
         dots1 = []
@@ -271,11 +271,11 @@ class RateFuncDemo(Scene):
             trk.set_stroke(opacity=0.4)
             tracks.add(trk)
             dots1.append(Dot(radius=0.12, color=cols[i]).move_to(trk.get_start()))
-        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.4)   # 네 트랙이 자리 잡음
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(labels1), FadeIn(tracks), FadeIn(VGroup(*dots1)), run_time=0.9)   # 네 트랙이 자리 잡음
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs1)])   # 매개변수 "rate_func" x4: 동시에 실행하여 위치가 벌어짐
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 멈춤
-        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.3)   # 라벨 교체
+        win.play(Wait(0.9))   # 결과를 보기 위해 잠시 멈춤
+        win.play(FadeOut(lab1), FadeOut(labels1), run_time=0.8)   # 라벨 교체
         for d in dots1:   # 애니메이션 없이 시작 위치로 되돌림: 속성을 직접 변경
             d.move_to(LEFT * 3.2 + UP * d.get_center()[1])
         names2 = ["there_and_back", "exponential_decay", "squish(.35,.65)", "wiggle"]
@@ -285,10 +285,10 @@ class RateFuncDemo(Scene):
             labels2.add(Text(nm, font_size=26, color=cols[i]).move_to(LEFT * 5.6 + UP * (0.55 - i * 1.15)))
         lab2 = Text("reset: 4 more rate_funcs (round-trip / overshoot)",
                     font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 두 번째 배치 시그니처 라벨
-        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.3)   # 두 번째 배치 라벨 페이드 인
-        win.play(*[d.animate(run_time=1.8, rate_func=f).shift(RIGHT * 6.4)
+        win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.8)   # 두 번째 배치 라벨 페이드 인
+        win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs2)])   # 매개변수 "rate_func" x4: 왕복 / 감쇠 / 스퀴시 / 흔들림
-        win.play(Wait(0.6))   # 0.6초 일시 정지
+        win.play(Wait(1.6))   # 1.6초 일시 정지
         win.close()   # RTM 창 닫기
 ```
 

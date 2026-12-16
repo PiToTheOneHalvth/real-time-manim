@@ -42,7 +42,7 @@ class VGroupDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         title = Text("06-VGroup", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 생성: 세 도형을 함께 담기 ——
         vg = VGroup(Circle(radius=0.5, color=BLUE),
@@ -50,18 +50,18 @@ class VGroupDemo(Scene):
                     Triangle(color=ORANGE).scale(0.5))   # "*vmobjects" 매개변수
         vg.arrange(RIGHT, buff=0.4).move_to([-3.4, 1.2, 0])   # "arrange(direction, buff)" 메서드
         cap = Text("VGroup(circle, square, triangle)", font_size=18, color=GREY_B).next_to(vg, DOWN, buff=0.35)
-        win.play(Create(vg), FadeIn(cap), run_time=0.6)
+        win.play(Create(vg), FadeIn(cap), run_time=1.2)
 
         # —— 그룹 전체 변환: 전체가 함께 움직임 ——
-        win.play(vg.animate.shift(RIGHT * 1.2).scale(1.15), run_time=0.7)   # 그룹 전체를 오른쪽으로 이동하고 확대
+        win.play(vg.animate.shift(RIGHT * 1.2).scale(1.15), run_time=1.3)   # 그룹 전체를 오른쪽으로 이동하고 확대
 
         # —— 추가/제거: 언제든지 하위 객체를 추가하고 제거 (캡션은 제자리에서 업데이트, 텍스트 겹침 없음) ——
         vg.add(Dot([1.6, 0, 0], color=RED, radius=0.14))   # "add(*vmobjects)" 메서드
         cap.become(Text("add(Dot)", font_size=18, color=GREY_B).next_to(vg, DOWN, buff=0.35))
-        win.play(FadeIn(vg[-1]), run_time=0.5)
+        win.play(FadeIn(vg[-1]), run_time=1.0)
         vg.remove(vg[1])   # "remove(*vmobjects)" 메서드: 사각형을 제거
         cap.become(Text("remove(square)", font_size=18, color=GREY_B).next_to(vg, DOWN, buff=0.35))
-        win.play(FadeOut(vg[1].copy().move_to(vg[1])), run_time=0.5)
+        win.play(FadeOut(vg[1].copy().move_to(vg[1])), run_time=1.0)
 
         # —— 인덱싱과 개별 색상: vg[i]는 하위 객체 ——
         vg2 = VGroup(*[Dot(point=[-4.0 + i * 0.9, -1.4, 0], radius=0.16) for i in range(7)])
@@ -69,12 +69,12 @@ class VGroupDemo(Scene):
         vg2[3].set_color(TEAL)
         vg2[-1].set_color(GOLD)
         cap2 = Text("vg2[0] / vg2[3] / vg2[-1] coloured individually", font_size=18, color=GREY_B).next_to(vg2, DOWN, buff=0.4)
-        win.play(FadeIn(vg2), FadeIn(cap2), run_time=0.6)
+        win.play(FadeIn(vg2), FadeIn(cap2), run_time=1.2)
 
         # —— 그룹 전체 스타일: 모든 하위 객체에 한번에 적용 ——
-        win.play(vg2.animate.set_color_by_gradient(BLUE, PURPLE), run_time=0.7)
+        win.play(vg2.animate.set_color_by_gradient(BLUE, PURPLE), run_time=1.3)
         cap2.become(Text("set_color_by_gradient applies to all", font_size=18, color=GREY_B).next_to(vg2, DOWN, buff=0.4))
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -125,7 +125,7 @@ class VDictDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         title = Text("06-VDict", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 딕셔너리 형태 + show_keys=True: 각 하위 객체 옆에 키가 표시됨 ——
         vd = VDict({"c": Circle(radius=0.55, color=BLUE),
@@ -133,38 +133,38 @@ class VDictDemo(Scene):
                    show_keys=True)   # "mapping_or_iterable / show_keys" 매개변수
         vd.arrange(RIGHT, buff=1.1).move_to([-3.2, 1.2, 0])
         cap = Text('VDict({"c":…, "s":…}, show_keys=True)', font_size=18, color=GREY_B).next_to(vd, DOWN, buff=0.4)
-        win.play(FadeIn(vd), FadeIn(cap), run_time=0.6)
+        win.play(FadeIn(vd), FadeIn(cap), run_time=1.2)
 
         # —— 키-값 리스트 형태 + show_keys=False ——
         vd2 = VDict([("tri", Triangle(color=ORANGE).scale(0.55)),
                      ("dot", Dot([0.5, 0, 0], color=RED, radius=0.16))],
                     show_keys=False)   # "mapping_or_iterable" 매개변수에 반복 가능한 객체를 전달
         vd2.arrange(RIGHT, buff=1.0).move_to([1.6, 1.2, 0])
-        win.play(FadeIn(vd2), FadeIn(Text('[("tri",…), ("dot",…)] show_keys=False', font_size=18, color=GREY_B).next_to(vd2, DOWN, buff=0.4)), run_time=0.6)
+        win.play(FadeIn(vd2), FadeIn(Text('[("tri",…), ("dot",…)] show_keys=False', font_size=18, color=GREY_B).next_to(vd2, DOWN, buff=0.4)), run_time=1.2)
 
         # —— 키로 가져오기: vd["c"]가 해당 하위 객체를 가져옴 ——
         vd["c"].set_color(YELLOW)   # 인덱스/키로 하위 객체 가져오기
         cap.become(Text('vd["c"].set_color(YELLOW)', font_size=18, color=GREY_B).next_to(vd, DOWN, buff=0.4))
-        win.play(Wait(0.4), run_time=0.4)
+        win.play(Wait(0.9), run_time=0.9)
 
         # —— add / add_key_value_pair / remove: 언제든지 추가 및 제거 (인덱스가 아닌 키로) ——
         vd3 = VDict({"t": Triangle(color=TEAL).scale(0.5),
                      "d": Dot([0.6, 0, 0], color=PURPLE, radius=0.14)})
         vd3.arrange(RIGHT, buff=0.9).move_to([-3.2, -1.6, 0])
-        win.play(FadeIn(vd3), run_time=0.5)
+        win.play(FadeIn(vd3), run_time=1.0)
         vd3.add({"s2": Square(side_length=0.6, color=GREEN)})   # "add(mapping)" 메서드
         vd3.add_key_value_pair("c2", Circle(radius=0.32, color=BLUE))   # "add_key_value_pair(key, value)" 메서드
         vd3.arrange(RIGHT, buff=0.7).move_to([-3.2, -1.6, 0])
         cap3 = Text('add + add_key_value_pair + remove("t")', font_size=18, color=GREY_B).next_to(vd3, DOWN, buff=0.4)
-        win.play(FadeIn(vd3["s2"]), FadeIn(vd3["c2"]), FadeIn(cap3), run_time=0.5)   # 키로 가져오기: vd3["s2"]
+        win.play(FadeIn(vd3["s2"]), FadeIn(vd3["c2"]), FadeIn(cap3), run_time=1.0)   # 키로 가져오기: vd3["s2"]
         vd3.remove("t")   # "remove(key)" 메서드
         vd3.arrange(RIGHT, buff=0.7).move_to([-3.2, -1.6, 0])
 
         # —— get_all_submobjects: 하위 객체 목록을 가져와 함께 이동 ——
         subs = vd3.get_all_submobjects()   # "get_all_submobjects()" 메서드
-        win.play(vd3.animate.shift(RIGHT * 0.8), run_time=0.6)
+        win.play(vd3.animate.shift(RIGHT * 0.8), run_time=1.2)
         cap3.become(Text("get_all_submobjects() -> %d items" % len(subs), font_size=18, color=GREY_B).next_to(vd3, DOWN, buff=0.4))
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -218,37 +218,37 @@ class DashedDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         title = Text("06-DashedVMobject", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— num_dashes: 점선 조각의 수 (10 대 40) ——
         base = Circle(radius=0.85, color=BLUE)
         d10 = DashedVMobject(base, num_dashes=10, color=BLUE).move_to([-4.6, 1.3, 0])   # "vmobject / num_dashes" 매개변수
         d40 = DashedVMobject(base, num_dashes=40, color=TEAL).move_to([-1.8, 1.3, 0])
-        win.play(FadeIn(d10), FadeIn(Text("num_dashes=10", font_size=18, color=GREY_B).next_to(d10, DOWN, buff=0.25)), run_time=0.5)
-        win.play(FadeIn(d40), FadeIn(Text("num_dashes=40", font_size=18, color=GREY_B).next_to(d40, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(d10), FadeIn(Text("num_dashes=10", font_size=18, color=GREY_B).next_to(d10, DOWN, buff=0.25)), run_time=1.0)
+        win.play(FadeIn(d40), FadeIn(Text("num_dashes=40", font_size=18, color=GREY_B).next_to(d40, DOWN, buff=0.25)), run_time=1.0)
 
         # —— dashed_ratio: 실선 비율 (0.5 대 0.1) ——
         d50 = DashedVMobject(base, num_dashes=20, dashed_ratio=0.5, color=ORANGE).move_to([1.2, 1.3, 0])   # "dashed_ratio" 매개변수
         ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.0, 1.3, 0])
-        win.play(FadeIn(d50), FadeIn(Text("dashed_ratio=0.5", font_size=18, color=GREY_B).next_to(d50, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(d50), FadeIn(Text("dashed_ratio=0.5", font_size=18, color=GREY_B).next_to(d50, DOWN, buff=0.25)), run_time=1.0)
         win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=0.5)
 
         # —— dash_offset: 시작 오프셋 (경로에서 점선이 시작되는 위치) ——
         off0 = DashedVMobject(base, num_dashes=12, color=GREEN).move_to([-4.6, -1.6, 0])   # "dash_offset" 매개변수, 기본값 0
         off5 = DashedVMobject(base, num_dashes=12, dash_offset=0.5, color=PURPLE).move_to([-1.8, -1.6, 0])
-        win.play(FadeIn(off0), FadeIn(Text("dash_offset=0", font_size=18, color=GREY_B).next_to(off0, DOWN, buff=0.25)), run_time=0.5)
-        win.play(FadeIn(off5), FadeIn(Text("dash_offset=0.5", font_size=18, color=GREY_B).next_to(off5, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(off0), FadeIn(Text("dash_offset=0", font_size=18, color=GREY_B).next_to(off0, DOWN, buff=0.25)), run_time=1.0)
+        win.play(FadeIn(off5), FadeIn(Text("dash_offset=0.5", font_size=18, color=GREY_B).next_to(off5, DOWN, buff=0.25)), run_time=1.0)
 
         # —— equal_lengths=False: 조각들의 길이가 균등하지 않음 (긴 조각은 여전히 호 길이 비례) ——
         circle = Circle(radius=0.85, color=BLUE).move_to([1.2, -1.6, 0])
         eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([1.2, -1.6, 0])   # "equal_lengths" 매개변수
-        win.play(FadeIn(eq), FadeIn(Text("equal_lengths=False", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(eq), FadeIn(Text("equal_lengths=False", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.25)), run_time=1.0)
 
         # —— 원에만 국한되지 않음: 어떤 벡터 객체도 점선으로 만들 수 있음 ——
         rr = DashedVMobject(Rectangle(width=2.4, height=1.2, color=RED), num_dashes=24,
                             dashed_ratio=0.6, color=RED).move_to([4.0, -1.6, 0])
         win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=0.5)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -305,14 +305,14 @@ class VectorizedPointDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         title = Text("06-VectorizedPoint", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 기본: 완전히 보이지 않지만 아주 작은 "보고된 크기"를 차지함 ——
         p = VectorizedPoint(location=[-4.6, 1.5, 0])   # "location" 매개변수
         box = Rectangle(width=p.width + 0.4, height=p.height + 0.4,
                         color=GREY_B).move_to(p.get_location())
         cap = Text("default 0.01 x 0.01", font_size=16, color=GREY_B).next_to(box, DOWN, buff=0.3)
-        win.play(Create(box), FadeIn(cap), run_time=0.6)
+        win.play(Create(box), FadeIn(cap), run_time=1.2)
 
         # —— artificial_width / artificial_height: "보고된 크기"를 부풀림 ——
         p2 = VectorizedPoint(location=[-1.6, 1.5, 0], artificial_width=0.8,
@@ -320,7 +320,7 @@ class VectorizedPointDemo(Scene):
         box2 = Rectangle(width=p2.width + 0.2, height=p2.height + 0.2,
                          color=GREY_B).move_to(p2.get_location())
         cap2 = Text("artificial 0.8 x 0.5", font_size=16, color=GREY_B).next_to(box2, DOWN, buff=0.3)
-        win.play(Create(box2), FadeIn(cap2), run_time=0.6)
+        win.play(Create(box2), FadeIn(cap2), run_time=1.2)
 
         # —— color / fill_opacity / stroke_width: 작은 보이는 점으로 그릴 수도 있음 ——
         p3 = VectorizedPoint(location=[1.6, 1.5, 0], color=RED, fill_opacity=1.0,
@@ -328,17 +328,17 @@ class VectorizedPointDemo(Scene):
                              artificial_height=0.06)   # "color / fill_opacity / stroke_width" 매개변수
         dot = Dot(p3.get_location(), color=YELLOW, radius=0.05)
         cap3 = Text("visible (fill_opacity=1)", font_size=16, color=GREY_B).next_to(p3.get_location(), DOWN, buff=0.35)
-        win.play(FadeIn(dot), FadeIn(cap3), run_time=0.6)
+        win.play(FadeIn(dot), FadeIn(cap3), run_time=1.2)
 
         # —— get_location / set_location: 앵커로 이동 ——
         target = Dot([-3.0, -1.9, 0], color=TEAL, radius=0.1)
         p.set_location([-3.0, -1.9, 0])   # "set_location(new_loc)" 메서드
-        win.play(FadeIn(target), run_time=0.4)
+        win.play(FadeIn(target), run_time=0.9)
 
         # —— 앵커를 사용하여 다른 객체 배치: 상자를 현재 위치로 이동 ——
-        win.play(box.animate.move_to(p.get_location()), run_time=0.8)   # "get_location()" 메서드
+        win.play(box.animate.move_to(p.get_location()), run_time=1.5)   # "get_location()" 메서드
         cap.become(Text("set_location + get_location: the box follows the anchor", font_size=16, color=GREY_B).next_to(target, DOWN, buff=0.4))
-        win.play(Wait(0.5))   # 결과를 보기 위해 잠시 대기
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
 
@@ -389,35 +389,35 @@ class CurvesDemo(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성
         win.scene = self   # "self"라는 이름의 manim 씬을 "win"이라는 이름의 RTM 창에 바인딩
         title = Text("06-CurvesAsSubmobjects", font_size=30, color=YELLOW).to_edge(UP)   # 페이지 제목
-        win.play(Write(title), run_time=0.4)   # 제목 쓰기
+        win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 원은 여러 베지어 곡선 조각으로 구성: 분할하면 하나씩 셀 수 있음 ——
         cs = CurvesAsSubmobjects(Circle(radius=1.1, color=BLUE))   # "vmobject" 매개변수
         cs.move_to([-3.4, 0.4, 0])
         cap = Text("circle -> %d segments" % len(cs), font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8)
-        win.play(Create(cs), FadeIn(cap), run_time=0.7)
+        win.play(Create(cs), FadeIn(cap), run_time=1.3)
 
         # —— 조각별 색상: 각 조각은 별도의 하위 객체 ——
         colors = [RED, ORANGE, YELLOW, GREEN, TEAL, BLUE, PURPLE, GOLD]
+        cap.become(Text("set_color per segment: each is its own submobject", font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8))
         for i, part in enumerate(cs):
-            part.set_color(colors[i % len(colors)])
+            win.play(part.animate.set_color(colors[i % len(colors)]), run_time=0.5)
+        win.play(*[part.animate.shift(DR * 0.22 * (i % 3)) for i, part in enumerate(cs)],
+                 run_time=1.2)
         cap.become(Text("per-segment set_color", font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8))
-        win.play(Wait(0.4), run_time=0.4)
 
         # —— 조각별 애니메이션: 각 조각을 약간 떨어뜨려 독립적임을 증명 ——
-        for i, part in enumerate(cs):
-            part.shift(DR * 0.22 * (i % 3))
 
         # —— 더 복잡한 객체 분할: `Star`의 여러 직선 조각도 조각별로 색칠 가능 ——
         star = Star(outer_radius=1.2, color=TEAL)
         cs2 = CurvesAsSubmobjects(star)   # "vmobject" 매개변수
         cs2.scale(0.85).move_to([2.6, 0.4, 0])
         cap2 = Text("Star -> %d segments" % len(cs2), font_size=18, color=GREY_B).next_to(cs2, DOWN, buff=0.4)
-        win.play(Create(cs2), FadeIn(cap2), run_time=0.8)
+        win.play(Create(cs2), FadeIn(cap2), run_time=1.5)
 
         # —— 분할된 조각에 그라데이션: 조각별 색상이 더 편리 ——
-        win.play(cs2.animate.set_color_by_gradient(ORANGE, PURPLE), run_time=0.8)
-        win.play(Wait(0.4))   # 결과를 보기 위해 잠시 대기
+        win.play(cs2.animate.set_color_by_gradient(ORANGE, PURPLE), run_time=1.5)
+        win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 ```
 

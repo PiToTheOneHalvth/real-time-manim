@@ -38,9 +38,9 @@ class AddDemo(Scene):
         self.add(back)   #früher hinzugefügte Objekte werden unten gezeichnet
         self.add(mid, top)   #später hinzugefügte überdecken sie; mehrere lassen sich auf einmal übergeben
         self.add(Text("add order = paint order", font_size=36, color=WHITE).to_edge(UP))   #der zuletzt hinzugefügte Text liegt oben
-        win.play(Wait(0.5))   #0.5 s halten, um zu sehen, was was überdeckt
-        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=0.5)   #ein durch eine Animation neu hinzugefügtes Objekt landet direkt oben
-        win.play(Wait(0.5))   #weitere 0.5 s warten
+        win.play(Wait(1.0))   #1.0 s halten, um zu sehen, was was überdeckt
+        win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=1.0)   #ein durch eine Animation neu hinzugefügtes Objekt landet direkt oben
+        win.play(Wait(1.6))   #weitere 1.6 s warten
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -77,9 +77,9 @@ class RemoveDemo(Scene):
         back = Square(color=BLUE, side_length=2.5)   #das verdeckte Quadrat
         front = Circle(color=RED, radius=1.6)   #der Kreis obenauf
         self.add(back, front)   #den Kreis, der das Quadrat überdeckt, auf den Bildschirm bringen
-        win.play(Wait(0.5))   #zuerst deutlich sehen, dass „der Kreis das Quadrat überdeckt“
+        win.play(Wait(1.0))   #zuerst deutlich sehen, dass „der Kreis das Quadrat überdeckt“
         self.remove(front)   #den Kreis vom Bildschirm nehmen und das darunterliegende Quadrat freilegen
-        win.play(Wait(0.5))   #weitere 0.5 s warten, um den Effekt zu sehen
+        win.play(Wait(1.6))   #weitere 1.6 s warten, um den Effekt zu sehen
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -116,10 +116,10 @@ class ClearDemo(Scene):
         self.add(Square(color=BLUE, side_length=2).shift(LEFT * 2))   #ein Quadrat aufstellen
         self.add(Circle(color=RED, radius=1.2).shift(RIGHT * 2))   #einen Kreis aufstellen
         self.add(Text("before clear", font_size=40, color=YELLOW).to_edge(UP))   #einen Titel hinzufügen
-        win.play(Wait(0.5))   #zuerst sehen, was auf dem Bildschirm ist
+        win.play(Wait(1.0))   #zuerst sehen, was auf dem Bildschirm ist
         self.clear()   #mit einem Schritt leeren: sowohl mobjects als auch foreground_mobjects verschwinden vom Bildschirm
         self.add(Text("after clear", font_size=40, color=GREEN).to_edge(UP))   #einen neuen Titel aufstellen
-        win.play(Wait(0.5))   #nur der neue Titel bleibt auf dem Bildschirm
+        win.play(Wait(1.6))   #nur der neue Titel bleibt auf dem Bildschirm
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -162,20 +162,20 @@ class ZorderDemo(Scene):
         red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #das später hinzugefügte rote Quadrat, das das blaue überdeckt
         title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #der Titel, der obenauf liegen soll
         self.add(blue, red)   #rot oben, blau unten
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_front(blue)   #das blaue Quadrat nach oben verschieben
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.bring_to_back(blue)   #das blaue Quadrat wieder nach unten schieben
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.add(title)   #den Titel zunächst als gewöhnliches Objekt auf den Bildschirm bringen
-        sweep = Circle(color=GREEN, radius=2.8, fill_opacity=1).shift(LEFT * 9 + UP * 3.5)   #ein großer voll gefüllter Kreis, der über den Titel hinwegzieht
+        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #ein großer voll gefüllter Kreis, der über den Titel hinwegzieht
         self.add(sweep)   #der später hinzugefügte Kreis, der den Titel überdeckt
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=0.8)   #der große Kreis zieht hinüber und überdeckt den Titel
+        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #der große Kreis zieht hinüber und überdeckt den Titel
         self.add_foreground_mobject(title)   #den Titel als Vordergrund registrieren: er schwebt direkt nach oben
-        win.play(Wait(0.5))   #0.5 s halten: der Titel überdeckt den Kreis
+        win.play(Wait(1.0))   #1.0 s halten: der Titel überdeckt den Kreis
         self.remove_foreground_mobject(title)   #den Vordergrund deregistrieren; der Titel wurde durch add aber bereits ans Ende der Liste verschoben, liegt also weiterhin oben
         self.bring_to_back(title)   #um wieder nach unten zu kommen, muss er selbst zurückgeschoben werden
-        win.play(Wait(0.5))   #0.5 s halten: der Titel wird wieder vom Kreis überdeckt
+        win.play(Wait(1.6))   #1.6 s halten: der Titel wird wieder vom Kreis überdeckt
         win.close()   #das RTM-Fenster schließen
 ```
 
@@ -225,10 +225,10 @@ class ReplaceDemo(Scene):
         dot = Dot(color=RED, radius=0.35).shift(RIGHT * 2.5)   #der rote Punkt daneben, als Kontrolle
         self.add(tri, dot)   #beide Objekte auf den Bildschirm bringen
         print("before replace: top-level = %d" % len(self.get_top_level_mobjects()))   #Abfrage-Hilfsfunktion get_top_level_mobjects
-        win.play(Wait(0.5))
+        win.play(Wait(1.0))
         self.replace(tri, Square(color=ORANGE, side_length=1.8).shift(LEFT * 2.5))   #das Dreieck an Ort und Stelle durch ein Quadrat ersetzen
         print("after replace: top-level = %d" % len(self.get_top_level_mobjects()))   #die Anzahl bleibt unverändert; es wird nur an Ort und Stelle ersetzt
-        win.play(Wait(0.5))
+        win.play(Wait(1.6))
         win.close()   #das RTM-Fenster schließen
 ```
 
