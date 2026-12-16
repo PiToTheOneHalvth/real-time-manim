@@ -62,7 +62,11 @@ def _md5(path):
     reason="set RTM_BASELINE=1 to render the four 1080p60 md5 baselines",
 )
 @pytest.mark.parametrize("name", sorted(BASELINE_MD5))
-def test_1080p60_stays_byte_identical(tmp_path, name):
+def test_1080p60_stays_byte_identical(tmp_path, name, monkeypatch):
+    # The frozen MD5s pin the historical container bytes too (moov at EOF).
+    # Leave faststart off here so the codec-identical legacy layout is checked;
+    # normal recordings default to -movflags +faststart.
+    monkeypatch.setenv("RTM_FASTSTART", "0")
     from real_time_manim.record import fast_record_scene
 
     bench = _load_bench_scenes()

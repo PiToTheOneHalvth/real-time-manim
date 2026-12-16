@@ -1,8 +1,8 @@
 """Encoder selection in the fast-record pipe (pure Python: no window, no GPU).
 
-The default must stay byte-identical to the argv every published number was
-recorded with; the environment override exists so a hardware encoder can be
-measured without changing that default.
+Encoder defaults stay those of the published numbers (x264 crf 18 preset fast);
+MP4 outputs also get -movflags +faststart by default (RTM_FASTSTART=0 opts out),
+and the environment override lets a hardware encoder be measured.
 """
 import os
 
