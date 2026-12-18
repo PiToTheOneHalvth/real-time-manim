@@ -40,64 +40,69 @@ class DecimalNumberDemo(Scene):
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
         title = Text("12-DecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.9)   #写出标题
-        caps = VGroup()   #本段所有字幕：换段时和数字一起淡出，避免叠字
-        def c(text, mob, buff=0.3):
-            m = cap(text, mob, buff)
-            caps.add(m)
-            return m
+
+        def row(items, run_time=0.55):
+            """依次淡入一组 (数字, 字幕)，停一下再整体淡出，避免上一段残留叠字。"""
+            grp = VGroup(*[
+                VGroup(mob, Text(text, font_size=18, color=GREY_B).next_to(mob, DOWN, buff=0.3))
+                for mob, text in items
+            ])
+            grp.arrange(RIGHT, buff=1.2).move_to(UP * 0.35)
+            for pair in grp:
+                win.play(FadeIn(pair), run_time=run_time)
+            win.play(Wait(0.75))
+            win.play(FadeOut(grp), run_time=0.5)
 
         # —— 默认 2 位小数 / num_decimal_places 加长 / show_ellipsis 提示被截断 ——
-        d1 = DecimalNumber(3.14159).move_to([-5.2, 2.0, 0])   #参数 “number”
-        d2 = DecimalNumber(3.14159, num_decimal_places=5).move_to([-2.2, 2.0, 0])   #参数 “num_decimal_places”
-        d3 = DecimalNumber(3.14159, num_decimal_places=2, show_ellipsis=True).move_to([1.2, 2.0, 0])   #参数 “show_ellipsis”
-        win.play(Write(d1), FadeIn(c("默认 2 位", d1)), run_time=1.0)
-        win.play(Write(d2), FadeIn(c("num_decimal_places=5", d2)), run_time=1.0)
-        win.play(Write(d3), FadeIn(c("show_ellipsis=True", d3)), run_time=1.0)
+        d1 = DecimalNumber(3.14159)
+        d2 = DecimalNumber(3.14159, num_decimal_places=5)
+        d3 = DecimalNumber(3.14159, num_decimal_places=2, show_ellipsis=True)
+        row([(d1, "默认 2 位"), (d2, "num_decimal_places=5"), (d3, "show_ellipsis=True")])
 
         # —— include_sign / group_with_commas：符号与千分位 ——
-        d4 = DecimalNumber(3.14, include_sign=True).move_to([-5.2, 0.6, 0])   #参数 “include_sign”
-        d5 = DecimalNumber(1234567.89, group_with_commas=True).move_to([-2.0, 0.6, 0])   #参数 “group_with_commas=True”
-        d6 = DecimalNumber(1234567.89, group_with_commas=False).move_to([2.0, 0.6, 0])
-        win.play(Write(d4), FadeIn(c("include_sign=True", d4)), run_time=1.0)
-        win.play(Write(d5), FadeIn(c("commas=True", d5)), run_time=1.0)
-        win.play(Write(d6), FadeIn(c("commas=False", d6)), run_time=1.0)
+        d4 = DecimalNumber(3.14, include_sign=True)
+        d5 = DecimalNumber(1234567.89, group_with_commas=True)
+        d6 = DecimalNumber(1234567.89, group_with_commas=False)
+        row([(d4, "include_sign=True"), (d5, "commas=True"), (d6, "commas=False")])
 
         # —— digit_buff_per_font_unit / unit + unit_buff_per_font_unit ——
-        d7 = DecimalNumber(2024, num_decimal_places=0, digit_buff_per_font_unit=0.06,
-                           font_size=60).move_to([-5.0, -1.0, 0])   #参数 “digit_buff_per_font_unit / font_size”
-        d8 = DecimalNumber(3.14, unit=r"\pi", unit_buff_per_font_unit=0.02).move_to([-1.6, -1.0, 0])   #参数 “unit / unit_buff_per_font_unit”
-        win.play(Write(d7), FadeIn(c("digit_buff=0.06", d7)), run_time=1.0)
-        win.play(Write(d8), FadeIn(c("unit=pi", d8)), run_time=1.0)
+        d7 = DecimalNumber(2024, num_decimal_places=0, digit_buff_per_font_unit=0.06, font_size=60)
+        d8 = DecimalNumber(3.14, unit=r"\pi", unit_buff_per_font_unit=0.02)
+        row([(d7, "digit_buff=0.06"), (d8, "unit=pi")])
 
         # —— mob_class / include_background_rectangle / stroke_width / fill_opacity ——
-        d9 = DecimalNumber(42, num_decimal_places=0, mob_class=Text).move_to([2.0, -1.0, 0])   #参数 “mob_class”
+        d9 = DecimalNumber(42, num_decimal_places=0, mob_class=Text)
         d10 = DecimalNumber(7, num_decimal_places=0, include_background_rectangle=True,
-                            stroke_width=2, fill_opacity=0.6,
-                            color=ORANGE).move_to([4.6, -1.0, 0])   #参数 “include_background_rectangle / stroke_width / fill_opacity”
-        win.play(Write(d9), FadeIn(c("mob_class=Text", d9)), run_time=1.0)
-        win.play(Write(d10), FadeIn(c("背景框 + stroke + fill", d10)), run_time=1.0)
-        win.play(FadeOut(VGroup(d1, d2, d3, d4, d5, d6, d7, d8, d9, d10)), FadeOut(caps), run_time=0.9)
+                            stroke_width=2, fill_opacity=0.6, color=ORANGE)
+        row([(d9, "mob_class=Text"), (d10, "背景框 + stroke + fill")])
 
         # —— edge_to_fix：改值时固定哪条边（数字不“跳动”）——
-        left = DecimalNumber(9.99, edge_to_fix=LEFT, font_size=60).move_to([-3.2, 1.4, 0])   #参数 “edge_to_fix=LEFT”
-        right = DecimalNumber(9.99, edge_to_fix=RIGHT, font_size=60).move_to([1.6, 1.4, 0]).align_to([1.6, 0, 0], RIGHT)
-        win.play(Write(left), Write(right),
-                 FadeIn(cap("edge_to_fix=LEFT", left)), FadeIn(cap("edge_to_fix=RIGHT", right)), run_time=1.2)
+        head_edge = Text("edge_to_fix：改值时固定哪条边", font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.35)
+        left = DecimalNumber(9.99, edge_to_fix=LEFT, font_size=60).move_to([-2.7, 0.9, 0])
+        right = DecimalNumber(9.99, edge_to_fix=RIGHT, font_size=60).move_to([2.7, 0.9, 0])
+        cap_l = Text("edge_to_fix=LEFT（左边固定）", font_size=22, color=GREY_B).next_to(left, DOWN, buff=0.35)
+        cap_r = Text("edge_to_fix=RIGHT（右边固定）", font_size=22, color=GREY_B).next_to(right, DOWN, buff=0.35)
+        win.play(FadeIn(head_edge), FadeIn(left), FadeIn(right), FadeIn(cap_l), FadeIn(cap_r), run_time=0.9)
+        win.play(Wait(0.8))
         left.set_value(100.0)   #方法 “set_value(number)”
         right.set_value(100.0)
-        win.play(Write(left), Write(right), run_time=1.2)   #看哪条边没动
+        win.play(Wait(1.2))   #看哪条边没动
+        win.play(FadeOut(VGroup(head_edge, left, right, cap_l, cap_r)), run_time=0.6)
 
         # —— get_value / increment_value ——
-        n = DecimalNumber(5, num_decimal_places=0, font_size=60).move_to([-1.0, -1.6, 0])
-        c7 = cap("get_value()=%s" % n.get_value(), n)
-        win.play(FadeIn(n), FadeIn(c7), run_time=1.0)   #方法 “get_value()”
+        head_inc = Text("get_value / increment_value", font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.35)
+        n = DecimalNumber(5, num_decimal_places=0, font_size=72).move_to(UP * 0.4)
+        cap_n = Text("get_value() = 5", font_size=24, color=GREY_B).next_to(n, DOWN, buff=0.4)
+        win.play(FadeIn(head_inc), FadeIn(n), FadeIn(cap_n), run_time=0.8)
+        win.play(Wait(0.8))
         n.increment_value(3)   #方法 “increment_value(delta_t)”
-        c7.become(cap("increment_value(3) -> %s" % n.get_value(), n))
-        win.play(Write(n), run_time=1.0)
+        cap_n2 = Text("increment_value(3) = 8", font_size=24, color=GREY_B).next_to(n, DOWN, buff=0.4)
+        win.play(FadeOut(cap_n), FadeIn(cap_n2), run_time=0.6)
+        win.play(Wait(0.9))
         n.increment_value(-1)
-        c7.become(cap("increment_value(-1) -> %s" % n.get_value(), n))
-        win.play(Write(n), run_time=1.0)
-        win.play(Wait(1.6))   #停留看结果
+        cap_n3 = Text("increment_value(-1) = 7", font_size=24, color=GREY_B).next_to(n, DOWN, buff=0.4)
+        win.play(FadeOut(cap_n2), FadeIn(cap_n3), run_time=0.6)
+        win.play(Wait(1.4))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -143,28 +148,37 @@ class VariableDemo(Scene):
         win.play(Write(title), run_time=0.9)   #写出标题
 
         # —— 默认：var_type=DecimalNumber、num_decimal_places=2 ——
-        v1 = Variable(2.5, "v").move_to([-4.4, 1.6, 0])   #参数 “var / label”
-        win.play(Write(v1), FadeIn(cap('Variable(2.5, "v")', v1)), run_time=1.2)
+        v1 = Variable(2.5, "v").move_to([-4.4, 1.7, 0])   #参数 “var / label”
+        c1 = cap('Variable(2.5, "v")', v1, buff=0.35)
+        win.play(FadeIn(v1), FadeIn(c1), run_time=0.9)
 
         # —— num_decimal_places + 公式标签 ——
-        v2 = Variable(3.14159, r"{a}_{i}", num_decimal_places=4).move_to([-0.6, 1.6, 0])   #参数 “label（LaTeX）/ num_decimal_places”
-        win.play(Write(v2), FadeIn(cap("num_decimal_places=4", v2)), run_time=1.2)
+        v2 = Variable(3.14159, r"{a}_{i}", num_decimal_places=4).move_to([-0.6, 1.7, 0])   #参数 “label（LaTeX）/ num_decimal_places”
+        c2 = cap("num_decimal_places=4", v2, buff=0.35)
+        win.play(FadeIn(v2), FadeIn(c2), run_time=0.9)
 
         # —— var_type：值换成 Integer 渲染；标签也能直接给 Text ——
-        v3 = Variable(2024, Text("count", font_size=30), var_type=Integer).move_to([3.4, 1.6, 0])   #参数 “var_type”
-        win.play(Write(v3), FadeIn(cap("var_type=Integer", v3)), run_time=1.2)
+        v3 = Variable(2024, Text("count", font_size=30), var_type=Integer).move_to([3.4, 1.7, 0])   #参数 “var_type”
+        c3 = cap("var_type=Integer", v3, buff=0.35)
+        win.play(FadeIn(v3), FadeIn(c3), run_time=0.9)
 
         # —— tracker：动画更新显示值 ——
         win.play(v1.tracker.animate.set_value(8.75), run_time=2.0)   #属性 “tracker”：ValueTracker
-        win.play(FadeIn(cap("v1.tracker.animate.set_value(8.75)", v1)), run_time=1.0)
+        c4 = VGroup(
+            Text("v1.tracker.animate", font_size=18, color=GREY_B),
+            Text("set_value(8.75)", font_size=18, color=GREY_B),
+        ).arrange(DOWN, buff=0.08).next_to(v1, DOWN, buff=0.35)
+        win.play(FadeOut(c1), FadeIn(c4), run_time=0.7)
 
-        # —— 三个属性：label / value / tracker ——
-        info = VGroup(cap("label=%s" % type(v1.label).__name__, v1, buff=1.0),
-                      cap("value=%s" % type(v1.value).__name__, v1, buff=1.5),
-                      cap("tracker=%s" % type(v1.tracker).__name__, v1, buff=2.0))
-        win.play(FadeIn(info), run_time=1.2)
-        win.play(FadeIn(cap("value.get_value()=%s" % v1.value.get_value(), v1, buff=2.5)), run_time=1.0)
-        win.play(Wait(1.6))   #停留看结果
+        # —— 三个属性：label / value / tracker（统一排在下方，互不叠字）——
+        info = VGroup(
+            Text("label = %s" % type(v1.label).__name__, font_size=24, color=GREY_B),
+            Text("value = %s" % type(v1.value).__name__, font_size=24, color=GREY_B),
+            Text("tracker = %s" % type(v1.tracker).__name__, font_size=24, color=GREY_B),
+            Text("value.get_value() = %s" % v1.value.get_value(), font_size=24, color=GREY_B),
+        ).arrange(DOWN, buff=0.25).move_to([0, -1.15, 0])
+        win.play(FadeIn(info), run_time=1.0)
+        win.play(Wait(1.5))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
 
@@ -195,10 +209,14 @@ class TextDecimalDemo(Scene):
         win.play(FadeIn(t4), FadeIn(tracker), FadeIn(cap("tracker 0 -> 9.5", t4, buff=0.6)), run_time=1.2)
         win.play(tracker.animate.set_value(9.5), run_time=2.5)   #数字连续变化
 
-        # —— 它其实是个 Text：Text 的属性都能用 ——
-        t5 = TextDecimalNumber(12.5, num_decimal_places=1).move_to([4.4, 1.6, 0])
-        win.play(FadeIn(t5), FadeIn(cap("父类 = %s" % type(t5).__mro__[1].__name__, t5)), run_time=1.2)
-        win.play(FadeIn(cap("只吃 number/font_size/font/num_decimal_places", t5, buff=0.8, size=16)), run_time=1.0)
+        # —— 它其实是个 Text：RTM 特有子类，不依赖 LaTeX ——
+        t5 = TextDecimalNumber(12.5, num_decimal_places=1).move_to([3.6, 1.6, 0])
+        c5a = Text("RTM 特有：Text 子类，无需 LaTeX", font_size=18, color=GREY_B).next_to(t5, DOWN, buff=0.3)
+        c5b = VGroup(
+            Text("参数：number / font_size", font_size=15, color=GREY_B),
+            Text("font / num_decimal_places", font_size=15, color=GREY_B),
+        ).arrange(DOWN, buff=0.12).next_to(c5a, DOWN, buff=0.15)
+        win.play(FadeIn(t5), FadeIn(c5a), FadeIn(c5b), run_time=1.2)
         win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 

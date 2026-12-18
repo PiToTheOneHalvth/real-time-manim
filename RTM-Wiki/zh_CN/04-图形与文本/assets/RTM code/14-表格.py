@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
@@ -151,9 +151,9 @@ class MathTableDemo(Scene):
                         line_config={"stroke_width": 3, "color": ORANGE},
                         v_buff=1.0, h_buff=1.6,
                         add_background_rectangles_to_entries=True,
-                        entries_background_color=BLUE)
-        mt3.scale(0.8).move_to([0, -2.0, 0])
-        win.play(Write(mt3), FadeIn(Text("标签 + 线样式 + 间距 + 每格背景", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=1.5)
+                        entries_background_color=GREY_D)
+        mt3.scale(0.8).move_to([0, -1.15, 0])
+        win.play(Write(mt3), FadeIn(Text("标签 + 线样式 + 间距 + 每格背景（GREY_D）", font_size=19, color=GREY_B).move_to([0, -3.4, 0])), run_time=1.5)
         win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 
