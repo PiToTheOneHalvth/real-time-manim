@@ -34,31 +34,47 @@ _anim_rotation = WeakKeyDictionary()
 _anim_rotation_delta = WeakKeyDictionary()
 
 
+_MISSING = object()
+
+
 def _store(registry, attr, mob, val):
-    """Park ``val`` on ``mob`` inside ``registry``, weakly where possible."""
+    """Park ``val`` on ``mob`` inside ``registry``, weakly where possible.
+
+    The value is mirrored into the instance ``__dict__`` too: the hot
+    renderers call ``get_anim_opacity``/``get_anim_rotation`` once per glyph
+    per frame, and a plain dict read is much cheaper than a WeakKeyDictionary
+    hash lookup.  The weak registry stays authoritative for lifetime (a dead
+    mobject's attribute dies with it, and the tests pin the registry size).
+    """
     try:
         registry[mob] = val
+        d = getattr(mob, "__dict__", None)
+        if d is not None:
+            d[attr] = val
+            return
     except TypeError:                       # not weak-referenceable
-        try:
-            setattr(mob, attr, val)
-        except Exception:                   # no attribute either: give up
-            pass
+        pass
+    try:
+        setattr(mob, attr, val)
+    except Exception:                       # no attribute either: give up
+        pass
 
 
 def _load(registry, attr, mob, default):
     """Read ``mob``'s verdict back, defaulting when it never earned one."""
+    d = getattr(mob, "__dict__", None)
+    if d is not None:
+        val = d.get(attr, _MISSING)
+        if val is not _MISSING:
+            return val
+    # Fallback for a value that was parked before the __dict__ mirror, or on
+    # an object without a __dict__.  Mobject.__getattr__ is avoided above.
     try:
         val = registry.get(mob, None)
     except TypeError:
         val = None
     if val is not None:
         return val
-    # The fallback lives on the instance when the object is not weak-
-    # referenceable.  `__dict__` avoids Mobject.__getattr__ (and its
-    # synthesized get_*/set_* probe) for the normal, unset case.
-    d = getattr(mob, "__dict__", None)
-    if d is not None:
-        return d.get(attr, default)
     return getattr(mob, attr, default)
 
 
@@ -87,4 +103,8 @@ def get_anim_rotation_delta(mob):
 
 
 def clear_anim_rotation_delta():
+    for mob in list(_anim_rotation_delta):
+        d = getattr(mob, "__dict__", None)
+        if d is not None:
+            d.pop('_rtm_anim_rotation_delta', None)
     _anim_rotation_delta.clear()

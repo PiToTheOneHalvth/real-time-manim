@@ -17,6 +17,7 @@ from real_time_manim.render.util import (alpha_max, affine_frame_map, get_opacit
                                          shaded_fill_gradient,
                                          screen_projector,
                                          store_screen_points)
+from real_time_manim.state import get_anim_opacity
 
 
 _F64 = np.dtype(np.float64)
@@ -731,13 +732,19 @@ class VMobjectMixin:
         counts_list = []
         fill_list = []
         stroke_list = []
+        alpha_list = []
         add_pts = pts_list.append
         add_count = counts_list.append
         add_fill = fill_list.append
         add_stroke = stroke_list.append
+        add_alpha = alpha_list.append
         f64 = _F64
+        get_opacity = get_anim_opacity
         try:
             for sub in subs:
+                sub_a = a * float(get_opacity(sub))
+                if sub_a <= 0.0:
+                    continue
                 gd = sub.__dict__
                 if (gd.get("_grow_scale", 1.0) != 1.0
                         or gd.get("_grow_point") is not None
@@ -805,6 +812,7 @@ class VMobjectMixin:
                     n = 4096
                 add_pts(pts if lp == n else pts[:n])
                 add_count(n)
+                add_alpha(sub_a)
         except Exception:
             return False
         if not pts_list:
@@ -816,7 +824,7 @@ class VMobjectMixin:
         counts_arr = np.asarray(counts_list, dtype=np.int32)
         fill_arr = np.asarray(fill_list, dtype=np.float64).reshape(-1, 4)
         stroke_arr = np.asarray(stroke_list, dtype=np.float64).reshape(-1, 3)
-        alpha_arr = np.full(len(counts_list), a, dtype=np.float32)
+        alpha_arr = np.asarray(alpha_list, dtype=np.float32)
         pack = (pts_arr, counts_arr, fill_arr, stroke_arr,
                 alpha_arr, scale, ax, ay, offx, offy, float(bdy))
         fast_list = self.__dict__.get("_glyph_run_fast")

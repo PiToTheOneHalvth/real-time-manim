@@ -13,8 +13,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
+import pytest  # noqa: E402
 from manim import BLACK, WHITE, Text, VGroup  # noqa: E402
 
+from real_time_manim.animations.base import set_anim_opacity  # noqa: E402
 from real_time_manim.camera_state import get_viewport, set_viewport  # noqa: E402
 from real_time_manim.vulkan_bind import MLWindow  # noqa: E402
 
@@ -26,10 +28,12 @@ class _PackRecorder:
 
     def __init__(self):
         self.packs = []
+        self.alphas = []
 
     def AddBezierRunPacked(self, count, pts, counts, scale, ax, ay,
                            offx, offy, bdy, fill, stroke, alpha):
         self.packs.append([counts[i] for i in range(count)])
+        self.alphas.append([alpha[i] for i in range(count)])
 
     def __getattr__(self, name):
         def _call(*args, **kwargs):
@@ -103,3 +107,35 @@ def test_root_updater_detection_covers_children():
     root = Text("d")
     root.add_updater(lambda m, dt: None)
     assert MLWindow._root_has_updaters(root) is True
+
+
+def test_fast_path_applies_per_glyph_anim_opacity():
+    old_vp = get_viewport()
+    set_viewport(None)
+    try:
+        win, rec = _window()
+        t = Text("ab", font_size=24, color=WHITE)
+        assert len(t.submobjects) == 2
+        set_anim_opacity(t.submobjects[0], 0.5)
+        win._glyph_run_begin()
+        assert win._send_text_glyphs_fast(t, 1.0, W, H, None, 0.0)
+        win._glyph_run_end()
+        assert len(rec.alphas) == 1
+        assert rec.alphas[0] == [pytest.approx(0.5), pytest.approx(1.0)]
+    finally:
+        set_viewport(old_vp)
+
+
+def test_fast_path_skips_zero_opacity_glyphs():
+    old_vp = get_viewport()
+    set_viewport(None)
+    try:
+        win, rec = _window()
+        t = Text("ab", font_size=24, color=WHITE)
+        set_anim_opacity(t.submobjects[0], 0.0)
+        win._glyph_run_begin()
+        assert win._send_text_glyphs_fast(t, 1.0, W, H, None, 0.0)
+        win._glyph_run_end()
+        assert rec.alphas == [[pytest.approx(1.0)]]
+    finally:
+        set_viewport(old_vp)
