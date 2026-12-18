@@ -39,12 +39,22 @@ from real_time_manim.record import fast_record_scene  # noqa: E402
 from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 
-def say(cap, text):   # instantly swap the top caption text without spending animation time
+def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 
-def say_low(cap, text):   # for ComposeDemo only: put the caption at the bottom to make room for add_title at the top
+def say_low(cap, text):   # for ComposeDemo only: put the caption at the bottom to make room for add_title at the top; same opaque backing + top z-order
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(DOWN))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 
 # ===== Sample 1: LinearTransformationScene constructor parameters ==========
@@ -63,9 +73,13 @@ class CtorBase(LinearTransformationScene):
         self.play = win.play   # apply_* calls self.play internally, so wire it to the window first
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # top title shows the current constructor parameters
         cap.to_edge(UP)   # move the title to the top of the frame
+        cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+        cap.set_z_index(10, family=True)   # keep the title above the grid and axes
         self.add(cap)   # add it to the scene (setup adds the grids and basis vectors automatically)
         if self.NOTE:
             note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            note.add_background_rectangle(color="#000000", opacity=1.0, buff=0.1)   # give the second-line hint an opaque black backing too
+            note.set_z_index(10, family=True)   # keep the hint above the grid and axes
             self.add(note)
         win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
@@ -171,6 +185,7 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # the big top title (automatically gets a background bar and joins the foreground layer)
                        scale_factor=0.9, animate=True)   # with animate=True it plays Write internally
+        self.title.background_rectangle.set_fill(opacity=1.0)   # make the title bar fully opaque so grid lines never show through
         win.play(Wait(1.3))   # pause 1.3s
 
         say_low(cap, "add_unit_square(animate=True)")

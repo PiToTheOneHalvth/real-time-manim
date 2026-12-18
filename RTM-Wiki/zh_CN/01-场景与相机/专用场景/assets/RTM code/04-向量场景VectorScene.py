@@ -22,8 +22,13 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
 
 
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 
 # ===== 样例 1：构造参数、add_plane、add_axes ===============================

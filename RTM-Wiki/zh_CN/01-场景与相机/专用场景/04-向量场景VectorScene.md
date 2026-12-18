@@ -45,8 +45,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 class PlaneAxesBase(VectorScene):
     STROKE = 6.0   #子类改小，看基向量变细
@@ -79,7 +84,7 @@ class PlaneAxesBase(VectorScene):
         win.close()   #关闭 RTM 窗口
 ```
 
-这段代码在做什么：第一段（线宽 6.0）先用 `add_plane(animate=True)` 把网格 `Create` 出来并手动挂上 `self.plane`，收走网格后用 `add_axes(animate=True, color=WHITE)` 画坐标轴，最后放上默认的 `i_hat`/`j_hat` —— 基向量的粗细就是构造参数。第二段除了把线宽改成 `2.0` 之外一字不差，两段拼在同一条视频里对比。
+这段代码在做什么：第一段（线宽 6.0）先用 `add_plane(animate=True)` 把网格 `Create` 出来并手动挂上 `self.plane`，收走网格后用 `add_axes(animate=True, color=WHITE)` 画坐标轴，最后放上默认的 `i_hat`/`j_hat` —— 基向量的粗细就是构造参数。第二段除了把线宽改成 `2.0` 之外一字不差，两段拼在同一条视频里对比。 顶部说明文字统一由 `say()` 垫一层不透明黑底并设 `z_index=10`，后放的网格/坐标轴不会挡字。
 
 <video src="assets/RTM output/04-向量场景VectorScene-plane.mp4" controls width="560"></video>
 
@@ -111,8 +116,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 class VectorAddDemo(VectorScene):
     def construct(self):
@@ -173,8 +183,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW, GREEN
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
@@ -243,8 +258,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW, GREEN, RED
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 class BasisDemo(VectorScene):
     def construct(self):
@@ -302,8 +322,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 class CoordsDemo(VectorScene):
     def construct(self):
