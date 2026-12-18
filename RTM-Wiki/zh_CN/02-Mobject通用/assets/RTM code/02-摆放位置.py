@@ -18,9 +18,9 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Dot, VGroup, ScreenRectangle,
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
     BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
-    UP, DOWN, LEFT, RIGHT, UR, DL, FadeIn,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -89,7 +89,10 @@ class EdgeCornerDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
-        frame = ScreenRectangle(height=6.8, color=GREY)   #示意画面边界
+        title = Text("to_edge / to_corner：贴边与贴角", font_size=26, color=YELLOW)
+        title.to_corner(UL, buff=0.15)   #左上角标题，避开顶部中间的方块与边框
+        win.play(Write(title), run_time=1.0)   #先写标题
+        frame = ScreenRectangle(height=6.8, color=GREY)   #示意画面边界（实际贴的是整个画面四边）
         self.add(frame)   #进场景
         top = Square(color=RED, side_length=0.9)   #贴上边的方块
         bottom = Square(color=BLUE, side_length=0.9)   #贴下边的方块
@@ -100,9 +103,14 @@ class EdgeCornerDemo(Scene):
         side.shift(UP * 1.2)   #先往上挪一点
         side.to_edge(LEFT, buff=0.3)   #贴左边：y 坐标不受影响
         corner.to_corner(UR, buff=0.5)   #贴右上角，留白 0.5
+        l_top = Text("上边：to_edge(UP, buff=0.3)", font_size=20, color=RED).next_to(top, DOWN, buff=0.2)
+        l_bottom = Text("下边：to_edge(DOWN, buff=0.3)", font_size=20, color=BLUE).next_to(bottom, UP, buff=0.2)
+        l_side = Text("左边：to_edge(LEFT, buff=0.3)", font_size=20, color=GREEN).next_to(side, RIGHT, buff=0.25)
+        l_corner = Text("右上角：to_corner(UR, buff=0.5)", font_size=20, color=YELLOW).next_to(corner, LEFT, buff=0.25)
         self.add(top, bottom, side, corner)   #都进场景
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   #四个方块淡入
-        win.play(Wait(1.6))   #进行 1.6s 的等待
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner),
+                 FadeIn(l_top), FadeIn(l_bottom), FadeIn(l_side), FadeIn(l_corner), run_time=1.2)   #方块与对应标注一起淡入
+        win.play(Wait(2.2))   #进行 2.2s 的等待，看清四个说明
         win.close()   #关闭 RTM 窗口
 
 

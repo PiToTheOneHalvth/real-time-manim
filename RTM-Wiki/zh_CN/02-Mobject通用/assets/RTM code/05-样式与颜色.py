@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene, Group, VGroup, Square, Circle, Text, Rectangle,
-    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, BLACK, TEAL,
-    UP, DOWN, LEFT, RIGHT, FadeIn,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -125,22 +125,28 @@ class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
+        title = Text("add_background_rectangle 三种垫底变体", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)   #页面标题：说明这一段在演示什么
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #三条彩色竖条
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   #花哨背景
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #白字
-        txt.add_background_rectangle(color=BLACK, opacity=0.95)   #背后垫一块黑：半透明会透出底色，看着发灰
-        self.add(txt)
+        txt.add_background_rectangle(color=BLACK, opacity=0.95)   #整块文字垫一块黑：在彩条上仍清晰
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #背景与文字一起淡入
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #给每个字母各垫一块（不透明才不发灰）
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #给每个有顶点的成员垫一块
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #两组元素淡入
-        win.play(Wait(1.6))   #进行 1.6s 的等待
+        cap = VGroup(
+            Text("① 整块文字：add_background_rectangle", font_size=20, color=WHITE),
+            Text("② 每个字母：add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("③ 每个成员：add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)   #三行中文说明，逐条对应上面的对象
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)   #给说明自己垫底，避免压在彩条上难读
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))   #进行 2.4s 的等待，看清三种变体与说明
         win.close()   #关闭 RTM 窗口
 
 
