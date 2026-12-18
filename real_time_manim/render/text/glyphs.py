@@ -158,6 +158,14 @@ class GlyphMixin:
             sub_alpha = letter_alphas.get(i, default_alpha)
             if sub_alpha <= 0.001:
                 continue
+            # Glyph-level animated opacity (FadeOut/FadeIn run on a detached
+            # wrapper whose direct children are these glyph leaves, or a
+            # per-glyph FadeTransform) is not on the Text root.  The old
+            # writer ignored it, so unmatched source words stayed fully opaque
+            # during TransformMatchingShapes' crossfade.
+            sub_a = alpha * float(get_anim_opacity(sub))
+            if sub_a <= 0.0:
+                continue
 
             pts = sub.get_points()
             # A glyph is a stack of 4-point bezier segments, and native
@@ -277,16 +285,16 @@ class GlyphMixin:
                     arr, n,
                     sr, sg, sb, 0.0,
                     sr, sg, sb, fill_alpha,
-                    1.0, 0, 1, alpha,
+                    1.0, 0, 1, sub_a,
                     sr, sg, sb, 0.0, 0.0, 0.0, 0.0,
                 )
             if target_px > 0.01:
                 if target_px >= 1.0:
                     stroke_w_arg = target_px - 1.0
-                    stroke_alpha = alpha
+                    stroke_alpha = sub_a
                 else:
                     stroke_w_arg = 0.0
-                    stroke_alpha = alpha * target_px
+                    stroke_alpha = sub_a * target_px
                 self.dll.AddBezierPath(
                     arr, n,
                     sr, sg, sb, stroke_w_arg,
