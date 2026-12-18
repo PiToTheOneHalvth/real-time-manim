@@ -64,6 +64,27 @@ def test_writer_reraises_an_encoder_failure():
         writer.close()
 
 
+def test_writer_can_keep_a_caller_owned_ring_view():
+    """The fast-record ring rotates private buffers, so copy=False is safe."""
+    wrote = []
+    writer = _AsyncPipeWriter(wrote.append)
+    buf = bytearray(b"A" * 64)
+    writer.write(memoryview(buf), copy=False)
+    writer.close()
+    assert bytes(wrote[0]) == b"A" * 64
+
+
+def test_pipe_write_forwards_copy_false_to_a_compatible_writer():
+    win = _Window()
+    calls = []
+    class W:
+        def write(self, data, copy=True):
+            calls.append((bytes(data), copy))
+    win._fast_pipe_writer = W()
+    win._pipe_write(b"frame", _copy=False)
+    assert calls == [(b"frame", False)]
+
+
 def test_writer_close_is_idempotent():
     wrote = []
     writer = _AsyncPipeWriter(wrote.append)

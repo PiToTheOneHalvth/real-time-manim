@@ -26,6 +26,7 @@ quads keep their per-corner colours and the depth buffer resolves them.
 from __future__ import annotations
 
 import warnings
+import weakref
 
 import numpy as np
 
@@ -52,10 +53,24 @@ class MeshMobject(Mobject):
 
     #: Recognised by ``window/paint.py::_send_impl`` -- never painted as a path.
     _rtm_mesh_skip = True
+    #: Live MeshMobject count, so `CoreMixin._scene_mesh_mobjects` can skip its
+    #: whole-family walk on every scene that never creates a mesh (the common
+    #: case; on a 10-Text scene that walk was ~0.3 ms/frame).
+    _live_count = 0
+
+    @staticmethod
+    def _dec_live():
+        if MeshMobject._live_count > 0:
+            MeshMobject._live_count -= 1
 
     def __init__(self, vertices, quads, colors=None, *, shade_data=None,
                  normals=None, lit=False, **kwargs):
         super().__init__(**kwargs)
+        MeshMobject._live_count += 1
+        try:
+            weakref.finalize(self, MeshMobject._dec_live)
+        except TypeError:
+            pass
         self._lit = bool(lit or normals is not None)
         batch = MeshBatch(lit=self._lit).append_indexed(
             vertices, quads, colors, normals=normals)

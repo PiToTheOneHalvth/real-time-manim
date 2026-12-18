@@ -244,6 +244,66 @@ RTM_EXPORT void AddBezierRun(
     }
 }
 
+/* Packed variant of AddBezierRun (see platform.h).
+ *
+ * AddBezierRun takes one pointer array per field, so the Python caller has to
+ * build 13 ctypes arrays AND ctypes.cast two per-glyph colour pointers every
+ * frame -- measured ~4.4 ms/frame on the text workload for 208 glyphs.  Here
+ * the caller passes one
+ * contiguous double buffer of world points plus plain numeric arrays.  The
+ * caller resolves each glyph's fill/stroke rows the same way AddBezierRun did
+ * (averaging multiple fill stops, max alpha); clamping/rounding stays in C so
+ * the resulting pixels are identical to AddBezierRun/AddBezierPath.
+ */
+RTM_EXPORT void AddBezierRunPacked(
+    int count, const double *points, const int *counts,
+    float scale, float ax, float ay, float offx, float offy, float bdy,
+    const double *fill_rgba, const double *stroke_rgb, const float *alpha)
+{
+    if (count <= 0 || points == NULL || counts == NULL) return;
+    const double *wp = points;
+    const float sc = scale;
+    const float ox = ax;
+    const float oy = ay;
+    const float dx = offx;
+    const float dy = offy;
+    const float by = bdy;
+    for (int i = 0; i < count; i++) {
+        int raw_n = counts[i];
+        if (raw_n < 0) raw_n = 0;
+        const double *gwp = wp;
+        wp += (size_t)raw_n * 3;
+        if (gwp == NULL || raw_n < 8) continue;
+        int n = raw_n;
+        if (n > GLYPH_MAX_POINTS) n = GLYPH_MAX_POINTS;
+        for (int j = 0; j < n; j++) {
+            g_glyph_xy[j * 3] = (float)(ox + (gwp[j * 3] + dx) * sc);
+            g_glyph_xy[j * 3 + 1] = (float)(oy - (gwp[j * 3 + 1] + dy + by) * sc);
+            g_glyph_xy[j * 3 + 2] = 0.0f;
+        }
+        const double *f0 = fill_rgba ? fill_rgba + i * 4 : NULL;
+        if (f0 == NULL) continue;
+        double fr = f0[0], fg = f0[1], fb = f0[2];
+        double fa = f0[3];
+        if (fa > 1.0) fa = 1.0;
+        if (fa < 0.0) fa = 0.0;
+        double sr = fr, sg = fg, sb = fb;
+        const double *s0 = stroke_rgb ? stroke_rgb + i * 3 : NULL;
+        if (s0 != NULL) { sr = s0[0]; sg = s0[1]; sb = s0[2]; }
+        int fri = (int)nearbyint(fr * 255.0);
+        int fgi = (int)nearbyint(fg * 255.0);
+        int fbi = (int)nearbyint(fb * 255.0);
+        int sri = (int)nearbyint(sr * 255.0);
+        int sgi = (int)nearbyint(sg * 255.0);
+        int sbi = (int)nearbyint(sb * 255.0);
+        AddBezierPath(g_glyph_xy, n,
+                      sri, sgi, sbi, 0.0f,
+                      fri, fgi, fbi, (float)fa,
+                      1.0f, 0, 1, alpha ? alpha[i] : 1.0f,
+                      fri, fgi, fbi, 0.0f, 0.0f, 0.0f, 0.0f);
+    }
+}
+
 
 /* How far the control points sit from the chord p0->p3, in pixels: the
    "flatness" that `bezier_samples` turns into a sample count. */
@@ -439,16 +499,69 @@ static int g_pt_sub[ MAX_BEZIER_SEGMENTS * BEZIER_SAMPLE_MAX + 1 ];
    (an interior pixel's coverage is 1.0 both ways, an edge pixel keeps its
    own partial quad). */
 
+#define FILL_NDC_MAX 8192
+static float g_fill_ndc_x[FILL_NDC_MAX + 1];
+static float g_fill_ndc_y[FILL_NDC_MAX + 2];
+static int g_fill_ndc_w = -1;
+static int g_fill_ndc_h = -1;
+
 static int push_fill_quad2(float x0, float x1, float y0, float y1,
                            float l_r, float l_g, float l_b,
                            float r_r, float r_g, float r_b, float a) {
     if (g_vertex_count + 6 > g_rtm_budgets.max_vertices) return 0;
-    PushVertex(x0, y0, l_r, l_g, l_b, a);
-    PushVertex(x1, y0, r_r, r_g, r_b, a);
-    PushVertex(x1, y1, r_r, r_g, r_b, a);
-    PushVertex(x0, y0, l_r, l_g, l_b, a);
-    PushVertex(x1, y1, r_r, r_g, r_b, a);
-    PushVertex(x0, y1, l_r, l_g, l_b, a);
+    /* All fill quads use integer pixel x bounds and half-integer row bounds
+       ((float)y + 0.5f), so a cached per-surface-size NDC table avoids the
+       per-quad float divisions while computing each entry with ToNDC's exact
+       expression (bit-identical vertex floats). */
+    float w = (float)g_swapchain_ext.width;
+    float h = (float)g_swapchain_ext.height;
+    float z = g_paint_z;
+    float nx0, nx1, ny0, ny1;
+    int iw = (int)w, ih = (int)h;
+    int ix0 = (int)x0, ix1 = (int)x1;
+    int iy0 = (int)(y0 - 0.5f), iy1 = (int)(y1 - 0.5f);
+    int use_table = (iw > 0 && ih > 0 && iw <= FILL_NDC_MAX
+                     && ih <= FILL_NDC_MAX
+                     && w == (float)iw && h == (float)ih
+                     && x0 == (float)ix0 && x1 == (float)ix1
+                     && y0 == (float)iy0 + 0.5f
+                     && y1 == (float)iy1 + 0.5f
+                     && ix0 >= 0 && ix1 >= ix0 && ix1 <= iw
+                     && iy0 >= 0 && iy1 >= iy0 && iy1 <= ih);
+    if (use_table) {
+        if (iw != g_fill_ndc_w) {
+            for (int i = 0; i <= iw; i++)
+                g_fill_ndc_x[i] = ((float)i / w) * 2.0f - 1.0f;
+            g_fill_ndc_w = iw;
+        }
+        if (ih != g_fill_ndc_h) {
+            for (int i = 0; i <= ih + 1; i++)
+                g_fill_ndc_y[i] = (((float)i + 0.5f) / h) * 2.0f - 1.0f;
+            g_fill_ndc_h = ih;
+        }
+        nx0 = g_fill_ndc_x[ix0];
+        nx1 = g_fill_ndc_x[ix1];
+        ny0 = g_fill_ndc_y[iy0];
+        ny1 = g_fill_ndc_y[iy1];
+    } else {
+        nx0 = (x0 / w) * 2.0f - 1.0f;
+        nx1 = (x1 / w) * 2.0f - 1.0f;
+        ny0 = (y0 / h) * 2.0f - 1.0f;
+        ny1 = (y1 / h) * 2.0f - 1.0f;
+    }
+    float *v = g_vertex_target + (size_t)g_vertex_count * 7;
+    #define WRITE_V(nx, ny, cr, cg, cb) do { \
+        v[0] = (nx); v[1] = (ny); v[2] = z; \
+        v[3] = (cr); v[4] = (cg); v[5] = (cb); v[6] = a; v += 7; \
+    } while (0)
+    WRITE_V(nx0, ny0, l_r, l_g, l_b);
+    WRITE_V(nx1, ny0, r_r, r_g, r_b);
+    WRITE_V(nx1, ny1, r_r, r_g, r_b);
+    WRITE_V(nx0, ny0, l_r, l_g, l_b);
+    WRITE_V(nx1, ny1, r_r, r_g, r_b);
+    WRITE_V(nx0, ny1, l_r, l_g, l_b);
+    #undef WRITE_V
+    g_vertex_count += 6;
     return 1;
 }
 
@@ -552,14 +665,6 @@ static int emit_fill_span(BezierPathObj *bp, float xl, float xr, float scan_y,
         if (px_end > surf_w) px_end = surf_w;
     }
 
-    FillCtx ctx;
-    ctx.bp = bp;
-    ctx.cr = cr; ctx.cg = cg; ctx.cb = cb;
-    ctx.gr = gr; ctx.gg = gg; ctx.gb = gb;
-    ctx.gdx = gdx; ctx.gdy = gdy; ctx.glen2 = glen2;
-    ctx.fill_alpha = fill_alpha;
-    ctx.gradient = gradient;
-
     /* Run of FULLY covered pixels: `p >= xl && p + 1 <= xr`, i.e.
        p in [ceil(xl), floor(xr - 1)].  Every one of them would be
        pushed with coverage exactly 1.0 and the same colour, so they
@@ -576,6 +681,45 @@ static int emit_fill_span(BezierPathObj *bp, float xl, float xr, float scan_y,
         full_start = px_start;
         full_end = px_start;
     }
+
+    if (!gradient) {
+        /* Flat-colour fast path: avoids FillCtx and the gradient branch per
+           partial pixel (ordinary text glyphs are all flat fills). */
+        for (int px = px_start; px < full_start; px++) {
+            float seg_l = (float)px;
+            float seg_r = seg_l + 1.0f;
+            float coverage_l = (xl > seg_l) ? xl : seg_l;
+            float coverage_r = (xr < seg_r) ? xr : seg_r;
+            float coverage = coverage_r - coverage_l;
+            if (coverage < 0.05f) continue;
+            if (!push_fill_quad(seg_l, seg_r, scan_y, scan_y + 1.0f,
+                                cr, cg, cb, fill_alpha * coverage)) return 0;
+        }
+        if (full_end > full_start) {
+            if (!push_fill_quad((float)full_start, (float)full_end,
+                                scan_y, scan_y + 1.0f,
+                                cr, cg, cb, fill_alpha)) return 0;
+        }
+        for (int px = full_end; px < px_end; px++) {
+            float seg_l = (float)px;
+            float seg_r = seg_l + 1.0f;
+            float coverage_l = (xl > seg_l) ? xl : seg_l;
+            float coverage_r = (xr < seg_r) ? xr : seg_r;
+            float coverage = coverage_r - coverage_l;
+            if (coverage < 0.05f) continue;
+            if (!push_fill_quad(seg_l, seg_r, scan_y, scan_y + 1.0f,
+                                cr, cg, cb, fill_alpha * coverage)) return 0;
+        }
+        return 1;
+    }
+
+    FillCtx ctx;
+    ctx.bp = bp;
+    ctx.cr = cr; ctx.cg = cg; ctx.cb = cb;
+    ctx.gr = gr; ctx.gg = gg; ctx.gb = gb;
+    ctx.gdx = gdx; ctx.gdy = gdy; ctx.glen2 = glen2;
+    ctx.fill_alpha = fill_alpha;
+    ctx.gradient = gradient;
 
     for (int px = px_start; px < full_start; px++) {
         if (!push_fill_pixel(&ctx, px, xl, xr, scan_y)) return 0;
@@ -616,6 +760,59 @@ static int emit_fill_span(BezierPathObj *bp, float xl, float xr, float scan_y,
     return 1;
 }
 
+/* Active-edge scanline for filled bezier paths.
+ *
+ * The old fill loop walked ALL sampled points on every scanline to collect
+ * crossings (and scanned again to find each subpath's first point), which for
+ * a 10-Text frame is 208 glyphs x ~30 rows x ~200 points: ~7 ms/frame of C
+ * tessellation for ~107k emitted vertices.  The edge table below visits only
+ * the edges that actually cross a given row, in the same ascending-point
+ * order, with the same float arithmetic and sort, so every emitted vertex is
+ * bit-for-bit identical to the old loop. */
+typedef struct {
+    int i, j;
+    int first, last;
+    int dir;
+    float yi, dy;
+} FillEdge;
+
+/* Fixed storage for the active-edge tables (no C99 VLAs: MSVC builds this
+   file for Windows).  The fast path only runs when total_pts <= 8192 and
+   rows <= 4096; bigger paths take the fallback scanline below.  Rendering is
+   single-threaded and non-reentrant, so file-static scratch is safe. */
+#define FILL_EDGE_MAX 8192
+#define FILL_ROW_MAX 4096
+static FillEdge g_fill_edges[FILL_EDGE_MAX];
+static int g_fill_active[FILL_EDGE_MAX + 1];
+static int g_fill_merged[FILL_EDGE_MAX + 1];
+static int g_fill_order[FILL_EDGE_MAX];
+static int g_fill_row_count[FILL_ROW_MAX];
+static int g_fill_row_off[FILL_ROW_MAX];
+
+static int fill_first_row(float ey0, int y_start, int y_end) {
+    int r;
+    if (ey0 < (float)y_start - 2.0f) r = y_start;
+    else if (ey0 > (float)y_end + 2.0f) r = y_end;
+    else r = (int)(ey0 + 0.5f);
+    if (r < y_start) r = y_start;
+    if (r > y_end) r = y_end;
+    while (r <= y_end && !((float)r + 0.5f > ey0)) r++;
+    while (r > y_start && ((float)(r - 1) + 0.5f > ey0)) r--;
+    return r;
+}
+
+static int fill_last_row(float ey1, int y_start, int y_end) {
+    int r;
+    if (ey1 < (float)y_start - 2.0f) r = y_start;
+    else if (ey1 > (float)y_end + 2.0f) r = y_end;
+    else r = (int)(ey1 - 0.5f);
+    if (r < y_start) r = y_start;
+    if (r > y_end) r = y_end;
+    while (r >= y_start && !((float)r + 0.5f <= ey1)) r--;
+    while (r < y_end && ((float)(r + 1) + 0.5f <= ey1)) r++;
+    return r;
+}
+
 static void tessellate_fill(BezierPathObj *bp) {
     float fr = bp->fr / 255.0f;
     float fg = bp->fg / 255.0f;
@@ -644,8 +841,11 @@ static void tessellate_fill(BezierPathObj *bp) {
     int gradient = (glen2 > 1e-6f);
 
     int total_pts = 0;
+    int sub_first[128];
+    for (int s = 0; s < 128; s++) sub_first[s] = 0;
 
-    for (int s = 0; s < bp->sub_count; s++) {
+    for (int s = 0; s < bp->sub_count && s < 128; s++) {
+        sub_first[s] = total_pts;
         int start = bp->sub_seg_start[s];
         int end = (s < bp->sub_count - 1) ? bp->sub_seg_start[s + 1] : bp->num_segs;
 
@@ -687,21 +887,137 @@ done_sample_all:
         if (y_end > surf_h - 1) y_end = surf_h - 1;
     }
 
+    int rows = y_end - y_start + 1;
+    if (total_pts <= FILL_EDGE_MAX && rows > 0 && rows <= FILL_ROW_MAX) {
+        FillEdge *edges = g_fill_edges;
+        int *active = g_fill_active;
+        int *merged = g_fill_merged;
+        int *order = g_fill_order;
+        int *row_count = g_fill_row_count;
+        int *row_off = g_fill_row_off;
+        for (int r = 0; r < rows; r++) row_count[r] = 0;
+        int edge_n = 0;
+        for (int i = 0; i < total_pts; i++) {
+            int j;
+            if (i + 1 < total_pts && g_pt_sub[i] == g_pt_sub[i + 1]) {
+                j = i + 1;
+            } else {
+                int sub = g_pt_sub[i];
+                j = (sub >= 0 && sub < 128) ? sub_first[sub] : 0;
+            }
+            float yi = g_fill_pts[i][1];
+            float yj = g_fill_pts[j][1];
+            float dy = yj - yi;
+            if (fabsf(dy) < 0.0001f) continue;
+            float ey0 = yi, ey1 = yj;
+            if (ey0 > ey1) { float tmp = ey0; ey0 = ey1; ey1 = tmp; }
+            int r0 = fill_first_row(ey0, y_start, y_end);
+            int r1 = fill_last_row(ey1, y_start, y_end);
+            if (r0 > r1) continue;
+            FillEdge *e = &edges[edge_n];
+            e->i = i; e->j = j;
+            e->first = r0; e->last = r1;
+            e->dir = (dy > 0) ? 1 : -1;
+            e->yi = yi; e->dy = dy;
+            row_count[r0 - y_start]++;
+            edge_n++;
+        }
+        if (edge_n == 0) return;
+        int total = 0;
+        for (int r = 0; r < rows; r++) {
+            row_off[r] = total;
+            int c = row_count[r];
+            row_count[r] = 0;
+            total += c;
+        }
+        /* Stable counting sort by first row: edges were created in
+           ascending i order, so each row's new edges arrive i-sorted. */
+        for (int e = 0; e < edge_n; e++) {
+            int r = edges[e].first - y_start;
+            order[row_off[r] + row_count[r]++] = e;
+        }
+        int active_n = 0;
+        for (int y = y_start; y <= y_end; y++) {
+            int r = y - y_start;
+            int w = 0;
+            for (int a = 0; a < active_n; a++) {
+                int ei = active[a];
+                if (edges[ei].last >= y) active[w++] = ei;
+            }
+            active_n = w;
+            int off = row_off[r];
+            int off_next = (r + 1 < rows) ? row_off[r + 1] : edge_n;
+            int nn = off_next - off;
+            if (nn > 0) {
+                int a = 0, b = 0, m = 0;
+                while (a < active_n && b < nn) {
+                    int ea = active[a];
+                    int eb = order[off + b];
+                    if (edges[ea].i <= edges[eb].i) { merged[m++] = ea; a++; }
+                    else { merged[m++] = eb; b++; }
+                }
+                while (a < active_n) merged[m++] = active[a++];
+                while (b < nn) merged[m++] = order[off + b++];
+                active_n = m;
+                for (int k = 0; k < m; k++) active[k] = merged[k];
+            }
+            float scan_y = (float)y + 0.5f;
+            int n_cross = 0;
+            for (int a = 0; a < active_n && n_cross < 4096; a++) {
+                FillEdge *e = &edges[active[a]];
+                float t = (scan_y - e->yi) / e->dy;
+                g_cross_x[n_cross] = g_fill_pts[e->i][0] + t * (g_fill_pts[e->j][0] - g_fill_pts[e->i][0]);
+                g_cross_dir[n_cross] = e->dir;
+                n_cross++;
+            }
+
+            for (int a = 1; a < n_cross; a++) {
+                float key_x = g_cross_x[a];
+                int key_d = g_cross_dir[a];
+                int b = a - 1;
+                while (b >= 0 && g_cross_x[b] > key_x) {
+                    g_cross_x[b + 1] = g_cross_x[b];
+                    g_cross_dir[b + 1] = g_cross_dir[b];
+                    b--;
+                }
+                g_cross_x[b + 1] = key_x;
+                g_cross_dir[b + 1] = key_d;
+            }
+
+            int inside = 0;
+            int have_span = 0;
+            float span_xl = 0.0f;
+            for (int i = 0; i < n_cross; i++) {
+                inside += g_cross_dir[i];
+                if (inside != 0) {
+                    if (!have_span) {
+                        span_xl = g_cross_x[i];
+                        have_span = 1;
+                    }
+                    continue;
+                }
+                if (!have_span) continue;
+                if (!emit_fill_span(bp, span_xl, g_cross_x[i], scan_y, surf_w,
+                                    cr, cg, cb, gr, gg, gb, gdx, gdy, glen2,
+                                    fill_alpha, gradient)) return;
+                have_span = 0;
+            }
+        }
+        return;
+    }
+
+    /* Fallback for enormous paths: same scanline, still using the precomputed
+       subpath starts instead of rescanning g_pt_sub on every crossing. */
     for (int y = y_start; y <= y_end; y++) {
         float scan_y = (float)y + 0.5f;
         int n_cross = 0;
-
         for (int i = 0; i < total_pts && n_cross < 4096; i++) {
             int j;
             if (i + 1 < total_pts && g_pt_sub[i] == g_pt_sub[i + 1]) {
                 j = i + 1;
             } else {
-                int s = g_pt_sub[i];
-                int sub_start_idx = 0;
-                for (int k = 0; k < total_pts; k++) {
-                    if (g_pt_sub[k] == s) { sub_start_idx = k; break; }
-                }
-                j = sub_start_idx;
+                int sub = g_pt_sub[i];
+                j = (sub >= 0 && sub < 128) ? sub_first[sub] : 0;
             }
             float yi = g_fill_pts[i][1];
             float yj = g_fill_pts[j][1];
@@ -715,7 +1031,6 @@ done_sample_all:
             g_cross_dir[n_cross] = (dy > 0) ? 1 : -1;
             n_cross++;
         }
-
         for (int a = 1; a < n_cross; a++) {
             float key_x = g_cross_x[a];
             int key_d = g_cross_dir[a];
@@ -728,17 +1043,10 @@ done_sample_all:
             g_cross_x[b + 1] = key_x;
             g_cross_dir[b + 1] = key_d;
         }
-
         int inside = 0;
         int have_span = 0;
         float span_xl = 0.0f;
         for (int i = 0; i < n_cross; i++) {
-            /* Non-zero winding, not even-odd parity.  `g_cross_dir` was
-               already recorded per crossing and then ignored; xor-ing
-               punched holes wherever two same-direction subpaths overlap
-               (Bahnschrift E/L/F/B, compound SVGs).  Nested counters have
-               the opposite orientation, so their winding still returns to
-               zero and the counter stays a hole. */
             inside += g_cross_dir[i];
             if (inside != 0) {
                 if (!have_span) {

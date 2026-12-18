@@ -1309,9 +1309,20 @@ class Mobject:
         :meth:`move_to`
         """
         total_vector = reduce(op.add, vectors)
-        for mob in self.family_members_with_points():
-            mob.points = mob.points.astype("float")
-            mob.points += total_vector
+        if not isinstance(total_vector, np.ndarray):
+            total_vector = np.asarray(total_vector)
+        stack = [self]
+        while stack:
+            mob = stack.pop()
+            pts = mob.points
+            if len(pts):
+                if pts.dtype == np.float64:
+                    mob.points = pts + total_vector
+                else:
+                    mob.points = pts.astype("float") + total_vector
+            subs = mob.submobjects
+            if subs:
+                stack.extend(reversed(subs))
 
         return self
 
