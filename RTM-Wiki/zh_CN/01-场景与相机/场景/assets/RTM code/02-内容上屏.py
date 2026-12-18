@@ -79,24 +79,26 @@ class ZorderDemo(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
         self.play = win.play   #置顶规则会在 win.play 内部重排对象，先接上
-        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #先加的蓝方块
-        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #后加的红方块，压在蓝上
-        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #要置顶的标题
+        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6 + DOWN * 0.25)   #先加的蓝方块（下移给上方圆与标签留位）
+        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6 + DOWN * 0.25)   #后加的红方块，压在蓝上
+        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #页面标题固定在顶部，不被圆遮挡
         self.add(blue, red)   #红上蓝下
         win.play(Wait(1.0))
         self.bring_to_front(blue)   #蓝方块提到最上层
         win.play(Wait(1.0))
         self.bring_to_back(blue)   #蓝方块压回最底层
         win.play(Wait(1.0))
-        self.add(title)   #标题先按普通对象上屏
-        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #一个实心大圆，会横扫过标题
-        self.add(sweep)   #大圆后加，压在标题上面
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #大圆横扫过标题，把标题盖住
-        self.add_foreground_mobject(title)   #标题登记为前景：立刻浮到最上层
-        win.play(Wait(1.0))   #停 1.0s：标题压在圆上
-        self.remove_foreground_mobject(title)   #取消前景；但标题已被 add 挪到列表末尾，仍在最上层
-        self.bring_to_back(title)   #想回到下层还得自己压回去
-        win.play(Wait(1.6))   #停 1.6s：标题又被圆盖住了
+        self.add(title)   #标题固定在顶部，与下方演示区隔开
+        tag = Text("front", font_size=28, color=YELLOW).move_to(UP * 1.95)   #会被圆扫过的演示标签（在标题下方）
+        self.add(tag)   #标签先按普通对象上屏
+        sweep = Circle(color=GREEN, radius=0.95, fill_opacity=1).shift(LEFT * 8.5 + UP * 1.95)   #实心绿圆：在标题下方横扫，不遮标题
+        self.add(sweep)   #圆后加，压在标签上面
+        win.play(sweep.animate.shift(RIGHT * 8.5), run_time=1.5)   #圆横扫过标签，把标签盖住
+        self.add_foreground_mobject(tag)   #标签登记为前景：立刻浮到最上层
+        win.play(Wait(1.0))   #停 1.0s：标签压在圆上
+        self.remove_foreground_mobject(tag)   #取消前景；但标签已被 add 挪到列表末尾，仍在最上层
+        self.bring_to_back(tag)   #想回到下层还得自己压回去
+        win.play(Wait(1.6))   #停 1.6s：标签又被圆盖住了
         win.close()   #关闭 RTM 窗口
 
 

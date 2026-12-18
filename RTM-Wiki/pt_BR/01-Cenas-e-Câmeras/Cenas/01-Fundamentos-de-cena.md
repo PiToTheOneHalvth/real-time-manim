@@ -93,7 +93,7 @@ def tear_down(self) -> None:
 O quadrado preparado em `setup` é desenhado em `construct`, o que prova que `setup` realmente executa primeiro; o print em `tear_down` aparece quando a cena é encerrada.
 
 ```python
-from real_time_manim import Scene, Square, Text, Create
+from real_time_manim import Scene, Square, Text, MathTex, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -106,7 +106,7 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a cena manim chamada "self" à janela RTM chamada "win"
-        title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #título na tela
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title (Typst math typesetting)
         self.add(title)   #adiciona o título à cena
         win.play(Create(self.square), run_time=1.5)   #desenha o quadrado preparado em setup()
         win.play(Wait(1.6))   #espera 1.6s

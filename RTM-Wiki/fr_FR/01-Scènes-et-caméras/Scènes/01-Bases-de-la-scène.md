@@ -93,7 +93,7 @@ def tear_down(self) -> None:
 Le carré préparé dans `setup` est dessiné dans `construct`, ce qui prouve que `setup` s'exécute bien en premier ; le print dans `tear_down` apparaît quand la scène se termine.
 
 ```python
-from real_time_manim import Scene, Square, Text, Create
+from real_time_manim import Scene, Square, Text, MathTex, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -106,7 +106,7 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #crée une fenêtre RTM
         win.scene = self   #lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
-        title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #titre à l'écran
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title (Typst math typesetting)
         self.add(title)   #ajoute le titre à la scène
         win.play(Create(self.square), run_time=1.5)   #dessine le carré préparé dans setup()
         win.play(Wait(1.6))   #attend 0,1.6 s

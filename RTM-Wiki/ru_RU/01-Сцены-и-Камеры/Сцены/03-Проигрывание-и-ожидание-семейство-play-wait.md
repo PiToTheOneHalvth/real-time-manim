@@ -155,7 +155,7 @@ Updater-ы уровня mobject (`mobject.add_updater`) тоже запуска�
 
 #### Пример: updater уровня сцены против уровня mobject
 
-В одном и том же `wait` синий квадрат (updater уровня mobject) и красный квадрат (updater уровня сцены) движутся вверх вместе; после удаления обоих updater-ов оба останавливаются во втором `wait`.
+В одном и том же `wait` синий квадрат (updater уровня mobject) и красный квадрат (updater уровня сцены) движутся вверх вместе со своими подписями; после удаления updater-ов во втором `wait` останавливаются и квадраты, и подписи.
 
 ```python
 from real_time_manim import (
@@ -176,24 +176,25 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #уровень mobject: RTM запускает его каждый кадр, квадрат продолжает двигаться вверх
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #уровень сцены: RTM запускает его каждый кадр
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #зарегистрировать функцию на сцене
-        win.play(Wait(0.5))   #подождать 0,7.0 с: синий квадрат движется вверх, и красный тоже
-        self.remove_updater(scene_updater)   #удалить updater уровня сцены
-        mob.clear_updaters()   #удалить updater уровня mobject, синий квадрат останавливается
-        win.play(Wait(0.5))   #подождать ещё 0,0.5 с: ни один квадрат не движется
+        win.play(Wait(0.5))   #подождать 0,5 с: синий квадрат и его подпись движутся вверх, красный квадрат и его подпись тоже
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
+        mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #закрыть окно RTM
 ```
 
-Что делает этот код: он помещает по квадрату с каждой стороны; у левого есть updater уровня mobject (сдвиг вверх на 0,03 каждый кадр), а правый регистрирует ту же логику на сцене через `self.add_updater`.
+Что делает этот код: он помещает по квадрату с каждой стороны; у левого есть updater уровня mobject (`shift(UP * 1.8 * dt)`, 1,8 единицы в секунду), а правый регистрирует ту же логику на сцене через `self.add_updater`.
 
-В течение первого ожидания длиной 0,5 секунды оба квадрата движутся вверх синхронно — оба вида updater-ов теперь запускаются RTM каждый кадр, причём updater уровня сцены выполняется после updater-а уровня mobject (как в manim). После удаления обоих updater-ов оба квадрата неподвижны во время второго ожидания.
+В течение первого ожидания длиной 0,5 секунды оба квадрата и их подписи синхронно поднимаются на 0,9 единицы — скорость умножена на `dt`, поэтому не зависит от частоты кадров; оба вида updater-ов запускаются RTM каждый кадр, причём updater уровня сцены выполняется после updater-а уровня mobject (как в manim). После удаления updater-а сцены, updater-а квадрата и updater-а левой подписи оба квадрата и обе подписи неподвижны во время второго ожидания — левая подпись больше не продолжает уползать вверх после остановки своего квадрата.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 

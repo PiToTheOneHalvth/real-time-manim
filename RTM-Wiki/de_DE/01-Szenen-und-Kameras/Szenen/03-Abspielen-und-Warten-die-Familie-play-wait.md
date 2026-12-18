@@ -155,7 +155,7 @@ Updater auf mobject-Ebene (`mobject.add_updater`) werden ebenfalls in jedem Fram
 
 #### Beispiel: szenenweiter vs. mobject-weiter Updater
 
-Im selben `wait` bewegen sich das blaue Quadrat (Updater auf mobject-Ebene) und das rote Quadrat (szenenweiter Updater) gemeinsam nach oben; nachdem beide Updater entfernt wurden, bleiben beide im zweiten `wait` stehen.
+Im selben `wait` bewegen sich das blaue Quadrat (Updater auf mobject-Ebene) und das rote Quadrat (szenenweiter Updater) samt ihren Beschriftungen gemeinsam nach oben; nachdem die Updater entfernt wurden, bleiben im zweiten `wait` beide Quadrate und beide Beschriftungen stehen.
 
 ```python
 from real_time_manim import (
@@ -176,24 +176,25 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject-Ebene: RTM steuert ihn in jedem Frame an, das Quadrat bewegt sich weiter nach oben
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #Szenen-Ebene: RTM steuert sie in jedem Frame an
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #die Funktion bei der Szene registrieren
-        win.play(Wait(0.5))   #0,7.0 s warten: Das blaue Quadrat bewegt sich nach oben und das rote ebenfalls
-        self.remove_updater(scene_updater)   #den szenenweiten Updater entfernen
-        mob.clear_updaters()   #den Updater auf mobject-Ebene entfernen, das blaue Quadrat bleibt stehen
-        win.play(Wait(0.5))   #weitere 0,0.5 s warten: Keines der Quadrate bewegt sich
+        win.play(Wait(0.5))   #0,5 s warten: Das blaue Quadrat und seine Beschriftung bewegen sich nach oben, das rote Quadrat und seine Beschriftung ebenfalls
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
+        mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Es platziert links und rechts je ein Quadrat; das linke hat einen Updater auf mobject-Ebene (verschiebt sich pro Frame um 0,03 nach oben), und für das rechte wird dieselbe Logik mit `self.add_updater` bei der Szene registriert.
+Was dieser Code tut: Er platziert links und rechts je ein Quadrat; das linke hat einen Updater auf mobject-Ebene (`shift(UP * 1.8 * dt)`, 1,8 Einheiten pro Sekunde), und für das rechte wird dieselbe Logik mit `self.add_updater` bei der Szene registriert.
 
-Während der ersten Wartezeit von 0,5 Sekunden bewegen sich die beiden Quadrate synchron nach oben – beide Updater-Arten werden jetzt von RTM in jedem Frame angesteuert, und der szenenweite Updater läuft nach dem Updater auf mobject-Ebene (wie bei manim). Nach dem Entfernen beider Updater bleiben beide Quadrate während der zweiten Wartezeit still.
+Während der ersten Wartezeit von 0,5 Sekunden bewegen sich beide Quadrate und ihre Beschriftungen synchron um 0,9 Einheiten nach oben – die Geschwindigkeit ist mit `dt` multipliziert und damit bildratenunabhängig; beide Updater-Arten werden von RTM in jedem Frame angesteuert, und der szenenweite Updater läuft nach dem Updater auf mobject-Ebene (wie bei manim). Nach dem Entfernen des Szenen-Updaters, des Quadrat-Updaters und des Updaters der linken Beschriftung bleiben beide Quadrate und beide Beschriftungen während der zweiten Wartezeit still – die linke Beschriftung wandert nicht mehr weiter, nachdem ihr Quadrat stehen bleibt.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 

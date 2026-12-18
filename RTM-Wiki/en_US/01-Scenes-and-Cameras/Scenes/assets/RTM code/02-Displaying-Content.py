@@ -79,24 +79,26 @@ class ZorderDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   #the on-top rule re-sorts objects inside win.play, so wire it up first
-        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #the blue square added first
-        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #the red square added later, covering the blue
-        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #the title to put on top
+        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6 + DOWN * 0.25)   #the blue square added first (moved down to leave room above)
+        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6 + DOWN * 0.25)   #the red square added later, covering the blue
+        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #page title stays at the top, never covered by the circle
         self.add(blue, red)   #red above, blue below
         win.play(Wait(1.0))
         self.bring_to_front(blue)   #move the blue square to the top
         win.play(Wait(1.0))
         self.bring_to_back(blue)   #push the blue square back to the bottom
         win.play(Wait(1.0))
-        self.add(title)   #put the title on screen as an ordinary object first
-        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #a solid big circle that will sweep across the title
-        self.add(sweep)   #the circle added later, covering the title
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #the big circle sweeps across and covers the title
-        self.add_foreground_mobject(title)   #register the title as foreground: it floats straight to the top
-        win.play(Wait(1.0))   #hold 1.0s: the title covers the circle
-        self.remove_foreground_mobject(title)   #unregister the foreground; but the title was already moved to the end of the list by add, so it is still on top
-        self.bring_to_back(title)   #to get back down you still have to push it back yourself
-        win.play(Wait(1.6))   #hold 1.0s: the title is covered by the circle again
+        self.add(title)   #the title stays fixed at the top, separate from the demo area below
+        tag = Text("front", font_size=28, color=YELLOW).move_to(UP * 1.95)   #demo label swept by the circle (below the title)
+        self.add(tag)   #put the tag on screen as an ordinary object first
+        sweep = Circle(color=GREEN, radius=0.95, fill_opacity=1).shift(LEFT * 8.5 + UP * 1.95)   #solid green circle: sweeps below the title and never covers it
+        self.add(sweep)   #the circle added later, covering the tag
+        win.play(sweep.animate.shift(RIGHT * 8.5), run_time=1.5)   #the circle sweeps across and covers the tag
+        self.add_foreground_mobject(tag)   #register the tag as foreground: it floats straight to the top
+        win.play(Wait(1.0))   #hold 1.0s: the tag covers the circle
+        self.remove_foreground_mobject(tag)   #unregister the foreground; but the tag was already moved to the end of the list by add, so it is still on top
+        self.bring_to_back(tag)   #to get back down you still have to push it back yourself
+        win.play(Wait(1.6))   #hold 1.6s: the tag is covered by the circle again
         win.close()   #close the RTM window
 
 

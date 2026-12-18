@@ -147,7 +147,7 @@ def remove_foreground_mobject(self, mobject: Mobject) -> Scene:
 
 #### Sample: z-order adjustment
 
-A square changes layer and a big circle sweeps across the title: first see "who is on top" change with `bring_to_front` / `bring_to_back`, then see how the title, once registered as foreground, covers the big circle and, once unregistered, is covered by it again.
+A square changes layer and a big circle sweeps across the demo label `front` below the title: first see "who is on top" change with `bring_to_front` / `bring_to_back`, then see how the label, once registered as foreground, covers the big circle and, once unregistered, is covered by it again; the page title `z-order` stays at the top and is never covered by the circle.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, GREEN, YELLOW, UP, LEFT, RIGHT
@@ -158,30 +158,32 @@ class ZorderDemo(Scene):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
         self.play = win.play   #the on-top rule re-sorts objects inside win.play, so wire it up first
-        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #the blue square added first
-        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #the red square added later, covering the blue
-        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #the title to put on top
+        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6 + DOWN * 0.25)   #the blue square added first (moved down to leave room above)
+        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6 + DOWN * 0.25)   #the red square added later, covering the blue
+        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #page title stays at the top, never covered by the circle
         self.add(blue, red)   #red above, blue below
         win.play(Wait(1.0))
         self.bring_to_front(blue)   #move the blue square to the top
         win.play(Wait(1.0))
         self.bring_to_back(blue)   #push the blue square back to the bottom
         win.play(Wait(1.0))
-        self.add(title)   #put the title on screen as an ordinary object first
-        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #a solid big circle that will sweep across the title
-        self.add(sweep)   #the circle added later, covering the title
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #the big circle sweeps across and covers the title
-        self.add_foreground_mobject(title)   #register the title as foreground: it floats straight to the top
-        win.play(Wait(1.0))   #hold 1.0s: the title covers the circle
-        self.remove_foreground_mobject(title)   #unregister the foreground; but the title was already moved to the end of the list by add, so it is still on top
-        self.bring_to_back(title)   #to get back down you still have to push it back yourself
-        win.play(Wait(1.6))   #hold 1.0s: the title is covered by the circle again
+        self.add(title)   #the title stays fixed at the top, separate from the demo area below
+        tag = Text("front", font_size=28, color=YELLOW).move_to(UP * 1.95)   #demo label swept by the circle (below the title)
+        self.add(tag)   #put the tag on screen as an ordinary object first
+        sweep = Circle(color=GREEN, radius=0.95, fill_opacity=1).shift(LEFT * 8.5 + UP * 1.95)   #solid green circle: sweeps below the title and never covers it
+        self.add(sweep)   #the circle added later, covering the tag
+        win.play(sweep.animate.shift(RIGHT * 8.5), run_time=1.5)   #the circle sweeps across and covers the tag
+        self.add_foreground_mobject(tag)   #register the tag as foreground: it floats straight to the top
+        win.play(Wait(1.0))   #hold 1.0s: the tag covers the circle
+        self.remove_foreground_mobject(tag)   #unregister the foreground; but the tag was already moved to the end of the list by add, so it is still on top
+        self.bring_to_back(tag)   #to get back down you still have to push it back yourself
+        win.play(Wait(1.6))   #hold 1.6s: the tag is covered by the circle again
         win.close()   #close the RTM window
 ```
 
 What this code does: two overlapping squares; `bring_to_front(blue)` makes the blue square cover the red one, and `bring_to_back(blue)` pushes it back under the red one — the ownership of the overlap flips accordingly.
 
-Next a solid green circle sweeps left to right across the title and covers it; at that point `add_foreground_mobject(title)` registers the title as foreground and it immediately floats above the green circle. Finally `remove_foreground_mobject(title)` unregisters the foreground and `bring_to_back(title)` pushes it back to the bottom, so the title is covered by the green circle again.
+Next a solid green circle sweeps left to right below the title (never touching it) and covers the small `front` label in the middle; at that point `add_foreground_mobject(tag)` registers the label as foreground and it immediately floats above the green circle. Finally `remove_foreground_mobject(tag)` unregisters the foreground and `bring_to_back(tag)` pushes it back to the bottom, so the label is covered by the green circle again. The top `z-order` title stays clear the whole time.
 
 <video src="assets/RTM output/02-Displaying-Content-zorder.mp4" controls width="560"></video>
 
@@ -189,7 +191,7 @@ Next a solid green circle sweeps left to right across the title and covers it; a
 >
 > ① `add_foreground_mobject` internally `add`s the object again (`Scene.add`'s foreground rule moves it to the end of the list along the way), so it often "incidentally" moves to the top; `remove_foreground_mobject` **only leaves the foreground list**, the object stays at the end of the list and is still drawn on top — to really get it back down you have to `bring_to_back` yourself (the last part of the sample demonstrates exactly this step).
 >
-> ② Every `win.play` pulls foreground objects back to the top according to the foreground list, so a foreground title will not be covered by animation objects added later.
+> ② Every `win.play` pulls foreground objects back to the top according to the foreground list, so a foreground object will not be covered by animation objects added later (the sample demos this with the `front` tag; the top `z-order` title sits out of the circle's reach and stays legible).
 
 ### `Scene.replace` / scene query utilities
 

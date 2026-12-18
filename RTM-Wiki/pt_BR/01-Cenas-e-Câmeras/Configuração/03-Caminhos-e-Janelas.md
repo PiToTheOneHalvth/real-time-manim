@@ -79,20 +79,29 @@ Mas o pipeline de LaTeX / Text / imagens do próprio manim continua rodando, e a
 Este exemplo não demonstra um único parâmetro; em vez disso, ele anima na tela a relação de "quem manda" das duas tabelas acima: uma linha para a chave de `config`, uma linha para o ponto de entrada real do RTM.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, Write, FadeIn
+from real_time_manim import Scene, Text, MathTex, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, RIGHT, Write, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def arrow_row(left, right, font_size=30, color=GREY_B):
+    # left/right stay in Text's code font; the arrow uses MathTex(r"\to"), auto-routed to Typst (no LaTeX needed)
+    return VGroup(
+        Text(left, font_size=font_size, color=color),
+        MathTex(r"\to", font_size=font_size, color=color),
+        Text(right, font_size=font_size, color=color),
+    ).arrange(RIGHT, buff=0.35)
+
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a janela manim chamada "self" à janela RTM chamada "win"
-        title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # linha de título
+        title = arrow_row("config", "RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # title line
         rows = VGroup(
-            Text("media_dir / video_dir  ->  out_path = my.mp4", font_size=30, color=GREY_B),
-            Text("window_size / window_position  ->  MLWindow(w, h)", font_size=30, color=GREY_B),
-            Text("fullscreen / force_window  ->  hidden", font_size=30, color=GREY_B),
-            Text("preview  ->  hidden=False", font_size=30, color=GREY_B),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(title, DOWN, buff=0.7)   # posiciona as quatro linhas
+            arrow_row("media_dir / video_dir", "out_path = my.mp4"),
+            arrow_row("window_size / window_position", "MLWindow(w, h)"),
+            arrow_row("fullscreen / force_window", "hidden"),
+            arrow_row("preview", "hidden=False"),
+        ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).next_to(title, DOWN, buff=0.8)   # posiciona as quatro linhas
         self.add(title)   # coloca o título na cena
         win.play(Write(title), run_time=1.3)   # escreve o título
         for row in rows:   # traz as linhas de correspondência para a tela uma a uma
@@ -101,7 +110,7 @@ class ConfigToRtmDemo(Scene):
         win.close()   # fecha a janela RTM
 ```
 
-O que este código faz: primeiro escreve o título "config -> RTM", depois faz aparecer com fade in as quatro linhas de correspondência, uma a uma:
+O que este código faz: primeiro escreve o título "config → RTM", depois faz aparecer com fade in as quatro linhas de correspondência, uma a uma (o texto à esquerda/direita mantém a fonte de código de `Text`, e a seta central usa `MathTex(r"\to")`, que o RTM encaminha automaticamente para seu Typst integrado, sem precisar instalar LaTeX):
 
 - templates de diretório se tornam `out_path`;
 - tamanho/posição da janela se tornam `MLWindow(w, h)`;
@@ -116,7 +125,7 @@ Por fim ele aguarda 0,5 s e para. O vídeo é uma versão condensada desta pági
 >
 > O `cleanup` do RTM remove apenas a saída transitória desta execução; `media/Tex` e `media/texts` sobrevivem, então os caches continuam funcionando entre renderizações.
 
-Os dois motores são idênticos pixel a pixel (168 quadros / 2,80 s); toda chave de `config` desta página não tem efeito na tela, e a única coisa que produz um clipe é esta animação de correspondência.
+toda chave de `config` desta página não tem efeito na tela, e a única coisa que produz um clipe é esta animação de correspondência (versão RTM de 6,5 s; as setas usam composição matemática Typst, enquanto o vídeo de referência CE ainda mostra as antigas setas de texto `->`).
 
 ---
 

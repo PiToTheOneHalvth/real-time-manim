@@ -79,20 +79,30 @@ But manim's own LaTeX / Text / image pipeline is still running, and the director
 This sample does not demonstrate a single parameter; instead it animates the "who is in charge" relation of the two tables above on screen: one line for the `config` key, one line for RTM's real entry point.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, Write, FadeIn
+from real_time_manim import Scene, Text, MathTex, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, RIGHT, Write, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+
+def arrow_row(left, right, font_size=30, color=GREY_B):
+    # left/right stay in Text's code font; the arrow uses MathTex(r"\to"), auto-routed to Typst (no LaTeX needed)
+    return VGroup(
+        Text(left, font_size=font_size, color=color),
+        MathTex(r"\to", font_size=font_size, color=color),
+        Text(right, font_size=font_size, color=color),
+    ).arrange(RIGHT, buff=0.35)
+
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim window named "self" to the RTM window named "win"
-        title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # title line
+        title = arrow_row("config", "RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # title line
         rows = VGroup(
-            Text("media_dir / video_dir  ->  out_path = my.mp4", font_size=30, color=GREY_B),
-            Text("window_size / window_position  ->  MLWindow(w, h)", font_size=30, color=GREY_B),
-            Text("fullscreen / force_window  ->  hidden", font_size=30, color=GREY_B),
-            Text("preview  ->  hidden=False", font_size=30, color=GREY_B),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(title, DOWN, buff=0.7)   # lay out the four rows
+            arrow_row("media_dir / video_dir", "out_path = my.mp4"),
+            arrow_row("window_size / window_position", "MLWindow(w, h)"),
+            arrow_row("fullscreen / force_window", "hidden"),
+            arrow_row("preview", "hidden=False"),
+        ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).next_to(title, DOWN, buff=0.8)   # lay out the four rows
         self.add(title)   # put the title into the scene
         win.play(Write(title), run_time=1.3)   # write the title
         for row in rows:   # bring the correspondence rows onto the screen one by one
@@ -101,7 +111,7 @@ class ConfigToRtmDemo(Scene):
         win.close()   # close the RTM window
 ```
 
-What this code does: it first writes the "config -> RTM" title, then fades in the four correspondence rows one by one:
+What this code does: it first writes the "config → RTM" title, then fades in the four correspondence rows one by one (the left/right text stays in `Text`'s code font while the arrow in the middle uses `MathTex(r"\to")`, auto-routed by RTM to its built-in Typst — no LaTeX install needed):
 
 - directory templates become `out_path`;
 - window size/position become `MLWindow(w, h)`;
@@ -116,7 +126,7 @@ Finally it waits 0.5s and stops. The video is a condensed version of this page: 
 >
 > RTM's `cleanup` only removes this run's transient output; `media/Tex` and `media/texts` survive, so the caches keep working across renders.
 
-The two engines are pixel-for-pixel identical (168 frames / 2.80s); every `config` key on this page has no on-screen effect, and the only thing that produces a clip is this correspondence animation.
+Every `config` key on this page has no on-screen effect, and the only thing that produces a clip is this correspondence animation (RTM version 6.5s; the arrows use Typst math typesetting while the CE reference video still shows the old `->` text arrows).
 
 ---
 

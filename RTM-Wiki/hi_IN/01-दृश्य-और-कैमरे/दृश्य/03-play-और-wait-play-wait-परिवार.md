@@ -155,7 +155,7 @@ mobject-स्तरीय updater (`mobject.add_updater`) भी प्रत�
 
 #### उदाहरण: scene-स्तरीय बनाम mobject-स्तरीय updater
 
-उसी `wait` में, नीला वर्ग (mobject-स्तरीय updater) और लाल वर्ग (scene-स्तरीय updater) एक साथ ऊपर चलते हैं; दोनों updater हटाने के बाद, दूसरे `wait` में दोनों रुक जाते हैं।
+उसी `wait` में, नीला वर्ग (mobject-स्तरीय updater) और लाल वर्ग (scene-स्तरीय updater) अपने लेबल के साथ मिलकर ऊपर चलते हैं; updater हटाने के बाद, दूसरे `wait` में दोनों वर्ग और दोनों लेबल रुक जाते हैं।
 
 ```python
 from real_time_manim import (
@@ -176,24 +176,25 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject स्तर: RTM इसे प्रत्येक फ़्रेम पर चलाता है, वर्ग ऊपर चलता रहता है
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #scene स्तर: RTM इसे प्रत्येक फ़्रेम पर चलाता है
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #फ़ंक्शन को scene पर पंजीकृत करें
-        win.play(Wait(0.5))   #1.0 सेकंड प्रतीक्षा: नीला वर्ग ऊपर चलता है और लाल वर्ग भी
-        self.remove_updater(scene_updater)   #scene-स्तरीय updater हटाएँ
-        mob.clear_updaters()   #mobject-स्तरीय updater हटाएँ, नीला वर्ग रुक जाता है
-        win.play(Wait(0.5))   #और 0.5 सेकंड प्रतीक्षा: कोई भी वर्ग नहीं हिलता
+        win.play(Wait(0.5))   #0.5 सेकंड प्रतीक्षा: नीला वर्ग और उसका लेबल ऊपर चलते हैं, लाल वर्ग और उसका लेबल भी
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
+        mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह प्रत्येक ओर एक वर्ग रखता है; बाएँ वाले में mobject-स्तरीय updater है (प्रत्येक फ़्रेम पर 0.03 ऊपर खिसकता है), और दायाँ वाला वही तर्क `self.add_updater` से scene पर पंजीकृत करता है।
+यह कोड क्या करता है: यह प्रत्येक ओर एक वर्ग रखता है; बाएँ वाले में mobject-स्तरीय updater है (`shift(UP * 1.8 * dt)`, प्रति सेकंड 1.8 इकाई), और दायाँ वाला वही तर्क `self.add_updater` से scene पर पंजीकृत करता है।
 
-पहली 0.5-सेकंड प्रतीक्षा के दौरान दोनों वर्ग समकालिक रूप से ऊपर चलते हैं — दोनों प्रकार के updater अब RTM द्वारा प्रत्येक फ़्रेम पर चलाए जाते हैं, और scene-स्तरीय वाला mobject-स्तरीय के बाद चलता है (manim के अनुरूप)। दोनों updater हटाने के बाद, दूसरी प्रतीक्षा में दोनों वर्ग स्थिर रहते हैं।
+पहली 0.5-सेकंड प्रतीक्षा के दौरान दोनों वर्ग और उनके लेबल समकालिक रूप से 0.9 इकाई ऊपर चलते हैं — गति `dt` से गुणा है, इसलिए फ़्रेम-दर से स्वतंत्र है; दोनों प्रकार के updater RTM द्वारा प्रत्येक फ़्रेम पर चलाए जाते हैं, और scene-स्तरीय वाला mobject-स्तरीय के बाद चलता है (manim के अनुरूप)। scene-स्तरीय updater, वर्ग updater और बाएँ लेबल updater को हटाने के बाद, दूसरी प्रतीक्षा में दोनों वर्ग और दोनों लेबल स्थिर रहते हैं — अपने वर्ग के रुकने के बाद बायाँ लेबल अब आगे नहीं खिसकता।
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 
