@@ -1200,10 +1200,18 @@ class VMobjectMixin:
                 # strip draws `width + 1` px, so the whole outline came out
                 # one pixel fat and stepped 3 -> 2 -> 1 -> 0 (the 2 -> 1 step
                 # is the visible "border snaps off").  Submit the exact
-                # fractional band through AddLineStripF: 2 px while drawing,
-                # then 2 -> 0 continuously, matching CE's Cairo stroke.
-                stroke_w = float(sw)
-                stroke_width_alpha = 1.0
+                # fractional band through AddLineStripF above 1 px.  Below
+                # 1 px, feeding the shrinking float width to MSAA lets whole
+                # edge pixels drop out depending on sample alignment (measured
+                # on Matrix/Table glyphs: the bracket edge went 54 -> 0 in
+                # one frame at 0.36 px).  Hold a 1 px band and carry the
+                # remaining width in alpha, which fades continuously to 0.
+                if sw < 1.0:
+                    stroke_w = 1.0
+                    stroke_width_alpha = sw
+                else:
+                    stroke_w = float(sw)
+                    stroke_width_alpha = 1.0
             else:
                 stroke_w = max(1.0, sw) if sw > 0 else 0
                 stroke_width_alpha = 1.0
