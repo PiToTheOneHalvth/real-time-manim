@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # синий квадрат слева от кадра
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # красный квадрат справа от кадра
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # строка 1: имя текущего класса камеры
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # строка 2: есть ли кадр обзора
-        ).arrange(DOWN, buff=0.1)   # расположить две строки вертикально
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # строка 1: имя текущего класса камеры
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # строка 2: есть ли кадр обзора
+        ).arrange(DOWN, buff=0.08)   # расположить две строки вертикально
         head.move_to(left)   # поместить две строки внутрь левого квадрата; они тоже увеличиваются при приближении камеры
         self.add(left, right, head)   # добавить три объекта в сцену
         win.play(FadeIn(left), run_time=0.9)   # проявить левый квадрат
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # создать окно RTM
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # левая цель
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # правая цель
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # левая цель
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # правая цель
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # показать текущую ширину кадра обзора
 
         def pin(m):   # удерживать метку у нижнего края кадра обзора и масштабировать её вместе с шириной кадра, чтобы её экранный размер не менялся

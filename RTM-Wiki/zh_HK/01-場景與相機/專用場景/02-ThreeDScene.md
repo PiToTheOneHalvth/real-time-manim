@@ -35,11 +35,20 @@ def set_to_default_angled_camera_orientation(self, **kwargs: Any) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -111,11 +120,20 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, ORIGIN, DEGREES
+    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -194,11 +212,20 @@ def stop_3dillusion_camera_rotation(self) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -265,8 +292,17 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, GREEN, YELLOW, UP, DEGREES
+    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
 
 class FixedDemo(ThreeDScene):
     def construct(self):
@@ -275,9 +311,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   #move_camera 內部會調 self.play，先接到窗口上
         axes = ThreeDAxes()   #默認的三維座標軸
         cube = Cube(side_length=1.2).set_color(BLUE)   #藍色立方體當參照物
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   #演示屏幕釘扎的標題
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   #演示朝向鎖定的標籤
-        tag.next_to(cube, UP)   #標籤擺在立方體上方的 3D 空間裏
+        title = caption("fixed_in_frame", font_size=34)   #演示屏幕釘扎的標題
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   #演示朝向鎖定的標籤
+        tag.next_to(cube, Z_AXIS, buff=0.45)   #標籤擺在立方體上方的 3D 空間裏
         self.add_fixed_in_frame_mobjects(title)   #標題：位置和朝向都鎖死在屏幕上
         title.to_edge(UP)   #標題挪到畫面頂端
         self.add_fixed_orientation_mobjects(tag)   #標籤：只鎖朝向，位置仍在 3D 空間
@@ -351,7 +387,7 @@ def set_camera_to_default_position(self) -> None:
 from types import SimpleNamespace
 
 from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLUE, YELLOW, UP, DEGREES
+    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 #上游 manim 0.21 bug 2：默認 three_d_axes_config 裏的 tick_frequency
@@ -364,6 +400,15 @@ AXIS_CFG = {
         "stroke_width": 2,
     },
 }
+
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -399,7 +444,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   #move_camera 內部會調 self.play，先接到窗口上
         axes = self.get_axes()   #按 three_d_axes_config 生成，座標軸在球面半徑處截斷
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   #sphere_config 默認 radius=2、resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   #頂部標題
+        cap = caption("SpecialThreeDScene", font_size=32)   #頂部標題
         self.add_fixed_in_frame_mobjects(cap)   #標題釘在屏幕上
         cap.to_edge(UP)   #標題挪到畫面頂端
         self.add(axes, sphere, cap)   #把座標軸、球體、標題放進場景

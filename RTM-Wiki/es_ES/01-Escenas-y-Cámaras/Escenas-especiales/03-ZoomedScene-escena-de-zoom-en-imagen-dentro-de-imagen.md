@@ -122,7 +122,9 @@ class ZoomActivateBase(ZoomedScene):
     LABEL = ""        # las subclases rellenan el texto del título de este clip
 
     def __init__(self, **kwargs):
-        super().__init__(zoom_factor=0.15, **kwargs)   # ambas clases comparten el mismo zoom_factor y comparan solo animate
+        super().__init__(zoom_factor=0.15,
+                         zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8,
+                         **kwargs)   # ambas clases comparten el mismo zoom_factor y comparan solo animate
 
     def construct(self):
         win = MLWindow(1920, 1080)   # crear una ventana RTM

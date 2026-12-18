@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # cuadrado azul a la izquierda del fotograma
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # cuadrado rojo a la derecha del fotograma
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # línea 1: el nombre de la clase de cámara actual
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # línea 2: ¿hay un fotograma de vista?
-        ).arrange(DOWN, buff=0.1)   # apile las dos líneas verticalmente
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # línea 1: el nombre de la clase de cámara actual
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # línea 2: ¿hay un fotograma de vista?
+        ).arrange(DOWN, buff=0.08)   # apile las dos líneas verticalmente
         head.move_to(left)   # coloque las dos líneas dentro del cuadrado izquierdo; también se escalan cuando la cámara hace zoom
         self.add(left, right, head)   # añada los tres objetos a la escena
         win.play(FadeIn(left), run_time=0.9)   # haga aparecer el cuadrado izquierdo con un fundido
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # cree una ventana RTM
         win.scene = self   # vincule la escena de manim llamada "self" a la ventana RTM llamada "win"
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # el objetivo izquierdo
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # el objetivo derecho
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # el objetivo izquierdo
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # el objetivo derecho
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # muestre el ancho actual del fotograma de vista
 
         def pin(m):   # mantenga la etiqueta en la parte inferior del fotograma de vista y escálela con el ancho del fotograma, para que su tamaño en pantalla nunca cambie

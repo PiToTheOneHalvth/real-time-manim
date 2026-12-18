@@ -47,14 +47,14 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # blue square on the left of the frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # red square on the right of the frame
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # line 1: the current camera class name
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # line 2: is there a view frame
-        ).arrange(DOWN, buff=0.1)   # stack the two lines vertically
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # line 1: the current camera class name (fits inside the side=2 square)
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # line 2: is there a view frame
+        ).arrange(DOWN, buff=0.08)   # stack the two lines vertically
         head.move_to(left)   # put the two lines inside the left square; they scale up too when the camera zooms in
         self.add(left, right, head)   # add the three objects to the scene
         win.play(FadeIn(left), run_time=0.9)   # fade in the left square
         if hasattr(self.camera, "frame"):   # only "MovingCamera" has "frame"; a plain "Camera" never enters this branch
-            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # shrink the frame to 4 and move it left = zoom in
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   # shrink the frame to 5.5 and move it left = zoom in
             win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   # grow the frame to 14 and recentre = zoom back out
         win.play(Wait(1.6))   # wait 1.0s
         win.close()   # close the RTM window
@@ -62,7 +62,7 @@ class CameraClassDemo(MovingCameraScene):
 
 What this code does: it first opens an RTM window and binds the current scene to it, then puts one square on each side of the frame and places two lines of text — "which camera is in use" and "does this camera have a view frame" — inside the left square.
 
-During playback it fades in the left square, then checks whether `self.camera` has a `frame`: if so, it shrinks the frame to 4 and moves it to the left square (zoom in), then grows it to 14 and recentres (zoom back out); if not, it does nothing and just waits 0.5s. So change `CAM` to `Camera`, rerun, and the pan and zoom never happens, while the two lines go from `frame=True` to `frame=False`.
+During playback it fades in the left square, then checks whether `self.camera` has a `frame`: if so, it shrinks the frame to 5.5 and moves it to the left square (zoom in), then grows it to 14 and recentres (zoom back out); if not, it does nothing and just waits 1.6s. So change `CAM` to `Camera`, rerun, and the pan and zoom never happens, while the two lines go from `frame=True` to `frame=False`.
 
 <video src="assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
@@ -147,13 +147,13 @@ from real_time_manim import MovingCameraScene, Square, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):
-    WIDTH = 4.0   # view-frame width: set it to 2.0 for a closer step, 14.0 for the full view
+    WIDTH = 4.0   # view-frame width: 4.0 zoomed / 3.6 closer / 14.0 full view (shared by the three subclasses)
 
     def construct(self):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # the left target
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # the right target
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # the left target
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # the right target
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # show the current view-frame width
 
         def pin(m):   # keep the label at the bottom of the view frame and scale it with the frame width, so its on-screen size never changes
@@ -177,17 +177,17 @@ class FrameDemo(MovingCameraScene):
 
 What this code does: it first puts one square on each side and a width label that follows the camera at the bottom, and prints the view frame's initial size (`height=8.0`, `width=14.222`), then `save_state()` remembers the full view.
 
-After that it takes three steps in order — change only `width` (the frame centre does not move, only the zoom), change only `move_to` (the zoom does not change, only the pan), and `Restore` to return to the original full view in one go, then wait 0.5s and finish. The console prints the size before and after the zoom, where you can see the width becomes `WIDTH` and the height follows automatically at 16:9.
+After that it takes three steps in order — change only `width` (the frame centre does not move, only the zoom), change only `move_to` (the zoom does not change, only the pan), and `Restore` to return to the original full view in one go, then wait 1.6s and finish. The console prints the size before and after the zoom, where you can see the width becomes `WIDTH` and the height follows automatically at 16:9.
 
 <video src="assets/RTM output/01-MovingCameraScene-camera_frame.mp4" controls width="560"></video>
 
 > Note: the view frame is 16:9, so `set(width=...)` computes `height` for you (`width=4` → `height=2.25`); therefore do **not** change `height` yourself, or the aspect ratio breaks.
 >
-> Don't zoom in too hard either — when `width` is so small that not a single object fits, the whole screen is black; the sample puts the two squares at `±1.5` precisely so that something is still in the frame at `width=2.0`.
+> Don't zoom in too hard either — when `width` is so small that not a single object fits, the whole screen is black; the sample puts two side-0.9 squares at `±0.55`, which stay fully inside the frame in both the zoomed `width=4.0` and closer `width=3.6` steps (the output keeps the internal `frame_width_2` scene key for compatibility).
 >
 > The width label is pinned to the bottom of the view frame and scaled with the frame width, so it always looks the same size on screen however you zoom.
 
-The three view-frame widths render three visibly different frames; in each clip `move_to(a)` moves only the centre and `Restore` resets both the zoom and the centre.
+The three view-frame widths (14.0 full view, 4.0 zoomed, 3.6 closer) render three visibly different frames; in each clip `move_to(a)` moves only the centre and `Restore` resets both the zoom and the centre.
 
 ---
 

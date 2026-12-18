@@ -35,11 +35,20 @@ def set_to_default_angled_camera_orientation(self, **kwargs: Any) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 교체해요
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -111,11 +120,20 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, ORIGIN, DEGREES
+    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 교체해요
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -194,11 +212,20 @@ def stop_3dillusion_camera_rotation(self) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 교체해요
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -265,8 +292,17 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, GREEN, YELLOW, UP, DEGREES
+    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
 
 class FixedDemo(ThreeDScene):
     def construct(self):
@@ -275,9 +311,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   # move_camera는 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = ThreeDAxes()   # 기본 3D 축
         cube = Cube(side_length=1.2).set_color(BLUE)   # 기준이 될 파란 큐브
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   # 화면 고정을 보여주는 제목
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   # 방향 잠금을 보여주는 라벨
-        tag.next_to(cube, UP)   # 라벨을 3D 공간에서 큐브 위에 둬요
+        title = caption("fixed_in_frame", font_size=34)   # 화면 고정을 보여주는 제목
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   # 방향 잠금을 보여주는 라벨
+        tag.next_to(cube, Z_AXIS, buff=0.45)   # 라벨을 3D 공간에서 큐브 위에 둬요
         self.add_fixed_in_frame_mobjects(title)   # 제목: 위치와 방향 모두 화면에 잠금
         title.to_edge(UP)   # 제목을 프레임 상단으로 옮겨요
         self.add_fixed_orientation_mobjects(tag)   # 라벨: 방향만 잠그고 위치는 여전히 3D 공간에 있어요
@@ -351,7 +387,7 @@ def set_camera_to_default_position(self) -> None:
 from types import SimpleNamespace
 
 from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLUE, YELLOW, UP, DEGREES
+    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 # 업스트림 manim 0.21 버그 2: 기본 three_d_axes_config의 tick_frequency는
@@ -364,6 +400,15 @@ AXIS_CFG = {
         "stroke_width": 2,
     },
 }
+
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -399,7 +444,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   # move_camera는 내부에서 self.play를 호출하므로 먼저 창에 연결해요
         axes = self.get_axes()   # three_d_axes_config로 만들어요. 축은 구의 반지름에서 잘려요
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   # sphere_config 기본값은 radius=2, resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   # 상단 제목
+        cap = caption("SpecialThreeDScene", font_size=32)   # 상단 제목
         self.add_fixed_in_frame_mobjects(cap)   # 제목을 화면에 고정해요
         cap.to_edge(UP)   # 제목을 프레임 상단으로 옮겨요
         self.add(axes, sphere, cap)   # 축, 구, 제목을 씬에 추가해요

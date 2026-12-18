@@ -40,14 +40,14 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #创建一个蓝色方块，放在画面左侧
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #创建一个红色方块，放在画面右侧
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   #第一行：当前相机类名
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   #第二行：有没有取景框
-        ).arrange(DOWN, buff=0.1)   #两行文字上下排好
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   #第一行：当前相机类名（放进 side=2 方块内不溢边）
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   #第二行：有没有取景框
+        ).arrange(DOWN, buff=0.08)   #两行文字上下排好
         head.move_to(left)   #把两行文字放进左边方块里，镜头推近时它们也跟着放大
         self.add(left, right, head)   #把三个对象放进场景
         win.play(FadeIn(left), run_time=0.9)   #淡入左边的方块
         if hasattr(self.camera, "frame"):   #只有 “MovingCamera” 才有 “frame”，普通 “Camera” 走不进这个分支
-            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   #取景框缩到 4 并移到左边 = 推近
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   #取景框缩到 5.5 并移到左边 = 推近
             win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   #取景框放大到 14 并回中 = 拉回全景
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
@@ -88,13 +88,13 @@ class RandomSeedDemo7(RandomSeedDemo):
 
 # ===== 样例 3：self.camera.frame ==========================================
 class FrameDemo(MovingCameraScene):
-    WIDTH = 4.0   #取景框宽度：改成 2.0 看更近的一档，改成 14.0 就是全景
+    WIDTH = 4.0   #取景框宽度：4.0 推近档 / 3.6 更近档 / 14.0 全景（三个子类共用）
 
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   #左边的目标
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   #右边的目标
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   #左边的目标
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   #右边的目标
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   #显示当前取景框宽度
 
         def pin(m):   #让标签跟着取景框底部走，并按取景框宽度缩放，屏幕上大小始终不变
@@ -117,7 +117,7 @@ class FrameDemo(MovingCameraScene):
 
 
 class FrameDemo2(FrameDemo):
-    WIDTH = 3.6   #更近的一档（再小目标就出画了）
+    WIDTH = 3.6   #更近的一档（再小目标就出画了；内部场景名仍沿用 frame_width_2）
 
 
 class FrameDemo14(FrameDemo):

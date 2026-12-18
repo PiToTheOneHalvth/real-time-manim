@@ -35,11 +35,20 @@ Sans rien passer, la vue de départ est en fait **de face** (`phi=0°`, `theta=0
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # échange instantanément le texte de la légende du haut sans consommer de temps d'animation
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -111,11 +120,20 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, ORIGIN, DEGREES
+    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # échange instantanément le texte de la légende du haut sans consommer de temps d'animation
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -194,11 +212,20 @@ La rotation ambiante tourne régulièrement autour d'un axe, et pendant qu'elle 
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # échange instantanément le texte de la légende du haut sans consommer de temps d'animation
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -265,8 +292,17 @@ Deux objets dans la même scène : le titre utilise `fixed_in_frame` (position e
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, GREEN, YELLOW, UP, DEGREES
+    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
 
 class FixedDemo(ThreeDScene):
     def construct(self):
@@ -275,9 +311,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         axes = ThreeDAxes()   # axes 3D par défaut
         cube = Cube(side_length=1.2).set_color(BLUE)   # un cube bleu comme référence
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   # titre démontrant l'épinglage à l'écran
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   # étiquette démontrant le verrou d'orientation
-        tag.next_to(cube, UP)   # place l'étiquette au-dessus du cube dans l'espace 3D
+        title = caption("fixed_in_frame", font_size=34)   # titre démontrant l'épinglage à l'écran
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   # étiquette démontrant le verrou d'orientation
+        tag.next_to(cube, Z_AXIS, buff=0.45)   # place l'étiquette au-dessus du cube dans l'espace 3D
         self.add_fixed_in_frame_mobjects(title)   # titre : position et orientation toutes deux verrouillées à l'écran
         title.to_edge(UP)   # déplace le titre en haut de l'image
         self.add_fixed_orientation_mobjects(tag)   # étiquette : orientation seule verrouillée, position toujours dans l'espace 3D
@@ -351,7 +387,7 @@ def set_camera_to_default_position(self) -> None:
 from types import SimpleNamespace
 
 from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLUE, YELLOW, UP, DEGREES
+    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 # bug 2 de manim 0.21 en amont : le tick_frequency du three_d_axes_config par défaut
@@ -364,6 +400,15 @@ AXIS_CFG = {
         "stroke_width": 2,
     },
 }
+
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -399,7 +444,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   # move_camera appelle self.play en interne, donc reliez-le d'abord à la fenêtre
         axes = self.get_axes()   # construits à partir de three_d_axes_config ; les axes sont coupés au rayon de la sphère
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   # sphere_config par défaut radius=2, resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   # titre du haut
+        cap = caption("SpecialThreeDScene", font_size=32)   # titre du haut
         self.add_fixed_in_frame_mobjects(cap)   # épingle le titre à l'écran
         cap.to_edge(UP)   # déplace le titre en haut de l'image
         self.add(axes, sphere, cap)   # ajoute les axes, la sphère et le titre à la scène

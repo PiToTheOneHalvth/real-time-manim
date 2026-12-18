@@ -35,11 +35,20 @@ def set_to_default_angled_camera_orientation(self, **kwargs: Any) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट को बिना एनिमेशन समय खर्च किए तुरंत बदल दें
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -111,11 +120,20 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, ORIGIN, DEGREES
+    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट को बिना एनिमेशन समय खर्च किए तुरंत बदल दें
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -194,11 +212,20 @@ def stop_3dillusion_camera_rotation(self) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट को बिना एनिमेशन समय खर्च किए तुरंत बदल दें
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -265,8 +292,17 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, GREEN, YELLOW, UP, DEGREES
+    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
 
 class FixedDemo(ThreeDScene):
     def construct(self):
@@ -275,9 +311,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   # move_camera अंदर से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         axes = ThreeDAxes()   # डिफ़ॉल्ट 3D अक्ष
         cube = Cube(side_length=1.2).set_color(BLUE)   # संदर्भ के लिए एक नीला घन
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   # स्क्रीन पिनिंग दिखाने वाला शीर्षक
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   # अभिविन्यास लॉक दिखाने वाला लेबल
-        tag.next_to(cube, UP)   # लेबल को 3D आकाश में घन के ऊपर रखें
+        title = caption("fixed_in_frame", font_size=34)   # स्क्रीन पिनिंग दिखाने वाला शीर्षक
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   # अभिविन्यास लॉक दिखाने वाला लेबल
+        tag.next_to(cube, Z_AXIS, buff=0.45)   # लेबल को 3D आकाश में घन के ऊपर रखें
         self.add_fixed_in_frame_mobjects(title)   # शीर्षक: स्थिति और अभिविन्यास दोनों स्क्रीन से लॉक
         title.to_edge(UP)   # शीर्षक को फ़्रेम के शीर्ष पर ले जाएँ
         self.add_fixed_orientation_mobjects(tag)   # लेबल: केवल अभिविन्यास लॉक, स्थिति अब भी 3D आकाश में
@@ -351,7 +387,7 @@ def set_camera_to_default_position(self) -> None:
 from types import SimpleNamespace
 
 from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLUE, YELLOW, UP, DEGREES
+    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 # upstream manim 0.21 बग 2: डिफ़ॉल्ट three_d_axes_config में tick_frequency
@@ -364,6 +400,15 @@ AXIS_CFG = {
         "stroke_width": 2,
     },
 }
+
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -399,7 +444,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   # move_camera अंदर से self.play कॉल करता है, इसलिए पहले इसे विंडो से जोड़ें
         axes = self.get_axes()   # three_d_axes_config से बनाए गए; अक्ष गोले की त्रिज्या पर काटे गए हैं
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   # sphere_config डिफ़ॉल्ट radius=2, resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   # शीर्ष शीर्षक
+        cap = caption("SpecialThreeDScene", font_size=32)   # शीर्ष शीर्षक
         self.add_fixed_in_frame_mobjects(cap)   # शीर्षक को स्क्रीन पर पिन करें
         cap.to_edge(UP)   # शीर्षक को फ़्रेम के शीर्ष पर ले जाएँ
         self.add(axes, sphere, cap)   # अक्ष, गोला और शीर्षक को दृश्य में जोड़ें

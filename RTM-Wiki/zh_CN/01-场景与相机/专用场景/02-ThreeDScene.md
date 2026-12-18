@@ -35,11 +35,20 @@ def set_to_default_angled_camera_orientation(self, **kwargs: Any) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -75,6 +84,8 @@ class CtorDefault(ThreeDScene):
 >
 > `ambient_camera_rotation` 这个参数可以直接忽略，环境旋转的正路是样例 3 的 `begin_ambient_camera_rotation()`。
 
+> 本页所有 3D 顶部说明文字（`say` 换字与 `SpecialThreeDScene` 标题）都带半透明黑底（`add_background_rectangle(color=BLACK, opacity=0.95)`），3D 坐标轴和物体不会再穿过文字。
+
 ### set_camera_orientation / move_camera
 
 `set_camera_orientation` **瞬间**设定视角（不带动画、一帧跳变）；`move_camera` **带动画地**移动（内部会 `self.play(...)`，RTM 里必须先 `self.play = win.play`）。两者参数含义相同，都传 `None` 的参数保持不变。
@@ -103,11 +114,20 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, ORIGIN, DEGREES
+    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -186,11 +206,20 @@ def stop_3dillusion_camera_rotation(self) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -257,8 +286,17 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, GREEN, YELLOW, UP, DEGREES
+    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
 
 class FixedDemo(ThreeDScene):
     def construct(self):
@@ -267,9 +305,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
         cube = Cube(side_length=1.2).set_color(BLUE)   #蓝色立方体当参照物
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   #演示屏幕钉扎的标题
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   #演示朝向锁定的标签
-        tag.next_to(cube, UP)   #标签摆在立方体上方的 3D 空间里
+        title = caption("fixed_in_frame", font_size=34)   #演示屏幕钉扎的标题（带黑底）
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   #演示朝向锁定的标签（带黑底）
+        tag.next_to(cube, Z_AXIS, buff=0.45)   #标签摆在立方体正上方（z 轴方向）的 3D 空间里，不压住立方体
         self.add_fixed_in_frame_mobjects(title)   #标题：位置和朝向都锁死在屏幕上
         title.to_edge(UP)   #标题挪到画面顶端
         self.add_fixed_orientation_mobjects(tag)   #标签：只锁朝向，位置仍在 3D 空间
@@ -300,15 +338,17 @@ AXIS_CFG = {
 }
 ```
 
-这段代码在做什么：先摆好斜视角看两个对象的初始状态 —— 黄色标题贴在屏幕顶端，绿色标签悬在立方体上方的 3D 空间里。
+这段代码在做什么：先摆好斜视角看两个对象的初始状态 —— 黄色标题贴在屏幕顶端，绿色标签悬在立方体正上方（z 轴方向）的 3D 空间里。标题和标签都垫了半透明黑底，3D 坐标轴和立方体不会再穿字，前后都看得清。
 
-第一次 `move_camera` 环绕 90°：标题纹丝不动（钉死了），标签却跟着立方体在画面里挪了位置（因为它的位置还在 3D 空间）。然后把两种锁定都解除，第二次环绕时两者都变成普通 3D 对象，跟着视角一起歪、一起转到背面去。
+第一次 `move_camera` 环绕 90°：标题纹丝不动（钉死了），标签却跟着立方体在画面里挪了位置（因为它的位置还在 3D 空间）。然后把两种锁定都解除，第二次环绕时绿色标签随相机一起旋转（重新变成普通 3D 对象）；`fixed_in_frame` 标题在 RTM 与 CE 参考片里解除后都仍留在屏幕顶部。
 
 <video src="assets/RTM output/02-ThreeDScene-fixed.mp4" controls width="560"></video>
 
 > 提醒：`add_fixed_in_frame_mobjects` 会把对象**直接加进场景**，不用再 `self.add(...)`（样例里标题没出现在 `self.add` 的参数里，就是这个原因）；`remove_*` 只解除锁定，对象仍留在场景中。
 >
 > 想让文字"始终正对镜头但还能被透视推着走"（如贴着对象的标注）用 `fixed_orientation`，想完全静止（标题、字幕）用 `fixed_in_frame`。
+>
+> 参考差异：解除锁定后 RTM 里绿色标签会随相机旋转，CE 参考视频里该标签仍保持水平；RTM 按代码注释的语义执行（解除后恢复普通 3D 对象）。
 
 ### class SpecialThreeDScene
 
@@ -348,7 +388,7 @@ def set_camera_to_default_position(self) -> None:
 from types import SimpleNamespace
 
 from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLUE, YELLOW, UP, DEGREES
+    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 #上游 manim 0.21 bug 2：默认 three_d_axes_config 里的 tick_frequency
@@ -361,6 +401,15 @@ AXIS_CFG = {
         "stroke_width": 2,
     },
 }
+
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -396,7 +445,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = self.get_axes()   #按 three_d_axes_config 生成，坐标轴在球面半径处截断
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   #sphere_config 默认 radius=2、resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   #顶部标题
+        cap = caption("SpecialThreeDScene", font_size=32)   #顶部标题（带黑底）
         self.add_fixed_in_frame_mobjects(cap)   #标题钉在屏幕上
         cap.to_edge(UP)   #标题挪到画面顶端
         self.add(axes, sphere, cap)   #把坐标轴、球体、标题放进场景

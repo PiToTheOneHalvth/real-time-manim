@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # フレーム左側の青い四角形
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # フレーム右側の赤い四角形
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # 1行目: 現在のカメラクラス名
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # 2行目: ビューフレームの有無
-        ).arrange(DOWN, buff=0.1)   # 2行を縦に並べる
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # 1行目: 現在のカメラクラス名
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # 2行目: ビューフレームの有無
+        ).arrange(DOWN, buff=0.08)   # 2行を縦に並べる
         head.move_to(left)   # 左の四角形の中に2行を配置。カメラがズームインすると一緒に拡大される
         self.add(left, right, head)   # 3つのオブジェクトをシーンに追加
         win.play(FadeIn(left), run_time=0.9)   # 左の四角形をフェードイン
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という manim シーンを "win" という RTM ウィンドウにバインドする
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # 左のターゲット
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # 右のターゲット
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # 左のターゲット
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # 右のターゲット
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # 現在のビューフレーム幅を表示
 
         def pin(m):   # ラベルをビューフレームの下端に保ち、フレーム幅に合わせてスケールするため、画面上のサイズは変わらない

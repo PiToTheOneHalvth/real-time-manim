@@ -122,7 +122,9 @@ class ZoomActivateBase(ZoomedScene):
     LABEL = ""        # 하위 클래스가 이 클립의 제목 텍스트를 채워요
 
     def __init__(self, **kwargs):
-        super().__init__(zoom_factor=0.15, **kwargs)   # 두 클래스가 같은 zoom_factor를 공유하고 animate만 비교해요
+        super().__init__(zoom_factor=0.15,
+                         zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8,
+                         **kwargs)   # 두 클래스가 같은 zoom_factor를 공유하고 animate만 비교해요
 
     def construct(self):
         win = MLWindow(1920, 1080)   # RTM 창을 만들어요

@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # quadrado azul à esquerda do quadro
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # quadrado vermelho à direita do quadro
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # linha 1: o nome da classe da câmera atual
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # linha 2: existe um quadro de visão
-        ).arrange(DOWN, buff=0.1)   # empilha as duas linhas verticalmente
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # linha 1: o nome da classe da câmera atual
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # linha 2: existe um quadro de visão
+        ).arrange(DOWN, buff=0.08)   # empilha as duas linhas verticalmente
         head.move_to(left)   # coloca as duas linhas dentro do quadrado esquerdo; elas também aumentam quando a câmera dá zoom
         self.add(left, right, head)   # adiciona os três objetos à cena
         win.play(FadeIn(left), run_time=0.9)   # faz o fade in do quadrado esquerdo
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # o alvo da esquerda
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # o alvo da direita
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # o alvo da esquerda
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # o alvo da direita
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # mostra a largura atual do quadro de visão
 
         def pin(m):   # mantém o rótulo na parte inferior do quadro de visão e o escala com a largura do quadro, para que seu tamanho na tela nunca mude

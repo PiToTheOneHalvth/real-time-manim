@@ -122,7 +122,9 @@ class ZoomActivateBase(ZoomedScene):
     LABEL = ""        #子類填本段的標題文字
 
     def __init__(self, **kwargs):
-        super().__init__(zoom_factor=0.15, **kwargs)   #兩個類共用同一 zoom_factor，只比 animate
+        super().__init__(zoom_factor=0.15,
+                         zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8,
+                         **kwargs)   #兩個類共用同一 zoom_factor，只比 animate
 
     def construct(self):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
