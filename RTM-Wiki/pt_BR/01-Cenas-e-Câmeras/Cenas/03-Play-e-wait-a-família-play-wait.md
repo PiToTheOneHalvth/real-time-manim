@@ -155,7 +155,7 @@ Updaters de nível de mobject (`mobject.add_updater`) também são acionados a c
 
 #### Exemplo: updater de nível de cena vs. de nível de mobject
 
-No mesmo `wait`, o quadrado azul (updater de nível de mobject) e o quadrado vermelho (updater de nível de cena) sobem juntos; após ambos os updaters serem removidos, ambos param no segundo `wait`.
+No mesmo `wait`, o quadrado azul (updater de nível de mobject) e o quadrado vermelho (updater de nível de cena) sobem junto com seus rótulos; após remover os updaters, tanto os quadrados quanto os rótulos param no segundo `wait`.
 
 ```python
 from real_time_manim import (
@@ -176,24 +176,25 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #nível de mobject: o RTM o aciona a cada quadro, o quadrado continua subindo
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #nível de cena: o RTM o aciona a cada quadro
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #registra a função na cena
-        win.play(Wait(0.5))   #espera 0,7.0 s: o quadrado azul sobe e o vermelho também
-        self.remove_updater(scene_updater)   #remove o updater de nível de cena
-        mob.clear_updaters()   #remove o updater de nível de mobject, o quadrado azul para
-        win.play(Wait(0.5))   #espera mais 0,0.5 s: nenhum quadrado se move
+        win.play(Wait(0.5))   #espera 0,5 s: o quadrado azul e seu rótulo sobem, o vermelho e seu rótulo também
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
+        mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #fecha a janela RTM
 ```
 
-O que este código faz: coloca um quadrado de cada lado; o da esquerda tem um updater de nível de mobject (sobe 0,03 a cada quadro), e o da direita registra a mesma lógica na cena com `self.add_updater`.
+O que este código faz: coloca um quadrado de cada lado; o da esquerda tem um updater de nível de mobject (`shift(UP * 1.8 * dt)`, 1,8 unidade por segundo), e o da direita registra a mesma lógica na cena com `self.add_updater`.
 
-Durante a primeira espera de 0,5 segundo os dois quadrados sobem em sincronia — ambos os tipos de updater agora são acionados pelo RTM a cada quadro, e o de nível de cena roda depois do de nível de mobject (igual ao manim). Após remover ambos os updaters, os dois quadrados ficam parados durante a segunda espera.
+Durante a primeira espera de 0,5 segundo, os dois quadrados e seus rótulos sobem 0,9 unidade em sincronia — a velocidade é multiplicada por `dt`, portanto independe da taxa de quadros; ambos os tipos de updater agora são acionados pelo RTM a cada quadro, e o de nível de cena roda depois do de nível de mobject (igual ao manim). Após remover o updater de cena, o do quadrado e o do rótulo da esquerda, os dois quadrados e os dois rótulos ficam parados durante a segunda espera — o rótulo da esquerda não continua mais subindo depois que seu quadrado para.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 

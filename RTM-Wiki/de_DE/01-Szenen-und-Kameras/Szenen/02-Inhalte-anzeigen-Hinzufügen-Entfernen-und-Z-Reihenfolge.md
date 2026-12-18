@@ -147,7 +147,7 @@ def remove_foreground_mobject(self, mobject: Mobject) -> Scene:
 
 #### Beispiel: Anpassung der Z-Reihenfolge
 
-Ein Quadrat wechselt die Ebene und ein großer Kreis zieht über den Titel hinweg: Zuerst ändert sich mit `bring_to_front` / `bring_to_back` sichtbar, „wer obenauf liegt“, dann ist zu sehen, wie der Titel, sobald er als Vordergrund registriert ist, den großen Kreis überdeckt und, sobald er deregistriert ist, wieder von ihm überdeckt wird.
+Ein Quadrat wechselt die Ebene und ein großer Kreis zieht unterhalb des Titels über die Demo-Beschriftung `front`: Zuerst ändert sich mit `bring_to_front` / `bring_to_back` sichtbar, „wer obenauf liegt“, dann ist zu sehen, wie die Beschriftung, sobald sie als Vordergrund registriert ist, den großen Kreis überdeckt und, sobald sie deregistriert ist, wieder von ihm überdeckt wird; der Seitentitel `z-order` bleibt oben und wird nie vom Kreis verdeckt.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, GREEN, YELLOW, UP, LEFT, RIGHT
@@ -158,30 +158,32 @@ class ZorderDemo(Scene):
         win = MLWindow(1920, 1080)   #ein RTM-Fenster erstellen
         win.scene = self   #die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
         self.play = win.play   #die Obenauf-Regel sortiert Objekte innerhalb von win.play neu, daher zuerst verbinden
-        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #das zuerst hinzugefügte blaue Quadrat
-        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #das später hinzugefügte rote Quadrat, das das blaue überdeckt
-        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #der Titel, der obenauf liegen soll
+        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6 + DOWN * 0.25)   #the blue square added first (moved down to leave room above)
+        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6 + DOWN * 0.25)   #the red square added later, covering the blue
+        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #page title stays at the top, never covered by the circle
         self.add(blue, red)   #rot oben, blau unten
         win.play(Wait(1.0))
         self.bring_to_front(blue)   #das blaue Quadrat nach oben verschieben
         win.play(Wait(1.0))
         self.bring_to_back(blue)   #das blaue Quadrat wieder nach unten schieben
         win.play(Wait(1.0))
-        self.add(title)   #den Titel zunächst als gewöhnliches Objekt auf den Bildschirm bringen
-        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #ein großer voll gefüllter Kreis, der über den Titel hinwegzieht
-        self.add(sweep)   #der später hinzugefügte Kreis, der den Titel überdeckt
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #der große Kreis zieht hinüber und überdeckt den Titel
-        self.add_foreground_mobject(title)   #den Titel als Vordergrund registrieren: er schwebt direkt nach oben
-        win.play(Wait(1.0))   #1.0 s halten: der Titel überdeckt den Kreis
-        self.remove_foreground_mobject(title)   #den Vordergrund deregistrieren; der Titel wurde durch add aber bereits ans Ende der Liste verschoben, liegt also weiterhin oben
-        self.bring_to_back(title)   #um wieder nach unten zu kommen, muss er selbst zurückgeschoben werden
-        win.play(Wait(1.6))   #1.6 s halten: der Titel wird wieder vom Kreis überdeckt
+        self.add(title)   #the title stays fixed at the top, separate from the demo area below
+        tag = Text("front", font_size=28, color=YELLOW).move_to(UP * 1.95)   #demo label swept by the circle (below the title)
+        self.add(tag)   #put the tag on screen as an ordinary object first
+        sweep = Circle(color=GREEN, radius=0.95, fill_opacity=1).shift(LEFT * 8.5 + UP * 1.95)   #solid green circle: sweeps below the title and never covers it
+        self.add(sweep)   #the circle added later, covering the tag
+        win.play(sweep.animate.shift(RIGHT * 8.5), run_time=1.5)   #the circle sweeps across and covers the tag
+        self.add_foreground_mobject(tag)   #register the tag as foreground: it floats straight to the top
+        win.play(Wait(1.0))   #hold 1.0s: the tag covers the circle
+        self.remove_foreground_mobject(tag)   #unregister the foreground; but the tag was already moved to the end of the list by add, so it is still on top
+        self.bring_to_back(tag)   #to get back down you still have to push it back yourself
+        win.play(Wait(1.6))   #hold 1.6s: the tag is covered by the circle again
         win.close()   #das RTM-Fenster schließen
 ```
 
 Was dieser Code tut: Zwei sich überlappende Quadrate; `bring_to_front(blue)` lässt das blaue Quadrat das rote überdecken, und `bring_to_back(blue)` schiebt es wieder unter das rote – die Verdeckungsverhältnisse kippen entsprechend.
 
-Danach zieht ein voll gefüllter grüner Kreis von links nach rechts über den Titel und überdeckt ihn; in diesem Moment registriert `add_foreground_mobject(title)` den Titel als Vordergrund, und er schwebt sofort über dem grünen Kreis. Schließlich deregistriert `remove_foreground_mobject(title)` den Vordergrund und `bring_to_back(title)` schiebt ihn wieder nach unten, sodass der Titel erneut vom grünen Kreis überdeckt wird.
+Danach zieht ein voll gefüllter grüner Kreis unterhalb des Titels (ohne ihn zu berühren) von links nach rechts und überdeckt die kleine Beschriftung `front`; in diesem Moment registriert `add_foreground_mobject(tag)` die Beschriftung als Vordergrund, und sie schwebt sofort über dem grünen Kreis. Schließlich deregistriert `remove_foreground_mobject(tag)` den Vordergrund und `bring_to_back(tag)` schiebt sie wieder nach unten, sodass die Beschriftung erneut vom grünen Kreis überdeckt wird. Der Titel `z-order` oben bleibt die ganze Zeit frei sichtbar.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/02-Displaying-Content-zorder.mp4" controls width="560"></video>
 
@@ -189,7 +191,7 @@ Danach zieht ein voll gefüllter grüner Kreis von links nach rechts über den T
 >
 > ① `add_foreground_mobject` fügt das Objekt intern erneut mit `add` hinzu (die Vordergrundregel von `Scene.add` verschiebt es dabei ans Ende der Liste), daher wandert es oft „nebenbei“ nach oben; `remove_foreground_mobject` **verlässt nur die Vordergrundliste**, das Objekt bleibt am Ende der Liste und wird weiterhin obenauf gezeichnet – um es wirklich wieder nach unten zu bekommen, muss selbst `bring_to_back` aufgerufen werden (der letzte Teil des Beispiels zeigt genau diesen Schritt).
 >
-> ② Jedes `win.play` zieht Vordergrundobjekte gemäß der Vordergrundliste wieder nach oben, daher wird ein Vordergrundtitel nicht von später hinzugefügten Animationsobjekten überdeckt.
+> ② Jedes `win.play` zieht Vordergrundobjekte gemäß der Vordergrundliste wieder nach oben, daher wird ein Vordergrundobjekt nicht von später hinzugefügten Animationsobjekten überdeckt (das Beispiel zeigt das mit der Beschriftung `front`; der Titel `z-order` oben liegt außerhalb der Reichweite des Kreises und bleibt lesbar).
 
 ### `Scene.replace` / Hilfsfunktionen für Szenenabfragen
 

@@ -15,9 +15,18 @@ os.makedirs(OUT, exist_ok=True)
 ASSETS = os.path.dirname(HERE)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 6)))
 
-from real_time_manim import Scene, Text, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, Write, FadeIn
+from real_time_manim import Scene, Text, MathTex, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, RIGHT, Write, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
+
+
+def arrow_row(left, right, font_size=30, color=GREY_B):
+    #左边/右边保持 Text 代码字体，中间箭头用 MathTex(r"\to")：RTM 自动走 Typst，无需 LaTeX
+    return VGroup(
+        Text(left, font_size=font_size, color=color),
+        MathTex(r"\to", font_size=font_size, color=color),
+        Text(right, font_size=font_size, color=color),
+    ).arrange(RIGHT, buff=0.35)
 
 
 # ===== 样例：config_to_rtm =================================================
@@ -25,13 +34,13 @@ class ConfigToRtmDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
-        title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   #标题行
+        title = arrow_row("config", "RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   #标题行
         rows = VGroup(
-            Text("media_dir / video_dir  ->  out_path = my.mp4", font_size=30, color=GREY_B),
-            Text("window_size / window_position  ->  MLWindow(w, h)", font_size=30, color=GREY_B),
-            Text("fullscreen / force_window  ->  hidden", font_size=30, color=GREY_B),
-            Text("preview  ->  hidden=False", font_size=30, color=GREY_B),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(title, DOWN, buff=0.7)   #四行对照排好
+            arrow_row("media_dir / video_dir", "out_path = my.mp4"),
+            arrow_row("window_size / window_position", "MLWindow(w, h)"),
+            arrow_row("fullscreen / force_window", "hidden"),
+            arrow_row("preview", "hidden=False"),
+        ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).next_to(title, DOWN, buff=0.8)   #四行对照排好
         self.add(title)   #把标题放进场景
         win.play(Write(title), run_time=1.3)   #写出标题
         for row in rows:   #对照行一行一行上屏

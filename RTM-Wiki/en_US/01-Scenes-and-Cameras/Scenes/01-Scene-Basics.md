@@ -93,7 +93,7 @@ def tear_down(self) -> None:
 The square prepared in `setup` is drawn in `construct`, which proves `setup` really runs first; the print in `tear_down` shows up when the scene wraps up.
 
 ```python
-from real_time_manim import Scene, Square, Text, Create
+from real_time_manim import Scene, Square, Text, MathTex, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -106,7 +106,7 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
-        title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title (Typst math typesetting)
         self.add(title)   #add the title to the scene
         win.play(Create(self.square), run_time=1.5)   #draw the square prepared in setup()
         win.play(Wait(1.6))   #wait 1.0s
@@ -115,7 +115,7 @@ class LifeDemo(Scene):
 
 What this code does: `setup()` creates a blue square and keeps it on `self.square`; `construct()` opens an RTM window, puts a title line up, then draws that square with `Create` and finally waits 0.5 seconds to finish.
 
-That the square can be drawn proves `setup()` runs before `construct()`. `tear_down()` runs when the scene wraps up and prints `tear_down ran` to the console — run it once to verify.
+That the square can be drawn proves `setup()` runs before `construct()`. `tear_down()` runs when the scene wraps up and prints `tear_down ran` to the console — run it once to verify. The arrow in the title is rendered with `MathTex(r"\text{setup} \to \text{construct}")`: RTM auto-routes it to its built-in Typst typesetter (no LaTeX install needed).
 
 <video src="assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 

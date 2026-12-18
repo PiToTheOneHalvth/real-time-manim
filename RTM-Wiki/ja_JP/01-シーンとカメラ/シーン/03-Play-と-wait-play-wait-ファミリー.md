@@ -155,7 +155,7 @@ Mobject レベルアップデータ（`mobject.add_updater`）も毎フレーム
 
 #### サンプル: シーンレベル vs mobject レベルアップデータ
 
-同じ `wait` の中で、青い正方形（mobject レベルアップデータ）と赤い正方形（シーンレベルアップデータ）が一緒に上に動きます。両方のアップデータを削除すると、2回目の `wait` では両方とも停止します。
+同じ `wait` の中で、青い正方形（mobject レベルアップデータ）と赤い正方形（シーンレベルアップデータ）がそれぞれのラベルと一緒に上に動きます。両方のアップデータを削除すると、2回目の `wait` では正方形もラベルも停止します。
 
 ```python
 from real_time_manim import (
@@ -176,24 +176,25 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject レベル：RTMが毎フレーム駆動し、正方形は上に動き続ける
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #シーンレベル：RTMが毎フレーム駆動
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #関数をシーンに登録
-        win.play(Wait(0.5))   #1.0秒待機：青い正方形と赤い正方形の両方が上に動く
-        self.remove_updater(scene_updater)   #シーンレベルアップデータを削除
-        mob.clear_updaters()   #mobject レベルアップデータを削除し、青い正方形が停止
-        win.play(Wait(0.5))   #さらに0.5秒待機：どちらの正方形も動かない
+        win.play(Wait(0.5))   #0.5秒待機：青い正方形とそのラベルが上に動き、赤い正方形とそのラベルも動く
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
+        mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：左右に1つずつ正方形を配置します。左側は mobject レベルアップデータ（毎フレーム0.03上にシフト）を持ち、右側は同じロジックを `self.add_updater` でシーンに登録します。
+このコードの動作：左右に1つずつ正方形を配置します。左側は mobject レベルアップデータ（`shift(UP * 1.8 * dt)`、1秒あたり1.8単位）を持ち、右側は同じロジックを `self.add_updater` でシーンに登録します。
 
-最初の0.5秒の待機中、2つの正方形は同期して上に動きます—両方のアップデータ種類が RTM によって毎フレーム駆動され、シーンレベルのものは mobject レベルの後に実行されます（manim と一致）。両方のアップデータを削除すると、2回目の待機では両方の正方形が静止しています。
+最初の0.5秒の待機中、2つの正方形とそれぞれのラベルは同期して0.9単位上に動きます — 速度に `dt` が掛かっているのでフレームレートに依存しません。両方のアップデータ種類が RTM によって毎フレーム駆動され、シーンレベルのものは mobject レベルの後に実行されます（manim と一致）。シーンレベルアップデータ、正方形のアップデータ、左ラベルのアップデータを削除すると、2回目の待機では2つの正方形も2つのラベルも静止します — 正方形が止まった後に左ラベルが上に流れ続けることはありません。
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 

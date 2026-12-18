@@ -93,7 +93,7 @@ def tear_down(self) -> None:
 `setup` 里准备的方块在 `construct` 里被画出来，就证明 `setup` 确实先跑；`tear_down` 里的打印会在场景收尾时出现。
 
 ```python
-from real_time_manim import Scene, Square, Text, Create
+from real_time_manim import Scene, Square, Text, MathTex, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -106,7 +106,7 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
-        title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #屏幕标题
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #屏幕标题（Typst 数学排版）
         self.add(title)   #把标题放进场景
         win.play(Create(self.square), run_time=1.5)   #画出 setup() 里准备好的方块
         win.play(Wait(1.6))   #进行 1.6s 的等待
@@ -115,7 +115,7 @@ class LifeDemo(Scene):
 
 这段代码在做什么：`setup()` 里创建一个蓝色方块，挂在 `self.square` 上；`construct()` 里开一个 RTM 窗口、放一行标题，然后用 `Create` 把那个方块画出来，最后等 0.5 秒收工。
 
-方块能被画出来，就说明 `setup()` 先于 `construct()` 执行。`tear_down()` 在场景收尾时跑，控制台会打出 `tear_down ran`——想验证，跑一次看控制台。
+方块能被画出来，就说明 `setup()` 先于 `construct()` 执行。`tear_down()` 在场景收尾时跑，控制台会打出 `tear_down ran`——想验证，跑一次看控制台。标题里的箭头改用 `MathTex(r"\text{setup} \to \text{construct}")`：RTM 会自动路由到内置 Typst 排版（无需安装 LaTeX）。
 
 <video src="assets/RTM output/01-Scene基础-life.mp4" controls width="560"></video>
 

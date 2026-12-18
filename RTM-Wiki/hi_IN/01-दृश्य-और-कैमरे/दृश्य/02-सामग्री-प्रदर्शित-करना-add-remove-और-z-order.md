@@ -147,7 +147,7 @@ def remove_foreground_mobject(self, mobject: Mobject) -> Scene:
 
 #### उदाहरण: z-order समायोजन
 
-एक वर्ग परत बदलता है और एक बड़ा वृत्त शीर्षक के ऊपर से गुज़रता है: पहले देखें कि `bring_to_front` / `bring_to_back` से "कौन ऊपर है" कैसे बदलता है, फिर देखें कि शीर्षक, foreground के रूप में पंजीकृत होने पर, बड़े वृत्त को कैसे ढकता है और अपंजीकृत होने पर फिर से उससे कैसे ढक जाता है।
+एक वर्ग परत बदलता है और एक बड़ा वृत्त शीर्षक के नीचे डेमो लेबल `front` के ऊपर से गुज़रता है: पहले `bring_to_front` / `bring_to_back` से देखें कि "कौन ऊपर है" कैसे बदलता है, फिर देखें कि लेबल, foreground के रूप में पंजीकृत होने पर, बड़े वृत्त को कैसे ढकता है और अपंजीकृत होने पर फिर से उससे कैसे ढक जाता है; पृष्ठ शीर्षक `z-order` ऊपर ही रहता है और वृत्त कभी उसे नहीं ढकता।
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, GREEN, YELLOW, UP, LEFT, RIGHT
@@ -158,30 +158,32 @@ class ZorderDemo(Scene):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #"self" नामक manim दृश्य को "win" नामक RTM विंडो से बाइंड करें
         self.play = win.play   #on-top नियम win.play के अंदर ऑब्जेक्ट्स को पुनः क्रमबद्ध करता है, इसलिए पहले इसे वायर करें
-        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #पहले जोड़ा गया नीला वर्ग
-        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #बाद में जोड़ा गया लाल वर्ग, नीले को ढकता हुआ
-        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #ऊपर रखने वाला शीर्षक
+        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6 + DOWN * 0.25)   #the blue square added first (moved down to leave room above)
+        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6 + DOWN * 0.25)   #the red square added later, covering the blue
+        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #page title stays at the top, never covered by the circle
         self.add(blue, red)   #लाल ऊपर, नीला नीचे
         win.play(Wait(1.0))
         self.bring_to_front(blue)   #नीले वर्ग को सबसे ऊपर ले जाएँ
         win.play(Wait(1.0))
         self.bring_to_back(blue)   #नीले वर्ग को वापस सबसे नीचे धकेलें
         win.play(Wait(1.0))
-        self.add(title)   #पहले शीर्षक को सामान्य ऑब्जेक्ट के रूप में स्क्रीन पर रखें
-        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #एक ठोस बड़ा वृत्त जो शीर्षक के ऊपर से गुज़रेगा
-        self.add(sweep)   #बाद में जोड़ा गया वृत्त, शीर्षक को ढकता हुआ
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #बड़ा वृत्त ऊपर से गुज़रता है और शीर्षक को ढक देता है
-        self.add_foreground_mobject(title)   #शीर्षक को foreground के रूप में पंजीकृत करें: यह सीधे सबसे ऊपर तैर जाता है
-        win.play(Wait(1.0))   #1.7s रुकें: शीर्षक वृत्त को ढकता है
-        self.remove_foreground_mobject(title)   #foreground अपंजीकृत करें; लेकिन शीर्षक add द्वारा पहले ही सूची के अंत में चला गया था, इसलिए यह अब भी सबसे ऊपर है
-        self.bring_to_back(title)   #नीचे लाने के लिए इसे स्वयं वापस धकेलना होगा
-        win.play(Wait(1.6))   #1.6s रुकें: शीर्षक फिर से वृत्त से ढका है
+        self.add(title)   #the title stays fixed at the top, separate from the demo area below
+        tag = Text("front", font_size=28, color=YELLOW).move_to(UP * 1.95)   #demo label swept by the circle (below the title)
+        self.add(tag)   #put the tag on screen as an ordinary object first
+        sweep = Circle(color=GREEN, radius=0.95, fill_opacity=1).shift(LEFT * 8.5 + UP * 1.95)   #solid green circle: sweeps below the title and never covers it
+        self.add(sweep)   #the circle added later, covering the tag
+        win.play(sweep.animate.shift(RIGHT * 8.5), run_time=1.5)   #the circle sweeps across and covers the tag
+        self.add_foreground_mobject(tag)   #register the tag as foreground: it floats straight to the top
+        win.play(Wait(1.0))   #hold 1.0s: the tag covers the circle
+        self.remove_foreground_mobject(tag)   #unregister the foreground; but the tag was already moved to the end of the list by add, so it is still on top
+        self.bring_to_back(tag)   #to get back down you still have to push it back yourself
+        win.play(Wait(1.6))   #hold 1.6s: the tag is covered by the circle again
         win.close()   #RTM विंडो बंद करें
 ```
 
 यह कोड क्या करता है: दो अतिव्यापी वर्ग; `bring_to_front(blue)` नीले वर्ग को लाल को ढकने देता है, और `bring_to_back(blue)` उसे फिर से लाल के नीचे धकेल देता है — ओवरलैप का स्वामित्व तदनुसार बदल जाता है।
 
-अगला, एक ठोस हरा वृत्त बाएँ से दाएँ शीर्षक के ऊपर से गुज़रता है और उसे ढक देता है; उस समय `add_foreground_mobject(title)` शीर्षक को foreground के रूप में पंजीकृत करता है और वह तुरंत हरे वृत्त के ऊपर तैर जाता है। अंत में `remove_foreground_mobject(title)` foreground अपंजीकृत करता है और `bring_to_back(title)` उसे वापस नीचे धकेल देता है, इसलिए शीर्षक फिर से हरे वृत्त से ढक जाता है।
+अगला, एक ठोस हरा वृत्त शीर्षक के नीचे (उसे छुए बिना) बाएँ से दाएँ गुज़रता है और छोटे लेबल `front` को ढक देता है; उस समय `add_foreground_mobject(tag)` लेबल को foreground के रूप में पंजीकृत करता है और वह तुरंत हरे वृत्त के ऊपर तैर जाता है। अंत में `remove_foreground_mobject(tag)` foreground अपंजीकृत करता है और `bring_to_back(tag)` उसे वापस नीचे धकेल देता है, इसलिए लेबल फिर से हरे वृत्त से ढक जाता है। ऊपर का `z-order` शीर्षक पूरे समय स्पष्ट दिखता रहता है।
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/02-Displaying-Content-zorder.mp4" controls width="560"></video>
 
@@ -189,7 +191,7 @@ class ZorderDemo(Scene):
 >
 > ① `add_foreground_mobject` आंतरिक रूप से ऑब्जेक्ट को फिर से `add` करता है (`Scene.add` का foreground नियम उसे साथ-साथ सूची के अंत में ले जाता है), इसलिए यह अक्सर "संयोगवश" सबसे ऊपर चला जाता है; `remove_foreground_mobject` **केवल foreground सूची से हटाता है**, ऑब्जेक्ट सूची के अंत में रहता है और अब भी सबसे ऊपर बनाया जाता है — वास्तव में इसे नीचे लाने के लिए आपको स्वयं `bring_to_back` करना होगा (उदाहरण का अंतिम भाग ठीक इसी चरण को प्रदर्शित करता है)।
 >
-> ② प्रत्येक `win.play` foreground सूची के अनुसार foreground ऑब्जेक्ट्स को वापस सबसे ऊपर ले आता है, इसलिए foreground शीर्षक बाद में जोड़े गए animation ऑब्जेक्ट्स से नहीं ढकेगा।
+> ② प्रत्येक `win.play` foreground सूची के अनुसार foreground ऑब्जेक्ट्स को वापस सबसे ऊपर ले आता है, इसलिए foreground ऑब्जेक्ट बाद में जोड़े गए animation ऑब्जेक्ट्स से नहीं ढकेगा (उदाहरण इसे `front` लेबल से दिखाता है; ऊपर का `z-order` शीर्षक वृत्त की पहुँच से बाहर रहता है और पढ़ने योग्य बना रहता है)।
 
 ### `Scene.replace` / दृश्य query उपयोगिताएँ
 

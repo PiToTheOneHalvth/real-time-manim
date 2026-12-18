@@ -79,20 +79,29 @@ Aber manims eigene LaTeX-/Text-/Bild-Pipeline läuft weiterhin, und die Verzeich
 Dieses Beispiel demonstriert keinen einzelnen Parameter; stattdessen animiert es die Beziehung „wer ist zuständig“ der beiden obigen Tabellen auf dem Bildschirm: eine Zeile für den `config`-Schlüssel, eine Zeile für den tatsächlichen Einstiegspunkt von RTM.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, Write, FadeIn
+from real_time_manim import Scene, Text, MathTex, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, RIGHT, Write, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def arrow_row(left, right, font_size=30, color=GREY_B):
+    # left/right stay in Text's code font; the arrow uses MathTex(r"\to"), auto-routed to Typst (no LaTeX needed)
+    return VGroup(
+        Text(left, font_size=font_size, color=color),
+        MathTex(r"\to", font_size=font_size, color=color),
+        Text(right, font_size=font_size, color=color),
+    ).arrange(RIGHT, buff=0.35)
+
 
 class ConfigToRtmDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # das manim-Fenster namens "self" an das RTM-Fenster namens "win" binden
-        title = Text("config  ->  RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # Titelzeile
+        title = arrow_row("config", "RTM", font_size=42, color=ORANGE).to_edge(UP, buff=0.7)   # title line
         rows = VGroup(
-            Text("media_dir / video_dir  ->  out_path = my.mp4", font_size=30, color=GREY_B),
-            Text("window_size / window_position  ->  MLWindow(w, h)", font_size=30, color=GREY_B),
-            Text("fullscreen / force_window  ->  hidden", font_size=30, color=GREY_B),
-            Text("preview  ->  hidden=False", font_size=30, color=GREY_B),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(title, DOWN, buff=0.7)   # die vier Zeilen anordnen
+            arrow_row("media_dir / video_dir", "out_path = my.mp4"),
+            arrow_row("window_size / window_position", "MLWindow(w, h)"),
+            arrow_row("fullscreen / force_window", "hidden"),
+            arrow_row("preview", "hidden=False"),
+        ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).next_to(title, DOWN, buff=0.8)   # die vier Zeilen anordnen
         self.add(title)   # den Titel in die Szene einfügen
         win.play(Write(title), run_time=1.3)   # den Titel schreiben
         for row in rows:   # die Zuordnungszeilen nacheinander auf den Bildschirm bringen
@@ -101,7 +110,7 @@ class ConfigToRtmDemo(Scene):
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Zuerst wird der Titel „config -> RTM“ geschrieben, dann werden die vier Zuordnungszeilen nacheinander eingeblendet:
+Was dieser Code tut: Zuerst wird der Titel „config → RTM“ geschrieben, dann werden die vier Zuordnungszeilen nacheinander eingeblendet (links/rechts bleibt die Code-Schrift von `Text`, der Pfeil in der Mitte nutzt `MathTex(r"\to")`, das RTM automatisch an sein eingebautes Typst leitet – ohne LaTeX-Installation):
 
 - Verzeichnisvorlagen werden zu `out_path`;
 - Fenstergröße und -position werden zu `MLWindow(w, h)`;
@@ -116,7 +125,7 @@ Abschließend wartet es 0,5 s und stoppt. Das Video ist eine komprimierte Fassun
 >
 > Das `cleanup` von RTM entfernt nur die temporären Ausgaben dieses Laufs; `media/Tex` und `media/texts` bleiben erhalten, sodass die Caches über mehrere Renderläufe hinweg funktionieren.
 
-Die beiden Engines sind pixelgenau identisch (168 Frames / 2,80 s); jeder `config`-Schlüssel auf dieser Seite hat keine Auswirkung auf dem Bildschirm, und das Einzige, was einen Clip erzeugt, ist diese Zuordnungsanimation.
+Jeder `config`-Schlüssel auf dieser Seite hat keine Auswirkung auf dem Bildschirm, und das Einzige, was einen Clip erzeugt, ist diese Zuordnungsanimation (RTM-Version 6,5 s; die Pfeile nutzen Typst-Mathematik, während das CE-Referenzvideo noch die alten `->`-Textpfeile zeigt).
 
 ---
 

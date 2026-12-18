@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene,
-    Square, Text, VGroup,
+    Square, Text, MathTex, VGroup,
     BLUE, RED, GREEN, YELLOW, WHITE,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Create, linear,
@@ -70,7 +70,7 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim scene named "self" to the RTM window named "win"
-        title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title (Typst math typesetting)
         self.add(title)   #add the title to the scene
         win.play(Create(self.square), run_time=1.5)   #draw the square prepared in setup()
         win.play(Wait(1.6))   #wait 1.0s

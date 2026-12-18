@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene,
-    Square, Text, VGroup,
+    Square, Text, MathTex, VGroup,
     BLUE, RED, GREEN, YELLOW, WHITE,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Create, linear,
@@ -70,7 +70,7 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 场景，绑定给名为 “win” 的 RTM 窗口
-        title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #屏幕标题
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #屏幕标题（Typst 数学排版）
         self.add(title)   #把标题放进场景
         win.play(Create(self.square), run_time=1.5)   #画出 setup() 里准备好的方块
         win.play(Wait(1.6))   #进行 1.6s 的等待

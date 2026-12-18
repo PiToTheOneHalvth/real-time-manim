@@ -91,18 +91,19 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject level: RTM drives it every frame, the square keeps moving up
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #scene level: RTM drives it every frame
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #register the function on the scene
-        win.play(Wait(0.5))   #wait 1.0s: the blue square moves up and the red square too
-        self.remove_updater(scene_updater)   #remove the scene-level updater
+        win.play(Wait(0.5))   #wait 0.5s: the blue square moves up and the red square too
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
         mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
-        win.play(Wait(0.5))   #wait another 1.0s: neither square moves
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #close the RTM window
 
 

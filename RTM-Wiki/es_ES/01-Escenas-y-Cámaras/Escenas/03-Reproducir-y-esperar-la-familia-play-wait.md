@@ -155,7 +155,7 @@ Los updaters a nivel de mobject (`mobject.add_updater`) también se accionan en 
 
 #### Ejemplo: updater a nivel de escena frente a updater a nivel de mobject
 
-En la misma espera `wait`, el cuadrado azul (updater a nivel de mobject) y el cuadrado rojo (updater a nivel de escena) se mueven hacia arriba juntos; tras eliminar ambos updaters, ambos se detienen en la segunda espera `wait`.
+En la misma espera `wait`, el cuadrado azul (updater a nivel de mobject) y el cuadrado rojo (updater a nivel de escena) se mueven hacia arriba junto con sus etiquetas; tras eliminar los updaters, tanto los cuadrados como las etiquetas se detienen en la segunda espera `wait`.
 
 ```python
 from real_time_manim import (
@@ -176,24 +176,25 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #nivel de mobject: RTM lo acciona en cada fotograma; el cuadrado sigue moviéndose hacia arriba
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #nivel de escena: RTM lo acciona en cada fotograma
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #registre la función en la escena
-        win.play(Wait(0.5))   #espere 1.0 s: el cuadrado azul se mueve hacia arriba y el rojo también
-        self.remove_updater(scene_updater)   #elimine el updater a nivel de escena
-        mob.clear_updaters()   #elimine el updater a nivel de mobject; el cuadrado azul se detiene
-        win.play(Wait(0.5))   #espere otros 0.5 s: ningún cuadrado se mueve
+        win.play(Wait(0.5))   #espere 0.5 s: el cuadrado azul y su etiqueta se mueven hacia arriba, el rojo y su etiqueta también
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
+        mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #cierre la ventana RTM
 ```
 
-Qué hace este código: coloca un cuadrado a cada lado; el de la izquierda tiene un updater a nivel de mobject (se desplaza hacia arriba 0.03 en cada fotograma) y el de la derecha registra la misma lógica en la escena con `self.add_updater`.
+Qué hace este código: coloca un cuadrado a cada lado; el de la izquierda tiene un updater a nivel de mobject (`shift(UP * 1.8 * dt)`, 1.8 unidades por segundo) y el de la derecha registra la misma lógica en la escena con `self.add_updater`.
 
-Durante la primera espera de 0.5 segundos, los dos cuadrados se mueven hacia arriba sincronizados —ambos tipos de updater ahora son accionados por RTM en cada fotograma, y el de nivel de escena se ejecuta después del de nivel de mobject (igual que en manim)—. Tras eliminar ambos updaters, ambos cuadrados permanecen quietos durante la segunda espera.
+Durante la primera espera de 0.5 segundos, los dos cuadrados y sus etiquetas se mueven hacia arriba 0.9 unidades sincronizados —la velocidad está multiplicada por `dt`, por lo que no depende de los fotogramas por segundo—; ambos tipos de updater son accionados por RTM en cada fotograma, y el de nivel de escena se ejecuta después del de nivel de mobject (igual que en manim). Tras eliminar el updater de escena, el del cuadrado y el de la etiqueta izquierda, los dos cuadrados y las dos etiquetas permanecen quietos durante la segunda espera: la etiqueta izquierda ya no se sigue desplazando cuando su cuadrado se detiene.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 

@@ -93,7 +93,7 @@ def tear_down(self) -> None:
 `setup` 裏準備的方塊在 `construct` 裏被畫出來，就證明 `setup` 確實先跑；`tear_down` 裏的打印會在場景收尾時出現。
 
 ```python
-from real_time_manim import Scene, Square, Text, Create
+from real_time_manim import Scene, Square, Text, MathTex, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -106,7 +106,7 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 場景，綁定給名為 “win” 的 RTM 窗口
-        title = Text("setup -> construct", font_size=40, color=YELLOW).to_edge(UP)   #屏幕標題
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title (Typst math typesetting)
         self.add(title)   #把標題放進場景
         win.play(Create(self.square), run_time=1.5)   #畫出 setup() 裏準備好的方塊
         win.play(Wait(1.6))   #進行 1.6s 的等待

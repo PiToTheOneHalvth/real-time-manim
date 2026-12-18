@@ -147,7 +147,7 @@ def remove_foreground_mobject(self, mobject: Mobject) -> Scene:
 
 #### Ejemplo: ajuste del orden z
 
-Un cuadrado cambia de capa y un círculo grande barre el título: primero se ve cómo cambia «quién está encima» con `bring_to_front` / `bring_to_back`, y después cómo el título, una vez registrado como primer plano, cubre el círculo grande y, una vez dado de baja, vuelve a quedar cubierto por él.
+Un cuadrado cambia de capa y un círculo grande barre la etiqueta de demostración `front` debajo del título: primero se ve cómo cambia «quién está encima» con `bring_to_front` / `bring_to_back`, y después cómo la etiqueta, una vez registrada como primer plano, cubre el círculo grande y, una vez dada de baja, vuelve a quedar cubierta por él; el título de la página `z-order` permanece arriba y nunca queda cubierto por el círculo.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, GREEN, YELLOW, UP, LEFT, RIGHT
@@ -158,30 +158,32 @@ class ZorderDemo(Scene):
         win = MLWindow(1920, 1080)   #crear una ventana RTM
         win.scene = self   #vincular la escena de manim llamada "self" a la ventana RTM llamada "win"
         self.play = win.play   #la regla de prioridad superior reordena los objetos dentro de win.play, así que conéctelo primero
-        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6)   #el cuadrado azul añadido primero
-        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6)   #el cuadrado rojo añadido después, que cubre el azul
-        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #el título que se va a poner encima
+        blue = Square(color=BLUE, side_length=2.2).shift(LEFT * 0.6 + DOWN * 0.25)   #the blue square added first (moved down to leave room above)
+        red = Square(color=RED, side_length=2.2).shift(RIGHT * 0.6 + DOWN * 0.25)   #the red square added later, covering the blue
+        title = Text("z-order", font_size=40, color=YELLOW).to_edge(UP)   #page title stays at the top, never covered by the circle
         self.add(blue, red)   #rojo encima, azul debajo
         win.play(Wait(1.0))
         self.bring_to_front(blue)   #mover el cuadrado azul a la parte superior
         win.play(Wait(1.0))
         self.bring_to_back(blue)   #devolver el cuadrado azul a la parte inferior
         win.play(Wait(1.0))
-        self.add(title)   #poner primero el título en pantalla como un objeto normal
-        sweep = Circle(color=GREEN, radius=1.8, fill_opacity=1).shift(LEFT * 8.5 + UP * 2.6)   #un círculo grande sólido que barrerá el título
-        self.add(sweep)   #el círculo añadido después, que cubre el título
-        win.play(sweep.animate.shift(RIGHT * 8), run_time=1.5)   #el círculo grande barre y cubre el título
-        self.add_foreground_mobject(title)   #registrar el título como primer plano: flota directamente a la parte superior
-        win.play(Wait(1.0))   #mantener 1.0 s: el título cubre el círculo
-        self.remove_foreground_mobject(title)   #dar de baja el primer plano; pero el título ya se movió al final de la lista con add, así que sigue encima
-        self.bring_to_back(title)   #para volver abajo todavía hay que devolverlo uno mismo
-        win.play(Wait(1.6))   #mantener 1.6 s: el título vuelve a estar cubierto por el círculo
+        self.add(title)   #the title stays fixed at the top, separate from the demo area below
+        tag = Text("front", font_size=28, color=YELLOW).move_to(UP * 1.95)   #demo label swept by the circle (below the title)
+        self.add(tag)   #put the tag on screen as an ordinary object first
+        sweep = Circle(color=GREEN, radius=0.95, fill_opacity=1).shift(LEFT * 8.5 + UP * 1.95)   #solid green circle: sweeps below the title and never covers it
+        self.add(sweep)   #the circle added later, covering the tag
+        win.play(sweep.animate.shift(RIGHT * 8.5), run_time=1.5)   #the circle sweeps across and covers the tag
+        self.add_foreground_mobject(tag)   #register the tag as foreground: it floats straight to the top
+        win.play(Wait(1.0))   #hold 1.0s: the tag covers the circle
+        self.remove_foreground_mobject(tag)   #unregister the foreground; but the tag was already moved to the end of the list by add, so it is still on top
+        self.bring_to_back(tag)   #to get back down you still have to push it back yourself
+        win.play(Wait(1.6))   #hold 1.6s: the tag is covered by the circle again
         win.close()   #cerrar la ventana RTM
 ```
 
 Qué hace este código: dos cuadrados superpuestos; `bring_to_front(blue)` hace que el cuadrado azul cubra al rojo, y `bring_to_back(blue)` lo devuelve debajo del rojo; la relación de superposición se invierte en consecuencia.
 
-Después, un círculo verde sólido barre el título de izquierda a derecha y lo cubre; en ese momento `add_foreground_mobject(title)` registra el título como primer plano y este flota inmediatamente por encima del círculo verde. Por último, `remove_foreground_mobject(title)` da de baja el primer plano y `bring_to_back(title)` lo devuelve a la parte inferior, por lo que el título vuelve a quedar cubierto por el círculo verde.
+Después, un círculo verde sólido barre de izquierda a derecha por debajo del título (sin tocarlo) y cubre la pequeña etiqueta `front`; en ese momento `add_foreground_mobject(tag)` registra la etiqueta como primer plano y esta flota inmediatamente por encima del círculo verde. Por último, `remove_foreground_mobject(tag)` da de baja el primer plano y `bring_to_back(tag)` la devuelve a la parte inferior, por lo que la etiqueta vuelve a quedar cubierta por el círculo verde. El título `z-order` de arriba permanece visible todo el tiempo.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/02-Displaying-Content-zorder.mp4" controls width="560"></video>
 
@@ -189,7 +191,7 @@ Después, un círculo verde sólido barre el título de izquierda a derecha y lo
 >
 > ① `add_foreground_mobject` vuelve a `add` el objeto internamente (la regla de primer plano de `Scene.add` lo mueve al final de la lista en el proceso), así que a menudo se mueve «de paso» a la parte superior; `remove_foreground_mobject` **solo sale de la lista de primer plano**, el objeto permanece al final de la lista y se sigue dibujando encima; para devolverlo realmente abajo hay que usar `bring_to_back` uno mismo (la última parte del ejemplo demuestra exactamente este paso).
 >
-> ② Cada `win.play` lleva los objetos de primer plano de vuelta a la parte superior según la lista de primer plano, así que un título en primer plano no quedará cubierto por objetos de animación añadidos después.
+> ② Cada `win.play` lleva los objetos de primer plano de vuelta a la parte superior según la lista de primer plano, así que un objeto en primer plano no quedará cubierto por objetos de animación añadidos después (el ejemplo lo demuestra con la etiqueta `front`; el título `z-order` de arriba queda fuera del alcance del círculo y sigue legible).
 
 ### `Scene.replace` / utilidades de consulta de la escena
 

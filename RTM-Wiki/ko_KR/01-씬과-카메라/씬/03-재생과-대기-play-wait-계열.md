@@ -155,7 +155,7 @@ mobject 수준 updater(`mobject.add_updater`)도 매 프레임 구동돼요, [�
 
 #### 예제: 씬 수준 vs mobject 수준 updater
 
-같은 `wait` 안에서 파란 사각형(mobject 수준 updater)과 빨간 사각형(씬 수준 updater)이 함께 위로 움직여요; 두 updater를 모두 제거하면 두 번째 `wait`에서 둘 다 멈춰요.
+같은 `wait` 안에서 파란 사각형(mobject 수준 updater)과 빨간 사각형(씬 수준 updater)이 각자의 라벨과 함께 위로 움직여요; updater를 모두 제거하면 두 번째 `wait`에서 사각형과 라벨 모두 멈춰요.
 
 ```python
 from real_time_manim import (
@@ -176,24 +176,25 @@ class UpdaterDemo(Scene):
         lbl1 = Text("mobject.add_updater", font_size=24, color=BLUE).next_to(mob, UP, buff=0.35)   #put both squares on screen
         lbl2 = Text("scene.add_updater", font_size=24, color=RED).next_to(via_scene, UP, buff=0.35)   #label on the left
         self.add(mob, via_scene, lbl1, lbl2)   #label on the right
-        mob.add_updater(lambda m, dt: m.shift(UP * 0.03))   #mobject 수준: RTM이 매 프레임 구동, 사각형이 계속 위로 움직여요
-        lbl1.add_updater(lambda m, dt: m.shift(UP * 0.03))   #caption follows the square so it isn't covered
+        mob.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #mobject level: moves up 1.8 units per second by time (frame-rate independent)
+        lbl1.add_updater(lambda m, dt: m.shift(UP * 1.8 * dt))   #caption follows the square so it isn't covered
 
         def scene_updater(dt):   #씬 수준: RTM이 매 프레임 구동해요
-            via_scene.shift(UP * 0.03)
-            lbl2.shift(UP * 0.03)   #caption moves with the square
+            via_scene.shift(UP * 1.8 * dt)
+            lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #함수를 씬에 등록해요
-        win.play(Wait(0.5))   #1.0초 대기: 파란 사각형이 위로 움직이고 빨간 사각형도 움직여요
-        self.remove_updater(scene_updater)   #씬 수준 updater를 제거해요
-        mob.clear_updaters()   #mobject 수준 updater를 제거해요, 파란 사각형이 멈춰요
-        win.play(Wait(0.5))   #0.5초 더 대기: 두 사각형 모두 움직이지 않아요
+        win.play(Wait(0.5))   #0.5초 대기: 파란 사각형과 그 라벨이 위로 움직이고 빨간 사각형과 그 라벨도 움직여요
+        self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
+        mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
+        lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops
+        win.play(Wait(0.5))   #wait another 0.5s: neither square nor caption moves
         win.close()   #RTM 창을 닫아요
 ```
 
-이 코드가 하는 일: 양쪽에 사각형을 하나씩 놓아요; 왼쪽은 mobject 수준 updater가 있고(매 프레임 0.03씩 위로 이동), 오른쪽은 같은 로직을 `self.add_updater`로 씬에 등록해요.
+이 코드가 하는 일: 양쪽에 사각형을 하나씩 놓아요; 왼쪽은 mobject 수준 updater가 있고(`shift(UP * 1.8 * dt)`, 초당 1.8 단위 위로 이동), 오른쪽은 같은 로직을 `self.add_updater`로 씬에 등록해요.
 
-첫 0.5초 대기 동안 두 사각형은 동기화되어 위로 움직여요 — 두 updater 종류 모두 이제 RTM이 매 프레임 구동하며, 씬 수준 updater는 mobject 수준 updater 이후에 실행돼요(manim과 일치). 두 updater를 제거한 후, 두 번째 대기 동안 두 사각형은 정지해 있어요.
+첫 0.5초 대기 동안 두 사각형과 각 라벨은 동기화되어 0.9 단위 위로 움직여요 — 속도에 `dt`가 곱해져 있어 프레임 레이트와 무관해요; 두 updater 종류 모두 이제 RTM이 매 프레임 구동하며, 씬 수준 updater는 mobject 수준 updater 이후에 실행돼요(manim과 일치). 씬 수준 updater, 사각형 updater, 왼쪽 라벨 updater를 제거한 후, 두 번째 대기 동안 두 사각형과 두 라벨 모두 정지해 있어요 — 사각형이 멈춘 뒤 왼쪽 라벨이 계속 떠다니지 않아요.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/03-Play-and-Wait-updater.mp4" controls width="560"></video>
 
