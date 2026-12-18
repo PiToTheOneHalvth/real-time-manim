@@ -481,7 +481,16 @@ def _submit_flat_stroke(self, flat, n, progress_lower, progress_upper,
     if not np.all(np.maximum(off1, off2) <= STROKE_STRAIGHT_PX):
         return False
 
-    jumps = np.linalg.norm(p0[1:] - p3[:-1], axis=1) > math.sqrt(40.0)
+    # A new run starts wherever one cubic's end anchor is not the next
+    # cubic's start anchor, matching manim's `consider_points_equals_2d`
+    # (tolerance 1e-6 in manim units = ~1.4e-4 px at 1080p).  The old
+    # sqrt(40) px (~6.3 px) threshold bridged *disconnected* contours that
+    # happened to be close together: `plot_implicit_curve` returns single-point
+    # boundary curves near y = +/- y_max, and bridging them turned a row of
+    # zero-length subpaths (which Cairo strokes as nothing) into visible
+    # teal dashes at the top/bottom of the circle (human-check 287,
+    # 05b-曲线标注与辅助线-implicit).
+    jumps = np.linalg.norm(p0[1:] - p3[:-1], axis=1) > 0.01
     starts = np.r_[0, np.flatnonzero(jumps) + 1]
     ends = np.r_[np.flatnonzero(jumps) + 1, seg_count]
     half_w = int(stroke_w) * 0.5 + 0.5
@@ -1463,7 +1472,8 @@ class VMobjectMixin:
                 p2x, p2y = flat[(idx+2)*3], flat[(idx+2)*3+1]
                 p3x, p3y = flat[(idx+3)*3], flat[(idx+3)*3+1]
                 if prev_pt is not None and (
-                        (p0x - prev_pt[0]) ** 2 + (p0y - prev_pt[1]) ** 2) > 40.0:
+                        (p0x - prev_pt[0]) ** 2
+                        + (p0y - prev_pt[1]) ** 2) > 1e-4:
                     if len(stroke_pts) >= 2:
                         runs.append(stroke_pts)
                     stroke_pts = []
