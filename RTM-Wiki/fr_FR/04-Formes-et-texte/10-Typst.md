@@ -16,7 +16,7 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 
 | Paramètre | Type | Défaut | Description |
 | --- | --- | --- | --- |
-| `typst_code` | `str` | requis | la source Typst ; les maths vont à l'intérieur de `$...$` (par ex. `"The area is $pi r^2$"`) |
+| `typst_code` | `str` | requis | la source Typst ; les maths vont à l'intérieur de `$...$` (par ex. `"The area is\n$ pi r^2 $"`) |
 | `font_size` | `float` | `48` | taille de police ; l'exemple utilise 40 / 36 |
 | `typst_preamble` | `str` | `""` | **définitions ajoutées en tête** de la source (`#set`, `#let`, etc.) ; l'exemple s'en sert pour définir la taille du texte |
 | `color` | `ManimColor \| None` | `None` | couleur globale ; l'exemple utilise `TEAL` |
@@ -49,7 +49,7 @@ class TypstDemo(Scene):
         win.play(Write(title), run_time=0.9)   # écrit le titre
 
         # —— défaut : font_size=48, centré ; syntaxe Typst ($...$ contient les maths) ——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # les paramètres "typst_code / font_size"
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   # les paramètres "typst_code / font_size"
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width : couleur globale et contour ——

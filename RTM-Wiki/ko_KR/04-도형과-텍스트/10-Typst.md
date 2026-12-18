@@ -16,7 +16,7 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 
 | 매개변수 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `typst_code` | `str` | 필수 | Typst 소스; 수학은 `$...$` 안에 들어갑니다 (예: `"The area is $pi r^2$"`) |
+| `typst_code` | `str` | 필수 | Typst 소스; 수학은 `$...$` 안에 들어갑니다 (예: `"The area is\n$ pi r^2 $"`) |
 | `font_size` | `float` | `48` | 글꼴 크기; 예제에서는 40 / 36을 사용합니다 |
 | `typst_preamble` | `str` | `""` | 소스 앞에 **추가되는 정의들** (`#set`, `#let` 등); 예제에서는 텍스트 크기를 설정하는 데 사용합니다 |
 | `color` | `ManimColor \| None` | `None` | 전체 색상; 예제에서는 `TEAL`을 사용합니다 |
@@ -49,7 +49,7 @@ class TypstDemo(Scene):
         win.play(Write(title), run_time=0.9)   # 제목 쓰기
 
         # —— 기본값: font_size=48, 중앙 정렬; Typst 구문 ($...$ 안에 수학) ——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # "typst_code / font_size" 매개변수
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   # "typst_code / font_size" 매개변수
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width: 전체 색상과 획 ——

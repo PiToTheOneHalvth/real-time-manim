@@ -184,8 +184,8 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   # 角点を滑らかなアンカーに変換: ポリラインが曲線になる
         raw.shift(DOWN * 1.4)   # 上: 未加工
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # まずポリラインを見る
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # その後スムージング後の同じパス
         win.play(Wait(1.6))   # 比較するために待つ

@@ -19,7 +19,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -172,25 +172,25 @@ class BulletedListDemo(Scene):
         bl.move_to([-3.2, 0.9, 0])
         win.play(Write(bl), run_time=1.3)   # default spacing and dot size
 
-        # —— buff tightened + dot_scale_factor enlarged ——
+        # —— buff tightened + dot_scale_factor enlarged (dot_buff keeps the dot off the text) ——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
-                           buff=MED_LARGE_BUFF * 0.3,   # the "buff" parameter: item spacing
-                           dot_scale_factor=4)   # the "dot_scale_factor" parameter: dot enlargement
+                           buff=MED_LARGE_BUFF * 0.6,   # the "buff" parameter: item spacing (default 1x, tightened to 0.6x)
+                           dot_scale_factor=3,   # the "dot_scale_factor" parameter: dot enlargement (default 2, enlarged to 3)
+                           dot_buff=SMALL_BUFF * 2.0)   # the "dot_buff" parameter: room between dot and text
         bl2.move_to([2.6, 0.9, 0])
-        cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
+        cap2 = Text("buff=0.6x  dot_scale_factor=3", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
         win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but: dim every item except one, by "index" ——
-        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
+        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.3, 0])
         win.play(Write(bl3), run_time=1.2)
+        cap3 = Text("fade_all_but(1, opacity=0.25)", font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45)
         bl3.fade_all_but(1, opacity=0.25)   # the "index_or_string=1" parameter: only item 1 stays as it is
-        win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.9)
+        win.play(FadeIn(cap3), run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   # switch the parameter to 2: now dim items 0 and 1
-        win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.9)
+        cap3.become(Text("fade_all_but(2, opacity=0.25)",
+                         font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45))   # reuse the caption in place so two captions never stack
+        win.play(Wait(0.9))
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 

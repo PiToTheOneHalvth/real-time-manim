@@ -184,8 +184,8 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   # превращаем угловые точки в гладкие опорные: ломаная становится кривой
         raw.shift(DOWN * 1.4)   # сверху: нетронутая
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # сначала смотрим на ломаную
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # затем тот же путь после сглаживания
         win.play(Wait(1.6))   # пауза для сравнения

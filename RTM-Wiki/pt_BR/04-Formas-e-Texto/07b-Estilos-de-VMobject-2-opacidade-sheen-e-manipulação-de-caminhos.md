@@ -184,8 +184,8 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   # transforma os pontos de canto em âncoras suaves: a polilinha vira uma curva
         raw.shift(DOWN * 1.4)   # acima: intocada
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # observe a polilinha primeiro
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # depois o mesmo caminho após a suavização
         win.play(Wait(1.6))   # pausa para comparar

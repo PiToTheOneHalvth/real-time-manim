@@ -16,7 +16,7 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
-| `typst_code` | `str` | required | Typst स्रोत; गणित `$...$` के अंदर जाता है (जैसे `"The area is $pi r^2$"`) |
+| `typst_code` | `str` | required | Typst स्रोत; गणित `$...$` के अंदर जाता है (जैसे `"The area is\n$ pi r^2 $"`) |
 | `font_size` | `float` | `48` | फ़ॉन्ट आकार; उदाहरण 40 / 36 का उपयोग करता है |
 | `typst_preamble` | `str` | `""` | स्रोत से **पहले जोड़ी गई परिभाषाएँ** (`#set`, `#let`, आदि); उदाहरण इसे टेक्स्ट का आकार सेट करने के लिए उपयोग करता है |
 | `color` | `ManimColor \| None` | `None` | समग्र रंग; उदाहरण `TEAL` का उपयोग करता है |
@@ -49,7 +49,7 @@ class TypstDemo(Scene):
         win.play(Write(title), run_time=0.9)   # शीर्षक लिखें
 
         # —— डिफ़ॉल्ट: font_size=48, केंद्रित; Typst सिंटैक्स ($...$ में गणित होता है) ——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # "typst_code / font_size" पैरामीटर
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   # "typst_code / font_size" पैरामीटर
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width: समग्र रंग और स्ट्रोक ——

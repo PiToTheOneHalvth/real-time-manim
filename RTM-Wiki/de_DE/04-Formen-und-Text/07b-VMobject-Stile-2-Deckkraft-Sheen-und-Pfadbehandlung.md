@@ -184,8 +184,8 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   # Eckpunkte in glatte Anker umwandeln: Die Polylinie wird zur Kurve
         raw.shift(DOWN * 1.4)   # oben: unverändert
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # zuerst die Polylinie ansehen
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # dann derselbe Pfad nach der Glättung
         win.play(Wait(1.6))   # halten zum Vergleichen

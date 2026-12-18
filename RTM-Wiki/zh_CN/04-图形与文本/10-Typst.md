@@ -16,7 +16,7 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `typst_code` | `str` | 必填 | Typst 源码；数学写进 `$...$`（如 `"The area is $pi r^2$"`） |
+| `typst_code` | `str` | 必填 | Typst 源码；块级（显示式）公式写成带空格的 `$ ... $`（如 `"The area is\n$ pi r^2 $"`，不用行内公式） |
 | `font_size` | `float` | `48` | 字号；样例 40 / 36 |
 | `typst_preamble` | `str` | `""` | 拼在源码前的**前置定义**（`#set`、`#let` 等）；样例里用它设置文字大小 |
 | `color` | `ManimColor \| None` | `None` | 整体颜色；样例 `TEAL` |
@@ -48,8 +48,8 @@ class TypstDemo(Scene):
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.9)   #写出标题
 
-        # —— 默认：font_size=48、居中；Typst 语法（$...$ 里是数学）——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   #参数 “typst_code / font_size”
+        # —— 默认：font_size=48、居中；Typst 语法（块级公式用带空格的 $ ... $，不用行内公式）——
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   #参数 “typst_code / font_size”
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width：整体颜色与描边 ——
@@ -73,7 +73,7 @@ class TypstDemo(Scene):
 
 这段代码在做什么：四个 `Typst` 对象各演示一组参数。
 
-- 第一段最普通的 Typst 文本（`$pi r^2$` 是数学）。
+- 第一段最普通的 Typst 文本：上一行文字，下一行用带空格的 `$ pi r^2 $` 排块级（显示式）公式，不再使用行内公式。
 - 第二段加 `color=TEAL` 与 `stroke_width=1`。
 - 第三段用 `typst_preamble` 先写 `#set text(size: 12pt)`，再让正文里的 `#text(fill: hot)[hot]` 生效。
 - 右上把 `should_center=False` 且 `height=1.2`，只看缩放结果、不回到原点。
@@ -90,7 +90,7 @@ def __init__(self, math_expression: str, **kwargs) -> None:
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `math_expression` | `str` | 必填 | 只写数学表达式（内部自动包 `$ ... $`）；样例 `sum_(i=1)^n i = (n(n+1))/2`、`mat(1, 2; 3, 4)` |
+| `math_expression` | `str` | 必填 | 只写数学表达式（内部自动包成块级/显示式 `$ ... $`，不是行内公式）；样例 `sum_(i=1)^n i = (n(n+1))/2`、`mat(1, 2; 3, 4)` |
 | `**kwargs` | `Any` | — | 透传给 `Typst`（`font_size` / `color` / `stroke_width` …）；样例给了 `color=ORANGE` |
 
 #### 样例：求和 / 积分 / 矩阵 / 根号
@@ -115,9 +115,9 @@ class TypstMathDemo(Scene):
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.9)   #写出标题
 
-        # —— 默认：直接写表达式（会自动包进 $ ... $）——
+        # —— 默认：直接写表达式（自动包成块级/显示式 $ ... $，不是行内公式）——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   #参数 “math_expression”
-        win.play(Write(m1), FadeIn(cap("TypstMath(求和公式)", m1)), run_time=1.5)
+        win.play(Write(m1), FadeIn(cap("TypstMath(显示式求和公式)", m1)), run_time=1.5)
 
         # —— 其余参数透传给 Typst：color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,
@@ -135,7 +135,7 @@ class TypstMathDemo(Scene):
 
 这段代码在做什么：
 
-- 上面是求和公式（默认字号 44）。
+- 上面是求和公式（块级显示式，默认字号 44）。
 - 中间是定积分并给 `color=ORANGE`（参数透传）。
 - 下面一行左边 `mat(1, 2; 3, 4)` 排矩阵、右边 `sqrt(2) approx 1.414`，说明 Typst 的数学函数写法（`mat` / `sqrt` / `integral` / `approx`）。
 

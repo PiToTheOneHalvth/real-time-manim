@@ -19,7 +19,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -172,25 +172,25 @@ class BulletedListDemo(Scene):
         bl.move_to([-3.2, 0.9, 0])
         win.play(Write(bl), run_time=1.3)   #默认间距与点号大小
 
-        # —— buff 收紧 + dot_scale_factor 放大 ——
+        # —— buff 收紧 + dot_scale_factor 放大（留出 dot_buff 免得点贴住文字）——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
-                           buff=MED_LARGE_BUFF * 0.3,   #参数 “buff”：条目间距
-                           dot_scale_factor=4)   #参数 “dot_scale_factor”：点号放大
+                           buff=MED_LARGE_BUFF * 0.6,   #参数 “buff”：条目间距（默认 1x，收紧到 0.6x）
+                           dot_scale_factor=3,   #参数 “dot_scale_factor”：点号放大（默认 2，放大到 3）
+                           dot_buff=SMALL_BUFF * 2.0)   #参数 “dot_buff”：点号与文字留白
         bl2.move_to([2.6, 0.9, 0])
-        cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
+        cap2 = Text("buff=0.6x  dot_scale_factor=3", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
         win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but：按“下标”压暗除某条以外的所有条目 ——
-        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
+        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.3, 0])
         win.play(Write(bl3), run_time=1.2)
+        cap3 = Text("fade_all_but(1, opacity=0.25)", font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45)
         bl3.fade_all_but(1, opacity=0.25)   #参数 “index_or_string=1”：只有第 1 条保持原样
-        win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.9)
+        win.play(FadeIn(cap3), run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   #参数换成 2：改成压暗第 0、1 条
-        win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.9)
+        cap3.become(Text("fade_all_but(2, opacity=0.25)",
+                         font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45))   #同一条说明就地换字，避免两条叠在一起
+        win.play(Wait(0.9))
         win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
 

@@ -16,7 +16,7 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `typst_code` | `str` | required | Typst ソース。数式は `$...$` の中に記述します (例: `"The area is $pi r^2$"`) |
+| `typst_code` | `str` | required | Typst ソース。数式は `$...$` の中に記述します (例: `"The area is\n$ pi r^2 $"`) |
 | `font_size` | `float` | `48` | フォントサイズ。サンプルでは 40 / 36 を使用 |
 | `typst_preamble` | `str` | `""` | ソースに**前置される定義** (`#set`, `#let` など)。サンプルではテキストサイズの設定に使用 |
 | `color` | `ManimColor \| None` | `None` | 全体の色。サンプルでは `TEAL` を使用 |
@@ -49,7 +49,7 @@ class TypstDemo(Scene):
         win.play(Write(title), run_time=0.9)   # タイトルを描画
 
         # —— デフォルト: font_size=48、中央配置。Typst構文 ($...$ は数式) ——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # "typst_code / font_size" パラメータ
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   # "typst_code / font_size" パラメータ
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width: 全体の色とストローク ——

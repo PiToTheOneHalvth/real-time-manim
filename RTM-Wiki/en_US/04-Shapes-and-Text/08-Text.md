@@ -191,7 +191,8 @@ class ParagraphDemo(Scene):
 
         # —— each positional argument is one block; alignment controls the whole block ——
         p1 = Paragraph("first paragraph", "second paragraph", "third",
-                       alignment="left", font_size=32).move_to([-0.6, 0.9, 0])   # the "*text / alignment" parameters
+                       alignment="left", font_size=32,
+                       line_spacing=1.0).move_to([-0.6, 0.9, 0])   # the "*text / alignment" parameters; explicit spacing keeps line 3 off line 2
         win.play(Write(p1), FadeIn(cap('alignment="left"', p1)), run_time=1.5)
 
         # —— line_spacing: spacing between blocks ——
@@ -207,7 +208,7 @@ class ParagraphDemo(Scene):
         win.close()   # close the RTM window
 ```
 
-What this code does: on the upper left are three text blocks with `alignment="left"`; the two below tighten `line_spacing` to 0.6 and switch to centred; the second block on the right passes `color=ORANGE` and `font="Arial"` through to the whole block with `**kwargs`.
+What this code does: on the upper left are three text blocks with `alignment="left"` (explicit `line_spacing=1.0` gives the lines room); the two below set `line_spacing=0.6` and switch to centred; the second block on the right passes `color=ORANGE` and `font="Arial"` through to the whole block with `**kwargs`.
 
 <video src="assets/RTM output/08-Text-paragraph.mp4" controls width="560"></video>
 

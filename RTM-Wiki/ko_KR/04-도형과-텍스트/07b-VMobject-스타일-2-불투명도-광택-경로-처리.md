@@ -184,8 +184,8 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   # 모서리 점들을 부드러운 앵커로 바꿉니다: 폴리라인이 곡선이 됩니다
         raw.shift(DOWN * 1.4)   # 위: 원본
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # 먼저 폴리라인을 봅니다
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # 그 다음 평활화된 동일 경로
         win.play(Wait(1.6))   # 비교를 위해 잠시 유지합니다
