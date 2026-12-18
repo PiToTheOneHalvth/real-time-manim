@@ -77,7 +77,11 @@ class ZoomActivateBase(ZoomedScene):
     LABEL = ""        #子类填本段的标题文字
 
     def __init__(self, **kwargs):
-        super().__init__(zoom_factor=0.15, **kwargs)   #两个类共用同一 zoom_factor，只比 animate
+        #取景框初始就摆在目标位置（make_target 的 LEFT * 2 + DOWN * 0.8），
+        #这样 animate=True 的推近动画直接朝目标收拢，播完不用瞬移过去
+        super().__init__(zoom_factor=0.15,
+                         zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8,
+                         **kwargs)   #两个类共用同一 zoom_factor / 起始位置，只比 animate
 
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口

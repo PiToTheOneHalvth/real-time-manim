@@ -47,14 +47,14 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #创建一个蓝色方块，放在画面左侧
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #创建一个红色方块，放在画面右侧
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   #第一行：当前相机类名
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   #第二行：有没有取景框
-        ).arrange(DOWN, buff=0.1)   #两行文字上下排好
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   #第一行：当前相机类名（放进 side=2 方块内不溢边）
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   #第二行：有没有取景框
+        ).arrange(DOWN, buff=0.08)   #两行文字上下排好
         head.move_to(left)   #把两行文字放进左边方块里，镜头推近时它们也跟着放大
         self.add(left, right, head)   #把三个对象放进场景
         win.play(FadeIn(left), run_time=0.9)   #淡入左边的方块
         if hasattr(self.camera, "frame"):   #只有 “MovingCamera” 才有 “frame”，普通 “Camera” 走不进这个分支
-            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   #取景框缩到 4 并移到左边 = 推近
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   #取景框缩到 5.5 并移到左边 = 推近
             win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   #取景框放大到 14 并回中 = 拉回全景
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
@@ -62,7 +62,7 @@ class CameraClassDemo(MovingCameraScene):
 
 这段代码在做什么：先开一个 RTM 窗口、把当前场景绑上去，然后在画面左右各放一个方块，并把「现在用的是哪个相机」和「这个相机有没有取景框」两行字放进左边的方块里。
 
-播放时先淡入左边的方块，接着判断 `self.camera` 有没有 `frame`：有就把取景框缩到 4 并移到左边方块（推近），再放大到 14 回到正中（拉回全景）；没有就什么都不做，直接等 0.5 秒收工。所以把 `CAM` 改成 `Camera` 再跑一次，推拉会整段不发生，两行字也从 `frame=True` 变成 `frame=False`。
+播放时先淡入左边的方块，接着判断 `self.camera` 有没有 `frame`：有就把取景框缩到 5.5 并移到左边方块（推近），再放大到 14 回到正中（拉回全景）；没有就什么都不做，直接等 1.6 秒收工。所以把 `CAM` 改成 `Camera` 再跑一次，推拉会整段不发生，两行字也从 `frame=True` 变成 `frame=False`。
 
 <video src="assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
@@ -147,13 +147,13 @@ from real_time_manim import MovingCameraScene, Square, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):
-    WIDTH = 4.0   #取景框宽度：改成 2.0 看更近的一档，改成 14.0 就是全景
+    WIDTH = 4.0   #取景框宽度：4.0 推近档 / 3.6 更近档 / 14.0 全景（三个子类共用）
 
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
         win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   #左边的目标
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   #右边的目标
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   #左边的目标
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   #右边的目标
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   #显示当前取景框宽度
 
         def pin(m):   #让标签跟着取景框底部走，并按取景框宽度缩放，屏幕上大小始终不变
@@ -183,11 +183,11 @@ class FrameDemo(MovingCameraScene):
 
 > 提醒：取景框是 16:9，`set(width=...)` 会自动算好 `height`（`width=4` → `height=2.25`），所以**不要**自己去改 `height`，否则画幅比例会乱。
 >
-> 推近也别太狠——`width` 小到一个对象都装不下时，整屏就是黑的；样例把两个方块放在 `±1.5`，就是为了让 `width=2.0` 时画面里还有东西。
+> 推近也别太狠——`width` 小到一个对象都装不下时，整屏就是黑的；样例把两个边长 0.9 的方块放在 `±0.55`，推近档 `width=4.0`、更近档 `width=3.6`（输出沿用 `frame_width_2` 的内部场景名）都能完整留在画面里，哪一档更近就由这两个子类给出。
 >
 > 宽度标签钉在取景框底部、并按取景框宽度缩放，所以无论怎么推拉，它在屏幕上看起来一样大。
 
-三种取景框宽度渲染出的画面内容各不相同；每段里 `move_to(a)` 只移动中心，`Restore` 再把缩放和中心一起复位。
+三种取景框宽度（14.0 全景、4.0 推近、3.6 更近）渲染出的画面内容各不相同；每段里 `move_to(a)` 只移动中心，`Restore` 再把缩放和中心一起复位。
 
 ---
 

@@ -35,11 +35,20 @@ With nothing passed, the starting view is actually **straight on** (`phi=0°`, `
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   # add a black backing plate so 3D axes/objects never cross the text
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # instantly swap the top caption text without spending animation time
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -75,6 +84,8 @@ What this code does: three clips in a row, all about constructor parameters.
 >
 > The `ambient_camera_rotation` parameter can be ignored outright; the proper route for ambient rotation is `begin_ambient_camera_rotation()` from sample 3.
 
+> Every top caption in this page (the `say` swaps and the `SpecialThreeDScene` title) carries a translucent black backdrop (`add_background_rectangle(color=BLACK, opacity=0.95)`), so the 3D axes and objects can no longer cross through the text.
+
 ### set_camera_orientation / move_camera
 
 `set_camera_orientation` sets the view **instantly** (no animation, a one-frame jump); `move_camera` moves **with animation** (it calls `self.play(...)` internally, so under RTM you must set `self.play = win.play` first). The parameters mean the same in both, and any parameter passed as `None` stays unchanged.
@@ -103,11 +114,20 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, ORIGIN, DEGREES
+    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   # add a black backing plate so 3D axes/objects never cross the text
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # instantly swap the top caption text without spending animation time
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -186,11 +206,20 @@ Ambient rotation turns steadily about an axis, and while it turns the frame must
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   # add a black backing plate so 3D axes/objects never cross the text
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # instantly swap the top caption text without spending animation time
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -257,8 +286,17 @@ Two objects in the same scene: the title uses `fixed_in_frame` (position and ori
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, GREEN, YELLOW, UP, DEGREES
+    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):   # add a black backing plate so 3D axes/objects never cross the text
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
 
 class FixedDemo(ThreeDScene):
     def construct(self):
@@ -267,9 +305,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
         cube = Cube(side_length=1.2).set_color(BLUE)   # a blue cube as a reference
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   # title demonstrating screen pinning
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   # label demonstrating the orientation lock
-        tag.next_to(cube, UP)   # put the label above the cube in 3D space
+        title = caption("fixed_in_frame", font_size=34)   # title demonstrating screen pinning (with black backdrop)
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   # label demonstrating the orientation lock (with black backdrop)
+        tag.next_to(cube, Z_AXIS, buff=0.45)   # put the label directly above the cube (z axis) in 3D space so it never overlays the cube
         self.add_fixed_in_frame_mobjects(title)   # title: position and orientation both locked to the screen
         title.to_edge(UP)   # move the title to the top of the frame
         self.add_fixed_orientation_mobjects(tag)   # label: orientation locked only, position still in 3D space
@@ -300,15 +338,17 @@ AXIS_CFG = {
 }
 ```
 
-What this code does: it first sets an oblique view to see the initial state of the two objects — the yellow title stuck to the top of the screen, the green label hanging above the cube in 3D space.
+What this code does: it first sets an oblique view to see the initial state of the two objects — the yellow title stuck to the top of the screen, the green label hanging directly above the cube (z axis) in 3D space. Both the title and the label carry a translucent black backdrop, so the 3D axes and the cube no longer cross the text and it stays legible before and after the rotation.
 
-The first `move_camera` orbits 90°: the title does not budge (it is pinned), while the label shifts position in the frame with the cube (because its position is still in 3D space). Then both locks are released, and on the second orbit both become ordinary 3D objects and tilt with the view, turning round to the back together.
+The first `move_camera` orbits 90°: the title does not budge (it is pinned), while the label shifts position in the frame with the cube (because its position is still in 3D space). Then both locks are released; on the second orbit the green label rotates with the camera (back to an ordinary 3D object); the `fixed_in_frame` title stays at the top of the screen after release in both the RTM clip and the CE reference clip.
 
 <video src="assets/RTM output/02-ThreeDScene-fixed.mp4" controls width="560"></video>
 
 > Note: `add_fixed_in_frame_mobjects` adds the object **straight to the scene**, so there is no need for `self.add(...)` again (that is why the title does not appear among the arguments of `self.add` in the sample); `remove_*` only releases the lock, and the object stays in the scene.
 >
 > For text that should "always face the camera but still be pushed along by perspective" (such as a label stuck to an object) use `fixed_orientation`; for something completely still (titles, captions) use `fixed_in_frame`.
+>
+> Reference difference: after the locks are released, in RTM the green label rotates with the camera, while in the CE reference clip the label stays horizontal; RTM follows the semantics stated in the code comment (it becomes an ordinary 3D object after release).
 
 ### class SpecialThreeDScene
 
@@ -348,7 +388,7 @@ def set_camera_to_default_position(self) -> None:
 from types import SimpleNamespace
 
 from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLUE, YELLOW, UP, DEGREES
+    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 # upstream manim 0.21 bug 2: the tick_frequency in the default three_d_axes_config
@@ -361,6 +401,15 @@ AXIS_CFG = {
         "stroke_width": 2,
     },
 }
+
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):   # add a black backing plate so 3D axes/objects never cross the text
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -396,7 +445,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         axes = self.get_axes()   # built from three_d_axes_config; the axes are cut off at the sphere's radius
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   # sphere_config defaults radius=2, resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   # top title
+        cap = caption("SpecialThreeDScene", font_size=32)   # top title (with black backdrop)
         self.add_fixed_in_frame_mobjects(cap)   # pin the title to the screen
         cap.to_edge(UP)   # move the title to the top of the frame
         self.add(axes, sphere, cap)   # add the axes, the sphere and the title to the scene

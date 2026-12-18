@@ -22,7 +22,7 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 | `zoomed_display_corner_buff` | `float` | `DEFAULT_MOBJECT_TO_EDGE_BUFFER`（`0.4`） | 小窗与边角的间距；**能填**正数，样例 2 用了 `0.3` |
 | `zoomed_camera_config` | `dict` | `{"default_frame_stroke_width": 2, "background_opacity": 1}` | 放大相机（取景框）配置，一般不改 |
 | `zoomed_camera_image_mobject_config` | `dict` | `{}` | 小窗图像 `ImageMobject` 的配置，一般留空 |
-| `zoomed_camera_frame_starting_position` | `Point3DLike` | `ORIGIN` | 放大取景框初始位置（决定刚开启时放大哪儿）；可以改，但样例里用 `frame.move_to()` 现场挪 |
+| `zoomed_camera_frame_starting_position` | `Point3DLike` | `ORIGIN` | 放大取景框初始位置（决定刚开启时放大哪儿）；可以改，样例 2 把它设成 `LEFT * 2 + DOWN * 0.8`（目标处），让 `animate=True` 的入场动画直接收拢到目标、播完不瞬移 |
 | `zoom_factor` | `float` | `0.15` | 放大倍数的倒数：取景框尺寸 = 小窗 × `zoom_factor`，**越小放得越大**；**能填** `0.05` ~ `0.5`，样例对比 `0.15` 与 `0.08` |
 | `image_frame_stroke_width` | `float` | `3` | 小窗白色边框线宽；**能填** `0`（无边框）~ `6` |
 | `zoom_activated` | `bool` | `False` | **不建议手动填**：由 `activate_zooming()` 管理，手动置 `True` 只会跳过注册步骤直接出错 |
@@ -118,7 +118,11 @@ class ZoomActivateBase(ZoomedScene):
     LABEL = ""        #子类填本段的标题文字
 
     def __init__(self, **kwargs):
-        super().__init__(zoom_factor=0.15, **kwargs)   #两个类共用同一 zoom_factor，只比 animate
+        #取景框初始就摆在目标位置（make_target 的 LEFT * 2 + DOWN * 0.8），
+        #这样 animate=True 的推近动画直接朝目标收拢，播完不用瞬移过去
+        super().__init__(zoom_factor=0.15,
+                         zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8,
+                         **kwargs)   #两个类共用同一 zoom_factor / 起始位置，只比 animate
 
     def construct(self):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
@@ -136,7 +140,7 @@ class ZoomActivateBase(ZoomedScene):
         win.close()   #关闭 RTM 窗口
 ```
 
-这段代码在做什么：基类把 `zoom_factor` 固定在 `0.15`，只让子类切换 `ANIMATE`。第一段 `animate=False`：小窗一帧出现，直接把取景框套到目标上就开始放大；第二段 `animate=True`：先播"镜头推进"（取景框从全屏缩回放大尺寸），再播"小窗弹出"（小窗从角上展开出来），动画放完才对准目标。
+这段代码在做什么：基类把 `zoom_factor` 固定在 `0.15`，并把取景框初始位置就放在目标处（`zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8`），只让子类切换 `ANIMATE`。第一段 `animate=False`：小窗一帧出现，取景框本来就在目标上，直接开始放大；第二段 `animate=True`：先播"镜头推进"（取景框从全屏平滑收拢到目标处的放大尺寸），再播"小窗弹出"（小窗从目标处展开到右上角），动画播完取景框仍停在目标上、不需要瞬移。
 
 两段最终画面一致，差别只在小窗怎么登场。
 
@@ -144,7 +148,7 @@ class ZoomActivateBase(ZoomedScene):
 
 > 提醒：`animate=True` 时 `activate_zooming` 内部会连播两个动画，RTM 里必须先写 `self.play = win.play`，否则动画不播。
 >
-> `activate_zooming` 之前小窗还没注册进主相机，画面里根本看不到它，所以 `frame.move_to(target)` 一定要放在它**之后**。两个子类只差一个布尔值，可以对照着改 `ANIMATE` 重跑。
+> `activate_zooming` 之前小窗还没注册进主相机，画面里根本看不到它，所以取景框/小窗的后续操作要放在它**之后**；样例把起始位置设在目标处，随后的 `frame.move_to(target)` 只是对齐、不再瞬移。两个子类只差一个布尔值，可以对照着改 `ANIMATE` 重跑。
 
 ### get_zoom_in_animation / get_zoomed_display_pop_out_animation / get_zoom_factor
 

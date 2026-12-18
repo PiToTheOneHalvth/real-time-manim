@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # blaues Quadrat links im Frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # rotes Quadrat rechts im Frame
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # Zeile 1: der Name der aktuellen Kamera-Klasse
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # Zeile 2: gibt es einen Sicht-Frame
-        ).arrange(DOWN, buff=0.1)   # die beiden Zeilen vertikal stapeln
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # Zeile 1: der Name der aktuellen Kamera-Klasse
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # Zeile 2: gibt es einen Sicht-Frame
+        ).arrange(DOWN, buff=0.08)   # die beiden Zeilen vertikal stapeln
         head.move_to(left)   # die beiden Zeilen ins linke Quadrat legen; sie skalieren beim Hineinzoomen der Kamera mit
         self.add(left, right, head)   # die drei Objekte zur Szene hinzufügen
         win.play(FadeIn(left), run_time=0.9)   # das linke Quadrat einblenden
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erzeugen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # das linke Ziel
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # das rechte Ziel
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # das linke Ziel
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # das rechte Ziel
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # die aktuelle Breite des Sicht-Frames anzeigen
 
         def pin(m):   # die Beschriftung am unteren Rand des Sicht-Frames halten und mit der Frame-Breite skalieren, damit ihre Bildschirmgröße nie ändert

@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # carré bleu à gauche du frame
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # carré rouge à droite du frame
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # ligne 1 : nom de la classe de caméra actuelle
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # ligne 2 : y a-t-il un frame de vue
-        ).arrange(DOWN, buff=0.1)   # empiler les deux lignes verticalement
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # ligne 1 : nom de la classe de caméra actuelle
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # ligne 2 : y a-t-il un frame de vue
+        ).arrange(DOWN, buff=0.08)   # empiler les deux lignes verticalement
         head.move_to(left)   # placer les deux lignes dans le carré gauche ; elles grossissent aussi quand la caméra zoome
         self.add(left, right, head)   # ajouter les trois objets à la scène
         win.play(FadeIn(left), run_time=0.9)   # faire apparaître le carré gauche en fondu
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la scène manim nommée "self" à la fenêtre RTM nommée "win"
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # la cible de gauche
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # la cible de droite
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # la cible de gauche
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # la cible de droite
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # afficher la largeur actuelle du frame de vue
 
         def pin(m):   # garder l’étiquette en bas du frame de vue et la mettre à l’échelle avec la largeur du frame, pour que sa taille à l’écran ne change jamais

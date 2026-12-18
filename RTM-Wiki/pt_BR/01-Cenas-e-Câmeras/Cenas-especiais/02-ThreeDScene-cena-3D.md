@@ -35,11 +35,20 @@ Sem nada passado, a visão inicial é na verdade **de frente** (`phi=0°`, `thet
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -111,11 +120,20 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, ORIGIN, DEGREES
+    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -194,11 +212,20 @@ A rotação ambiente gira continuamente em torno de um eixo, e enquanto gira o q
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, YELLOW, UP, DEGREES
+    BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -265,8 +292,17 @@ Dois objetos na mesma cena: o título usa `fixed_in_frame` (posição e orienta�
 
 ```python
 from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLUE, GREEN, YELLOW, UP, DEGREES
+    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
 
 class FixedDemo(ThreeDScene):
     def construct(self):
@@ -275,9 +311,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = ThreeDAxes()   # eixos 3D padrão
         cube = Cube(side_length=1.2).set_color(BLUE)   # um cubo azul como referência
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   # título demonstrando a fixação à tela
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   # rótulo demonstrando o travamento de orientação
-        tag.next_to(cube, UP)   # coloca o rótulo acima do cubo no espaço 3D
+        title = caption("fixed_in_frame", font_size=34)   # título demonstrando a fixação à tela
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   # rótulo demonstrando o travamento de orientação
+        tag.next_to(cube, Z_AXIS, buff=0.45)   # coloca o rótulo acima do cubo no espaço 3D
         self.add_fixed_in_frame_mobjects(title)   # título: posição e orientação ambas travadas à tela
         title.to_edge(UP)   # move o título para o topo do quadro
         self.add_fixed_orientation_mobjects(tag)   # rótulo: apenas a orientação travada, posição ainda no espaço 3D
@@ -351,7 +387,7 @@ def set_camera_to_default_position(self) -> None:
 from types import SimpleNamespace
 
 from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLUE, YELLOW, UP, DEGREES
+    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 # bug 2 do manim 0.21 upstream: o tick_frequency no three_d_axes_config padrão
@@ -364,6 +400,15 @@ AXIS_CFG = {
         "stroke_width": 2,
     },
 }
+
+
+def with_backdrop(mob, opacity=0.95, buff=0.15):
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -399,7 +444,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   # move_camera chama self.play internamente, então conecte-o à janela primeiro
         axes = self.get_axes()   # construídos a partir de three_d_axes_config; os eixos são cortados no raio da esfera
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   # os padrões de sphere_config: radius=2, resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   # título superior
+        cap = caption("SpecialThreeDScene", font_size=32)   # título superior
         self.add_fixed_in_frame_mobjects(cap)   # prende o título à tela
         cap.to_edge(UP)   # move o título para o topo do quadro
         self.add(axes, sphere, cap)   # adiciona os eixos, a esfera e o título à cena

@@ -17,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 6)))
 
 from real_time_manim import (
-    BLUE, GREEN, YELLOW, UP, DOWN, DEGREES, ORIGIN, FadeIn,
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
     Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
     ThreeDScene, SpecialThreeDScene,
 )
@@ -25,8 +25,17 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
 
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   # add a black backing plate so 3D axes/objects never cross the text
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   # instantly swap the top caption text without spending animation time
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 
 # ===== Sample 1: ThreeDScene constructor parameters, set_to_default_angled_camera_orientation =
@@ -183,9 +192,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         axes = ThreeDAxes()   # default 3D axes
         cube = Cube(side_length=1.2).set_color(BLUE)   # a blue cube as a reference
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   # title demonstrating screen pinning
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   # label demonstrating the orientation lock
-        tag.next_to(cube, UP)   # put the label above the cube in 3D space
+        title = caption("fixed_in_frame", font_size=34)   # title demonstrating screen pinning (with black backdrop)
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   # label demonstrating the orientation lock (with black backdrop)
+        tag.next_to(cube, Z_AXIS, buff=0.45)   # put the label directly above the cube (z axis) in 3D space so it never overlays the cube
         self.add_fixed_in_frame_mobjects(title)   # title: position and orientation both locked to the screen
         title.to_edge(UP)   # move the title to the top of the frame
         self.add_fixed_orientation_mobjects(tag)   # label: orientation locked only, position still in 3D space
@@ -249,7 +258,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   # move_camera calls self.play internally, so wire it to the window first
         axes = self.get_axes()   # built from three_d_axes_config; the axes are cut off at the sphere's radius
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   # sphere_config defaults radius=2, resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   # top title
+        cap = caption("SpecialThreeDScene", font_size=32)   # top title (with black backdrop)
         self.add_fixed_in_frame_mobjects(cap)   # pin the title to the screen
         cap.to_edge(UP)   # move the title to the top of the frame
         self.add(axes, sphere, cap)   # add the axes, the sphere and the title to the scene

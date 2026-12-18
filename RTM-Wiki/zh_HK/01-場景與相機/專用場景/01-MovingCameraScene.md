@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #創建一個藍色方塊，放在畫面左側
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #創建一個紅色方塊，放在畫面右側
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   #第一行：當前相機類名
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   #第二行：有沒有取景框
-        ).arrange(DOWN, buff=0.1)   #兩行文字上下排好
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   #第一行：當前相機類名
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   #第二行：有沒有取景框
+        ).arrange(DOWN, buff=0.08)   #兩行文字上下排好
         head.move_to(left)   #把兩行文字放進左邊方塊裏，鏡頭推近時它們也跟着放大
         self.add(left, right, head)   #把三個對象放進場景
         win.play(FadeIn(left), run_time=0.9)   #淡入左邊的方塊
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   #左邊的目標
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   #右邊的目標
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   #左邊的目標
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   #右邊的目標
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   #顯示當前取景框寬度
 
         def pin(m):   #讓標籤跟着取景框底部走，並按取景框寬度縮放，屏幕上大小始終不變

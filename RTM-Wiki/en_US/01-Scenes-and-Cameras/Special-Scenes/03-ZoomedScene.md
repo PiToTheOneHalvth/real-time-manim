@@ -22,7 +22,7 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 | `zoomed_display_corner_buff` | `float` | `DEFAULT_MOBJECT_TO_EDGE_BUFFER` (`0.4`) | gap between the small window and the corner; **accepts** positive numbers, sample 2 uses `0.3` |
 | `zoomed_camera_config` | `dict` | `{"default_frame_stroke_width": 2, "background_opacity": 1}` | configuration of the zoom camera (view frame), normally leave alone |
 | `zoomed_camera_image_mobject_config` | `dict` | `{}` | configuration of the small window's image `ImageMobject`, normally leave empty |
-| `zoomed_camera_frame_starting_position` | `Point3DLike` | `ORIGIN` | initial position of the zoom view frame (decides what is zoomed right after it is switched on); you can change it, but the samples move it on the spot with `frame.move_to()` |
+| `zoomed_camera_frame_starting_position` | `Point3DLike` | `ORIGIN` | initial position of the zoom view frame (decides what is zoomed right after it is switched on); you can change it — sample 2 sets it to `LEFT * 2 + DOWN * 0.8` (the target) so the `animate=True` entrance closes straight onto the target with no teleport afterwards |
 | `zoom_factor` | `float` | `0.15` | the reciprocal of the zoom factor: view-frame size = small window × `zoom_factor`, so **the smaller, the bigger the zoom**; **accepts** `0.05` ~ `0.5`, the samples contrast `0.15` and `0.08` |
 | `image_frame_stroke_width` | `float` | `3` | stroke width of the small window's white border; **accepts** `0` (no border) ~ `6` |
 | `zoom_activated` | `bool` | `False` | **do not set by hand**: managed by `activate_zooming()`; setting it to `True` manually only skips the registration step and fails outright |
@@ -118,7 +118,11 @@ class ZoomActivateBase(ZoomedScene):
     LABEL = ""        # subclasses fill in this clip's title text
 
     def __init__(self, **kwargs):
-        super().__init__(zoom_factor=0.15, **kwargs)   # both classes share the same zoom_factor and compare only animate
+        # Start the view frame on the target (make_target's LEFT * 2 + DOWN * 0.8):
+        # with animate=True, the zoom-in animation then closes straight onto the target and nothing teleports after it.
+        super().__init__(zoom_factor=0.15,
+                         zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8,
+                         **kwargs)   # both classes share the same zoom_factor and starting position, and compare only animate
 
     def construct(self):
         win = MLWindow(1920, 1080)   # create an RTM window
@@ -136,7 +140,7 @@ class ZoomActivateBase(ZoomedScene):
         win.close()   # close the RTM window
 ```
 
-What this code does: the base class fixes `zoom_factor` at `0.15` and lets only the subclasses switch `ANIMATE`. In the first clip `animate=False`: the small window appears in one frame and the view frame goes straight onto the target and starts zooming; in the second `animate=True`: it first plays "camera pushes in" (the view frame shrinks from full screen to the zoom size), then "small window pops out" (the window unfolds from the corner), and only after the animations finish does it line up on the target.
+What this code does: the base class fixes `zoom_factor` at `0.15` and starts the view frame on the target (`zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8`), letting only the subclasses switch `ANIMATE`. In the first clip `animate=False`: the small window appears in one frame and the view frame is already on the target, so zooming starts right away; in the second `animate=True`: it first plays "camera pushes in" (the view frame closes smoothly from full screen onto the zoom size at the target), then "small window pops out" (the window unfolds from the target to the top-right corner), and when the animations finish the view frame stays on the target with no teleport.
 
 The two clips end with the same frame; the only difference is how the small window makes its entrance.
 
@@ -144,7 +148,7 @@ The two clips end with the same frame; the only difference is how the small wind
 
 > Note: with `animate=True`, `activate_zooming` plays two animations in a row, so under RTM you must first write `self.play = win.play`, or the animations will not play.
 >
-> Before `activate_zooming` the small window is not yet registered into the main camera and cannot be seen in the frame at all, so `frame.move_to(target)` must come **after** it. The two subclasses differ by a single boolean, so you can switch `ANIMATE` and rerun them side by side.
+> Before `activate_zooming` the small window is not yet registered into the main camera and cannot be seen in the frame at all, so follow-up view-frame/window operations must come **after** it; the sample starts the frame on the target, so the later `frame.move_to(target)` is only an alignment and no longer teleports. The two subclasses differ by a single boolean, so you can switch `ANIMATE` and rerun them side by side.
 
 ### get_zoom_in_animation / get_zoomed_display_pop_out_animation / get_zoom_factor
 

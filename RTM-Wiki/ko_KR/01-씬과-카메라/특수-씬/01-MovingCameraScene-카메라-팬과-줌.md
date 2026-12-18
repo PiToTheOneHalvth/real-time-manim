@@ -47,9 +47,9 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   # 프레임 왼쪽의 파란 사각형
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   # 프레임 오른쪽의 빨간 사각형
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=20, color=YELLOW),   # 1번째 줄: 현재 카메라 클래스 이름
-            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=15, color=GREEN),   # 2번째 줄: 뷰 프레임이 있는지
-        ).arrange(DOWN, buff=0.1)   # 두 줄을 세로로 쌓아요
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   # 1번째 줄: 현재 카메라 클래스 이름
+            Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   # 2번째 줄: 뷰 프레임이 있는지
+        ).arrange(DOWN, buff=0.08)   # 두 줄을 세로로 쌓아요
         head.move_to(left)   # 두 줄을 왼쪽 사각형 안에 넣어요; 카메라가 줌인하면 이것들도 같이 커져요
         self.add(left, right, head)   # 세 객체를 씬에 추가해요
         win.play(FadeIn(left), run_time=0.9)   # 왼쪽 사각형을 페이드인해요
@@ -152,8 +152,8 @@ class FrameDemo(MovingCameraScene):
     def construct(self):
         win = MLWindow(1920, 1080)   # RTM 창을 만들어요
         win.scene = self   # "self"라는 manim 씬을 "win"이라는 RTM 창에 바인딩해요
-        a = Square(color=BLUE, side_length=1.2).shift(LEFT * 0.8)   # 왼쪽 목표
-        b = Square(color=RED, side_length=1.2).shift(RIGHT * 0.8)   # 오른쪽 목표
+        a = Square(color=BLUE, side_length=0.9).shift(LEFT * 0.55)   # 왼쪽 목표
+        b = Square(color=RED, side_length=0.9).shift(RIGHT * 0.55)   # 오른쪽 목표
         t = Text("width=%.1f" % self.WIDTH, font_size=32, color=WHITE)   # 현재 뷰 프레임 너비를 표시해요
 
         def pin(m):   # 레이블을 뷰 프레임 아래쪽에 붙이고 프레임 너비에 맞춰 크기를 조절해서, 화면상 크기가 절대 변하지 않게 해요

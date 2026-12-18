@@ -17,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 6)))
 
 from real_time_manim import (
-    BLUE, GREEN, YELLOW, UP, DOWN, DEGREES, ORIGIN, FadeIn,
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
     Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
     ThreeDScene, SpecialThreeDScene,
 )
@@ -25,8 +25,17 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
 
 
+def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
+    mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
+    return mob
+
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
+
+
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
-    cap.become(Text(text, font_size=30, color=YELLOW).to_edge(UP))
+    cap.become(caption(text))
 
 
 # ===== 样例 1：ThreeDScene 构造参数、set_to_default_angled_camera_orientation =
@@ -183,9 +192,9 @@ class FixedDemo(ThreeDScene):
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = ThreeDAxes()   #默认的三维坐标轴
         cube = Cube(side_length=1.2).set_color(BLUE)   #蓝色立方体当参照物
-        title = Text("fixed_in_frame", font_size=34, color=YELLOW)   #演示屏幕钉扎的标题
-        tag = Text("fixed_orientation", font_size=26, color=GREEN)   #演示朝向锁定的标签
-        tag.next_to(cube, UP)   #标签摆在立方体上方的 3D 空间里
+        title = caption("fixed_in_frame", font_size=34)   #演示屏幕钉扎的标题（带黑底）
+        tag = with_backdrop(Text("fixed_orientation", font_size=26, color=GREEN), buff=0.12)   #演示朝向锁定的标签（带黑底）
+        tag.next_to(cube, Z_AXIS, buff=0.45)   #标签摆在立方体正上方（z 轴方向）的 3D 空间里，不压住立方体
         self.add_fixed_in_frame_mobjects(title)   #标题：位置和朝向都锁死在屏幕上
         title.to_edge(UP)   #标题挪到画面顶端
         self.add_fixed_orientation_mobjects(tag)   #标签：只锁朝向，位置仍在 3D 空间
@@ -249,7 +258,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.play = win.play   #move_camera 内部会调 self.play，先接到窗口上
         axes = self.get_axes()   #按 three_d_axes_config 生成，坐标轴在球面半径处截断
         sphere = self.get_sphere(color=BLUE, fill_opacity=0.55)   #sphere_config 默认 radius=2、resolution=(24, 48)
-        cap = Text("SpecialThreeDScene", font_size=32, color=YELLOW)   #顶部标题
+        cap = caption("SpecialThreeDScene", font_size=32)   #顶部标题（带黑底）
         self.add_fixed_in_frame_mobjects(cap)   #标题钉在屏幕上
         cap.to_edge(UP)   #标题挪到画面顶端
         self.add(axes, sphere, cap)   #把坐标轴、球体、标题放进场景
