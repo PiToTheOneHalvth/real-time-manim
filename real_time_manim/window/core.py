@@ -386,6 +386,21 @@ class CoreMixin:
                 ctypes.POINTER(ctypes.c_float),    # animation alpha
             ]
         self._add_bezier_run = _bezier_run
+        _bezier_run_packed = getattr(self.dll, "AddBezierRunPacked", None)
+        if _bezier_run_packed is not None:
+            _bezier_run_packed.restype = None
+            _bezier_run_packed.argtypes = [
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.c_double),   # packed world points
+                ctypes.POINTER(ctypes.c_int),      # point counts
+                ctypes.c_float, ctypes.c_float,    # scale, ax
+                ctypes.c_float, ctypes.c_float,    # ay, offx
+                ctypes.c_float, ctypes.c_float,    # offy, bdy
+                ctypes.POINTER(ctypes.c_double),   # fill rgba rows
+                ctypes.POINTER(ctypes.c_double),   # stroke rgb rows
+                ctypes.POINTER(ctypes.c_float),    # animation alpha
+            ]
+        self._add_bezier_run_packed = _bezier_run_packed
         #: The DLL object the bindings above were made against.  The glyph-run
         #: batch is only used while `self.dll` is still that object, so a
         #: swapped-in recorder (the replay cache, the tests) keeps seeing the
@@ -1117,6 +1132,8 @@ class CoreMixin:
     def _scene_mesh_mobjects(scene):
         """Every :class:`MeshMobject` in the scene, in document order."""
         from real_time_manim.mesh_mobject import MeshMobject
+        if MeshMobject._live_count <= 0:
+            return []
         found = []
         seen = set()
         stack = (list(scene.mobjects)
@@ -1281,21 +1298,19 @@ class CoreMixin:
             # family intact (see play._static_root_ids).
             roots = [r for r in roots if id(r) not in self._static_baked_ids]
 
-        def _family_ids(node):
-            stack = [node]
-            while stack:
-                cur = stack.pop()
-                yield id(cur)
-                stack.extend(getattr(cur, 'submobjects', []) or ())
-
         # CE flattens every root family and then calls
         # ``remove_list_redundancies``, which keeps the LAST occurrence.  A
         # shared child (or a root also nested in another root) therefore
         # belongs to the last root that reaches it, not the first.
         last_owner = {}
         for _i, _r in enumerate(roots):
-            for _nid in _family_ids(_r):
-                last_owner[_nid] = _i
+            stack = [_r]
+            while stack:
+                cur = stack.pop()
+                last_owner[id(cur)] = _i
+                subs = cur.__dict__.get('submobjects')
+                if subs:
+                    stack.extend(subs)
 
         # A root whose id appears later (as a child of another root or a
         # duplicate list entry) is painted at that later occurrence, not here.
@@ -1435,10 +1450,18 @@ class CoreMixin:
                 # frame paints.  `_send`/`_root_paint` treat None like an empty
                 # set.
                 if mob.submobjects:
-                    skip_family = {
-                        nid for nid in _family_ids(mob)
-                        if last_owner.get(nid, idx) != idx
-                    }
+                    skip_family = None
+                    stack = [mob]
+                    while stack:
+                        cur = stack.pop()
+                        nid = id(cur)
+                        if last_owner.get(nid, idx) != idx:
+                            if skip_family is None:
+                                skip_family = set()
+                            skip_family.add(nid)
+                        subs = cur.__dict__.get('submobjects')
+                        if subs:
+                            stack.extend(subs)
                 else:
                     skip_family = None
                 if direct:

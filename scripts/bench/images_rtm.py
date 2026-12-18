@@ -57,9 +57,16 @@ def make(scrim_on):
 
 
 if __name__ == "__main__":
+    jobs_env = os.environ.get("RTM_JOBS")
+    jobs = None
+    if jobs_env:
+        jobs = jobs_env if jobs_env == "auto" else int(jobs_env)
+    crf = os.environ.get("RTM_CRF")
+    crf = int(crf) if crf else None
     for name, flag in (("img", False), ("img_scrim", True)):
         t0 = time.time()
         fast_record_scene(make(flag), os.path.join(OUT, "rtm_" + name + ".mp4"),
-                          overwrite=True, cleanup=False, verbose=False)
+                          overwrite=True, cleanup=False, verbose=False,
+                          jobs=jobs, crf=crf)
         dt = time.time() - t0
         print("[rtm] %-9s %.2f s  (%.0f ms/frame)" % (name, dt, dt / 240 * 1000))

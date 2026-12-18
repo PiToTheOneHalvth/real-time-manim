@@ -17,6 +17,10 @@ from real_time_manim.render.util import (alpha_max, affine_frame_map, get_opacit
                                          shaded_fill_gradient,
                                          screen_projector,
                                          store_screen_points)
+from real_time_manim.state import get_anim_opacity
+
+
+_F64 = np.dtype(np.float64)
 
 
 def _plain_rgba(fill_rows, stroke_rows):
@@ -61,10 +65,10 @@ def _try_batch_projected(win, mob, pts, a, w, h, parent_offset, rot):
     d = mob.__dict__
     if d.get("_grow_scale", 1.0) != 1.0 or d.get("_grow_point") is not None:
         return False
-    if (getattr(mob, "_write_active", False) or "_vulkan_progress_upper" in d
+    if (d.get("_write_active", False) or "_vulkan_progress_upper" in d
             or float(d.get("_vulkan_progress", 1.0)) < 1.0
-            or getattr(mob, "_transforming", False)
-            or getattr(mob, "shade_in_3d", False)
+            or d.get("_transforming", False)
+            or d.get("shade_in_3d", False)
             or d.get("background_image") is not None):
         return False
     fill_rows = d.get("fill_rgbas")
@@ -73,7 +77,11 @@ def _try_batch_projected(win, mob, pts, a, w, h, parent_offset, rot):
         return False
     if not _plain_rgba(fill_rows, stroke_rows):
         return False
-    if win._stroke_width(mob) != 0.0:
+    sw = d.get("stroke_width")
+    if isinstance(sw, (int, float)):
+        if sw != 0.0:
+            return False
+    elif win._stroke_width(mob) != 0.0:
         return False
     affine = affine_frame_map(w, h)
     if affine is None:
@@ -672,6 +680,159 @@ class VMobjectMixin:
                 chords.append((run[i][0], run[i][1],
                                run[i + 1][0], run[i + 1][1]))
         return chords
+
+    def _send_text_glyphs_fast(self, mob, a, w, h, parent_offset=None,
+                               bdy=0.0):
+        """Collect a plain Text root's glyph fills into packed arrays.
+
+        Plain Text (no Write/Transform/grow/rotation state) is by far the most
+        common text path, and the per-glyph `_send_vmobject` ->
+        `_cached_vmobject_leaf` -> `_try_batch_projected` call chain cost ~6
+        ms/frame on a 10-Text scene (208 glyphs/frame) for what is a handful of
+        checks and an append.  This method mirrors those checks with plain
+        dict reads, precomputes the frame affine map once per Text root, and
+        builds the contiguous arrays AddBezierRunPacked takes directly (colors
+        are resolved in the same order as the old native loop).  If any glyph
+        is not a plain filled path it returns False without touching the run,
+        so the caller falls back to the general per-glyph path.
+        """
+        run = self.__dict__.get("_glyph_run")
+        if run is None or self.dll is not getattr(self, "_native_dll", None):
+            return False
+        if getattr(self, "_add_bezier_run_packed", None) is None:
+            return False
+        subs = getattr(mob, "submobjects", None)
+        if not subs or len(run) != 0 or len(subs) > self._GLYPH_RUN_MAX:
+            return False
+        fast_list = self.__dict__.get("_glyph_run_fast")
+        if fast_list:
+            total = sum(int(pack[1].shape[0]) for pack in fast_list)
+            if total + len(subs) > self._GLYPH_RUN_MAX:
+                return False
+        d = mob.__dict__
+        if d.get("_grow_scale") is not None or d.get("_grow_point") is not None:
+            return False
+        if a <= 0.0:
+            return False
+        # `_send_vmobject` flushes a pending Surface face run before it paints a
+        # different mobject; keep that order when bypassing that call.
+        flush_face = getattr(self, "_face_run_flush", None)
+        if flush_face is not None and self.__dict__.get("_face_run"):
+            flush_face()
+        affine = affine_frame_map(w, h)
+        if affine is None:
+            return False
+        scale, ax, ay = affine
+        if parent_offset is None:
+            offx = offy = 0.0
+        else:
+            offx = float(parent_offset[0])
+            offy = float(parent_offset[1])
+        pts_list = []
+        counts_list = []
+        fill_list = []
+        stroke_list = []
+        alpha_list = []
+        add_pts = pts_list.append
+        add_count = counts_list.append
+        add_fill = fill_list.append
+        add_stroke = stroke_list.append
+        add_alpha = alpha_list.append
+        f64 = _F64
+        get_opacity = get_anim_opacity
+        try:
+            for sub in subs:
+                sub_a = a * float(get_opacity(sub))
+                if sub_a <= 0.0:
+                    continue
+                gd = sub.__dict__
+                if (gd.get("_grow_scale", 1.0) != 1.0
+                        or gd.get("_grow_point") is not None
+                        or gd.get("_write_active", False)
+                        or "_vulkan_progress_upper" in gd
+                        or float(gd.get("_vulkan_progress", 1.0)) < 1.0
+                        or gd.get("_transforming", False)
+                        or gd.get("shade_in_3d", False)
+                        or gd.get("background_image") is not None):
+                    return False
+                fill_rows = gd["fill_rgbas"]
+                stroke_rows = gd["stroke_rgbas"]
+                if not len(fill_rows) or not len(stroke_rows):
+                    return False
+                if fill_rows.dtype is not f64 or stroke_rows.dtype is not f64:
+                    if (fill_rows.dtype != f64
+                            or stroke_rows.dtype != f64):
+                        return False
+                if (not fill_rows.flags.c_contiguous
+                        or not stroke_rows.flags.c_contiguous):
+                    return False
+                fvals = fill_rows[0].tolist()
+                fr, fg, fb, fa = fvals[0], fvals[1], fvals[2], fvals[3]
+                if (fr == 0 and fg == 0 and fb == 0) or fa <= 0.01:
+                    return False
+                svals = stroke_rows[0].tolist()
+                sr, sg, sb = svals[0], svals[1], svals[2]
+                if sr == 0 and sg == 0 and sb == 0:
+                    return False
+                nf = len(fill_rows)
+                if nf == 1:
+                    add_fill((fr, fg, fb, fa))
+                else:
+                    if fill_rows.ndim != 2 or fill_rows.shape[1] < 4:
+                        return False
+                    fr_ = fg_ = fb_ = 0.0
+                    fa_ = 0.0
+                    for k in range(nf):
+                        row = fill_rows[k]
+                        fr_ += float(row[0])
+                        fg_ += float(row[1])
+                        fb_ += float(row[2])
+                        if float(row[3]) > fa_:
+                            fa_ = float(row[3])
+                    add_fill((fr_ / nf, fg_ / nf, fb_ / nf, fa_))
+                add_stroke((sr, sg, sb))
+                sw = gd["stroke_width"]
+                if sw is not None:
+                    if isinstance(sw, (int, float)):
+                        if sw != 0.0:
+                            return False
+                    elif self._stroke_width(sub) != 0.0:
+                        return False
+                elif self._stroke_width(sub) != 0.0:
+                    return False
+                pts = gd["points"]
+                if (pts.dtype != f64 or not pts.flags.c_contiguous
+                        or pts.ndim != 2 or pts.shape[1] != 3):
+                    return False
+                lp = len(pts)
+                n = (lp // 4) * 4
+                if n < 8:
+                    return False
+                if n > 4096:
+                    n = 4096
+                add_pts(pts if lp == n else pts[:n])
+                add_count(n)
+                add_alpha(sub_a)
+        except Exception:
+            return False
+        if not pts_list:
+            return False
+        if len(pts_list) == 1:
+            pts_arr = np.ascontiguousarray(pts_list[0], dtype=np.float64)
+        else:
+            pts_arr = np.concatenate(pts_list, axis=0)
+        counts_arr = np.asarray(counts_list, dtype=np.int32)
+        fill_arr = np.asarray(fill_list, dtype=np.float64).reshape(-1, 4)
+        stroke_arr = np.asarray(stroke_list, dtype=np.float64).reshape(-1, 3)
+        alpha_arr = np.asarray(alpha_list, dtype=np.float32)
+        pack = (pts_arr, counts_arr, fill_arr, stroke_arr,
+                alpha_arr, scale, ax, ay, offx, offy, float(bdy))
+        fast_list = self.__dict__.get("_glyph_run_fast")
+        if fast_list is None:
+            self.__dict__["_glyph_run_fast"] = [pack]
+        else:
+            fast_list.append(pack)
+        return True
 
     def _send_vmobject(self, mob, a, w, h, parent_offset=None, rot=0.0, is_text=False, exact_width=False):
         # A pending Surface face run must go out before this (different)

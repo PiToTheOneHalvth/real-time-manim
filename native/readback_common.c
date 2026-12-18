@@ -599,6 +599,28 @@ RTM_EXPORT int SaveScreenshotSlotBGRA(int slot, unsigned char *out,
     return 1;
 }
 
+// Same as SaveScreenshotSlotBGRA but returns the mapped staging address
+// directly instead of memcpy'ing the frame into the caller's buffer.  A fast
+// record streams that memoryview straight into ffmpeg: with 8 ring slots and
+// at most 3 frames queued/in-flight in the writer, the slot cannot be reused
+// before the writer finishes.  Returns NULL when the slot is not ready/safe.
+RTM_EXPORT const unsigned char *GetReadbackSlotBGRA(int slot, int *out_size) {
+    if (!g_is_ready || !g_swapchain) return NULL;
+    if (slot < 0 || slot >= (int)g_ss_slots) return NULL;
+    int w = (int)g_swapchain_ext.width;
+    int h = (int)g_swapchain_ext.height;
+    if (w <= 0 || h <= 0) return NULL;
+    VkDeviceSize need = (VkDeviceSize)w * (VkDeviceSize)h * 4;
+    if (out_size) *out_size = (int)need;
+    if (!EnsureScreenshotBuffer(need)) return NULL;
+    if (!g_ss_pending[slot]) return NULL;
+    vkWaitForFences(g_dev, 1, &g_in_flight_fences[g_ss_frame[slot]], VK_TRUE,
+                    UINT64_MAX);
+    g_ss_pending[slot] = 0;
+    SyncScreenshotBuffer();
+    return SsSlotPtr(slot);
+}
+
 /* Release the staging ring and drop the shared command buffer.  Called from
    Vulkan_Shutdown before Render_Cleanup destroys the command pool. */
 void Readback_Shutdown(void) {

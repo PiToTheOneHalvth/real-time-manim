@@ -60,13 +60,16 @@ class _AsyncPipeWriter:
                 self._error = exc
                 return
 
-    def write(self, data):
+    def write(self, data, copy=True):
         if self._error is not None:
             raise self._error
         # bytes(memoryview) copies; bytes objects pass through unchanged.  The
         # readback buffer is reused by the next frame, so a borrowed view must
-        # not escape to another thread.
-        payload = bytes(data)
+        # not escape to another thread unless the caller rotates private ring
+        # buffers (the fast-record path passes copy=False with a 4-slot ring;
+        # at most 3 frames can be queued/in-flight, so slot k%4 is free by the
+        # time it is reused).
+        payload = bytes(data) if copy else data
         while True:
             try:
                 self._queue.put(payload, timeout=0.5)
@@ -538,6 +541,8 @@ class RecordingMixin:
         # whose pixels are still to be written out.
         self._fast_slot_pending = None
         self._fast_raw_buf = None
+        self._fast_raw_ring = None
+        self._fast_raw_ring_i = 0
         self._readback_slot = None
         # Pipe pacing: a frame written synchronously only costs wall-clock time
         # once the encoder cannot keep up; then a writer thread takes over.
@@ -643,6 +648,12 @@ class RecordingMixin:
                 ctypes.c_int, ctypes.POINTER(ctypes.c_ubyte),
                 ctypes.c_int, ctypes.POINTER(ctypes.c_int)]
         self._fast_slot_bgra = slot_bgra
+        slot_bgra_ptr = getattr(self.dll, "GetReadbackSlotBGRA", None)
+        if slot_bgra_ptr is not None:
+            slot_bgra_ptr.restype = ctypes.c_void_p
+            slot_bgra_ptr.argtypes = [
+                ctypes.c_int, ctypes.POINTER(ctypes.c_int)]
+        self._fast_slot_bgra_ptr = slot_bgra_ptr
         pix_fmt = "bgra" if self._fast_raw_bgra else "bgr24"
         ffmpeg_cmd = fast_pipe_ffmpeg_args(w, h, fps, pix_fmt,
                                            self._fast_record_path,
@@ -695,6 +706,8 @@ class RecordingMixin:
         if extent != (out_w, out_h):
             video_filter = "scale=%d:%d:flags=lanczos,setsar=1" % (out_w, out_h)
         self._fast_raw_buf = None
+        self._fast_raw_ring = None
+        self._fast_raw_ring_i = 0
         self._close_fast_pipe()
         self._open_fast_pipe(extent[0], extent[1],
                              getattr(self, "_fast_record_fps", 60),
@@ -990,7 +1003,7 @@ class RecordingMixin:
         print(f"[FastRecord] Saved: {self._fast_record_path} "
               f"({self._fast_record_frame_idx} frames, {sz:.0f} KB)")
 
-    def _pipe_write(self, data, proc=None, path=None, log=None):
+    def _pipe_write(self, data, proc=None, path=None, log=None, _copy=True):
         """Write raw pixels to ffmpeg, translating a dead encoder pipe.
 
         ``Popen(stderr=DEVNULL)`` used to make a bad destination ("out", a
@@ -1006,7 +1019,13 @@ class RecordingMixin:
         own_pipe = proc is None and path is None and log is None
         writer = getattr(self, '_fast_pipe_writer', None)
         if own_pipe and writer is not None:
-            writer.write(data)
+            if _copy:
+                writer.write(data)
+            else:
+                try:
+                    writer.write(data, copy=False)
+                except TypeError:
+                    writer.write(data)
             return
         if proc is None:
             proc = self._ffmpeg
@@ -1089,11 +1108,43 @@ class RecordingMixin:
         """Encode one buffered frame from the readback ring (see the DLL)."""
         w, h = self._fast_w, self._fast_h
         need = w * h * 4
-        buf = self._fast_raw_buf
-        if buf is None or len(buf) < need:
-            buf = (ctypes.c_ubyte * need)()
-            self._fast_raw_buf = buf
         out_size = ctypes.c_int(need)
+        # Zero-copy path: read the mapped staging slot directly and hand ffmpeg
+        # a memoryview (no 8 MB memcpy into a Python buffer).  Safe when the
+        # native ring has >= 8 slots (<=16 MiB/frame: 1080p/1440p have 8) and
+        # the writer queue holds at most 3 frames.  Builds without the export
+        # or huge (4K+) frames use the copy path below.
+        if need <= 16 * 1024 * 1024:
+            get_ptr = getattr(self, '_fast_slot_bgra_ptr', None)
+            if get_ptr is not None:
+                ptr = get_ptr(slot, ctypes.byref(out_size))
+                if ptr:
+                    if out_size.value != need:
+                        return None
+                    holder = (ctypes.c_ubyte * need).from_address(int(ptr))
+                    data = memoryview(holder)[:need]
+                    self._pipe_write(data, _copy=False)
+                    return data
+        # Rotate four private staging buffers when the async writer is in use:
+        # its queue holds at most two frames and one more is being written, so
+        # slot k % 4 cannot still be in flight.  This lets the writer thread
+        # take the memoryview without the 8 MB bytes() copy per frame.  Huge
+        # (4K+) frames fall back to the single buffer + copy path.
+        use_ring = need <= 16 * 1024 * 1024
+        if use_ring:
+            ring = getattr(self, '_fast_raw_ring', None)
+            if ring is None or len(ring[0]) < need:
+                ring = [(ctypes.c_ubyte * need)() for _ in range(4)]
+                self._fast_raw_ring = ring
+                self._fast_raw_ring_i = 0
+            idx = getattr(self, '_fast_raw_ring_i', 0)
+            buf = ring[idx]
+            self._fast_raw_ring_i = (idx + 1) & 3
+        else:
+            buf = getattr(self, '_fast_raw_buf', None)
+            if buf is None or len(buf) < need:
+                buf = (ctypes.c_ubyte * need)()
+                self._fast_raw_buf = buf
         if not self._fast_slot_bgra(slot, buf, need, ctypes.byref(out_size)):
             # That slot holds no completed copy: the frame that would have
             # serviced it was skipped (resize / window gone).  Dropping it keeps
@@ -1102,8 +1153,12 @@ class RecordingMixin:
         if out_size.value != need:
             return None
         data = memoryview(buf)[:need]
-        self._pipe_write(data)
-        # Borrowed view into `_fast_raw_buf`; the frozen-wait path copies it.
+        if use_ring:
+            self._pipe_write(data, _copy=False)
+        else:
+            self._pipe_write(data)
+        # Borrowed view into a ring / `_fast_raw_buf` slot; the frozen-wait
+        # path copies it before the next capture.
         return data
 
     def _fast_drain_slot(self):

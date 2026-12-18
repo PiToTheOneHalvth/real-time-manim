@@ -77,6 +77,14 @@ RTM_EXPORT void AddBezierRun(
     const double *const *stroke_rows, const int *stroke_n,
     const float *alpha);
 
+// Packed form of AddBezierRun: one contiguous double buffer of world points
+// (counts[i] * 3 values per glyph) plus pre-resolved per-glyph colours, so a
+// text root crosses the ABI once without per-glyph pointer casts.
+RTM_EXPORT void AddBezierRunPacked(
+    int count, const double *points, const int *counts,
+    float scale, float ax, float ay, float offx, float offy, float bdy,
+    const double *fill_rgba, const double *stroke_rgb, const float *alpha);
+
 RTM_EXPORT void AddBezierPath(const float *points, int num_points, int sr, int sg, int sb, float stroke_width, int fr, int fg, int fb, float fill_opacity, float progress, int show_stroke, int show_fill, float alpha, int fr2, int fg2, int fb2, float gx1, float gy1, float gx2, float gy2);
 // Textured quad: ``rgba`` (w*h*4 bytes) is uploaded once under ``token`` and
 // reused for later frames; ``xy8`` holds the four corners in window pixels, in
@@ -136,6 +144,10 @@ RTM_EXPORT int SaveScreenshotRawBGRA(unsigned char *out, int out_cap, int *out_s
 // SaveScreenshotRawBGRA path.
 RTM_EXPORT int SaveScreenshotSlotBGRA(int slot, unsigned char *out,
                                                  int out_cap, int *out_size);
+// Zero-copy variant of SaveScreenshotSlotBGRA: returns the mapped staging
+// address for a ready slot (caller consumes before the ring wraps; 8 slots at
+// <=16 MiB/frame).  Optional: builds without it fall back to the copy path.
+RTM_EXPORT const unsigned char *GetReadbackSlotBGRA(int slot, int *out_size);
 
 #if defined(__APPLE__)
 // macOS only: probe whether the rendered image can go to VideoToolbox

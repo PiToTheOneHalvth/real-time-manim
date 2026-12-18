@@ -78,8 +78,13 @@ def _run_mobject_updaters(mob, dt):
                 updater(mob, dt)
     # Snapshot: an updater may rebuild this mobject's children (DecimalNumber
     # set_value does), which would otherwise mutate the list under the walk.
-    for sub in list(getattr(mob, 'submobjects', None) or ()):
-        _run_mobject_updaters(sub, dt)
+    # Leaves with neither updaters nor children (most Text glyphs) skip the
+    # recursive call entirely.
+    subs = getattr(mob, 'submobjects', None)
+    if subs:
+        for sub in tuple(subs):
+            if getattr(sub, 'updaters', None) or getattr(sub, 'submobjects', None):
+                _run_mobject_updaters(sub, dt)
 
 
 def _drive_mobject_updaters(scene, dt, patch_group=None, unpatch_group=None):

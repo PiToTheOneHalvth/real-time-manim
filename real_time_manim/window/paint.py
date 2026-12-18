@@ -206,6 +206,7 @@ class PaintMixin:
 
     def _glyph_run_begin(self):
         """Start collecting fill-only bezier paths for one painted root."""
+        self.__dict__.pop("_glyph_run_fast", None)
         if getattr(self, "_add_bezier_run", None) is None:
             return
         dll = getattr(self, "dll", None)
@@ -221,6 +222,10 @@ class PaintMixin:
         run = self.__dict__.get("_glyph_run")
         if run is None or len(run) >= self._GLYPH_RUN_MAX:
             return False
+        if self.__dict__.get("_glyph_run_fast"):
+            # A fast text pack is already queued for this root; returning
+            # False lets the slow path flush it before emitting this glyph.
+            return False
         if isinstance(self.dll, _ReplayDLL):
             # A static root records its native calls once and replays them, and
             # the recorded arguments keep the arrays themselves -- but a batched
@@ -231,11 +236,125 @@ class PaintMixin:
                     fill_rows, stroke_rows, alpha))
         return True
 
+    def _emit_glyph_pack_arrays(self, packed_fn, fast):
+        """Call AddBezierRunPacked with the arrays the text fast path built."""
+        (pts_arr, counts_arr, fill_arr, stroke_arr, alpha_arr,
+         scale, ax, ay, offx, offy, bdy) = fast
+        dp = ctypes.POINTER(ctypes.c_double)
+        ip = ctypes.POINTER(ctypes.c_int)
+        fp = ctypes.POINTER(ctypes.c_float)
+        packed_fn(int(counts_arr.shape[0]),
+                  pts_arr.ctypes.data_as(dp),
+                  counts_arr.ctypes.data_as(ip),
+                  float(scale), float(ax), float(ay),
+                  float(offx), float(offy), float(bdy),
+                  fill_arr.ctypes.data_as(dp),
+                  stroke_arr.ctypes.data_as(dp),
+                  alpha_arr.ctypes.data_as(fp))
+
+    def _glyph_run_end_packed(self, packed_fn, run):
+        """One contiguous native call for a run of plain glyph fills.
+
+        Mirrors AddBezierRun's per-glyph colour resolution and projection in
+        native code (AddBezierRunPacked) while avoiding the per-glyph ctypes
+        pointer arrays/casts that used to cost ~4 ms/frame on a 10-Text scene.
+        Entries reaching a glyph run have already passed `_plain_rgba` and the
+        dtype/contiguity checks in `_try_batch_projected` or
+        `_send_text_glyphs_fast`; any surprising shape still falls back to the
+        legacy AddBezierRun path via the exception guard in `_glyph_run_end`.
+        """
+        pts_list = []
+        counts_list = []
+        fill_list = []
+        stroke_list = []
+        alpha_list = []
+        common = None
+        try:
+            for (pts, n, sc, ax, ay, dx, dy, by,
+                    fill_rows, stroke_rows, al) in run:
+                if n < 8:
+                    continue
+                if n > 4096:
+                    n = 4096
+                if common is None:
+                    common = (sc, ax, ay, dx, dy, by)
+                elif common != (sc, ax, ay, dx, dy, by):
+                    return False
+                pts_list.append(pts if len(pts) == n else pts[:n])
+                counts_list.append(n)
+                nf = len(fill_rows)
+                if nf == 1:
+                    frow = fill_rows[0]
+                    fill_list.append((frow[0], frow[1], frow[2], frow[3]))
+                elif nf > 1:
+                    fr = fg = fb = 0.0
+                    fa = 0.0
+                    for k in range(nf):
+                        frow = fill_rows[k]
+                        fr += float(frow[0])
+                        fg += float(frow[1])
+                        fb += float(frow[2])
+                        if float(frow[3]) > fa:
+                            fa = float(frow[3])
+                    fill_list.append((fr / nf, fg / nf, fb / nf, fa))
+                else:
+                    # Old C skips a glyph with zero fill rows entirely.
+                    pts_list.pop()
+                    counts_list.pop()
+                    continue
+                if len(stroke_rows):
+                    srow = stroke_rows[0]
+                    stroke_list.append((srow[0], srow[1], srow[2]))
+                else:
+                    fr0, fg0, fb0 = fill_list[-1][:3]
+                    stroke_list.append((fr0, fg0, fb0))
+                alpha_list.append(al)
+            if not pts_list:
+                return True
+            if len(pts_list) == 1:
+                pts_arr = np.ascontiguousarray(pts_list[0], dtype=np.float64)
+            else:
+                pts_arr = np.concatenate(pts_list, axis=0)
+            counts_arr = np.asarray(counts_list, dtype=np.int32)
+            fill_arr = np.asarray(fill_list, dtype=np.float64).reshape(-1, 4)
+            stroke_arr = np.asarray(stroke_list,
+                                    dtype=np.float64).reshape(-1, 3)
+            alpha_arr = np.asarray(alpha_list, dtype=np.float32)
+            dp = ctypes.POINTER(ctypes.c_double)
+            ip = ctypes.POINTER(ctypes.c_int)
+            fp = ctypes.POINTER(ctypes.c_float)
+            sc, ax, ay, dx, dy, by = common
+            packed_fn(len(counts_list),
+                      pts_arr.ctypes.data_as(dp),
+                      counts_arr.ctypes.data_as(ip),
+                      float(sc), float(ax), float(ay),
+                      float(dx), float(dy), float(by),
+                      fill_arr.ctypes.data_as(dp),
+                      stroke_arr.ctypes.data_as(dp),
+                      alpha_arr.ctypes.data_as(fp))
+            return True
+        except Exception:
+            return False
+
     def _glyph_run_end(self):
         """Emit everything collected for this root, in the original order."""
         run = self.__dict__.pop("_glyph_run", None)
+        fast = self.__dict__.pop("_glyph_run_fast", None)
+        if fast and not run:
+            packed_fn = getattr(self, "_add_bezier_run_packed", None)
+            if packed_fn is not None and not isinstance(self.dll, _ReplayDLL):
+                for pack in fast:
+                    self._emit_glyph_pack_arrays(packed_fn, pack)
+                return
         if not run:
             return
+        packed_fn = getattr(self, "_add_bezier_run_packed", None)
+        if packed_fn is not None and not isinstance(self.dll, _ReplayDLL):
+            try:
+                if self._glyph_run_end_packed(packed_fn, run):
+                    return
+            except Exception:
+                pass
         count = len(run)
         pts_p = (ctypes.c_void_p * count)()
         counts = (ctypes.c_int * count)()
@@ -439,11 +558,42 @@ class PaintMixin:
             ))
         return (float(angle), vp_key, tuple(parts))
 
+    @staticmethod
+    def _root_has_updaters(mob):
+        """True when any member of this root carries active updaters.
+
+        ``_family_state`` walks and hashes every point/colour array in the
+        subtree each frame so a static root can be replayed.  A root driven by
+        updaters changes every frame, so that signature can never match; it was
+        pure overhead (measured ~4 ms/frame of a 10-Text scene, where each Text
+        carries a shift updater on itself).
+        """
+        stack = [mob]
+        while stack:
+            m = stack.pop()
+            d = m.__dict__
+            if d.get('updaters'):
+                return True
+            subs = d.get('submobjects')
+            if subs:
+                stack.extend(subs)
+        return False
+
     def _paint_root_cached(self, cam, roots, idx, mob, angle, fixed_ids,
                            cam_images, skip_family):
         """Paint one direct-mode root, replaying a static subtree's calls."""
         paint = self._root_paint(cam, roots, idx, mob, angle, fixed_ids,
                                  cam_images, skip_family)
+        if self._root_has_updaters(mob):
+            # Always repaint (never replay) an updater-driven root, marking the
+            # paint unstable so its leaves also skip their per-leaf signatures.
+            prev = getattr(self, '_paint_unstable', False)
+            self._paint_unstable = True
+            try:
+                paint()
+            finally:
+                self._paint_unstable = prev
+            return
         try:
             sig = self._family_state(mob, angle) + (id(self.dll),)
         except Exception:
@@ -1938,6 +2088,10 @@ class PaintMixin:
         """
         if not roots:
             return False
+        # Every batch predicate rejects a mobject with children; check that
+        # once before probing each root with three predicates.
+        if any(mob.__dict__.get('submobjects') for mob in roots):
+            return False
         for mob in roots:
             if (self._batch_line_ok(mob) or self._batch_circle_ok(mob)
                     or self._batch_quad_ok(mob)):
@@ -2182,6 +2336,11 @@ class PaintMixin:
         """
         if not roots:
             return False
+        # A root with children (Text, VGroup, ...) can never take this leaf
+        # batch; reject before `_leaf_kind` runs its six predicates on every
+        # root (10 Text roots paid ~60 memo calls/frame here).
+        if any(mob.__dict__.get('submobjects') for mob in roots):
+            return False
         affine = affine_frame_map(self.win_w, self.win_h)
         if affine is None:
             return False
@@ -2193,7 +2352,7 @@ class PaintMixin:
         # took (~4 ms on an 800-circle frame).  The two membership tests are
         # pure Python and far cheaper than the numpy they guard.
         kinds = [self._leaf_kind(mob) for mob in roots]
-        if min(kinds) < 0 or any(mob.submobjects for mob in roots):
+        if min(kinds) < 0:
             return False
         # One stack + two reductions instead of 2 numpy calls per root: the
         # per-root `pts[:, :2].min(axis=0)` was ~5 us of interpreter overhead
@@ -3010,11 +3169,12 @@ class PaintMixin:
             # MatchersAndBooleanOps "highlight me" teleport it exists to stop.
             dy = self._text_baseline_for(mob)
             for sub in mob.submobjects:
-                sub._is_text = True
+                sd = sub.__dict__
+                sd['_is_text'] = True
                 if dy != 0.0:
-                    sub._baseline_dy = dy
-                elif hasattr(sub, '_baseline_dy'):
-                    del sub._baseline_dy
+                    sd['_baseline_dy'] = dy
+                elif '_baseline_dy' in sd:
+                    del sd['_baseline_dy']
             if getattr(mob, '_letter_alphas', None) is not None:
                 # `parent_offset` used to be dropped here while the
                 # `_send_vmobject` branch below it honoured it, so a Text that
@@ -3024,6 +3184,14 @@ class PaintMixin:
                 self._send_text_write(mob, mob._letter_alphas, w, h, a,
                                       parent_offset)
             else:
+                # Fast path: one Python pass over the glyphs into the root's
+                # pending glyph run (no per-glyph _send_vmobject / _leaf_state
+                # / ctypes cast).  Anything non-plain returns False and falls
+                # back to the per-glyph cached walk below.
+                if getattr(self, '_send_text_glyphs_fast', None) is not None \
+                        and self._send_text_glyphs_fast(
+                            mob, a, w, h, parent_offset, dy):
+                    return
                 # One cached send per glyph: `_send_vmobject`'s own
                 # no-points branch does exactly this walk.
                 pg_gs = getattr(mob, '_grow_scale', None)
