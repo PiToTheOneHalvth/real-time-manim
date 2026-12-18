@@ -36,10 +36,17 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 `vertex_config` / `edge_config` 都是"公共参数 + 逐个覆盖"两用 dict：公共键作用于所有顶点/边，键写成顶点名或 `(u, v)` 边元组的项只覆盖那一个。
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+import os
+import subprocess
+import sys
+import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class GraphConfigDemo(Scene):
     def construct(self):
@@ -54,32 +61,36 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   #两行参数摘要
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}                   #小号黑字标签：数字不糊在边上
         g = Graph(
             [1, 2, 3, 4, 5],                                   #五个顶点
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  #六条边
             layout="circular", layout_scale=2.4,               #环形布局并放大一点
-            labels=True,                                       #参数 “labels”
-            label_fill_color=BLACK,                            #参数 “label_fill_color”
+            labels=labels,                                     #参数 “labels”：自定义小号标签
             vertex_config={"radius": 0.16, "color": YELLOW,    #公共顶点样式
                            3: {"color": RED, "radius": 0.26}}, #顶点 3 单独覆盖
             edge_config={"stroke_width": 5, "color": BLUE,     #公共边样式
                          (1, 3): {"stroke_width": 10,          #该边单独覆盖
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
+        g.move_to(DOWN * 0.75)   #整体下移：顶部留给标题和参数摘要
         win.play(Create(g), run_time=1.7)   #逐笔画出整张图
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
+
+
+# ===== 样例 3：DiGraph 的 tip_config =======================================
 ```
 
-这段代码在做什么：造一个五顶点六边的环形图，所有顶点是半径 0.16 的黄色圆点（顶点 3 单独覆盖成更大的红点），所有边是 5 号粗的蓝线（`(1, 3)` 这条单独覆盖成 10 号粗的橙线），`labels=True` 给每个顶点打上黑色数字标签。`Create` 逐笔画出整张图。
+这段代码在做什么：造一个五顶点六边的环形图，所有顶点是半径 0.16 的黄色圆点（顶点 3 单独覆盖成更大的红点），所有边是 5 号粗的蓝线（`(1, 3)` 这条单独覆盖成 10 号粗的橙线）。`labels` 传入 `{顶点: MathTex(..., font_size=20)}` 自定义小号黑色数字标签，数字清楚落在圆点里而不糊到边上；`g.move_to(DOWN * 0.75)` 把整图下移，避开顶部两行参数说明。`Create` 逐笔画出整张图。
 
 <video src="assets/RTM output/01-Graph与DiGraph-config.mp4" controls width="560"></video>
 
 > 提醒：
 >
 > - `vertex_config`/`edge_config` 的"逐个覆盖"项是**整体替换**而非合并——给某顶点写了 `{color: RED}`，公共的 `radius` 就不再作用于它。
-> - `labels=True` 的标签走 `MathTex`，黑字白点才看得清，别把 `label_fill_color` 改成和顶点同色。
+> - `labels=True` 默认用大号 `MathTex` 数字，顶点小的时候数字会盖住边或压到说明；可以像样例这样传 `labels={顶点: MathTex(..., font_size=20)}` 自定义小号标签，黑字浅色点才看得清，别把标签色改成和顶点同色。
 
 ### layout —— 布局（12 种取值速查）
 
@@ -105,10 +116,17 @@ class GraphConfigDemo(Scene):
 同一张图只换 `layout`：`"circular"` 环形、`"spring"` 力导向（配 `layout_config={"seed": 7}` 固定随机结果，两引擎才能逐帧对上）、`"partite"` 按 `partitions` 分成两栏。
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+import os
+import subprocess
+import sys
+import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class GraphLayoutDemo(Scene):
     LAYOUT = "circular"   #布局名：换成 “spring” 力导向散开，“partite” 见下方变体
@@ -173,10 +191,17 @@ DiGraph 独有的只有 `edge_config` 里的 `tip_config`：
 同一张有向图渲两遍：默认箭头尖 vs `tip_config={"tip_length": 0.3, "tip_width": 0.26}` 放大一号的箭头尖。
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+import os
+import subprocess
+import sys
+import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class DiGraphTipDemo(Scene):
     TIP = None   #箭头尖配置：None 用默认大小，{...} 把箭头放大一号
@@ -238,12 +263,17 @@ GenericGraph.from_networkx(nxgraph: nx.Graph | nx.DiGraph, **kwargs)  # classmet
 `nx.wheel_graph(7)` 是 networkx 自带的轮状图（中心 0 号连外圈 1~6 号），直接转成 manim 图并用带种子的 spring 布局摆开。
 
 ```python
+import os
+import subprocess
+import sys
 import networkx as nx
-
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class FromNetworkxDemo(Scene):
     def construct(self):
@@ -255,19 +285,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   #参数摘要
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #标签从下方淡入
         nxg = nx.wheel_graph(7)   #networkx 的轮状图：中心 0 号 + 外圈 1~6 号
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}                             #0~6 小号黑色数字标签
         g = Graph.from_networkx(
             nxg,                                                 #现成的 networkx 图
             layout="spring", layout_config={"seed": 5},          #布局名与随机种子
-            labels=True, label_fill_color=BLACK,                #参数 “labels”
+            labels=labels,                                       #参数 “labels”：自定义小号标签
             vertex_config={"color": GREEN, "radius": 0.15},      #公共顶点样式
         )
-        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
+        g.move_to(DOWN * 0.65)   #整体下移：顶部留给标题和参数摘要
         win.play(Create(g), run_time=2.0)   #逐笔画出整张图
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 ```
 
-这段代码在做什么：先用 networkx 造一个 7 顶点 12 边的轮状图（中心一个点、外圈六个点成环），然后 `Graph.from_networkx(...)` 一步转成 manim 图：spring 布局（种子 5 固定结果）、绿色小顶点、黑色数字标签。`Create` 逐笔画出。
+这段代码在做什么：先用 networkx 造一个 7 顶点 12 边的轮状图（中心一个点、外圈六个点成环），然后 `Graph.from_networkx(...)` 一步转成 manim 图：spring 布局（种子 5 固定结果）、绿色小顶点、0～6 的小号黑色数字标签；`g.move_to(DOWN * 0.65)` 把整图下移，数字不挤压相邻顶点也不贴顶部参数说明。`Create` 逐笔画出。
 
 <video src="assets/RTM output/01-Graph与DiGraph-from_networkx.mp4" controls width="560"></video>
 
