@@ -67,16 +67,17 @@ class ImageDemo(Scene):
         win.play(FadeIn(c), FadeIn(cap3), run_time=1.0)
 
         # —— set_opacity + image_mode：半透明叠在另一张上 ——
-        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(3.0).move_to([-1.4, -1.9, 0])   #参数 “image_mode”
-        e = ImageMobject(photo).scale_to_fit_width(3.0).move_to([-0.2, -1.9, 0])   #垫在下面的一张
+        # 两张图缩到 2.2 宽、左右分开只留一小段重叠：d 在上层半透明，重叠带能看到下面的 e 透出来。
+        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(2.2).move_to([-0.95, -1.95, 0])   #参数 “image_mode”
+        e = ImageMobject(photo).scale_to_fit_width(2.2).move_to([0.85, -1.95, 0])   #垫在下面的一张
         d.set_opacity(0.5)   #方法 “set_opacity(alpha)”
-        cap4 = Text("set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.3)
+        cap4 = Text("d: set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).move_to([-0.05, -3.05, 0])
         win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=1.2)
 
         # —— get_pixel_array：把像素数组的形状打成读数 ——
         arr = d.get_pixel_array()   #方法 “get_pixel_array()”
-        cap5 = Text("pixel_array %s %s" % (arr.shape, arr.dtype),
-                    font_size=18, color=GREY_B).next_to(e, DOWN, buff=1.0)
+        cap5 = Text("d.get_pixel_array() -> %s %s" % (arr.shape, arr.dtype),
+                    font_size=18, color=GREY_B).next_to(cap4, DOWN, buff=0.16)
         win.play(FadeIn(cap5), run_time=0.9)
         win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
@@ -87,7 +88,7 @@ class ImageDemo(Scene):
 - 第一张默认（`scale_to_resolution=1080`）。
 - 第二张把分辨率压到 120，并把重采样算法换成 `NEAREST`，放大看就是马赛克。
 - 第三张 `invert=True`，颜色整体反转。
-- 第四张 `image_mode='RGB'` 并 `set_opacity(0.5)`，半透明地叠在另一张同图上，能看到下面那张透出来。
+- 第四张 `image_mode='RGB'` 并 `set_opacity(0.5)`，与另一张同图左右错开、只留一小段重叠：半透明的那张能透出下面那张，也能看清自身 0.5 的透明度变化。
 - 最后把 `get_pixel_array()` 的形状与 dtype 打成读数。
 
 <video src="assets/RTM output/15-图片与SVG-image.mp4" controls width="560"></video>

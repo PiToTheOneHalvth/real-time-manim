@@ -56,16 +56,17 @@ class ImageDemo(Scene):
         win.play(FadeIn(c), FadeIn(cap3), run_time=1.0)
 
         # —— set_opacity + image_mode：半透明叠在另一张上 ——
-        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(3.0).move_to([-1.4, -1.9, 0])   #参数 “image_mode”
-        e = ImageMobject(photo).scale_to_fit_width(3.0).move_to([-0.2, -1.9, 0])   #垫在下面的一张
+        # 两张图缩到 2.2 宽、左右分开只留一小段重叠：d 在上层半透明，重叠带能看到下面的 e 透出来。
+        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(2.2).move_to([-0.95, -1.95, 0])   #参数 “image_mode”
+        e = ImageMobject(photo).scale_to_fit_width(2.2).move_to([0.85, -1.95, 0])   #垫在下面的一张
         d.set_opacity(0.5)   #方法 “set_opacity(alpha)”
-        cap4 = Text("set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.3)
+        cap4 = Text("d: set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).move_to([-0.05, -3.05, 0])
         win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=1.2)
 
         # —— get_pixel_array：把像素数组的形状打成读数 ——
         arr = d.get_pixel_array()   #方法 “get_pixel_array()”
-        cap5 = Text("pixel_array %s %s" % (arr.shape, arr.dtype),
-                    font_size=18, color=GREY_B).next_to(e, DOWN, buff=1.0)
+        cap5 = Text("d.get_pixel_array() -> %s %s" % (arr.shape, arr.dtype),
+                    font_size=18, color=GREY_B).next_to(cap4, DOWN, buff=0.16)
         win.play(FadeIn(cap5), run_time=0.9)
         win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口

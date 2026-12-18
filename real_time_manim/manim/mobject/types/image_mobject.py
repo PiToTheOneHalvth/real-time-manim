@@ -4,6 +4,7 @@ from __future__ import annotations
 
 __all__ = ["AbstractImageMobject", "ImageMobject", "ImageMobjectFromCamera"]
 
+import copy
 import pathlib
 from typing import TYPE_CHECKING, Any
 
@@ -236,6 +237,29 @@ class ImageMobject(AbstractImageMobject):
             == int(self.orig_alpha_pixel_array.max())
         )
         super().__init__(scale_to_resolution, **kwargs)
+
+    def __deepcopy__(self, clone_from_id: dict[int, Any]) -> Self:
+        """Copy the image while keeping its scalar opacity state.
+
+        ``Mobject.__deepcopy__`` drops every ``_rtm_*`` attribute so GPU
+        texture caches and revision counters never leak into copies.  Two of
+        them are *style* rather than cache: ``_rtm_tex_opacity`` (written by
+        ``set_opacity``) and ``_rtm_uniform_alpha``.  Dropping them turned a
+        copied image's opacity back into the default 1.0, so a ``FadeIn`` of
+        ``d.set_opacity(0.5)`` interpolated 0 -> 1 and ended fully opaque
+        (report E19: RTM showed the semi-transparent overlay solid).
+        """
+        cls = self.__class__
+        result = cls.__new__(cls)
+        clone_from_id[id(self)] = result
+        keep = {"_rtm_tex_opacity", "_rtm_uniform_alpha"}
+        for k, v in self.__dict__.items():
+            if (isinstance(k, str) and k.startswith("_rtm_")
+                    and k not in keep):
+                continue
+            result.__dict__[k] = copy.deepcopy(v, clone_from_id)
+        result.original_id = str(id(self))
+        return result
 
     def get_pixel_array(self) -> PixelArray:
         """A simple getter method."""
