@@ -443,9 +443,53 @@ class MoveToTarget(Transform):
 class _MethodAnimation(MoveToTarget):
     def __init__(self, mobject: Mobject, methods: list[MethodWithArgs]) -> None:
         self.methods = methods
+        # Subobjects synthesised by `align_data` when the starting mobject has
+        # fewer submobjects than the method-built target (e.g. an empty Line
+        # morphing into a target that has an ArrowTip).  They drive the visual
+        # morph while the animation plays, but at finish the method re-adds the
+        # real target submobject; keeping the placeholders would leave a second,
+        # ghost copy behind (and the second `add_tip()` would shorten the line
+        # twice).  Remember them so finish() can drop them before re-applying
+        # the methods.
+        self._align_padding_ids: set[int] = set()
         super().__init__(mobject)
 
+    def begin(self) -> None:
+        mob = self.mobject
+        try:
+            before = {id(m) for m in mob.get_family()}
+        except Exception:
+            before = None
+        super().begin()
+        if before is not None:
+            try:
+                self._align_padding_ids = {
+                    id(m) for m in mob.get_family() if id(m) not in before
+                }
+            except Exception:
+                self._align_padding_ids = set()
+
+    def _drop_align_padding(self) -> None:
+        pad_ids = self._align_padding_ids
+        if not pad_ids:
+            return
+        stack = [self.mobject]
+        while stack:
+            m = stack.pop()
+            subs = getattr(m, "submobjects", None)
+            if not subs:
+                continue
+            kept = []
+            for sub in subs:
+                if id(sub) not in pad_ids:
+                    kept.append(sub)
+                    stack.append(sub)
+            if len(kept) != len(subs):
+                m.submobjects = kept
+        self._align_padding_ids = set()
+
     def finish(self) -> None:
+        self._drop_align_padding()
         for item in self.methods:
             item.method.__func__(self.mobject, *item.args, **item.kwargs)
         super().finish()
