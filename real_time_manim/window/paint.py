@@ -298,6 +298,13 @@ class PaintMixin:
                     # already drawn into it (report R10-5).
                     self._rasterise_camera_prefix(cam, roots, idx)
                 if id(mob) in fixed_ids:
+                    # Parked `shade_in_3d` faces were projected with the frame
+                    # viewport; flush them before the unrotated fixed-in-frame
+                    # swap below, or a pending Surface's faces are projected
+                    # flat (Cone/Sphere/Torus without a Cube in the scene).
+                    flush_run = getattr(self, '_face_run_flush', None)
+                    if flush_run is not None:
+                        flush_run()
                     saved = get_viewport()
                     set_viewport(Viewport((0.0, 0.0), DEFAULT_FRAME_HEIGHT))
                     try:

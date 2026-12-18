@@ -329,3 +329,84 @@ def test_a_different_anchor_re_derives_from_the_frame():
         got = view.project(float(c[0]), float(c[1]), W, H, float(c[2]))
         assert abs(got[0] - want[0]) < 1e-6 and abs(got[1] - want[1]) < 1e-6, (
             "anchor of %s drifted: %s vs %s" % (type(mob).__name__, got, want))
+
+
+def test_fixed_in_frame_root_flushes_pending_faces_before_unrotated_swap():
+    """A fixed caption must not drag pending Surface faces onto its own view.
+
+    ThreeDScene with only Surface roots (Cone/Sphere/Torus) plus a caption
+    pinned with ``add_fixed_in_frame_mobjects``: the root paint swaps in the
+    unrotated viewport for the caption.  If the previous Surface's parked face
+    run is still pending then, ``_prepare_face_run`` projects every face with
+    that unrotated viewport and the whole solid collapses to a flat top-down
+    shape.  The fixed-root branch must flush the run first.
+    """
+    from real_time_manim.camera_state import Viewport
+
+    class Host(PaintMixin):
+        def __init__(self):
+            self.events = []
+            self._skip_family_ids = None
+
+        def _glyph_run_begin(self):
+            pass
+
+        def _glyph_run_end(self):
+            pass
+
+        def _face_run_flush(self):
+            self.events.append(("flush", get_viewport()))
+
+        def _send(self, mob, angle=0.0, parent_alpha=1.0):
+            self.events.append(("send", get_viewport()))
+
+    frame = Viewport((0.0, 0.0), 8.0, rotation=np.eye(3))
+    host = Host()
+    mob = object()
+    saved = get_viewport()
+    set_viewport(frame)
+    try:
+        paint = host._root_paint(None, [mob], 0, mob, 0.0, {id(mob)}, set(),
+                                 None)
+        paint()
+    finally:
+        set_viewport(saved)
+
+    assert [e[0] for e in host.events] == ["flush", "send"], host.events
+    assert host.events[0][1] is frame, (
+        "the pending face run must flush on the rotated frame viewport")
+    assert host.events[1][1].rotation is None, (
+        "the caption itself still draws on the unrotated fixed viewport")
+
+
+def test_unfixed_surface_root_does_not_flush_anything_first():
+    from real_time_manim.camera_state import Viewport
+
+    class Host(PaintMixin):
+        def __init__(self):
+            self.events = []
+            self._skip_family_ids = None
+
+        def _glyph_run_begin(self):
+            pass
+
+        def _glyph_run_end(self):
+            pass
+
+        def _face_run_flush(self):
+            self.events.append("flush")
+
+        def _send(self, mob, angle=0.0, parent_alpha=1.0):
+            self.events.append("send")
+
+    frame = Viewport((0.0, 0.0), 8.0, rotation=np.eye(3))
+    host = Host()
+    mob = object()
+    saved = get_viewport()
+    set_viewport(frame)
+    try:
+        paint = host._root_paint(None, [mob], 0, mob, 0.0, set(), set(), None)
+        paint()
+    finally:
+        set_viewport(saved)
+    assert host.events == ["send"]
