@@ -91,7 +91,7 @@ def _stroke_length(name, args):
     if name == 'AddLine':
         return math.hypot(float(args[2]) - float(args[0]),
                           float(args[3]) - float(args[1]))
-    if name == 'AddLineStrip':
+    if name in ('AddLineStrip', 'AddLineStripF'):
         pts = list(args[0])
         m = int(args[2])
         return sum(math.hypot(float(pts[2 * i + 2]) - float(pts[2 * i]),
