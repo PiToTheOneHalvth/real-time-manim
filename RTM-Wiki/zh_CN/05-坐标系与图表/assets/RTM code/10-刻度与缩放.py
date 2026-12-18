@@ -36,8 +36,8 @@ class LogBaseDemo(Scene):
                   axis_config={"include_numbers": True},   #两轴都带刻度数字
                   y_axis_config={"scaling": LogBase(custom_labels=True)})   #参数 “scaling”：y 轴改对数刻度
         graph = ax.plot(lambda x: x**2,   #画 y=x^2：在对数 y 轴上会被“压扁”成一条上升曲线
-                        x_range=[0.001, 10],   #x_min 必须 > 0（LogBase 的 inverse_function 对 ≤0 抛 ValueError）
-                        use_smoothing=False)
+                        x_range=[0.001, 10, 0.01],   #x_min 必须 > 0（LogBase 的 inverse_function 对 ≤0 抛 ValueError）；0.01 步长加密采样，曲线平滑
+                        use_smoothing=False)   #密采样下保持折线忠实于函数，不再有肉眼可见折角
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #参数说明放标题下
         win.play(Create(ax), FadeIn(lab), run_time=1.5)   #坐标系与说明一起出场

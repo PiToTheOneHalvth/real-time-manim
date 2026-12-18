@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -60,8 +60,8 @@ class FunctionGraphDemo(Scene):
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   #余弦曲线
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   #正弦曲线
-        lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #方法说明标签
+        lab = MathTex(r"\mathrm{FunctionGraph}(\cos 3t)\ \text{vs}\ \mathrm{FunctionGraph}(\sin 3t)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   #方法说明标签（公式用 MathTex/Typst）
         win.play(Create(g1), run_time=1.6)   #画出余弦曲线
         win.play(Create(g2), run_time=1.6)   #画出正弦曲线（相差半格相位）
         win.play(FadeIn(lab), run_time=0.9)   #说明标签淡入
@@ -82,8 +82,10 @@ class ParametricCurveDemo(Scene):
         curve = ax.plot_parametric_curve(   #“plot_parametric_curve”：按参数方程画曲线
             lambda t: np.array([np.sin(3 * t), np.sin(4 * t), 0]),   #x=sin(3t)、y=sin(4t)
             t_range=[0, TAU], color=ORANGE)   #参数 “t_range” 经 **kwargs 传入
-        lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #参数说明标签
+        lab = VGroup(
+            Text("plot_parametric_curve", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(3t),\, \sin(4t))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   #API 名保留 Text，公式用 MathTex
         win.play(Create(ax), run_time=1.2)   #画出坐标系
         win.play(Create(curve), run_time=2.3)   #画出李萨如曲线
         win.play(FadeIn(lab), run_time=0.9)   #说明标签淡入

@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -60,8 +60,8 @@ class FunctionGraphDemo(Scene):
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # cosine curve
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # sine curve
-        lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # method summary label
+        lab = MathTex(r"\mathrm{FunctionGraph}(\cos 3t)\ \text{vs}\ \mathrm{FunctionGraph}(\sin 3t)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   # method summary label
         win.play(Create(g1), run_time=1.6)   # draw the cosine curve
         win.play(Create(g2), run_time=1.6)   # draw the sine curve (half a grid cell out of phase)
         win.play(FadeIn(lab), run_time=0.9)   # the summary label fades in
@@ -82,8 +82,10 @@ class ParametricCurveDemo(Scene):
         curve = ax.plot_parametric_curve(   # "plot_parametric_curve": draw a curve from a parametric equation
             lambda t: np.array([np.sin(3 * t), np.sin(4 * t), 0]),   # x=sin(3t), y=sin(4t)
             t_range=[0, TAU], color=ORANGE)   # the parameter "t_range" is passed through **kwargs
-        lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # parameter summary label
+        lab = VGroup(
+            Text("plot_parametric_curve", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(3t),\, \sin(4t))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   # parameter summary label
         win.play(Create(ax), run_time=1.2)   # draw the coordinate system
         win.play(Create(curve), run_time=2.3)   # draw the Lissajous curve
         win.play(FadeIn(lab), run_time=0.9)   # the summary label fades in

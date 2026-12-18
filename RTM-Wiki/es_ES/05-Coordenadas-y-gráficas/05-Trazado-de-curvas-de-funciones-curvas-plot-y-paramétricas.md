@@ -35,8 +35,8 @@ La misma función con una asíntota vertical se dibuja dos veces: la versión ro
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -97,8 +97,8 @@ No se crea ningún sistema de coordenadas; se superponen directamente dos `Funct
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -112,8 +112,8 @@ class FunctionGraphDemo(Scene):
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # curva del coseno
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # curva del seno
-        lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # etiqueta resumen del método
+        lab = MathTex(r"\mathrm{FunctionGraph}(\cos 3t)\ \text{vs}\ \mathrm{FunctionGraph}(\sin 3t)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   # etiqueta resumen del método
         win.play(Create(g1), run_time=1.6)   # dibujar la curva del coseno
         win.play(Create(g2), run_time=1.6)   # dibujar la curva del seno (desfasada media celda de la cuadrícula)
         win.play(FadeIn(lab), run_time=0.9)   # la etiqueta resumen aparece con un fundido
@@ -170,8 +170,8 @@ En un sistema de coordenadas enmarcado como un cuadrado, `np.array([sin(3t), sin
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -188,8 +188,10 @@ class ParametricCurveDemo(Scene):
         curve = ax.plot_parametric_curve(   # "plot_parametric_curve": dibujar una curva a partir de una ecuación paramétrica
             lambda t: np.array([np.sin(3 * t), np.sin(4 * t), 0]),   # x=sin(3t), y=sin(4t)
             t_range=[0, TAU], color=ORANGE)   # el parámetro "t_range" se pasa a través de **kwargs
-        lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # etiqueta resumen de parámetros
+        lab = VGroup(
+            Text("plot_parametric_curve", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(3t),\, \sin(4t))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   # etiqueta resumen de parámetros
         win.play(Create(ax), run_time=1.2)   # dibujar el sistema de coordenadas
         win.play(Create(curve), run_time=2.3)   # dibujar la curva de Lissajous
         win.play(FadeIn(lab), run_time=0.9)   # la etiqueta resumen aparece con un fundido

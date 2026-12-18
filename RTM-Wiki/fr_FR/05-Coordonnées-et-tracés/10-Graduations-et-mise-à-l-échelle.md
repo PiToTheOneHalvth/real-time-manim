@@ -69,7 +69,7 @@ class LogBaseDemo(Scene):
                   axis_config={"include_numbers": True},   #les deux axes portent des nombres de graduation
                   y_axis_config={"scaling": LogBase(custom_labels=True)})   #paramètre « scaling » : passe l’axe y en échelle logarithmique
         graph = ax.plot(lambda x: x**2,   #trace y=x^2 : sur un axe y logarithmique, la courbe est « écrasée » en une courbe montante
-                        x_range=[0.001, 10],   #x_min doit être > 0 (inverse_function de LogBase lève ValueError pour ≤0)
+                        x_range=[0.001, 10, 0.01],   #x_min doit être > 0 (inverse_function de LogBase lève ValueError pour ≤0)
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #place la légende sous le titre

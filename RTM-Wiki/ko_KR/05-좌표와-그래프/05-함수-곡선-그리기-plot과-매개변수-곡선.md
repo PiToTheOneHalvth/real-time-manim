@@ -35,8 +35,8 @@ def plot(self, function: Callable[[float], float], x_range: Sequence[float] | No
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -97,8 +97,8 @@ def __init__(self, function: Callable[[float], Any], x_range: tuple | None = Non
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -112,8 +112,8 @@ class FunctionGraphDemo(Scene):
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # 코사인 곡선
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # 사인 곡선
-        lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # 메서드 요약 레이블
+        lab = MathTex(r"\mathrm{FunctionGraph}(\cos 3t)\ \text{vs}\ \mathrm{FunctionGraph}(\sin 3t)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   # 메서드 요약 레이블
         win.play(Create(g1), run_time=1.6)   # 코사인 곡선을 그립니다
         win.play(Create(g2), run_time=1.6)   # 사인 곡선을 그립니다 (반 격자 칸 위상 차이)
         win.play(FadeIn(lab), run_time=0.9)   # 요약 레이블이 페이드 인합니다
@@ -170,8 +170,8 @@ def plot_parametric_curve(self, function: Callable[[float], np.ndarray],
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -188,8 +188,10 @@ class ParametricCurveDemo(Scene):
         curve = ax.plot_parametric_curve(   # "plot_parametric_curve": 매개변수 방정식에서 곡선을 그립니다
             lambda t: np.array([np.sin(3 * t), np.sin(4 * t), 0]),   # x=sin(3t), y=sin(4t)
             t_range=[0, TAU], color=ORANGE)   # 매개변수 "t_range"가 **kwargs를 통해 전달됩니다
-        lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # 매개변수 요약 레이블
+        lab = VGroup(
+            Text("plot_parametric_curve", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(3t),\, \sin(4t))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   # 매개변수 요약 레이블
         win.play(Create(ax), run_time=1.2)   # 좌표계를 그립니다
         win.play(Create(curve), run_time=2.3)   # 리사주 곡선을 그립니다
         win.play(FadeIn(lab), run_time=0.9)   # 요약 레이블이 페이드 인합니다

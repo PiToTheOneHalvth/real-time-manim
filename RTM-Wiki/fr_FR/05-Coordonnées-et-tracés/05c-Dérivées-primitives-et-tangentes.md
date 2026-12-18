@@ -37,8 +37,8 @@ On trace `y=x²` sur un `NumberPlane` avec une grille :
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, Dot, Line, Text, PI,
-    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, UP, DOWN, UR, DL, DR,
+    Scene, Axes, NumberPlane, Dot, Line, MathTex, Text, VGroup, PI,
+    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, TEAL, UP, DOWN, LEFT, RIGHT, UR, DL, DR,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -53,15 +53,15 @@ class TakePointDemo(Scene):
         ax = NumberPlane(x_range=[-2, 5, 1], y_range=[-1, 7, 1],   # système de coordonnées avec une grille
                          background_line_style={"stroke_opacity": 0.4})   # atténue les lignes de la grille pour qu'elles ne volent pas la vedette
         curve = ax.plot(lambda x: x**2, color=PURPLE_B)   # la parabole y=x²
-        lab = Text("i2gp(x) -> screen point   i2gc(x) -> data coords",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
+        lab = MathTex(r"\mathrm{i2gp}(x)\to\text{screen point}\;\; \mathrm{i2gc}(x)\to\text{data coords}",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and label arrive together
         win.play(Create(curve), run_time=1.5)   #draw the parabola
         x0 = 1.6   #x=1.6: at PI y≈9.87 is outside y_range, the dot would float off-frame
         pos = ax.input_to_graph_point(x=x0, graph=curve)   #"input_to_graph_point" (alias i2gp): the screen point at x
 
         dot = Dot(pos, color=YELLOW)   # une fois le point de l'écran en main, place directement un Dot
-        tag = Text("i2gp(%.1f)" % x0, font_size=24, color=YELLOW).next_to(dot, UR, buff=0.2)
+        tag = MathTex(r"\mathrm{i2gp}(%.1f)" % x0, font_size=32, color=YELLOW).next_to(dot, UR, buff=0.2)
         slope = 2 * x0   #derivative of f(x)=x², used to draw this tangent
         tan = Line(ax.c2p(x0 - 0.7, x0**2 - 0.7 * slope),
                    ax.c2p(x0 + 0.7, x0**2 + 0.7 * slope),
@@ -69,8 +69,8 @@ class TakePointDemo(Scene):
         win.play(FadeIn(dot), FadeIn(tag), Create(tan), run_time=0.9)   #dot, label and tangent fade in
 
         coords = ax.input_to_graph_coords(x=2.0, graph=curve)   # "input_to_graph_coords" (alias i2gc) : les coordonnées de données en x
-        tag2 = Text("i2gc(2.0)=(%.1f, %.1f)" % coords,   # affiche les coordonnées de données relues
-                    font_size=24, color=GREEN).next_to(ax.c2p(2, 4), DR, buff=0.3)
+        tag2 = MathTex(r"\mathrm{i2gc}(2.0)=(%.1f,\, %.1f)" % tuple(coords),   # affiche les coordonnées de données relues
+                       font_size=32, color=GREEN).next_to(ax.c2p(2, 4), DR, buff=0.3)
         win.play(FadeIn(tag2), run_time=0.9)   # les coordonnées de données relues apparaissent en fondu
         win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
@@ -129,8 +129,8 @@ Trois lignes sont tracées dans le même système de coordonnées :
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, Dot, Line, Text, PI,
-    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, UP, DOWN, UR, DL, DR,
+    Scene, Axes, NumberPlane, Dot, Line, MathTex, Text, VGroup, PI,
+    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, TEAL, UP, DOWN, LEFT, RIGHT, UR, DL, DR,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -145,8 +145,8 @@ class DerivativeDemo(Scene):
         ax = Axes(x_range=[-1, 2.5, 1], y_range=[-2, 7, 1],
                   x_length=9, y_length=5.5)   # cadrage qui englobe les trois courbes
         c1 = ax.plot(lambda x: x**2, color=PURPLE_B)   # la courbe d'origine y=x²
-        lab = Text("f=x^2   f'=2x   F=x^3/3 (y_intercept=0)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
+        lab = MathTex(r"f=x^2\ \ \ f'=2x\ \ \ F=x^3\text{/}3\ \ \ y_{\mathrm{intercept}}=0",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
         win.play(Create(c1), run_time=1.3)   # trace la courbe d'origine
 
@@ -220,8 +220,8 @@ Trois tangentes sont tracées en x=-2/0/2 sur la parabole douce `f=0.25x²+1` :
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, Dot, Line, Text, PI,
-    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, UP, DOWN, UR, DL, DR,
+    Scene, Axes, NumberPlane, Dot, Line, MathTex, Text, VGroup, PI,
+    YELLOW, PURPLE_B, GREEN, ORANGE, GREY_B, TEAL, UP, DOWN, LEFT, RIGHT, UR, DL, DR,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -237,11 +237,16 @@ class TangentDemo(Scene):
                   x_length=9, y_length=5.5)   # cadrage de la parabole douce
         f = lambda x: 0.25 * x**2 + 1   # une parabole plus douce, pour que les tangentes ne soient pas trop raides
         curve = ax.plot(f, color=PURPLE_B)   # la courbe d'origine
-        lab = Text("slope_of_tangent(x) + angle_of_tangent(x)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des méthodes
+        lab = VGroup(
+            Text("slope_of_tangent", font_size=24, color=GREY_B),
+            MathTex("(x) +", font_size=32, color=GREY_B),
+            Text("angle_of_tangent", font_size=24, color=GREY_B),
+            MathTex("(x)", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.08).to_edge(DOWN)   # étiquette récapitulative des méthodes
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   # le système de coordonnées et l'étiquette entrent ensemble
         win.play(Create(curve), run_time=1.5)   # trace la courbe
 
+        readouts = VGroup()
         for i, x0 in enumerate((-2, 0, 2)):   # draw a tangent at three positions
             s = ax.slope_of_tangent(x=x0, graph=curve)   # "slope_of_tangent" : la pente de la tangente, numériquement
             ang = ax.angle_of_tangent(x=x0, graph=curve)   # "angle_of_tangent" : l'angle entre la tangente et l'axe des x (radians)
@@ -250,8 +255,10 @@ class TangentDemo(Scene):
             pa = ax.c2p(x0 - half, f(x0) + s * (-half))   # extrapole les deux extrémités à partir de la pente
             pb = ax.c2p(x0 + half, f(x0) + s * half)
             tline = Line(pa, pb, color=GREEN)   # le segment de tangente
-            tag = Text("x=%+d  slope=%.1f  ang=%.2f rad" % (x0, s, ang),   # show the slope and the angle together
-                       font_size=22, color=GREY_B).move_to([4.9, 2.2 - i * 0.8, 0])   #readouts in the free right column, clear of the curve
+            tag = MathTex(r"x=%+d,\ \mathrm{slope}=%.1f,\ \mathrm{ang}=%.2f\ \mathrm{rad}" % (x0, s, ang),   # show the slope and the angle together
+                          font_size=26, color=GREY_B)
+            readouts.add(tag)
+            readouts.arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_corner(UR, buff=0.35).shift(DOWN * 0.9)   #readouts in the free right column, clear of the curve
             win.play(Create(tline), FadeIn(tag), run_time=1.0)   # la tangente et l'affichage entrent
         win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM

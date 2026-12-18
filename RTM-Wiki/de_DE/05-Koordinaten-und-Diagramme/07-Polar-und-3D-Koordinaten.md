@@ -57,8 +57,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -77,8 +77,10 @@ class PolarDemo(Scene):
                            ).add_coordinates()   #"add_coordinates": Radius-Zahlen + Winkelbeschriftungen
         rose = plane.plot_polar_graph(lambda th: 2 * np.sin(th * 5),   #"plot_polar_graph": eine Polarkurve für r=f(θ) zeichnen
                                       theta_range=[0, TAU], color=ORANGE)   #fünfblättrige Rose
-        lab = Text("plot_polar_graph(2*sin(5*theta))",
-                   font_size=18, color=GREY_B).to_edge(DOWN, buff=0.3)   #Beschriftung des Parameter-Untertitels
+        lab = VGroup(
+            Text("plot_polar_graph", font_size=18, color=GREY_B),
+            MathTex(r"(2\sin(5\theta))", font_size=24, color=GREY_B),
+        ).arrange(RIGHT, buff=0.04).to_edge(DOWN, buff=0.3)   #Beschriftung des Parameter-Untertitels
         win.play(Create(plane), FadeIn(lab), run_time=1.7)   #die Polar-Ebene (mit Beschriftungen) und der Untertitel erscheinen zusammen
         win.play(Create(rose), run_time=2.0)   #die Rosenkurve zeichnen
         win.play(Wait(1.6))   #0,1.6 s warten
@@ -140,8 +142,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -153,6 +155,7 @@ class ThreeDAxesDemo(ThreeDScene):
         win.scene = self   #das manim-Fenster "self" an das RTM-Fenster "win" binden
         self.play = win.play   #move_camera ruft self.play intern auf, daher zuerst verbinden
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #Seitentitel
+        self.add_fixed_in_frame_mobjects(title)
         win.play(Write(title), run_time=1.0)   #den Titel schreiben
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-4, 4, 1),   #Datenbereich der drei Achsen
@@ -160,8 +163,9 @@ class ThreeDAxesDemo(ThreeDScene):
         ax.add_coordinates(range(-2, 3), None, range(-4, 5, 2))   #"add_coordinates": Ticks für x/z angegeben, Standard für y
         d1 = Dot(ax.c2p(1, 1, 2), color=RED)   #"c2p": 3D-Datenkoordinaten -> Szenenpunkt
         d2 = Dot(ax.c2p(-2, 2, -3), color=GREEN)
-        lab = Text("ThreeDAxes + c2p(1,1,2) / c2p(-2,2,-3)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #Beschriftung des Methoden-Untertitels
+        lab = MathTex(r"\mathrm{ThreeDAxes} + \mathrm{c2p}(1,1,2)\ \text{/}\ \mathrm{c2p}(-2,2,-3)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   #Beschriftung des Methoden-Untertitels
+        self.add_fixed_in_frame_mobjects(lab)
         win.play(Create(ax), FadeIn(lab), run_time=1.5)   #die 3D-Achsen und der Untertitel erscheinen zusammen
         win.play(FadeIn(d1), FadeIn(d2), run_time=0.9)   #die beiden Raumpunkte werden eingeblendet
         self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #"move_camera": in eine 3D-Ansicht drehen, um die Tiefe zu zeigen
@@ -204,8 +208,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -223,8 +227,10 @@ class SurfaceDemo(ThreeDScene):
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-2, 2, 1))   #Datenbereich der drei Achsen
         surf = ax.plot_surface(lambda u, v: np.sin(u) * np.cos(v),   #"plot_surface": parametrische Oberfläche
                                u_range=(-3, 3), v_range=(-3, 3), resolution=(12, 12))   #u/v-Bereiche und Rasterauflösung
-        lab = Text("plot_surface(sin(u)*cos(v))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #Beschriftung des Methoden-Untertitels
+        lab = VGroup(
+            Text("plot_surface", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(u)\cos(v))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   #Beschriftung des Methoden-Untertitels
         self.add_fixed_in_frame_mobjects(lab)   #pin the caption too, so the camera cannot tilt it
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and caption arrive together
         win.play(FadeIn(surf), run_time=1.2)   #fade the surface in

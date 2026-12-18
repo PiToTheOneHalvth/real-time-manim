@@ -35,8 +35,8 @@ La même fonction avec une asymptote verticale est tracée deux fois : la versio
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -97,8 +97,8 @@ Aucun système de coordonnées n’est créé ; deux `FunctionGraph` sont superp
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -112,8 +112,8 @@ class FunctionGraphDemo(Scene):
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # courbe de cosinus
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # courbe de sinus
-        lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative de la méthode
+        lab = MathTex(r"\mathrm{FunctionGraph}(\cos 3t)\ \text{vs}\ \mathrm{FunctionGraph}(\sin 3t)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative de la méthode
         win.play(Create(g1), run_time=1.6)   # tracer la courbe de cosinus
         win.play(Create(g2), run_time=1.6)   # tracer la courbe de sinus (déphasée d’une demi-cellule de grille)
         win.play(FadeIn(lab), run_time=0.9)   # l’étiquette récapitulative apparaît en fondu
@@ -170,8 +170,8 @@ Dans un système de coordonnées cadré en carré, `np.array([sin(3t), sin(4t), 
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -188,8 +188,10 @@ class ParametricCurveDemo(Scene):
         curve = ax.plot_parametric_curve(   # « plot_parametric_curve » : tracer une courbe à partir d’une équation paramétrique
             lambda t: np.array([np.sin(3 * t), np.sin(4 * t), 0]),   # x=sin(3t), y=sin(4t)
             t_range=[0, TAU], color=ORANGE)   # le paramètre « t_range » est transmis via **kwargs
-        lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # étiquette récapitulative des paramètres
+        lab = VGroup(
+            Text("plot_parametric_curve", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(3t),\, \sin(4t))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   # étiquette récapitulative des paramètres
         win.play(Create(ax), run_time=1.2)   # tracer le système de coordonnées
         win.play(Create(curve), run_time=2.3)   # tracer la courbe de Lissajous
         win.play(FadeIn(lab), run_time=0.9)   # l’étiquette récapitulative apparaît en fondu
