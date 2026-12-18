@@ -113,12 +113,12 @@ RTM के अपने संस्करण में `remover=True` एक **
 
 #### उदाहरण: shift बहाव / scale सिकुड़न / target_position फ़ेड अवे
 
-पिछले खंड द्वारा छोड़े गए वर्ग और वृत्त को पहले स्थिर रूप से दृश्य में रखा जाता है, फिर दो `FadeOut` से प्रदर्शन किया जाता है:
+यह खंड केवल `FadeOut` कॉलों वाला कैप्शन और दोनों फ़ेड-आउट होने वाली वस्तुएँ सीधे स्थिर रूप से दृश्य में रखता है, फिर दो `FadeOut` दिखाता है (अब पिछले खंड का `FadeIn` टेक्स्ट या लेबल-स्वैप नहीं आता):
 
 - `FadeOut(sq, shift=UP, ...)` वर्ग को ऊपर की ओर बहा ले जाता है;
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` वृत्त को केंद्र की ओर फ़ेड होते हुए 30% तक सिकोड़ देता है।
 
-स्वैप लेबल को भी एक `FadeOut` के साथ नए लेबल से बदल दिया जाता है।
+कैप्शन में केवल दो `FadeOut` कॉल दिखते हैं; फ़ेड शुरू होने से पहले 0.9s तक वही रहता है।
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # पिछले खंड द्वारा छोड़ा गया सिग्नेचर लेबल
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # फ़ेड आउट करने वाला ऑब्जेक्ट "sq"
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # फ़ेड आउट करने वाला ऑब्जेक्ट "ci"
-        self.add(lab1, sq, ci)   # डेमो ऑब्जेक्ट पहले स्थिर रूप से दृश्य में डालें (इस उदाहरण का मुख्य कलाकार "FadeOut" है)
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # स्वैप लेबल (lab1 वाले ही स्थान पर)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # पुराना लेबल फ़ेड आउट होता है और नया उसी स्थान पर स्वैप होता है
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              # "*mobjects" में से एक
                     shift=UP,                        # पैरामीटर "shift": ऊपर की ओर बहकर बाहर जाता है
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # पैरामीटर "name"
             run_time=1.7, rate_func=linear,          # play-स्तर का "rate_func"
         )
-        win.play(FadeOut(l3), run_time=0.9)   # लेबल भी फ़ेड आउट होता है
+        win.play(FadeOut(lab), run_time=0.9)   # लेबल भी फ़ेड आउट होता है
         win.play(Wait(1.6))   # 1.6s रोकें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: पिछले खंड का "परिणाम" `self.add` के साथ सीधे दृश्य में रखा जाता है (इस खंड का मुख्य कलाकार फ़ेड आउट है, इसलिए प्रवेश को फिर से अभिनय करने की आवश्यकता नहीं है), और शुरुआत में एक `FadeOut(lab1)` पुराने लेबल को नए से स्वैप कर देता है।
+यह कोड क्या करता है: `self.add` केवल-`FadeOut` कैप्शन और दोनों वस्तुओं को सीधे स्थिर रूप से दृश्य में रखता है (इस खंड का मुख्य कलाकार फ़ेड आउट है, न प्रवेश दोहराना है न पिछले खंड का `FadeIn` टेक्स्ट आता है), 0.9s रुकने के बाद दोनों `FadeOut` एनिमेशन चलते हैं।
 
 फिर वर्ग `shift=UP` के साथ ऊपर की ओर बहता है और वृत्त `scale=0.3` के साथ 30% तक सिकुड़ता हुआ `target_position=ORIGIN` की ओर केंद्र की ओर फ़ेड होता है।
 

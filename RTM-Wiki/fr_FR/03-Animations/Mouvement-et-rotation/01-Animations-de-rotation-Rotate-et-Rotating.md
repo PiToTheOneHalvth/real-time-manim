@@ -50,7 +50,7 @@ class RotateDemo(Scene):
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # étiquette de signature
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # centre de rotation
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # carré bleu
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # fait apparaître l'étiquette et les formes en fondu
+        win.play(FadeIn(sig), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # fait apparaître l'étiquette et les formes en fondu
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # paramètre "angle / about_point"
                         run_time=2.5, rate_func=smooth))                        # paramètre "run_time / rate_func"
         win.play(Wait(1.6))   # maintient pour voir le résultat

@@ -113,12 +113,12 @@ FadeOut(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 
 #### 樣例：shift 飄出 / scale 縮出 / target_position 淡走
 
-上一段留下的方塊、圓先靜態擺進場景，再用兩條 `FadeOut` 分別演示：
+本段把只含 `FadeOut` 呼叫的簽名標籤與兩個待淡出對象直接靜態擺進場景，再用兩條 `FadeOut` 分別演示（不再帶上上一段的 `FadeIn` 文案）：
 
 - `FadeOut(sq, shift=UP, ...)` 讓方塊朝上飄走；
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` 讓圓一邊縮到三成大一邊淡向中心。
 
-換行標籤也順手用一條 `FadeOut` 換成新標籤。
+標籤上只出現 `FadeOut` 呼叫，留 0.9s 後開始淡出。
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
         win.play(Write(title), run_time=1.0)   #寫出標題
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #上一段演示留下的簽名標籤
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   #待淡出的對象 “sq”
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   #待淡出的對象 “ci”
-        self.add(lab1, sq, ci)   #演示對象先靜態進場景（本樣例的主角是 “FadeOut”）
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   #換行標籤（與 lab1 同槽位）
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   #舊標籤淡出、新標籤就地換上
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              #“*mobjects” 之一
                     shift=UP,                        #參數 “shift”：朝上飄出
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         #參數 “name”
             run_time=1.7, rate_func=linear,          #play 級 “rate_func”
         )
-        win.play(FadeOut(l3), run_time=0.9)   #標籤也淡出
+        win.play(FadeOut(lab), run_time=0.9)   #標籤也淡出
         win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
-這段代碼在做什麼：上一段的"結果"用 `self.add` 直接擺進場景（這段的主角是淡出，不用再演一遍進入），開場一條 `FadeOut(lab1)` 把舊標籤換成新標籤。
+這段代碼在做什麼：`self.add` 直接把只含 `FadeOut` 的標籤和兩個對象靜態擺進場景（這段的主角是淡出，不用再演一遍進入，也不會帶上上一段的 `FadeIn` 文案），停留 0.9s 後開始兩條淡出。
 
 接着方塊 `shift=UP` 朝上飄走，圓 `scale=0.3` 縮到三成大並 `target_position=ORIGIN` 淡向中心。
 

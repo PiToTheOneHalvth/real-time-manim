@@ -113,12 +113,12 @@ Algo como `shift=UP*2` pode criar um efeito de "afastar-se à deriva", e `target
 
 #### Exemplo: deriva com shift / encolhimento com scale / desaparecimento com target_position
 
-O quadrado e o círculo deixados pelo segmento anterior são primeiro colocados estaticamente na cena e depois demonstrados com dois `FadeOut`:
+Este segmento coloca estaticamente na cena o rótulo contendo apenas chamadas `FadeOut` e os dois objetos a desaparecer, e então demonstra dois `FadeOut` (não há mais o texto `FadeIn` do segmento anterior nem troca de rótulo):
 
 - `FadeOut(sq, shift=UP, ...)` faz o quadrado derivar para cima;
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` faz o círculo encolher para 30% enquanto desaparece em direção ao centro.
 
-O rótulo de troca também é alterado para um novo com um `FadeOut`.
+O rótulo mostra apenas as chamadas `FadeOut`; ele fica 0,9 s antes de os fade-outs começarem.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=1.0)   # escreve o título
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # o rótulo de assinatura deixado pelo segmento anterior
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # o objeto "sq" que fará fade out
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # o objeto "ci" que fará fade out
-        self.add(lab1, sq, ci)   # coloca os objetos de demonstração estaticamente na cena primeiro (o astro deste exemplo é o "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # o rótulo de troca (no mesmo espaço que lab1)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # o rótulo antigo faz fade out e o novo entra no lugar
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              # um dos "*mobjects"
                     shift=UP,                        # parâmetro "shift": deriva para fora para cima
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # parâmetro "name"
             run_time=1.7, rate_func=linear,          # "rate_func" no nível do play
         )
-        win.play(FadeOut(l3), run_time=0.9)   # o rótulo também faz fade out
+        win.play(FadeOut(lab), run_time=0.9)   # o rótulo também faz fade out
         win.play(Wait(1.6))   # pausa de 0,1.6 s
         win.close()   # fecha a janela RTM
 ```
 
-O que este código faz: o "resultado" do segmento anterior é colocado diretamente na cena com `self.add` (o astro deste segmento é o fade out, então não há necessidade de encenar a entrada novamente), e um `FadeOut(lab1)` no início troca o rótulo antigo por um novo.
+O que este código faz: `self.add` coloca diretamente na cena o rótulo apenas de `FadeOut` e os dois objetos (o astro é o fade out; não é preciso encenar a entrada de novo nem exibir o texto `FadeIn` anterior); após 0,9 s, as duas animações `FadeOut` começam.
 
 Em seguida, o quadrado com `shift=UP` deriva para cima, e o círculo com `scale=0.3` encolhe para 30% e com `target_position=ORIGIN` desaparece em direção ao centro.
 

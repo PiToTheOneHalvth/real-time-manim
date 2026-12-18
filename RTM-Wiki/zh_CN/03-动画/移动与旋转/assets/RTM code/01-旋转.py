@@ -38,7 +38,7 @@ class RotateDemo(Scene):
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #签名标签
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   #旋转中心点
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   #蓝色方块
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   #标签与图形淡入
+        win.play(FadeIn(sig), FadeIn(VGroup(pivot, sq)), run_time=0.9)   #标签原地淡入（不压标题），图形同步淡入
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   #参数 “angle / about_point”
                         run_time=2.5, rate_func=smooth))                        #参数 “run_time / rate_func”
         win.play(Wait(1.6))   #停留看结果

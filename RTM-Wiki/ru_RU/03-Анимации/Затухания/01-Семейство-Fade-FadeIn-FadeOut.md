@@ -113,12 +113,12 @@ FadeOut(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 
 #### Пример: уплывание shift / сжатие scale / затухание target_position
 
-Квадрат и круг, оставшиеся от предыдущего фрагмента, сначала статически помещаются в сцену, а затем демонстрируются двумя `FadeOut`:
+В этом фрагменте подпись только с вызовами `FadeOut` и два затухающих объекта сразу статически помещаются в сцену, затем демонстрируются два `FadeOut` (текста `FadeIn` из предыдущего фрагмента и замены подписи больше нет):
 
 - `FadeOut(sq, shift=UP, ...)` заставляет квадрат уплыть вверх;
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` заставляет круг сжаться до 30% и затухнуть в сторону центра.
 
-Подпись для замены также меняется на новую с помощью `FadeOut`.
+На подписи показаны только два вызова `FadeOut`; она держится 0,9 с перед началом затухания.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=1.0)   # выводим заголовок
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # подпись с сигнатурой, оставшаяся от предыдущего фрагмента
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # объект "sq" для затухания
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # объект "ci" для затухания
-        self.add(lab1, sq, ci)   # сначала статически помещаем демонстрационные объекты в сцену (главный герой этого примера — "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # подпись для замены (в том же слоте, что и lab1)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # старая подпись затухает, а новая сменяет её на месте
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              # один из "*mobjects"
                     shift=UP,                        # параметр "shift": уплывает вверх
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # параметр "name"
             run_time=1.7, rate_func=linear,          # "rate_func" уровня play
         )
-        win.play(FadeOut(l3), run_time=0.9)   # подпись тоже затухает
+        win.play(FadeOut(lab), run_time=0.9)   # подпись тоже затухает
         win.play(Wait(1.6))   # пауза 1.6 с
         win.close()   # закрываем окно RTM
 ```
 
-Что делает этот код: «результат» предыдущего фрагмента помещается прямо в сцену через `self.add` (главный герой этого фрагмента — затухание, поэтому не нужно ещё раз разыгрывать появление), а один `FadeOut(lab1)` в начале меняет старую подпись на новую.
+Что делает этот код: `self.add` сразу статически помещает в сцену подпись только с `FadeOut` и два объекта (главный герой — затухание, поэтому не нужно снова разыгрывать появление и показывать текст `FadeIn` из предыдущего фрагмента); через 0,9 с запускаются две анимации `FadeOut`.
 
 Затем квадрат с `shift=UP` уплывает вверх, а круг с `scale=0.3` сжимается до 30% и с `target_position=ORIGIN` затухает в сторону центра.
 

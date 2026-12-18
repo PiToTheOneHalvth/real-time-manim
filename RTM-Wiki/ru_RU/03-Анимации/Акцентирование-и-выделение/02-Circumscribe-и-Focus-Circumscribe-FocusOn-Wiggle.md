@@ -145,7 +145,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
         s1b = Text("    fade_out=True, time_width=0.3, buff=SMALL_BUFF,", font_size=28, color=GREY_B)
         s1c = Text("    color=PURE_YELLOW, run_time=2.5, stroke_width=6)", font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig1), run_time=1.0)
         cs1 = Circumscribe(
             lbl,                                     # параметр mobject ✓
             shape=Rectangle,                         # параметр shape=Rectangle (класс, а не экземпляр) ✓
@@ -162,13 +162,15 @@ class Page_02_Circumscribe_and_Focus(Scene):
         # поэтому self.add здесь становится идемпотентным запасным вариантом; clean_up_from_scene по-прежнему удаляет _frame по завершении.
         self.add(lbl, cs1._frame)
         win.play(cs1)
+        if cs1._frame in self.mobjects:
+            self.remove(cs1._frame)
         win.play(FadeOut(sig1), run_time=0.9)
 
         # —— шаг 2: Circumscribe(shape=Circle, fade_in=True) ——
         s2a = Text("Circumscribe(lbl, shape=Circle, fade_in=True,", font_size=30, color=GREY_B)
         s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=2.5)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
+        win.play(FadeIn(sig2), run_time=0.9)
         cs2 = Circumscribe(
             lbl,                                     # параметр mobject ✓
             shape=Circle,                            # параметр shape=Circle ✓ (по умолчанию Rectangle)
@@ -180,6 +182,8 @@ class Page_02_Circumscribe_and_Focus(Scene):
         )
         self.add(cs2._frame)
         win.play(cs2)
+        if cs2._frame in self.mobjects:
+            self.remove(cs2._frame)
         win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.9)
 
         # —— шаг 3: FocusOn(focus_point, opacity, color, run_time) ——
@@ -187,7 +191,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
         s3b = Text("         color=PURPLE, run_time=2.3)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         dot = Dot(radius=0.1, color=PURPLE).next_to(sig3, DOWN, buff=1.2)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.9)
+        win.play(FadeIn(sig3), run_time=0.9)
         self.add(dot)
         win.play(
             FocusOn(
@@ -206,7 +210,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
         s4c = Text("        rotate_about_point=None, run_time=2.5)", font_size=28, color=GREY_B)
         sig4 = VGroup(s4a, s4b, s4c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         wig = Text("Wiggle", font_size=52, color=GREEN).next_to(sig4, DOWN, buff=0.9)
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
+        win.play(FadeIn(sig4), run_time=0.9)
         self.add(wig)
         win.play(
             Wiggle(

@@ -50,7 +50,7 @@ class RotateDemo(Scene):
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 시그니처 라벨
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # 회전 중심
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # 파란 사각형
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # 라벨과 도형을 페이드 인합니다
+        win.play(FadeIn(sig), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # 라벨과 도형을 페이드 인합니다
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # 매개변수 "angle / about_point"
                         run_time=2.5, rate_func=smooth))                        # 매개변수 "run_time / rate_func"
         win.play(Wait(1.6))   # 결과를 보기 위해 잠시 유지합니다
