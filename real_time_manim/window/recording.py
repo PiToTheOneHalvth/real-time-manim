@@ -619,6 +619,12 @@ class RecordingMixin:
                 ctypes.c_int, ctypes.POINTER(ctypes.c_ubyte),
                 ctypes.c_int, ctypes.POINTER(ctypes.c_int)]
         self._fast_slot_bgra = slot_bgra
+        slot_bgra_ptr = getattr(self.dll, "GetReadbackSlotBGRA", None)
+        if slot_bgra_ptr is not None:
+            slot_bgra_ptr.restype = ctypes.c_void_p
+            slot_bgra_ptr.argtypes = [
+                ctypes.c_int, ctypes.POINTER(ctypes.c_int)]
+        self._fast_slot_bgra_ptr = slot_bgra_ptr
         pix_fmt = "bgra" if self._fast_raw_bgra else "bgr24"
         ffmpeg_cmd = fast_pipe_ffmpeg_args(w, h, fps, pix_fmt,
                                            self._fast_record_path,
@@ -1073,6 +1079,23 @@ class RecordingMixin:
         """Encode one buffered frame from the readback ring (see the DLL)."""
         w, h = self._fast_w, self._fast_h
         need = w * h * 4
+        out_size = ctypes.c_int(need)
+        # Zero-copy path: read the mapped staging slot directly and hand ffmpeg
+        # a memoryview (no 8 MB memcpy into a Python buffer).  Safe when the
+        # native ring has >= 8 slots (<=16 MiB/frame: 1080p/1440p have 8) and
+        # the writer queue holds at most 3 frames.  Builds without the export
+        # or huge (4K+) frames use the copy path below.
+        if need <= 16 * 1024 * 1024:
+            get_ptr = getattr(self, '_fast_slot_bgra_ptr', None)
+            if get_ptr is not None:
+                ptr = get_ptr(slot, ctypes.byref(out_size))
+                if ptr:
+                    if out_size.value != need:
+                        return None
+                    holder = (ctypes.c_ubyte * need).from_address(int(ptr))
+                    data = memoryview(holder)[:need]
+                    self._pipe_write(data, _copy=False)
+                    return data
         # Rotate four private staging buffers when the async writer is in use:
         # its queue holds at most two frames and one more is being written, so
         # slot k % 4 cannot still be in flight.  This lets the writer thread
@@ -1093,7 +1116,6 @@ class RecordingMixin:
             if buf is None or len(buf) < need:
                 buf = (ctypes.c_ubyte * need)()
                 self._fast_raw_buf = buf
-        out_size = ctypes.c_int(need)
         if not self._fast_slot_bgra(slot, buf, need, ctypes.byref(out_size)):
             # That slot holds no completed copy: the frame that would have
             # serviced it was skipped (resize / window gone).  Dropping it keeps

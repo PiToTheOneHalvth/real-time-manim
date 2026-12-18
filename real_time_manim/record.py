@@ -747,15 +747,31 @@ def _tail_logs(paths: List[str], codes: List[int], lines: int = 12) -> str:
 
 
 def _frame_count(path: str) -> int:
-    """Frame count of an mp4 (ffprobe), 0 when it cannot be read."""
-    try:
-        out = subprocess.run(
-            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
-             "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", path],
-            capture_output=True, text=True, encoding="utf-8").stdout.strip()
-        return int(out.splitlines()[0])
-    except (OSError, ValueError, IndexError):
-        return 0                        # no ffprobe / unreadable file: best effort
+    """Frame count of an mp4 (ffprobe), 0 when it cannot be read.
+
+    Read the container's ``nb_frames`` first: ``-count_frames`` decodes the
+    whole video just to report a number already in the mp4 header (1.1-1.3 s
+    for a 4 s 1080p60 clip on every ``fast_record_scene`` call).  Containers
+    without a declared count fall back to counting packets (no decoding), and
+    only then to ``-count_frames``.
+    """
+    def _probe(args, field):
+        try:
+            out = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "v:0"] + args
+                + ["-show_entries", "stream=" + field, "-of", "csv=p=0", path],
+                capture_output=True, text=True, encoding="utf-8").stdout.strip()
+            first = out.splitlines()[0].strip() if out else ""
+            return int(first) if first and first != "N/A" else None
+        except (OSError, ValueError, IndexError):
+            return None
+
+    n = _probe([], "nb_frames")
+    if not n:
+        n = _probe(["-count_packets"], "nb_read_packets")
+    if not n:
+        n = _probe(["-count_frames"], "nb_read_frames")
+    return n or 0
 
 
 # --------------------------------------------------------------------------

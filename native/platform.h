@@ -144,6 +144,10 @@ RTM_EXPORT int SaveScreenshotRawBGRA(unsigned char *out, int out_cap, int *out_s
 // SaveScreenshotRawBGRA path.
 RTM_EXPORT int SaveScreenshotSlotBGRA(int slot, unsigned char *out,
                                                  int out_cap, int *out_size);
+// Zero-copy variant of SaveScreenshotSlotBGRA: returns the mapped staging
+// address for a ready slot (caller consumes before the ring wraps; 8 slots at
+// <=16 MiB/frame).  Optional: builds without it fall back to the copy path.
+RTM_EXPORT const unsigned char *GetReadbackSlotBGRA(int slot, int *out_size);
 
 #if defined(__APPLE__)
 // macOS only: probe whether the rendered image can go to VideoToolbox
