@@ -170,3 +170,58 @@ def test_standalone_text_subpixel_outline_rides_alpha():
         assert float(a[5]) == pytest.approx(0.0, abs=1e-9)
         assert float(a[10]) == pytest.approx(1.0, abs=1e-9)
         assert float(a[13]) == pytest.approx(0.81, abs=1e-3)
+
+
+def test_native_subpixel_zero_width_stroke_is_tessellated():
+    """A show_stroke path with stroke_width == 0 and alpha coverage must draw.
+
+    The text writer uses width 0 + alpha below 1 px; BuildVerticesFromBezierPathAt
+    used to skip `stroke_width == 0`, dropping the whole outline tail.
+    """
+    import ctypes
+    from pathlib import Path
+
+    base = Path(REPO) / "real_time_manim"
+    names = (["vulkan_core.dll"] if sys.platform.startswith("win")
+             else ["vulkan_core.dylib"] if sys.platform == "darwin"
+             else ["vulkan_core.so"])
+    lib = None
+    for name in names:
+        for cand in (base / name, Path(REPO) / "dist" / "release" / name):
+            if cand.exists():
+                try:
+                    lib = ctypes.CDLL(str(cand))
+                    break
+                except OSError:
+                    lib = None
+        if lib is not None:
+            break
+    if lib is None or not hasattr(lib, "RtmTest_VertexCount"):
+        pytest.skip("native library without headless probes")
+    lib.RtmTest_SetSurfaceSize.argtypes = [ctypes.c_uint, ctypes.c_uint]
+    lib.RtmTest_ResetFrame.argtypes = []
+    lib.RtmTest_VertexCount.restype = ctypes.c_uint
+    lib.BuildVerticesFromBezierPaths.argtypes = []
+    lib.AddBezierPath.argtypes = [
+        ctypes.POINTER(ctypes.c_float), ctypes.c_int,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float,
+        ctypes.c_float, ctypes.c_int, ctypes.c_int, ctypes.c_float,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float,
+    ]
+    lib.RtmTest_SetSurfaceSize(64, 64)
+    lib.RtmTest_ResetFrame()
+    # Two straight cubics (8 points: one horizontal, one vertical stroke).
+    flat = [5, 5, 0, 20, 5, 0, 35, 5, 0, 50, 5, 0,
+            50, 5, 0, 50, 15, 0, 50, 25, 0, 50, 35, 0]
+    arr = (ctypes.c_float * len(flat))(*flat)
+    lib.AddBezierPath(
+        arr, 8,
+        255, 255, 255, 0.0,          # stroke_width 0 (sub-pixel tail)
+        255, 255, 255, 0.0,
+        1.0, 1, 0, 0.81,             # progress, show_stroke, show_fill, alpha
+        255, 255, 255, 0.0, 0.0, 0.0, 0.0)
+    lib.BuildVerticesFromBezierPaths()
+    assert int(lib.RtmTest_VertexCount()) > 0, (
+        "a zero-width, alpha-covered Write outline stroke emitted no vertices")
