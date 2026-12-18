@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""11-屏幕框架与横幅.md 三个样例的完整源码（与页面里的代码块逐字一致）。
+"""11-屏幕框架与横幅.md 两个样例的完整源码（与页面里的代码块逐字一致）。
 
 跑法：python 11-屏幕框架与横幅.py <片段名>...
-不带参数就渲染全部片段，并拼出页面里的三条样例视频（输出到上一级 assets/）。
+不带参数就渲染全部片段，并拼出页面里的两条样例视频（输出到上一级 assets/）。
 """
 import os
 import subprocess
@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Text, ScreenRectangle, FullScreenRectangle, ManimBanner,
-    BLUE, GREEN, GREY_B, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
+    Scene, Square, Text, ScreenRectangle, FullScreenRectangle,
+    BLUE, GREEN, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -58,40 +58,14 @@ class FullScreenDemo(Scene):
         win.close()   #关闭 RTM 窗口
 
 
-# ===== 样例 3：ManimBanner ===============================================
-class BannerDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   #创建一个 RTM 窗口
-        win.scene = self   #将名为 “self” 的 manim 窗口，绑定给名为 “win” 的 RTM 窗口
-        banner = ManimBanner(dark_theme=True)   #深色主题横幅
-        banner.scale(0.8)   #必须用覆写的 scale：会同步缩放尚未挂载的字母组
-        banner.to_edge(DOWN, buff=0.8)   #放到下方
-        print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   #常用属性
-        self.add(banner)   #进场景
-        cap = Text("ManimBanner：ManimCE 自带的品牌横幅，字母拼的就是 Manim", font_size=22,
-                   color=GREY_B).to_edge(UP)   #说明这块横幅是什么，不是“私货”
-        self.add(cap)
-        win.play(banner.create(run_time=2.0))   #logo 图形旋转飞入 + 字母 M 淡入
-        win.play(banner.expand(run_time=1.7, direction="center"))   #展开成完整 “manim” 横幅
-        try:
-            banner.expand(direction="up")   #非法 direction 抛 ValueError
-        except ValueError as exc:
-            print("expand 非法 direction ->", str(exc)[:50])
-        print("anim 属性 =", getattr(banner, "anim", None) is not None)   #展开后才挂上 anim
-        win.play(Wait(1.6))   #进行 1.6s 的等待
-        win.close()   #关闭 RTM 窗口
-
-
 SCENES = [
     ("screen_rect", ScreenRectDemo),
     ("fullscreen", FullScreenDemo),
-    ("banner", BannerDemo),
 ]
 
 PAIRS = [
     ("screen_rect", ["screen_rect"]),
     ("fullscreen", ["fullscreen"]),
-    ("banner", ["banner"]),
 ]
 
 PAGE = "11-屏幕框架与横幅"

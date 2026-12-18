@@ -33,14 +33,14 @@ class AddUpdaterDemo(Scene):
         self.add(sq)   #进场景（带 updater 的对象必须进场景才会被驱动）
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #时间型 f(mob, dt)：每秒转 90°
         sq.add_updater(spin)   #挂上更新器
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #读数标签
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #非时间型 f(mob)：每帧读方块包围盒宽度
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #读数标签
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #非时间型 f(mob)：每帧写固定边长 1.00（不读随旋转变化的包围盒宽，数字不乱跳）
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #非时间型：标签跟着方块走
         lbl.add_updater(val)   #默认追加到列表末尾
         lbl.add_updater(pos, index=0, call_updater=True)   #插到开头，且挂载时立即执行一次
         self.add(lbl)   #标签进场景
-        win.play(Wait(1.7))   #停留 1.7 秒：方块持续旋转、数字持续刷新
-        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #动画期间 updater 照常驱动
+        win.play(Wait(1.7))   #停留 1.7 秒：方块持续旋转、数字保持固定 1.00
+        win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #动画期间 updater 照常驱动，标签跟着方块平移
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 

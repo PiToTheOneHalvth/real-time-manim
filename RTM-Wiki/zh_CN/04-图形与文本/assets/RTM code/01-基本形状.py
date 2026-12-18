@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
-    Circle, Dot, Square, Text, DashedLine,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
     BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
     UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
     Create, FadeIn, Write,
@@ -104,11 +104,13 @@ class CircleDotDemo(Scene):
         # —— Circle.surround()：把圆缩放到包住任意对象 ——
         sq = Square(side_length=1.3, color=GREEN, fill_opacity=0.4).shift(LEFT * 4.2)   #被包住的方块
         cir = Circle(radius=0.55, color=BLUE, stroke_width=7).shift(LEFT * 4.2 + UP * 1.7)   #初始圆不套着方块
-        l1 = Text("Circle.surround()", font_size=24, color=GREY_B)
-        l1.next_to(sq, DOWN, buff=0.5)   #标签放在方块下方
+        l1 = VGroup(
+            Text("Circle.surround(sq,", font_size=22, color=GREY_B),
+            Text("buffer_factor=1.4)", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(sq, DOWN, buff=1.0)   #两行标签放到圆环下方，避免被圆环压住或超出左边界
         self.add(sq)   #方块先静态进场景
         win.play(FadeIn(cir), run_time=1.0)   #先看到“没套住”的小圆
-        win.play(cir.animate.surround(sq), run_time=1.5)   #圆移动缩放，刚好包住方块（1.2 倍余量）
+        win.play(cir.animate.surround(sq, buffer_factor=1.4), run_time=1.5)   #圆移动缩放，宽松包住方块（默认 1.2 更贴边，1.4 留出明显空隙）
         win.play(FadeIn(l1), run_time=0.8)   #标签淡入
         pdot = Dot(cir.point_at_angle(45 * DEGREES), radius=0.07, color=YELLOW)   #在圆上 45° 处取一个点
         win.play(FadeIn(pdot), run_time=0.8)   #点出圆上的点
