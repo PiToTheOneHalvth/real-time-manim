@@ -417,6 +417,13 @@ class PaintMixin:
                     # already drawn into it (report R10-5).
                     self._rasterise_camera_prefix(cam, roots, idx)
                 if id(mob) in fixed_ids:
+                    # Parked `shade_in_3d` faces were projected with the frame
+                    # viewport; flush them before the unrotated fixed-in-frame
+                    # swap below, or a pending Surface's faces are projected
+                    # flat (Cone/Sphere/Torus without a Cube in the scene).
+                    flush_run = getattr(self, '_face_run_flush', None)
+                    if flush_run is not None:
+                        flush_run()
                     saved = get_viewport()
                     set_viewport(Viewport((0.0, 0.0), DEFAULT_FRAME_HEIGHT))
                     try:
@@ -1301,7 +1308,8 @@ class PaintMixin:
         the mitre-room repair runs on the finished contour.  None means the
         walk split the contour (the batched sender cannot express that).
         """
-        from real_time_manim.render.text.vmobject import _mitre_room_filter
+        from real_time_manim.render.text.vmobject import (
+            _cubic_stroke_samples, _mitre_room_filter)
         run_pts = []
         prev = None
         for si in range(4):
@@ -1313,16 +1321,8 @@ class PaintMixin:
             if (prev is not None
                     and (p0x - prev[0]) ** 2 + (p0y - prev[1]) ** 2 > 40.0):
                 return None                          # a split contour
-            cpoly = (math.hypot(p1x - p0x, p1y - p0y)
-                     + math.hypot(p2x - p1x, p2y - p1y)
-                     + math.hypot(p3x - p2x, p3y - p2y))
-            chord = math.hypot(p3x - p0x, p3y - p0y)
-            if cpoly - chord <= 0.5:
-                seg_samples = 1
-            else:
-                est = (cpoly + chord) * 0.5
-                seg_samples = int(max(8.0, min(256.0,
-                                               math.ceil(est / 3.0))))
+            seg_samples = _cubic_stroke_samples(
+                p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y)
             for s in range(seg_samples + 1):
                 t = s / seg_samples
                 u = 1.0 - t
@@ -1418,20 +1418,33 @@ class PaintMixin:
         # scalar sampling walk.  Both go through the same mitre-room repair --
         # vectorised first for the anchor runs, and the scalar filter for the
         # few corners that sit within the 1e-6 band around its cut-offs.
+        from real_time_manim.render.text.vmobject import STROKE_STRAIGHT_PX
         p = paths.astype(np.float64)
         anchors = p[:, (0, 3, 7, 11, 15), :2]
         segs = p.reshape(n, 4, 4, 3)[:, :, :, :2]
         a0, a1 = segs[:, :, 0], segs[:, :, 1]
         a2, a3 = segs[:, :, 2], segs[:, :, 3]
-        cpoly = (np.linalg.norm(a1 - a0, axis=2)
-                 + np.linalg.norm(a2 - a1, axis=2)
-                 + np.linalg.norm(a3 - a2, axis=2))
+        dx = a3[:, :, 0] - a0[:, :, 0]
+        dy = a3[:, :, 1] - a0[:, :, 1]
         chord = np.linalg.norm(a3 - a0, axis=2)
-        flat_metric = cpoly - chord
-        # 0.5 is the walk's cutoff; keep a band around it on the exact scalar
-        # path so a rounding difference cannot pick a different sample count.
-        curved = np.any(flat_metric >= 0.55, axis=1)
-        ambiguous = np.any((flat_metric > 0.45) & (flat_metric < 0.55), axis=1)
+        safe = np.maximum(chord, 1e-9)
+        off1 = np.abs(dx * (a0[:, :, 1] - a1[:, :, 1])
+                      - (a0[:, :, 0] - a1[:, :, 0]) * dy) / safe
+        off2 = np.abs(dx * (a0[:, :, 1] - a2[:, :, 1])
+                      - (a0[:, :, 0] - a2[:, :, 0]) * dy) / safe
+        zero = chord <= 1e-9
+        if np.any(zero):
+            off1 = np.where(zero, np.hypot(a1[:, :, 0] - a0[:, :, 0],
+                                          a1[:, :, 1] - a0[:, :, 1]), off1)
+            off2 = np.where(zero, np.hypot(a2[:, :, 0] - a0[:, :, 0],
+                                          a2[:, :, 1] - a0[:, :, 1]), off2)
+        flat_metric = np.maximum(off1, off2)
+        # Pure distance test, same cutoff as the scalar walk; keep a narrow
+        # band around it on the exact scalar path so rounding cannot pick a
+        # different sample count.
+        curved = np.any(flat_metric > STROKE_STRAIGHT_PX + 1e-6, axis=1)
+        ambiguous = np.any((flat_metric > STROKE_STRAIGHT_PX - 1e-6)
+                           & (flat_metric < STROKE_STRAIGHT_PX + 1e-6), axis=1)
         dups = np.any((np.abs(np.diff(anchors, axis=1)) < 1e-3).all(axis=2),
                       axis=1)
         closed = ((np.abs(anchors[:, 0, 0] - anchors[:, 4, 0]) < 1e-3)
@@ -1575,6 +1588,8 @@ class PaintMixin:
                                        w, h)
         xy = np.stack([sx, sy], axis=1).reshape(n, 4, 2)
         # same sampling rule as _small_path_chords
+        from real_time_manim.render.text.vmobject import (
+            STROKE_SAMPLE_STEP_PX, STROKE_STRAIGHT_PX)
         p0 = xy[:, 0]
         p1 = xy[:, 1]
         p2 = xy[:, 2]
@@ -1586,13 +1601,21 @@ class PaintMixin:
         with np.errstate(divide='ignore', invalid='ignore'):
             dvx = p3[:, 0] - p0[:, 0]
             dvy = p3[:, 1] - p0[:, 1]
+            safe = np.maximum(chord, 1e-9)
             off1 = np.abs(dvx * (p0[:, 1] - p1[:, 1])
-                          - (p0[:, 0] - p1[:, 0]) * dvy) / chord
+                          - (p0[:, 0] - p1[:, 0]) * dvy) / safe
             off2 = np.abs(dvx * (p0[:, 1] - p2[:, 1])
-                          - (p0[:, 0] - p2[:, 0]) * dvy) / chord
-        straight = (chord > 1e-9) & (np.maximum(off1, off2) <= 0.75)
+                          - (p0[:, 0] - p2[:, 0]) * dvy) / safe
+        zero = chord <= 1e-9
+        if np.any(zero):
+            off1 = np.where(zero, np.hypot(p1[:, 0] - p0[:, 0],
+                                          p1[:, 1] - p0[:, 1]), off1)
+            off2 = np.where(zero, np.hypot(p2[:, 0] - p0[:, 0],
+                                          p2[:, 1] - p0[:, 1]), off2)
+        straight = np.maximum(off1, off2) <= STROKE_STRAIGHT_PX
         est = (cpoly + chord) * 0.5
-        segs = np.maximum(8, np.minimum(256, np.ceil(est / 3.0))).astype(int)
+        segs = np.maximum(8, np.minimum(256, np.ceil(
+            est / STROKE_SAMPLE_STEP_PX))).astype(int)
         segs = np.where(straight, 1, segs)
         srgbas = np.stack([np.asarray(m.stroke_rgbas[0], dtype=float)
                            for m in mobs])
@@ -3174,6 +3197,16 @@ class PaintMixin:
                 pg_gs = getattr(mob, '_grow_scale', None)
                 pg_gp = getattr(mob, '_grow_point', None)
                 for sub in mob.submobjects:
+                    # A detached fade wrapper (TransformMatchingShapes'
+                    # mismatched source parts) parks its animated opacity on
+                    # the glyph leaves, not on the Text root.  The old direct
+                    # send passed the root alpha to every glyph, so those parts
+                    # stayed fully opaque until clean_up popped them off --
+                    # the target text overlaid the untouched source for the
+                    # whole crossfade.
+                    sub_a = a * float(get_anim_opacity(sub))
+                    if sub_a <= 0.0:
+                        continue
                     need_gs = pg_gs is not None and not hasattr(sub, '_grow_scale')
                     need_gp = pg_gp is not None and not hasattr(sub, '_grow_point')
                     if need_gs:
@@ -3181,7 +3214,7 @@ class PaintMixin:
                     if need_gp:
                         sub._grow_point = pg_gp
                     self._cached_vmobject_leaf(
-                        sub, a, w, h, 0.0, parent_offset, is_text=True)
+                        sub, sub_a, w, h, 0.0, parent_offset, is_text=True)
                     if need_gs:
                         del sub._grow_scale
                     if need_gp:

@@ -183,9 +183,14 @@ def mux_audio(mp4_path, wav_path):
     """Copy the video stream and attach `wav_path` as AAC.  Replaces the file."""
     tmp = mp4_path + ".withaudio.mp4"
     try:
+        try:
+            from real_time_manim.window.recording import faststart_output_args
+            tag_args = faststart_output_args(mp4_path)
+        except Exception:
+            tag_args = []
         proc = subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", mp4_path, "-i", wav_path,
-             "-c:v", "copy", "-c:a", "aac", "-shortest", tmp],
+             "-c:v", "copy", "-c:a", "aac", "-shortest"] + tag_args + [tmp],
             capture_output=True, text=True)
     except OSError:
         return False

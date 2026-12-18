@@ -352,6 +352,32 @@ def _fit_capture_filter(cap_w, cap_h, out_w, out_h):
             % (cap_w, band, y, out_w, out_h))
 
 
+_FASTSTART_EXTS = (".mp4", ".m4v", ".mov")
+
+
+def faststart_output_args(out_path):
+    """Output flags that put the MP4 index at the front by default.
+
+    Without this the recorder pipes frames into ffmpeg while ffmpeg only knows
+    the final size at EOF, so it writes ``moov`` after ``mdat``.  Local players
+    read the file fine, but a browser or Windows preview cannot report the
+    duration or seek until the whole file has been fetched, which shows up as
+    a 0:00 video.  ``RTM_FASTSTART=0`` restores the historical byte-for-byte
+    layout for the frozen benchmark baselines (the encoded streams are the
+    same either way).
+    """
+    try:
+        off = os.environ.get("RTM_FASTSTART", "1").strip().lower() in (
+            "0", "false", "no", "off")
+    except Exception:
+        off = False
+    if off:
+        return []
+    if os.path.splitext(str(out_path))[1].lower() not in _FASTSTART_EXTS:
+        return []
+    return ["-movflags", "+faststart"]
+
+
 def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
                           video_filter=None, encoder=None, crf=None,
                           preset=None, bitrate=None, vaapi_device=None):
@@ -382,8 +408,10 @@ def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
 
     ``encoder`` / ``crf`` / ``preset`` / ``bitrate`` / ``vaapi_device`` select
     the codec; see :func:`resolve_encoder`.  Every one of them defaults to the
-    environment, then to x264 ``-crf 18 -preset fast``, so an argument-free call
-    is byte-for-byte the command the published numbers were recorded with.
+    environment, then to x264 ``-crf 18 -preset fast``, keeping the published
+    encoder defaults.  MP4/MOV outputs get ``-movflags +faststart`` by default
+    (see :func:`faststart_output_args`); ``RTM_FASTSTART=0`` restores the old
+    EOF-index layout for the frozen byte baselines.
     """
     before_input, filter_tail, codec_args, software_frames = encoder_pipeline(
         encoder, crf, preset, bitrate, vaapi_device)
@@ -401,6 +429,7 @@ def fast_pipe_ffmpeg_args(width, height, fps, pix_fmt, out_path, threads=None,
         args += ["-pix_fmt", "yuv420p"]
     args += ["-vf", ",".join(filters), "-color_range", "pc"]
     args += codec_args
+    args += faststart_output_args(out_path)
     if threads is not None:
         args += ["-threads", str(int(threads))]
     args.append(out_path)
@@ -1631,6 +1660,7 @@ class RecordingMixin:
             cmd += ["-pix_fmt", "yuv420p"]
         cmd += ["-vf", video_filter]
         cmd += codec_args
+        cmd += faststart_output_args(output)
         threads = self._encoder_kwargs().get("threads")
         if threads is not None:
             cmd += ["-threads", str(int(threads))]
