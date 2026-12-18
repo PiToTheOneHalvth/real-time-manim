@@ -38,7 +38,7 @@ class RateCurveCommonDemo(Scene):
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=1.0)   #写出标题
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #绘图区：横 t 从左到右、纵 f(t) 从下到上
+        x0, x1, y0, y1 = -4.25, 2.45, -2.95, 0.45   #居中绘图区：横 t 从左到右、纵 f(t) 从下到上
         lo, hi = -0.05, 1.05   #纵轴显示范围（上下各留 5% 余量）
 
         def plot(f, color):   #把速率函数画成曲线：屏幕横坐标反算回 t，再把 f(t) 映射进绘图区
@@ -66,7 +66,8 @@ class RateCurveCommonDemo(Scene):
         cols = [GREY_B, BLUE, GREEN, RED]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #第 i 条曲线
-            lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #右侧同色图例
+            lab = Text(nm, font_size=17, color=c)   #右侧同色图例：左对齐，和曲线终点留出间距
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])
             win.play(Create(g), run_time=1.2)   #逐条把曲线画出来
             win.play(FadeIn(lab), run_time=0.7)   #补上它的名字
         win.play(Wait(1.6))   #进行 1.6s 的等待
@@ -81,7 +82,7 @@ class RateCurveFactoryDemo(Scene):
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=1.0)   #写出标题
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #绘图区
+        x0, x1, y0, y1 = -4.85, 1.85, -2.95, 0.45   #居中绘图区
         lo, hi = -1.1, 1.4   #这一组会冲出 0~1（wiggle 来回摆、ease 有回拉），范围放宽
 
         def ypos(v):   #把一个 f 值换算成场景 y 坐标（刻度标签用）
@@ -113,7 +114,8 @@ class RateCurveFactoryDemo(Scene):
         cols = [PURPLE, RED, YELLOW, TEAL]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #第 i 条曲线
-            lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #右侧同色图例
+            lab = Text(nm, font_size=16, color=c)   #右侧同色图例：左对齐，和曲线终点留出间距
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])
             win.play(Create(g), run_time=1.2)   #逐条把曲线画出来
             win.play(FadeIn(lab), run_time=0.7)   #补上它的名字
         win.play(Wait(1.6))   #进行 1.6s 的等待
