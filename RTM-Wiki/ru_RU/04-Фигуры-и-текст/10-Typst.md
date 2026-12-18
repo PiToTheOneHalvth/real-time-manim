@@ -16,7 +16,7 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 
 | Параметр | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `typst_code` | `str` | обязательный | исходный код Typst; математика заключается в `$...$` (например, `"The area is $pi r^2$"`) |
+| `typst_code` | `str` | обязательный | исходный код Typst; математика заключается в `$...$` (например, `"The area is\n$ pi r^2 $"`) |
 | `font_size` | `float` | `48` | размер шрифта; в примере используются 40 / 36 |
 | `typst_preamble` | `str` | `""` | **определения, добавляемые перед** исходным кодом (`#set`, `#let` и т. п.); в примере с его помощью задаётся размер текста |
 | `color` | `ManimColor \| None` | `None` | общий цвет; в примере используется `TEAL` |
@@ -49,7 +49,7 @@ class TypstDemo(Scene):
         win.play(Write(title), run_time=0.9)   # написать заголовок
 
         # —— по умолчанию: font_size=48, по центру; синтаксис Typst ($...$ содержит математику) ——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # параметр "typst_code / font_size"
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   # параметр "typst_code / font_size"
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width: общий цвет и обводка ——

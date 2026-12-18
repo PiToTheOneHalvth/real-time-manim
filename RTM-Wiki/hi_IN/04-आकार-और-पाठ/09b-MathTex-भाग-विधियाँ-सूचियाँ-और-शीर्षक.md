@@ -27,7 +27,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -88,7 +88,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -148,7 +148,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -208,7 +208,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -278,7 +278,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -317,13 +317,13 @@ class PartsDemo(Scene):
 ### `BulletedList`
 
 ```python
-def __init__(self, *items: str, buff: float = MED_LARGE_BUFF, dot_scale_factor: float = 2, tex_environment: str | None = None, **kwargs) -> None:
+def __init__(self, *items: str, buff: float = MED_LARGE_BUFF, dot_scale_factor: float = 2, tex_environment: str | None = None, dot_buff: float = SMALL_BUFF, **kwargs) -> None:
 ```
 
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
 | `*items` | `str...` | आवश्यक | प्रति आइटम एक स्ट्रिंग; उदाहरण तीन / तीन आइटम इस्तेमाल करता है |
-| `buff` | `float` | `MED_LARGE_BUFF` (0.5) | आइटम स्पेसिंग; तुलना के लिए उदाहरण इसे `0.3 ×` तक कसता है |
+| `buff` | `float` | `MED_LARGE_BUFF` (0.5) | आइटम स्पेसिंग; तुलना के लिए उदाहरण इसे `0.6 ×` तक कसता है |
 | `dot_scale_factor` | `float` | `2` | बुलेट बिंदु का स्केलिंग; उदाहरण इसे 4 तक बड़ा करता है |
 | `tex_environment` | `str \| None` | `None` | **न बदलें**: बाहरी LaTeX एनवायरनमेंट; सामान्यतः इसे डिफ़ॉल्ट पर ही छोड़ें (इसे बदलने से पूरी सूची का टाइपसेटिंग एनवायरनमेंट बदल जाता है) |
 | `fade_all_but(index_or_string, opacity=0.5)` | विधि | — | केवल **इंडेक्स** समर्थित हैं: स्ट्रिंग पास करने पर `Exception: Could not locate part by provided tex string '…'` उठता है (`BulletedList` आइटम के `tex_string` के अंत में `\\` लाइन ब्रेक होता है, इसलिए न सादा टेक्स्ट और न `\item x` मेल खाता है; **दोनों इंजनों में एक समान**)। उदाहरण केवल इंडेक्स इस्तेमाल करता है |
@@ -338,7 +338,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -358,23 +358,23 @@ class BulletedListDemo(Scene):
 
         # —— buff कसा गया + dot_scale_factor बड़ा किया गया ——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
-                           buff=MED_LARGE_BUFF * 0.3,   # "buff" पैरामीटर: आइटम स्पेसिंग
-                           dot_scale_factor=4)   # "dot_scale_factor" पैरामीटर: बिंदु बड़ा करना
+                           buff=MED_LARGE_BUFF * 0.6,   # "buff" पैरामीटर: आइटम स्पेसिंग
+                           dot_scale_factor=3,
+                           dot_buff=SMALL_BUFF * 2.0)   # "dot_scale_factor" पैरामीटर: बिंदु बड़ा करना
         bl2.move_to([2.6, 0.9, 0])
-        cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
+        cap2 = Text("buff=0.6x  dot_scale_factor=3", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
         win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but: "इंडेक्स" के अनुसार एक को छोड़कर हर आइटम धुँधला करें ——
-        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
+        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.3, 0])
         win.play(Write(bl3), run_time=1.2)
+        cap3 = Text("fade_all_but(1, opacity=0.25)", font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45)
         bl3.fade_all_but(1, opacity=0.25)   # "index_or_string=1" पैरामीटर: केवल आइटम 1 जैसा है वैसा रहता है
-        win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.9)
+        win.play(FadeIn(cap3), run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   # पैरामीटर को 2 पर बदलें: अब आइटम 0 और 1 धुँधले
-        win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.9)
+        cap3.become(Text("fade_all_but(2, opacity=0.25)",
+                         font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45))
+        win.play(Wait(0.9))
         win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
@@ -385,7 +385,7 @@ class BulletedListDemo(Scene):
 यह कोड क्या करता है:
 
 - बाईं ओर डिफ़ॉल्ट पैरामीटर वाली सूची है।
-- दाईं ओर `buff` को 0.3× तक कसा गया है और `dot_scale_factor` को 4 तक बड़ा किया गया है, इसलिए आइटम अधिक पास-पास हैं और बिंदु बड़े हैं।
+- दाईं ओर `buff` को 0.6× तक कसा गया है और `dot_scale_factor` को 4 तक बड़ा किया गया है, इसलिए आइटम अधिक पास-पास हैं और बिंदु बड़े हैं।
 - नीचे वाला `fade_all_but` के दो इंडेक्स दिखाता है—पहले `1` (केवल `beta` चमकीला), फिर `2` (`alpha` और `beta` दोनों धुँधले, केवल `gamma` बचता है)।
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/09b-Substrings-and-Lists-bulletedlist.mp4" controls width="560"></video>
@@ -415,7 +415,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene

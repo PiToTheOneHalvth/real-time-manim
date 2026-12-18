@@ -107,8 +107,8 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   # turn the corner points into smooth anchors: the polyline becomes a curve
         raw.shift(DOWN * 1.4)   # above: untouched
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)   # label on the left, clear of the other caption
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)   # label on the right
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   # look at the polyline first
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   # then the same path after smoothing
         win.play(Wait(1.6))   # hold to compare

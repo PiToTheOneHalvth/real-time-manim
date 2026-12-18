@@ -184,8 +184,8 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   #把角點改成平滑錨點：折線變曲線
         raw.shift(DOWN * 1.4)   #上：原樣
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)   #說明放左側，避開與另一條重疊
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)   #說明放右側
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   #先看折線
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   #再看平滑後的同一條路徑
         win.play(Wait(1.6))   #停留對比

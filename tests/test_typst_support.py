@@ -269,3 +269,97 @@ def test_mathtypst_basic_build():
     assert len(m.submobjects) > 0
     t = ts.Typst("*bold* text")
     assert len(t.submobjects) > 0
+
+
+# ---------------------------------------------------------------------------
+# Joint MathTex layout: spacing / baseline / get_part_by_tex / opacity
+# ---------------------------------------------------------------------------
+
+def _leaves(mob):
+    out = []
+    def walk(m):
+        subs = getattr(m, "submobjects", None) or ()
+        if not subs:
+            if getattr(m, "points", None) is not None and len(m.points) > 0:
+                out.append(m)
+            return
+        for s in subs:
+            walk(s)
+    walk(mob)
+    return out
+
+
+def test_multipart_math_spacing_matches_joint_typst(latex_calls):
+    """Pieces keep Typst's natural operator/relation spacing and script attach."""
+    m = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
+    assert latex_calls == []
+    whole = ts.MathTypst("x^2 + y^2 = z^2", font_size=72)
+    assert abs(m.width - whole.width) < 1e-3
+    assert abs(m.height - whole.height) < 1e-3
+
+    ps = list(m.submobjects)
+    assert [p.tex_string for p in ps] == ["x", "^2", "+", "y", "^2", "=", "z", "^2"]
+    # scripts stay attached to their base rather than floating a fixed gap away
+    assert ps[1].get_left()[0] - ps[0].get_right()[0] < 0.09
+    # binary operator (+) and relation (=) carry their own math spacing
+    assert ps[2].get_left()[0] - ps[1].get_right()[0] > 0.2
+    assert ps[3].get_left()[0] - ps[2].get_right()[0] > 0.2
+    assert ps[5].get_left()[0] - ps[4].get_right()[0] > 0.2
+    assert ps[6].get_left()[0] - ps[5].get_right()[0] > 0.2
+
+
+def test_multipart_math_baseline_alignment(latex_calls):
+    """Letters with/without ascenders share one baseline (old layout centred
+    each trimmed SVG, dropping ``b`` below ``a``/``c``)."""
+    m = MathTex("{{a}}", "+", "{{b}}", "=", "{{c}}", font_size=72)
+    a, b, c = (m.get_part_by_tex(k) for k in ("a", "b", "c"))
+    assert a is not None and b is not None and c is not None
+    assert abs(float(a.get_bottom()[1]) - float(b.get_bottom()[1])) < 1e-3
+    assert abs(float(b.get_bottom()[1]) - float(c.get_bottom()[1])) < 1e-3
+    # b is taller (ascender) while keeping the same baseline
+    assert b.height > a.height + 0.1
+
+
+def test_get_part_by_tex_geometry_and_moving_one_part(latex_calls):
+    m = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
+    part = m.get_part_by_tex("y")
+    assert part is m.submobjects[3]
+    assert [p.tex_string for p in m.submobjects] == [
+        "x", "^2", "+", "y", "^2", "=", "z", "^2"]
+    assert part.width > 0 and part.height > 0
+    # the extracted part contains only y's own glyphs
+    assert len(_leaves(part)) == 1
+    assert abs(_leaves(part)[0].get_center()[0] - part.get_center()[0]) < 1e-6
+
+    outside = m.get_part_by_tex("b")
+    assert outside is None
+    y_before = float(part.get_center()[1])
+    x_before = float(m.get_part_by_tex("x").get_center()[1])
+    from manim import UP
+    part.shift(UP * 1.2)
+    assert abs(float(part.get_center()[1]) - (y_before + 1.2)) < 1e-6
+    # sibling parts are untouched by shifting one extracted part
+    assert abs(float(m.get_part_by_tex("x").get_center()[1]) - x_before) < 1e-9
+
+
+def test_set_opacity_by_tex_highlights_one_part(latex_calls):
+    m = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
+    m.set_opacity_by_tex("y", opacity=1.0, remaining_opacity=0.25)
+    for p in m.submobjects:
+        want = 1.0 if p.tex_string == "y" else 0.25
+        leaves = _leaves(p)
+        assert leaves
+        for leaf in leaves:
+            assert abs(float(leaf.get_fill_opacity()) - want) < 1e-3
+    # default opacity only dims the named part, leaving the rest untouched
+    m2 = MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2", font_size=72)
+    m2.set_opacity_by_tex("y")
+    for p in m2.submobjects:
+        want = 0.5 if p.tex_string == "y" else 1.0
+        for leaf in _leaves(p):
+            assert abs(float(leaf.get_fill_opacity()) - want) < 1e-3
+
+
+def test_typstmath_uses_display_math_wrapper():
+    m = ts.TypstMath("x^2 + y^2")
+    assert m.typst_code == "$ x^2 + y^2 $"

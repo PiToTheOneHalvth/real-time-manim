@@ -197,7 +197,8 @@ class ParagraphDemo(Scene):
 
         # —— каждый позиционный аргумент — один блок; alignment управляет всем блоком ——
         p1 = Paragraph("first paragraph", "second paragraph", "third",
-                       alignment="left", font_size=32).move_to([-0.6, 0.9, 0])   # параметры "*text / alignment"
+                       alignment="left", font_size=32,
+                       line_spacing=1.0).move_to([-0.6, 0.9, 0])   # параметры "*text / alignment"
         win.play(Write(p1), FadeIn(cap('alignment="left"', p1)), run_time=1.5)
 
         # —— line_spacing: интервал между блоками ——

@@ -178,15 +178,15 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   #把角点改成平滑锚点：折线变曲线
         raw.shift(DOWN * 1.4)   #上：原样
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, UP, buff=0.25)
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, UP, buff=0.25)
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)   #说明放左侧，避开与另一条重叠
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)   #说明放右侧
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   #先看折线
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   #再看平滑后的同一条路径
         win.play(Wait(1.6))   #停留对比
         win.close()   #关闭 RTM 窗口
 ```
 
-这段代码在做什么：同一组顶点画两份——灰色那份保持折角，绿色那份调用 `make_smooth()`。两条路径先后画出来，绿色那条在原来每个拐角处都鼓成了弧，这就是"折线变曲线"；顶点个数与位置都没变，变的只是锚点模式。
+这段代码在做什么：同一组顶点画两份——灰色那份保持折角，绿色那份调用 `make_smooth()`。两条路径先后画出来，绿色那条在原来每个拐角处都鼓成了弧，这就是"折线变曲线"；顶点个数与位置都没变，变的只是锚点模式。两条说明分别放在图形左右两侧，避免叠字。
 
 <video src="assets/RTM output/07b-VMobject样式进阶-smooth.mp4" controls width="560"></video>
 

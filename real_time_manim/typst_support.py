@@ -815,6 +815,21 @@ def _split_by_substrings(substrings, tex_string):
     return segments
 
 
+def _math_leaf_mobjects(mob):
+    """Every point-bearing leaf of *mob* in source/paint order."""
+    out = []
+    def walk(m):
+        subs = getattr(m, "submobjects", None) or ()
+        if not subs:
+            if getattr(m, "points", None) is not None and len(m.points) > 0:
+                out.append(m)
+            return
+        for sub in subs:
+            walk(sub)
+    walk(mob)
+    return out
+
+
 _SCRIPT_OFFSETS_48: tuple[float, float] | None = None
 
 
@@ -857,8 +872,12 @@ def typst_mathtex_init(self, *tex_strings, arg_separator=" ",
 
     Mirrors ``MathTex.__init__``'s observable state (``tex_strings``,
     ``tex_string``, MathTexPart submobjects with ``tex_string`` for
-    TransformMatchingTex, ``tex_to_color_map`` colouring) but renders each
-    prepared string through MathTypst instead of the LaTeX toolchain.
+    TransformMatchingTex, ``tex_to_color_map`` colouring) but renders the
+    whole prepared formula jointly through MathTypst instead of compiling
+    each fragment in isolation.  The joint glyph stream is then partitioned
+    back into the same MathTexPart / substring groups in source order, so
+    Typst's math spacing, baseline alignment, scripts and fractions match a
+    single formula (the piece-by-piece fallback remains for unusual cases).
 
     Returns False when any string is not convertible; raises when Typst
     itself fails to compile (the dispatch then falls back to LaTeX).
@@ -901,11 +920,16 @@ def typst_mathtex_init(self, *tex_strings, arg_separator=" ",
     # ---- plan the compile jobs ------------------------------------------
     # Each tex_string is split into segments by substrings_to_isolate (the
     # same leftmost-longest rule the LaTeX path uses when it injects
-    # dvisvgm group tags), and every segment becomes its own Typst compile.
-    plan = []        # per main string: [(kind, body, ss_id), ...]
-    valigns = []     # per main string: None | "sup" | "sub"
+    # dvisvgm group tags).  The whole formula is then compiled once through
+    # Typst so its natural math spacing, baseline alignment, script raise
+    # and fraction layout are preserved -- the same single-pass layout the
+    # LaTeX path gets from TeX.  The resulting glyphs are partitioned back
+    # into the same MathTexPart / substring groups in source order.
+    plan = []        # per main string: [(kind, raw_body, standalone_body, ss_id), ...]
+    valigns = []     # per main string: None | "sup" | "sub" (for the fallback path)
     matched = []     # (tex_string, id) entries for get_part_by_tex & co
-    all_bodies = []  # every non-empty Typst body, compiled in parallel
+    all_bodies = []  # every non-empty standalone body + the joint formula
+    joint_pieces = []
     ss_idx = 0
     for idx, ts in enumerate(self.tex_strings):
         matched.append((ts, f"unique{idx:03d}"))
@@ -917,6 +941,7 @@ def typst_mathtex_init(self, *tex_strings, arg_separator=" ",
             body = latex_to_typst_math(text)
             if body is None:
                 return False
+            raw_body = body
             if body[:1] in ("^", "_"):
                 # A fragment starting with a script (from "{{x}}^2", which
                 # splits off "^2") has no base to attach to when compiled
@@ -931,85 +956,156 @@ def typst_mathtex_init(self, *tex_strings, arg_separator=" ",
                 matched.append((text, ss_id))
             else:
                 ss_id = None
-            entries.append((kind, body, ss_id))
-            all_bodies.append(body)
+            entries.append((kind, raw_body, body, ss_id))
+            if raw_body:
+                joint_pieces.append(raw_body)
+                all_bodies.append(body)
         plan.append(entries)
         valigns.append(valign)
 
+    if joint_pieces and joint_pieces[0][:1] in ("^", "_"):
+        joint_pieces[0] = "#h(0pt)" + joint_pieces[0]
+    joint_body = " ".join(joint_pieces)
+    if joint_body:
+        all_bodies.append(joint_body)
     if any(v is not None for v in valigns):
-        # Calibration formulas for the script offsets -- submitted to the
-        # pool with everything else so measuring costs no extra latency.
+        # Calibration formulas for the fallback script offsets -- submitted
+        # to the pool with everything else so measuring costs no latency.
         all_bodies.extend(("x^2", "x_n"))
 
-    # Submit every segment to the background pool first, then await: a
-    # multi-part formula compiles in parallel instead of serially.  Bodies
-    # repeat across parts (" + " shows up in every equation), and the SVG
-    # cache is content-hashed anyway, so compile each distinct body once.
+    # Submit every piece and the joint formula to the compile pool first;
+    # the SVG cache makes repeated bodies free.
     warmup_typst_math(list(dict.fromkeys(all_bodies)))
 
-    # ---- build the parts --------------------------------------------------
-    parts = []
-    id_to_vgroup = {}
     typst_kwargs = {"font_size": font_size}
     if color is not None:
         typst_kwargs["color"] = color
-    for idx, entries in enumerate(plan):
-        part = MathTexPart()
-        part.tex_string = self.tex_strings[idx]
-        part.fill_opacity = 1.0
-        cursor = 0.0
-        for kind, body, ss_id in entries:
-            if body == "":
-                seg = VGroup(Square(0.01, fill_opacity=0, stroke_width=0))
-            else:
-                seg = VGroup(*MathTypst(body, **typst_kwargs).submobjects)
-            # Lay the segments of one string out sequentially; they are
-            # pieces of a single formula, so no buff between them.
-            seg.move_to([cursor + seg.width / 2, 0, 0])
-            cursor = seg.get_right()[0]
-            if kind == "sub":
-                # Wrap substring glyphs in a nested group, like the SVG
-                # nesting in the LaTeX path, so set_color_by_tex can
-                # recolour just that substring.
-                grp = VMobject()
-                grp.add(*seg.submobjects)
-                id_to_vgroup[ss_id] = grp
-                part.add(grp)
-            else:
-                part.add(*seg.submobjects)
-        parts.append(part)
-        id_to_vgroup[f"unique{idx:03d}"] = part
 
-    # ---- lay the parts out ------------------------------------------------
-    # Same horizontal scheme as _layout_math_parts (sequential run with the
-    # normal buff) but split-off script parts are placed by their calibrated
-    # baseline offsets instead of being vertically centred, which would drag
-    # a raised "2" back down to mid-height.
-    sup_raise, sub_drop = (
-        _script_offsets_at(font_size)
-        if any(v is not None for v in valigns)
-        else (0.0, 0.0)
-    )
-    cursor_x = 0.0
-    prev_height = None
-    for part, valign in zip(parts, valigns):
-        h = part.height
-        if valign == "sup" and prev_height is not None and part.submobjects:
-            # Anchor on the part's first glyph (the raised script): put its
-            # ink bottom at the previous part's baseline + the joint-render
-            # raise.  The rest of the part keeps Typst's own relative layout.
-            anchor_bottom = float(part.submobjects[0].get_bottom()[1])
-            dy = -prev_height / 2 + sup_raise - anchor_bottom
-        elif valign == "sub" and prev_height is not None and part.submobjects:
-            anchor_top = float(part.submobjects[0].get_top()[1])
-            dy = -prev_height / 2 - sub_drop - anchor_top
-        else:
-            dy = 0.0
-        part.move_to([cursor_x + part.width / 2, dy, 0])
-        cursor_x = part.get_right()[0] + _NORMAL_PART_BUFF
-        prev_height = h
-    result = VGroup(*parts)
-    result.move_to(ORIGIN)
+    def _joint_leaf_slices(joint_mob, standalone_mobs):
+        """Validate that the joint render owns exactly each piece's glyphs."""
+        joint_leaves = _math_leaf_mobjects(joint_mob)
+        counts = [len(_math_leaf_mobjects(m)) for m in standalone_mobs]
+        if sum(counts) != len(joint_leaves):
+            return None
+        # Guard against a future Typst emitting/merging a glyph differently
+        # inside a multi-part expression: compare each glyph's ink box.
+        pos = 0
+        for seg_leaves in standalone_mobs:
+            for a in _math_leaf_mobjects(seg_leaves):
+                b = joint_leaves[pos]
+                pos += 1
+                if (abs(a.width - b.width) > max(0.05, 0.25 * max(a.width, b.width))
+                        or abs(a.height - b.height) > max(0.05, 0.25 * max(a.height, b.height))):
+                    return None
+        return joint_leaves, counts
+
+    # Compile the standalone pieces (used for glyph counts and as the
+    # fallback layout) and the single joint formula.
+    pieces = []
+    for entries in plan:
+        row = []
+        for kind, raw_body, standalone_body, ss_id in entries:
+            seg = (VGroup(*MathTypst(standalone_body, **typst_kwargs).submobjects)
+                   if standalone_body else VGroup())
+            row.append(seg)
+        pieces.append(row)
+
+    joint = None
+    joint_leaves = None
+    joint_counts = None
+    if joint_body:
+        try:
+            candidate = MathTypst(joint_body, **typst_kwargs)
+            flat = []
+            for row in pieces:
+                flat.extend(row)
+            checked = _joint_leaf_slices(candidate, flat)
+            if checked is not None:
+                joint = candidate
+                joint_leaves, joint_counts = checked
+        except Exception:
+            joint = None
+
+    parts = []
+    id_to_vgroup = {}
+    if joint_leaves is not None:
+        # ---- joint layout: slice the whole-formula glyph stream ----------
+        glyph_pos = 0
+        flat_idx = 0
+        for idx, (entries, row) in enumerate(zip(plan, pieces)):
+            part = MathTexPart()
+            part.tex_string = self.tex_strings[idx]
+            part.fill_opacity = 1.0
+            for (kind, raw_body, standalone_body, ss_id), _seg in zip(entries, row):
+                if not raw_body:
+                    part.add(Square(0.01, fill_opacity=0, stroke_width=0))
+                    continue
+                count = joint_counts[flat_idx]
+                flat_idx += 1
+                chunk = joint_leaves[glyph_pos:glyph_pos + count]
+                glyph_pos += count
+                if kind == "sub":
+                    grp = VMobject()
+                    grp.add(*chunk)
+                    id_to_vgroup[ss_id] = grp
+                    part.add(grp)
+                else:
+                    part.add(*chunk)
+            parts.append(part)
+            id_to_vgroup[f"unique{idx:03d}"] = part
+        if glyph_pos < len(joint_leaves) and parts:
+            # Defensive: any extra glyph belongs to the last part.
+            last_entries = plan[-1]
+            if last_entries and last_entries[-1][0] == "sub" and last_entries[-1][3] in id_to_vgroup:
+                id_to_vgroup[last_entries[-1][3]].add(*joint_leaves[glyph_pos:])
+            else:
+                parts[-1].add(*joint_leaves[glyph_pos:])
+        result = VGroup(*parts)
+        result.move_to(ORIGIN)
+    else:
+        # ---- fallback: per-piece layout (old behaviour) -------------------
+        for idx, (entries, row) in enumerate(zip(plan, pieces)):
+            part = MathTexPart()
+            part.tex_string = self.tex_strings[idx]
+            part.fill_opacity = 1.0
+            cursor = 0.0
+            for (kind, raw_body, standalone_body, ss_id), seg in zip(entries, row):
+                if not raw_body:
+                    seg = VGroup(Square(0.01, fill_opacity=0, stroke_width=0))
+                seg.move_to([cursor + seg.width / 2, 0, 0])
+                cursor = seg.get_right()[0]
+                if kind == "sub":
+                    grp = VMobject()
+                    grp.add(*seg.submobjects)
+                    id_to_vgroup[ss_id] = grp
+                    part.add(grp)
+                else:
+                    part.add(*seg.submobjects)
+            parts.append(part)
+            id_to_vgroup[f"unique{idx:03d}"] = part
+
+        sup_raise, sub_drop = (
+            _script_offsets_at(font_size)
+            if any(v is not None for v in valigns)
+            else (0.0, 0.0)
+        )
+        cursor_x = 0.0
+        prev_height = None
+        for part, valign in zip(parts, valigns):
+            h = part.height
+            if valign == "sup" and prev_height is not None and part.submobjects:
+                anchor_bottom = float(part.submobjects[0].get_bottom()[1])
+                dy = -prev_height / 2 + sup_raise - anchor_bottom
+            elif valign == "sub" and prev_height is not None and part.submobjects:
+                anchor_top = float(part.submobjects[0].get_top()[1])
+                dy = -prev_height / 2 - sub_drop - anchor_top
+            else:
+                dy = 0.0
+            part.move_to([cursor_x + part.width / 2, dy, 0])
+            cursor_x = part.get_right()[0] + _NORMAL_PART_BUFF
+            prev_height = h
+        result = VGroup(*parts)
+        result.move_to(ORIGIN)
 
     self.tex_string = self.arg_separator.join(self.tex_strings)
     # Populate the lookup tables that get_part_by_tex /

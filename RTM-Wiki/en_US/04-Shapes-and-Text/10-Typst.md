@@ -16,7 +16,7 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `typst_code` | `str` | required | the Typst source; maths goes inside `$...$` (e.g. `"The area is $pi r^2$"`) |
+| `typst_code` | `str` | required | the Typst source; block (display) formulas use spaced `$ ... $` (e.g. `"The area is\n$ pi r^2 $"`, not inline math) |
 | `font_size` | `float` | `48` | font size; the sample uses 40 / 36 |
 | `typst_preamble` | `str` | `""` | **definitions prepended** to the source (`#set`, `#let`, etc.); the sample uses it to set the text size |
 | `color` | `ManimColor \| None` | `None` | overall colour; the sample uses `TEAL` |
@@ -48,8 +48,8 @@ class TypstDemo(Scene):
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.9)   # write the title
 
-        # —— default: font_size=48, centred; Typst syntax ($...$ holds maths) ——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   # the "typst_code / font_size" parameters
+        # —— default: font_size=48, centred; Typst syntax (block formula uses spaced $ ... $, no inline formula) ——
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   # the "typst_code / font_size" parameters
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width: overall colour and stroke ——
@@ -115,9 +115,9 @@ class TypstMathDemo(Scene):
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=0.9)   # write the title
 
-        # —— default: write the expression directly (it is wrapped in $ ... $ automatically) ——
+        # —— default: write the expression directly (wrapped as display/block $ ... $, not inline math) ——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   # the "math_expression" parameter
-        win.play(Write(m1), FadeIn(cap("TypstMath(sum formula)", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("TypstMath(display sum formula)", m1)), run_time=0.8)
 
         # —— the remaining parameters pass through to Typst: color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,

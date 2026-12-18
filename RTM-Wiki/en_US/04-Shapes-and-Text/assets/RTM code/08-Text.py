@@ -104,7 +104,8 @@ class ParagraphDemo(Scene):
 
         # —— each positional argument is one block; alignment controls the whole block ——
         p1 = Paragraph("first paragraph", "second paragraph", "third",
-                       alignment="left", font_size=32).move_to([-0.6, 0.9, 0])   # the "*text / alignment" parameters
+                       alignment="left", font_size=32,
+                       line_spacing=1.0).move_to([-0.6, 0.9, 0])   # the "*text / alignment" parameters; explicit spacing keeps line 3 off line 2
         win.play(Write(p1), FadeIn(cap('alignment="left"', p1)), run_time=1.5)
 
         # —— line_spacing: spacing between blocks ——

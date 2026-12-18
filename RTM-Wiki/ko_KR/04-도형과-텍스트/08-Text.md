@@ -197,7 +197,8 @@ class ParagraphDemo(Scene):
 
         # —— 각 위치 인자는 하나의 블록입니다. alignment가 전체 블록을 제어합니다. ——
         p1 = Paragraph("first paragraph", "second paragraph", "third",
-                       alignment="left", font_size=32).move_to([-0.6, 0.9, 0])   # "*text / alignment" 매개변수
+                       alignment="left", font_size=32,
+                       line_spacing=1.0).move_to([-0.6, 0.9, 0])   # "*text / alignment" 매개변수
         win.play(Write(p1), FadeIn(cap('alignment="left"', p1)), run_time=1.5)
 
         # —— line_spacing: 블록 간 간격 ——

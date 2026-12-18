@@ -37,8 +37,8 @@ class TypstDemo(Scene):
         title = Text("10-Typst", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.9)   #写出标题
 
-        # —— 默认：font_size=48、居中；Typst 语法（$...$ 里是数学）——
-        t1 = Typst("The area is $pi r^2$", font_size=40).move_to([0, 1.4, 0])   #参数 “typst_code / font_size”
+        # —— 默认：font_size=48、居中；Typst 语法（块级公式用带空格的 $ ... $，不用行内公式）——
+        t1 = Typst("The area is\n$ pi r^2 $", font_size=40).move_to([0, 1.4, 0])   #参数 “typst_code / font_size”
         win.play(Write(t1), FadeIn(cap("Typst(...font_size=40)", t1)), run_time=1.3)
 
         # —— color / stroke_width：整体颜色与描边 ——
@@ -68,9 +68,9 @@ class TypstMathDemo(Scene):
         title = Text("10-TypstMath", font_size=30, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=0.9)   #写出标题
 
-        # —— 默认：直接写表达式（会自动包进 $ ... $）——
+        # —— 默认：直接写表达式（自动包成块级/显示式 $ ... $，不是行内公式）——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   #参数 “math_expression”
-        win.play(Write(m1), FadeIn(cap("TypstMath(求和公式)", m1)), run_time=1.5)
+        win.play(Write(m1), FadeIn(cap("TypstMath(显示式求和公式)", m1)), run_time=1.5)
 
         # —— 其余参数透传给 Typst：color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,

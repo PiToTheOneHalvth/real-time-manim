@@ -3,6 +3,8 @@
 Following on from [LaTeX](09-LaTeX.md): the colouring / fetching / opacity methods for formula parts, plus the LaTeX bulleted list and the page-header title. One sample per method, each changing every **fillable parameter** of that method once.
 
 > **How parts are split**: the `{{ }}` marker only takes effect **within a single string argument**; `MathTex("{{x}}^2+{{y}}^2={{z}}^2")` actually splits into just two parts, `x` and `^2+{{y}}^2={{z}}^2` (consistent across both engines in testing). To colour or fetch by part, write each part as a **separate argument**: `MathTex("{{x}}^2", "+", "{{y}}^2", "=", "{{z}}^2")`. Every sample below uses the latter form.
+>
+> **RTM MathTex typesetting**: without LaTeX, `MathTex` routes through Typst; RTM first lays out the **whole formula** in one Typst pass and then partitions it back into `tex_string` parts, so operator/relation spacing, scripts and baselines match the joint formula (and CE). The glyph outlines still come from Typst's fonts and differ slightly from LaTeX's.
 
 ## Parameters
 
@@ -27,7 +29,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -85,7 +87,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -142,7 +144,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -199,7 +201,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -266,7 +268,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -302,14 +304,15 @@ What this code does: it iterates the formula's `submobjects` one by one, reads e
 ### `BulletedList`
 
 ```python
-def __init__(self, *items: str, buff: float = MED_LARGE_BUFF, dot_scale_factor: float = 2, tex_environment: str | None = None, **kwargs) -> None:
+def __init__(self, *items: str, buff: float = MED_LARGE_BUFF, dot_scale_factor: float = 2, tex_environment: str | None = None, dot_buff: float = SMALL_BUFF, **kwargs) -> None:
 ```
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `*items` | `str...` | required | one string per item; the sample uses three / three items |
-| `buff` | `float` | `MED_LARGE_BUFF` (0.5) | item spacing; the sample tightens it to `0.3 ×` for comparison |
-| `dot_scale_factor` | `float` | `2` | scaling of the bullet dot; the sample enlarges it to 4 |
+| `buff` | `float` | `MED_LARGE_BUFF` (0.5) | item spacing; the sample tightens it to `0.6 ×` for comparison |
+| `dot_scale_factor` | `float` | `2` | scaling of the bullet dot; the sample enlarges it to 3 |
+| `dot_buff` | `float` | `SMALL_BUFF` (0.1) | horizontal room between the dot and text; the sample uses `2 ×` so the enlarged dot does not touch the text |
 | `tex_environment` | `str \| None` | `None` | **do not change**: the outer LaTeX environment; usually just leave it at the default (changing it swaps the typesetting environment of the whole list) |
 | `fade_all_but(index_or_string, opacity=0.5)` | method | — | only **indices** are supported: passing a string raises `Exception: Could not locate part by provided tex string '…'` (a `BulletedList` item's `tex_string` carries a trailing `\\` line break, so neither plain text nor `\item x` matches; **consistent across both engines**). The sample uses indices only |
 
@@ -323,7 +326,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -341,25 +344,25 @@ class BulletedListDemo(Scene):
         bl.move_to([-3.2, 0.9, 0])
         win.play(Write(bl), run_time=1.3)   # default spacing and dot size
 
-        # —— buff tightened + dot_scale_factor enlarged ——
+        # —— buff tightened + dot_scale_factor enlarged (dot_buff keeps the dot off the text) ——
         bl2 = BulletedList("tight", "spacing", "list", font_size=40,
-                           buff=MED_LARGE_BUFF * 0.3,   # the "buff" parameter: item spacing
-                           dot_scale_factor=4)   # the "dot_scale_factor" parameter: dot enlargement
+                           buff=MED_LARGE_BUFF * 0.6,   # the "buff" parameter: item spacing (default 1x, tightened to 0.6x)
+                           dot_scale_factor=3,   # the "dot_scale_factor" parameter: dot enlargement (default 2, enlarged to 3)
+                           dot_buff=SMALL_BUFF * 2.0)   # the "dot_buff" parameter: room between dot and text
         bl2.move_to([2.6, 0.9, 0])
-        cap2 = Text("buff=0.3x  dot_scale_factor=4", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
+        cap2 = Text("buff=0.6x  dot_scale_factor=3", font_size=18, color=GREY_B).next_to(bl2, DOWN, buff=0.4)
         win.play(Write(bl2), FadeIn(cap2), run_time=1.3)
 
         # —— fade_all_but: dim every item except one, by "index" ——
-        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.6, 0])
+        bl3 = BulletedList("alpha", "beta", "gamma", font_size=40).move_to([-1.6, -1.3, 0])
         win.play(Write(bl3), run_time=1.2)
+        cap3 = Text("fade_all_but(1, opacity=0.25)", font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45)
         bl3.fade_all_but(1, opacity=0.25)   # the "index_or_string=1" parameter: only item 1 stays as it is
-        win.play(FadeIn(Text("fade_all_but(1, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.3)),
-                 run_time=0.9)
+        win.play(FadeIn(cap3), run_time=0.9)
         bl3.fade_all_but(2, opacity=0.25)   # switch the parameter to 2: now dim items 0 and 1
-        win.play(FadeIn(Text("fade_all_but(2, opacity=0.25)",
-                             font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.05)),
-                 run_time=0.9)
+        cap3.become(Text("fade_all_but(2, opacity=0.25)",
+                         font_size=18, color=GREY_B).next_to(bl3, DOWN, buff=0.45))   # reuse the caption in place so two captions never stack
+        win.play(Wait(0.9))
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
@@ -367,8 +370,8 @@ class BulletedListDemo(Scene):
 What this code does:
 
 - On the left is a list with default parameters.
-- On the right `buff` is tightened to 0.3× and `dot_scale_factor` enlarged to 4, so the items are tighter and the dots bigger.
-- The one below demonstrates the two indices of `fade_all_but`—first `1` (only `beta` bright), then `2` (both `alpha` and `beta` dimmed, leaving only `gamma`).
+- On the right `buff` is tightened to 0.6× and `dot_scale_factor` enlarged to 3, with extra `dot_buff` so the items are tighter and the dots bigger without crowding the text.
+- The one below demonstrates the two indices of `fade_all_but`—first `1` (only `beta` bright), then `2` (both `alpha` and `beta` dimmed, leaving only `gamma`); the caption changes in place so two captions never overlap.
 
 <video src="assets/RTM output/09b-Substrings-and-Lists-bulletedlist.mp4" controls width="560"></video>
 
@@ -397,7 +400,7 @@ from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF,
+    Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
