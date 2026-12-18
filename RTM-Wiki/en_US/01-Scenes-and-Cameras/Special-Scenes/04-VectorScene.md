@@ -45,8 +45,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # instantly swap the top caption text without spending animation time
+def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 class PlaneAxesBase(VectorScene):
     STROKE = 6.0   # subclasses lower it to see the basis vectors get thinner
@@ -79,7 +84,7 @@ class PlaneAxesBase(VectorScene):
         win.close()   # close the RTM window
 ```
 
-What this code does: the first clip (stroke width 6.0) uses `add_plane(animate=True)` to `Create` the grid and hangs it on `self.plane` by hand, then after taking the grid away draws the axes with `add_axes(animate=True, color=WHITE)`, and finally puts the default `i_hat`/`j_hat` on screen — the thickness of the basis vectors is the constructor parameter. The second clip is word for word the same apart from the stroke width being `2.0`, and the two clips are stitched into one video for comparison.
+What this code does: the first clip (stroke width 6.0) uses `add_plane(animate=True)` to `Create` the grid and hangs it on `self.plane` by hand, then after taking the grid away draws the axes with `add_axes(animate=True, color=WHITE)`, and finally puts the default `i_hat`/`j_hat` on screen — the thickness of the basis vectors is the constructor parameter. The second clip is word for word the same apart from the stroke width being `2.0`, and the two clips are stitched into one video for comparison. The top caption is always drawn by `say()` on an opaque black backing with `z_index=10`, so the grid and axes added afterwards never cross its letters.
 
 <video src="assets/RTM output/04-VectorScene-plane.mp4" controls width="560"></video>
 
@@ -111,8 +116,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # instantly swap the top caption text without spending animation time
+def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 class VectorAddDemo(VectorScene):
     def construct(self):
@@ -173,8 +183,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW, GREEN
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # instantly swap the top caption text without spending animation time
+def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
@@ -243,8 +258,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW, GREEN, RED
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # instantly swap the top caption text without spending animation time
+def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 class BasisDemo(VectorScene):
     def construct(self):
@@ -302,8 +322,13 @@ from real_time_manim import VectorScene, Text, \
     UP, YELLOW
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # instantly swap the top caption text without spending animation time
+def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 class CoordsDemo(VectorScene):
     def construct(self):

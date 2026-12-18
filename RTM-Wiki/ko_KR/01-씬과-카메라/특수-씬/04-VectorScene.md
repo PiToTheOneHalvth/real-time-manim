@@ -46,7 +46,12 @@ from real_time_manim import VectorScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class PlaneAxesBase(VectorScene):
     STROKE = 6.0   # 서브클래스에서 이 값을 낮춰 기저 벡터가 얇아지는 걸 확인해요
@@ -116,7 +121,12 @@ from real_time_manim import VectorScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class VectorAddDemo(VectorScene):
     def construct(self):
@@ -178,7 +188,12 @@ from real_time_manim import VectorScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
@@ -248,7 +263,12 @@ from real_time_manim import VectorScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class BasisDemo(VectorScene):
     def construct(self):
@@ -307,7 +327,12 @@ from real_time_manim import VectorScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class CoordsDemo(VectorScene):
     def construct(self):

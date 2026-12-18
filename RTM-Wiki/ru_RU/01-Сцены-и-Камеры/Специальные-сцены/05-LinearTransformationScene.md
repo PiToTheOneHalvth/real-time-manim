@@ -52,9 +52,13 @@ class CtorBase(LinearTransformationScene):
         self.play = win.play   # apply_* вызывает self.play внутри, поэтому сначала подключите его к окну
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # верхний заголовок показывает текущие параметры конструктора
         cap.to_edge(UP)   # переместить заголовок в верхнюю часть кадра
+        cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+        cap.set_z_index(10, family=True)
         self.add(cap)   # добавить его в сцену (setup автоматически добавляет сетки и базисные векторы)
         if self.NOTE:
             note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            note.add_background_rectangle(color="#000000", opacity=1.0, buff=0.1)
+            note.set_z_index(10, family=True)
             self.add(note)
         win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
@@ -116,7 +120,12 @@ from real_time_manim import LinearTransformationScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
@@ -188,7 +197,12 @@ from real_time_manim import LinearTransformationScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
@@ -278,10 +292,20 @@ from real_time_manim import LinearTransformationScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # только для ComposeDemo: разместить подпись внизу, чтобы освободить место для add_title сверху
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(DOWN))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
@@ -295,6 +319,7 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # большой верхний заголовок (автоматически получает фоновую полосу и присоединяется к слою переднего плана)
                        scale_factor=0.9, animate=True)   # при animate=True внутри проигрывается Write
+        self.title.background_rectangle.set_fill(opacity=1.0)
         win.play(Wait(1.3))   # пауза 0,7 с
 
         say_low(cap, "add_unit_square(animate=True)")

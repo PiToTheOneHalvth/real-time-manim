@@ -22,8 +22,13 @@ from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
 
 
-def say(cap, text):   # instantly swap the top caption text without spending animation time
+def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
+    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
+    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
 
 
 # ===== Sample 1: constructor parameters, add_plane, add_axes ===============

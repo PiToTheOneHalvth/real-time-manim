@@ -52,9 +52,13 @@ class CtorBase(LinearTransformationScene):
         self.play = win.play   # apply_* आंतरिक रूप से self.play कॉल करते हैं, इसलिए पहले इसे विंडो से जोड़ें
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   # शीर्ष शीर्षक वर्तमान कंस्ट्रक्टर पैरामीटर दिखाता है
         cap.to_edge(UP)   # शीर्षक को फ़्रेम के ऊपर ले जाएँ
+        cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+        cap.set_z_index(10, family=True)
         self.add(cap)   # इसे दृश्य में जोड़ें (setup ग्रिड और आधार सदिश स्वतः जोड़ता है)
         if self.NOTE:
             note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #second line: what this option changes
+            note.add_background_rectangle(color="#000000", opacity=1.0, buff=0.1)
+            note.set_z_index(10, family=True)
             self.add(note)
         win.play(Wait(2.1))   #hold 2.1s to see the default stage
         if self.TRANSFORM:
@@ -116,7 +120,12 @@ from real_time_manim import LinearTransformationScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट तुरंत बदलें
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
@@ -188,7 +197,12 @@ from real_time_manim import LinearTransformationScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट तुरंत बदलें
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
@@ -278,10 +292,20 @@ from real_time_manim import LinearTransformationScene, Text, \
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट तुरंत बदलें
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # केवल ComposeDemo के लिए: add_title के लिए ऊपर जगह बनाने हेतु कैप्शन नीचे रखें
+    old_bg = getattr(cap, "background_rectangle", None)
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(DOWN))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
+    cap.set_z_index(10, family=True)
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):
@@ -295,6 +319,7 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   # बड़ा शीर्ष शीर्षक (स्वतः बैकग्राउंड बार पाता है और फ़ोरग्राउंड लेयर में शामिल होता है)
                        scale_factor=0.9, animate=True)   # animate=True के साथ यह आंतरिक रूप से Write चलाता है
+        self.title.background_rectangle.set_fill(opacity=1.0)
         win.play(Wait(1.3))   # 2.1s रोकें
 
         say_low(cap, "add_unit_square(animate=True)")

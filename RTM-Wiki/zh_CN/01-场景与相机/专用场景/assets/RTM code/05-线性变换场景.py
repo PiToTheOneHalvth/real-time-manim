@@ -39,12 +39,22 @@ from real_time_manim.record import fast_record_scene  # noqa: E402
 from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 
-def say_low(cap, text):   #ComposeDemo 专用：说明放底部，给顶部的 add_title 让位
+def say_low(cap, text):   #ComposeDemo 专用：说明放底部，给顶部的 add_title 让位；同样黑底置顶
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重复叠加
+    if old_bg is not None:
+        cap.remove(old_bg)
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(DOWN))
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+    cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
 
 
 # ===== 样例 1：LinearTransformationScene 构造参数 ==========================
@@ -63,9 +73,13 @@ class CtorBase(LinearTransformationScene):
         self.play = win.play   #apply_* 内部会调 self.play，先接到窗口上
         cap = Text(self.LABEL, font_size=26, color=YELLOW)   #顶部标题显示当前构造参数
         cap.to_edge(UP)   #标题挪到画面顶端
+        cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
+        cap.set_z_index(10, family=True)   #标题固定在网格/坐标轴之上
         self.add(cap)   #放进场景（网格与基向量由 setup 自动加好）
         if self.NOTE:
             note = Text(self.NOTE, font_size=22, color=GREY_B).next_to(cap, DOWN, buff=0.25)   #第二行：这组参数改了什么
+            note.add_background_rectangle(color="#000000", opacity=1.0, buff=0.1)   #第二行提示也垫不透明黑底
+            note.set_z_index(10, family=True)   #提示固定在网格/坐标轴之上
             self.add(note)
         win.play(Wait(2.1))   #停 2.1s 看清默认布景
         if self.TRANSFORM:
@@ -171,6 +185,7 @@ class ComposeDemo(LinearTransformationScene):
         say_low(cap, "add_title('Linear Transformation', animate=True)")
         self.add_title("Linear Transformation",   #顶部大标题（自动加背景条、进前景层）
                        scale_factor=0.9, animate=True)   #animate=True 时内部播 Write
+        self.title.background_rectangle.set_fill(opacity=1.0)   #标题黑底改成不透明，彻底挡住背后的网格线
         win.play(Wait(1.3))   #停 1.3s
 
         say_low(cap, "add_unit_square(animate=True)")
