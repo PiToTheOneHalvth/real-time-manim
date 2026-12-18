@@ -109,10 +109,14 @@ def test_nested_text_keeps_fractional_stroke_while_fill_ramps():
     assert strokes, "nested Text glyph lost its outline while filling"
     assert fills, "nested Text glyph lost its fill"
     exact = [a for n, a in calls if n == "AddLineStripF"]
-    assert exact and all(float(a[3]) == pytest.approx(0.81, abs=1e-3)
-                         for a in exact), (
-        "the thinning outline must use the exact fractional width, not a "
-        "rounded-up 1-2 px stroke: %r" % [a[3] for a in exact])
+    assert exact, "the thinning outline must use the exact-width strip API"
+    # sw = 0.81 px is below 1 px: hold a 1 px band and fade it with alpha so
+    # MSAA cannot drop an edge pixel in one frame (the old 0.81 px float
+    # width made a matrix bracket edge jump 54 -> 0).
+    assert all(float(a[3]) == pytest.approx(1.0, abs=1e-6) for a in exact), (
+        "sub-pixel outline should use a 1 px band: %r" % [a[3] for a in exact])
+    assert all(float(a[1][0]) == pytest.approx(0.81, abs=1e-3) for a in exact), (
+        "the 0.81 px coverage should ride alpha: %r" % [a[1][0] for a in exact])
 
 
 def test_standalone_text_outline_is_not_cut_twice():
@@ -145,3 +149,79 @@ def test_rtm_own_write_keeps_progressive_cut():
     rtm.begin(0.0)
     rtm._apply_two_phase(0.175)
     assert "_letter_alphas_precut" not in text.__dict__
+
+
+def test_standalone_text_subpixel_outline_rides_alpha():
+    """Below 1 px the Text outline keeps the path as width 0 + alpha coverage.
+
+    Renderused to skip show_stroke when stroke_width == 0, so the tail of every
+    Write outline vanished in one frame at the 1 px crossing.
+    """
+    text = Text("a", font_size=70)
+    _write_at(text, 0.85, run_time=1.0)
+    win = MLWindow.__new__(MLWindow)
+    win.win_w, win.win_h = 1920, 1080
+    win.dll = _RecordingDLL()
+    win._send_text_write(text, text._letter_alphas, 1920, 1080, 1.0)
+    strokes = [a for n, a in win.dll.calls
+               if n == "AddBezierPath" and a[11] == 1]
+    assert strokes
+    for a in strokes:
+        assert float(a[5]) == pytest.approx(0.0, abs=1e-9)
+        assert float(a[10]) == pytest.approx(1.0, abs=1e-9)
+        assert float(a[13]) == pytest.approx(0.81, abs=1e-3)
+
+
+def test_native_subpixel_zero_width_stroke_is_tessellated():
+    """A show_stroke path with stroke_width == 0 and alpha coverage must draw.
+
+    The text writer uses width 0 + alpha below 1 px; BuildVerticesFromBezierPathAt
+    used to skip `stroke_width == 0`, dropping the whole outline tail.
+    """
+    import ctypes
+    from pathlib import Path
+
+    base = Path(REPO) / "real_time_manim"
+    names = (["vulkan_core.dll"] if sys.platform.startswith("win")
+             else ["vulkan_core.dylib"] if sys.platform == "darwin"
+             else ["vulkan_core.so"])
+    lib = None
+    for name in names:
+        for cand in (base / name, Path(REPO) / "dist" / "release" / name):
+            if cand.exists():
+                try:
+                    lib = ctypes.CDLL(str(cand))
+                    break
+                except OSError:
+                    lib = None
+        if lib is not None:
+            break
+    if lib is None or not hasattr(lib, "RtmTest_VertexCount"):
+        pytest.skip("native library without headless probes")
+    lib.RtmTest_SetSurfaceSize.argtypes = [ctypes.c_uint, ctypes.c_uint]
+    lib.RtmTest_ResetFrame.argtypes = []
+    lib.RtmTest_VertexCount.restype = ctypes.c_uint
+    lib.BuildVerticesFromBezierPaths.argtypes = []
+    lib.AddBezierPath.argtypes = [
+        ctypes.POINTER(ctypes.c_float), ctypes.c_int,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float,
+        ctypes.c_float, ctypes.c_int, ctypes.c_int, ctypes.c_float,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float,
+    ]
+    lib.RtmTest_SetSurfaceSize(64, 64)
+    lib.RtmTest_ResetFrame()
+    # Two straight cubics (8 points: one horizontal, one vertical stroke).
+    flat = [5, 5, 0, 20, 5, 0, 35, 5, 0, 50, 5, 0,
+            50, 5, 0, 50, 15, 0, 50, 25, 0, 50, 35, 0]
+    arr = (ctypes.c_float * len(flat))(*flat)
+    lib.AddBezierPath(
+        arr, 8,
+        255, 255, 255, 0.0,          # stroke_width 0 (sub-pixel tail)
+        255, 255, 255, 0.0,
+        1.0, 1, 0, 0.81,             # progress, show_stroke, show_fill, alpha
+        255, 255, 255, 0.0, 0.0, 0.0, 0.0)
+    lib.BuildVerticesFromBezierPaths()
+    assert int(lib.RtmTest_VertexCount()) > 0, (
+        "a zero-width, alpha-covered Write outline stroke emitted no vertices")

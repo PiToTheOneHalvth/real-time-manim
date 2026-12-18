@@ -761,7 +761,12 @@ void BuildVerticesFromBezierPathAt(int i) {
     if (bp->show_fill && bp->fill_opacity > 0.001f) {
         tessellate_fill(bp);
     }
-    if (bp->show_stroke && bp->stroke_width > 0.001f) {
+    if (bp->show_stroke && bp->stroke_width >= 0.0f && bp->alpha > 0.001f) {
+        /* stroke_width == 0 is a valid sub-pixel Write outline: the quad is
+           one pixel wide and `alpha` carries the target coverage (the Python
+           text writer submits width = target_px - 1 for target >= 1 and 0
+           with alpha = target_px below 1 px).  Skipping it here made the
+           outline vanish in one frame at the 1 px crossing. */
         tessellate_stroke(bp);
     }
 }

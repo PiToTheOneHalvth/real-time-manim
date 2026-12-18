@@ -298,3 +298,67 @@ def test_small_path_chords_picks_the_layout_and_tessellates():
     for i, (x0, y0, x1, y1) in enumerate(chords5):
         assert (x0, y0) == (raw5[i * 3], raw5[i * 3 + 1])
         assert (x1, y1) == (raw5[(i + 1) * 3], raw5[(i + 1) * 3 + 1])
+
+
+def _bowed_cubic(handle_y, length=300.0):
+    """One long cubic whose two handles sit ``handle_y`` off its chord."""
+    return [0.0, 0.0, 0.0,
+            length / 3.0, handle_y, 0.0,
+            2.0 * length / 3.0, handle_y, 0.0,
+            length, 0.0, 0.0]
+
+
+def _bowed_cubic_chords(handle_y):
+    return _chords(_bowed_cubic(handle_y), 4)
+
+
+def test_old_length_threshold_does_not_hide_a_bowed_cubic():
+    """Human-check 139: a ~1 px bow rendered as a straight chord and popped.
+
+    ``cpoly - chord`` is quadratic in the handle offset, so the old 0.5 px
+    arc-length cutoff let this 300 px cubic (handles 1.5 px off the chord,
+    ``cpoly - chord`` = 0.0225) take the straight path even though the curve
+    bows 1.125 px.  It must be sampled as a curve.
+    """
+    from real_time_manim.render.text.vmobject import _cubic_stroke_samples
+
+    flat = _bowed_cubic(1.5)
+    pts = [(flat[i], flat[i + 1]) for i in range(0, 12, 3)]
+    assert _cubic_stroke_samples(*(v for p in pts for v in p)) > 1, (
+        "a cubic bowed 1.125 px was classified as straight")
+    ys = [abs(y) for c in _bowed_cubic_chords(1.5) for y in (c[1], c[3])]
+    assert max(ys) == pytest.approx(1.125, abs=0.03), (
+        "the stroke followed the chord (max y=%.3f) instead of the curve "
+        "(1.125 px)" % max(ys))
+
+
+def test_stroke_has_no_pop_at_the_old_cpoly_chord_threshold():
+    """Crossing the old 0.5 px arc-length cutoff must not jump the outline.
+
+    For this 300 px cubic the old threshold sat at handle_y ~7.075, where the
+    curve bows 5.3 px: the last straight frame was a chord and the next frame
+    snapped to the sampled curve (human-check 139, frames 516->517).  With the
+    distance test both sides are sampled and differ only by the handle step.
+    """
+    lo, hi = 0.0, 20.0
+    for _ in range(60):
+        mid = (lo + hi) / 2.0
+        flat = _bowed_cubic(mid)
+        p0 = (flat[0], flat[1])
+        p1 = (flat[3], flat[4])
+        p2 = (flat[6], flat[7])
+        p3 = (flat[9], flat[10])
+        cpoly = (math.dist(p0, p1) + math.dist(p1, p2)
+                 + math.dist(p2, p3))
+        if cpoly - 300.0 > 0.5:
+            hi = mid
+        else:
+            lo = mid
+    below = _bowed_cubic_chords(lo)
+    above = _bowed_cubic_chords(hi)
+    y_below = max(abs(y) for c in below for y in (c[1], c[3]))
+    y_above = max(abs(y) for c in above for y in (c[1], c[3]))
+    assert y_below == pytest.approx(0.75 * lo, abs=0.03)
+    assert y_above == pytest.approx(0.75 * hi, abs=0.03)
+    assert y_above - y_below < 0.05, (
+        "outline jumped %.2f px across the old threshold" % (y_above - y_below))

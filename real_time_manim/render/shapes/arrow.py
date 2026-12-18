@@ -564,12 +564,30 @@ class ArrowMixin:
         ln = math.hypot(dx, dy)
         line_start = (sx1, sy1)
         line_end = (ex, ey)
+        # A ShowPassingFlash/Flash line carries an explicit path window: its
+        # two ends are the moving pen tip and the fading tail, not the ends of
+        # a static shape.  Native AddLine always extends a square cap half a
+        # stroke past BOTH endpoints, while CE (Cairo, cap_style AUTO) draws
+        # butt ends.  On Flash that made every ray a whole stroke-width longer
+        # (human-check 144, 01-强调与闪烁 step 2): the short rays fused into a
+        # fat ring at the start and lingered as blobs at the tail before
+        # popping off.  Submit the exact segment as an exact-width 2-point
+        # strip instead: AddLineStripF has true butt ends and MSAA edges, so a
+        # shortening ray shrinks smoothly from the first frame to the last.
+        windowed = "_vulkan_progress_upper" in mob.__dict__
+        exact_fn = getattr(self.dll, "AddLineStripF", None)
+        if windowed and cap_name == 'AUTO' and exact_fn is not None:
+            coords = (ctypes.c_float * 4)(sx1, sy1, ex, ey)
+            alphas = (ctypes.c_float * 2)(a, a)
+            exact_fn(coords, alphas, 2, float(px),
+                     int(r), int(g), int(b), 1.0)
+            return
         if ln > 1e-6 and cap_name in ('ROUND', 'BUTT'):
             # Native's line quad extends `half_thick` past BOTH endpoints
             # (draw_line.c), i.e. it already paints a square cap.  A round cap
             # therefore has to shorten the shaft by half a width and put a disc
             # on each end; a butt cap has to shorten it and stop.  AUTO/default
-            # keeps the historical behaviour for every calibrated scene.
+            # keeps the historical behaviour for every unwindowed scene.
             ux, uy = dx / ln, dy / ln
             if ln > 2.0 * half:
                 line_start = (sx1 + ux * half, sy1 + uy * half)

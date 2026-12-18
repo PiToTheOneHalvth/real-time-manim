@@ -411,6 +411,37 @@ def _mitre_room_filter(pts, half_w):
     return pts
 
 
+# Stroke sampling threshold (screen pixels).  A cubic whose two handles sit
+# this close to its chord is indistinguishable from a straight segment and
+# emits its two endpoints; any curvature above it uses the length-aware sample
+# count.  The test must be a *distance*, not `cpoly - chord`: arc length is
+# quadratic in sagitta, so a 0.5 px length difference hides a ~2.5 px bow.
+# Crossing a length threshold popped the outline from chord to curve in one
+# frame (human-check 139, the Square warped by exp in 02b-更多函数驱动).
+STROKE_SAMPLE_STEP_PX = 3.0
+STROKE_STRAIGHT_PX = 0.05
+
+
+def _cubic_stroke_samples(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y):
+    """Length-aware sample count for one cubic stroke segment."""
+    dx = p3x - p0x
+    dy = p3y - p0y
+    chord = math.hypot(dx, dy)
+    if chord > 1e-9:
+        off1 = abs(dx * (p0y - p1y) - (p0x - p1x) * dy) / chord
+        off2 = abs(dx * (p0y - p2y) - (p0x - p2x) * dy) / chord
+    else:
+        off1 = math.hypot(p1x - p0x, p1y - p0y)
+        off2 = math.hypot(p2x - p0x, p2y - p0y)
+    if max(off1, off2) <= STROKE_STRAIGHT_PX:
+        return 1
+    cpoly = (math.hypot(p1x - p0x, p1y - p0y)
+             + math.hypot(p2x - p1x, p2y - p1y)
+             + math.hypot(p3x - p2x, p3y - p2y))
+    est = (cpoly + chord) * 0.5
+    return int(max(8.0, min(256.0, math.ceil(est / STROKE_SAMPLE_STEP_PX))))
+
+
 def _submit_flat_stroke(self, flat, n, progress_lower, progress_upper,
                         stroke_w, stroke_alpha, stroke_point_alpha,
                         stroke_width_alpha, sri, sgi, sbi):
@@ -433,14 +464,33 @@ def _submit_flat_stroke(self, flat, n, progress_lower, progress_upper,
     p1 = arr[1::4, :2].astype(np.float64)
     p2 = arr[2::4, :2].astype(np.float64)
     p3 = arr[3::4, :2].astype(np.float64)
-    cpoly = (np.linalg.norm(p1 - p0, axis=1)
-             + np.linalg.norm(p2 - p1, axis=1)
-             + np.linalg.norm(p3 - p2, axis=1))
+    dx = p3[:, 0] - p0[:, 0]
+    dy = p3[:, 1] - p0[:, 1]
     chord = np.linalg.norm(p3 - p0, axis=1)
-    if not np.all(cpoly - chord <= 0.5):
+    safe = np.maximum(chord, 1e-9)
+    off1 = np.abs(dx * (p0[:, 1] - p1[:, 1])
+                  - (p0[:, 0] - p1[:, 0]) * dy) / safe
+    off2 = np.abs(dx * (p0[:, 1] - p2[:, 1])
+                  - (p0[:, 0] - p2[:, 0]) * dy) / safe
+    zero = chord <= 1e-9
+    if np.any(zero):
+        off1 = np.where(zero, np.hypot(p1[:, 0] - p0[:, 0],
+                                      p1[:, 1] - p0[:, 1]), off1)
+        off2 = np.where(zero, np.hypot(p2[:, 0] - p0[:, 0],
+                                      p2[:, 1] - p0[:, 1]), off2)
+    if not np.all(np.maximum(off1, off2) <= STROKE_STRAIGHT_PX):
         return False
 
-    jumps = np.linalg.norm(p0[1:] - p3[:-1], axis=1) > math.sqrt(40.0)
+    # A new run starts wherever one cubic's end anchor is not the next
+    # cubic's start anchor, matching manim's `consider_points_equals_2d`
+    # (tolerance 1e-6 in manim units = ~1.4e-4 px at 1080p).  The old
+    # sqrt(40) px (~6.3 px) threshold bridged *disconnected* contours that
+    # happened to be close together: `plot_implicit_curve` returns single-point
+    # boundary curves near y = +/- y_max, and bridging them turned a row of
+    # zero-length subpaths (which Cairo strokes as nothing) into visible
+    # teal dashes at the top/bottom of the circle (human-check 287,
+    # 05b-曲线标注与辅助线-implicit).
+    jumps = np.linalg.norm(p0[1:] - p3[:-1], axis=1) > 0.01
     starts = np.r_[0, np.flatnonzero(jumps) + 1]
     ends = np.r_[np.flatnonzero(jumps) + 1, seg_count]
     half_w = int(stroke_w) * 0.5 + 0.5
@@ -570,13 +620,11 @@ class VMobjectMixin:
         bezier_probe.py, three AddLine exactly along p0->p1->p2->p3).
 
         Curved segments are sampled with the same length-aware rule the
-        8-plus-point path uses (STEP_PX = 3, 8..256 samples), so both branches
-        agree on where a cubic lies; a segment whose handles sit on its chord
-        stays one chord, which keeps a straight glyph or Line costing a single
-        primitive instead of `samples`.
+        8-plus-point path uses (STROKE_SAMPLE_STEP_PX, 8..256 samples), so
+        both branches agree on where a cubic lies; a segment whose handles sit
+        on its chord (STROKE_STRAIGHT_PX) stays one chord, which keeps a
+        straight glyph or Line costing a single primitive instead of `samples`.
         """
-        straight_px = 0.75   # handles this close to the chord are invisible
-        step_px = 3.0        # same rule as the tessellation below (vulkan_text)
         stride = None
         n_seg = 0
         if n % 4 == 0:
@@ -597,24 +645,11 @@ class VMobjectMixin:
             p1x, p1y = flat[(idx + 1) * 3], flat[(idx + 1) * 3 + 1]
             p2x, p2y = flat[(idx + 2) * 3], flat[(idx + 2) * 3 + 1]
             p3x, p3y = flat[(idx + 3) * 3], flat[(idx + 3) * 3 + 1]
-            dx, dy = p3x - p0x, p3y - p0y
-            chord = math.hypot(dx, dy)
-            if chord > 1e-9:
-                # distance of a handle from the chord LINE: the curve lies in
-                # the convex hull of its control points, so it cannot leave it.
-                off1 = abs(dx * (p0y - p1y) - (p0x - p1x) * dy) / chord
-                off2 = abs(dx * (p0y - p2y) - (p0x - p2x) * dy) / chord
-            else:
-                off1 = math.hypot(p1x - p0x, p1y - p0y)
-                off2 = math.hypot(p2x - p0x, p2y - p0y)
-            if max(off1, off2) <= straight_px:
+            samples = _cubic_stroke_samples(p0x, p0y, p1x, p1y,
+                                            p2x, p2y, p3x, p3y)
+            if samples == 1:
                 seg = [(p0x, p0y), (p3x, p3y)]
             else:
-                cpoly = (math.hypot(p1x - p0x, p1y - p0y)
-                         + math.hypot(p2x - p1x, p2y - p1y)
-                         + math.hypot(p3x - p2x, p3y - p2y))
-                est = (cpoly + chord) * 0.5
-                samples = int(max(8.0, min(256.0, math.ceil(est / step_px))))
                 seg = []
                 for s in range(samples + 1):
                     t = s / samples
@@ -1200,10 +1235,18 @@ class VMobjectMixin:
                 # strip draws `width + 1` px, so the whole outline came out
                 # one pixel fat and stepped 3 -> 2 -> 1 -> 0 (the 2 -> 1 step
                 # is the visible "border snaps off").  Submit the exact
-                # fractional band through AddLineStripF: 2 px while drawing,
-                # then 2 -> 0 continuously, matching CE's Cairo stroke.
-                stroke_w = float(sw)
-                stroke_width_alpha = 1.0
+                # fractional band through AddLineStripF above 1 px.  Below
+                # 1 px, feeding the shrinking float width to MSAA lets whole
+                # edge pixels drop out depending on sample alignment (measured
+                # on Matrix/Table glyphs: the bracket edge went 54 -> 0 in
+                # one frame at 0.36 px).  Hold a 1 px band and carry the
+                # remaining width in alpha, which fades continuously to 0.
+                if sw < 1.0:
+                    stroke_w = 1.0
+                    stroke_width_alpha = sw
+                else:
+                    stroke_w = float(sw)
+                    stroke_width_alpha = 1.0
             else:
                 stroke_w = max(1.0, sw) if sw > 0 else 0
                 stroke_width_alpha = 1.0
@@ -1429,31 +1472,19 @@ class VMobjectMixin:
                 p2x, p2y = flat[(idx+2)*3], flat[(idx+2)*3+1]
                 p3x, p3y = flat[(idx+3)*3], flat[(idx+3)*3+1]
                 if prev_pt is not None and (
-                        (p0x - prev_pt[0]) ** 2 + (p0y - prev_pt[1]) ** 2) > 40.0:
+                        (p0x - prev_pt[0]) ** 2
+                        + (p0y - prev_pt[1]) ** 2) > 1e-4:
                     if len(stroke_pts) >= 2:
                         runs.append(stroke_pts)
                     stroke_pts = []
-                # flat holds screen-space control points.  Subdivide each cubic
-                # to roughly STEP_PX screen pixels per straight run so strongly
-                # curved outlines (e.g. a Square warped by exp -> a wide arc,
-                # test 63) don't come out faceted.  8 fixed samples/seg was too
-                # coarse there; native tessellation uses 64.  Length-aware
-                # sampling keeps gentle/low-curvature segments cheap too.
-                STEP_PX = 3.0
-                cpoly = (math.hypot(p1x-p0x, p1y-p0y) + math.hypot(p2x-p1x, p2y-p1y)
-                         + math.hypot(p3x-p2x, p3y-p2y))
-                chord = math.hypot(p3x-p0x, p3y-p0y)
-                est = (cpoly + chord) * 0.5
-                # `set_points_as_corners` (and every sampled polyline) makes
-                # collinear cubics: cpoly == chord.  The old 8-sample floor
-                # spent 8 points on a sub-pixel chord -- a 50k-point path
-                # produced ~400k strip vertices per frame.  A flat cubic needs
-                # only its endpoints; keep the length-aware count for curves.
-                if cpoly - chord <= 0.5:
-                    seg_samples = 1
-                else:
-                    seg_samples = int(max(8.0, min(256.0,
-                                                 math.ceil(est / STEP_PX))))
+                # Subdivide each cubic to roughly STROKE_SAMPLE_STEP_PX screen
+                # pixels per straight run so strongly curved outlines follow
+                # the fill.  Straightness is a pure distance test
+                # (`STROKE_STRAIGHT_PX`), not `cpoly - chord`: the old 0.5 px
+                # arc-length threshold let a ~2.5 px bow render as its chord
+                # and then snap to the curve in one frame (human-check 139).
+                seg_samples = _cubic_stroke_samples(
+                    p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y)
                 # The window's ends land INSIDE a segment: the first visible
                 # segment starts at t_start, the last one stops at t_end.
                 # Evaluating the cubic there makes the pen tip move
