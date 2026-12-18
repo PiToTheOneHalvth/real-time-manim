@@ -57,8 +57,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -77,8 +77,10 @@ class PolarDemo(Scene):
                            ).add_coordinates()   #"add_coordinates": números de raio + rótulos de ângulo
         rose = plane.plot_polar_graph(lambda th: 2 * np.sin(th * 5),   #"plot_polar_graph": desenha uma curva polar para r=f(θ)
                                       theta_range=[0, TAU], color=ORANGE)   #rosa de cinco pétalas
-        lab = Text("plot_polar_graph(2*sin(5*theta))",
-                   font_size=18, color=GREY_B).to_edge(DOWN, buff=0.3)   #rótulo de legenda do parâmetro
+        lab = VGroup(
+            Text("plot_polar_graph", font_size=18, color=GREY_B),
+            MathTex(r"(2\sin(5\theta))", font_size=24, color=GREY_B),
+        ).arrange(RIGHT, buff=0.04).to_edge(DOWN, buff=0.3)   #rótulo de legenda do parâmetro
         win.play(Create(plane), FadeIn(lab), run_time=1.7)   #o plano polar (com rótulos) e a legenda aparecem juntos
         win.play(Create(rose), run_time=2.0)   #desenha a curva da rosa
         win.play(Wait(1.6))   #espera 1.6s
@@ -140,8 +142,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -153,6 +155,7 @@ class ThreeDAxesDemo(ThreeDScene):
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
         self.play = win.play   #move_camera chama self.play internamente, então faça a conexão primeiro
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #título da página
+        self.add_fixed_in_frame_mobjects(title)
         win.play(Write(title), run_time=1.0)   #escreve o título
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-4, 4, 1),   #intervalo de dados dos três eixos
@@ -160,8 +163,9 @@ class ThreeDAxesDemo(ThreeDScene):
         ax.add_coordinates(range(-2, 3), None, range(-4, 5, 2))   #"add_coordinates": marcações dadas para x/z, padrão para y
         d1 = Dot(ax.c2p(1, 1, 2), color=RED)   #"c2p": coordenadas 3D de dados -> ponto da cena
         d2 = Dot(ax.c2p(-2, 2, -3), color=GREEN)
-        lab = Text("ThreeDAxes + c2p(1,1,2) / c2p(-2,2,-3)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #rótulo de legenda do método
+        lab = MathTex(r"\mathrm{ThreeDAxes} + \mathrm{c2p}(1,1,2)\ \text{/}\ \mathrm{c2p}(-2,2,-3)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   #rótulo de legenda do método
+        self.add_fixed_in_frame_mobjects(lab)
         win.play(Create(ax), FadeIn(lab), run_time=1.5)   #os eixos 3D e a legenda aparecem juntos
         win.play(FadeIn(d1), FadeIn(d2), run_time=0.9)   #os dois pontos no espaço surgem com fade in
         self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #"move_camera": rotaciona para uma visualização 3D para mostrar a profundidade
@@ -204,8 +208,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -223,8 +227,10 @@ class SurfaceDemo(ThreeDScene):
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-2, 2, 1))   #intervalo de dados dos três eixos
         surf = ax.plot_surface(lambda u, v: np.sin(u) * np.cos(v),   #"plot_surface": superfície paramétrica
                                u_range=(-3, 3), v_range=(-3, 3), resolution=(12, 12))   #intervalos u/v e resolução da grade
-        lab = Text("plot_surface(sin(u)*cos(v))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #rótulo de legenda do método
+        lab = VGroup(
+            Text("plot_surface", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(u)\cos(v))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   #rótulo de legenda do método
         self.add_fixed_in_frame_mobjects(lab)   #pin the caption too, so the camera cannot tilt it
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and caption arrive together
         win.play(FadeIn(surf), run_time=1.2)   #fade the surface in

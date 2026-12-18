@@ -69,7 +69,7 @@ class LogBaseDemo(Scene):
                   axis_config={"include_numbers": True},   # beide Achsen tragen Tick-Zahlen
                   y_axis_config={"scaling": LogBase(custom_labels=True)})   # Parameter "scaling": die y-Achse auf eine logarithmische Skala umstellen
         graph = ax.plot(lambda x: x**2,   # y=x^2 plotten: auf einer logarithmischen y-Achse wird sie zu einer ansteigenden Kurve "gestaucht"
-                        x_range=[0.001, 10],   # x_min muss > 0 sein (LogBase' inverse_function löst bei ≤0 ValueError aus)
+                        x_range=[0.001, 10, 0.01],   # x_min muss > 0 sein (LogBase' inverse_function löst bei ≤0 ValueError aus)
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   # die Beschriftung unter dem Titel platzieren

@@ -36,7 +36,7 @@ class LogBaseDemo(Scene):
                   axis_config={"include_numbers": True},   #both axes carry tick numbers
                   y_axis_config={"scaling": LogBase(custom_labels=True)})   #parameter "scaling": change the y axis to a log scale
         graph = ax.plot(lambda x: x**2,   #plot y=x^2: on a log y axis it is "squashed" into a rising curve
-                        x_range=[0.001, 10],   #x_min must be > 0 (LogBase's inverse_function raises ValueError for ≤0)
+                        x_range=[0.001, 10, 0.01],   #x_min must be > 0 (LogBase's inverse_function raises ValueError for ≤0)
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #place the caption below the title

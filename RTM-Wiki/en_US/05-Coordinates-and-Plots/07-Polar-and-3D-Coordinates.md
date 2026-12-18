@@ -57,8 +57,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -77,8 +77,10 @@ class PolarDemo(Scene):
                            ).add_coordinates()   #"add_coordinates": radius numbers + angle labels
         rose = plane.plot_polar_graph(lambda th: 2 * np.sin(th * 5),   #"plot_polar_graph": draw a polar curve for r=f(θ)
                                       theta_range=[0, TAU], color=ORANGE)   #five-petal rose
-        lab = Text("plot_polar_graph(2*sin(5*theta))",
-                   font_size=18, color=GREY_B).to_edge(DOWN, buff=0.3)   #parameter caption label
+        lab = VGroup(
+            Text("plot_polar_graph", font_size=18, color=GREY_B),
+            MathTex(r"(2\sin(5\theta))", font_size=24, color=GREY_B),
+        ).arrange(RIGHT, buff=0.04).to_edge(DOWN, buff=0.3)   #parameter caption label
         win.play(Create(plane), FadeIn(lab), run_time=1.7)   #the polar plane (with labels) and the caption appear together
         win.play(Create(rose), run_time=2.0)   #draw the rose curve
         win.play(Wait(1.6))   #wait 1.2s
@@ -137,8 +139,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -150,6 +152,7 @@ class ThreeDAxesDemo(ThreeDScene):
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
         self.play = win.play   #move_camera calls self.play internally, so wire it up first
         title = Text("07-ThreeDAxes", font_size=34, color=YELLOW).to_edge(UP)   #page title
+        self.add_fixed_in_frame_mobjects(title)
         win.play(Write(title), run_time=1.0)   #write out the title
 
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-4, 4, 1),   #data range of the three axes
@@ -157,8 +160,9 @@ class ThreeDAxesDemo(ThreeDScene):
         ax.add_coordinates(range(-2, 3), None, range(-4, 5, 2))   #"add_coordinates": given ticks for x/z, default for y
         d1 = Dot(ax.c2p(1, 1, 2), color=RED)   #"c2p": 3D data coordinates -> scene point
         d2 = Dot(ax.c2p(-2, 2, -3), color=GREEN)
-        lab = Text("ThreeDAxes + c2p(1,1,2) / c2p(-2,2,-3)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #method caption label
+        lab = MathTex(r"\mathrm{ThreeDAxes} + \mathrm{c2p}(1,1,2)\ \text{/}\ \mathrm{c2p}(-2,2,-3)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   #method caption label
+        self.add_fixed_in_frame_mobjects(lab)
         win.play(Create(ax), FadeIn(lab), run_time=1.5)   #the 3D axes and the caption appear together
         win.play(FadeIn(d1), FadeIn(d2), run_time=0.9)   #the two space points fade in
         self.move_camera(theta=-0.6, phi=1.1, run_time=1.7)   #"move_camera": rotate to a 3D view to show depth
@@ -171,6 +175,7 @@ What this code does:
 - `self.play = win.play` wires manim's `self.play` to the RTM window (`move_camera` calls it internally).
 - `c2p(1,1,2)` converts 3D data coordinates into a scene point, fed straight to `Dot`.
 - `move_camera(theta=-0.6, phi=1.1)` rotates the camera — from the initial view the red and green points' overlap hides the depth, but after rotating, the distance along z opens up immediately.
+- The title and bottom caption are pinned with `add_fixed_in_frame_mobjects`, so they stay horizontal and readable on screen while the camera turns; the formula caption uses `MathTex` (Typst layout).
 
 <video src="assets/RTM output/07-Polar-and-3D-Coordinates-threed.mp4" controls width="560"></video>
 
@@ -198,8 +203,8 @@ import os
 import subprocess
 import sys
 from real_time_manim import (
-    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, Text, np,
-    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, UR, TAU,
+    Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
+    YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -217,8 +222,10 @@ class SurfaceDemo(ThreeDScene):
         ax = ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-2, 2, 1))   #data range of the three axes
         surf = ax.plot_surface(lambda u, v: np.sin(u) * np.cos(v),   #"plot_surface": parametric surface
                                u_range=(-3, 3), v_range=(-3, 3), resolution=(12, 12))   #u/v ranges and grid resolution
-        lab = Text("plot_surface(sin(u)*cos(v))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #method caption label
+        lab = VGroup(
+            Text("plot_surface", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(u)\cos(v))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   #method caption label
         self.add_fixed_in_frame_mobjects(lab)   #pin the caption too, so the camera cannot tilt it
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   #axes and caption arrive together
         win.play(FadeIn(surf), run_time=1.2)   #fade the surface in

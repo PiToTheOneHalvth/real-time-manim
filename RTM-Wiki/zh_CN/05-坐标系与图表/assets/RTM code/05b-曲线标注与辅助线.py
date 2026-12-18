@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Axes, Text,
-    YELLOW, TEAL, PURPLE_B, GREEN, GREY, GREY_B, UP, DOWN, DL,
+    Scene, Axes, MathTex, Text, VGroup,
+    YELLOW, TEAL, PURPLE_B, GREEN, GREY, GREY_B, UP, DOWN, RIGHT, DL,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -36,8 +36,10 @@ class ImplicitDemo(Scene):
                   x_length=8, y_length=5)   #范围与半径 2 匹配
         circle = ax.plot_implicit_curve(lambda x, y: x**2 + y**2 - 4,   #“plot_implicit_curve”：f(x,y)=0 的等值线
                                         color=TEAL, min_depth=8, max_quads=6000)   #采样加密：默认太稀，圆会断成几段
-        lab = Text("plot_implicit_curve(x^2+y^2-4=0)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #参数说明标签
+        lab = VGroup(
+            Text("plot_implicit_curve", font_size=24, color=GREY_B),
+            MathTex(r"(x^2+y^2-4=0)", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   #API 名保留 Text，公式用 MathTex
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   #坐标系与标签一起出场
         win.play(Create(circle), run_time=2.0)   #画出隐式圆
         win.play(Wait(1.6))   #进行 1.6s 的等待
@@ -55,8 +57,13 @@ class LabelsDemo(Scene):
         ax = Axes(x_range=[-2.8, 2.8, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   #抛物线取景：x 只画到 ±2.8，y 才不会冲出画幅
         curve = ax.plot(lambda x: x**2, x_range=[-2.6, 2.6], color=PURPLE_B)   #抛物线 y=x²
-        lab = Text("get_graph_label(x_val=-2) + get_T_label(x_val=4)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #参数说明标签
+        lab = VGroup(
+            Text("get_graph_label(", font_size=24, color=GREY_B),
+            MathTex(r"x_{\mathrm{val}}=-2", font_size=32, color=GREY_B),
+            Text(") + get_T_label(", font_size=24, color=GREY_B),
+            MathTex(r"x_{\mathrm{val}}=2.2", font_size=32, color=GREY_B),
+            Text(")", font_size=24, color=GREY_B),
+        ).arrange(RIGHT, buff=0.04).to_edge(DOWN)   #API 名保留 Text，x_val 用 MathTex
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   #坐标系与标签一起出场
         win.play(Create(curve), run_time=1.5)   #画出抛物线
 
@@ -82,8 +89,11 @@ class SecantDemo(Scene):
         ax = Axes(x_range=[-1, 3.2, 1], y_range=[-1, 7, 1],
                   x_length=9, y_length=5.5)   #抛物线取景
         curve = ax.plot(lambda x: x**2, x_range=[-1, 2.6], color=PURPLE_B)   #抛物线 y=x²（截到 y≤7）
-        lab = Text("get_vertical_lines_to_graph(9) + secant(dx=1)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   #参数说明标签
+        lab = VGroup(
+            Text("get_vertical_lines_to_graph(9) + secant(", font_size=24, color=GREY_B),
+            MathTex("dx=1", font_size=32, color=GREY_B),
+            Text(")", font_size=24, color=GREY_B),
+        ).arrange(RIGHT, buff=0.04).to_edge(DOWN)   #API 名保留 Text，dx 用 MathTex
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   #坐标系与标签一起出场
         win.play(Create(curve), run_time=1.5)   #画出抛物线
 

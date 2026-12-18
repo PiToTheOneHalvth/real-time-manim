@@ -35,8 +35,8 @@ Dieselbe Funktion mit einer vertikalen Asymptote wird zweimal gezeichnet: Die ro
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -97,8 +97,8 @@ Es wird kein Koordinatensystem erstellt; zwei `FunctionGraph`s werden direkt üb
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -112,8 +112,8 @@ class FunctionGraphDemo(Scene):
 
         g1 = FunctionGraph(lambda t: np.cos(3 * t), x_range=[-4, 4], color=BLUE)   # Kosinuskurve
         g2 = FunctionGraph(lambda t: np.sin(3 * t), x_range=[-4, 4], color=GREEN)   # Sinuskurve
-        lab = Text("FunctionGraph(cos 3t) vs FunctionGraph(sin 3t)",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Methodenübersicht
+        lab = MathTex(r"\mathrm{FunctionGraph}(\cos 3t)\ \text{vs}\ \mathrm{FunctionGraph}(\sin 3t)",
+                      font_size=32, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Methodenübersicht
         win.play(Create(g1), run_time=1.6)   # die Kosinuskurve zeichnen
         win.play(Create(g2), run_time=1.6)   # die Sinuskurve zeichnen (um eine halbe Gitterzelle phasenverschoben)
         win.play(FadeIn(lab), run_time=0.9)   # die Übersichtsbeschriftung wird eingeblendet
@@ -170,8 +170,8 @@ In einem quadratisch gerahmten Koordinatensystem zeichnet `np.array([sin(3t), si
 
 ```python
 from real_time_manim import (
-    Scene, Axes, NumberPlane, FunctionGraph, Text, np,
-    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, TAU,
+    Scene, Axes, NumberPlane, FunctionGraph, MathTex, Text, VGroup, np,
+    YELLOW, RED, GREEN, BLUE, ORANGE, GREY_B, UP, DOWN, RIGHT, TAU,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -188,8 +188,10 @@ class ParametricCurveDemo(Scene):
         curve = ax.plot_parametric_curve(   # „plot_parametric_curve“: eine Kurve aus einer parametrischen Gleichung zeichnen
             lambda t: np.array([np.sin(3 * t), np.sin(4 * t), 0]),   # x=sin(3t), y=sin(4t)
             t_range=[0, TAU], color=ORANGE)   # der Parameter „t_range“ wird über **kwargs übergeben
-        lab = Text("plot_parametric_curve(sin(3t), sin(4t))",
-                   font_size=24, color=GREY_B).to_edge(DOWN)   # Beschriftung mit Parameterübersicht
+        lab = VGroup(
+            Text("plot_parametric_curve", font_size=24, color=GREY_B),
+            MathTex(r"(\sin(3t),\, \sin(4t))", font_size=32, color=GREY_B),
+        ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   # Beschriftung mit Parameterübersicht
         win.play(Create(ax), run_time=1.2)   # das Koordinatensystem zeichnen
         win.play(Create(curve), run_time=2.3)   # die Lissajous-Kurve zeichnen
         win.play(FadeIn(lab), run_time=0.9)   # die Übersichtsbeschriftung wird eingeblendet

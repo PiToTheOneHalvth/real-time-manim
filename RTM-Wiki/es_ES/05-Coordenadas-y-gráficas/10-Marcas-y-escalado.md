@@ -69,7 +69,7 @@ class LogBaseDemo(Scene):
                   axis_config={"include_numbers": True},   # ambos ejes llevan números de marca
                   y_axis_config={"scaling": LogBase(custom_labels=True)})   # parámetro "scaling": cambia el eje y a escala logarítmica
         graph = ax.plot(lambda x: x**2,   # dibuja y=x^2: en un eje y logarítmico queda "comprimida" en una curva ascendente
-                        x_range=[0.001, 10],   # x_min debe ser > 0 (inverse_function de LogBase lanza ValueError para ≤0)
+                        x_range=[0.001, 10, 0.01],   # x_min debe ser > 0 (inverse_function de LogBase lanza ValueError para ≤0)
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   # coloca el pie de figura debajo del título

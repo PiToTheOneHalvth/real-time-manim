@@ -69,7 +69,7 @@ class LogBaseDemo(Scene):
                   axis_config={"include_numbers": True},   #both axes carry tick numbers
                   y_axis_config={"scaling": LogBase(custom_labels=True)})   #parameter "scaling": change the y axis to a log scale
         graph = ax.plot(lambda x: x**2,   #plot y=x^2: on a log y axis it is "squashed" into a rising curve
-                        x_range=[0.001, 10],   #x_min must be > 0 (LogBase's inverse_function raises ValueError for ≤0)
+                        x_range=[0.001, 10, 0.01],   #x_min must be > 0 (LogBase's inverse_function raises ValueError for ≤0)
                         use_smoothing=False)
         lab = Text("y_axis_config={'scaling': LogBase()}",
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #place the caption below the title
@@ -82,7 +82,7 @@ class LogBaseDemo(Scene):
 What this code does:
 
 - `scaling=` is a parameter of the axis object (passable via `axis_config` / `x_axis_config` / `y_axis_config`); `LogBase(custom_labels=True)` turns the linear step into decade ticks `base**k` and generates labels of the form `10^2`.
-- Each x of `plot` first goes through `function` to get its position on the axis.
+- Each x of `plot` first goes through `function` to get its position on the axis; the sample uses `x_range=[0.001, 10, 0.01]` to densify sampling from the default 0.1 tick step to 0.01, so the curve at the left end of the log axis is smooth rather than a coarse polyline.
 - Note that `LogBase.inverse_function(value<=0)` raises `ValueError: log(0) is undefined`, so the **lower bound of `plot` / `x_range` must be > 0**.
 
 <video src="assets/RTM output/10-Ticks-and-Scaling-logbase.mp4" controls width="560"></video>

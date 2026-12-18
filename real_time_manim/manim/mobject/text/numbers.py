@@ -171,7 +171,7 @@ class DecimalNumber(VMobject, metaclass=ConvertToOpenGL):
         )
 
         if self.unit is not None:
-            self.unit_sign = self._string_to_mob(self.unit, SingleStringMathTex)
+            self.unit_sign = self._string_to_mob(self.unit, MathTex)
             self.add(
                 self.unit_sign.next_to(
                     self,
