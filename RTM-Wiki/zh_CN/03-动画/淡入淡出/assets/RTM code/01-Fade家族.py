@@ -70,17 +70,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   #页面标题
         win.play(Write(title), run_time=1.0)   #写出标题
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #上一段演示留下的签名标签
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   #待淡出的对象 “sq”
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   #待淡出的对象 “ci”
-        self.add(lab1, sq, ci)   #演示对象先静态进场景（本样例的主角是 “FadeOut”）
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   #换行标签（与 lab1 同槽位）
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   #旧标签淡出、新标签就地换上
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)   #只显示本段的 FadeOut 签名标签
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)   #待淡出的对象 “sq”
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)   #待淡出的对象 “ci”
+        self.add(lab, sq, ci)   #演示对象先静态进场景（本样例的主角是 “FadeOut”）
+        win.play(Wait(0.9))   #留 0.9s 看清标签与两个待淡出对象
         win.play(
             FadeOut(sq,                              #“*mobjects” 之一
                     shift=UP,                        #参数 “shift”：朝上飘出
@@ -93,7 +89,7 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         #参数 “name”
             run_time=1.7, rate_func=linear,          #play 级 “rate_func”
         )
-        win.play(FadeOut(l3), run_time=0.9)   #标签也淡出
+        win.play(FadeOut(lab), run_time=0.9)   #标签也淡出
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
 

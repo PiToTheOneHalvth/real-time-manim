@@ -113,12 +113,12 @@ Quelque chose comme `shift=UP*2` peut produire un effet de « dérive », et `ta
 
 #### Exemple : dérive par shift / rétrécissement par scale / disparition par target_position
 
-Le carré et le cercle laissés par le segment précédent sont d'abord placés statiquement dans la scène, puis démontrés avec deux `FadeOut` :
+Ce segment place statiquement dans la scène l'étiquette composée uniquement d'appels `FadeOut` et les deux objets à faire disparaître, puis démontre deux `FadeOut` (plus de texte `FadeIn` ni de remplacement d'étiquette) :
 
 - `FadeOut(sq, shift=UP, ...)` fait dériver le carré vers le haut ;
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` fait rétrécir le cercle à 30 % pendant qu'il disparaît en fondu vers le centre.
 
-L'étiquette de remplacement est aussi changée pour une nouvelle au moyen d'un `FadeOut`.
+L'étiquette n'affiche que les deux appels `FadeOut` ; elle reste 0,9 s avant le début des fondus.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=1.0)   # écrire le titre
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # l'étiquette de signature laissée par le segment précédent
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # l'objet « sq » à faire disparaître en fondu
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # l'objet « ci » à faire disparaître en fondu
-        self.add(lab1, sq, ci)   # placer d'abord statiquement les objets de démonstration dans la scène (la vedette de cet exemple est « FadeOut »)
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # l'étiquette de remplacement (au même emplacement que lab1)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # l'ancienne étiquette disparaît en fondu et la nouvelle prend sa place
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              # l'un des « *mobjects »
                     shift=UP,                        # paramètre « shift » : dérive vers le haut
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # paramètre « name »
             run_time=1.7, rate_func=linear,          # « rate_func » au niveau du play
         )
-        win.play(FadeOut(l3), run_time=0.9)   # l'étiquette disparaît aussi en fondu
+        win.play(FadeOut(lab), run_time=0.9)   # l'étiquette disparaît aussi en fondu
         win.play(Wait(1.6))   # pause de 0,1.6 s
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : le « résultat » du segment précédent est placé directement dans la scène avec `self.add` (la vedette de ce segment est le fondu de sortie, il n'est donc pas nécessaire de rejouer l'entrée), et un `FadeOut(lab1)` au début remplace l'ancienne étiquette par une nouvelle.
+Ce que fait ce code : `self.add` place directement dans la scène l'étiquette uniquement `FadeOut` et les deux objets (la vedette est le fondu de sortie ; pas besoin de rejouer l'entrée ni d'afficher le texte `FadeIn` du segment précédent) ; après 0,9 s, les deux animations `FadeOut` démarrent.
 
 Ensuite, le carré `shift=UP` dérive vers le haut et le cercle `scale=0.3` rétrécit à 30 % et `target_position=ORIGIN` disparaît en fondu vers le centre.
 

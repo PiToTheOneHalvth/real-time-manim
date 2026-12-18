@@ -113,12 +113,12 @@ FadeOut(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 
 #### サンプル: shift 漂流 / scale 縮小 / target_position 退場
 
-前のセグメントで残った正方形と円をまず静的にシーンに配置し、2つの `FadeOut` でデモします:
+このセグメントでは `FadeOut` 呼び出しだけの署名ラベルと 2 つのフェードアウト対象を静的シーンに置き、2 つの `FadeOut` でデモします（前セグメントの `FadeIn` テキストやラベル交換はもう出ません）:
 
 - `FadeOut(sq, shift=UP, ...)` は正方形を上へ漂流させます;
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` は円を30%に縮小しながら中央へ向かってフェードさせます。
 
-スワップ用ラベルも `FadeOut` で新しいものに交換します。
+ラベルには `FadeOut` 呼び出しだけが表示され、フェード開始前に 0.9 秒そのまま残ります。
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=1.0)   # タイトルを書き出す
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 前のセグメントで残ったシグネチャラベル
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # フェードアウトするオブジェクト「sq」
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # フェードアウトするオブジェクト「ci」
-        self.add(lab1, sq, ci)   # デモオブジェクトをまず静的にシーンへ配置（このサンプルの主役は「FadeOut」）
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # スワップ用ラベル（lab1と同じ位置）
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # 古いラベルがフェードアウトし、新しいラベルがその場でスワップイン
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              # 「*mobjects」の1つ
                     shift=UP,                        # 引数「shift」: 上へ漂流退場
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # 引数「name」
             run_time=1.7, rate_func=linear,          # playレベルの「rate_func」
         )
-        win.play(FadeOut(l3), run_time=0.9)   # ラベルもフェードアウト
+        win.play(FadeOut(lab), run_time=0.9)   # ラベルもフェードアウト
         win.play(Wait(1.6))   # 1.6秒間停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 前のセグメントの「結果」を `self.add` で直接シーンに配置し（このセグメントの主役はフェードアウトなので入場を再演する必要はありません）、冒頭の `FadeOut(lab1)` で古いラベルを新しいものと交換します。
+このコードの動作: `self.add` で `FadeOut` のみのラベルと 2 つのオブジェクトを直接静的にシーンへ置きます（主役はフェードアウトなので入場の再演も前セグメントの `FadeIn` テキストも不要です）。0.9 秒後に 2 つの `FadeOut` が始まります。
 
 その後、正方形は `shift=UP` で上へ漂流し、円は `scale=0.3` で30%に縮小し `target_position=ORIGIN` で中央へ向かってフェードします。
 

@@ -145,7 +145,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
         s1b = Text("    fade_out=True, time_width=0.3, buff=SMALL_BUFF,", font_size=28, color=GREY_B)
         s1c = Text("    color=PURE_YELLOW, run_time=2.5, stroke_width=6)", font_size=28, color=GREY_B)
         sig1 = VGroup(s1a, s1b, s1c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig1), run_time=1.0)
         cs1 = Circumscribe(
             lbl,                                     # parameter mobject ✓
             shape=Rectangle,                         # parameter shape=Rectangle (a class, not an instance) ✓
@@ -158,17 +158,20 @@ class Page_02_Circumscribe_and_Focus(Scene):
             stroke_width=6,                          # parameter stroke_width=6 ✓ (default 4)
         )
         # add the label lbl to the scene by hand (Circumscribe's .mobject is None and carries no text);
-        # since 2026-10-16 the frame _frame is also brought into the scene automatically by the play layer's "grouped sub-animation presentation",
-        # so the self.add here becomes an idempotent fallback; clean_up_from_scene still removes _frame when it finishes.
+        # since 2026-10-16 the frame _frame is also brought into the scene automatically by the play layer's "grouped sub-animation presentation".
+        # After playback, remove _frame explicitly if it is still present: RTM's clean_up_from_scene already removes it,
+        # so this is an idempotent fallback that keeps the frame from lingering into later steps under other runtimes.
         self.add(lbl, cs1._frame)
         win.play(cs1)
+        if cs1._frame in self.mobjects:
+            self.remove(cs1._frame)
         win.play(FadeOut(sig1), run_time=0.9)
 
         # —— step 2: Circumscribe(shape=Circle, fade_in=True) ——
         s2a = Text("Circumscribe(lbl, shape=Circle, fade_in=True,", font_size=30, color=GREY_B)
         s2b = Text("    buff=0.18, color=TEAL, stroke_width=6, run_time=2.5)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=0.9)
+        win.play(FadeIn(sig2), run_time=0.9)
         cs2 = Circumscribe(
             lbl,                                     # parameter mobject ✓
             shape=Circle,                            # parameter shape=Circle ✓ (default Rectangle)
@@ -180,6 +183,8 @@ class Page_02_Circumscribe_and_Focus(Scene):
         )
         self.add(cs2._frame)
         win.play(cs2)
+        if cs2._frame in self.mobjects:
+            self.remove(cs2._frame)
         win.play(FadeOut(sig2), FadeOut(lbl), run_time=0.9)
 
         # —— step 3: FocusOn(focus_point, opacity, color, run_time) ——
@@ -187,7 +192,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
         s3b = Text("         color=PURPLE, run_time=2.3)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         dot = Dot(radius=0.1, color=PURPLE).next_to(sig3, DOWN, buff=1.2)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=0.9)
+        win.play(FadeIn(sig3), run_time=0.9)
         self.add(dot)
         win.play(
             FocusOn(
@@ -206,7 +211,7 @@ class Page_02_Circumscribe_and_Focus(Scene):
         s4c = Text("        rotate_about_point=None, run_time=2.5)", font_size=28, color=GREY_B)
         sig4 = VGroup(s4a, s4b, s4c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.35)
         wig = Text("Wiggle", font_size=52, color=GREEN).next_to(sig4, DOWN, buff=0.9)
-        win.play(FadeIn(sig4, shift=DOWN), run_time=0.9)
+        win.play(FadeIn(sig4), run_time=0.9)
         self.add(wig)
         win.play(
             Wiggle(
@@ -240,14 +245,15 @@ What this code does: it writes the title, places a green "Circumscribe" text, th
 - Segment 3: a large purple glow shrinks down onto a small dot (`FocusOn`, `opacity=0.4`).
 - Segment 4: the text "Wiggle" scales up 1.35× as a whole and sways 4 times before returning to normal.
 
-`self.add(lbl, cs1._frame)` is what brings the **label** into the scene (`Circumscribe`'s `.mobject` is `None` and carries no text), while the internal frame is presented automatically by the play layer (the code comment notes why).
+`self.add(lbl, cs1._frame)` is what brings the **label** into the scene (`Circumscribe`'s `.mobject` is `None` and carries no text), while the internal frame is presented automatically by the play layer (the code comment notes why). After each segment's `win.play(cs...)`, `if cs..._frame in self.mobjects: self.remove(...)` also performs an idempotent cleanup: RTM's `clean_up_from_scene` already removes the frame, and this guard ensures the rectangle/circle frame can never linger into the following steps; the four caption labels also use a plain in-place `FadeIn(sigN)` (without `shift=DOWN`) so they never sweep across the title.
 
 <video src="assets/RTM output/02-Circumscribe-and-Focus.mp4" controls width="560"></video>
 
 > Note:
 >
 > - `shape` takes a **class** (`Rectangle` / `Circle`), not an instance; when you pass **any other class**, the **CE version raises `ValueError`** while **RTM's own version does not raise** (anything that is not `Rectangle` draws a circle as a `Circle`, see the parameter table).
-> - `Circumscribe`'s `.mobject` is `None` and **does not carry the text being circled**, so the sample adds the label to the scene by hand with `self.add(lbl, ...)`; since the 2026-10-16 "grouped sub-animation presentation" (where `_ensure_animated_present` walks one layer of the `animations`' mobjects) the internal frame `_frame` is also brought into the scene automatically, so `self.add(cs1._frame)` has become an **idempotent fallback** — it looks the same whether or not you add it, and `clean_up_from_scene` clears `_frame` when it finishes.
+> - `Circumscribe`'s `.mobject` is `None` and **does not carry the text being circled**, so the sample adds the label to the scene by hand with `self.add(lbl, ...)`; since the 2026-10-16 "grouped sub-animation presentation" (where `_ensure_animated_present` walks one layer of the `animations`' mobjects) the internal frame `_frame` is also brought into the scene automatically, so `self.add(cs1._frame)` has become an **idempotent fallback** — it looks the same whether or not you add it, and `clean_up_from_scene` clears `_frame` when it finishes; the sample then removes it explicitly by membership as a second guard against leftovers in later steps.
+> - The old CE reference video was recorded from the old script, so its FocusOn/Wiggle stages may still show the step-1 yellow frame and step-2 teal circle stacked on top; the newly re-rendered RTM video is clean with the cleanup above.
 > - `FocusOn` removes itself when it finishes (`remover=True`), so there is no need to `FadeOut` it.
 
 See also: [Indicate and Flash](01-Indicate-and-Flash.md), [Sweeps and Waves](01b-Sweeps-and-Waves.md), [The Grow Family](../Growth/01-The-Grow-Family.md)

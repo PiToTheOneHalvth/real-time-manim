@@ -70,17 +70,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=1.0)   # write out the title
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # the signature label left behind by the previous segment
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # the object "sq" to fade out
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # the object "ci" to fade out
-        self.add(lab1, sq, ci)   # put the demo objects into the scene statically first (the star of this sample is "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # the swap label (in the same slot as lab1)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # the old label fades out and the new one swaps in place
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)   # only this segment's FadeOut signature label
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)   # the object "sq" to fade out
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)   # the object "ci" to fade out
+        self.add(lab, sq, ci)   # put the demo objects into the scene statically first (the star of this sample is "FadeOut")
+        win.play(Wait(0.9))   # hold 0.9s to read the label and the two objects before fading them out
         win.play(
             FadeOut(sq,                              # one of "*mobjects"
                     shift=UP,                        # parameter "shift": drifts out upward
@@ -93,7 +89,7 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # parameter "name"
             run_time=1.7, rate_func=linear,          # play-level "rate_func"
         )
-        win.play(FadeOut(l3), run_time=0.9)   # the label fades out too
+        win.play(FadeOut(lab), run_time=0.9)   # the label fades out too
         win.play(Wait(1.6))   # pause 1.2s
         win.close()   # close the RTM window
 

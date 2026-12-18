@@ -113,12 +113,12 @@ Etwas wie `shift=UP*2` kann einen „Weggleiten“-Effekt erzeugen, und `target_
 
 #### Beispiel: shift-Weggleiten / scale-Schrumpfen / target_position-Ausblenden
 
-Das Quadrat und der Kreis, die vom vorherigen Abschnitt übrig geblieben sind, werden zuerst statisch in die Szene gesetzt und dann mit zwei `FadeOut`s demonstriert:
+Dieser Abschnitt setzt die nur aus `FadeOut`-Aufrufen bestehende Beschriftung und die beiden auszublendenden Objekte direkt statisch in die Szene und demonstriert dann zwei `FadeOut`s (kein `FadeIn`-Code und kein Label-Tausch mehr):
 
 - `FadeOut(sq, shift=UP, ...)` lässt das Quadrat nach oben gleiten;
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` lässt den Kreis auf 30 % schrumpfen, während er zur Mitte hin ausblendet.
 
-Auch das Austauschlabel wird mit einem `FadeOut` durch ein neues ersetzt.
+Die Beschriftung enthält nur die beiden `FadeOut`-Aufrufe und bleibt vor dem Ausblenden 0,9 s stehen.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=1.0)   # den Titel herausschreiben
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # das vom vorherigen Abschnitt übrig gebliebene Signaturlabel
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # das auszublendende Objekt "sq"
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # das auszublendende Objekt "ci"
-        self.add(lab1, sq, ci)   # die Demo-Objekte zuerst statisch in die Szene setzen (der Star dieses Beispiels ist "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # das Austauschlabel (an derselben Stelle wie lab1)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # das alte Label blendet aus und das neue wird an Ort und Stelle getauscht
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              # eines der "*mobjects"
                     shift=UP,                        # Parameter "shift": gleitet nach oben hinaus
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # Parameter "name"
             run_time=1.7, rate_func=linear,          # "rate_func" auf play-Ebene
         )
-        win.play(FadeOut(l3), run_time=0.9)   # auch das Label blendet aus
+        win.play(FadeOut(lab), run_time=0.9)   # auch das Label blendet aus
         win.play(Wait(1.6))   # 1.6s pausieren
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Das „Ergebnis“ des vorherigen Abschnitts wird mit `self.add` direkt in die Szene gesetzt (der Star dieses Abschnitts ist das Ausblenden, daher muss der Eintritt nicht erneut vorgespielt werden), und ein `FadeOut(lab1)` zu Beginn tauscht das alte Label gegen ein neues aus.
+Dieser Code tut Folgendes: `self.add` setzt die reine `FadeOut`-Beschriftung und die beiden Objekte statisch in die Szene (der Star dieses Abschnitts ist das Ausblenden; kein erneuter Eintritt und kein `FadeIn`-Text des vorherigen Abschnitts), danach laufen nach 0,9 s die beiden `FadeOut`-Animationen.
 
 Dann gleitet das Quadrat mit `shift=UP` nach oben, und der Kreis schrumpft mit `scale=0.3` auf 30 % und blendet mit `target_position=ORIGIN` zur Mitte hin aus.
 

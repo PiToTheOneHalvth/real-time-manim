@@ -58,7 +58,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s1b = Text("          color=RED, rate_func=there_and_back)", font_size=32, color=GREY_B)
         sig1 = VGroup(s1a, s1b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.5).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig1), run_time=1.0)   # fade in place: never covers the title
         win.play(
             Indicate(
                 sq,                                      # parameter mobject ✓
@@ -77,7 +77,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s2c = Text("        color=RED, time_width=1.5, rate_func=rush_from)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         dot = Dot(radius=0.12, color=DARK_GRAY).next_to(sig2, DOWN, buff=1.0)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig2), run_time=1.0)   # fade in place: never covers the title
         win.play(
             Flash(
                 dot,                                     # parameter point (passing a mobject → its centre) ✓
@@ -99,7 +99,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s3b = Text("        blinks=3, hide_at_end=True)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         txt = Text("Blinking", font_size=48, color=GREEN).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig3), run_time=1.0)   # fade in place: never covers the title
         self.add(txt)                                  #Blink does not introduce the object: add it to the scene first or it cannot blink
         win.play(
             Blink(

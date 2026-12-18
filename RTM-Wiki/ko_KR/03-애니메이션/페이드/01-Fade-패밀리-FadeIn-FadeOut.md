@@ -113,12 +113,12 @@ FadeOut(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 
 #### 예제: shift 이동 / scale 축소 / target_position 페이드 아웃
 
-이전 세그먼트에서 남긴 사각형과 원을 먼저 씬에 정적으로 배치한 다음, 두 개의 `FadeOut`으로 시연합니다.
+이 세그먼트는 `FadeOut` 호출만 담긴 서명 레이블과 페이드 아웃할 두 객체를 바로 정적으로 씬에 놓은 뒤 두 개의 `FadeOut`으로 시연합니다(더 이상 이전 세그먼트의 `FadeIn` 코드 텍스트와 레이블 교체가 나오지 않습니다):
 
 - `FadeOut(sq, shift=UP, ...)`은 사각형을 위로 떠오르게 합니다.
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)`은 원이 중앙을 향해 페이드되면서 30%로 축소됩니다.
 
-교체 라벨도 `FadeOut`으로 새 것으로 바꿉니다.
+레이블에는 `FadeOut` 호출만 보이며, 페이드 시작 전 0.9초 동안 유지됩니다.
 
 ```python
 from real_time_manim import Scene, Square, Circle, Text, VGroup, \
@@ -133,17 +133,13 @@ class FadeOutDemo(Scene):
         title = Text("01-FadeOut", font_size=34, color=YELLOW).to_edge(UP)   # 페이지 제목
         win.play(Write(title), run_time=1.0)   # 제목을 씁니다
 
-        l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
-                  font_size=30, color=GREY_B)
-        l2 = Text("        lag_ratio=0.0, name='FadeIn')   FadeIn(c, target_position=ORIGIN)",
-                  font_size=30, color=GREY_B)
-        lab1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # 이전 세그먼트가 남긴 시그니처 라벨
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   # 페이드 아웃할 객체 "sq"
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   # 페이드 아웃할 객체 "ci"
-        self.add(lab1, sq, ci)   # 데모 객체를 먼저 씬에 정적으로 배치합니다 (이 예제의 주인공은 "FadeOut")
-        l3 = Text("FadeOut(sq, shift=UP, run_time=1.7)   FadeOut(ci, scale=0.3, ...)",
-                  font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # 교체 라벨 (lab1과 같은 슬롯)
-        win.play(FadeOut(lab1), FadeIn(l3, shift=DOWN), run_time=0.9)   # 이전 라벨은 페이드 아웃되고 새 라벨이 제자리에서 교체
+        l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
+        l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
+        self.add(lab, sq, ci)
+        win.play(Wait(0.9))
         win.play(
             FadeOut(sq,                              # "*mobjects" 중 하나
                     shift=UP,                        # 매개변수 "shift": 위로 흘러 나감
@@ -156,12 +152,12 @@ class FadeOutDemo(Scene):
                     name="FadeOut(Circle)"),         # 매개변수 "name"
             run_time=1.7, rate_func=linear,          # play 수준 "rate_func"
         )
-        win.play(FadeOut(l3), run_time=0.9)   # 라벨도 페이드 아웃
+        win.play(FadeOut(lab), run_time=0.9)   # 라벨도 페이드 아웃
         win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창을 닫습니다
 ```
 
-이 코드가 하는 일: 이전 세그먼트의 "결과"를 `self.add`로 씬에 직접 배치하고 (이 세그먼트의 주인공은 페이드 아웃이므로 등장 연기를 다시 할 필요가 없음), 시작 부분의 `FadeOut(lab1)` 하나가 이전 라벨을 새 라벨로 교체합니다.
+이 코드가 하는 일: `self.add`로 `FadeOut` 전용 레이블과 두 객체를 바로 정적으로 씬에 배치합니다(이 세그먼트의 주인공은 페이드 아웃이므로 등장 연기를 다시 하지 않으며 이전 세그먼트의 `FadeIn` 텍스트도 없습니다). 0.9초 뒤 두 `FadeOut` 애니메이션이 시작됩니다.
 
 그런 다음 사각형 `shift=UP`은 위로 흘러 나가고 원 `scale=0.3`은 30%로 축소되며 `target_position=ORIGIN`은 중앙을 향해 페이드합니다.
 

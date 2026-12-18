@@ -131,7 +131,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s1b = Text("          color=RED, rate_func=there_and_back)", font_size=32, color=GREY_B)
         sig1 = VGroup(s1a, s1b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         sq = Square(side_length=1.6, color=BLUE).set_fill(BLUE, 0.5).next_to(sig1, DOWN, buff=0.7)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig1), run_time=1.0)
         win.play(
             Indicate(
                 sq,                                      # parameter mobject ✓
@@ -150,7 +150,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s2c = Text("        color=RED, time_width=1.5, rate_func=rush_from)", font_size=30, color=GREY_B)
         sig2 = VGroup(s2a, s2b, s2c).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         dot = Dot(radius=0.12, color=DARK_GRAY).next_to(sig2, DOWN, buff=1.0)
-        win.play(FadeIn(sig2, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig2), run_time=1.0)
         win.play(
             Flash(
                 dot,                                     # parameter point (passing a mobject → its centre) ✓
@@ -172,7 +172,7 @@ class Page_01_Indicate_and_Flash(Scene):
         s3b = Text("        blinks=3, hide_at_end=True)", font_size=32, color=GREY_B)
         sig3 = VGroup(s3a, s3b).arrange(DOWN, buff=0.08).next_to(title, DOWN, buff=0.4)
         txt = Text("Blinking", font_size=48, color=GREEN).next_to(sig3, DOWN, buff=0.9)
-        win.play(FadeIn(sig3, shift=DOWN), run_time=1.0)
+        win.play(FadeIn(sig3), run_time=1.0)
         self.add(txt)                                  #Blink does not introduce the object: add it to the scene first or it cannot blink
         win.play(
             Blink(
@@ -202,7 +202,7 @@ What this code does: it opens an RTM window, binds the scene to it, writes the t
 - Segment 2: a dark-grey dot, from whose centre `Flash` radiates 30 short lines (`rate_func=rush_from` makes the rays shoot outward).
 - Segment 3: the green text "Blinking" is first `self.add`ed to the scene, then blinks 3 times with `time_on=0.35` / `time_off=0.25`; `hide_at_end=True` keeps it hidden once done.
 
-Each segment fades its caption and object out when it finishes; at the end the title is removed and the window closed.
+Each segment fades its caption and object out when it finishes; at the end the title is removed and the window closed. All three caption labels use an in-place `FadeIn(sigN)` (without `shift=DOWN`), so they never slide down from the title height and cover the heading.
 
 <video src="assets/RTM output/01-Indicate-and-Flash.mp4" controls width="560"></video>
 
@@ -212,5 +212,6 @@ Each segment fades its caption and object out when it finishes; at the end the t
 > - Remember to leave a **round-trip** curve such as `there_and_back` on `Indicate`'s `rate_func`: the "coming back" half is its job; switch to a one-way curve and the object stops in the scaled, tinted state.
 > - `Flash`'s `**kwargs` are passed straight through to each line's `ShowPassingFlash`; to change the rhythm of the rays, put `rate_func` inside `Flash(...)`.
 > - `Blink` defaults to `hide_at_end=False`, so the object is still there after blinking; pass `True` to "disappear once done".
+> - Caption labels use an in-place `FadeIn(sigN)`; `FadeIn(..., shift=DOWN)` starts at the title height and covers the heading on its way in.
 
 See also: [Circumscribe and Focus](02-Circumscribe-and-Focus.md), [Sweeps and Waves](01b-Sweeps-and-Waves.md), [The Grow Family](../Growth/01-The-Grow-Family.md)

@@ -50,7 +50,7 @@ class RotateDemo(Scene):
         sig = VGroup(l1, l2).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   # सिग्नेचर लेबल
         pivot = Dot(point=ORIGIN + DOWN * 1.4, radius=0.09, color=ORANGE)   # घूर्णन केंद्र
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).move_to(pivot.get_center() + RIGHT * 2.6)   # नीला वर्ग
-        win.play(FadeIn(sig, shift=DOWN), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # लेबल और आकृतियों को फ़ेड इन करें
+        win.play(FadeIn(sig), FadeIn(VGroup(pivot, sq)), run_time=0.9)   # लेबल और आकृतियों को फ़ेड इन करें
         win.play(Rotate(sq, angle=2 * PI / 3, about_point=pivot.get_center(),   # पैरामीटर "angle / about_point"
                         run_time=2.5, rate_func=smooth))                        # पैरामीटर "run_time / rate_func"
         win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
