@@ -74,7 +74,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #各自的极角，用来摆角弧
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #两箭头之间的角弧
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #夹角数值：放到角弧外侧
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #夹角数值：放到两向量之间的空白处，避开角弧与 v1
         win.play(Create(a), FadeIn(la), run_time=1.0)   #先画 v1
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #再画 v2
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #量出夹角
@@ -85,10 +85,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #四个顶点
         com = center_of_mass(pts)   #质心 = 各点算术平均
         star = Dot(com, radius=0.12, color=GOLD)   #质心点
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)   #质心标签放到四边形左侧空白处
         mid = midpoint(pts[0], pts[1])   #底边中点
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)   #中点标签下移，避开底边
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #不规则四边形
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #质心落点
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #中点落点
@@ -114,8 +114,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #左图标题
         area = shoelace(np.array(list(verts) + [verts[0]]))   #鞋带公式：有向面积（喂 np.array，手动补回首点闭合）
         dire = shoelace_direction(np.array(verts))   #顶点走向：“CW” 或 “CCW”
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #面积数值
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #走向
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #面积数值
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #走向
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #正五边形整体亮相
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #面积与走向两行
 
@@ -126,11 +126,11 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #右图标题
         sarea = shoelace(np.array(sq + [sq[0]]))   #顺时针顺序 + 闭合首点 → 有向面积为正
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #顺时针正方形
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #它的面积与走向
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #底部说明：要闭合、要 np.array
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #底部说明：要闭合、要 np.array
         win.play(FadeIn(note), run_time=0.8)   #底部说明：要闭合、要 np.array
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口

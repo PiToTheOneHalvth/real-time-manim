@@ -15,7 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Text, VGroup, Dot, Line, Circle,
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
     BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
     adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
@@ -72,7 +72,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #左边四个点（不规则四边形）
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #左图标题
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #四个顶点
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #标题与顶点先就位
@@ -82,14 +83,14 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   #四条边逐条画出（第四条回到起点）
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
-        ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #右侧三行取值
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
+        ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #右侧三行数学式（MathTex 走 Typst 路由）
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   #三行数值淡入
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   #去重且保留最后一次出现
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #去重且保留最后一次出现
         win.play(FadeIn(note), run_time=0.8)   #底部说明淡入
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口

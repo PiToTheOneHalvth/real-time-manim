@@ -17,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Rectangle, Text, VGroup,
+    Scene, Square, Rectangle, Text, MathTex, VGroup,
     ManimColor, average_color, interpolate_color, random_bright_color, random_color,
     RED, BLUE, YELLOW, WHITE, GREY_B,
     UP, DOWN, LEFT, RIGHT, FadeIn, Write,
@@ -38,11 +38,11 @@ class ColorInterpolateDemo(Scene):
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 个色块
         sq.arrange(RIGHT, buff=0.12).move_to(UP * 0.55)   #从左到右排成一条插值带
         sq[4].set_fill(interpolate_color(RED, BLUE, 0.5), 1)   #正中那块改用函数式写法，颜色与 interpolate 逐位相同
-        lab = Text("RED.interpolate(BLUE, i / 8)", font_size=18, color=GREY_B)
-        lab.next_to(sq, UP, buff=0.3)   #插值带上方标注调用写法
-        l0 = Text("alpha=0  RED", font_size=16, color=GREY_B).next_to(sq[0], DOWN, buff=0.22)   #左端 = 自身
-        l1 = Text("alpha=1  BLUE", font_size=16, color=GREY_B).next_to(sq[-1], DOWN, buff=0.22)   #右端 = 目标色
-        lm = Text("interpolate_color(RED, BLUE, 0.5)", font_size=16, color=WHITE)
+        lab = MathTex(r"\text{RED.interpolate}(\text{BLUE},\, i/8)", font_size=28, color=GREY_B)
+        lab.next_to(sq, UP, buff=0.3)   #插值带上方标注调用写法（MathTex 走 Typst 路由）
+        l0 = MathTex(r"\alpha = 0\;\; \text{RED}", font_size=28, color=GREY_B).next_to(sq[0], DOWN, buff=0.22)   #左端 = 自身
+        l1 = MathTex(r"\alpha = 1\;\; \text{BLUE}", font_size=28, color=GREY_B).next_to(sq[-1], DOWN, buff=0.22)   #右端 = 目标色
+        lm = MathTex(r"\text{interpolate_color}(\text{RED}, \text{BLUE}, 0.5)", font_size=24, color=WHITE)
         lm.next_to(sq[4], DOWN, buff=0.55)   #正中那块 = 函数式写法的同一个结果
         self.add(lab, l0, l1, lm)   #先把标签放进场景（色块稍后逐块淡入）
         for m in sq:   #按 alpha 从小到大逐块淡入，肉眼看到颜色一路渐变
@@ -81,12 +81,12 @@ class ColorHelpersDemo(Scene):
         # —— 第三行：contrasting 自动挑可读的字色 ——
         dark = Rectangle(width=3.6, height=1.0, stroke_width=2).set_fill("#333333", 1)
         dark.set_stroke(GREY_B, 1).move_to(LEFT * 2.1 + DOWN * 2.5)   #深色底板
-        dtx = Text("dark bg -> white text", font_size=20,
-                   color=ManimColor("#333333").contrasting()).move_to(dark)   #深底上挑出白字
+        dtx = MathTex(r"\text{dark bg} \to \text{white text}", font_size=30,
+                      color=ManimColor("#333333").contrasting()).move_to(dark)   #深底上挑出白字
         lite = Rectangle(width=3.6, height=1.0, stroke_width=2).set_fill("#DDDDDD", 1)
         lite.set_stroke(GREY_B, 1).move_to(RIGHT * 2.1 + DOWN * 2.5)   #浅色底板
-        ltx = Text("light bg -> black text", font_size=20,
-                   color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #浅底上挑出黑字
+        ltx = MathTex(r"\text{light bg} \to \text{black text}", font_size=30,
+                      color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #浅底上挑出黑字
         self.add(gt, gh, mt)   #标签先进场
         win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #第一行色块与标签
         win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #第二行色块与标签
