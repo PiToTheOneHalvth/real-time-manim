@@ -3006,6 +3006,16 @@ class PaintMixin:
                 pg_gs = getattr(mob, '_grow_scale', None)
                 pg_gp = getattr(mob, '_grow_point', None)
                 for sub in mob.submobjects:
+                    # A detached fade wrapper (TransformMatchingShapes'
+                    # mismatched source parts) parks its animated opacity on
+                    # the glyph leaves, not on the Text root.  The old direct
+                    # send passed the root alpha to every glyph, so those parts
+                    # stayed fully opaque until clean_up popped them off --
+                    # the target text overlaid the untouched source for the
+                    # whole crossfade.
+                    sub_a = a * float(get_anim_opacity(sub))
+                    if sub_a <= 0.0:
+                        continue
                     need_gs = pg_gs is not None and not hasattr(sub, '_grow_scale')
                     need_gp = pg_gp is not None and not hasattr(sub, '_grow_point')
                     if need_gs:
@@ -3013,7 +3023,7 @@ class PaintMixin:
                     if need_gp:
                         sub._grow_point = pg_gp
                     self._cached_vmobject_leaf(
-                        sub, a, w, h, 0.0, parent_offset, is_text=True)
+                        sub, sub_a, w, h, 0.0, parent_offset, is_text=True)
                     if need_gs:
                         del sub._grow_scale
                     if need_gp:
