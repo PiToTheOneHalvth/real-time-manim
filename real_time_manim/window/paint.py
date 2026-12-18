@@ -398,7 +398,7 @@ class PaintMixin:
                              bdy, frow, fn, srow, sn, alphas)
 
     def _root_paint(self, cam, roots, idx, mob, angle, fixed_ids, cam_images,
-                    skip_family=None):
+                    skip_family=None, prefix_roots=None, prefix_idx=None):
         """The whole-root paint as one deferred unit (see ``_PaintQueue``)."""
         from real_time_manim.camera_state import (
             set_viewport, get_viewport, Viewport, DEFAULT_FRAME_HEIGHT)
@@ -414,8 +414,13 @@ class PaintMixin:
             try:
                 if idx in cam_images:
                     # An image that reads the camera's array only shows what was
-                    # already drawn into it (report R10-5).
-                    self._rasterise_camera_prefix(cam, roots, idx)
+                    # already drawn into it (report R10-5).  When the static
+                    # layer removed baked roots from `roots`, `prefix_roots` /
+                    # `prefix_idx` recover their document-order positions
+                    # (report E20).
+                    _pr = roots if prefix_roots is None else prefix_roots
+                    _pi = idx if prefix_idx is None else prefix_idx
+                    self._rasterise_camera_prefix(cam, _pr, _pi)
                 if id(mob) in fixed_ids:
                     # Parked `shade_in_3d` faces were projected with the frame
                     # viewport; flush them before the unrotated fixed-in-frame
@@ -580,10 +585,13 @@ class PaintMixin:
         return False
 
     def _paint_root_cached(self, cam, roots, idx, mob, angle, fixed_ids,
-                           cam_images, skip_family):
+                           cam_images, skip_family, prefix_roots=None,
+                           prefix_idx=None):
         """Paint one direct-mode root, replaying a static subtree's calls."""
         paint = self._root_paint(cam, roots, idx, mob, angle, fixed_ids,
-                                 cam_images, skip_family)
+                                 cam_images, skip_family,
+                                 prefix_roots=prefix_roots,
+                                 prefix_idx=prefix_idx)
         if self._root_has_updaters(mob):
             # Always repaint (never replay) an updater-driven root, marking the
             # paint unstable so its leaves also skip their per-leaf signatures.

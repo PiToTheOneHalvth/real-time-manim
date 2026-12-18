@@ -150,3 +150,41 @@ def test_uploaded_texture_contains_the_prefix():
         "(max RGB %d) -- the array it reads was never written"
         % int(payload[sy, sx, :3].max())
     )
+
+def test_baked_static_roots_still_feed_the_camera_prefix():
+    """Report E20: the static bake filtered the prefix out of the camera image.
+
+    During a FadeIn the static roots (Square here) live in the baked layer and
+    are removed from the paint list, leaving only the moving camera image.
+    ``_rasterise_camera_prefix`` then replayed an empty list and the preview
+    was black until the animation ended.  The full scene root order has to
+    feed the prefix even when a root is baked.
+    """
+    scene = _build_scene()
+    square, _img, _circle = scene.mobjects
+    window = vb.MLWindow(854, 480)
+    rec = _Recorder()
+    real_dll = window.dll
+    window.dll = rec
+    window._static_baked_ids = {id(square)}
+    try:
+        window.sync(scene)
+    finally:
+        window._static_baked_ids = None
+        window.dll = real_dll
+        window.close()
+    quads = [args for name, args in rec.calls if name == "AddImageQuad"]
+    arr = np.asarray(scene.camera.pixel_array)
+    h, w = arr.shape[0], arr.shape[1]
+    cam_quads = [a for a in quads if int(a[3]) == w and int(a[4]) == h]
+    assert cam_quads, "no camera texture was submitted under the static bake"
+    payload = np.frombuffer(bytes(cam_quads[-1][2]), dtype=np.uint8)
+    payload = payload.reshape(h, w, 4)
+    sx, sy = _camera_px(scene, -4, 0)
+    cx, cy = _camera_px(scene, 4, 0)
+    assert int(payload[sy, sx, :3].max()) >= 200, (
+        "the baked static Square did not reach the camera image's texture "
+        "(max RGB %d at (%d, %d))" % (int(payload[sy, sx, :3].max()), sx, sy)
+    )
+    assert int(payload[cy, cx, :3].max()) < 200, (
+        "the Circle after the camera image leaked into its prefix")

@@ -1288,6 +1288,12 @@ class CoreMixin:
         # lists without ``list_update`` left duplicates at their old position.
         roots = list_update(list(scene.mobjects),
                             list(foreground_mobjects_of(scene)))
+        # Camera-image prefix capture replays the roots that precede the image
+        # in CE's document order.  Keep that full list before the static-bake
+        # filter removes roots from this frame's paint list: otherwise a moving
+        # ImageMobjectFromCamera sees an empty prefix and renders black while
+        # the static roots are baked (report E20).
+        scene_roots = list(roots)
         if only_ids is not None:
             # Static bake pass: paint just the roots being captured.
             roots = [r for r in roots if id(r) in only_ids]
@@ -1350,6 +1356,8 @@ class CoreMixin:
         for fixed in getattr(cam, "fixed_in_frame_mobjects", ()) or ():
             fixed_ids.add(id(fixed))
         cam_images = self._camera_image_prefixes(cam, roots)
+        scene_pos = ({id(m): i for i, m in enumerate(scene_roots)}
+                     if cam_images else {})
         # Paint order follows CE's own sort (see _PaintQueue): CE flattens the
         # whole family, stable-sorts it by ``z_index``, and -- under a
         # ThreeDCamera -- stable-sorts that by camera-space depth, so cells of
@@ -1494,11 +1502,15 @@ class CoreMixin:
                             or id(mob) in fixed_ids or not mob.submobjects):
                         self._root_paint(cam, roots, idx, mob, angle,
                                          fixed_ids, cam_images,
-                                         skip_family)()
+                                         skip_family,
+                                         prefix_roots=scene_roots,
+                                         prefix_idx=scene_pos.get(id(mob), idx))()
                     else:
                         self._paint_root_cached(cam, roots, idx, mob, angle,
                                                 fixed_ids, cam_images,
-                                                skip_family)
+                                                skip_family,
+                                                prefix_roots=scene_roots,
+                                                prefix_idx=scene_pos.get(id(mob), idx))
                     continue
                 if walk and idx not in cam_images and id(mob) not in fixed_ids:
                     self._skip_family_ids = skip_family
@@ -1510,7 +1522,9 @@ class CoreMixin:
                 queue.add(
                     depth_key(mob, viewport),
                     self._root_paint(cam, roots, idx, mob, angle, fixed_ids,
-                                     cam_images, skip_family),
+                                     cam_images, skip_family,
+                                     prefix_roots=scene_roots,
+                                     prefix_idx=scene_pos.get(id(mob), idx)),
                     mob,
                 )
         finally:
