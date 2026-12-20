@@ -109,6 +109,20 @@ class _RtmAnimationAdapter(_MAnimAnimation):
         inner = self._rtm_inner
         run_time = float(getattr(inner, "run_time", 0.0) or 0.0)
         a = 0.0 if alpha < 0.0 else (1.0 if alpha > 1.0 else float(alpha))
+        # RTM's Wait carries no geometry/timeline state; its interpolate takes
+        # the NORMALISED alpha and calls rate_func(alpha) (ChangeSpeed installs
+        # its speed-profile there).  Passing the absolute wall-clock timestamp
+        # (t0 + alpha*run_time) made ChangeSpeed.func evaluate its piecewise
+        # speed curve at ~1.7e9, so ChangeSpeed.dt stayed 0 and updaters driven
+        # through ChangeSpeed.add_updater never moved (wiki
+        # 01-等待速率与变速-changespeed_updater).  Call Wait with alpha.
+        try:
+            from real_time_manim.animations.wait import Wait as _RtmWait
+            if isinstance(inner, _RtmWait):
+                inner.interpolate(a)
+                return
+        except Exception:
+            pass
         t0 = self._rtm_t0
         if t0 is None:
             # interpolate before begin (manim's begin() normally calls

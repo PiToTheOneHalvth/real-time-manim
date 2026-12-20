@@ -129,24 +129,182 @@ def _apply_ce_compat():
         return manim.Transform(mobject, target, **kwargs)
     manim.ApplyPointwiseFunctionToCenter = apftc
 
-    def transform_animations(start_anim, end_anim, **kwargs):
-        return manim.Succession(start_anim, end_anim, **kwargs)
-    manim.TransformAnimations = transform_animations
+    # TransformAnimations: upstream CE 0.21 calls interpolate() on its two
+    # sub-animations without ever running their begin(), so a FadeOut has no
+    # faded target and the source stays opaque.  Reproduce the documented
+    # simultaneous interpolation the same way RTM does: step both sub-anims
+    # at alpha on private copies and combine the start animation's current
+    # geometry with the end animation's style (opacity).
+    if not getattr(getattr(manim, "TransformAnimations", None), "_rtm_shimmed", False):
+        class _RtmTransformAnimations(manim.Transform):
+            _rtm_shimmed = True
+            def __init__(self, start_anim, end_anim,
+                         rate_func=manim.squish_rate_func(manim.smooth), **kwargs):
+                self.start_anim = start_anim
+                self.end_anim = end_anim
+                if "run_time" in kwargs:
+                    self.run_time = kwargs.pop("run_time")
+                else:
+                    self.run_time = max(start_anim.run_time, end_anim.run_time)
+                for anim in (start_anim, end_anim):
+                    anim.set_run_time(self.run_time)
+                super().__init__(start_anim.mobject, end_anim.mobject,
+                                 rate_func=rate_func, **kwargs)
+            def begin(self):
+                import numpy as np
+                base = self.mobject
+                self.starting_mobject = base.copy()
+                self.target_mobject = base.copy()
+                self.target_copy = base.copy()
+                self.start_anim.mobject = base.copy()
+                self.start_anim.begin()
+                self.end_anim.mobject = base.copy()
+                self.end_anim.begin()
+                self.interpolate(0.0)
+            def interpolate(self, alpha):
+                import numpy as np
+                self.start_anim.interpolate(alpha)
+                self.end_anim.interpolate(alpha)
+                start_work = self.start_anim.mobject
+                end_work = self.end_anim.mobject
+                base = self.mobject
+                try:
+                    base.become(start_work)
+                except Exception:
+                    return
+                try:
+                    bfam = list(base.family_members_with_points())
+                    efam = list(end_work.family_members_with_points())
+                    for mb, me in zip(bfam, efam):
+                        fr = getattr(me, "fill_rgbas", None)
+                        sr = getattr(me, "stroke_rgbas", None)
+                        if fr is not None and len(fr):
+                            mb.fill_rgbas = np.asarray(fr).copy()
+                        if sr is not None and len(sr):
+                            mb.stroke_rgbas = np.asarray(sr).copy()
+                except Exception:
+                    pass
+        manim.TransformAnimations = _RtmTransformAnimations
 
-    def text_decimal(number, num_decimal_places=2, font_size=None, font=None,
-                     **kwargs):
-        if font_size is not None:
-            kwargs.setdefault("font_size", font_size)
-        return manim.DecimalNumber(number, num_decimal_places=num_decimal_places,
-                                   **kwargs)
-    manim.TextDecimalNumber = text_decimal
+    # TextDecimalNumber: RTM renders it with Text (plain Pango font, colour
+    # follows the mobject), NOT a LaTeX/math DecimalNumber.  Mirror that with
+    # the same Text-backed dynamic number class so the twin's font and colour
+    # match the RTM source instead of showing Computer Modern glyphs.
+    if not getattr(getattr(manim, "TextDecimalNumber", None), "_rtm_shimmed", False):
+        class _CeTextDecimalNumber(manim.Text):
+            _rtm_shimmed = True
+            _value_cache = {}
+            def __init__(self, number=0, font_size=48,
+                         font="Times New Roman", num_decimal_places=2, **kwargs):
+                self.number = number
+                self.num_decimal_places = num_decimal_places
+                self._font_size = font_size
+                self._font = font
+                self._text_kwargs = dict(kwargs)
+                fmt = "{:.%df}" % num_decimal_places
+                super().__init__(fmt.format(number), font_size=font_size,
+                                 font=font, **kwargs)
+            def _cache_key(self):
+                try:
+                    items = tuple(sorted((str(k), repr(v))
+                                         for k, v in self._text_kwargs.items()))
+                except Exception:
+                    items = ()
+                return (self._font_size, self._font, items)
+            def set_value(self, number):
+                self.number = number
+                center = self.get_center()
+                old_family = list(self.get_family())
+                s = ("{:.%df}" % self.num_decimal_places).format(number)
+                cache = _CeTextDecimalNumber._value_cache.setdefault(
+                    self._cache_key(), {})
+                cached = cache.get(s)
+                if cached is None:
+                    cached = manim.Text(s, font_size=self._font_size,
+                                        font=self._font, **self._text_kwargs)
+                    cache[s] = cached
+                clone = cached.copy()
+                self.submobjects = clone.submobjects
+                self.text = s
+                self.move_to(center)
+                # CE's Cairo renderer snapshots the moving mobject family at
+                # play start, so updaters that rebuild a number's submobjects
+                # would keep the old glyphs drawn (and the new glyphs are only
+                # reached through the root).  CE's own DecimalNumber.set_value
+                # zeroes the old family points for exactly this reason; do the
+                # same or the twin stays at its first value (0.0) while RTM
+                # animates 0.0 -> 9.5.
+                for mob in old_family:
+                    if hasattr(mob, "points") and len(mob.points):
+                        mob.points[:] = 0
+                return self
+        manim.TextDecimalNumber = _CeTextDecimalNumber
 
     def typst_math(code, **kwargs):
+        # RTM aliases TypstMath to ManimCE MathTypst, which wraps the
+        # expression as display math ($ ... $).  Use the real class so the
+        # CE comparison gets display-style limits/fractions too.
         code = code.strip()
+        if hasattr(manim, "MathTypst"):
+            if code.startswith("$") and code.endswith("$"):
+                code = code[1:-1].strip()
+            return manim.MathTypst(code, **kwargs)
         if not code.startswith("$"):
-            code = "$" + code + "$"
+            code = "$ " + code + " $"
         return manim.Typst(code, **kwargs)
     manim.TypstMath = typst_math
+
+    # RTM auto-routes convertible MathTex formulas to the in-process Typst
+    # backend (real_time_manim/window/mathtex.py -> typst_support).  The CE
+    # twin must take the same route, or its LaTeX-Computer-Modern glyphs sit
+    # next to RTM's Typst glyphs with different metrics/weight (wiki
+    # 09b-getpart "letter b loses a pixel / looks outlined", 09b-opacitybytex
+    # "grey letters show odd borders", 12 数字).  Load typst_support.py
+    # standalone against the already-imported CE manim (no real_time_manim
+    # package import, so the bundled manim never replaces CE's).
+    try:
+        if not getattr(manim.MathTex.__init__, '_rtm_typst_route', False):
+            import contextlib
+            import importlib.util
+            import types
+            if 'real_time_manim.typst_support' not in sys.modules:
+                root = os.path.dirname(os.path.dirname(os.path.dirname(
+                    os.path.abspath(__file__))))
+                if 'real_time_manim' not in sys.modules:
+                    pkg = types.ModuleType('real_time_manim')
+                    pkg.__path__ = [os.path.join(root, 'real_time_manim')]
+                    sys.modules['real_time_manim'] = pkg
+                    rw = types.ModuleType('real_time_manim.render_wait')
+                    rw.wait_future = lambda fut: fut.result()
+                    rw.formula_compile_wait = lambda label: contextlib.nullcontext()
+                    sys.modules['real_time_manim.render_wait'] = rw
+                    win = types.ModuleType('real_time_manim.window')
+                    win.__path__ = []
+                    sys.modules['real_time_manim.window'] = win
+                    mtx = types.ModuleType('real_time_manim.window.mathtex')
+                    mtx._NORMAL_PART_BUFF = 0.15
+                    sys.modules['real_time_manim.window.mathtex'] = mtx
+                spec = importlib.util.spec_from_file_location(
+                    'real_time_manim.typst_support',
+                    os.path.join(root, 'real_time_manim', 'typst_support.py'))
+                tmod = importlib.util.module_from_spec(spec)
+                sys.modules[spec.name] = tmod
+                spec.loader.exec_module(tmod)
+            else:
+                tmod = sys.modules['real_time_manim.typst_support']
+            if getattr(tmod, 'ENABLED', False):
+                _orig_mt_init = manim.MathTex.__init__
+                def _mt_init(self, *args, **kwargs):
+                    try:
+                        if tmod.typst_mathtex_init(self, *args, **kwargs):
+                            return
+                    except Exception:
+                        pass
+                    return _orig_mt_init(self, *args, **kwargs)
+                _mt_init._rtm_typst_route = True
+                manim.MathTex.__init__ = _mt_init
+    except Exception:
+        pass
 
     # CE 0.21 keeps a `ShowPartial` class that only raises; the sample uses it
     # as the generic draw animation, which is `Create` here.
@@ -256,6 +414,34 @@ def _apply_ce_compat():
                 (m, False) for m in mobjects)
             return _orig_fo(self, *mobjects, **kwargs)
 
+        _orig_rm_fif = ThreeDCamera.remove_fixed_in_frame_mobjects
+        _orig_rm_fo = ThreeDCamera.remove_fixed_orientation_mobjects
+
+        def _drop_roots(self, mobjects, in_frame_flag):
+            roots = getattr(self, "_rtm_fixed_roots", None)
+            if not roots:
+                return
+            ids = set()
+            for mob in mobjects:
+                try:
+                    ids.update(id(x) for x in mob.get_family())
+                except Exception:
+                    ids.add(id(mob))
+            keep = []
+            for root, in_frame in roots:
+                if in_frame == in_frame_flag and id(root) in ids:
+                    continue          # explicitly removed: stop re-registering it
+                keep.append((root, in_frame))
+            self._rtm_fixed_roots = keep
+
+        def _rmfif(self, *mobjects):
+            _drop_roots(self, mobjects, True)
+            return _orig_rm_fif(self, *mobjects)
+
+        def _rmfo(self, *mobjects):
+            _drop_roots(self, mobjects, False)
+            return _orig_rm_fo(self, *mobjects)
+
         def _tp(self, mobject, points):
             roots = getattr(self, "_rtm_fixed_roots", None)
             if roots:
@@ -271,7 +457,66 @@ def _apply_ce_compat():
         _fif._rtm_compat = _tp._rtm_compat = True
         ThreeDCamera.add_fixed_in_frame_mobjects = _fif
         ThreeDCamera.add_fixed_orientation_mobjects = _fo
+        ThreeDCamera.remove_fixed_in_frame_mobjects = _rmfif
+        ThreeDCamera.remove_fixed_orientation_mobjects = _rmfo
         ThreeDCamera.transform_points_pre_display = _tp
+
+    # Match RTM's vector_to_coords sequencing: land the coordinate digits in
+    # the matrix before drawing the brackets.  Upstream ManimCE starts
+    # Write(brackets) together with the two digit Transforms, so the bracket
+    # exists around the old axis labels while 1.5 is still moving in.
+    from manim.scene.vector_space_scene import VectorScene as _VectorScene
+    if not getattr(_VectorScene.vector_to_coords, "_rtm_compat", False):
+        from manim import (
+            Arrow as _V2CArrow, Vector as _V2CVector, Line as _V2CLine,
+            Transform as _V2CTransform, Write as _V2CWrite,
+            Create as _V2CCreate, ORIGIN as _V2COrigin, RIGHT as _V2CRight,
+        )
+        from manim.scene.vector_space_scene import (
+            X_COLOR as _V2CXColor, Y_COLOR as _V2CYColor,
+        )
+
+        def _vector_to_coords(self, vector, integer_labels=True, clean_up=True):
+            starting_mobjects = list(self.mobjects)
+            show_creation = False
+            if isinstance(vector, _V2CArrow):
+                arrow = vector
+                vector = arrow.get_end()[:2]
+            else:
+                arrow = _V2CVector(vector)
+                show_creation = True
+            array = arrow.coordinate_label(integer_labels=integer_labels)
+            x_line = _V2CLine(_V2COrigin, vector[0] * _V2CRight)
+            y_line = _V2CLine(x_line.get_end(), arrow.get_end())
+            x_line.set_color(_V2CXColor)
+            y_line.set_color(_V2CYColor)
+            temp = array.get_entries()
+            x_coord = temp.submobjects[0]
+            y_coord = temp.submobjects[1]
+            x_coord_start = self.position_x_coordinate(x_coord.copy(), x_line, vector)
+            y_coord_start = self.position_y_coordinate(y_coord.copy(), y_line, vector)
+            brackets = array.get_brackets()
+            if show_creation:
+                self.play(_V2CCreate(arrow))
+            self.play(_V2CCreate(x_line), _V2CWrite(x_coord_start), run_time=1)
+            self.play(_V2CCreate(y_line), _V2CWrite(y_coord_start), run_time=1)
+            self.wait()
+            self.play(
+                _V2CTransform(x_coord_start, x_coord, lag_ratio=0),
+                _V2CTransform(y_coord_start, y_coord, lag_ratio=0),
+                run_time=1,
+            )
+            self.play(_V2CWrite(brackets, run_time=1))
+            self.wait()
+            self.remove(x_coord_start, y_coord_start, brackets)
+            self.add(array)
+            if clean_up:
+                self.clear()
+                self.add(*starting_mobjects)
+            return array, x_line, y_line
+
+        _vector_to_coords._rtm_compat = True
+        _VectorScene.vector_to_coords = _vector_to_coords
 
     # RTM exposes the surrounding frame as `Circumscribe._frame`; one sample
     # adds it to the scene separately.  Rebuild the same shape after init.
@@ -293,15 +538,27 @@ def _apply_ce_compat():
                 stroke_width = DEFAULT_STROKE_WIDTH
             orig_c(self, mobject, shape, fade_in, fade_out, time_width,
                    buff, color, run_time, stroke_width, **kwargs)
-            if shape is Rectangle:
-                self._frame = SurroundingRectangle(
-                    mobject, color=color, buff=buff, stroke_width=stroke_width)
-            else:
-                frame = Circle(color=color, stroke_width=stroke_width).surround(
-                    mobject, buffer_factor=1)
-                radius = frame.width / 2
-                frame.scale((radius + buff) / radius)
-                self._frame = frame
+            # The sample adds/removes ``cs._frame`` itself.  Reuse the very
+            # frame CE's own sub-animations drive instead of building a second
+            # static copy: the old duplicate sat un-animated in the scene at
+            # full opacity for the whole play (both CE Circumscribes looked
+            # frozen) while CE's invisible internal frame animated underneath.
+            frame = None
+            for anim in (getattr(self, "animations", None) or ()):
+                mob = getattr(anim, "mobject", None)
+                if mob is not None:
+                    frame = mob
+                    break
+            if frame is None:
+                if shape is Rectangle:
+                    frame = SurroundingRectangle(
+                        mobject, color=color, buff=buff, stroke_width=stroke_width)
+                else:
+                    frame = Circle(color=color, stroke_width=stroke_width).surround(
+                        mobject, buffer_factor=1)
+                    radius = frame.width / 2
+                    frame.scale((radius + buff) / radius)
+            self._frame = frame
         cinit._rtm_compat = True
         Circumscribe.__init__ = cinit
 

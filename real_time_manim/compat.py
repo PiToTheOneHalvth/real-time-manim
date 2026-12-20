@@ -152,26 +152,85 @@ def _shim_movement_vmobject() -> bool:
 
 
 def _shim_transform_animations_target_copy() -> bool:
-    """3. Give sub-animations a ``target_copy`` before they are interpolated."""
+    """3. Drive ``TransformAnimations`` by interpolating both sub-animations.
+
+    Upstream rewires the sub-animations onto placeholder copies and then calls
+    ``interpolate(alpha)`` on them without ever running their ``begin()``;
+    ``FadeOut`` therefore had no faded ``target_copy`` and the animation ended
+    on the full-opacity source (wiki 05-淡出淡入式变换: RTM kept the green
+    square where CE had faded it out).  Give both sub-animations their own
+    working copy and real starting state, step them together at ``alpha`` and
+    combine the start animation's geometry with the end animation's style
+    (opacity): "一边被画出来一边淡掉".
+    """
+    import numpy as np
     from manim.animation.transform import TransformAnimations
 
-    original_begin = TransformAnimations.begin
-
     def _begin(self):
-        for anim in (self.start_anim, self.end_anim):
-            if getattr(anim, "target_copy", None) is None:
-                target = getattr(anim, "target_mobject", None)
-                if target is not None:
-                    anim.target_copy = target.copy()
-            # A sub-animation that is interpolated directly also needs a starting
-            # copy; without one it fails before drawing anything.
-            if getattr(anim, "starting_mobject", None) is None:
-                mob = getattr(anim, "mobject", None)
-                if mob is not None:
-                    anim.starting_mobject = mob.copy()
-        return original_begin(self)
+        base = self.mobject
+        # The wrapper's own Transform bookkeeping (finish()/get_all_mobjects
+        # tolerate copies of the base).
+        self.starting_mobject = base.copy()
+        self.target_mobject = base.copy()
+        self.target_copy = base.copy()
+        start = self.start_anim
+        end = self.end_anim
+        start.mobject = base.copy()
+        start.begin()
+        end.mobject = base.copy()
+        end.begin()
+        self._rtm_start_work = start.mobject
+        self._rtm_end_work = end.mobject
+        self.interpolate(0.0)
+
+    def _interpolate(self, alpha):
+        start = self.start_anim
+        end = self.end_anim
+        start.interpolate(alpha)
+        end.interpolate(alpha)
+        start_work = start.mobject
+        end_work = end.mobject
+        base = self.mobject
+        try:
+            base.become(start_work)
+        except Exception:
+            try:
+                base.align_data(start_work)
+                base.points = np.asarray(start_work.points).copy()
+            except Exception:
+                return
+        # Take the opacity / colour channels from the end animation's state
+        # (FadeOut fades fill + stroke alpha in its rgba arrays).  Geometry
+        # stays the start animation's current (Create-cut) contour.
+        try:
+            bfam = list(base.family_members_with_points())
+            efam = list(end_work.family_members_with_points())
+            for mb, me in zip(bfam, efam):
+                fr = getattr(me, "fill_rgbas", None)
+                sr = getattr(me, "stroke_rgbas", None)
+                if fr is not None and len(fr):
+                    mb.fill_rgbas = np.asarray(fr).copy()
+                if sr is not None and len(sr):
+                    mb.stroke_rgbas = np.asarray(sr).copy()
+        except Exception:
+            pass
+        # Force the point path (the shape is now a cut/animated polygon).
+        # `_apply_method` opts a Square/Rectangle out of the quad-shaped
+        # shortcut in the paint dispatcher, whose `is_quad_morph` renderer
+        # would otherwise fall through to the polygon sender and draw nothing
+        # while the cut contour has fewer than the full four corners.
+        base._transforming = True
+        base._apply_method = True
+        for attr in ("_vulkan_progress", "_vulkan_progress_upper",
+                     "_vulkan_progress_lower", "_vulkan_points_partial"):
+            base.__dict__.pop(attr, None)
+        try:
+            base._vulkan_progress = 1.0
+        except Exception:
+            pass
 
     TransformAnimations.begin = _begin
+    TransformAnimations.interpolate = _interpolate
     return True
 
 

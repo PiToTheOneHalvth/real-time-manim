@@ -13,10 +13,24 @@ class TextDecimalNumber(Text):
         self.num_decimal_places = num_decimal_places
         self._font_size = font_size
         self._font = font
-        cache_key = (font_size, font)
+        # Keep every style kwarg (colour, weight, slant, ...) so a later
+        # set_value() rebuild paints the new glyphs with the SAME style.
+        # Before, set_value() replaced submobjects with a default-white glyph
+        # copy, so a teal TextDecimalNumber turned white on its first update
+        # (wiki 12-数字与变量-textdecimal).
+        self._text_kwargs = dict(kwargs)
+        cache_key = self._cache_key(font_size, font, kwargs)
         TextDecimalNumber._ensure_cache(cache_key)
         fmt = f"{{:.{num_decimal_places}f}}"
         super().__init__(fmt.format(number), font_size=font_size, font=font, **kwargs)
+
+    @staticmethod
+    def _cache_key(font_size, font, kwargs):
+        try:
+            items = tuple(sorted((str(k), repr(v)) for k, v in kwargs.items()))
+        except Exception:
+            items = ()
+        return (font_size, font, items)
 
     @classmethod
     def _ensure_cache(cls, cache_key):
@@ -28,14 +42,15 @@ class TextDecimalNumber(Text):
         center = self.get_center()
         fmt = f"{{:.{self.num_decimal_places}f}}"
         s = fmt.format(number)
-        cache_key = (self._font_size, self._font)
+        tk = getattr(self, '_text_kwargs', {})
+        cache_key = self._cache_key(self._font_size, self._font, tk)
         cache = TextDecimalNumber._value_cache.get(cache_key)
         if cache is None:
             TextDecimalNumber._ensure_cache(cache_key)
             cache = TextDecimalNumber._value_cache[cache_key]
         cached = cache.get(s)
         if cached is None:
-            cached = Text(s, font_size=self._font_size, font=self._font)
+            cached = Text(s, font_size=self._font_size, font=self._font, **tk)
             cache[s] = cached
         clone = cached.copy()
         self.submobjects = clone.submobjects

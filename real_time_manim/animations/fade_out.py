@@ -30,7 +30,18 @@ class FadeOut(Animation):
         super().begin(t)
         self._start_positions = []
         self._orig_points = {}
+        self._suspended_mobjects = []
         for mob in self.mobjects:
+            # CE Animation.begin() suspends the target's updaters for the
+            # whole animation (so e.g. AnimatedBoundary's colour cycle freezes
+            # while it fades out instead of keeping on cycling).
+            if (getattr(self, 'suspend_mobject_updating', True)
+                    and hasattr(mob, 'suspend_updating')):
+                try:
+                    mob.suspend_updating()
+                    self._suspended_mobjects.append(mob)
+                except Exception:
+                    pass
             self._park_opacity(mob, 1.0)
             self._start_positions.append(mob.get_center().copy())
             if self.fade_scale != 1.0:
@@ -100,6 +111,13 @@ class FadeOut(Animation):
 
     def finish(self):
         super().finish()
+        for mob in getattr(self, '_suspended_mobjects', ()):
+            try:
+                if hasattr(mob, 'resume_updating'):
+                    mob.resume_updating()
+            except Exception:
+                pass
+        self._suspended_mobjects = []
         for mob in self.mobjects:
             for fm, orig in self._orig_points.get(id(mob), []):
                 fm.points = orig.copy()

@@ -132,7 +132,15 @@ class StrokeMixin:
         # scales strokes with it -- using the default 8 drew them half as thick
         # (CameraFamilyScene luma 1.12 vs CE 1.82).
         h = getattr(self, 'win_h', 800)
-        return sw_manim * 0.01 * (h / self._unit_frame_height())
+        px = sw_manim * 0.01 * (h / self._unit_frame_height())
+        # A manim `stroke_width` of exactly 0 means no stroke.  DrawBorderThenFill
+        # can leave a sub-attounit residue on the last glyph (4.44e-16 measured
+        # after Write on MathTex), and any `px > 0` entered the 1 px minimum
+        # stroke branch in _send_vmobject -- drawing the glyph's outline as a
+        # bold rim (`1.5` -> the 5 was visibly heavier than the 1).  Cairo draws
+        # a 1e-16 wide stroke as nothing; match that by treating sub-pixel dust
+        # as zero.
+        return 0.0 if px < 1e-9 else px
 
     @staticmethod
     def _stroke_layers(px, alpha):

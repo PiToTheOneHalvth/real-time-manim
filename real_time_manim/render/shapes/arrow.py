@@ -209,7 +209,10 @@ class ArrowMixin:
                 # NB: `px` is reassigned to the head's perpendicular below
                 # (px = -uy), so the shaft is emitted while it still holds the
                 # stroke width.
-                self._emit_stroke(stx, sty, ex, ey, px, r, g, b, a)
+                # Butt-ended exact strip: native AddLine extends a square cap
+                # half a stroke past BOTH endpoints, which poked the shaft into
+                # hollow arrow tips and past the arrow's own start.
+                self._emit_stroke_strip([stx, sty, ex, ey], px, r, g, b, a)
         if use_real_tip:
             self._send_arrow_tip(mob, tip, head_a, w, h, rot, parent_offset,
                                  window=(progress_lower, progress_upper)

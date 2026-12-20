@@ -447,7 +447,96 @@ def _cubic_stroke_samples(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y):
              + math.hypot(p2x - p1x, p2y - p1y)
              + math.hypot(p3x - p2x, p3y - p2y))
     est = (cpoly + chord) * 0.5
-    return int(max(8.0, min(256.0, math.ceil(est / STROKE_SAMPLE_STEP_PX))))
+    # Short curves (glyph outlines, small arcs) need finer sampling: a 3 px
+    # chord step is visibly faceted on a 60-70 px tall letter (AnimatedBoundary
+    # "So shiny!"), while long paths keep the cheaper coarse step.
+    step = 1.0 if est < 80.0 else STROKE_SAMPLE_STEP_PX
+    return int(max(8.0, min(256.0, math.ceil(est / step))))
+
+
+def _emit_gradient_stroke(dll, pts, px, alpha, axis, c0, c1):
+    """Stroke a polyline whose stroke colour ramps along the mobject's gradient axis.
+
+    Native line strips take one flat RGB triple, while Cairo applies a
+    LinearGradient paint to fill *and* stroke.  With sheen (set_sheen) the
+    stroke gradient is the same ramp as the fill, so a flat-colour stroke adds
+    a visible dark rim (RTM) where CE's border blends into the fill.  Split each
+    contour edge into short butt-ended exact-width segments (constant colour
+    over a stretch where the ramp does not change) and cap every corner with a
+    gradient-coloured disc of the same radius.
+    """
+    if not pts or len(pts) < 2:
+        return
+    p1x, p1y, p2x, p2y = axis
+    gdx = p2x - p1x
+    gdy = p2y - p1y
+    glen2 = gdx * gdx + gdy * gdy
+    if glen2 <= 1e-9:
+        return
+    c0 = np.asarray(c0, dtype=float) * 255.0
+    c1 = np.asarray(c1, dtype=float) * 255.0
+
+    def _col(x, y):
+        t = ((x - p1x) * gdx + (y - p1y) * gdy) / glen2
+        if t < 0.0:
+            t = 0.0
+        elif t > 1.0:
+            t = 1.0
+        return tuple(int(round(float(c0[k] + (c1[k] - c0[k]) * t)))
+                     for k in range(3))
+
+    alpha = float(alpha)
+    if alpha <= 0.0:
+        return
+    exact = getattr(dll, 'AddLineStripF', None)
+    width = max(0.01, float(px))
+    half = width * 0.5
+
+    def _seg(a, b, col):
+        coords = (ctypes.c_float * 4)(float(a[0]), float(a[1]),
+                                      float(b[0]), float(b[1]))
+        alphas = (ctypes.c_float * 2)(alpha, alpha)
+        if exact is not None:
+            exact(coords, alphas, 2, width, col[0], col[1], col[2], 1.0)
+        else:
+            dll.AddLineStrip(coords, None, 2, max(1, int(round(width))),
+                             col[0], col[1], col[2], alpha)
+
+    closed = (len(pts) >= 3
+              and abs(pts[0][0] - pts[-1][0]) < 1e-4
+              and abs(pts[0][1] - pts[-1][1]) < 1e-4)
+    n = len(pts)
+    for i in range(n - 1):
+        ax, ay = float(pts[i][0]), float(pts[i][1])
+        bx, by = float(pts[i + 1][0]), float(pts[i + 1][1])
+        if abs(ax - bx) < 1e-6 and abs(ay - by) < 1e-6:
+            continue
+        ca = _col(ax, ay)
+        cb = _col(bx, by)
+        length = math.hypot(bx - ax, by - ay)
+        # A stretch of constant colour (perpendicular to the ramp axis) is one
+        # strip; across the ramp split about every 4 px so the piecewise
+        # constant colour stays visually smooth.
+        if ca == cb or length <= 4.0:
+            _seg((ax, ay), (bx, by), ca)
+        else:
+            steps = max(2, int(math.ceil(length / 4.0)))
+            for k in range(steps):
+                t0 = k / steps
+                t1 = (k + 1) / steps
+                sx0 = ax + (bx - ax) * t0
+                sy0 = ay + (by - ay) * t0
+                sx1 = ax + (bx - ax) * t1
+                sy1 = ay + (by - ay) * t1
+                tm = (t0 + t1) * 0.5
+                col = _col(ax + (bx - ax) * tm, ay + (by - ay) * tm)
+                _seg((sx0, sy0), (sx1, sy1), col)
+    if closed and exact is not None:
+        for i in range(n - 1):
+            x, y = float(pts[i][0]), float(pts[i][1])
+            col = _col(x, y)
+            dll.AddCircle(x, y, half, col[0], col[1], col[2],
+                          0, 0, 0, 0.0, 1.0, alpha)
 
 
 def _submit_flat_stroke(self, flat, n, progress_lower, progress_upper,
@@ -1230,17 +1319,38 @@ class VMobjectMixin:
                     so = get_opacity(mob, 'stroke', 1.0)
                 stroke_alpha = min(1.0, so * a)
                 sw = self._stroke_width(mob)
-                sri = int(sr * 255 * a)
-                sgi = int(sg * 255 * a)
-                sbi = int(sb * 255 * a)
+                sri = int(round(sr * 255))
+                sgi = int(round(sg * 255))
+                sbi = int(round(sb * 255))
                 # `_small_path_chords`, not raw points: below 8 points the
                 # path may still be a cubic (4 points = ONE segment), and
                 # chords through its handles drew the control hull instead of
-                # the curve (report R10-1).
+                # the curve (report R10-1).  Emit each connected run as ONE
+                # exact-width strip: `_emit_stroke` (native AddLine) squares
+                # off both ends by half a stroke width, which made the first
+                # frames of Create(Arc) a solid square block and elongated
+                # every short stroke.
                 if stroke_alpha > 0.004:
+                    run_pts = []
+                    prev_end = None
                     for x0, y0, x1, y1 in self._small_path_chords(flat, n):
-                        self._emit_stroke(x0, y0, x1, y1, sw, sri, sgi, sbi,
-                                          stroke_alpha)
+                        if (prev_end is not None
+                                and (abs(x0 - prev_end[0]) > 1e-4
+                                     or abs(y0 - prev_end[1]) > 1e-4)):
+                            if len(run_pts) >= 2:
+                                self._emit_stroke_strip(
+                                    [c for pt in run_pts for c in pt],
+                                    sw, sri, sgi, sbi, stroke_alpha)
+                            run_pts = []
+                        if not run_pts or (abs(run_pts[-1][0] - x0) > 1e-4
+                                           or abs(run_pts[-1][1] - y0) > 1e-4):
+                            run_pts.append((x0, y0))
+                        run_pts.append((x1, y1))
+                        prev_end = (x1, y1)
+                    if len(run_pts) >= 2:
+                        self._emit_stroke_strip(
+                            [c for pt in run_pts for c in pt],
+                            sw, sri, sgi, sbi, stroke_alpha)
             return
 
         fr, fg, fb, fa = 0, 0, 0, 0
@@ -1366,6 +1476,7 @@ class VMobjectMixin:
         # with how fill_alpha uses fa (fill-rgba alpha from first element)
         stroke_alpha = min(1.0, so)
         write_exact = False
+        exact_strip = False
         if exact_width and sw > 0:
             # Warped lines arrive here from `_send_line`; give them the exact
             # sub-pixel width (native's strip is `width+1` px, so use the next
@@ -1391,6 +1502,7 @@ class VMobjectMixin:
         else:
             write_exact = (sw > 0.0
                            and getattr(mob, '_write_active', False))
+            exact_strip = True
             if write_exact:
                 # A Write interpolates its outline width 2 -> 0.  The int
                 # strip draws `width + 1` px, so the whole outline came out
@@ -1409,8 +1521,24 @@ class VMobjectMixin:
                     stroke_w = float(sw)
                     stroke_width_alpha = 1.0
             else:
-                stroke_w = max(1.0, sw) if sw > 0 else 0
-                stroke_width_alpha = 1.0
+                if sw > 0.0:
+                    if sw < 1.0:
+                        # Sub-pixel outline (e.g. AnimatedBoundary's fading
+                        # previous-colour copy, whose width shrinks to 0, or a
+                        # hairline stroke): Cairo paints fractional coverage,
+                        # not a full 1 px.  Hold a 1 px band and carry the
+                        # remaining width in alpha, the same rule the Write
+                        # branch uses; forcing max(1.0, sw) at alpha 1 made
+                        # tiny fading strokes appear as full red/green halos
+                        # (157-"So shiny!" 26.4/27.2s speckled borders).
+                        stroke_w = 1.0
+                        stroke_width_alpha = sw
+                    else:
+                        stroke_w = float(sw)
+                        stroke_width_alpha = 1.0
+                else:
+                    stroke_w = 0.0
+                    stroke_width_alpha = 1.0
         # Default per-vertex stroke alpha; the latex write-stroke synthesis
         # overrides this to fade the outline out as the fill comes in.
         stroke_point_alpha = a
@@ -1500,8 +1628,17 @@ class VMobjectMixin:
         # hand-writing outline reveal is visible.  The stroke fades out via its
         # per-vertex alpha as the fill fades in (color stays the glyph color),
         # giving a smooth write-then-fill with no dip in between.
+        # Only the RTM DrawBorderThenFill (which leaves stroke_width == 0 and
+        # marks `_write_fill_progress`) needs this synthesized outline.  The
+        # manim-native Write interpolates real stroke_width 2 -> 0 per glyph
+        # while `_write_active` stays set on every glyph until the whole
+        # animation finishes; synthesizing a stroke for already-finished grey
+        # glyphs (sw == 0, fill complete) painted a spurious translucent white
+        # rim over them during the tail of Write (241-opacitybytex 4.1-4.5s:
+        # max 116/sum 338 vs CE 88/242, snapping back only at finish()).
         if (not do_stroke and not is_text and sw == 0
-                and getattr(mob, '_write_active', False)):
+                and getattr(mob, '_write_active', False)
+                and getattr(mob, '_write_fill_progress', None) is not None):
             # CE's outline shrinks 2px -> 0 continuously across the fill phase
             # (`DrawBorderThenFill.interpolate(outline, starting, subalpha)`),
             # which reads as the border slowly thinning away.  Native
@@ -1511,7 +1648,16 @@ class VMobjectMixin:
             # ink as CE): 2px while >= 1px remains, then 1px for the sub-pixel
             # tail.  The fill is still 0 while the outline is drawn, so the
             # border stays crisp white until the write is complete.
-            target_w = 2.0 * max(0.0, 1.0 - vis_fill)
+            # Use the PURE animation fill progress when available: deriving it
+            # from vis_fill (which includes the glyph's own opacity, e.g. 0.3
+            # after set_opacity_by_tex) left the outline width at 1.4px for a
+            # grey glyph and, combined with stroke_alpha=1.0, painted a bright
+            # full-white border during the whole fill phase (241-opacitybytex:
+            # grey letters flashed max 204 / sum 758 against CE 77 / 49 at
+            # 4.1-4.5s).
+            wf = getattr(mob, '_write_fill_progress', None)
+            fill_frac = vis_fill if wf is None else min(1.0, max(0.0, float(wf)))
+            target_w = 2.0 * max(0.0, 1.0 - fill_frac)
             if target_w >= 1.0:
                 stroke_w = 2.0
                 stroke_point_alpha = (target_w / 2.0) * a
@@ -1522,11 +1668,10 @@ class VMobjectMixin:
                 stroke_w = 0.0
                 stroke_point_alpha = 0.0
             sr, sg, sb = fr, fg, fb
-            # colour is the glyph's fill colour, full strength: the fade-out is
-            # carried entirely by width x `stroke_point_alpha`, so
-            # `stroke_alpha` (the glyph's own stroke opacity, i.e. 0 here)
-            # must not multiply it.
-            stroke_alpha = 1.0
+            # The glyph's own opacity (set_opacity_by_tex writes 0.3 on both
+            # fill and stroke rgba arrays) must tint the synthesized outline;
+            # only the width fade is carried by `stroke_point_alpha`.
+            stroke_alpha = min(1.0, so) if so > 0 else 1.0
             sri = round(sr * 255)
             sgi = round(sg * 255)
             sbi = round(sb * 255)
@@ -1539,6 +1684,18 @@ class VMobjectMixin:
         arr = flat
         n = (n // 4) * 4
         _grad = shaded_fill_gradient(mob, w, h)
+        _grad_stroke = None
+        if _grad is not None:
+            try:
+                _srg = np.asarray(mob.stroke_rgbas, dtype=float)
+                if (_srg.ndim == 2 and len(_srg) >= 2
+                        and not np.allclose(_srg[0, :3], _srg[-1, :3],
+                                            atol=1e-6, rtol=0.0)):
+                    _grad_stroke = (_srg[0, :3], _srg[-1, :3],
+                                    (_grad[2][0], _grad[2][1],
+                                     _grad[3][0], _grad[3][1]))
+            except Exception:
+                _grad_stroke = None
         if _grad is not None:
             # manim's two shaded stops, interpolated across the path: use the
             # FIRST stop as the fill colour and hand the native the second one
@@ -1689,8 +1846,25 @@ class VMobjectMixin:
                 # needs (see _mitre_room_filter); without it native's
                 # bow-tie guard silently reverts sharp corners to blunt
                 # plain caps whenever the sampler left a run too short.
-                stroke_pts = _mitre_room_filter(stroke_pts, half_w)
+                #
+                # Do NOT run this vertex-merging repair on text glyph
+                # outlines: it deletes vertices wherever a feature is shorter
+                # than 2*half_w (serif bars are ~4 px vs 5 px at stroke 4),
+                # collapsing/cutting serif corners and distorting glyph shapes.
+                # Measured on AnimatedBoundary "So shiny!": the stem of 'i'
+                # dropped from 11 corners to 6, widening/slanting the outline
+                # while CE kept the true contour.  Native's own per-quad guard
+                # stays as the fallback for a genuinely short run.
+                if not is_text:
+                    stroke_pts = _mitre_room_filter(stroke_pts, half_w)
                 if len(stroke_pts) < 2:
+                    continue
+                if _grad_stroke is not None:
+                    _emit_gradient_stroke(
+                        self.dll, stroke_pts, float(stroke_w),
+                        min(1.0, stroke_alpha * stroke_point_alpha
+                            * stroke_width_alpha),
+                        _grad_stroke[2], _grad_stroke[0], _grad_stroke[1])
                     continue
                 coords = (ctypes.c_float * (len(stroke_pts) * 2))()
                 alphas = (ctypes.c_float * len(stroke_pts))()
@@ -1702,7 +1876,7 @@ class VMobjectMixin:
                     # belongs here: total = opacity * animation * width.
                     alphas[i] = min(1.0, stroke_alpha * stroke_point_alpha
                                     * stroke_width_alpha)
-                if write_exact:
+                if exact_strip:
                     exact_fn = getattr(self.dll, "AddLineStripF", None)
                 else:
                     exact_fn = None

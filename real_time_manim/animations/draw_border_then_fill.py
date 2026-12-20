@@ -192,6 +192,9 @@ class DrawBorderThenFill(Animation):
         for tm in targets:
             self._set_fo(tm, self._orig_fill.get(id(tm), 1.0) * fill_alpha)
             self._set_so(tm, self._orig_stroke.get(id(tm), 1.0))
+            # Pure animation fill ramp for the synthesized Write outline width
+            # (independent of the glyph's own opacity, see vmobject.py).
+            tm._write_fill_progress = fill_alpha
 
     def finish(self):
         super().finish()
@@ -216,3 +219,5 @@ class DrawBorderThenFill(Animation):
             self._set_so(tm, self._orig_stroke.get(id(tm), 1.0))
             if hasattr(tm, '_write_active'):
                 del tm._write_active
+            if hasattr(tm, '_write_fill_progress'):
+                del tm._write_fill_progress
