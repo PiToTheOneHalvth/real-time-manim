@@ -624,11 +624,14 @@ class PaintMixin:
                     fn(*args)
                 return True
             rec = _ReplayDLL(self.dll)
+            prev_unstable = getattr(self, '_paint_unstable', False)
             self.dll = rec
+            self._paint_unstable = True
             try:
                 send()
             finally:
                 self.dll = rec.real
+                self._paint_unstable = prev_unstable
             try:
                 mob.__dict__[key] = (sig, rec.calls)
             except Exception:
@@ -2032,6 +2035,17 @@ class PaintMixin:
         if not isinstance(mob, Dot) or mob.submobjects:
             return False
         d = mob.__dict__
+        _sw = d.get('stroke_width')
+        if _sw is not None:
+            if isinstance(_sw, (int, float)):
+                if float(_sw) > 1e-9:
+                    return False
+            else:
+                try:
+                    if float(getattr(_sw, 'max', lambda: _sw)()) > 1e-9:
+                        return False
+                except Exception:
+                    return False
         if ('_transforming' in d or '_rotation_about_point' in d
                 or '_vulkan_progress_upper' in d):
             return False
@@ -3396,7 +3410,8 @@ class PaintMixin:
                     ry = rel[0] * sin_a + rel[1] * cos_a
                     new_center = np.array(about, dtype=float) + np.array([rx, ry, 0.0])
                     sub_offset = sub_offset + (new_center - sub_center)
-                if vgroup_progress < 1.0 and num_subs > 1:
+                if (vgroup_progress < 1.0 and num_subs > 1
+                        and not getattr(mob, '_vulkan_points_partial', False)):
                     # CE's ``Animation.get_sub_alpha``:
                     #   full_length = (num - 1) * lag_ratio + 1
                     #   value       = alpha * full_length
@@ -3682,7 +3697,15 @@ class PaintMixin:
             # `_vulkan_progress`, bails at `progress <= 0` and draws nothing at
             # all).  An explicit window takes the point path, which honours it.
             _e_window = hasattr(mob, "_vulkan_progress_upper")
-            if _e_window or 0.0 < _e_progress < 1.0:
+            _e_cut_open = False
+            if mob.__dict__.get('_vulkan_points_partial', False):
+                try:
+                    _ep0 = mob.points[0]; _ep1 = mob.points[-1]
+                    _e_cut_open = not (abs(_ep0[0] - _ep1[0]) < 1e-4
+                                       and abs(_ep0[1] - _ep1[1]) < 1e-4)
+                except Exception:
+                    _e_cut_open = False
+            if _e_window or 0.0 < _e_progress < 1.0 or _e_cut_open:
                 self._send_vmobject(mob, a, w, h,
                                     None if is_text else parent_offset, rot,
                                     is_text=is_text)
@@ -3699,8 +3722,14 @@ class PaintMixin:
             # the fill array to the drawn prefix, which is exactly CE's
             # `pointwise_become_partial` on a fill-only shape.
             _d_progress = getattr(mob, '_vulkan_progress', 1.0)
+            _d_sw = mob.__dict__.get('stroke_width', 0)
+            try:
+                _d_stroked = _d_sw is not None and float(
+                    _d_sw if isinstance(_d_sw, (int, float)) else _d_sw.max()) > 1e-9
+            except Exception:
+                _d_stroked = False
             if (hasattr(mob, "_vulkan_progress_upper") or _d_progress < 1.0
-                    or not self._dot_path_is_round(mob)):
+                    or not self._dot_path_is_round(mob) or _d_stroked):
                 self._send_vmobject(mob, a, w, h,
                                     None if is_text else parent_offset, rot,
                                     is_text=is_text)
@@ -3752,7 +3781,16 @@ class PaintMixin:
                 _vp3d = _vp is not None and _vp.rotation is not None
             except Exception:
                 _vp3d = False
-            if _vp3d or _c_window or not _c_round or 0.0 < _c_progress < 1.0:
+            _c_cut_open = False
+            if mob.__dict__.get('_vulkan_points_partial', False):
+                try:
+                    _p0 = mob.points[0]; _p1 = mob.points[-1]
+                    _c_cut_open = not (abs(_p0[0] - _p1[0]) < 1e-4
+                                       and abs(_p0[1] - _p1[1]) < 1e-4)
+                except Exception:
+                    _c_cut_open = False
+            if (_vp3d or _c_window or not _c_round or 0.0 < _c_progress < 1.0
+                    or _c_cut_open):
                 self._send_vmobject(mob, a, w, h, None if is_text else parent_offset,
                                     rot, is_text=is_text)
             else:

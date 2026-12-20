@@ -537,11 +537,15 @@ class VectorScene(Scene):
         self.play(Create(x_line), Write(x_coord_start), run_time=1)
         self.play(Create(y_line), Write(y_coord_start), run_time=1)
         self.wait()
+        # Move the digits onto the matrix first; drawing the brackets in the
+        # same play made them appear around the old axis labels before the
+        # coordinates (e.g. 1.5) had reached the matrix.
         self.play(
             Transform(x_coord_start, x_coord, lag_ratio=0),
             Transform(y_coord_start, y_coord, lag_ratio=0),
-            Write(brackets, run_time=1),
+            run_time=1,
         )
+        self.play(Write(brackets, run_time=1))
         self.wait()
 
         self.remove(x_coord_start, y_coord_start, brackets)

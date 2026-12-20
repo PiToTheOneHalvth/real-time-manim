@@ -251,12 +251,23 @@ static void JointCutCorners(
            skews the whole first quad into a taper: measured on the wiki
            04-图形与文本/03-多边形与星形-polygons Polygram (seam turn 152 deg),
            the first edge drew 5 px where CE draws 7, and it snapped from the
-           Create's 7 px the moment the animation ended. */
-        float dx = is_start ? outx : inx;
-        float dy = is_start ? outy : iny;
-        cx = -dy;
-        cy = dx;
-        cl = 1.0f;
+           Create's 7 px the moment the animation ended.
+
+           Both `in` and `out` must collapse onto the capped segment's own
+           direction: the intersection below divides by `in` too, so changing
+           only the cut-line direction left the corners at the wrong distance
+           (the same bowtie edges were still 5.15 px vs CE 6.7). */
+        if (is_start) {
+            inx = outx; iny = outy;
+        } else {
+            outx = inx; outy = iny;
+        }
+        cx = -iny - outy;
+        cy = inx + outx;
+        cl = sqrtf(cx * cx + cy * cy);
+        if (cl < 1e-6f) {
+            cx = -iny; cy = inx; cl = 1.0f;
+        }
     }
     cx /= cl;
     cy /= cl;
@@ -366,10 +377,23 @@ void BuildVerticesFromLineStripAt(int si) {
             (exb - sxb) * ux + (eyb - syb) * uy <= 0.0f) {
             float nx = -uy * half_w;
             float ny = ux * half_w;
-            sxa = x0 + nx; sya = y0 + ny;
-            sxb = x0 - nx; syb = y0 - ny;
-            exa = x1 + nx; eya = y1 + ny;
-            exb = x1 - nx; eyb = y1 - ny;
+            /* Short run between two mitre cuts: do not collapse the quad to
+               butt-ended caps at x0/x1 -- adjacent runs still cut their
+               corners on the shared mitre line, leaving a notch/gap on the
+               outer side (visible on text glyph serifs at 5.4 px stroke,
+               "So shiny!").  Extend the quad by half_w into every INTERIOR
+               joint (never past a genuine open strip end); the overlap with
+               the neighbours fills the corner exactly for a 90-degree serif
+               and acts as a small bevel on sharper turns.  At opaque alpha
+               (text strokes) overlapping quads composite identically. */
+            int start_interior = (i > 0) || closed;
+            int end_interior = (i < n - 2) || closed;
+            float es = start_interior ? half_w : 0.0f;
+            float ee = end_interior ? half_w : 0.0f;
+            sxa = x0 - ux * es + nx; sya = y0 - uy * es + ny;
+            sxb = x0 - ux * es - nx; syb = y0 - uy * es - ny;
+            exa = x1 + ux * ee + nx; eya = y1 + uy * ee + ny;
+            exb = x1 + ux * ee - nx; eyb = y1 + uy * ee - ny;
         }
 
         PushVertex(sxa, sya, nr, ng, nb, a0);

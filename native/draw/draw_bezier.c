@@ -65,7 +65,8 @@ static CubicSeg *g_seg_pool = g_seg_pool_floor;
 static int g_seg_pool_capacity = RTM_BEZIER_SEG_POOL_FLOOR;
 static int bezier_path_count = 0;
 static int g_seg_pool_used = 0;
-static float g_fill_pts[MAX_BEZIER_SEGMENTS * BEZIER_SAMPLE_MAX + 1][2];
+#define MAX_BEZIER_FILL_PTS (MAX_BEZIER_SEGMENTS * (BEZIER_SAMPLE_MAX + 1) + 2)
+static float g_fill_pts[MAX_BEZIER_FILL_PTS][2];
 
 void RtmResizeBezierPool(void) {
     uint32_t want = g_rtm_budgets.bezier_seg_pool;
@@ -157,7 +158,8 @@ RTM_EXPORT void AddBezierPath(
     /* Keep this path at its submission position instead of in a trailing
        flush, so the next mobject's fill can cover it. */
     DrawCmd_Push(CMD_BEZIER, cmd_index);
-}
+}
+
 
 /* Emit a run of FILL-ONLY bezier paths in one crossing.
  *
@@ -471,7 +473,7 @@ static void tessellate_stroke(BezierPathObj *bp) {
 static float g_cross_x[4096];
 static int g_cross_dir[4096];
 
-static int g_pt_sub[ MAX_BEZIER_SEGMENTS * BEZIER_SAMPLE_MAX + 1 ];
+static int g_pt_sub[MAX_BEZIER_FILL_PTS];
 
 /* --- fill helpers -------------------------------------------------------
    The scanline below used to emit TWO TRIANGLES PER COVERED PIXEL (6
@@ -813,6 +815,133 @@ static int fill_last_row(float ey1, int y_start, int y_end) {
     return r;
 }
 
+/* Small-path supersampled fill: 4 vertical sub-scanlines per pixel row.
+ *
+ * The normal scanline samples each row only at y+0.5 and paints the full row
+ * (with exact horizontal pixel coverage), so curved edges have no vertical
+ * anti-aliasing: glyph 'b' etc. came out ~1 px bolder / jagged next to CE's
+ * Cairo output ("字母 b 中间缺少像素" / "灰色字母边框异常").  Glyph-sized
+ * paths (<= 256 rows) accumulate the exact area coverage per pixel from four
+ * sub-scanlines and submit one quad per covered run/pixel; large fills keep
+ * the fast single-scanline path. */
+#define FILL_AA_MAX 4096
+#define FILL_AA_EDGE_MAX 4096
+static float g_aa_cov[FILL_AA_MAX];
+static int g_aa_ei[FILL_AA_EDGE_MAX];
+static int g_aa_ej[FILL_AA_EDGE_MAX];
+static int g_aa_ed[FILL_AA_EDGE_MAX];
+static float g_aa_ex[FILL_AA_EDGE_MAX];
+static float g_aa_ey[FILL_AA_EDGE_MAX];
+static float g_aa_dxdy[FILL_AA_EDGE_MAX];
+static float g_aa_cross[4096];
+static int g_aa_cross_dir[4096];
+
+static void tessellate_fill_aa(BezierPathObj *bp, int total_pts,
+                               const int *sub_first, int y_start, int y_end,
+                               int x_base, int x_limit, int surf_w,
+                               float cr, float cg, float cb,
+                               float fill_alpha) {
+    (void)bp;
+    int edge_n = 0;
+    for (int i = 0; i < total_pts && edge_n < FILL_AA_EDGE_MAX; i++) {
+        int j;
+        if (i + 1 < total_pts && g_pt_sub[i] == g_pt_sub[i + 1]) {
+            j = i + 1;
+        } else {
+            int sub = g_pt_sub[i];
+            j = (sub >= 0 && sub < 128) ? sub_first[sub] : 0;
+        }
+        float yi = g_fill_pts[i][1];
+        float yj = g_fill_pts[j][1];
+        float dy = yj - yi;
+        if (fabsf(dy) < 0.0001f) continue;
+        g_aa_ei[edge_n] = i;
+        g_aa_ej[edge_n] = j;
+        g_aa_ed[edge_n] = (dy > 0.0f) ? 1 : -1;
+        g_aa_ex[edge_n] = g_fill_pts[i][0];
+        g_aa_ey[edge_n] = yi;
+        g_aa_dxdy[edge_n] = (g_fill_pts[j][0] - g_fill_pts[i][0]) / dy;
+        edge_n++;
+    }
+    if (edge_n == 0) return;
+
+    for (int y = y_start; y <= y_end; y++) {
+        int x0 = x_base < 0 ? 0 : x_base;
+        int x1 = x_limit > surf_w ? surf_w : x_limit;
+        int wid = x1 - x0;
+        if (wid <= 0 || wid > FILL_AA_MAX) continue;
+        for (int i = 0; i < wid; i++) g_aa_cov[i] = 0.0f;
+        for (int k = 0; k < 4; k++) {
+            float sy = (float)y + ((float)k + 0.5f) * 0.25f;
+            int n = 0;
+            for (int e = 0; e < edge_n && n < 4096; e++) {
+                int j = g_aa_ej[e];
+                float yi = g_aa_ey[e];
+                float yj = g_fill_pts[j][1];
+                float ey0 = yi, ey1 = yj;
+                if (ey0 > ey1) { float t = ey0; ey0 = ey1; ey1 = t; }
+                if (!(sy > ey0 && sy <= ey1)) continue;
+                g_aa_cross[n] = g_aa_ex[e] + (sy - yi) * g_aa_dxdy[e];
+                g_aa_cross_dir[n] = g_aa_ed[e];
+                n++;
+            }
+            for (int a = 1; a < n; a++) {
+                float kx = g_aa_cross[a];
+                int kd = g_aa_cross_dir[a];
+                int b = a - 1;
+                while (b >= 0 && g_aa_cross[b] > kx) {
+                    g_aa_cross[b + 1] = g_aa_cross[b];
+                    g_aa_cross_dir[b + 1] = g_aa_cross_dir[b];
+                    b--;
+                }
+                g_aa_cross[b + 1] = kx;
+                g_aa_cross_dir[b + 1] = kd;
+            }
+            int inside = 0, have = 0;
+            float xl = 0.0f;
+            for (int a = 0; a < n; a++) {
+                inside += g_aa_cross_dir[a];
+                if (inside != 0) {
+                    if (!have) { xl = g_aa_cross[a]; have = 1; }
+                    continue;
+                }
+                if (!have) continue;
+                float xr = g_aa_cross[a];
+                if (xr > xl) {
+                    int p0 = (int)floorf(xl);
+                    int p1 = (int)ceilf(xr);
+                    if (p0 < x0) p0 = x0;
+                    if (p1 > x1) p1 = x1;
+                    for (int px = p0; px < p1; px++) {
+                        float l = xl > (float)px ? xl : (float)px;
+                        float r = xr < (float)(px + 1) ? xr : (float)(px + 1);
+                        if (r > l) g_aa_cov[px - x0] += (r - l) * 0.25f;
+                    }
+                }
+                have = 0;
+            }
+        }
+        int idx = 0;
+        while (idx < wid) {
+            float c = g_aa_cov[idx];
+            if (c < 0.004f) { idx++; continue; }
+            if (c >= 0.996f) {
+                int j = idx + 1;
+                while (j < wid && g_aa_cov[j] >= 0.996f) j++;
+                if (!push_fill_quad((float)(x0 + idx), (float)(x0 + j),
+                                    (float)y + 0.5f, (float)y + 1.5f,
+                                    cr, cg, cb, fill_alpha)) return;
+                idx = j;
+                continue;
+            }
+            if (!push_fill_quad((float)(x0 + idx), (float)(x0 + idx + 1),
+                                (float)y + 0.5f, (float)y + 1.5f,
+                                cr, cg, cb, fill_alpha * c)) return;
+            idx++;
+        }
+    }
+}
+
 static void tessellate_fill(BezierPathObj *bp) {
     float fr = bp->fr / 255.0f;
     float fg = bp->fg / 255.0f;
@@ -852,12 +981,21 @@ static void tessellate_fill(BezierPathObj *bp) {
         for (int si = start; si < end; si++) {
             const CubicSeg *seg = &BP_SEG(bp, si);
             int sn = bezier_samples(seg);
-            for (int i = 0; i < sn; i++) {
+            /* Include BOTH endpoints of every cubic (i = 0..sn inclusive).
+               The old loop sampled 0..(sn-1)/sn and omitted t=1, so the last
+               1/sn of each curve was replaced by a straight chord to the next
+               segment's anchor.  On glyph joins (e.g. Typst/LaTeX letter 'b'
+               bowl-to-stem) that chord cut a visible notch, and rounded edges
+               came out faceted ("字母 b 缺一块" / grey letter border).  Cairo
+               samples the complete cubic.  Duplicate junction points between
+               adjacent segments create zero-length edges, which the scanline
+               skips (dy == 0). */
+            for (int i = 0; i <= sn; i++) {
                 float t = (float)i / (float)sn;
                 sample_cubic(seg, t, &g_fill_pts[total_pts][0], &g_fill_pts[total_pts][1]);
                 g_pt_sub[total_pts] = s;
                 total_pts++;
-                if (total_pts >= MAX_BEZIER_SEGMENTS * BEZIER_SAMPLE_MAX) goto done_sample_all;
+                if (total_pts >= MAX_BEZIER_FILL_PTS) goto done_sample_all;
             }
         }
     }
@@ -888,6 +1026,20 @@ done_sample_all:
     }
 
     int rows = y_end - y_start + 1;
+    if (!gradient && total_pts <= 4096 && rows > 0 && rows <= 256) {
+        float xmin = g_fill_pts[0][0], xmax = g_fill_pts[0][0];
+        for (int i = 1; i < total_pts; i++) {
+            if (g_fill_pts[i][0] < xmin) xmin = g_fill_pts[i][0];
+            if (g_fill_pts[i][0] > xmax) xmax = g_fill_pts[i][0];
+        }
+        int xb = (int)floorf(xmin);
+        int xe = (int)ceilf(xmax);
+        if (xe > xb && xe - xb <= FILL_AA_MAX) {
+            tessellate_fill_aa(bp, total_pts, sub_first, y_start, y_end,
+                               xb, xe, surf_w, cr, cg, cb, fill_alpha);
+            return;
+        }
+    }
     if (total_pts <= FILL_EDGE_MAX && rows > 0 && rows <= FILL_ROW_MAX) {
         FillEdge *edges = g_fill_edges;
         int *active = g_fill_active;

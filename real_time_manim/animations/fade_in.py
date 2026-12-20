@@ -32,7 +32,15 @@ class FadeIn(Animation):
         super().begin(t)
         self._start_positions = []
         self._orig_points = {}
+        self._suspended_mobjects = []
         for mob in self.mobjects:
+            if (getattr(self, 'suspend_mobject_updating', True)
+                    and hasattr(mob, 'suspend_updating')):
+                try:
+                    mob.suspend_updating()
+                    self._suspended_mobjects.append(mob)
+                except Exception:
+                    pass
             set_anim_opacity(mob, 0.0)
             self._start_positions.append(mob.get_center().copy())
             if self.fade_scale != 1.0:
@@ -112,6 +120,13 @@ class FadeIn(Animation):
 
     def finish(self):
         super().finish()
+        for mob in getattr(self, '_suspended_mobjects', ()):
+            try:
+                if hasattr(mob, 'resume_updating'):
+                    mob.resume_updating()
+            except Exception:
+                pass
+        self._suspended_mobjects = []
         for mob in self.mobjects:
             set_anim_opacity(mob, 1.0)
             for fm, orig in self._orig_points.get(id(mob), []):
