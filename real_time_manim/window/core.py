@@ -1304,6 +1304,55 @@ class CoreMixin:
             # family intact (see play._static_root_ids).
             roots = [r for r in roots if id(r) not in self._static_baked_ids]
 
+        # The GPU dense-Surface batch is submitted before the legacy painter
+        # (native draws the mesh first, 2D overlays on top).  Resolve it before
+        # the family walks below so the Surface's thousands of faces are not
+        # traversed for last_owner / z_index scans that the mesh path skips.
+        from real_time_manim.camera_state import get_viewport
+        viewport = get_viewport()
+        is_3d = (viewport is not None
+                 and getattr(viewport, "rotation", None) is not None)
+        # manim's ThreeDCamera leaves fixed-in-frame mobjects unprojected, so
+        # a 3D scene's title/caption stays put instead of rotating away.
+        fixed_ids = set()
+        cam = getattr(scene, "camera", None)
+        for fixed in getattr(cam, "fixed_in_frame_mobjects", ()) or ():
+            fixed_ids.add(id(fixed))
+        auto_ids = set()
+        if only_ids is None and is_3d and mesh is None:
+            from real_time_manim.window import fast_surface
+            fast_root = fast_surface.collect_root(
+                roots, fixed_ids, skip_ids)
+            if fast_root is not None:
+                try:
+                    fast_data = fast_root.__dict__.get("_rtm_fast_surface")
+                    if fast_data is None:
+                        fast_data = fast_surface._surface_data(
+                            fast_root, fast_root.list_of_faces)
+                    built = fast_surface.build_vertices(
+                        fast_root, fast_data, viewport, self.win_w, self.win_h)
+                except Exception:
+                    built = None
+                if built is not None:
+                    count, vertices = built
+                    add_mesh = self.dll.AddMesh
+                    add_mesh.argtypes = [
+                        ctypes.c_int,
+                        ctypes.POINTER(ctypes.c_float),
+                    ]
+                    add_mesh.restype = None
+                    add_mesh(
+                        int(count),
+                        vertices.ctypes.data_as(
+                            ctypes.POINTER(ctypes.c_float)),
+                    )
+                    self._diag_play_mesh = max(
+                        self._diag_play_mesh, int(count))
+                    auto_ids = {id(fast_root)}
+                    if os.environ.get("RTM_FAST_SURFACE_DEBUG"):
+                        print("[fast-surface] faces=%d verts=%d"
+                              % (fast_data.face_count, count), flush=True)
+
         # CE flattens every root family and then calls
         # ``remove_list_redundancies``, which keeps the LAST occurrence.  A
         # shared child (or a root also nested in another root) therefore
@@ -1314,6 +1363,9 @@ class CoreMixin:
             while stack:
                 cur = stack.pop()
                 last_owner[id(cur)] = _i
+                if id(cur) in auto_ids:
+                    # The mesh path owns the whole Surface family.
+                    continue
                 subs = cur.__dict__.get('submobjects')
                 if subs:
                     stack.extend(subs)
@@ -1343,39 +1395,14 @@ class CoreMixin:
                     break
         self._row_text_ids = (self._text_row_ids(scene, skip_ids or set())
                               if need_rows else set())
-        # manim's ThreeDCamera leaves fixed-in-frame mobjects unprojected
-        # (transform_points_pre_display returns their points unchanged), so a
-        # 3D scene's title/caption stays put instead of being rotated away.  RTM
-        # had no such path at all: every root went through the 3D rotation and
-        # the caption landed off-frame (measured: FixedInFrameMObjectTest and
-        # the captions of ThreeDSurfaceLab / PolyhedraShowcase missing).
-        from real_time_manim.camera_state import (
-            get_viewport)
-        fixed_ids = set()
-        cam = getattr(scene, "camera", None)
-        for fixed in getattr(cam, "fixed_in_frame_mobjects", ()) or ():
-            fixed_ids.add(id(fixed))
         cam_images = self._camera_image_prefixes(cam, roots)
         scene_pos = ({id(m): i for i, m in enumerate(scene_roots)}
                      if cam_images else {})
-        # Paint order follows CE's own sort (see _PaintQueue): CE flattens the
-        # whole family, stable-sorts it by ``z_index``, and -- under a
-        # ThreeDCamera -- stable-sorts that by camera-space depth, so cells of
-        # different roots interleave.  Both cases are walked: ``_send`` hands
-        # each unit to the queue with its own depth key, its own ``z_index``
-        # and its own family position, while fixed overlays and camera images
-        # keep whole-mobject handling (an unrotated frame, a prefix replay).
-        # A scene that uses no ``z_index`` and has no 3D camera still paints
-        # its roots whole, in document order -- the pre-existing fast path.
-        viewport = get_viewport()
-        is_3d = viewport is not None and getattr(viewport, "rotation", None) is not None
-
         # Experimental automatic depth path: opaque, flat-shaded Surface roots
         # go through the native depth buffer while their manim code stays
         # untouched.  Opt-in only (RTM_AUTO_DEPTH=1) and only when the whole
         # frame is eligible -- see window/depth_mesh.py.
-        auto_ids = set()
-        if only_ids is None and is_3d and mesh is None:
+        if only_ids is None and not auto_ids and is_3d and mesh is None:
             from real_time_manim.window import depth_mesh
             depth_mesh.warn_dense_surface(roots, scene)
             if depth_mesh.enabled():
@@ -1404,7 +1431,8 @@ class CoreMixin:
                                   % (len(eligible), count), flush=True)
 
         # ``Camera(use_z_index=False)`` turns CE's z sort off too.
-        z_mode = bool(getattr(cam, "use_z_index", True)) and scan_z_index(roots)
+        z_mode = (bool(getattr(cam, "use_z_index", True))
+                  and scan_z_index(roots, auto_ids))
         # A root that is also somebody's child paints inside that container, so
         # list order stops being paint order for it (see ``family_index``).
         overlap = any(id(m) in descendant_roots for m in roots)
@@ -1439,6 +1467,8 @@ class CoreMixin:
         shade_gen = next_shade_generation()
         face_ok = getattr(self, '_batch_face_ok', None)
         for root in roots:
+            if id(root) in auto_ids:
+                continue
             subs = getattr(root, 'submobjects', None)
             if (face_ok is not None and subs and len(subs) >= 8
                     and face_ok(subs[0])):

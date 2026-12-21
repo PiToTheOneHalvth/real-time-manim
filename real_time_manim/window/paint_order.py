@@ -307,7 +307,7 @@ def release_flash_window(mob):
         d.pop('_vulkan_progress_upper', None)
 
 
-def scan_z_index(roots):
+def scan_z_index(roots, skip_ids=None):
     """Does any family member carry a non-zero ``z_index``?
 
     CE stable-sorts the flattened family by ``z_index`` on every frame
@@ -315,8 +315,14 @@ def scan_z_index(roots):
     scene -- including across roots, and ``manim/mobject/graph.py`` hard-codes
     ``z_index=-1`` on every Graph edge.  Scenes that use none of it keep the
     document-order paint path untouched.
+
+    ``skip_ids`` are roots painted by a native depth mesh; they are checked
+    for a non-zero root z_index when the batch is built (such roots decline
+    the fast path), so their thousands of faces do not need walking here.
     """
     for root in roots:
+        if skip_ids and id(root) in skip_ids:
+            continue
         stack = [root]
         while stack:
             mob = stack.pop()
