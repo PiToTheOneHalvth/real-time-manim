@@ -7,15 +7,41 @@ __all__ = ["Rotating", "Rotate"]
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
+import numpy as np
+
 from ..animation.animation import Animation
 from ..animation.transform import Transform
 from ..constants import OUT, PI, TAU
 from ..utils.rate_functions import linear
+from ..utils.space_ops import rotation_matrix
 
 if TYPE_CHECKING:
     from ..mobject.mobject import Mobject
     from ..mobject.opengl.opengl_mobject import OpenGLMobject
     from ..typing import Point3DLike, Vector3DLike
+
+_FAST_SURFACE_MIN_FACES = 512
+
+
+def _dense_surface_faces(mobject: Mobject) -> list | None:
+    """Faces of a dense ``Surface`` root, or ``None`` for anything else."""
+    if not (hasattr(mobject, "list_of_faces")
+            and callable(getattr(mobject, "func", None))):
+        return None
+    faces = getattr(mobject, "list_of_faces", None)
+    if not faces or len(faces) < _FAST_SURFACE_MIN_FACES:
+        return None
+    subs = getattr(mobject, "submobjects", None)
+    if subs is None or len(subs) != len(faces):
+        return None
+    try:
+        for face in faces:
+            pts = face.points
+            if not isinstance(pts, np.ndarray) or pts.shape != (16, 3):
+                return None
+    except Exception:
+        return None
+    return faces
 
 
 class Rotating(Animation):
@@ -173,7 +199,97 @@ class Rotate(Transform):
             self.about_point = mobject.get_center()
         super().__init__(mobject, path_arc_centers=self.about_point, **kwargs)
 
+        # A dense Surface rotated by Rotate was re-deriving 9,800 faces
+        # through Transform copies and `family_members_with_points()` every
+        # frame (~156 ms/frame on Linux).  The same motion is a rigid rotation
+        # of one contiguous (faces, 16, 3) array, which the GPU Surface path
+        # consumes directly.  Only use it for the plain rotation path; any
+        # custom path/rate/lag stays on Transform's exact implementation.
+        self._rtm_fast_surface = None
+        if (self.path_arc == self.angle
+                and "path_func" not in kwargs
+                and float(getattr(self, "lag_ratio", 0.0) or 0.0) == 0.0
+                and _dense_surface_faces(mobject) is not None):
+            self._rtm_fast_surface = True
+            self._rtm_fast_path_ref = self.path_func
+            self._rtm_fast_centers = self.path_arc_centers
+
+    def _rtm_fast_ok(self) -> bool:
+        return (self._rtm_fast_surface is not None
+                and self.path_func is self._rtm_fast_path_ref
+                and self.path_arc == self.angle
+                and self.path_arc_centers is self._rtm_fast_centers)
+
+    def _rtm_prepare_fast(self) -> None:
+        faces = _dense_surface_faces(self.mobject)
+        if faces is None:
+            raise ValueError("not a dense Surface")
+        Q = np.stack([np.asarray(face.points, dtype=np.float64)
+                      for face in faces])
+        self._rtm_fast_faces = faces
+        self._rtm_fast_Q = Q
+        self._rtm_fast_Q0 = Q.copy()
+        self._rtm_fast_out = np.empty_like(Q)
+        self._rtm_fast_Qf = Q.reshape(-1, 3)
+        self._rtm_fast_Q0f = self._rtm_fast_Q0.reshape(-1, 3)
+        self._rtm_fast_outf = self._rtm_fast_out.reshape(-1, 3)
+        self._rtm_fast_pivot = np.asarray(
+            self.about_point, dtype=np.float64).reshape(3)
+        self._rtm_fast_views = [Q[i] for i in range(len(faces))]
+        for face, view in zip(faces, self._rtm_fast_views):
+            face.points = view
+        try:
+            self.mobject.__dict__["_rtm_shared_face_points"] = Q
+        except Exception:
+            pass
+
+    def _rtm_attach_views(self) -> None:
+        faces = self._rtm_fast_faces
+        views = self._rtm_fast_views
+        if (faces[0].points is not views[0]
+                or faces[len(faces) // 2].points is not views[len(faces) // 2]
+                or faces[-1].points is not views[-1]):
+            for face, view in zip(faces, views):
+                face.points = view
+
+    def begin(self) -> None:
+        if not self._rtm_fast_ok():
+            self._rtm_fast_surface = None
+            super().begin()
+            return
+        try:
+            self._rtm_prepare_fast()
+        except Exception:
+            self._rtm_fast_surface = None
+            super().begin()
+            return
+        # Transform.begin would deep-copy the 9,800-face Surface twice and
+        # build a rotated target; the rigid-rotation path needs only the
+        # start array captured above.
+        self.starting_mobject = self.mobject
+        self.target_mobject = self.mobject
+        self.target_copy = self.mobject
+        if getattr(self, "suspend_mobject_updating", True):
+            self.mobject.suspend_updating()
+        self.interpolate(0)
+
+    def interpolate_mobject(self, alpha: float) -> None:
+        if self._rtm_fast_surface is None:
+            super().interpolate_mobject(alpha)
+            return
+        self._rtm_attach_views()
+        sub_alpha = self.get_sub_alpha(alpha, 0, 1)
+        R = rotation_matrix(sub_alpha * self.angle, self.axis)
+        RT = np.ascontiguousarray(R.T)
+        out = self._rtm_fast_outf
+        np.matmul(self._rtm_fast_Q0f, RT, out=out)
+        shift = self._rtm_fast_pivot - R @ self._rtm_fast_pivot
+        np.add(out, shift, out=out)
+        np.copyto(self._rtm_fast_Qf, out)
+
     def create_target(self) -> Mobject | OpenGLMobject:
+        if self._rtm_fast_surface is not None:
+            return self.mobject
         target = self.mobject.copy()
         target.rotate(
             self.angle,

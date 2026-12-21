@@ -585,26 +585,17 @@ class PlayMixin:
                 self.scene.add(cur)
                 curr_mobjects += cur.get_family()
                 appended = True
-            # A grouped animation carries its mobjects on the CHILDREN, not on
-            # itself (AnimationGroup has no ``.mobject``/``.mobjects``).  A
-            # page-swap ``AnimationGroup(FadeOut(old), FadeIn(new1, new2))``
-            # therefore presented nothing here: the fade-in targets are not
-            # pre-added to the scene (FadeIn is an introducer), and with no
-            # recursion the whole "换上" half never entered the scene.  Walk one
-            # level into the group's children and present each child's mobjects;
-            # already-present ones (the FadeOut source) are skipped by the guard.
-            for child in (getattr(a, "animations", None) or []):
-                cm = getattr(child, "mobject", None)
-                if cm is not None and cm not in curr_mobjects:
-                    self.scene.add(cm)
-                    cm_family = cm.get_family()
-                    curr_mobjects += cm_family
-                    appended = True
-                for cmob in (getattr(child, "mobjects", None) or []):
-                    if cmob not in curr_mobjects:
-                        self.scene.add(cmob)
-                        curr_mobjects += cmob.get_family()
-                        appended = True
+            # NOTE: do NOT add every child's mobject here.  CE's
+            # add_mobjects_from_animations only adds animation.mobject (for an
+            # AnimationGroup that is its explicit group, or a Group of its
+            # children); detached child mobjects are registered solely by the
+            # manim child's own _setup_scene when it is an introducer.  A
+            # manim AnimationGroup with explicit group= (e.g.
+            # Graph.animate.remove_vertices) therefore leaves its already
+            # removed Uncreate children invisible in CE; adding them here made
+            # RTM animate a removal that CE completes instantly (wiki
+            # 07-01b remove_vertices).  RTM's own AnimationGroup exposes its
+            # children through the `.mobjects` property handled above.
 
         return appended
 
