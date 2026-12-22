@@ -35,7 +35,10 @@ two flavours (``controls=``):
 ``"input"``
     a text field + *Jump* / *Save PNG* / *Quit*, for typing an exact frame.
 
-The current frame always shows in the bar window's title.  Accepted input:
+The two modes share one hard-edged monochrome 64 px design: the RTM mark
+before the square scrubber/field, a white primary action, square dark
+secondary buttons, and one uppercase status row (`Frame x / y · t = ...`) that
+also shows where SAVE PNG writes (`SAVE → <out_dir>`).  Accepted input:
 
     123 / 123f   frame 123            (frame numbers are the default unit)
     1.5 / 1.5s   time 1.5 s
@@ -76,6 +79,120 @@ HELP = (
     "123 (frame) | 1.5s (time) | +10 -1 (step) | s (save PNG) | "
     "p (play from here) | ? (help) | q (quit)"
 )
+
+# ---------------------------------------------------------------------------
+# Shared preview-bar design tokens (FramePreview controls= input / slider)
+# ---------------------------------------------------------------------------
+# One dark, compact 64 px monochrome bar shared by the Linux, Windows and macOS
+# backends.  Keep these RGB values byte-identical across the three renderers.
+PREVIEW_BAR_HEIGHT = 64
+PREVIEW_LOGO_HEIGHT = 26
+
+PREVIEW_BAR_COLORS = {
+    "bg": (0, 0, 0),             # #000000
+    "field": (18, 18, 18),       # #121212
+    "surface": (17, 17, 17),     # #111111
+    "surface_hi": (28, 28, 28),  # #1C1C1C
+    "track": (20, 20, 20),       # #141414
+    "border": (58, 58, 58),      # #3A3A3A
+    "border_soft": (42, 42, 42), # #2A2A2A
+    "top_line": (58, 58, 58),    # #3A3A3A
+    "text": (242, 242, 242),     # #F2F2F2
+    "muted": (155, 155, 155),    # #9B9B9B
+    "dim": (110, 110, 110),      # #6E6E6E
+    "white": (255, 255, 255),    # #FFFFFF
+    "ink": (5, 5, 5),            # #050505
+}
+
+PREVIEW_BAR_LABELS = {
+    "jump": "JUMP",
+    "save": "SAVE PNG",
+    "quit": "QUIT",
+    "placeholder": "FRAME / TIME / ±STEP  ·  ENTER TO JUMP",
+    "slider_hint": "DRAG TO SCRUB  ·  ←/→ STEP  ·  SPACE PLAY  ·  S SAVE  ·  Q QUIT",
+    "save_to": "SAVE → ",
+}
+
+_PREVIEW_LOGO_CACHE = {"loaded": False, "path": None, "image": None}
+_PREVIEW_FONT_CACHE = {}
+
+
+def preview_logo_path():
+    """Path to the bundled transparent-white RTM mark used in the preview bar."""
+    if _PREVIEW_LOGO_CACHE["loaded"]:
+        return _PREVIEW_LOGO_CACHE["path"]
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = None
+    for candidate in (
+            os.path.join(here, "assets", "rtm-logo-mark.png"),
+            os.path.join(os.path.dirname(here), "assets",
+                         "rtm-logo-mark.png")):
+        if os.path.exists(candidate):
+            path = candidate
+            break
+    _PREVIEW_LOGO_CACHE["loaded"] = True
+    _PREVIEW_LOGO_CACHE["path"] = path
+    return path
+
+
+def _preview_logo_image():
+    """The transparent-white RTM mark as a tightly-cropped RGBA image."""
+    if _PREVIEW_LOGO_CACHE["image"] is not None:
+        return _PREVIEW_LOGO_CACHE["image"]
+    path = preview_logo_path()
+    if not path:
+        return None
+    try:
+        from PIL import Image
+        src = Image.open(path).convert("RGBA")
+        # The supplied transparent-white icon has ±1 channel rounding in its
+        # antialiased edge pixels; normalise it to neutral white so the whole
+        # bar stays strictly achromatic.
+        alpha = src.getchannel("A")
+        im = Image.new("RGBA", src.size, (255, 255, 255, 255))
+        im.putalpha(alpha)
+        bbox = im.getchannel("A").getbbox()
+        if bbox:
+            im = im.crop(bbox)
+        _PREVIEW_LOGO_CACHE["image"] = im
+    except Exception:
+        _PREVIEW_LOGO_CACHE["image"] = None
+    return _PREVIEW_LOGO_CACHE["image"]
+
+
+def preview_logo_height(height):
+    """Drawn RTM mark height in pixels for a bar/control-row height."""
+    return max(11, int(round(PREVIEW_LOGO_HEIGHT * (float(height) / 64.0))))
+
+
+def preview_logo_width(height, logo=None):
+    """Drawn RTM mark width in pixels, preserving its aspect ratio."""
+    logo = logo if logo is not None else _preview_logo_image()
+    if logo is None:
+        return 0
+    lh = preview_logo_height(height)
+    return max(1, int(round(lh * float(logo.width) / float(logo.height))))
+
+
+def _preview_font(size, bold=False):
+    key = (max(1, int(round(size))), bool(bold))
+    cached = _PREVIEW_FONT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    from PIL import ImageFont
+    path = _find_system_font(bold)
+    try:
+        if path:
+            font = ImageFont.truetype(path, key[0])
+        else:
+            font = ImageFont.load_default(size=key[0])
+    except Exception:
+        try:
+            font = ImageFont.load_default(size=key[0])
+        except Exception:          # Pillow < 10.1 has no size kwarg
+            font = ImageFont.load_default()
+    _PREVIEW_FONT_CACHE[key] = font
+    return font
 
 
 # ---------------------------------------------------------------------------
@@ -159,69 +276,398 @@ def bar_geometry(win_rect, bar_height, gap=4):
 # Linux bar geometry (pure, so it is testable without a display)
 # ---------------------------------------------------------------------------
 
-def linux_bar_metrics(width, height, logo_width=0):
-    """Widget rectangles for a ``width`` x ``height`` Linux control bar.
+def preview_bar_metrics(width, height, logo_width=0):
+    """Widget rectangles for a ``width`` x ``height`` preview control bar.
 
-    The Linux bar is a normal resizable window: a tiling compositor may give it
-    a full column, a floating one keeps the default 1200x108.  Everything is
-    derived from the window size so either layout stays readable.
+    The bar is a resizable strip (default 1200x64): top row for the circular
+    RTM mark + interactive control (scrubber or input field) + buttons, bottom
+    row for the status caption and keyboard hint.  Every coordinate is derived
+    from the bar size so the Linux window, Windows DPI-scaled client and the
+    macOS point layout share the same proportions.
     """
     w = max(260, int(width))
     h = max(48, int(height))
-    pad = max(10, int(round(w * 0.018)))
-    btn_w = max(56, int(round(w * 0.084)))
-    btn_h = max(24, min(h - 12, int(round(h * 0.56))))
-    btn_y = (h - btn_h) // 2
+    s = h / 64.0
+    pad = max(14, min(int(round(22 * s)), int(round(w * 0.018))))
+    btn_gap = max(8, int(round(8 * s)))
+    btn_w = max(56, min(int(round(77 * s)), int(round(w * 0.064))))
+    save_w = max(84, min(int(round(103 * s)), int(round(w * 0.086))))
+    btn_h = max(24, min(h - 24, int(round(h * 0.50))))
+    ctrl_y = max(3, (h - btn_h - max(9, int(round(12 * s)))) // 2)
     track_x0 = pad
     if logo_width:
-        # Reserve the logo's column plus a gap before the scrubber starts.
-        track_x0 += int(logo_width) + max(8, int(round(h * 0.09)))
-    track_x1 = max(track_x0 + 20, w - pad - 2 * btn_w - 18)
+        logo_gap = max(10, int(round(h * 0.09)))
+        track_x0 += int(logo_width) + logo_gap
+    # Right edge of the scrubber: before Save PNG + Quit, with one gap on each
+    # side of the control column.
+    track_x1 = max(track_x0 + 20, w - pad - btn_w - save_w - 2 * btn_gap)
+    font = max(10, int(round(h * 0.1875)))
+    small = max(8, int(round(h * 0.140625)))
+    status_font = max(9, int(round(h * 0.171875)))
+    track_h = max(6, int(round(h * 0.125)))
+    track_y = max(0, min(h - track_h, ctrl_y + (btn_h - track_h) // 2))
+    label_y = max(0, min(h - status_font - 2,
+                         ctrl_y + btn_h + max(2, int(round(2 * s)))))
     return {
-        "w": w, "h": h, "pad": pad,
-        "btn_w": btn_w, "btn_h": btn_h, "btn_y": btn_y,
+        "w": w, "h": h, "pad": pad, "gap": btn_gap,
+        "btn_w": btn_w, "save_w": save_w,
+        "btn_h": btn_h, "btn_y": ctrl_y, "ctrl_h": btn_h, "ctrl_y": ctrl_y,
         "track_x0": track_x0, "track_x1": track_x1,
-        "track_y": max(4, int(round(h * 0.24))),
-        "track_h": max(6, int(round(h * 0.18))),
-        "label_y": max(2, h - int(round(h * 0.34))),
-        "small": max(8, int(round(h * 0.15))),
-        "font": max(9, int(round(h * 0.21))),
+        "track_y": track_y, "track_h": track_h,
+        "label_y": label_y, "small": small, "font": font,
+        "status_font": status_font,
     }
 
 
-def linux_bar_buttons(width, height, count=2):
+def preview_bar_buttons(width, height, count=3):
     """Button rectangles in window pixels.
 
-    ``count=2`` is the slider mode (Save, Quit); ``count=3`` is the input mode
-    (Jump, Save, Quit).  Quit is always flush right.
+    ``count=2`` is slider mode (Save PNG, Quit); ``count=3`` is input mode
+    (Jump, Save PNG, Quit).  Quit is always flush right; Save PNG is wider so
+    its label never ellipsizes.
     """
-    m = linux_bar_metrics(width, height)
+    m = preview_bar_metrics(width, height)
     names = ("jump", "save", "quit") if int(count) == 3 else ("save", "quit")
+    widths = {"jump": m["btn_w"], "save": m["save_w"], "quit": m["btn_w"]}
     boxes = {}
     right = m["w"] - m["pad"]
+    top, bottom = m["ctrl_y"], m["ctrl_y"] + m["ctrl_h"]
     for name in reversed(names):
-        boxes[name] = (right - m["btn_w"], m["btn_y"],
-                       right, m["btn_y"] + m["btn_h"])
-        right -= m["btn_w"] + 8
+        w = widths[name]
+        boxes[name] = (right - w, top, right, bottom)
+        right -= w + m["gap"]
     return boxes
 
 
-def linux_bar_field_box(width, height, logo_width=0):
-    """The input-mode text field: between the logo and the Jump button."""
-    m = linux_bar_metrics(width, height, logo_width=logo_width)
-    buttons = linux_bar_buttons(width, height, 3)
-    right = buttons["jump"][0] - max(8, int(round(height * 0.06)))
-    return (m["track_x0"], m["track_y"] - m["track_h"],
-            right, m["track_y"] + 2 * m["track_h"])
+def preview_bar_field_box(width, height, logo_width=0):
+    """The input-mode text field: between the logo/left edge and Jump."""
+    m = preview_bar_metrics(width, height, logo_width=logo_width)
+    buttons = preview_bar_buttons(width, height, 3)
+    right = max(m["track_x0"] + 40, buttons["jump"][0] - m["gap"])
+    return (m["track_x0"], m["ctrl_y"], right, m["ctrl_y"] + m["ctrl_h"])
 
 
-def linux_bar_frame_at(x, width, n_frames, logo_width=0):
+def preview_bar_frame_at(x, width, n_frames, logo_width=0, height=108):
     """Frame selected by a pointer at ``x`` on the scrubber of ``width``."""
-    m = linux_bar_metrics(width, 108, logo_width=logo_width)
+    m = preview_bar_metrics(width, height, logo_width=logo_width)
     span = max(1, m["track_x1"] - m["track_x0"])
     frac = (float(x) - m["track_x0"]) / span
     return clamp_frame(_round_half_up(frac * (max(1, int(n_frames)) - 1)),
                        n_frames)
+
+
+# Historical Linux names used by tests and LinuxBar.
+linux_bar_metrics = preview_bar_metrics
+linux_bar_buttons = preview_bar_buttons
+linux_bar_field_box = preview_bar_field_box
+linux_bar_frame_at = preview_bar_frame_at
+
+
+def _fit_bar_text(draw, text, font, max_width):
+    if max_width <= 0 or not text:
+        return ""
+    if draw.textlength(text, font=font) <= max_width:
+        return text
+    ell = "…"
+    lo, hi = 0, len(text)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if draw.textlength(text[:mid] + ell, font=font) <= max_width:
+            lo = mid
+        else:
+            hi = mid - 1
+    return (text[:lo].rstrip() + ell) if lo else ell
+
+
+def _tracked_width(draw, text, font, spacing=0.0):
+    if not text:
+        return 0.0
+    total = sum(draw.textlength(ch, font=font) for ch in text)
+    return total + float(spacing) * max(0, len(text) - 1)
+
+
+def _fit_tracked(draw, text, font, max_width, spacing=0.0):
+    if max_width <= 0 or not text:
+        return ""
+    if _tracked_width(draw, text, font, spacing) <= max_width:
+        return text
+    ell = "…"
+    lo, hi = 0, len(text)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        trial = text[:mid].rstrip() + ell
+        if _tracked_width(draw, trial, font, spacing) <= max_width:
+            lo = mid
+        else:
+            hi = mid - 1
+    return (text[:lo].rstrip() + ell) if lo else ell
+
+
+def preview_save_dir_path(save_dir):
+    """Display path for the ``Save PNG`` destination (absolute, ``~`` home)."""
+    if not save_dir:
+        return ""
+    raw = os.path.expanduser(str(save_dir))
+    path = os.path.abspath(raw)
+    home = os.path.expanduser("~")
+    if home and home not in ("/", "\\"):
+        try:
+            rel = os.path.relpath(path, home)
+        except ValueError:                  # different Windows drive
+            rel = None
+        if rel == ".":
+            path = "~"
+        elif rel and rel != ".." and not rel.startswith(".." + os.sep):
+            path = "~/" + rel.replace(os.sep, "/")
+    return path.replace(os.sep, "/") if os.sep == "\\" else path
+
+
+def preview_save_dir_label(save_dir):
+    """Full ``SAVE → <path>`` text shown in the preview bar."""
+    path = preview_save_dir_path(save_dir)
+    if not path:
+        return ""
+    return PREVIEW_BAR_LABELS["save_to"] + path
+
+
+def _fit_path_tail(draw, path, font, max_width, spacing=0.0):
+    """Fit a path to ``max_width`` by keeping its meaningful tail."""
+    if max_width <= 0 or not path:
+        return ""
+    if _tracked_width(draw, path, font, spacing) <= max_width:
+        return path
+    ell = "…"
+    lo, hi = 0, len(path)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        trial = ell + path[len(path) - mid:]
+        if _tracked_width(draw, trial, font, spacing) <= max_width:
+            lo = mid
+        else:
+            hi = mid - 1
+    if lo <= 0:
+        return ell
+    suffix = path[len(path) - lo:]
+    # Prefer a clean directory boundary when truncating the head.
+    for sep in ("/", "\\"):
+        cut = suffix.find(sep)
+        if 0 <= cut < len(suffix) - 1:
+            suffix = suffix[cut:]
+            break
+    return ell + suffix
+
+
+def _draw_tracked(draw, x, y, text, font, fill, spacing=0.0,
+                  align="left"):
+    if not text:
+        return 0.0
+    total = _tracked_width(draw, text, font, spacing)
+    if align == "center":
+        x -= total / 2.0
+    elif align == "right":
+        x -= total
+    start = x
+    for ch in text:
+        draw.text((x, y), ch, font=font, fill=fill, anchor="lm")
+        x += draw.textlength(ch, font=font) + spacing
+    return start + total
+
+
+def _caption_parts(caption):
+    """Split a ``Frame x / y · t = ...`` caption into (prefix, time)."""
+    text = str(caption or "")
+    low = text.lower()
+    pos = low.rfind("t =")
+    if pos < 0:
+        pos = low.rfind("t=")
+    if pos < 0:
+        return text, ""
+    prefix = text[:pos].rstrip(" ·|")
+    return prefix, text[pos:]
+
+
+def render_preview_bar(width, height, controls="slider", caption="", position=0,
+                       n_frames=1, *, edit_text="", field_focus=False,
+                       hover=None, logo=None, placeholder=True,
+                       show_edit_text=True, save_dir=""):
+    """Render one preview-bar strip to a Pillow RGB image.
+
+    Shared by the Linux backend and the Win32 backend (DIB upload) so both
+    show the exact same monochrome 64 px design; the Cocoa backend mirrors the
+    same palette and geometry in native AppKit code.
+    """
+    from PIL import Image, ImageDraw
+    c = PREVIEW_BAR_COLORS
+    w, h = max(260, int(width)), max(48, int(height))
+    s = h / 64.0
+    input_mode = normalize_controls(controls) == "input"
+    logo_h = preview_logo_height(h) if logo is not None else 0
+    logo_w = preview_logo_width(h, logo) if logo is not None else 0
+    m = preview_bar_metrics(w, h, logo_width=logo_w)
+    pad = m["pad"]
+    im = Image.new("RGB", (w, h), c["bg"])
+    d = ImageDraw.Draw(im)
+    # 1 px outer frame + lighter top edge, matching the HTML design.
+    d.rectangle([0, 0, w - 1, h - 1], outline=c["border_soft"])
+    d.line([(1, 0), (w - 2, 0)], fill=c["top_line"], width=1)
+
+    body_font = _preview_font(m["font"], bold=True)
+    small_font = _preview_font(m["small"], bold=True)
+    status_font = _preview_font(m["status_font"], bold=True)
+    btn_font = _preview_font(max(9, int(round(11 * s))), bold=True)
+    tag_font = _preview_font(max(9, int(round(10 * s))), bold=True)
+
+    # Circular RTM mark at the left of the top row, before the scrubber/field.
+    if logo is not None:
+        lx = pad
+        ly = m["ctrl_y"] + (m["ctrl_h"] - logo_h) // 2
+        mark = logo.resize((logo_w, logo_h), Image.LANCZOS)
+        im.paste(mark, (lx, ly), mark)
+
+    buttons = preview_bar_buttons(w, h, 3 if input_mode else 2)
+    edge = max(1, int(round(1 * s)))
+
+    # ---- top row: square scrubber or input field + square buttons ----
+    if not input_mode:
+        x0, x1 = m["track_x0"], m["track_x1"]
+        y, th = m["track_y"], m["track_h"]
+        d.rectangle([x0, y, x1, y + th], fill=c["track"],
+                    outline=c["border"], width=edge)
+        last = max(1, int(n_frames) - 1)
+        frac = min(1.0, max(0.0, float(position) / float(last)))
+        fill_w = int(round(frac * (x1 - x0)))
+        if fill_w > 1:
+            d.rectangle([x0, y, x0 + fill_w, y + th], fill=c["text"])
+        cx = x0 + frac * (x1 - x0)
+        cy = y + th / 2.0
+        tw = max(6, int(round(10 * s)))
+        thh = max(10, int(round(20 * s)))
+        outer = max(2, int(round(3 * s)))
+        inner = max(1, int(round(2 * s)))
+        d.rectangle([cx - tw / 2 - outer, cy - thh / 2 - outer,
+                     cx + tw / 2 + outer, cy + thh / 2 + outer],
+                    fill=(106, 106, 106))
+        d.rectangle([cx - tw / 2 - inner, cy - thh / 2 - inner,
+                     cx + tw / 2 + inner, cy + thh / 2 + inner],
+                    fill=c["bg"])
+        d.rectangle([cx - tw / 2, cy - thh / 2,
+                     cx + tw / 2, cy + thh / 2], fill=c["white"])
+    else:
+        box = preview_bar_field_box(w, h, logo_width=logo_w)
+        focused = bool(field_focus)
+        d.rectangle(box, fill=c["field"],
+                    outline=c["text"] if focused else c["border"],
+                    width=max(1, int(round(2 * s))) if focused else edge)
+        tx = box[0] + int(round(12 * s))
+        ty = (box[1] + box[3]) / 2.0
+        max_w = max(20, (box[2] - box[0]) - int(round(24 * s)))
+        if show_edit_text:
+            if edit_text:
+                shown = _fit_bar_text(d, str(edit_text), body_font, max_w - 8)
+                _draw_tracked(d, tx, ty, shown, body_font, c["text"],
+                              spacing=max(0.3, 0.5 * s))
+                if focused:
+                    cxp = tx + _tracked_width(d, shown, body_font,
+                                              max(0.3, 0.5 * s)) + 2 * s
+                    half = m["font"] * 0.62
+                    d.rectangle([cxp, ty - half, cxp + max(1, round(2 * s)),
+                                 ty + half], fill=c["white"])
+            elif placeholder:
+                ph_sp = max(0.3, 0.6 * s)
+                ph = _fit_tracked(d, PREVIEW_BAR_LABELS["placeholder"],
+                                  body_font, max_w - 4 * s, ph_sp)
+                _draw_tracked(d, tx, ty, ph, body_font, c["dim"],
+                              spacing=ph_sp)
+                if focused:
+                    half = m["font"] * 0.62
+                    d.rectangle([tx - max(1, round(2 * s)), ty - half,
+                                 tx, ty + half], fill=c["white"])
+
+    if input_mode:
+        labels = ((PREVIEW_BAR_LABELS["jump"], buttons["jump"], "jump", True),
+                  (PREVIEW_BAR_LABELS["save"], buttons["save"], "save", False),
+                  (PREVIEW_BAR_LABELS["quit"], buttons["quit"], "quit", False))
+    else:
+        labels = ((PREVIEW_BAR_LABELS["save"], buttons["save"], "save", True),
+                  (PREVIEW_BAR_LABELS["quit"], buttons["quit"], "quit", False))
+    btn_sp = max(0.5, 0.85 * s)
+    for label, box, key, primary in labels:
+        hovered = (hover == key)
+        if primary:
+            fill = (216, 216, 216) if hovered else c["white"]
+            ink = c["ink"]
+            outline = fill
+        else:
+            fill = c["surface_hi"] if hovered else c["surface"]
+            ink = c["text"] if (key != "quit" or hovered) else c["muted"]
+            outline = c["text"] if hovered else c["border"]
+        d.rectangle(box, fill=fill, outline=outline, width=edge)
+        _draw_tracked(d, (box[0] + box[2]) / 2.0,
+                      (box[1] + box[3]) / 2.0 - 0.5,
+                      label.upper(), btn_font, ink, spacing=btn_sp,
+                      align="center")
+
+    # ---- bottom row: uppercase caption + keyboard hint + save destination ----
+    status_y = m["label_y"] + m["status_font"] * 0.55
+    prefix, time_txt = _caption_parts(caption or "Frame 0 / 0  ·  t = 0.000 s")
+    prefix = prefix.upper()
+    time_txt = time_txt.upper()
+    cap_sp = max(0.4, 0.7 * s)
+    sep = "  ·  " if time_txt else ""
+    gap_bottom = int(round(14 * s))
+    avail = w - pad - pad
+    hint_txt = ""
+    hint_sp = max(0.4, 0.65 * s)
+    dir_sp = max(0.4, 0.65 * s)
+    dir_prefix = PREVIEW_BAR_LABELS["save_to"]
+    dir_path_full = preview_save_dir_path(save_dir)
+    dir_path = ""
+    dir_w = 0
+    if dir_path_full:
+        max_dir_w = max(70 * s, w * 0.36)
+        prefix_w = _tracked_width(d, dir_prefix, small_font, dir_sp)
+        dir_path = _fit_path_tail(d, dir_path_full, small_font,
+                                  max(20.0, max_dir_w - prefix_w), dir_sp)
+        dir_w = prefix_w + _tracked_width(d, dir_path, small_font, dir_sp)
+        avail -= dir_w + gap_bottom
+    if not input_mode and w >= int(round(760 * s)) - 20:
+        min_caption = max(180.0, 280.0 * s)
+        room_for_hint = avail - min_caption - gap_bottom
+        hint_max = min(max(120 * s, w * 0.42), room_for_hint)
+        if hint_max >= 80 * s:
+            hint = _fit_tracked(d, PREVIEW_BAR_LABELS["slider_hint"],
+                                small_font, hint_max, hint_sp)
+            hint_w = _tracked_width(d, hint, small_font, hint_sp)
+            if hint_w >= 40 * s:
+                hint_txt = hint
+                avail -= hint_w + gap_bottom
+    if prefix:
+        prefix_fit = _fit_tracked(d, prefix, status_font, max(20, avail),
+                                  cap_sp)
+        _draw_tracked(d, pad, status_y, prefix_fit, status_font, c["text"],
+                      spacing=cap_sp)
+        cx = pad + _tracked_width(d, prefix_fit, status_font, cap_sp)
+    else:
+        cx = pad
+    if time_txt and avail - (cx - pad) > 30:
+        _draw_tracked(d, cx, status_y, sep, status_font, c["dim"],
+                      spacing=cap_sp)
+        cx += _tracked_width(d, sep, status_font, cap_sp)
+        time_fit = _fit_tracked(d, time_txt, status_font,
+                                max(10, avail - (cx - pad)), cap_sp)
+        _draw_tracked(d, cx, status_y, time_fit, status_font, c["muted"],
+                      spacing=cap_sp)
+    if hint_txt:
+        _draw_tracked(d, w - pad - dir_w - (gap_bottom if dir_w else 0),
+                      status_y, hint_txt, small_font, c["dim"],
+                      spacing=hint_sp, align="right")
+    if dir_path:
+        dir_x = w - pad - dir_w
+        end_x = _draw_tracked(d, dir_x, status_y, dir_prefix, small_font,
+                              c["dim"], spacing=dir_sp)
+        _draw_tracked(d, end_x, status_y, dir_path, small_font, c["muted"],
+                      spacing=dir_sp)
+    return im
 
 
 CONTROL_ALIASES = {
@@ -450,43 +896,110 @@ if sys.platform == "win32":  # pragma: no cover - platform dependent
     _PROC_REFS.append(_bar_wnd_proc_ptr)
 
 
+if sys.platform == "win32":  # pragma: no cover - Windows only
+    _WM_PAINT = 0x000F
+    _WM_SIZE = 0x0005
+    _WM_ERASEBKGND = 0x0014
+    _WM_KEYDOWN = 0x0100
+    _WM_MOUSEMOVE = 0x0200
+    _WM_LBUTTONDOWN = 0x0201
+    _WM_LBUTTONUP = 0x0202
+    _WM_CTLCOLOREDIT = 0x0133
+    _EN_SETFOCUS = 0x0100
+    _EN_KILLFOCUS = 0x0200
+    _EM_SETCUEBANNER = 0x1501
+    _VK_RETURN, _VK_ESCAPE = 0x0D, 0x1B
+    _VK_LEFT, _VK_RIGHT, _VK_SPACE = 0x25, 0x27, 0x20
+
+    class _BITMAPINFOHEADER(ctypes.Structure):
+        _fields_ = [
+            ("biSize", wt.DWORD), ("biWidth", wt.LONG),
+            ("biHeight", wt.LONG), ("biPlanes", wt.WORD),
+            ("biBitCount", wt.WORD), ("biCompression", wt.DWORD),
+            ("biSizeImage", wt.DWORD), ("biXPelsPerMeter", wt.LONG),
+            ("biYPelsPerMeter", wt.LONG), ("biClrUsed", wt.DWORD),
+            ("biClrImportant", wt.DWORD),
+        ]
+
+    _gdi = ctypes.WinDLL("gdi32", use_last_error=True)
+    for _fn, _res, _args in (
+            ("GetDC", ctypes.c_void_p, [wt.HWND]),
+            ("ReleaseDC", ctypes.c_int, [wt.HWND, ctypes.c_void_p]),
+            ("InvalidateRect", wt.BOOL, [wt.HWND, ctypes.c_void_p, wt.BOOL]),
+            ("ValidateRect", wt.BOOL, [wt.HWND, ctypes.c_void_p]),
+            ("GetClientRect", wt.BOOL,
+             [wt.HWND, ctypes.POINTER(wt.RECT)]),
+            ("SetCapture", wt.HWND, [wt.HWND]),
+            ("ReleaseCapture", wt.BOOL, [])):
+        _f = getattr(_u, _fn, None)
+        if _f is not None:
+            _f.restype = _res
+            _f.argtypes = _args
+    for _fn, _res, _args in (
+            ("CreateSolidBrush", ctypes.c_void_p, [wt.DWORD]),
+            ("DeleteObject", wt.BOOL, [ctypes.c_void_p]),
+            ("SetTextColor", wt.DWORD, [ctypes.c_void_p, wt.DWORD]),
+            ("SetBkColor", wt.DWORD, [ctypes.c_void_p, wt.DWORD]),
+            ("CreateFontW", ctypes.c_void_p,
+             [ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+              ctypes.c_int, wt.DWORD, wt.DWORD, wt.DWORD, wt.DWORD,
+              wt.DWORD, wt.DWORD, wt.DWORD, wt.DWORD, wt.LPCWSTR])):
+        _f = getattr(_gdi, _fn, None)
+        if _f is not None:
+            _f.restype = _res
+            _f.argtypes = _args
+    _gdi.StretchDIBits.restype = ctypes.c_int
+    _gdi.StretchDIBits.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint, ctypes.c_uint,
+    ]
+    _DIB_RGB_COLORS, _SRCCOPY = 0, 0x00CC0020
+    _BG_BRUSH = None
+
+
 class Win32Bar:  # pragma: no cover - needs a Windows desktop
-    """The small docked window under the video.
+    """The docked monochrome preview bar under the video window.
 
-    Two looks, picked by ``controls``:
-
-    ``"slider"`` (default)
-        ``[========|===== ] [Save PNG] [Quit]`` -- drag the trackbar to scrub
-        (a "progress bar" you can drag); the current frame is in the title bar
-        either way.
-
-    ``"input"``
-        ``[ frame ] [Jump] [Save PNG] [Quit]`` -- type a frame number.
-
-    Everything (create, message loop, destroy) happens on one worker thread; the
-    main thread only enqueues, so no rendering ever runs here.
+    The whole 64 px strip (circular mark, scrubber/input field, buttons,
+    caption and hint) is drawn by the same Pillow renderer as :class:`LinuxBar`
+    and blitted with ``StretchDIBits``; an inline native EDIT control provides
+    robust text input/IME in input mode.  Mouse, keyboard and docking all stay
+    in this small window's own thread; the main thread only feeds strings and
+    positions.
     """
 
     CLASS_NAME = "RTMPreviewBar"
 
-    def __init__(self, submit, save, quit_, seek=None, controls="input",
-                 n_frames=1, title="RTM frame preview"):
+    def __init__(self, submit, save, quit_, seek=None, controls="slider",
+                 n_frames=1, title="RTM frame preview", save_dir=""):
         self._submit, self._save, self._quit = submit, save, quit_
         self._seek = seek
         self.controls = normalize_controls(controls)
         self._n_frames = max(1, int(n_frames))
         self._title = title
+        self._save_dir = str(save_dir) if save_dir else ""
         self._hwnd = None
         self._edit = None
-        self._slider = None
+        self._edit_focus = False
+        self._edit_old_proc = None
+        self._edit_proc_obj = None
+        self._edit_brush = None
+        self._edit_font = None
+        self._cue = None
         self._alive = True
         self._ready = threading.Event()
         self._caption = ""
-        self._position = None          # frame the slider should show
+        self._position = 0
+        self._hover = None
+        self._dragging = False
+        self._client_w = 900
+        self._client_h = PREVIEW_BAR_HEIGHT
+        self._outer_h = 0
         self._video = None
         self._thread = None
-        self._client_h = 0
-        self._outer_h = 0
+        self._scale = 1.0
 
     # -- lifecycle ----------------------------------------------------------
     def start(self, video_hwnd, timeout=5.0):
@@ -503,12 +1016,16 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
         self._alive = False
 
     def set_caption(self, text):
-        """Thread-safe: the bar's own loop applies it."""
+        """Thread-safe: store the caption and repaint when idle."""
         self._caption = str(text)
+        if self._hwnd:
+            _u.InvalidateRect(self._hwnd, None, True)
 
     def set_position(self, frame):
         """Thread-safe: move the scrubber to ``frame`` (slider mode)."""
         self._position = int(frame)
+        if self._hwnd:
+            _u.InvalidateRect(self._hwnd, None, True)
 
     # -- worker thread ------------------------------------------------------
     def _run(self):
@@ -521,28 +1038,19 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
         _BARS.pop(self._hwnd, None)
 
     def _create(self):
-        global _CLASS_REGISTERED
+        global _CLASS_REGISTERED, _BG_BRUSH
         hinst = _k.GetModuleHandleW(None)
         if not _CLASS_REGISTERED:
-            # The trackbar lives in the common-controls DLL (comctl32, not
-            # user32 -- and it is what registers "msctls_trackbar32").
-            if win32.comctl32 is not None:
-                icc = _INITCOMMONCONTROLSEX(
-                    ctypes.sizeof(_INITCOMMONCONTROLSEX), _ICC_BAR_CLASSES)
-                try:
-                    win32.comctl32.InitCommonControlsEx(ctypes.byref(icc))
-                except Exception:
-                    pass
+            if _BG_BRUSH is None:
+                _BG_BRUSH = _gdi.CreateSolidBrush(0x00000000)
             wc = _WNDCLASSEXW()
             wc.cbSize = ctypes.sizeof(_WNDCLASSEXW)
             wc.style = 0
             wc.lpfnWndProc = _bar_wnd_proc_ptr
             wc.hInstance = hinst
             wc.hCursor = _u.LoadCursorW(None, wt.LPCWSTR(_IDC_ARROW))
-            wc.hbrBackground = _g.GetStockObject(_LTGRAY_BRUSH)
+            wc.hbrBackground = _BG_BRUSH
             wc.lpszClassName = self.CLASS_NAME
-            # Same icon as the main window: the control bar is a separate
-            # window class, so without this it shows the default Python icon.
             _icon = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                  "logo.ico")
             if getattr(_u, "LoadImageW", None) is not None and os.path.exists(_icon):
@@ -558,89 +1066,55 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
             _u.RegisterClassExW(ctypes.byref(wc))
             _CLASS_REGISTERED = True
 
-        scale = self._dpi_scale()
+        self._scale = self._dpi_scale()
+        scale = self._scale
         style = _WS_POPUP | _WS_CAPTION | _WS_SYSMENU
-        # `MoveWindow` takes the OUTER size, so size for the client area we
-        # actually want and let Windows add its caption -- sizing the outer box
-        # to 34 px left ~19 px of client area and the widgets were invisible.
-        self._client_h = int(36 * scale)
+        self._client_h = int(round(PREVIEW_BAR_HEIGHT * scale))
         rect = wt.RECT(0, 0, int(900 * scale), self._client_h)
         _u.AdjustWindowRectEx(ctypes.byref(rect), style, False, 0)
         outer_w = int(rect.right - rect.left)
         self._outer_h = int(rect.bottom - rect.top)
-
         self._hwnd = _u.CreateWindowExW(
-            0, self.CLASS_NAME, self._title,
-            style | _WS_VISIBLE,          # without this the window stays hidden
-            0, 0, outer_w, self._outer_h,
-            None, None, hinst, None)
+            0, self.CLASS_NAME, self._title, style | _WS_VISIBLE,
+            0, 0, outer_w, self._outer_h, None, None, hinst, None)
         if not self._hwnd:
             return
         _BARS[self._hwnd] = self
 
-        font = _g.GetStockObject(_DEFAULT_GUI_FONT)
-        btn_w = int(80 * scale)          # Jump / Quit
-        save_w = int(104 * scale)        # "Save PNG" must not ellipsize
-        pad = int(6 * scale)
-        ctl_h = self._client_h - 2 * pad
-        y = pad
-        controls = []
-        if self.controls == "slider":
-            x = pad
-            w = outer_w - save_w - btn_w - 3 * pad
-            self._slider = _u.CreateWindowExW(
-                0, _TRACKBAR_CLASS, "",
-                _WS_CHILD | _WS_VISIBLE | _WS_TABSTOP | _TBS_AUTOTICKS |
-                _TBS_TOOLTIPS, x, y, w, ctl_h, self._hwnd, _ID_SLIDER, hinst,
-                None)
-            _u.SendMessageW(self._slider, _TBM_SETRANGE, 1,
-                            (self._n_frames - 1) << 16 | 0)
-            _u.SendMessageW(self._slider, _TBM_SETTICFREQ,
-                            max(1, self._n_frames // 10), 0)
-            _u.SendMessageW(self._slider, _TBM_SETPOS, 1, 0)
-            # click-to-seek: remember the width and subclass the control
-            self._slider_w = w
-            self._slider_proc_obj = _WNDPROC(self._slider_proc)
-            self._slider_old_proc = _u.SetWindowLongPtrW(
-                self._slider, _GWLP_WNDPROC,
-                ctypes.cast(self._slider_proc_obj, ctypes.c_void_p))
-            controls.append(self._slider)
-            x += w + pad
-            buttons = (("Save PNG", _ID_SAVE, 0, save_w),
-                       ("Quit", _ID_QUIT, 0, btn_w))
-        else:
-            x = pad
-            w = outer_w - 2 * btn_w - save_w - 4 * pad
+        if self.controls == "input":
+            self._edit_brush = _gdi.CreateSolidBrush(0x00121212)
             self._edit = _u.CreateWindowExW(
                 0, "EDIT", "", _WS_CHILD | _WS_VISIBLE | _WS_TABSTOP |
-                _ES_AUTOHSCROLL, x, y, w, ctl_h, self._hwnd, _ID_EDIT, hinst,
-                None)
-            controls.append(self._edit)
-            x += w + pad
-            buttons = (("Jump", _ID_GO, _BS_DEFPUSHBUTTON, btn_w),
-                       ("Save PNG", _ID_SAVE, 0, save_w),
-                       ("Quit", _ID_QUIT, 0, btn_w))
-        for label, cid, bstyle, bw in buttons:
-            controls.append(_u.CreateWindowExW(
-                0, "BUTTON", label, _WS_CHILD | _WS_VISIBLE | _WS_TABSTOP |
-                bstyle, x, y, bw, ctl_h, self._hwnd, cid, hinst, None))
-            x += bw + int(2 * scale)
-        for ctl in controls:
-            if ctl:
-                _u.SendMessageW(ctl, _WM_SETFONT, int(font or 0), 1)
+                _ES_AUTOHSCROLL, 0, 0, 100, 20, self._hwnd, _ID_EDIT,
+                hinst, None)
+            if self._edit:
+                self._edit_proc_obj = _WNDPROC(self._edit_proc)
+                self._edit_old_proc = _u.SetWindowLongPtrW(
+                    self._edit, _GWLP_WNDPROC,
+                    ctypes.cast(self._edit_proc_obj, ctypes.c_void_p))
+                self._edit_font = _gdi.CreateFontW(
+                    -max(10, int(round(12 * scale))), 0, 0, 0, 400, 0, 0, 0,
+                    1, 0, 0, 5, 0, "Segoe UI")
+                if self._edit_font:
+                    _u.SendMessageW(self._edit, _WM_SETFONT,
+                                    int(self._edit_font or 0), 1)
+                self._cue = ctypes.create_unicode_buffer(
+                    PREVIEW_BAR_LABELS["placeholder"])
+                try:
+                    _u.SendMessageW(self._edit, _EM_SETCUEBANNER, 0,
+                                    ctypes.addressof(self._cue))
+                except Exception:
+                    pass
 
+        self._layout_child()
         self._dock()
-        # Belt and braces: WS_VISIBLE at creation plus an explicit show, so the
-        # bar is really on screen (`MoveWindow` never reveals a hidden window --
-        # which is how the first version ended up invisible while every
-        # GetWindowText/GetWindowRect probe still answered happily).
         _u.ShowWindow(self._hwnd, _SW_SHOW)
         _u.UpdateWindow(self._hwnd)
         force_foreground(self._hwnd)
         if self._edit:
             _u.SetFocus(self._edit)
-        elif self._slider:
-            _u.SetFocus(self._slider)
+        else:
+            _u.SetFocus(self._hwnd)
 
     def _dpi_scale(self):
         dpi = 96
@@ -655,23 +1129,45 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
                 break
         return max(1.0, dpi / 96.0)
 
+    def _client_rect(self):
+        rect = wt.RECT()
+        if self._hwnd and _u.GetClientRect(self._hwnd, ctypes.byref(rect)):
+            w = int(rect.right - rect.left)
+            h = int(rect.bottom - rect.top)
+            if w > 0 and h > 0:
+                self._client_w, self._client_h = w, h
+        return self._client_w, self._client_h
+
+    def _logo_w(self, height):
+        return preview_logo_width(height, _preview_logo_image())
+
+    def _layout_child(self):
+        w, h = self._client_rect()
+        if not self._edit:
+            return
+        lw = self._logo_w(h)
+        box = preview_bar_field_box(w, h, logo_width=lw)
+        s = h / 64.0
+        ix = max(6, int(round(10 * s)))
+        iy = max(4, int(round(6 * s)))
+        _u.MoveWindow(self._edit, box[0] + ix, box[1] + iy,
+                      max(24, box[2] - box[0] - 2 * ix),
+                      max(16, box[3] - box[1] - 2 * iy), True)
+
     def _dock(self):
-        # Our OWN video window first: a second preview in another process would
-        # otherwise make both bars stack under whichever window is found first.
         hw = self._video
         if not (hw and _u.IsWindow(hw)):
             hw = win32.find_video_hwnd()
         rect = win32.window_rect(hw)
         if not rect or not self._hwnd:
             return
-        x, y, w, h = bar_geometry(rect, self._outer_h)
+        x, y, w, h = bar_geometry(rect, self._outer_h or self._client_h)
         _u.MoveWindow(self._hwnd, x, y, w, h, True)
+        self._layout_child()
 
     def _loop(self):
         msg = _MSG()
         last_dock = 0.0
-        applied = None
-        applied_pos = None
         while self._alive:
             if _u.PeekMessageW(ctypes.byref(msg), None, 0, 0, 1):
                 _u.TranslateMessage(ctypes.byref(msg))
@@ -681,62 +1177,190 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
             if now - last_dock > 0.2:
                 last_dock = now
                 self._dock()
-            if self._caption != applied:
-                applied = self._caption
-                _u.SetWindowTextW(self._hwnd, applied)
-            if self._position is not None and self._position != applied_pos:
-                applied_pos = self._position
-                _u.SendMessageW(self._slider, _TBM_SETPOS, 1, applied_pos)
             time.sleep(0.01)
 
-    def _slider_proc(self, hwnd, msg, wparam, lparam):
-        """Exact seek on a channel click (the stock control only pages)."""
-        if msg == _WM_LBUTTONDOWN:
-            try:
-                x = ctypes.c_short(lparam & 0xFFFF).value
-                margin = int(6 * self._dpi_scale())
-                span = max(1, self._slider_w - 2 * margin)
-                frac = (x - margin) / span
-                pos = int(round((self._n_frames - 1)
-                                * min(1.0, max(0.0, frac))))
-                _u.SendMessageW(hwnd, _TBM_SETPOS, 1, pos)
-                # TB_THUMBTRACK = 5: the bar seeks straight to this frame
-                _u.SendMessageW(self._hwnd, _WM_HSCROLL,
-                                (pos << 16) | 5, hwnd)
-            except Exception:
-                pass
-        return _u.CallWindowProcW(self._slider_old_proc, hwnd, msg,
-                                  wparam, lparam)
+    # -- painting -----------------------------------------------------------
+    def _invalidate(self):
+        if self._hwnd:
+            _u.InvalidateRect(self._hwnd, None, True)
+
+    def _paint(self, hdc):
+        w, h = self._client_rect()
+        img = render_preview_bar(
+            w, h, self.controls, self._caption, self._position,
+            self._n_frames, edit_text="", field_focus=self._edit_focus,
+            hover=self._hover, logo=_preview_logo_image(),
+            placeholder=False, show_edit_text=False,
+            save_dir=self._save_dir)
+        rgba = img.convert("RGBA")
+        try:
+            bits = rgba.tobytes("raw", "BGRA")
+        except Exception:
+            raw = rgba.tobytes()
+            ba = bytearray(len(raw))
+            ba[0::4], ba[1::4], ba[2::4], ba[3::4] = (
+                raw[2::4], raw[1::4], raw[0::4], raw[3::4])
+            bits = bytes(ba)
+        bmi = _BITMAPINFOHEADER()
+        bmi.biSize = ctypes.sizeof(_BITMAPINFOHEADER)
+        bmi.biWidth = w
+        bmi.biHeight = -h
+        bmi.biPlanes = 1
+        bmi.biBitCount = 32
+        bmi.biCompression = 0
+        _gdi.StretchDIBits(
+            hdc, 0, 0, w, h, 0, 0, w, h, bits,
+            ctypes.cast(ctypes.byref(bmi), ctypes.c_void_p),
+            _DIB_RGB_COLORS, _SRCCOPY)
+
+    # -- hit testing --------------------------------------------------------
+    def _metrics(self):
+        w, h = self._client_rect()
+        return w, h, preview_bar_metrics(w, h, logo_width=self._logo_w(h))
+
+    def _button_at(self, x, y):
+        w, h = self._client_rect()
+        count = 3 if self.controls == "input" else 2
+        for name, box in preview_bar_buttons(w, h, count).items():
+            if box[0] <= x <= box[2] and box[1] <= y <= box[3]:
+                return name
+        return None
+
+    def _press(self, name):
+        if name == "jump":
+            self._pressed(self._submit)
+        elif name == "save":
+            self._pressed(self._save)
+        elif name == "quit":
+            self._pressed(self._quit)
+
+    def _seek_x(self, x):
+        w, h = self._client_rect()
+        frame = preview_bar_frame_at(
+            x, w, self._n_frames, logo_width=self._logo_w(h), height=h)
+        self._position = frame
+        if self._seek is not None:
+            self._seek(frame)
+        self._invalidate()
 
     # -- window messages ----------------------------------------------------
     def _on_message(self, hwnd, msg, wparam, lparam):
+        if msg == _WM_ERASEBKGND:
+            return 1
+        if msg == _WM_PAINT:
+            hdc = _u.GetDC(hwnd)
+            if hdc:
+                try:
+                    self._paint(hdc)
+                finally:
+                    _u.ReleaseDC(hwnd, hdc)
+            _u.ValidateRect(hwnd, None)
+            return 0
+        if msg == _WM_SIZE:
+            self._layout_child()
+            self._invalidate()
+            return 0
+        if msg == _WM_CTLCOLOREDIT:
+            if self._edit_brush:
+                hdc = wparam
+                _gdi.SetTextColor(hdc, 0x00F2F2F2)
+                _gdi.SetBkColor(hdc, 0x00121212)
+                return int(self._edit_brush)
+            return None
         if msg == _WM_COMMAND:
             cid = int(wparam) & 0xFFFF
-            if cid == _ID_GO:
-                self._pressed(self._submit)
+            note = (int(wparam) >> 16) & 0xFFFF
+            if cid == _ID_EDIT and note == _EN_SETFOCUS:
+                self._edit_focus = True
+                self._invalidate()
                 return 0
-            if cid == _ID_SAVE:
-                self._pressed(self._save)
+            if cid == _ID_EDIT and note == _EN_KILLFOCUS:
+                self._edit_focus = False
+                self._invalidate()
                 return 0
-            if cid == _ID_QUIT:
-                self._pressed(self._quit)
-                return 0
-        elif msg == _WM_HSCROLL and self._slider and self._seek:
-            # The user dragged / clicked the scrubber: seek straight there.
-            pos = int(_u.SendMessageW(self._slider, _TBM_GETPOS, 0, 0))
-            self._seek(pos)
+            return None
+        if msg == _WM_SETFOCUS:
+            if self._edit:
+                _u.SetFocus(self._edit)
             return 0
-        elif msg == _WM_CLOSE:
+        if msg == _WM_LBUTTONDOWN:
+            x = ctypes.c_short(lparam & 0xFFFF).value
+            y = ctypes.c_short((lparam >> 16) & 0xFFFF).value
+            name = self._button_at(x, y)
+            if name:
+                self._press(name)
+                return 0
+            if self.controls == "input":
+                w, h = self._client_rect()
+                lw = self._logo_w(h)
+                box = preview_bar_field_box(w, h, logo_width=lw)
+                if (box[0] <= x <= box[2] and box[1] <= y <= box[3]) and self._edit:
+                    _u.SetFocus(self._edit)
+                    self._invalidate()
+                return 0
+            _u.SetFocus(hwnd)
+            w, h, m = self._metrics()
+            hit = max(8, int(round(14 * h / 64.0)))
+            if (m["track_x0"] - hit <= x <= m["track_x1"] + hit
+                    and m["track_y"] - hit <= y
+                    <= m["track_y"] + m["track_h"] + hit):
+                _u.SetCapture(hwnd)
+                self._dragging = True
+                self._seek_x(x)
+            return 0
+        if msg == _WM_MOUSEMOVE:
+            x = ctypes.c_short(lparam & 0xFFFF).value
+            y = ctypes.c_short((lparam >> 16) & 0xFFFF).value
+            if self._dragging and self.controls == "slider":
+                self._seek_x(x)
+                return 0
+            hover = self._button_at(x, y)
+            if hover != self._hover:
+                self._hover = hover
+                self._invalidate()
+            return 0
+        if msg == _WM_LBUTTONUP:
+            if self._dragging:
+                self._dragging = False
+                _u.ReleaseCapture()
+            return 0
+        if msg == _WM_KEYDOWN and self.controls == "slider":
+            if wparam == _VK_ESCAPE or wparam == ord("Q"):
+                self._pressed(self._quit)
+            elif wparam == _VK_LEFT:
+                self._position = max(0, self._position - 1)
+                if self._seek:
+                    self._seek(self._position)
+                self._invalidate()
+            elif wparam == _VK_RIGHT:
+                self._position = min(self._n_frames - 1, self._position + 1)
+                if self._seek:
+                    self._seek(self._position)
+                self._invalidate()
+            elif wparam == _VK_SPACE:
+                self._submit("p")
+            elif wparam == ord("S"):
+                self._pressed(self._save)
+            return 0
+        if msg == _WM_CLOSE:
             self._alive = False
             _u.DestroyWindow(hwnd)
             return 0
-        elif msg == _WM_DESTROY:
+        if msg == _WM_DESTROY:
             self._alive = False
             return 0
-        elif msg == _WM_SETFOCUS and (self._edit or self._slider):
-            _u.SetFocus(self._edit or self._slider)
-            return 0
         return None
+
+    def _edit_proc(self, hwnd, msg, wparam, lparam):
+        if msg == _WM_KEYDOWN:
+            if wparam == _VK_RETURN:
+                self._pressed(self._submit)
+                return 0
+            if wparam == _VK_ESCAPE:
+                self._pressed(self._quit)
+                return 0
+        return _u.CallWindowProcW(self._edit_old_proc, hwnd, msg,
+                                  wparam, lparam)
 
     def _pressed(self, action):
         text = self._text()
@@ -746,6 +1370,7 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
             action()
         if self._edit:
             _u.SetWindowTextW(self._edit, "")
+            _u.SetFocus(self._edit)
 
     def _text(self):
         if not self._edit:
@@ -788,18 +1413,21 @@ class MacBar:
     """
 
     def __init__(self, submit, save, quit_, seek=None, controls="input",
-                 n_frames=1, title="RTM frame preview", dll=None):
+                 n_frames=1, title="RTM frame preview", dll=None,
+                 save_dir=""):
         self._submit, self._save, self._quit = submit, save, quit_
         self._seek = seek
         self.controls = normalize_controls(controls)
         self._n_frames = max(1, int(n_frames))
         self._title = title
         self._dll = dll
+        self._save_dir = preview_save_dir_label(save_dir)
         self._started = False
         self._caption = None
         self._position = None
         self._create = self._poll = None
         self._set_caption = self._set_position = self._destroy = None
+        self._set_logo = self._set_save_dir = None
 
     # -- lifecycle ----------------------------------------------------------
     def _bind(self):
@@ -825,9 +1453,19 @@ class MacBar:
         position.argtypes = [ctypes.c_int]
         destroy.restype = None
         destroy.argtypes = []
+        logo = getattr(dll, "Vulkan_SetPreviewBarLogo", None)
+        if logo is not None:
+            logo.restype = None
+            logo.argtypes = [ctypes.c_char_p]
+        save_dir = getattr(dll, "Vulkan_SetPreviewBarSaveDir", None)
+        if save_dir is not None:
+            save_dir.restype = None
+            save_dir.argtypes = [ctypes.c_char_p]
         self._create, self._poll = create, poll
         self._set_caption, self._set_position = caption, position
         self._destroy = destroy
+        self._set_logo = logo
+        self._set_save_dir = save_dir
         return True
 
     def start(self, video_window=None, timeout=5.0):
@@ -836,9 +1474,21 @@ class MacBar:
         if not self._bind():
             return False
         mode = 1 if self.controls == "slider" else 0
+        if self._set_logo is not None:
+            logo_path = preview_logo_path()
+            if logo_path:
+                try:
+                    self._set_logo(logo_path.encode("utf-8"))
+                except Exception:
+                    pass
         if not self._create(self._n_frames, mode, self._title.encode("utf-8")):
             return False
         self._started = True
+        if self._set_save_dir is not None and self._save_dir:
+            try:
+                self._set_save_dir(self._save_dir.encode("utf-8"))
+            except Exception:
+                pass
         return True
 
     def stop(self):
@@ -896,13 +1546,20 @@ class MacBar:
         return events
 
 
+def _linux_content_height(height):
+    """Height of the drawn strip; a tall tiling column keeps a 64 px bar."""
+    h = int(height)
+    return h if h <= 96 else PREVIEW_BAR_HEIGHT
+
+
 class LinuxBar:  # pragma: no cover - needs a Linux desktop
     """The preview control bar for Linux, as one resizable X11 window.
 
-    Same look and callbacks as :class:`Win32Bar` / :class:`MacBar`, but built
-    from pyglet (already a dependency of ``moderngl-window``) plus Pillow (a
-    direct dependency): the whole bar is one RGB image uploaded as a texture,
-    so no extra GUI toolkit is needed and resizes are handled by re-rendering.
+    Same dark 64 px design and callbacks as :class:`Win32Bar` /
+    :class:`MacBar`, built from pyglet (already a dependency of
+    ``moderngl-window``) plus Pillow (a direct dependency): the whole bar is
+    one RGB image uploaded as a texture, so no extra GUI toolkit is needed and
+    resizes are handled by re-rendering.
 
     It is deliberately **not** a tiny fixed-size always-on-top window: a
     resizable window can be tiled by the compositor (niri/sway), which is how a
@@ -914,22 +1571,23 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
     ``controls``:
 
     ``"slider"`` (default)
-        track + knob + *Save* / *Quit*; drag to scrub, arrows step one frame.
+        track + accent knob + *Save PNG* / *Quit*; drag to scrub, arrows step.
     ``"input"``
-        a text line for ``120`` / ``1.5s`` / ``+10``; Enter jumps.
+        a dark rounded text field for ``120`` / ``1.5s`` / ``+10``; Enter jumps.
     """
 
     DEFAULT_WIDTH = 1200
-    DEFAULT_HEIGHT = 108
+    DEFAULT_HEIGHT = PREVIEW_BAR_HEIGHT
     TITLE = "RTM frame preview"
 
     def __init__(self, submit, save, quit_, seek=None, controls="input",
-                 n_frames=1, title=None):
+                 n_frames=1, title=None, save_dir=""):
         self._submit, self._save, self._quit = submit, save, quit_
         self._seek = seek
         self.controls = normalize_controls(controls)
         self._n_frames = max(1, int(n_frames))
         self._title = title or self.TITLE
+        self._save_dir = str(save_dir) if save_dir else ""
         self._win = None
         self._sprite = None
         self._pyglet = None
@@ -941,6 +1599,7 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         self._edit = ""
         self._drag = False
         self._field_focus = False
+        self._hover = None
         self._dirty = True
         self._size = (0, 0)
 
@@ -964,12 +1623,11 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         self._pyglet = pyglet
         self._win.push_handlers(
             on_mouse_press=self._on_press, on_mouse_drag=self._on_drag,
-            on_mouse_release=self._on_release, on_key_press=self._on_key,
-            on_close=self._on_close, on_resize=self._on_resize,
-            on_deactivate=self._on_deactivate)
+            on_mouse_release=self._on_release, on_mouse_motion=self._on_motion,
+            on_key_press=self._on_key, on_close=self._on_close,
+            on_resize=self._on_resize, on_deactivate=self._on_deactivate)
         # No activate(): opening a preview must not steal keyboard focus from
         # the editor the user is working in.  Clicking the bar still focuses it.
-        self._load_logo()
         self._upload()
         return True
 
@@ -983,29 +1641,8 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
                 pass
         self._sprite = None
 
-    def _load_logo(self):
-        """The RTM wordmark at the left of the bar, when the asset is present."""
-        try:
-            from PIL import Image
-            here = os.path.dirname(os.path.abspath(__file__))
-            for path in (
-                    os.path.join(here, "assets", "rtm-logo-white.png"),
-                    os.path.join(os.path.dirname(here), "assets",
-                                 "rtm-logo-white.png")):
-                if os.path.exists(path):
-                    self._logo = Image.open(path).convert("RGBA")
-                    self._logo_aspect = (self._logo.width
-                                         / float(self._logo.height))
-                    return
-        except Exception:
-            pass
-        self._logo = None
-
     def _logo_width(self, content_h):
-        if self._logo is None:
-            return 0
-        logo_h = max(16, int(round(content_h * 0.52)))
-        return max(1, int(round(logo_h * self._logo_aspect)))
+        return preview_logo_width(content_h, _preview_logo_image())
 
     # -- feedback (main thread) --------------------------------------------
     def set_caption(self, text):
@@ -1053,15 +1690,33 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             self._field_focus = False
             self._dirty = True
 
+    def _on_motion(self, x, y, dx, dy):
+        if self._win is None:
+            return True
+        w, h = self._win.width, self._win.height
+        content_h = _linux_content_height(h)
+        top = h - y
+        buttons = linux_bar_buttons(
+            w, content_h, 3 if self.controls == "input" else 2)
+        hover = None
+        for name, box in buttons.items():
+            if _inside(box, x, top):
+                hover = name
+                break
+        if hover != self._hover:
+            self._hover = hover
+            self._dirty = True
+        return True
+
     def _on_press(self, x, y, button, mods):
         if self._win is None:
             return True
         w, h = self._win.width, self._win.height
-        content_h = h if h <= 160 else 108
+        content_h = _linux_content_height(h)
         logo_w = self._logo_width(content_h)
-        m = linux_bar_metrics(w, content_h, logo_width=logo_w)
+        m = preview_bar_metrics(w, content_h, logo_width=logo_w)
         input_mode = self.controls == "input"
-        buttons = linux_bar_buttons(w, content_h, 3 if input_mode else 2)
+        buttons = preview_bar_buttons(w, content_h, 3 if input_mode else 2)
         top = h - y                          # top-down, window origin
         if input_mode and _inside(buttons["jump"], x, top):
             self._field_focus = True
@@ -1076,31 +1731,32 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             self._field_focus = False
             self._quit()
         elif input_mode:
-            field = linux_bar_field_box(w, content_h, logo_w)
+            field = preview_bar_field_box(w, content_h, logo_width=logo_w)
             if _inside(field, x, top):
                 self._field_focus = True
                 self._dirty = True
             else:
                 self._field_focus = False
                 self._dirty = True
-        elif not input_mode:
-            if (m["track_x0"] - 16 <= x <= m["track_x1"] + 16
-                    and m["track_y"] - 24 <= top
-                    <= m["track_y"] + m["track_h"] + 36):
+        else:
+            hit = max(8, int(round(14 * content_h / 64.0)))
+            if (m["track_x0"] - hit <= x <= m["track_x1"] + hit
+                    and m["track_y"] - hit <= top
+                    <= m["track_y"] + m["track_h"] + hit):
                 self._drag = True
                 if self._seek is not None:
-                    self._seek(linux_bar_frame_at(
-                        x, self._win.width, self._n_frames,
-                        logo_width=logo_w))
+                    self._seek(preview_bar_frame_at(
+                        x, w, self._n_frames, logo_width=logo_w,
+                        height=content_h))
         return True
 
     def _on_drag(self, x, y, dx, dy, buttons, mods):
         if (self._drag and self._win is not None and self._seek is not None):
-            h = self._win.height
-            content_h = h if h <= 160 else 108
-            self._seek(linux_bar_frame_at(
-                x, self._win.width, self._n_frames,
-                logo_width=self._logo_width(content_h)))
+            content_h = _linux_content_height(self._win.height)
+            logo_w = self._logo_width(content_h)
+            self._seek(preview_bar_frame_at(
+                x, self._win.width, self._n_frames, logo_width=logo_w,
+                height=content_h))
         return True
 
     def _on_release(self, x, y, button, mods):
@@ -1113,7 +1769,7 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             self._quit()
         elif self.controls == "input":
             # In input mode "s" is the seconds suffix, not the Save shortcut;
-            # the Save button still works.
+            # the Save PNG button still works.
             if not self._field_focus:
                 self._field_focus = True
                 self._dirty = True
@@ -1162,88 +1818,36 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
         self._font_cache[key] = font
         return font
 
-    def _render(self):
-        from PIL import Image, ImageDraw
-        w, h = self._win.width, self._win.height
-        # A tiling compositor may give the bar a tall column.  Keep the bar a
-        # bar: draw the controls in a 108 px strip at the top and leave the
-        # remaining height as background instead of stretching the track.
-        content_h = h if h <= 160 else 108
-        logo_h = (max(16, int(round(content_h * 0.52)))
-                  if self._logo is not None else 0)
-        logo_w = self._logo_width(content_h)
-        m = linux_bar_metrics(w, content_h, logo_width=logo_w)
-        # Pure black and white: no accent colour, no grey fill.  The white
-        # 2 px top rule and 2 px button/track outlines are what give the bar an
-        # edge against the black desktop.
-        im = Image.new("RGB", (w, h), (0, 0, 0))
-        d = ImageDraw.Draw(im)
-        d.rectangle([0, 0, m["w"], 2], fill=(255, 255, 255))
-        if logo_w:
-            logo = self._logo.resize((logo_w, logo_h), Image.LANCZOS)
-            im.paste(logo, (m["pad"], (content_h - logo_h) // 2), logo)
-        ink = (255, 255, 255)
-        hint = (255, 255, 255)
-        edge = max(1, int(round(content_h * 0.022)))
-        input_mode = self.controls == "input"
-        buttons = linux_bar_buttons(w, content_h, 3 if input_mode else 2)
-
-        if not input_mode:
-            x0, x1 = m["track_x0"], m["track_x1"]
-            y, th = m["track_y"], m["track_h"]
-            d.rounded_rectangle([x0, y, x1, y + th], radius=th // 2,
-                                fill=(0, 0, 0), outline=(255, 255, 255),
-                                width=edge)
-            frac = self._position / max(1, self._n_frames - 1)
-            fill_w = max(0, int(frac * (x1 - x0)))
-            if fill_w > 1:
-                d.rounded_rectangle([x0, y, x0 + fill_w, y + th],
-                                    radius=th // 2, fill=(255, 255, 255))
-            cx = x0 + frac * (x1 - x0)
-            r = max(5, int(th * 0.9))
-            # Black halo keeps the white knob readable over the white fill.
-            d.ellipse([cx - r - edge, y + th / 2 - r - edge,
-                       cx + r + edge, y + th / 2 + r + edge],
-                      fill=(0, 0, 0))
-            d.ellipse([cx - r, y + th / 2 - r, cx + r, y + th / 2 + r],
-                      fill=(255, 255, 255))
-            d.text((m["track_x0"], m["label_y"]), self._caption,
-                   font=self._font(m["font"]), fill=ink)
-            d.text((m["track_x0"], max(1, y - m["small"] - 4)),
-                   "drag to scrub  ·  ←/→ step  ·  space plays  ·  q quits",
-                   font=self._font(m["small"]), fill=hint)
-        else:
-            box = linux_bar_field_box(w, content_h, logo_w)
-            focused = self._field_focus
-            # Selecting the field inverts it: white fill, black text and a
-            # caret.  That is the focus feedback a text box needs, and it stays
-            # pure black and white.
-            field_fill = (255, 255, 255) if focused else (0, 0, 0)
-            field_ink = (0, 0, 0) if focused else ink
-            d.rounded_rectangle(box, radius=8, fill=field_fill,
-                                outline=(255, 255, 255),
-                                width=edge * 2 if focused else edge)
-            if self._edit:
-                shown = self._edit + ("▌" if focused else "")
-            elif focused:
-                shown = "▌ type 120 / 1.5s / +10  ·  Enter jumps"
+    @staticmethod
+    def _fit(draw, text, font, max_width):
+        if max_width <= 0:
+            return ""
+        if draw.textlength(text, font=font) <= max_width:
+            return text
+        ell = "…"
+        lo, hi = 0, len(text)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if draw.textlength(text[:mid] + ell, font=font) <= max_width:
+                lo = mid
             else:
-                shown = "type 120 / 1.5s / +10  ·  Enter jumps"
-            d.text((box[0] + 10, (box[1] + box[3]) / 2), shown,
-                   font=self._font(m["font"]),
-                   anchor="lm", fill=field_ink)
-            d.text((m["track_x0"], m["label_y"]), self._caption,
-                   font=self._font(m["font"]), fill=ink)
+                hi = mid - 1
+        return (text[:lo].rstrip() + ell) if lo else ell
 
-        labels = (("Jump", buttons["jump"]),) if input_mode else ()
-        labels += (("Save", buttons["save"]), ("Quit", buttons["quit"]))
-        for label, box in labels:
-            d.rounded_rectangle(box, radius=8, fill=(0, 0, 0),
-                                outline=(255, 255, 255), width=edge)
-            d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label,
-                   font=self._font(max(9, int(m["font"] * 0.9)), bold=True),
-                   anchor="mm", fill=ink)
-        return im
+    def _render(self):
+        from PIL import Image
+        w, h = self._win.width, self._win.height
+        content_h = _linux_content_height(h)
+        strip = render_preview_bar(
+            w, content_h, self.controls, self._caption, self._position,
+            self._n_frames, edit_text=self._edit,
+            field_focus=self._field_focus, hover=self._hover,
+            logo=_preview_logo_image(), save_dir=self._save_dir)
+        if h == content_h:
+            return strip
+        full = Image.new("RGB", (w, h), PREVIEW_BAR_COLORS["bg"])
+        full.paste(strip, (0, 0))
+        return full
 
     def _upload(self):
         im = self._render()
@@ -1284,11 +1888,24 @@ def _find_system_font(bold=False):
             return path
     except Exception:
         pass
-    for path in (
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/TTF/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-            "/System/Library/Fonts/Helvetica.ttc"):
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/System/Library/Fonts/SFNS.ttf",
+    ]
+    windir = os.environ.get("WINDIR") or "C:\\Windows"
+    if bold:
+        candidates += [
+            os.path.join(windir, "Fonts", "segoeuib.ttf"),
+            os.path.join(windir, "Fonts", "seguisb.ttf"),
+        ]
+    else:
+        candidates += [
+            os.path.join(windir, "Fonts", "segoeui.ttf"),
+        ]
+    for path in candidates:
         if os.path.exists(path):
             return path
     return None
@@ -1427,7 +2044,8 @@ class FramePreview:
                 self._bar = bar_cls(
                     submit, save, quit_,
                     seek=lambda frame: self._queue.put_nowait(("seek", frame)),
-                    controls=self.controls, n_frames=self.n_frames, **kwargs)
+                    controls=self.controls, n_frames=self.n_frames,
+                    save_dir=os.path.abspath(self.out_dir), **kwargs)
                 if not self._bar.start(self.window.hwnd):
                     self._bar = None
             if self._bar is None:
@@ -1574,7 +2192,7 @@ class FramePreview:
         path = os.path.join(self.out_dir, "f_%04d.png" % self.current)
         self.server.save_frame(self.time_of(self.current), path)
         self.saved.append(path)
-        self._log("saved %s" % path)
+        self._log("saved %s" % os.path.abspath(path))
         self._status("saved %s" % os.path.basename(path))
 
     def _play(self):
@@ -1611,10 +2229,10 @@ class FramePreview:
 
     # -- feedback -----------------------------------------------------------
     def _status(self, message=None):
-        text = "frame %d/%d   t=%.3fs" % (self.current, self.last_frame,
-                                          self.time_of(self.current))
+        text = "Frame %d / %d  ·  t = %.3f s" % (
+            self.current, self.last_frame, self.time_of(self.current))
         if message:
-            text = "%s   |   %s" % (message, text)
+            text = "%s  ·  %s" % (message, text)
         if self._bar is not None:
             self._bar.set_caption(text)
             self._bar.set_position(self.current)      # slider mode

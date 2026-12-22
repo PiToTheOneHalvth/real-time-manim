@@ -81,7 +81,7 @@ from real_time_manim import FramePreview   # add at the top of the file
 FramePreview(Demo).run()   # open the frame preview window (default: slider)
 ```
 
-**What you'll see**: a video window with a control bar tucked right beneath it (a draggable progress bar plus Save PNG / Quit), and the title bar shows `frame 0/150   t=0.000s` live. Drag the bar to sample any frame; in text-box mode (`controls="input"`, a text box plus Jump / Save PNG / Quit) you can type:
+**What you'll see**: a video window with a 64 px hard-edged monochrome control bar tucked right beneath it (transparent-white RTM mark, square scrubber, white SAVE PNG, dark QUIT), and its bottom row shows `Frame 0 / 150  ·  t = 0.000 s` live plus the PNG destination `SAVE → <out_dir>` on the right. Drag the bar to sample any frame; in text-box mode (`controls="input"`, a text box plus Jump / Save PNG / Quit) you can type:
 
 | Input | Meaning |
 | --- | --- |
@@ -92,7 +92,7 @@ FramePreview(Demo).run()   # open the frame preview window (default: slider)
 | `p` | play from the current frame (any input interrupts) |
 | `q` | quit |
 
-Text-box mode: `FramePreview(Demo, controls="input").run()`.
+Input mode: `FramePreview(Demo, controls="input").run()`.
 
 The bar is a native window on Windows / macOS, and **now on Linux too**: one resizable X11 window
 drawn with pyglet + Pillow (both already dependencies), so a tiling compositor can place it in the
@@ -107,7 +107,7 @@ python -m real_time_manim.preview my_scene:Hello --at 300   # open on frame 300
 python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
 ```
 
-`--out DIR` is where `s` writes PNGs (default `frames/`), `--fps` decides how frames map to
+`--out DIR` is where `s` / `Save PNG` writes PNGs (default `frames/`, relative to the current directory; the bar shows the resolved path), `--fps` decides how frames map to
 seconds, `--quiet` prints less.
 
 To grab and save a specific frame directly from a script (no control bar), hook the `FrameServer` behind it onto the `Demo` scene from section 1 (again, add the import at the top of the file):

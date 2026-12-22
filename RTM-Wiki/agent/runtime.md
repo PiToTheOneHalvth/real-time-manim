@@ -520,7 +520,7 @@ def contact_sheet(scene, times=None, out_path="frames/contact_sheet.png", *,
 
 ```python
 class FramePreview
-def __init__(self, scene_cls, fps=None, out_dir="frames", use_bar=True, width=None, height=None, verbose=True, controls="input", position=None)
+def __init__(self, scene_cls, fps=None, out_dir="frames", use_bar=True, width=None, height=None, verbose=True, controls="slider", position=None)
 ```
 
 - `ret`: a still window + input bar; nothing plays on open; each seek is one O(1) draw.
@@ -530,19 +530,19 @@ def __init__(self, scene_cls, fps=None, out_dir="frames", use_bar=True, width=No
 | --- | --- | --- | --- |
 | `scene_cls` | `type \| Scene \| Callable` | — | scene to preview (same forms as `fast_record_scene`) |
 | `fps` | `int` | `60` | frame-number rate (`120` = frame 120 = `t = 120/fps`) |
-| `out_dir` | `str` | `"frames"` | directory `s` / `Save PNG` writes into |
+| `out_dir` | `str` | `"frames"` | directory `s` / `Save PNG` writes into; the bar shows its resolved path as `SAVE → <path>` |
 | `use_bar` | `bool` | `True` | `False` → terminal input (no GUI toolkit); auto-`False` where no native bar exists (Windows/macOS have one) |
 | `width` / `height` | `int \| None` | `None` | window size (default 1920×1080; any even 320–7680) |
 | `verbose` | `bool` | `True` | print prepare time and status lines |
-| `controls` | `str` | `"input"` | `"input"` (text field) or `"slider"` (scrubber); aliases `box`/`text`/`edit`, `bar`/`progress`/`progressbar`/`scrub` |
+| `controls` | `str` | `"slider"` | `"slider"` (scrubber) or `"input"` (text field); aliases `box`/`text`/`edit`, `bar`/`progress`/`progressbar`/`scrub` |
 | `position` | `tuple \| None` | `None` | video-window top-left `(x, y)`; `"100,80"` accepted |
 
 - methods: `run(self, start_frame=0)` → `0`; `close(self)`; `time_of(self, frame)`; `frame_of(self, t)`; property `last_frame`.
 - attributes: `server` (`FrameServer`), `window`, `duration`, `n_frames`, `current`, `saved`, `prepare_seconds`, `fps`, `out_dir`, `controls`, `position`.
 - `notes`:
   - Input syntax: `120`/`120f` frame, `1.5`/`1.5s` seconds, `+10`/`-1` step N frames, `s` save PNG, `p` play from here, `?` help, `q` quit. Out-of-range clamps; bad input prints e.g. `[rtm] cannot read '{x}' -- try 120, 2.5s, +1, s, q`.
-  - Title bar shows `frame {i}/{last}   t={t:.3f}s`.
-  - Bar: `Win32Bar` (Windows) and `MacBar` (macOS) are native bar windows docked under the video. Both use the same widgets (`input`: text + Jump/Save PNG/Quit; `slider`: scrubber + Save PNG/Quit). On Linux `LinuxBar` is one resizable X11 window built from pyglet + Pillow (both already dependencies): it uses the same widgets, and a tiling compositor can place it in the layout instead of covering other windows. If pyglet/Pillow cannot open a window, Linux falls back to terminal input.
+  - Status row shows `Frame {i} / {last}  ·  t = {t:.3f} s`; the bottom-right corner always shows `SAVE → <out_dir>` (absolute path, `~` for home, tail-truncated on narrow bars) so the PNG destination is visible before clicking `Save PNG`.
+  - Bar: one 64 px hard-edged monochrome design (black/white/grey, square controls, no accent colour) shared by `Win32Bar` (Windows), `MacBar` (macOS) and `LinuxBar` (Linux): the transparent-white RTM mark sits before the scrubber/field, the primary action is white, secondary buttons dark, and one bottom row holds the status caption + slider hint + `SAVE → <out_dir>` destination. The local bar is a separate window docked under the video. On Linux `LinuxBar` is one resizable X11 window built from pyglet + Pillow (both already dependencies), so a tiling compositor can place it in the layout instead of covering other windows. If pyglet/Pillow cannot open a window, Linux falls back to terminal input.
   - macOS AppKit runs only on the main thread, so the native bar queues events and `FramePreview._pump_bar()` drains them into `_queue`; `_dispatch` remains the sole timeline owner. `FramePreview.run()` tells the platform layer to reserve room before revealing the hidden window (`Vulkan_SetPreviewBarReserve`), so the docked bar stays clear of an auto-hiding Dock. `MacBar` falls back to terminal input if the dylib lacks the preview-bar exports.
   - A seek replays **animation** state; custom-updater / `TracedPath`-only objects are exact forward, approximate backwards.
 - `errs`:
