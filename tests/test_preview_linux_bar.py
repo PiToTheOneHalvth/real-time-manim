@@ -100,3 +100,32 @@ def test_clicks_outside_the_track_clamp_to_the_scene():
     assert linux_bar_frame_at(-5000, 1200, 600) == 0
     assert linux_bar_frame_at(99999, 1200, 600) == 599
     assert linux_bar_frame_at(600, 1200, 1) == 0
+
+
+def test_bar_renderer_is_monochrome_with_logo_and_both_modes():
+    from real_time_manim.preview import (
+        PREVIEW_BAR_COLORS, _preview_logo_image, render_preview_bar,
+    )
+    logo = _preview_logo_image()
+    assert logo is not None and logo.mode == "RGBA"
+    for controls in ("slider", "input"):
+        im = render_preview_bar(1200, 64, controls,
+                                "Frame 300 / 569  ·  t = 5.000 s",
+                                300, 570, edit_text="180" if controls == "input" else "",
+                                field_focus=(controls == "input"), logo=logo)
+        assert im.size == (1200, 64)
+        px = im.convert("RGB").getdata()
+        # Palette is strictly achromatic (black / white / grey only).
+        assert all(r == g == b for r, g, b in px)
+        # The white RTM mark is present before the scrubber/field.
+        logo_box = im.crop((22, 12, 63, 52)).convert("L")
+        assert logo_box.getextrema()[1] > 180
+
+
+def test_bar_layout_has_logo_before_control_and_monochrome_tokens():
+    from real_time_manim.preview import PREVIEW_BAR_COLORS, PREVIEW_BAR_HEIGHT
+    assert PREVIEW_BAR_HEIGHT == 64
+    for name, color in PREVIEW_BAR_COLORS.items():
+        assert color[0] == color[1] == color[2], name
+    m = linux_bar_metrics(1200, 64, logo_width=41)
+    assert m["track_x0"] == 22 + 41 + 10

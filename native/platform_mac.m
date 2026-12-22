@@ -13,6 +13,7 @@
 
 #import <Cocoa/Cocoa.h>
 #import <QuartzCore/CAMetalLayer.h>
+#import <QuartzCore/QuartzCore.h>
 #import <Metal/Metal.h>
 
 // ── Name shims: the macOS SDK's MacTypes.h already defines Rect/Circle. ──
@@ -249,6 +250,15 @@ static int Mac_InitWindow(int w, int h, int hidden) {
 // RTMScrubber returns immediately and handles mouseDragged:/mouseUp: as
 // separate events, so every drag step reaches Python and can draw a frame.
 
+static NSImage *g_preview_bar_logo = nil;
+
+static NSColor *RTMBarColor(CGFloat r, CGFloat g, CGFloat b) {
+    return [NSColor colorWithCalibratedRed:r / 255.0
+                                     green:g / 255.0
+                                      blue:b / 255.0
+                                     alpha:1.0];
+}
+
 enum {
     RTM_BAR_NONE = 0,
     RTM_BAR_SUBMIT = 1,
@@ -265,9 +275,16 @@ typedef struct {
     char text[256];
 } RTMBarEvent;
 
-static const CGFloat RTM_BAR_HEIGHT = 36.0;   // client height, like Win32Bar
+static const CGFloat RTM_BAR_HEIGHT = 64.0;   // client height, same as Linux/Windows
 static const CGFloat RTM_BAR_GAP = 4.0;
-static const CGFloat RTM_BAR_TITLE = 28.0;    // fallback until a bar exists
+static const CGFloat RTM_BAR_TITLE = 28.0;    // fallback title bar allowance
+static const CGFloat RTM_BAR_PAD = 22.0;
+static const CGFloat RTM_BAR_LOGO_H = 26.0;
+static const CGFloat RTM_BAR_LOGO_GAP = 10.0;
+static const CGFloat RTM_BAR_CTRL_H = 32.0;
+static const CGFloat RTM_BAR_CTRL_GAP = 8.0;
+static const CGFloat RTM_BAR_BTN_W = 77.0;
+static const CGFloat RTM_BAR_SAVE_W = 103.0;
 // Space between the bar's bottom edge and the display's visible frame.  The
 // Dock can auto-reveal over the bottom ~60 pt; a click there would go to the
 // Dock instead of the scrubber, so keep the whole bar above that strip.
@@ -330,7 +347,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 
 - (void)seekToPoint:(NSPoint)p {
     NSRect b = [self bounds];
-    CGFloat margin = 9.0;
+    CGFloat margin = 12.0;
     CGFloat span = b.size.width - 2.0 * margin;
     if (span < 1.0) span = 1.0;
     double frac = (p.x - margin) / span;
@@ -379,66 +396,114 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 - (void)drawRect:(NSRect)dirtyRect {
     (void)dirtyRect;
     NSRect b = [self bounds];
-    CGFloat margin = 9.0;
+    CGFloat margin = 12.0;
     CGFloat trackW = b.size.width - 2.0 * margin;
     if (trackW < 1.0) trackW = 1.0;
     CGFloat cy = NSMidY(b);
-    CGFloat trackH = 4.0;
+    CGFloat trackH = 10.0;
     NSRect track = NSMakeRect(margin, cy - trackH / 2.0, trackW, trackH);
-
-    if ([[self window] firstResponder] == self) {
-        [[NSColor keyboardFocusIndicatorColor] setStroke];
-        NSBezierPath *focus = [NSBezierPath bezierPathWithRoundedRect:
-                               NSInsetRect(b, 1.5, 1.5) xRadius:4.0 yRadius:4.0];
-        [focus setLineWidth:2.0];
-        [focus stroke];
-    }
-
-    [[NSColor quaternaryLabelColor] setFill];
-    [[NSBezierPath bezierPathWithRoundedRect:track xRadius:2.0 yRadius:2.0] fill];
+    NSBezierPath *groove = [NSBezierPath bezierPathWithRoundedRect:track
+                                                           xRadius:5.0
+                                                           yRadius:5.0];
+    [RTMBarColor(32, 32, 32) setFill];
+    [groove fill];
+    [RTMBarColor(46, 46, 46) setStroke];
+    [groove setLineWidth:1.0];
+    [groove stroke];
 
     int last = _frameCount > 1 ? _frameCount - 1 : 0;
     double frac = last > 0 ? (double)_value / (double)last : 0.0;
+    if (frac < 0.0) frac = 0.0;
+    if (frac > 1.0) frac = 1.0;
 
-    // TBS_AUTOTICKS in the Win32 bar: about ten reference marks.
-    int ticks = last > 0 ? 11 : 1;
-    [[NSColor tertiaryLabelColor] setStroke];
-    NSBezierPath *marks = [NSBezierPath bezierPath];
-    [marks setLineWidth:1.0];
-    for (int i = 0; i < ticks; i++) {
-        CGFloat tx = margin + trackW * (ticks > 1 ? (double)i / (double)(ticks - 1) : 0.0);
-        [marks moveToPoint:NSMakePoint(tx, cy - 7.0)];
-        [marks lineToPoint:NSMakePoint(tx, cy - 2.0)];
+    if (frac > 0.002) {
+        NSRect filled = track;
+        filled.size.width = MAX(5.0, trackW * frac);
+        NSBezierPath *bar = [NSBezierPath bezierPathWithRoundedRect:filled
+                                                             xRadius:5.0
+                                                             yRadius:5.0];
+        [RTMBarColor(242, 242, 242) setFill];
+        [bar fill];
     }
-    [marks stroke];
 
-    NSRect filled = track;
-    filled.size.width = trackW * frac;
-    [[NSColor controlAccentColor] setFill];
-    [[NSBezierPath bezierPathWithRoundedRect:filled xRadius:2.0 yRadius:2.0] fill];
-
-    CGFloat diameter = 14.0;
     CGFloat kx = margin + trackW * frac;
-    NSRect knob = NSMakeRect(kx - diameter / 2.0, cy - diameter / 2.0,
-                             diameter, diameter);
-    [[NSColor controlBackgroundColor] setFill];
+    NSRect outer = NSMakeRect(kx - 12.0, cy - 12.0, 24.0, 24.0);
+    NSRect gap = NSMakeRect(kx - 10.0, cy - 10.0, 20.0, 20.0);
+    NSRect knob = NSMakeRect(kx - 8.0, cy - 8.0, 16.0, 16.0);
+    [RTMBarColor(58, 58, 58) setFill];
+    [[NSBezierPath bezierPathWithOvalInRect:outer] fill];
+    [RTMBarColor(0, 0, 0) setFill];
+    [[NSBezierPath bezierPathWithOvalInRect:gap] fill];
+    [RTMBarColor(255, 255, 255) setFill];
     [[NSBezierPath bezierPathWithOvalInRect:knob] fill];
-    [[NSColor controlAccentColor] setStroke];
-    NSBezierPath *ring = [NSBezierPath bezierPathWithOvalInRect:
-                          NSInsetRect(knob, 0.75, 0.75)];
-    [ring setLineWidth:1.5];
-    [ring stroke];
 }
 
 @end
 
-@interface RTMPreviewBar : NSObject <NSWindowDelegate> {
+@interface RTMBarButton : NSButton {
+    int _rtmStyle;
+}
+- (void)setRtmStyle:(int)style;
+@end
+
+@implementation RTMBarButton
+- (BOOL)isFlipped { return YES; }
+- (void)setRtmStyle:(int)style {
+    _rtmStyle = style;
+    [self setNeedsDisplay:YES];
+}
+- (void)drawRect:(NSRect)dirtyRect {
+    (void)dirtyRect;
+    NSRect b = [self bounds];
+    BOOL down = [[self cell] isHighlighted];
+    NSColor *fill, *border, *ink;
+    if (_rtmStyle == 1) {
+        fill = down ? RTMBarColor(232, 232, 232) : RTMBarColor(255, 255, 255);
+        border = fill;
+        ink = RTMBarColor(5, 5, 5);
+    } else {
+        fill = down ? RTMBarColor(36, 36, 36) : RTMBarColor(26, 26, 26);
+        border = down ? RTMBarColor(58, 58, 58) : RTMBarColor(46, 46, 46);
+        ink = (_rtmStyle == 2) ? RTMBarColor(155, 155, 155)
+                               : RTMBarColor(242, 242, 242);
+    }
+    NSRect r = NSInsetRect(b, 0.5, 0.5);
+    NSBezierPath *path = [NSBezierPath bezierPathWithRoundedRect:r
+                                                        xRadius:8.0
+                                                        yRadius:8.0];
+    [fill setFill];
+    [path fill];
+    [border setStroke];
+    [path setLineWidth:1.0];
+    [path stroke];
+
+    NSMutableParagraphStyle *ps = [[NSMutableParagraphStyle alloc] init];
+    [ps setAlignment:NSTextAlignmentCenter];
+    NSDictionary *attrs = @{
+        NSFontAttributeName: [NSFont systemFontOfSize:12.0
+                                               weight:NSFontWeightSemibold],
+        NSForegroundColorAttributeName: ink,
+        NSParagraphStyleAttributeName: ps,
+    };
+    NSString *title = [self title] ?: @"";
+    NSSize ts = [title sizeWithAttributes:attrs];
+    NSPoint pt = NSMakePoint((b.size.width - ts.width) / 2.0,
+                             (b.size.height - ts.height) / 2.0);
+    [title drawAtPoint:pt withAttributes:attrs];
+    [ps release];
+}
+@end
+
+@interface RTMPreviewBar : NSObject <NSWindowDelegate, NSTextFieldDelegate> {
     NSWindow *_window;
+    NSImageView *_logoView;
     NSTextField *_edit;
     RTMScrubber *_scrubber;
-    NSButton *_jump;
-    NSButton *_save;
-    NSButton *_quit;
+    RTMBarButton *_jump;
+    RTMBarButton *_save;
+    RTMBarButton *_quit;
+    NSTextField *_captionLabel;
+    NSTextField *_hintLabel;
     int _nFrames;
     int _sliderMode;
     BOOL _closing;
@@ -461,6 +526,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 - (void)dock;
 - (void)focusInput;
 - (void)push:(int)kind value:(int)value text:(NSString *)text;
+- (void)styleEditFocused:(BOOL)focused;
 @end
 
 @implementation RTMPreviewBar
@@ -489,6 +555,13 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     _tail = next;
 }
 
+- (void)styleEditFocused:(BOOL)focused {
+    if (!_edit) return;
+    [_edit.layer setBorderColor:(focused ? RTMBarColor(242, 242, 242)
+                                         : RTMBarColor(46, 46, 46)).CGColor];
+    [_edit.layer setBorderWidth:(focused ? 1.5 : 1.0)];
+}
+
 - (BOOL)createWithFrames:(int)frames mode:(int)slider title:(const char *)title {
     if (_window) [self destroy];
     _nFrames = frames > 0 ? frames : 1;
@@ -511,37 +584,76 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [_window setHidesOnDeactivate:NO];
     [_window setTitle:(title ? [NSString stringWithUTF8String:title]
                              : @"RTM frame preview")];
+    [_window setBackgroundColor:RTMBarColor(0, 0, 0)];
+    if ([_window respondsToSelector:@selector(setAppearance:)]) {
+        [_window setAppearance:[NSAppearance appearanceNamed:NSAppearanceNameDarkAqua]];
+    }
 
     NSView *content = [[NSView alloc] initWithFrame:contentRect];
+    [content setWantsLayer:YES];
+    [[content layer] setBackgroundColor:[[NSColor blackColor] CGColor]];
     [_window setContentView:content];
     [content release];
 
+    _logoView = [[NSImageView alloc] initWithFrame:NSZeroRect];
+    [_logoView setImageScaling:NSImageScaleProportionallyUpOrDown];
+    [_logoView setImageFrameStyle:NSImageFrameNone];
+    [_logoView setImage:g_preview_bar_logo];
+    [content addSubview:_logoView];
+    [_logoView release];
+
     _edit = [[NSTextField alloc] initWithFrame:NSZeroRect];
-    [_edit setBezeled:YES];
-    [_edit setDrawsBackground:YES];
+    [_edit setBezeled:NO];
+    [_edit setDrawsBackground:NO];
     [_edit setEditable:YES];
     [_edit setSelectable:YES];
-    [_edit setFont:[NSFont systemFontOfSize:13.0]];
+    [_edit setFont:[NSFont systemFontOfSize:13.0 weight:NSFontWeightRegular]];
+    [_edit setTextColor:RTMBarColor(242, 242, 242)];
+    [_edit setPlaceholderString:@"Frame / time / ±step  ·  Enter to jump"];
+    [_edit setFocusRingType:NSFocusRingTypeNone];
     [_edit setTarget:self];
     [_edit setAction:@selector(submit:)];
+    [_edit setDelegate:self];
+    [_edit setWantsLayer:YES];
+    [_edit.layer setCornerRadius:8.0];
+    [_edit.layer setBackgroundColor:RTMBarColor(18, 18, 18).CGColor];
+    [_edit.layer setBorderWidth:1.0];
+    [_edit.layer setBorderColor:RTMBarColor(46, 46, 46).CGColor];
+    [_edit.layer setMasksToBounds:YES];
     [content addSubview:_edit];
     [_edit release];
 
-    _jump = [NSButton buttonWithTitle:@"Jump" target:self action:@selector(submit:)];
-    [_jump setBezelStyle:NSBezelStyleRounded];
+    _jump = [[RTMBarButton alloc] initWithFrame:NSZeroRect];
+    [_jump setTitle:@"Jump"];
+    [_jump setBordered:NO];
+    [_jump setButtonType:NSButtonTypeMomentaryChange];
+    [_jump setRtmStyle:1];
+    [_jump setTarget:self];
+    [_jump setAction:@selector(submit:)];
     [_jump setKeyEquivalent:@"\r"];
     [_jump setKeyEquivalentModifierMask:0];
     [content addSubview:_jump];
+    [_jump release];
 
-    _save = [NSButton buttonWithTitle:@"Save PNG" target:self
-                              action:@selector(savePressed:)];
-    [_save setBezelStyle:NSBezelStyleRounded];
+    _save = [[RTMBarButton alloc] initWithFrame:NSZeroRect];
+    [_save setTitle:@"Save PNG"];
+    [_save setBordered:NO];
+    [_save setButtonType:NSButtonTypeMomentaryChange];
+    [_save setRtmStyle:(_sliderMode ? 1 : 0)];
+    [_save setTarget:self];
+    [_save setAction:@selector(savePressed:)];
     [content addSubview:_save];
+    [_save release];
 
-    _quit = [NSButton buttonWithTitle:@"Quit" target:self
-                              action:@selector(quitPressed:)];
-    [_quit setBezelStyle:NSBezelStyleRounded];
+    _quit = [[RTMBarButton alloc] initWithFrame:NSZeroRect];
+    [_quit setTitle:@"Quit"];
+    [_quit setBordered:NO];
+    [_quit setButtonType:NSButtonTypeMomentaryChange];
+    [_quit setRtmStyle:2];
+    [_quit setTarget:self];
+    [_quit setAction:@selector(quitPressed:)];
     [content addSubview:_quit];
+    [_quit release];
 
     _scrubber = [[RTMScrubber alloc] initWithFrame:NSZeroRect];
     [_scrubber setFrameCount:_nFrames];
@@ -549,11 +661,39 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [content addSubview:_scrubber];
     [_scrubber release];
 
+    _captionLabel = [[NSTextField alloc] initWithFrame:NSZeroRect];
+    [_captionLabel setBezeled:NO];
+    [_captionLabel setDrawsBackground:NO];
+    [_captionLabel setEditable:NO];
+    [_captionLabel setSelectable:NO];
+    [_captionLabel setFont:[NSFont systemFontOfSize:12.0
+                                          weight:NSFontWeightRegular]];
+    [_captionLabel setTextColor:RTMBarColor(242, 242, 242)];
+    [_captionLabel setLineBreakMode:NSLineBreakByTruncatingTail];
+    [_captionLabel setStringValue:@"Frame 0 / 0  ·  t = 0.000 s"];
+    [content addSubview:_captionLabel];
+    [_captionLabel release];
+
+    _hintLabel = [[NSTextField alloc] initWithFrame:NSZeroRect];
+    [_hintLabel setBezeled:NO];
+    [_hintLabel setDrawsBackground:NO];
+    [_hintLabel setEditable:NO];
+    [_hintLabel setSelectable:NO];
+    [_hintLabel setFont:[NSFont systemFontOfSize:10.0
+                                          weight:NSFontWeightRegular]];
+    [_hintLabel setTextColor:RTMBarColor(110, 110, 110)];
+    [_hintLabel setAlignment:NSTextAlignmentRight];
+    [_hintLabel setLineBreakMode:NSLineBreakByTruncatingTail];
+    [_hintLabel setStringValue:@"Drag to scrub  ·  ←/→ step  ·  Space play  ·  S save  ·  Q quit"];
+    [content addSubview:_hintLabel];
+    [_hintLabel release];
+
     if (_sliderMode) {
         [_edit setHidden:YES];
         [_jump setHidden:YES];
     } else {
         [_scrubber setHidden:YES];
+        [_hintLabel setHidden:YES];
     }
 
     [self layout];
@@ -568,30 +708,56 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 - (void)layout {
     if (!_window) return;
     NSRect b = [[_window contentView] bounds];
-    CGFloat pad = 6.0;
-    CGFloat btnW = 80.0;          // Jump / Quit
-    CGFloat saveW = 104.0;        // "Save PNG" at 13 pt is ~60 pt + bezel
-    CGFloat h = b.size.height - 2.0 * pad;
-    CGFloat x = pad;
-    if (h < 18.0) h = 18.0;
+    CGFloat w = b.size.width;
+    CGFloat pad = MIN(RTM_BAR_PAD, MAX(14.0, w * 0.018));
+    CGFloat topH = RTM_BAR_CTRL_H;
+    CGFloat topY = b.size.height - 10.0 - topH;
+    CGFloat logoH = RTM_BAR_LOGO_H;
+    CGFloat logoW = 41.0;
+    if (g_preview_bar_logo && [g_preview_bar_logo size].height > 0.0) {
+        NSSize sz = [g_preview_bar_logo size];
+        logoW = logoH * (sz.width / sz.height);
+    }
+    CGFloat x0 = pad + (g_preview_bar_logo ? logoW + RTM_BAR_LOGO_GAP
+                                           : RTM_BAR_LOGO_GAP);
+    if (_logoView) {
+        [_logoView setHidden:(g_preview_bar_logo == nil)];
+        [_logoView setFrame:NSMakeRect(pad, topY + (topH - logoH) / 2.0,
+                                       logoW, logoH)];
+    }
+    CGFloat gap = RTM_BAR_CTRL_GAP;
     if (_sliderMode) {
-        CGFloat w = b.size.width - saveW - btnW - 3.0 * pad;
-        if (w < 60.0) w = 60.0;
-        [_scrubber setFrame:NSMakeRect(x, pad, w, h)];
-        x += w + pad;
-        [_save setFrame:NSMakeRect(x, pad, saveW, h)];
-        x += saveW + 2.0;
-        [_quit setFrame:NSMakeRect(x, pad, btnW, h)];
+        CGFloat quitW = RTM_BAR_BTN_W;
+        CGFloat saveW = RTM_BAR_SAVE_W;
+        CGFloat qx = w - pad - quitW;
+        [_quit setFrame:NSMakeRect(qx, topY, quitW, topH)];
+        CGFloat sx = qx - gap - saveW;
+        [_save setFrame:NSMakeRect(sx, topY, saveW, topH)];
+        CGFloat trackW = MAX(40.0, sx - gap - x0);
+        [_scrubber setFrame:NSMakeRect(x0 - 12.0, topY, trackW + 24.0, topH)];
     } else {
-        CGFloat w = b.size.width - 2.0 * btnW - saveW - 4.0 * pad;
-        if (w < 60.0) w = 60.0;
-        [_edit setFrame:NSMakeRect(x, pad, w, h)];
-        x += w + pad;
-        [_jump setFrame:NSMakeRect(x, pad, btnW, h)];
-        x += btnW + 2.0;
-        [_save setFrame:NSMakeRect(x, pad, saveW, h)];
-        x += saveW + 2.0;
-        [_quit setFrame:NSMakeRect(x, pad, btnW, h)];
+        CGFloat quitW = RTM_BAR_BTN_W;
+        CGFloat saveW = RTM_BAR_SAVE_W;
+        CGFloat jumpW = RTM_BAR_BTN_W;
+        CGFloat qx = w - pad - quitW;
+        [_quit setFrame:NSMakeRect(qx, topY, quitW, topH)];
+        CGFloat sx = qx - gap - saveW;
+        [_save setFrame:NSMakeRect(sx, topY, saveW, topH)];
+        CGFloat jx = sx - gap - jumpW;
+        [_jump setFrame:NSMakeRect(jx, topY, jumpW, topH)];
+        CGFloat fieldW = MAX(40.0, jx - gap - x0);
+        [_edit setFrame:NSMakeRect(x0, topY, fieldW, topH)];
+    }
+    CGFloat statusY = 4.0;
+    CGFloat hintW = MIN(360.0, MAX(120.0, w * 0.38));
+    if (_sliderMode) {
+        [_hintLabel setFrame:NSMakeRect(w - pad - hintW, statusY + 1.0,
+                                        hintW, 14.0)];
+        [_captionLabel setFrame:NSMakeRect(pad, statusY,
+            MAX(40.0, w - 2.0 * pad - hintW - 16.0), 16.0)];
+    } else {
+        [_captionLabel setFrame:NSMakeRect(pad, statusY,
+            MAX(40.0, w - 2.0 * pad), 16.0)];
     }
 }
 
@@ -623,8 +789,22 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 
 - (void)focusInput {
     if (!_window) return;
-    if (_edit && ![_edit isHidden]) [_window makeFirstResponder:_edit];
-    else if (_scrubber) [_window makeFirstResponder:_scrubber];
+    if (_edit && ![_edit isHidden]) {
+        [_window makeFirstResponder:_edit];
+        [self styleEditFocused:YES];
+    } else if (_scrubber) {
+        [_window makeFirstResponder:_scrubber];
+    }
+}
+
+- (void)controlTextDidBeginEditing:(NSNotification *)obj {
+    (void)obj;
+    [self styleEditFocused:YES];
+}
+
+- (void)controlTextDidEndEditing:(NSNotification *)obj {
+    (void)obj;
+    [self styleEditFocused:NO];
 }
 
 - (void)submit:(id)sender {
@@ -657,9 +837,25 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 }
 
 - (void)setCaption:(const char *)text {
-    if (!_window) return;
+    if (!_captionLabel) return;
     NSString *s = text ? [NSString stringWithUTF8String:text] : @"";
-    [_window setTitle:(s ? s : @"")];
+    if (!s) s = @"";
+    NSMutableAttributedString *a = [[NSMutableAttributedString alloc]
+        initWithString:s
+            attributes:@{
+                NSFontAttributeName: [NSFont systemFontOfSize:12.0
+                                                       weight:NSFontWeightRegular],
+                NSForegroundColorAttributeName: RTMBarColor(242, 242, 242),
+            }];
+    NSRange dot = [s rangeOfString:@"  ·  " options:NSBackwardsSearch];
+    if (dot.location != NSNotFound) {
+        NSRange tail = NSMakeRange(dot.location, s.length - dot.location);
+        [a addAttribute:NSForegroundColorAttributeName
+                  value:RTMBarColor(155, 155, 155)
+                  range:tail];
+    }
+    [_captionLabel setAttributedStringValue:a];
+    [a release];
 }
 
 - (void)setPosition:(int)frame {
@@ -702,11 +898,14 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [window orderOut:nil];
     [window close];
     [window release];
+    _logoView = nil;
     _edit = nil;
     _scrubber = nil;
     _jump = nil;
     _save = nil;
     _quit = nil;
+    _captionLabel = nil;
+    _hintLabel = nil;
     _head = _tail = 0;
     _lastWidth = 0;
 }
@@ -720,6 +919,19 @@ static RTMPreviewBar *g_preview_bar = nil;
 // before the bar is created, hence the hint instead of probing the bar.
 void Vulkan_SetPreviewBarReserve(int reserved) {
     g_preview_bar_reserved = reserved ? 1 : 0;
+}
+
+void Vulkan_SetPreviewBarLogo(const char *path) {
+    @autoreleasepool {
+        if (!path) return;
+        NSString *p = [NSString stringWithUTF8String:path];
+        if (!p) return;
+        NSImage *img = [[NSImage alloc] initWithContentsOfFile:p];
+        if (img) {
+            [g_preview_bar_logo release];
+            g_preview_bar_logo = img;
+        }
+    }
 }
 
 int Vulkan_CreatePreviewBar(int n_frames, int mode, const char *title) {
