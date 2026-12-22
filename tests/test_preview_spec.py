@@ -273,3 +273,26 @@ def test_a_save_queued_behind_a_drag_still_runs():
 
     assert pv.current == 3
     assert saves == [3], "the save must see the newest frame, and still run"
+
+
+def test_save_writes_into_configured_out_dir_and_logs_full_path(tmp_path):
+    pv = _bare_preview(n_frames=600, current=120)
+    pv.out_dir = str(tmp_path / "saves")
+    pv._times = [i / 60.0 for i in range(600)]
+    written = []
+
+    class _Server:
+        def save_frame(self, t, path):
+            written.append((t, path))
+            with open(path, "wb") as fh:
+                fh.write(b"PNG")
+
+    logs = []
+    pv.server = _Server()
+    pv._log = lambda *a: logs.append(" ".join(str(x) for x in a))
+    pv._save()
+    expected = os.path.join(str(tmp_path / "saves"), "f_0120.png")
+    assert written == [(2.0, expected)]
+    assert pv.saved == [expected]
+    assert os.path.exists(expected)
+    assert os.path.abspath(expected) in logs[-1]

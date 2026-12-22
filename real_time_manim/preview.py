@@ -37,7 +37,8 @@ two flavours (``controls=``):
 
 The two modes share one hard-edged monochrome 64 px design: the RTM mark
 before the square scrubber/field, a white primary action, square dark
-secondary buttons, and one uppercase status row (`Frame x / y · t = ...`).  Accepted input:
+secondary buttons, and one uppercase status row (`Frame x / y · t = ...`) that
+also shows where SAVE PNG writes (`SAVE → <out_dir>`).  Accepted input:
 
     123 / 123f   frame 123            (frame numbers are the default unit)
     1.5 / 1.5s   time 1.5 s
@@ -109,6 +110,7 @@ PREVIEW_BAR_LABELS = {
     "quit": "QUIT",
     "placeholder": "FRAME / TIME / ±STEP  ·  ENTER TO JUMP",
     "slider_hint": "DRAG TO SCRUB  ·  ←/→ STEP  ·  SPACE PLAY  ·  S SAVE  ·  Q QUIT",
+    "save_to": "SAVE → ",
 }
 
 _PREVIEW_LOGO_CACHE = {"loaded": False, "path": None, "image": None}
@@ -401,6 +403,60 @@ def _fit_tracked(draw, text, font, max_width, spacing=0.0):
     return (text[:lo].rstrip() + ell) if lo else ell
 
 
+def preview_save_dir_path(save_dir):
+    """Display path for the ``Save PNG`` destination (absolute, ``~`` home)."""
+    if not save_dir:
+        return ""
+    raw = os.path.expanduser(str(save_dir))
+    path = os.path.abspath(raw)
+    home = os.path.expanduser("~")
+    if home and home not in ("/", "\\"):
+        try:
+            rel = os.path.relpath(path, home)
+        except ValueError:                  # different Windows drive
+            rel = None
+        if rel == ".":
+            path = "~"
+        elif rel and rel != ".." and not rel.startswith(".." + os.sep):
+            path = "~/" + rel.replace(os.sep, "/")
+    return path.replace(os.sep, "/") if os.sep == "\\" else path
+
+
+def preview_save_dir_label(save_dir):
+    """Full ``SAVE → <path>`` text shown in the preview bar."""
+    path = preview_save_dir_path(save_dir)
+    if not path:
+        return ""
+    return PREVIEW_BAR_LABELS["save_to"] + path
+
+
+def _fit_path_tail(draw, path, font, max_width, spacing=0.0):
+    """Fit a path to ``max_width`` by keeping its meaningful tail."""
+    if max_width <= 0 or not path:
+        return ""
+    if _tracked_width(draw, path, font, spacing) <= max_width:
+        return path
+    ell = "…"
+    lo, hi = 0, len(path)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        trial = ell + path[len(path) - mid:]
+        if _tracked_width(draw, trial, font, spacing) <= max_width:
+            lo = mid
+        else:
+            hi = mid - 1
+    if lo <= 0:
+        return ell
+    suffix = path[len(path) - lo:]
+    # Prefer a clean directory boundary when truncating the head.
+    for sep in ("/", "\\"):
+        cut = suffix.find(sep)
+        if 0 <= cut < len(suffix) - 1:
+            suffix = suffix[cut:]
+            break
+    return ell + suffix
+
+
 def _draw_tracked(draw, x, y, text, font, fill, spacing=0.0,
                   align="left"):
     if not text:
@@ -433,7 +489,7 @@ def _caption_parts(caption):
 def render_preview_bar(width, height, controls="slider", caption="", position=0,
                        n_frames=1, *, edit_text="", field_focus=False,
                        hover=None, logo=None, placeholder=True,
-                       show_edit_text=True):
+                       show_edit_text=True, save_dir=""):
     """Render one preview-bar strip to a Pillow RGB image.
 
     Shared by the Linux backend and the Win32 backend (DIB upload) so both
@@ -551,24 +607,40 @@ def render_preview_bar(width, height, controls="slider", caption="", position=0,
                       label.upper(), btn_font, ink, spacing=btn_sp,
                       align="center")
 
-    # ---- bottom row: uppercase caption (frame/time) + tracked hint ----
+    # ---- bottom row: uppercase caption + keyboard hint + save destination ----
     status_y = m["label_y"] + m["status_font"] * 0.55
     prefix, time_txt = _caption_parts(caption or "Frame 0 / 0  ·  t = 0.000 s")
     prefix = prefix.upper()
     time_txt = time_txt.upper()
     cap_sp = max(0.4, 0.7 * s)
     sep = "  ·  " if time_txt else ""
+    gap_bottom = int(round(14 * s))
     avail = w - pad - pad
     hint_txt = ""
     hint_sp = max(0.4, 0.65 * s)
+    dir_sp = max(0.4, 0.65 * s)
+    dir_prefix = PREVIEW_BAR_LABELS["save_to"]
+    dir_path_full = preview_save_dir_path(save_dir)
+    dir_path = ""
+    dir_w = 0
+    if dir_path_full:
+        max_dir_w = max(70 * s, w * 0.36)
+        prefix_w = _tracked_width(d, dir_prefix, small_font, dir_sp)
+        dir_path = _fit_path_tail(d, dir_path_full, small_font,
+                                  max(20.0, max_dir_w - prefix_w), dir_sp)
+        dir_w = prefix_w + _tracked_width(d, dir_path, small_font, dir_sp)
+        avail -= dir_w + gap_bottom
     if not input_mode and w >= int(round(760 * s)) - 20:
-        hint_max = max(120 * s, w * 0.42)
-        hint = _fit_tracked(d, PREVIEW_BAR_LABELS["slider_hint"], small_font,
-                            hint_max, hint_sp)
-        hint_w = _tracked_width(d, hint, small_font, hint_sp)
-        if hint_w < w - 2 * pad - 220 * s:
-            hint_txt = hint
-            avail = w - 2 * pad - hint_w - int(round(16 * s))
+        min_caption = max(180.0, 280.0 * s)
+        room_for_hint = avail - min_caption - gap_bottom
+        hint_max = min(max(120 * s, w * 0.42), room_for_hint)
+        if hint_max >= 80 * s:
+            hint = _fit_tracked(d, PREVIEW_BAR_LABELS["slider_hint"],
+                                small_font, hint_max, hint_sp)
+            hint_w = _tracked_width(d, hint, small_font, hint_sp)
+            if hint_w >= 40 * s:
+                hint_txt = hint
+                avail -= hint_w + gap_bottom
     if prefix:
         prefix_fit = _fit_tracked(d, prefix, status_font, max(20, avail),
                                   cap_sp)
@@ -586,8 +658,15 @@ def render_preview_bar(width, height, controls="slider", caption="", position=0,
         _draw_tracked(d, cx, status_y, time_fit, status_font, c["muted"],
                       spacing=cap_sp)
     if hint_txt:
-        _draw_tracked(d, w - pad, status_y, hint_txt, small_font, c["dim"],
+        _draw_tracked(d, w - pad - dir_w - (gap_bottom if dir_w else 0),
+                      status_y, hint_txt, small_font, c["dim"],
                       spacing=hint_sp, align="right")
+    if dir_path:
+        dir_x = w - pad - dir_w
+        end_x = _draw_tracked(d, dir_x, status_y, dir_prefix, small_font,
+                              c["dim"], spacing=dir_sp)
+        _draw_tracked(d, end_x, status_y, dir_path, small_font, c["muted"],
+                      spacing=dir_sp)
     return im
 
 
@@ -894,12 +973,13 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
     CLASS_NAME = "RTMPreviewBar"
 
     def __init__(self, submit, save, quit_, seek=None, controls="slider",
-                 n_frames=1, title="RTM frame preview"):
+                 n_frames=1, title="RTM frame preview", save_dir=""):
         self._submit, self._save, self._quit = submit, save, quit_
         self._seek = seek
         self.controls = normalize_controls(controls)
         self._n_frames = max(1, int(n_frames))
         self._title = title
+        self._save_dir = str(save_dir) if save_dir else ""
         self._hwnd = None
         self._edit = None
         self._edit_focus = False
@@ -1110,7 +1190,8 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
             w, h, self.controls, self._caption, self._position,
             self._n_frames, edit_text="", field_focus=self._edit_focus,
             hover=self._hover, logo=_preview_logo_image(),
-            placeholder=False, show_edit_text=False)
+            placeholder=False, show_edit_text=False,
+            save_dir=self._save_dir)
         rgba = img.convert("RGBA")
         try:
             bits = rgba.tobytes("raw", "BGRA")
@@ -1332,19 +1413,21 @@ class MacBar:
     """
 
     def __init__(self, submit, save, quit_, seek=None, controls="input",
-                 n_frames=1, title="RTM frame preview", dll=None):
+                 n_frames=1, title="RTM frame preview", dll=None,
+                 save_dir=""):
         self._submit, self._save, self._quit = submit, save, quit_
         self._seek = seek
         self.controls = normalize_controls(controls)
         self._n_frames = max(1, int(n_frames))
         self._title = title
         self._dll = dll
+        self._save_dir = preview_save_dir_label(save_dir)
         self._started = False
         self._caption = None
         self._position = None
         self._create = self._poll = None
         self._set_caption = self._set_position = self._destroy = None
-        self._set_logo = None
+        self._set_logo = self._set_save_dir = None
 
     # -- lifecycle ----------------------------------------------------------
     def _bind(self):
@@ -1374,10 +1457,15 @@ class MacBar:
         if logo is not None:
             logo.restype = None
             logo.argtypes = [ctypes.c_char_p]
+        save_dir = getattr(dll, "Vulkan_SetPreviewBarSaveDir", None)
+        if save_dir is not None:
+            save_dir.restype = None
+            save_dir.argtypes = [ctypes.c_char_p]
         self._create, self._poll = create, poll
         self._set_caption, self._set_position = caption, position
         self._destroy = destroy
         self._set_logo = logo
+        self._set_save_dir = save_dir
         return True
 
     def start(self, video_window=None, timeout=5.0):
@@ -1396,6 +1484,11 @@ class MacBar:
         if not self._create(self._n_frames, mode, self._title.encode("utf-8")):
             return False
         self._started = True
+        if self._set_save_dir is not None and self._save_dir:
+            try:
+                self._set_save_dir(self._save_dir.encode("utf-8"))
+            except Exception:
+                pass
         return True
 
     def stop(self):
@@ -1488,12 +1581,13 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
     TITLE = "RTM frame preview"
 
     def __init__(self, submit, save, quit_, seek=None, controls="input",
-                 n_frames=1, title=None):
+                 n_frames=1, title=None, save_dir=""):
         self._submit, self._save, self._quit = submit, save, quit_
         self._seek = seek
         self.controls = normalize_controls(controls)
         self._n_frames = max(1, int(n_frames))
         self._title = title or self.TITLE
+        self._save_dir = str(save_dir) if save_dir else ""
         self._win = None
         self._sprite = None
         self._pyglet = None
@@ -1748,7 +1842,7 @@ class LinuxBar:  # pragma: no cover - needs a Linux desktop
             w, content_h, self.controls, self._caption, self._position,
             self._n_frames, edit_text=self._edit,
             field_focus=self._field_focus, hover=self._hover,
-            logo=_preview_logo_image())
+            logo=_preview_logo_image(), save_dir=self._save_dir)
         if h == content_h:
             return strip
         full = Image.new("RGB", (w, h), PREVIEW_BAR_COLORS["bg"])
@@ -1950,7 +2044,8 @@ class FramePreview:
                 self._bar = bar_cls(
                     submit, save, quit_,
                     seek=lambda frame: self._queue.put_nowait(("seek", frame)),
-                    controls=self.controls, n_frames=self.n_frames, **kwargs)
+                    controls=self.controls, n_frames=self.n_frames,
+                    save_dir=os.path.abspath(self.out_dir), **kwargs)
                 if not self._bar.start(self.window.hwnd):
                     self._bar = None
             if self._bar is None:
@@ -2097,7 +2192,7 @@ class FramePreview:
         path = os.path.join(self.out_dir, "f_%04d.png" % self.current)
         self.server.save_frame(self.time_of(self.current), path)
         self.saved.append(path)
-        self._log("saved %s" % path)
+        self._log("saved %s" % os.path.abspath(path))
         self._status("saved %s" % os.path.basename(path))
 
     def _play(self):

@@ -129,3 +129,41 @@ def test_bar_layout_has_logo_before_control_and_monochrome_tokens():
         assert color[0] == color[1] == color[2], name
     m = linux_bar_metrics(1200, 64, logo_width=41)
     assert m["track_x0"] == 22 + 41 + 10
+
+
+def test_bar_shows_where_save_png_writes():
+    from real_time_manim.preview import (
+        _preview_logo_image,
+        preview_save_dir_label,
+        preview_save_dir_path,
+        render_preview_bar,
+    )
+    out = "/mnt/example/Desktop/FramePreview-saves"
+    assert preview_save_dir_path(out) == out
+    assert preview_save_dir_path("frames").endswith("/frames")
+    assert preview_save_dir_label(out) == "SAVE → " + out
+    logo = _preview_logo_image()
+    for controls in ("slider", "input"):
+        plain = render_preview_bar(
+            1200, 64, controls, "Frame 326 / 443  ·  t = 5.433 s", 326, 444,
+            edit_text="180" if controls == "input" else "", logo=logo)
+        with_dir = render_preview_bar(
+            1200, 64, controls, "Frame 326 / 443  ·  t = 5.433 s", 326, 444,
+            edit_text="180" if controls == "input" else "", logo=logo,
+            save_dir=out)
+        assert with_dir.size == (1200, 64)
+        # The save destination is drawn in the bottom-right area.
+        box = (700, 38, 1190, 63)
+        assert plain.crop(box).tobytes() != with_dir.crop(box).tobytes()
+        # Still strictly achromatic and survives very narrow bars.
+        px = with_dir.convert("RGB").getdata()
+        assert all(r == g == b for r, g, b in px)
+        narrow = render_preview_bar(
+            360, 64, controls, "Frame 1 / 2  ·  t = 0.000 s", 1, 2,
+            logo=logo, save_dir=out)
+        assert narrow.size == (360, 64)
+        # LinuxBar carries the raw dir to the shared renderer.
+        bar = LinuxBar(lambda *_: None, lambda: None, lambda: None,
+                       seek=lambda *_: None, controls=controls, n_frames=2,
+                       save_dir=out)
+        assert bar._save_dir == out

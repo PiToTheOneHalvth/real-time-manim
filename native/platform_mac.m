@@ -251,6 +251,7 @@ static int Mac_InitWindow(int w, int h, int hidden) {
 // separate events, so every drag step reaches Python and can draw a frame.
 
 static NSImage *g_preview_bar_logo = nil;
+static char g_preview_bar_save_dir[1024];
 
 static NSColor *RTMBarColor(CGFloat r, CGFloat g, CGFloat b) {
     return [NSColor colorWithCalibratedRed:r / 255.0
@@ -502,6 +503,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     RTMBarButton *_quit;
     NSTextField *_captionLabel;
     NSTextField *_hintLabel;
+    NSTextField *_saveLabel;
     int _nFrames;
     int _sliderMode;
     BOOL _closing;
@@ -514,6 +516,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 - (void)destroy;
 - (void)tick;
 - (void)setCaption:(const char *)text;
+- (void)setSaveDir:(const char *)text;
 - (void)setPosition:(int)frame;
 - (CGFloat)frameHeight;
 - (int)pollValue:(int *)value text:(char *)text cap:(int)cap;
@@ -686,6 +689,21 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [content addSubview:_hintLabel];
     [_hintLabel release];
 
+    _saveLabel = [[NSTextField alloc] initWithFrame:NSZeroRect];
+    [_saveLabel setBezeled:NO];
+    [_saveLabel setDrawsBackground:NO];
+    [_saveLabel setEditable:NO];
+    [_saveLabel setSelectable:NO];
+    [_saveLabel setFont:[NSFont systemFontOfSize:9.0
+                                          weight:NSFontWeightSemibold]];
+    [_saveLabel setTextColor:RTMBarColor(155, 155, 155)];
+    [_saveLabel setAlignment:NSTextAlignmentRight];
+    [_saveLabel setLineBreakMode:NSLineBreakByTruncatingMiddle];
+    [_saveLabel setStringValue:@""];
+    [content addSubview:_saveLabel];
+    [_saveLabel release];
+    if (g_preview_bar_save_dir[0]) [self setSaveDir:g_preview_bar_save_dir];
+
     if (_sliderMode) {
         [_edit setHidden:YES];
         [_jump setHidden:YES];
@@ -747,16 +765,34 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
         [_edit setFrame:NSMakeRect(x0, topY, fieldW, topH)];
     }
     CGFloat statusY = 4.0;
-    CGFloat hintW = MIN(360.0, MAX(120.0, w * 0.38));
-    if (_sliderMode) {
-        [_hintLabel setFrame:NSMakeRect(w - pad - hintW, statusY + 1.0,
-                                        hintW, 14.0)];
-        [_captionLabel setFrame:NSMakeRect(pad, statusY,
-            MAX(40.0, w - 2.0 * pad - hintW - 16.0), 16.0)];
-    } else {
-        [_captionLabel setFrame:NSMakeRect(pad, statusY,
-            MAX(40.0, w - 2.0 * pad), 16.0)];
+    BOOL hasSave = (_saveLabel && [[_saveLabel stringValue] length] > 0);
+    CGFloat saveW = 0.0;
+    if (hasSave) {
+        saveW = MIN(_sliderMode ? 300.0 : 360.0,
+                    MAX(120.0, w * (_sliderMode ? 0.30 : 0.36)));
+        [_saveLabel setFrame:NSMakeRect(w - pad - saveW, statusY + 1.0,
+                                        saveW, 14.0)];
     }
+    CGFloat hintW = 0.0;
+    if (_sliderMode) {
+        CGFloat rightStart = w - pad - saveW - (hasSave ? 14.0 : 0.0);
+        CGFloat room = rightStart - pad;
+        CGFloat maxHint = room - 280.0 - 14.0;
+        if (maxHint >= 80.0) {
+            hintW = MIN(MIN(300.0, MAX(120.0, w * 0.34)), maxHint);
+            [_hintLabel setHidden:NO];
+            [_hintLabel setFrame:NSMakeRect(rightStart - hintW, statusY + 1.0,
+                                            hintW, 14.0)];
+        } else {
+            [_hintLabel setHidden:YES];
+            hintW = 0.0;
+        }
+    }
+    CGFloat rightUsed = saveW + (hintW > 0.0 ? hintW + 14.0 : 0.0);
+    CGFloat capW = (hasSave || hintW > 0.0)
+        ? MAX(40.0, w - 2.0 * pad - rightUsed - 14.0)
+        : MAX(40.0, w - 2.0 * pad);
+    [_captionLabel setFrame:NSMakeRect(pad, statusY, capW, 16.0)];
 }
 
 - (void)dock {
@@ -858,6 +894,36 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [a release];
 }
 
+- (void)setSaveDir:(const char *)text {
+    if (!_saveLabel) return;
+    NSString *s = text ? [NSString stringWithUTF8String:text] : @"";
+    if (!s) s = @"";
+    NSMutableParagraphStyle *ps = [[NSMutableParagraphStyle alloc] init];
+    [ps setAlignment:NSTextAlignmentRight];
+    [ps setLineBreakMode:NSLineBreakByTruncatingMiddle];
+    NSMutableAttributedString *a = [[NSMutableAttributedString alloc]
+        initWithString:s
+            attributes:@{
+                NSFontAttributeName: [NSFont systemFontOfSize:9.0
+                                                       weight:NSFontWeightSemibold],
+                NSForegroundColorAttributeName: RTMBarColor(155, 155, 155),
+                NSKernAttributeName: @0.65,
+                NSParagraphStyleAttributeName: ps,
+            }];
+    NSRange arrow = [s rangeOfString:@" → "];
+    if (arrow.location != NSNotFound) {
+        NSRange pre = NSMakeRange(0, arrow.location + arrow.length);
+        [a addAttribute:NSForegroundColorAttributeName
+                  value:RTMBarColor(110, 110, 110)
+                  range:pre];
+    }
+    [_saveLabel setAttributedStringValue:a];
+    [_saveLabel setToolTip:s];
+    [a release];
+    [ps release];
+    if (_window) [self layout];
+}
+
 - (void)setPosition:(int)frame {
     if (_scrubber) [_scrubber setFrameValue:frame];
 }
@@ -906,6 +972,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     _quit = nil;
     _captionLabel = nil;
     _hintLabel = nil;
+    _saveLabel = nil;
     _head = _tail = 0;
     _lastWidth = 0;
 }
@@ -948,6 +1015,16 @@ int Vulkan_PollPreviewBar(int *value, char *text, int text_cap) {
 
 void Vulkan_SetPreviewBarCaption(const char *text) {
     if (g_preview_bar) [g_preview_bar setCaption:text];
+}
+
+void Vulkan_SetPreviewBarSaveDir(const char *text) {
+    if (!text) {
+        g_preview_bar_save_dir[0] = 0;
+    } else {
+        snprintf(g_preview_bar_save_dir, sizeof(g_preview_bar_save_dir),
+                 "%s", text);
+    }
+    if (g_preview_bar) [g_preview_bar setSaveDir:text];
 }
 
 void Vulkan_SetPreviewBarPosition(int frame) {
