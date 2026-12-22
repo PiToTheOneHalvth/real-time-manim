@@ -35,9 +35,9 @@ two flavours (``controls=``):
 ``"input"``
     a text field + *Jump* / *Save PNG* / *Quit*, for typing an exact frame.
 
-The two modes share one monochrome 64 px design: the RTM mark before
-the scrubber/field, a white primary action, dark secondary buttons, and one
-status row (`Frame x / y · t = ...`).  Accepted input:
+The two modes share one hard-edged monochrome 64 px design: the RTM mark
+before the square scrubber/field, a white primary action, square dark
+secondary buttons, and one uppercase status row (`Frame x / y · t = ...`).  Accepted input:
 
     123 / 123f   frame 123            (frame numbers are the default unit)
     1.5 / 1.5s   time 1.5 s
@@ -90,12 +90,12 @@ PREVIEW_LOGO_HEIGHT = 26
 PREVIEW_BAR_COLORS = {
     "bg": (0, 0, 0),             # #000000
     "field": (18, 18, 18),       # #121212
-    "surface": (26, 26, 26),     # #1A1A1A
-    "surface_hi": (36, 36, 36),  # #242424
-    "track": (32, 32, 32),       # #202020
-    "border": (46, 46, 46),      # #2E2E2E
-    "border_soft": (27, 27, 27), # #1B1B1B
-    "top_line": (43, 43, 43),    # #2B2B2B
+    "surface": (17, 17, 17),     # #111111
+    "surface_hi": (28, 28, 28),  # #1C1C1C
+    "track": (20, 20, 20),       # #141414
+    "border": (58, 58, 58),      # #3A3A3A
+    "border_soft": (42, 42, 42), # #2A2A2A
+    "top_line": (58, 58, 58),    # #3A3A3A
     "text": (242, 242, 242),     # #F2F2F2
     "muted": (155, 155, 155),    # #9B9B9B
     "dim": (110, 110, 110),      # #6E6E6E
@@ -104,11 +104,11 @@ PREVIEW_BAR_COLORS = {
 }
 
 PREVIEW_BAR_LABELS = {
-    "jump": "Jump",
-    "save": "Save PNG",
-    "quit": "Quit",
-    "placeholder": "Frame / time / ±step  ·  Enter to jump",
-    "slider_hint": "Drag to scrub  ·  ←/→ step  ·  Space play  ·  S save  ·  Q quit",
+    "jump": "JUMP",
+    "save": "SAVE PNG",
+    "quit": "QUIT",
+    "placeholder": "FRAME / TIME / ±STEP  ·  ENTER TO JUMP",
+    "slider_hint": "DRAG TO SCRUB  ·  ←/→ STEP  ·  SPACE PLAY  ·  S SAVE  ·  Q QUIT",
 }
 
 _PREVIEW_LOGO_CACHE = {"loaded": False, "path": None, "image": None}
@@ -299,10 +299,10 @@ def preview_bar_metrics(width, height, logo_width=0):
     # Right edge of the scrubber: before Save PNG + Quit, with one gap on each
     # side of the control column.
     track_x1 = max(track_x0 + 20, w - pad - btn_w - save_w - 2 * btn_gap)
-    font = max(10, int(round(h * 0.2031)))
-    small = max(9, int(round(h * 0.15625)))
-    status_font = max(9, int(round(h * 0.1875)))
-    track_h = max(6, int(round(h * 0.15625)))
+    font = max(10, int(round(h * 0.1875)))
+    small = max(8, int(round(h * 0.140625)))
+    status_font = max(9, int(round(h * 0.171875)))
+    track_h = max(6, int(round(h * 0.125)))
     track_y = max(0, min(h - track_h, ctrl_y + (btn_h - track_h) // 2))
     label_y = max(0, min(h - status_font - 2,
                          ctrl_y + btn_h + max(2, int(round(2 * s)))))
@@ -377,6 +377,46 @@ def _fit_bar_text(draw, text, font, max_width):
     return (text[:lo].rstrip() + ell) if lo else ell
 
 
+def _tracked_width(draw, text, font, spacing=0.0):
+    if not text:
+        return 0.0
+    total = sum(draw.textlength(ch, font=font) for ch in text)
+    return total + float(spacing) * max(0, len(text) - 1)
+
+
+def _fit_tracked(draw, text, font, max_width, spacing=0.0):
+    if max_width <= 0 or not text:
+        return ""
+    if _tracked_width(draw, text, font, spacing) <= max_width:
+        return text
+    ell = "…"
+    lo, hi = 0, len(text)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        trial = text[:mid].rstrip() + ell
+        if _tracked_width(draw, trial, font, spacing) <= max_width:
+            lo = mid
+        else:
+            hi = mid - 1
+    return (text[:lo].rstrip() + ell) if lo else ell
+
+
+def _draw_tracked(draw, x, y, text, font, fill, spacing=0.0,
+                  align="left"):
+    if not text:
+        return 0.0
+    total = _tracked_width(draw, text, font, spacing)
+    if align == "center":
+        x -= total / 2.0
+    elif align == "right":
+        x -= total
+    start = x
+    for ch in text:
+        draw.text((x, y), ch, font=font, fill=fill, anchor="lm")
+        x += draw.textlength(ch, font=font) + spacing
+    return start + total
+
+
 def _caption_parts(caption):
     """Split a ``Frame x / y · t = ...`` caption into (prefix, time)."""
     text = str(caption or "")
@@ -415,10 +455,10 @@ def render_preview_bar(width, height, controls="slider", caption="", position=0,
     d.rectangle([0, 0, w - 1, h - 1], outline=c["border_soft"])
     d.line([(1, 0), (w - 2, 0)], fill=c["top_line"], width=1)
 
-    body_font = _preview_font(m["font"])
-    small_font = _preview_font(m["small"])
-    status_font = _preview_font(m["status_font"])
-    btn_font = _preview_font(max(10, int(round(12 * s))), bold=True)
+    body_font = _preview_font(m["font"], bold=True)
+    small_font = _preview_font(m["small"], bold=True)
+    status_font = _preview_font(m["status_font"], bold=True)
+    btn_font = _preview_font(max(9, int(round(11 * s))), bold=True)
     tag_font = _preview_font(max(9, int(round(10 * s))), bold=True)
 
     # Circular RTM mark at the left of the top row, before the scrubber/field.
@@ -429,57 +469,59 @@ def render_preview_bar(width, height, controls="slider", caption="", position=0,
         im.paste(mark, (lx, ly), mark)
 
     buttons = preview_bar_buttons(w, h, 3 if input_mode else 2)
-    radius = max(4, int(round(8 * s)))
     edge = max(1, int(round(1 * s)))
 
-    # ---- top row: scrubber or input field + buttons ----
+    # ---- top row: square scrubber or input field + square buttons ----
     if not input_mode:
         x0, x1 = m["track_x0"], m["track_x1"]
         y, th = m["track_y"], m["track_h"]
-        tr = max(2, th // 2)
-        d.rounded_rectangle([x0, y, x1, y + th], radius=tr,
-                            fill=c["track"], outline=c["border"],
-                            width=edge)
+        d.rectangle([x0, y, x1, y + th], fill=c["track"],
+                    outline=c["border"], width=edge)
         last = max(1, int(n_frames) - 1)
         frac = min(1.0, max(0.0, float(position) / float(last)))
         fill_w = int(round(frac * (x1 - x0)))
-        if fill_w > 2:
-            d.rounded_rectangle([x0, y, x0 + fill_w, y + th],
-                                radius=tr, fill=c["text"])
+        if fill_w > 1:
+            d.rectangle([x0, y, x0 + fill_w, y + th], fill=c["text"])
         cx = x0 + frac * (x1 - x0)
         cy = y + th / 2.0
-        r = max(6.0, th * 0.8)
-        ring = max(2.0, 4 * s)
-        gap = max(1.5, 2 * s)
-        d.ellipse([cx - r - ring, cy - r - ring,
-                   cx + r + ring, cy + r + ring], fill=(58, 58, 58))
-        d.ellipse([cx - r - gap, cy - r - gap,
-                   cx + r + gap, cy + r + gap], fill=c["bg"])
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c["white"])
+        tw = max(6, int(round(10 * s)))
+        thh = max(10, int(round(20 * s)))
+        outer = max(2, int(round(3 * s)))
+        inner = max(1, int(round(2 * s)))
+        d.rectangle([cx - tw / 2 - outer, cy - thh / 2 - outer,
+                     cx + tw / 2 + outer, cy + thh / 2 + outer],
+                    fill=(106, 106, 106))
+        d.rectangle([cx - tw / 2 - inner, cy - thh / 2 - inner,
+                     cx + tw / 2 + inner, cy + thh / 2 + inner],
+                    fill=c["bg"])
+        d.rectangle([cx - tw / 2, cy - thh / 2,
+                     cx + tw / 2, cy + thh / 2], fill=c["white"])
     else:
         box = preview_bar_field_box(w, h, logo_width=logo_w)
         focused = bool(field_focus)
-        d.rounded_rectangle(box, radius=radius, fill=c["field"],
-                            outline=c["text"] if focused else c["border"],
-                            width=max(1, int(round(2 * s))) if focused else edge)
+        d.rectangle(box, fill=c["field"],
+                    outline=c["text"] if focused else c["border"],
+                    width=max(1, int(round(2 * s))) if focused else edge)
         tx = box[0] + int(round(12 * s))
         ty = (box[1] + box[3]) / 2.0
         max_w = max(20, (box[2] - box[0]) - int(round(24 * s)))
         if show_edit_text:
             if edit_text:
                 shown = _fit_bar_text(d, str(edit_text), body_font, max_w - 8)
-                d.text((tx, ty), shown, font=body_font, anchor="lm",
-                       fill=c["text"])
+                _draw_tracked(d, tx, ty, shown, body_font, c["text"],
+                              spacing=max(0.3, 0.5 * s))
                 if focused:
-                    cxp = tx + d.textlength(shown, font=body_font) + 2 * s
+                    cxp = tx + _tracked_width(d, shown, body_font,
+                                              max(0.3, 0.5 * s)) + 2 * s
                     half = m["font"] * 0.62
                     d.rectangle([cxp, ty - half, cxp + max(1, round(2 * s)),
                                  ty + half], fill=c["white"])
             elif placeholder:
-                ph = _fit_bar_text(d, PREVIEW_BAR_LABELS["placeholder"],
-                                   body_font, max_w)
-                d.text((tx, ty), ph, font=body_font, anchor="lm",
-                       fill=c["dim"])
+                ph_sp = max(0.3, 0.6 * s)
+                ph = _fit_tracked(d, PREVIEW_BAR_LABELS["placeholder"],
+                                  body_font, max_w - 4 * s, ph_sp)
+                _draw_tracked(d, tx, ty, ph, body_font, c["dim"],
+                              spacing=ph_sp)
                 if focused:
                     half = m["font"] * 0.62
                     d.rectangle([tx - max(1, round(2 * s)), ty - half,
@@ -492,57 +534,60 @@ def render_preview_bar(width, height, controls="slider", caption="", position=0,
     else:
         labels = ((PREVIEW_BAR_LABELS["save"], buttons["save"], "save", True),
                   (PREVIEW_BAR_LABELS["quit"], buttons["quit"], "quit", False))
+    btn_sp = max(0.5, 0.85 * s)
     for label, box, key, primary in labels:
         hovered = (hover == key)
         if primary:
-            fill = (232, 232, 232) if hovered else c["white"]
+            fill = (216, 216, 216) if hovered else c["white"]
             ink = c["ink"]
             outline = fill
         else:
             fill = c["surface_hi"] if hovered else c["surface"]
-            ink = c["muted"] if key == "quit" else c["text"]
-            if key == "quit" and hovered:
-                ink = c["text"]
-            outline = (58, 58, 58) if hovered else c["border"]
-        d.rounded_rectangle(box, radius=radius, fill=fill, outline=outline,
-                            width=edge)
-        d.text(((box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0 - 0.5),
-               label, font=btn_font, anchor="mm", fill=ink)
+            ink = c["text"] if (key != "quit" or hovered) else c["muted"]
+            outline = c["text"] if hovered else c["border"]
+        d.rectangle(box, fill=fill, outline=outline, width=edge)
+        _draw_tracked(d, (box[0] + box[2]) / 2.0,
+                      (box[1] + box[3]) / 2.0 - 0.5,
+                      label.upper(), btn_font, ink, spacing=btn_sp,
+                      align="center")
 
-    # ---- bottom row: caption (frame/time) + keyboard hint ----
+    # ---- bottom row: uppercase caption (frame/time) + tracked hint ----
     status_y = m["label_y"] + m["status_font"] * 0.55
     prefix, time_txt = _caption_parts(caption or "Frame 0 / 0  ·  t = 0.000 s")
+    prefix = prefix.upper()
+    time_txt = time_txt.upper()
+    cap_sp = max(0.4, 0.7 * s)
     sep = "  ·  " if time_txt else ""
     avail = w - pad - pad
     hint_txt = ""
-    hint_w = 0
+    hint_sp = max(0.4, 0.65 * s)
     if not input_mode and w >= int(round(760 * s)) - 20:
-        hint = _fit_bar_text(d, PREVIEW_BAR_LABELS["slider_hint"], small_font,
-                             max(120 * s, w * 0.42))
-        hint_w = d.textlength(hint, font=small_font)
+        hint_max = max(120 * s, w * 0.42)
+        hint = _fit_tracked(d, PREVIEW_BAR_LABELS["slider_hint"], small_font,
+                            hint_max, hint_sp)
+        hint_w = _tracked_width(d, hint, small_font, hint_sp)
         if hint_w < w - 2 * pad - 220 * s:
             hint_txt = hint
             avail = w - 2 * pad - hint_w - int(round(16 * s))
     if prefix:
-        prefix_fit = _fit_bar_text(d, prefix, status_font, max(20, avail))
-        d.text((pad, status_y), prefix_fit, font=status_font, anchor="lm",
-               fill=c["text"])
-        cx = pad + d.textlength(prefix_fit, font=status_font)
-        time_avail = avail - (cx - pad)
+        prefix_fit = _fit_tracked(d, prefix, status_font, max(20, avail),
+                                  cap_sp)
+        _draw_tracked(d, pad, status_y, prefix_fit, status_font, c["text"],
+                      spacing=cap_sp)
+        cx = pad + _tracked_width(d, prefix_fit, status_font, cap_sp)
     else:
         cx = pad
-        time_avail = avail
-    if time_txt and time_avail > 20:
-        d.text((cx, status_y), sep, font=status_font, anchor="lm",
-               fill=c["dim"])
-        cx += d.textlength(sep, font=status_font)
-        time_fit = _fit_bar_text(d, time_txt, status_font,
-                                 max(10, avail - (cx - pad)))
-        d.text((cx, status_y), time_fit, font=status_font, anchor="lm",
-               fill=c["muted"])
+    if time_txt and avail - (cx - pad) > 30:
+        _draw_tracked(d, cx, status_y, sep, status_font, c["dim"],
+                      spacing=cap_sp)
+        cx += _tracked_width(d, sep, status_font, cap_sp)
+        time_fit = _fit_tracked(d, time_txt, status_font,
+                                max(10, avail - (cx - pad)), cap_sp)
+        _draw_tracked(d, cx, status_y, time_fit, status_font, c["muted"],
+                      spacing=cap_sp)
     if hint_txt:
-        d.text((w - pad, status_y), hint_txt, font=small_font, anchor="rm",
-               fill=c["dim"])
+        _draw_tracked(d, w - pad, status_y, hint_txt, small_font, c["dim"],
+                      spacing=hint_sp, align="right")
     return im
 
 
@@ -968,7 +1013,7 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
                     self._edit, _GWLP_WNDPROC,
                     ctypes.cast(self._edit_proc_obj, ctypes.c_void_p))
                 self._edit_font = _gdi.CreateFontW(
-                    -max(10, int(round(13 * scale))), 0, 0, 0, 400, 0, 0, 0,
+                    -max(10, int(round(12 * scale))), 0, 0, 0, 400, 0, 0, 0,
                     1, 0, 0, 5, 0, "Segoe UI")
                 if self._edit_font:
                     _u.SendMessageW(self._edit, _WM_SETFONT,

@@ -81,7 +81,7 @@ from real_time_manim import FramePreview   # add at the top of the file
 FramePreview(Demo).run()   # open the frame preview window (default: slider)
 ```
 
-**What you'll see**: a video window with a 64 px monochrome control bar tucked right beneath it (transparent-white RTM mark, draggable progress bar, white Save PNG, dark Quit), and its status row shows `Frame 0 / 150  ·  t = 0.000 s` live. Drag the bar to sample any frame; in text-box mode (`controls="input"`, a text box plus Jump / Save PNG / Quit) you can type:
+**What you'll see**: a video window with a 64 px hard-edged monochrome control bar tucked right beneath it (transparent-white RTM mark, square scrubber, white SAVE PNG, dark QUIT), and its status row shows `Frame 0 / 150  ·  t = 0.000 s` live. Drag the bar to sample any frame; in text-box mode (`controls="input"`, a text box plus Jump / Save PNG / Quit) you can type:
 
 | Input | Meaning |
 | --- | --- |

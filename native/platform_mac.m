@@ -400,14 +400,12 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     CGFloat trackW = b.size.width - 2.0 * margin;
     if (trackW < 1.0) trackW = 1.0;
     CGFloat cy = NSMidY(b);
-    CGFloat trackH = 10.0;
+    CGFloat trackH = 8.0;
     NSRect track = NSMakeRect(margin, cy - trackH / 2.0, trackW, trackH);
-    NSBezierPath *groove = [NSBezierPath bezierPathWithRoundedRect:track
-                                                           xRadius:5.0
-                                                           yRadius:5.0];
-    [RTMBarColor(32, 32, 32) setFill];
-    [groove fill];
-    [RTMBarColor(46, 46, 46) setStroke];
+    [RTMBarColor(20, 20, 20) setFill];
+    NSRectFill(track);
+    NSBezierPath *groove = [NSBezierPath bezierPathWithRect:NSInsetRect(track, 0.5, 0.5)];
+    [RTMBarColor(58, 58, 58) setStroke];
     [groove setLineWidth:1.0];
     [groove stroke];
 
@@ -415,27 +413,23 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     double frac = last > 0 ? (double)_value / (double)last : 0.0;
     if (frac < 0.0) frac = 0.0;
     if (frac > 1.0) frac = 1.0;
-
     if (frac > 0.002) {
-        NSRect filled = track;
-        filled.size.width = MAX(5.0, trackW * frac);
-        NSBezierPath *bar = [NSBezierPath bezierPathWithRoundedRect:filled
-                                                             xRadius:5.0
-                                                             yRadius:5.0];
+        NSRect filled = NSMakeRect(margin + 1.0, cy - trackH / 2.0 + 1.0,
+                                   MAX(1.0, trackW * frac - 1.0), trackH - 2.0);
         [RTMBarColor(242, 242, 242) setFill];
-        [bar fill];
+        NSRectFill(filled);
     }
 
     CGFloat kx = margin + trackW * frac;
-    NSRect outer = NSMakeRect(kx - 12.0, cy - 12.0, 24.0, 24.0);
-    NSRect gap = NSMakeRect(kx - 10.0, cy - 10.0, 20.0, 20.0);
-    NSRect knob = NSMakeRect(kx - 8.0, cy - 8.0, 16.0, 16.0);
-    [RTMBarColor(58, 58, 58) setFill];
-    [[NSBezierPath bezierPathWithOvalInRect:outer] fill];
+    NSRect outer = NSMakeRect(kx - 8.0, cy - 13.0, 16.0, 26.0);
+    NSRect gap = NSMakeRect(kx - 7.0, cy - 12.0, 14.0, 24.0);
+    NSRect knob = NSMakeRect(kx - 5.0, cy - 10.0, 10.0, 20.0);
+    [RTMBarColor(106, 106, 106) setFill];
+    NSRectFill(outer);
     [RTMBarColor(0, 0, 0) setFill];
-    [[NSBezierPath bezierPathWithOvalInRect:gap] fill];
+    NSRectFill(gap);
     [RTMBarColor(255, 255, 255) setFill];
-    [[NSBezierPath bezierPathWithOvalInRect:knob] fill];
+    NSRectFill(knob);
 }
 
 @end
@@ -458,40 +452,44 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     BOOL down = [[self cell] isHighlighted];
     NSColor *fill, *border, *ink;
     if (_rtmStyle == 1) {
-        fill = down ? RTMBarColor(232, 232, 232) : RTMBarColor(255, 255, 255);
+        fill = down ? RTMBarColor(216, 216, 216) : RTMBarColor(255, 255, 255);
         border = fill;
         ink = RTMBarColor(5, 5, 5);
     } else {
-        fill = down ? RTMBarColor(36, 36, 36) : RTMBarColor(26, 26, 26);
-        border = down ? RTMBarColor(58, 58, 58) : RTMBarColor(46, 46, 46);
-        ink = (_rtmStyle == 2) ? RTMBarColor(155, 155, 155)
+        fill = down ? RTMBarColor(28, 28, 28) : RTMBarColor(17, 17, 17);
+        border = down ? RTMBarColor(242, 242, 242) : RTMBarColor(58, 58, 58);
+        ink = (_rtmStyle == 2) ? (down ? RTMBarColor(242, 242, 242)
+                                      : RTMBarColor(155, 155, 155))
                                : RTMBarColor(242, 242, 242);
     }
     NSRect r = NSInsetRect(b, 0.5, 0.5);
-    NSBezierPath *path = [NSBezierPath bezierPathWithRoundedRect:r
-                                                        xRadius:8.0
-                                                        yRadius:8.0];
     [fill setFill];
-    [path fill];
+    NSRectFill(r);
+    NSBezierPath *outline = [NSBezierPath bezierPathWithRect:r];
     [border setStroke];
-    [path setLineWidth:1.0];
-    [path stroke];
+    [outline setLineWidth:1.0];
+    [outline stroke];
 
     NSMutableParagraphStyle *ps = [[NSMutableParagraphStyle alloc] init];
     [ps setAlignment:NSTextAlignmentCenter];
     NSDictionary *attrs = @{
-        NSFontAttributeName: [NSFont systemFontOfSize:12.0
-                                               weight:NSFontWeightSemibold],
+        NSFontAttributeName: [NSFont systemFontOfSize:11.0
+                                               weight:NSFontWeightBold],
         NSForegroundColorAttributeName: ink,
         NSParagraphStyleAttributeName: ps,
+        NSKernAttributeName: @0.85,
     };
     NSString *title = [self title] ?: @"";
-    NSSize ts = [title sizeWithAttributes:attrs];
+    NSAttributedString *as = [[NSAttributedString alloc] initWithString:title
+                                                             attributes:attrs];
+    NSSize ts = [as size];
     NSPoint pt = NSMakePoint((b.size.width - ts.width) / 2.0,
                              (b.size.height - ts.height) / 2.0);
-    [title drawAtPoint:pt withAttributes:attrs];
+    [as drawAtPoint:pt];
+    [as release];
     [ps release];
 }
+
 @end
 
 @interface RTMPreviewBar : NSObject <NSWindowDelegate, NSTextFieldDelegate> {
@@ -557,9 +555,9 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 
 - (void)styleEditFocused:(BOOL)focused {
     if (!_edit) return;
-    [_edit.layer setBorderColor:(focused ? RTMBarColor(242, 242, 242)
-                                         : RTMBarColor(46, 46, 46)).CGColor];
-    [_edit.layer setBorderWidth:(focused ? 1.5 : 1.0)];
+    [_edit.layer setBorderColor:(focused ? RTMBarColor(255, 255, 255)
+                                         : RTMBarColor(58, 58, 58)).CGColor];
+    [_edit.layer setBorderWidth:(focused ? 2.0 : 1.0)];
 }
 
 - (BOOL)createWithFrames:(int)frames mode:(int)slider title:(const char *)title {
@@ -607,24 +605,24 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [_edit setDrawsBackground:NO];
     [_edit setEditable:YES];
     [_edit setSelectable:YES];
-    [_edit setFont:[NSFont systemFontOfSize:13.0 weight:NSFontWeightRegular]];
+    [_edit setFont:[NSFont systemFontOfSize:12.0 weight:NSFontWeightSemibold]];
     [_edit setTextColor:RTMBarColor(242, 242, 242)];
-    [_edit setPlaceholderString:@"Frame / time / ±step  ·  Enter to jump"];
+    [_edit setPlaceholderString:@"FRAME / TIME / ±STEP  ·  ENTER TO JUMP"];
     [_edit setFocusRingType:NSFocusRingTypeNone];
     [_edit setTarget:self];
     [_edit setAction:@selector(submit:)];
     [_edit setDelegate:self];
     [_edit setWantsLayer:YES];
-    [_edit.layer setCornerRadius:8.0];
+    [_edit.layer setCornerRadius:0.0];
     [_edit.layer setBackgroundColor:RTMBarColor(18, 18, 18).CGColor];
     [_edit.layer setBorderWidth:1.0];
-    [_edit.layer setBorderColor:RTMBarColor(46, 46, 46).CGColor];
+    [_edit.layer setBorderColor:RTMBarColor(58, 58, 58).CGColor];
     [_edit.layer setMasksToBounds:YES];
     [content addSubview:_edit];
     [_edit release];
 
     _jump = [[RTMBarButton alloc] initWithFrame:NSZeroRect];
-    [_jump setTitle:@"Jump"];
+    [_jump setTitle:@"JUMP"];
     [_jump setBordered:NO];
     [_jump setButtonType:NSButtonTypeMomentaryChange];
     [_jump setRtmStyle:1];
@@ -636,7 +634,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [_jump release];
 
     _save = [[RTMBarButton alloc] initWithFrame:NSZeroRect];
-    [_save setTitle:@"Save PNG"];
+    [_save setTitle:@"SAVE PNG"];
     [_save setBordered:NO];
     [_save setButtonType:NSButtonTypeMomentaryChange];
     [_save setRtmStyle:(_sliderMode ? 1 : 0)];
@@ -646,7 +644,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [_save release];
 
     _quit = [[RTMBarButton alloc] initWithFrame:NSZeroRect];
-    [_quit setTitle:@"Quit"];
+    [_quit setTitle:@"QUIT"];
     [_quit setBordered:NO];
     [_quit setButtonType:NSButtonTypeMomentaryChange];
     [_quit setRtmStyle:2];
@@ -666,11 +664,11 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [_captionLabel setDrawsBackground:NO];
     [_captionLabel setEditable:NO];
     [_captionLabel setSelectable:NO];
-    [_captionLabel setFont:[NSFont systemFontOfSize:12.0
-                                          weight:NSFontWeightRegular]];
+    [_captionLabel setFont:[NSFont systemFontOfSize:11.0
+                                          weight:NSFontWeightSemibold]];
     [_captionLabel setTextColor:RTMBarColor(242, 242, 242)];
     [_captionLabel setLineBreakMode:NSLineBreakByTruncatingTail];
-    [_captionLabel setStringValue:@"Frame 0 / 0  ·  t = 0.000 s"];
+    [_captionLabel setStringValue:@"FRAME 0 / 0  ·  T = 0.000 S"];
     [content addSubview:_captionLabel];
     [_captionLabel release];
 
@@ -679,12 +677,12 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     [_hintLabel setDrawsBackground:NO];
     [_hintLabel setEditable:NO];
     [_hintLabel setSelectable:NO];
-    [_hintLabel setFont:[NSFont systemFontOfSize:10.0
-                                          weight:NSFontWeightRegular]];
+    [_hintLabel setFont:[NSFont systemFontOfSize:9.0
+                                          weight:NSFontWeightSemibold]];
     [_hintLabel setTextColor:RTMBarColor(110, 110, 110)];
     [_hintLabel setAlignment:NSTextAlignmentRight];
     [_hintLabel setLineBreakMode:NSLineBreakByTruncatingTail];
-    [_hintLabel setStringValue:@"Drag to scrub  ·  ←/→ step  ·  Space play  ·  S save  ·  Q quit"];
+    [_hintLabel setStringValue:@"DRAG TO SCRUB  ·  ←/→ STEP  ·  SPACE PLAY  ·  S SAVE  ·  Q QUIT"];
     [content addSubview:_hintLabel];
     [_hintLabel release];
 
@@ -840,12 +838,14 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     if (!_captionLabel) return;
     NSString *s = text ? [NSString stringWithUTF8String:text] : @"";
     if (!s) s = @"";
+    s = [s uppercaseString];
     NSMutableAttributedString *a = [[NSMutableAttributedString alloc]
         initWithString:s
             attributes:@{
-                NSFontAttributeName: [NSFont systemFontOfSize:12.0
-                                                       weight:NSFontWeightRegular],
+                NSFontAttributeName: [NSFont systemFontOfSize:11.0
+                                                       weight:NSFontWeightSemibold],
                 NSForegroundColorAttributeName: RTMBarColor(242, 242, 242),
+                NSKernAttributeName: @0.7,
             }];
     NSRange dot = [s rangeOfString:@"  ·  " options:NSBackwardsSearch];
     if (dot.location != NSNotFound) {
