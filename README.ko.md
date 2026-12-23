@@ -64,11 +64,6 @@ python -c "import real_time_manim"            # 스모크 테스트
 # 선택: 다른 아키텍처 또는 소스 체크아웃에서 재빌드
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # 런타임 (Debian/Ubuntu)
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # 빌드할 때만
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # 스모크 테스트
 ```
 
 **데스크톱이 없는** 머신(서버, 컨테이너, 순수 SSH 세션)은 표시할 화면이 없어
