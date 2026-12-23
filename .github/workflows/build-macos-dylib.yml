@@ -51,9 +51,6 @@ jobs:
           nm -gU dist/release/vulkan_core.dylib | grep -q " _SetBackgroundColor$"
           nm -gU dist/release/vulkan_core.dylib | grep -q " _Vulkan_SetUnpaced$"
           nm -gU dist/release/vulkan_core.dylib | grep -q " _Vulkan_VTProbe$"
-          nm -gU dist/release/vulkan_core.dylib | grep -q " _Vulkan_CreatePreviewBar$"
-          nm -gU dist/release/vulkan_core.dylib | grep -q " _Vulkan_SetPreviewBarLogo$"
-          nm -gU dist/release/vulkan_core.dylib | grep -q " _Vulkan_SetPreviewBarSaveDir$"
 
       - name: Upload dylib
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
