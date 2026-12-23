@@ -78,11 +78,11 @@ IO:  読み戻し → ffmpeg（録画中）
 
 ## ハードな制約
 
-- **1920×1080@60**：解像度とフレームレートは固定。他の値は修正されて印が出ます。
+- **出力形式**：既定は 1920×1080@60。320–7680 px の偶数辺（面積 ≤ 33.2 Mpx）と 1–240 の整数 fps を受け付け、テスト済みマトリクス外では warning を 1 回、異常値では `OutputFormatError` を出します。
 - **プロセスに 1 ウィンドウ**：ネイティブな Vulkan 状態はプロセスグローバル。並列録画は複数プロセスです。
 - **mesh にピクセル単位の透明ソートなし**：同一平面の半透明ジオメトリは提出順でブレンド。
 - **状態を持つアニメーション**：`Rotate`、`SpeedModifier`、アップデータ付き、外部状態依存の `interpolate_mobject` は任意シークで純関数の意味を保証できません。
-- **macOS**：MoltenVK 必須。新しいネイティブ機能（bloom、lit mesh、painter 深度）は Mac で実行時検証すべきです。
+- **macOS**：MoltenVK が必要（`brew install molten-vk`）。bloom、lit mesh、painter depth は 2.0.14 で macOS 上検証済み。dylib に無い任意のバッチ加速は Python パスへ自動フォールバックします。
 - **ffmpeg**：録画には `PATH` に必要。
 
 ## よくあるボトルネック
@@ -92,7 +92,7 @@ IO:  読み戻し → ffmpeg（録画中）
 | テキストが多いと遅い | 毎フレームグリフを再コンパイル/再送信 | キャッシュを使う。毎フレームの `Text` 再構築を避ける |
 | 曲面が遅い | painter が面ごとに送信 | `MeshBatch.from_surface` / `RTM_AUTO_DEPTH` |
 | 録画のフレーム数が違う | `duration*fps` 推算 | `Timeline.frame_times` を使う |
-| 並列チャンクの境が飛ぶ | H.264 の I フレーム量子化 | 中間を非可逆にし、同一キーフレームで比較 |
+| 並列チャンクの境が飛ぶ | H.264 の I フレーム量子化 | 中間を無損にする、または同一キーフレームで比較 |
 | 画面の半分が消える | 頂点数が `MAX_VERTICES` 超 | シーン分割 / bezier の分割数を下げる |
 | mac で起動しない | MoltenVK 無し | `brew install molten-vk` |
 

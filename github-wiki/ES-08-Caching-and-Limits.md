@@ -78,11 +78,11 @@ Qué significa:
 
 ## Restricciones duras
 
-- **1920×1080@60**: resolución y tasa fijadas; otros valores se corrigen con un aviso.
+- **Formato de salida**: por defecto 1920×1080@60; se acepta cualquier lado par de 320–7680 px (área ≤ 33.2 Mpx) y cualquier fps entero de 1–240, con un aviso fuera de la matriz probada y `OutputFormatError` para valores absurdos.
 - **Una ventana por proceso**: el estado Vulkan nativo es global al proceso; la grabación paralela usa múltiples procesos.
 - **Sin orden de transparencia por píxel para mallas**: la geometría translúcida coplanar se mezcla en orden de sumisión.
 - **Animaciones con estado**: `Rotate`, `SpeedModifier`, las que traen updaters y los `interpolate_mobject` a medida que dependen de estado externo no garantizan semántica de función pura para seeks arbitrarios.
-- **macOS**: necesita MoltenVK; las funciones nativas nuevas (bloom, lit mesh, profundidad del painter) deberían validarse en runtime sobre una Mac.
+- **macOS**: necesita MoltenVK (`brew install molten-vk`); bloom, lit mesh y profundidad del painter están verificados en macOS en 2.0.14; las aceleraciones opcionales ausentes del dylib vuelven automáticamente a rutas Python.
 - **ffmpeg**: requerido en `PATH` para grabar.
 
 ## Cuellos de botella habituales

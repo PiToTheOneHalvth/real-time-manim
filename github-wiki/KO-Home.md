@@ -45,9 +45,9 @@ Vulkan 렌더 패스
 ## 알아 둘 사실
 
 - **데이터 모델은 ManimCE**: RTM은 `setup()` / `construct()` / `tear_down()`만 호출하고, `Scene.render()`는 결코 구동하지 않습니다.
-- **출력은 1920×1080@60 고정**, 창은 프로세스당 하나.
+- **출력은 기본 1920×1080@60**이며 설정 가능(320–7680 px 짝수 변, 면적 ≤ 33.2 Mpx, 1–240 정수 fps). 창은 프로세스당 하나.
 - **씬은 주소 지정 가능**: `FrameServer`는 `construct()`를 한 번만 실행하고, 이후 `render_frame(t)`는 O(1).
 - **녹화는 그림 경로 공유**: `fast_record_scene`은 읽어온 픽셀을 ffmpeg에 흘려주는 것뿐입니다.
 - **코드가 문서**: 각 장의 끝에 핵심 파일을 적어 둡니다. 의심스러우면 코드를 읽으세요.
 
-> 설치: `pip install -U real-time-manim`. macOS는 `brew install molten-vk`도 필요하고, 녹화에는 `ffmpeg`가 필요합니다.
+> 설치: `pip install -U real-time-manim`. macOS는 `brew install molten-vk`도 필요하고, Linux는 X11/XWayland와 `libvulkan1` / `libxcb1`이 필요합니다(2.0.14 sdist에는 미리 빌드된 x86-64 `vulkan_core.so` 동봉). 녹화에는 `ffmpeg`가 필요합니다.

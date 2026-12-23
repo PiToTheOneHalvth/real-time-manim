@@ -4,7 +4,7 @@
 
 ## 初始化
 
-`Render_Init`（Windows 的 `Vulkan_InitEx` / macOS 的 MoltenVK）按順序創建：
+`Render_Init`（Windows 的 `Vulkan_InitEx` / Linux 的 XCB/X11 / macOS 的 MoltenVK）按順序創建：
 
 ```text
 instance → surface → physical device → logical device
@@ -19,7 +19,7 @@ instance → surface → physical device → logical device
 - swapchain 格式：`B8G8R8A8_UNORM`
 - MSAA：Windows 8×，macOS/MoltenVK 4×（Metal 上限）
 - 深度：`D32_SFLOAT`
-- 輸出：1920×1080，60fps
+- 輸出：預設 1920×1080@60fps（可透過 `MLWindow(w, h, fps=)` 設定）
 
 ## Render pass
 
@@ -110,6 +110,7 @@ draw solid[n1..n2) → bind texture → draw image 2
 
 - `Vulkan_RequestReadback` 標記下一幀在 present 前拷貝；
 - `Platform_RecordReadbackCopy`（Windows）或 MoltenVK 的兩階段路徑把 swapchain 拷到 host-visible staging buffer；
+- Windows 與 Linux 共用 `native/readback_common.c`（request + readback 環/槽）；macOS 走 MoltenVK 兩階段路徑；
 - Python `SaveScreenshotRaw` / `SaveScreenshotRawBGRA` 取像素；
 - 行 stride 可能帶 padding，編碼/寫 PNG 時要按 `row_bytes` 處理。
 
@@ -128,4 +129,5 @@ draw solid[n1..n2) → bind texture → draw image 2
 - `native/vulkan_draw.c`：命令回放、頂點上傳、命令緩衝錄製、present
 - `native/vulkan_texture.c`：圖片紋理與交錯繪製
 - `native/vulkan_post.c`：bloom/tonemap
-- `native/platform.c` / `native/platform_mac.m`：平台入口、讀回
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`：平台入口、讀回
+- `native/readback_common.c`, `native/draw_state.c`

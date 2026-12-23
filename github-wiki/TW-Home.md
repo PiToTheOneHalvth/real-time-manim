@@ -45,9 +45,9 @@ swapchain → present / readback → ffmpeg / PNG
 ## 幾個關鍵事實
 
 - **數據模型是 ManimCE**：RTM 調用 `setup()` / `construct()` / `tear_down()`，不驅動 `Scene.render()`。
-- **輸出固定 1920×1080@60**，一個進程一個 `MLWindow`。
+- **預設輸出 1920×1080@60** 且可設定（任意 320–7680 px 偶數邊長、面積 ≤ 33.2 Mpx、1–240 整數 fps），一個進程一個 `MLWindow`。
 - **場景可尋址**：`FrameServer` 只跑一次 `construct()`，之後 `render_frame(t)` 是 O(1)。
 - **記錄與渲染共用同一套繪製路徑**：`fast_record_scene` 只是把讀回的像素接到 ffmpeg。
 - **源碼即文檔**：每章末尾給出關鍵文件，遇到實現細節以源碼為準。
 
-> 安裝：`pip install -U real-time-manim`。macOS 另需 `brew install molten-vk`；錄製需要 `ffmpeg`。
+> 安裝：`pip install -U real-time-manim`。macOS 另需 `brew install molten-vk`；Linux 需要 X11/XWayland、`libvulkan1` 和 `libxcb1`（2.0.14 的 sdist 已內建預先編譯的 x86-64 `vulkan_core.so`）；錄製需要 `ffmpeg`。

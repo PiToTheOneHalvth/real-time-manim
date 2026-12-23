@@ -82,7 +82,7 @@ Meaning:
 - **One window per process**: native Vulkan state is process-global; parallel recording uses multiple processes.
 - **No per-pixel transparency sort for meshes**: coplanar translucent geometry blends in submission order.
 - **Stateful animations**: `Rotate`, `SpeedModifier`, animations with updaters, and custom `interpolate_mobject` that depends on outside state cannot guarantee pure-function semantics for arbitrary seeks.
-- **macOS**: needs MoltenVK; newer native features (bloom, lit mesh, painter depth) should be validated at runtime on a Mac.
+- **macOS**: needs MoltenVK (`brew install molten-vk`); bloom, lit mesh and painter depth are verified on macOS in 2.0.14; optional batching helpers missing from the dylib fall back to Python paths automatically.
 - **ffmpeg**: required on `PATH` for recording.
 
 ## Common bottlenecks

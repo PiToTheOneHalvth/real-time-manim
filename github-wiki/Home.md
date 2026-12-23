@@ -48,4 +48,4 @@ swapchain → present / readback → ffmpeg / PNG
 - **Recording shares the render path**: `fast_record_scene` simply feeds readback pixels to ffmpeg.
 - **The source is the documentation**: each chapter ends with the files that matter; when in doubt, read the code.
 
-> Install: `pip install -U real-time-manim`. On macOS also `brew install molten-vk`; recording needs `ffmpeg`.
+> Install: `pip install -U real-time-manim`. On macOS also `brew install molten-vk`; on Linux use X11/XWayland with `libvulkan1` and `libxcb1` (the 2.0.14 sdist includes a prebuilt x86-64 `vulkan_core.so`); recording needs `ffmpeg`.

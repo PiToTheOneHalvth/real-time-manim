@@ -32,8 +32,9 @@ fast_record_scene(SceneCls, out.mp4)
 ## ffmpeg pipe
 
 - रिकॉर्डिंग एक ffmpeg उप-प्रक्रिया खोलती है और staging buffer के पिक्सेल सीधे stdin पर लिखती है;
-- डिफ़ॉल्ट स्वरूप BGRA (Windows) या BGR24 (पुराना native fallback);
+- fast record Windows/Linux पर साझा zero-copy readback ring से BGRA पिक्सेल पढ़ता है; macOS डिफ़ॉल्ट रूप से VideoToolbox (`RTM_MAC_VT=0` से x264 pipe) उपयोग करता है, और hidden रिकॉर्डिंग डिफ़ॉल्ट रूप से present छोड़ देती है (`RTM_NO_PRESENT=0`); पुराना BGR24/BMP केवल fallback है;
 - एन्कोडर के आर्ग्युमेंट `window/recording.py::fast_pipe_ffmpeg_args` में रहते हैं;
+- हार्डवेयर एन्कोडर opt-in हैं: `encoder=` / `RTM_VIDEO_ENCODER` (`h264_nvenc`, `h264_qsv`, `h264_vaapi`, `h264_videotoolbox`); `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` से ट्यून करें;
 - `ffmpeg` `PATH` में होना चाहिए, वरना साफ़-साफ़ त्रुटि मिलती है।
 
 `_finish_fast_record` stdin बंद करके एन्कोडर के निकलने का इंतज़ार करता है; `close()` का क्रम गारंटी देता है कि Vulkan तोड़ने से एन्कोडिंग पूरा हो चुका हो।
@@ -109,7 +110,7 @@ workers `add_sound` के cues और `play(subcaption=...)` की प्र�
 
 - प्रति प्रक्रिया एक `MLWindow`; समानांतरता का मतलब कई प्रक्रियाएँ है, कई विंडो नहीं।
 - `jobs=N` के workers हर एनिमेशन का `finish()` / `clean_up_from_scene()` नहीं चलाते; ऐसी दृश्य जो उन प्रभावों पर निर्भर हों, उनके लिए `jobs=None` रखो।
-- fast record 60 fps पर जमा, आउटपुट सदा 1920×1080।
+- fast record माँगे गए `width=`/`height=`/`fps=` का पालन करता है; डिफ़ॉल्ट 1920×1080 @ 60fps है।
 - `cleanup=True` केवल इस रन का अस्थायी आउटपुट हटाता है, साझा `media/Tex` / `media/texts` कैश को कभी नहीं।
 
 ## मुख्य फ़ाइलें

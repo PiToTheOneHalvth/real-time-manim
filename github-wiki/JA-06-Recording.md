@@ -32,8 +32,9 @@ fast_record_scene(SceneCls, out.mp4)
 ## ffmpeg パイプ
 
 - 録画は ffmpeg のサブプロセスを開き、staging buffer のピクセルを直接 stdin へ書き込む；
-- 既定フォーマットは BGRA（Windows）または BGR24（古いネイティブのフォールバック）；
+- fast record は Windows/Linux で共有 zero-copy readback リングから BGRA ピクセルを読み、macOS は既定で VideoToolbox を使います（`RTM_MAC_VT=0` で x264 pipe）。隠し録画は既定で present を省略（`RTM_NO_PRESENT=0` で無効化）。旧 BGR24/BMP 経路はフォールバックのみ；
 - エンコーダ引数は `window/recording.py::fast_pipe_ffmpeg_args` にある；
+- ハードウェアエンコーダーは明示指定時のみ：`encoder=` / `RTM_VIDEO_ENCODER`（`h264_nvenc`、`h264_qsv`、`h264_vaapi`、`h264_videotoolbox`）。`crf` / `preset` / `bitrate` / `threads` / `vaapi_device` で調整；
 - `ffmpeg` は `PATH` に必要。無い場合は明示的なエラーになります。
 
 `_finish_fast_record` は stdin を閉じてエンコーダの終了を待ちます。`close()` の順序により、Vulkan を壊す前にエンコードが終わることが保証されます。
@@ -109,7 +110,7 @@ worker は `add_sound` のキューと `play(subcaption=...)` の条目を `.sou
 
 - ウィンドウはプロセスに 1 つ。並列は複数ウィンドウではなく複数プロセスです。
 - `jobs=N` の worker は各アニメーションの `finish()` / `clean_up_from_scene()` を実行しません。この副作用に依存するシーンは `jobs=None` を使ってください。
-- fast record はフレームレート固定 60、出力は常に 1920×1080。
+- fast record は指定した `width=`/`height=`/`fps=` に従い、既定は 1920×1080 @ 60fps です。
 - `cleanup=True` は今回の実行の一時的な出力だけを消し、`media/Tex` / `media/texts` のキャッシュには触れません。
 
 ## 主要ファイル

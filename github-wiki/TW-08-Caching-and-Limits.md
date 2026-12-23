@@ -78,11 +78,11 @@ IO： 讀回 → ffmpeg（錄製時）
 
 ## 硬約束
 
-- **1920×1080@60**：分辨率、幀率寫死；傳其他值會被糾正並打印提示。
+- **輸出格式**：預設 1920×1080@60；任何 320–7680 px 的偶數邊長（面積 ≤ 33.2 Mpx）與 1–240 的整數幀率都會被接受，測試矩陣之外印出一條 warning，離譜值拋 `OutputFormatError`。
 - **一個進程一個窗口**：原生 Vulkan 狀態是進程全局的；並行錄製靠多進程。
 - **透明 mesh 無逐像素排序**：共面半透明仍按提交順序。
 - **有狀態動畫**：`Rotate`、`SpeedModifier`、帶 updater 的動畫、依賴外部狀態的自定義 `interpolate_mobject` 不能保證任意 seek 的純函數語義。
-- **macOS**：需要 MoltenVK；新的 native 特性（bloom、lit mesh、painter depth）需在 mac 上做運行時驗證。
+- **macOS**：需要 MoltenVK（`brew install molten-vk`）；bloom、lit mesh、painter depth 已在 2.0.14 的 macOS 上驗證；dylib 中缺少的可選批次加速會自動回退到 Python 路徑。
 - **ffmpeg**：錄製必須安裝並在 `PATH`。
 
 ## 常見瓶頸

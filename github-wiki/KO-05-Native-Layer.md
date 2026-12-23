@@ -4,7 +4,7 @@
 
 ## 초기화
 
-`Render_Init`(Windows에서는 `Vulkan_InitEx`로 노출, macOS는 MoltenVK)가 순서대로 만듭니다:
+`Render_Init`(Windows에서는 `Vulkan_InitEx`로 노출, Linux는 XCB/X11, macOS는 MoltenVK)가 순서대로 만듭니다:
 
 ```text
 instance → surface → physical device → logical device
@@ -19,7 +19,7 @@ instance → surface → physical device → logical device
 - 스왑체인 포맷: `B8G8R8A8_UNORM`
 - MSAA: Windows 8×, macOS/MoltenVK 4×(Metal 상한)
 - 깊이: `D32_SFLOAT`
-- 출력: 1920×1080, 60fps
+- 출력: 기본 1920×1080@60fps (`MLWindow(w, h, fps=)`로 설정 가능)
 
 ## 렌더 패스
 
@@ -110,6 +110,7 @@ draw solid[n1..n2) → bind texture → draw image 2
 
 - `Vulkan_RequestReadback`이 다음 프레임을 present 전에 복사하도록 표시;
 - `Platform_RecordReadbackCopy`(Windows) 또는 MoltenVK의 2단계 경로가 swapchain을 host-visible staging 버퍼로 복사;
+- Windows와 Linux는 `native/readback_common.c`(request + readback 링/슬롯)를 공유하고 macOS는 MoltenVK 2단계 경로;
 - Python의 `SaveScreenshotRaw` / `SaveScreenshotRawBGRA`가 픽셀을 가져감;
 - 행 stride에 padding이 붙을 수 있으니, 인코딩/PNG 쓰기는 `row_bytes`를 지킬 것.
 
@@ -128,4 +129,5 @@ draw solid[n1..n2) → bind texture → draw image 2
 - `native/vulkan_draw.c`: 명령 재생, 정점 전송, 커맨드 버퍼 기록, present
 - `native/vulkan_texture.c`: 이미지 텍스처와 인터리브 드로잉
 - `native/vulkan_post.c`: bloom/톤매핑
-- `native/platform.c` / `native/platform_mac.m`: 플랫폼 진입점, 읽어오기
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`: 플랫폼 진입점, 읽어오기
+- `native/readback_common.c`, `native/draw_state.c`

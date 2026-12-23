@@ -16,7 +16,7 @@ RTM は ManimCE の「演出家」役と Vulkan の「ラスタライザ」役�
   └─ Scene / Mobject / Animation   （ManimCE データモデル）
        └─ MLWindow                  （RTM ウィンドウ + ネイティブバインディング）
             ├─ sync / paint          （Python 側：順序・投影・コマンド）
-            └─ vulkan_core.dll/.dylib （ネイティブ側：Vulkan）
+            └─ vulkan_core.dll/.dylib/.so （ネイティブ側：Vulkan）
 ```
 
 ## コンポーネント
@@ -27,7 +27,7 @@ RTM は ManimCE の「演出家」役と Vulkan の「ラスタライザ」役�
 | ウィンドウと描画 | `real_time_manim/window/` | `MLWindow`、`sync`、描画キュー、録画 |
 | 送信器 | `real_time_manim/render/` | 図形/テキスト/画像/メッシュをネイティブコマンドへ変換 |
 | ネイティブ層 | `native/` | Vulkan 初期化、パイプライン、頂点構築、読み戻し、ポスト処理 |
-| プラットフォーム層 | `native/platform.c`, `native/platform_mac.m` | Win32 / Cocoa + MoltenVK |
+| プラットフォーム層 | `native/platform.c`, `native/platform_linux.c`, `native/platform_mac.m` | Win32 / Linux (X11/XCB) / Cocoa + MoltenVK |
 
 ## 5 つの実行モード
 
@@ -39,12 +39,14 @@ RTM は ManimCE の「演出家」役と Vulkan の「ラスタライザ」役�
 | ライブ録画 | `record_scene` | 表示ウィンドウ、描画スレッドがフレームをサンプリング |
 | 並列録画 | `jobs=N` | マルチプロセスで分割し、最後に非可逆なしで結合 |
 
+`FramePreview` は同じフレームグリッドの上にスライダー/ターミナルの対話スクラブ UI を提供します。
+
 ## 設計上のトレードオフ
 
 1. **フレームアドレス可能性を最優先**：シーンはタイムラインになり、任意の `t` は 0 から再生し直さず直接評価できます。
 2. **描画経路は単一**：ライブ・スチール・録画・並列 worker はいずれも `sync → paint → native` を通るため、プレビューと本番動画が食い違いません。
 3. **プロセスに 1 ウィンドウ**：ネイティブな Vulkan の状態はプロセスグローバル（`g_inst` / `g_dev` / `g_swapchain`）で、複数ウィンドウは未対応です。
-4. **出力固定**：1920×1080@60 は解像度に起因する不具合のクラスをまるごと消します。小さくしたければ描画後に縮小してください。
+4. **明示的な出力**：サイズとフレームレートは API が決めます（`MLWindow(w, h, fps=)` またはレコーダーの `width=`/`height=`/`fps=`）。既定は 1920×1080@60 で、テスト済みマトリクス外の合法な組み合わせには warning が 1 行出ます。
 5. **ManimCE 互換**：`finish()`、`clean_up_from_scene()`、アップデータ、`z_index` はできる限り CE のセマンティクスに従います。
 
 ## コードマップ
@@ -61,6 +63,7 @@ real_time_manim/
     paint.py           # mobject 単位 → ネイティブ Add* 送信器
     paint_order.py     # CE の描画順と _PaintQueue
     play.py            # play ループ、タイムライン描画、静的レイヤー
+    fast_surface.py    # 密な Surface GPU バッチ + 高速な剛体 Rotate
     recording.py       # スクリーンショット、ffmpeg パイプ、録画ライフサイクル
   render/              # 図形/テキスト/画像の送信、シェーディング、キャッシュ
 native/
@@ -68,7 +71,9 @@ native/
   vulkan_draw.c        # コマンド再生、頂点転送、コマンドバッファー記録
   vulkan_texture.c     # 画像テクスチャパイプラインとインターリーブ描画
   vulkan_post.c        # bloom / トーンマップの後処理
-  platform.c/.m        # プラットフォームエントリ、シェインプール、読み戻し
+  platform.c/.m/.linux.c        # プラットフォームエントリ、シェインプール、読み戻し
+  readback_common.c    # Windows/Linux 共有 readback リング
+  draw_state.c         # 共有プリミティブキュー + 高速 run 送信
 ```
 
 > 次章は `Scene` のライフサイクルと `MLWindow` から始めます。

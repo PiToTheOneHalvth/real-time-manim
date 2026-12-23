@@ -16,7 +16,7 @@ RTM 把 ManimCE 的場景「導演」與 Vulkan 的「光柵化」拆開：
   └─ Scene / Mobject / Animation   （ManimCE 數據模型）
        └─ MLWindow                  （RTM 窗口 + 原生綁定）
             ├─ sync / paint          （Python 側：順序、投影、命令）
-            └─ vulkan_core.dll/.dylib（原生側：Vulkan）
+            └─ vulkan_core.dll/.dylib/.so（原生側：Vulkan）
 ```
 
 ## 組件
@@ -27,7 +27,7 @@ RTM 把 ManimCE 的場景「導演」與 Vulkan 的「光柵化」拆開：
 | 窗口與繪製 | `real_time_manim/window/` | `MLWindow`、`sync`、paint queue、錄製 |
 | 發送器 | `real_time_manim/render/` | 把 shape/text/image/mesh 轉成原生命令 |
 | 原生層 | `native/` | Vulkan 初始化、管線、頂點構建、讀回、後處理 |
-| 跨平台平台層 | `native/platform.c`, `native/platform_mac.m` | Win32 / Cocoa + MoltenVK |
+| 跨平台平台層 | `native/platform.c`, `native/platform_linux.c`, `native/platform_mac.m` | Win32 / Linux (X11/XCB) / Cocoa + MoltenVK |
 
 ## 五種執行方式
 
@@ -39,12 +39,14 @@ RTM 把 ManimCE 的場景「導演」與 Vulkan 的「光柵化」拆開：
 | 實時錄製 | `record_scene` | 可見窗口，渲染線程抓幀 |
 | 並行錄製 | `jobs=N` | 多進程分段，最後無損拼接 |
 
+`FramePreview` 在同一套幀網格上提供滑塊/終端互動式拖幀介面。
+
 ## 設計取捨
 
 1. **幀可尋址優先**：一個場景先變成時間線，任意 `t` 都能直接求值，不要求從 0 重放。
 2. **單一繪製路徑**：實時、截圖、錄製、並行 worker 都走 `sync → paint → native`，避免「預覽和成片不一樣」。
 3. **一個進程一個窗口**：原生 Vulkan 狀態是進程全局的（`g_inst` / `g_dev` / `g_swapchain`），多窗口尚未支持。
-4. **固定輸出**：1920×1080@60，減少分辨率相關的隱藏 bug；需要低清請在渲染後縮放。
+4. **顯式輸出**：尺寸與幀率由 API 決定（`MLWindow(w, h, fps=)` 或錄製器的 `width=`/`height=`/`fps=`），預設 1920×1080@60；不在測試矩陣內的合法組合會印出一條 warning。
 5. **ManimCE 兼容**：動畫的 `finish()`、`clean_up_from_scene()`、updater、`z_index` 等語義儘量按 CE 執行。
 
 ## 代碼地圖
@@ -61,6 +63,7 @@ real_time_manim/
     paint.py           # 具體 mobject → native Add* 發送器
     paint_order.py     # CE 繪製順序與 _PaintQueue
     play.py            # play 循環、時間線渲染、靜態層
+    fast_surface.py    # 密集 Surface GPU 批次 + 快速剛體 Rotate
     recording.py       # 截圖、ffmpeg pipe、錄製生命週期
   render/              # shape/text/image 發送、shading、緩存
 native/
@@ -68,7 +71,9 @@ native/
   vulkan_draw.c        # 命令回放、頂點上傳、命令緩衝錄製
   vulkan_texture.c     # 圖片紋理管線與交錯繪製
   vulkan_post.c        # bloom/tonemap 後處理
-  platform.c/.m        # 平台入口、形狀池、讀回
+  platform.c/.m/.linux.c        # 平台入口、形狀池、讀回
+  readback_common.c    # Windows/Linux 共用 readback 環
+  draw_state.c         # 共用圖元佇列 + 快速 run 發送
 ```
 
 > 下一章從 `Scene` 的生命週期和 `MLWindow` 開始。

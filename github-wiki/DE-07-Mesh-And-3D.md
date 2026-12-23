@@ -39,6 +39,8 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` backt ein gewöhnliches `Surface` zu einem indexierten Batch; `MeshMobject.from_surface(...)` macht das Mesh zum Szenenmobject, `shift/rotate/scale/.animate` bewegen es wirklich.
 
+**Dichter `Surface`-Fast-Path (2.0.14):** dichte `Surface`-Wurzeln lassen sich über `window/fast_surface.py` (`AddMesh`) GPU-batchen, und ein starres `Rotate` aktualisiert ein zusammenhängendes Face-Array (`manim/animation/rotation.py`); nicht-starre oder eigene Pfade bleiben beim Standard-Transform.
+
 ## Native indexierte Einreichung
 
 Der aktuelle native Pfad reicht pro Quad **4 Vertexe + 6 uint32-Indizes** ein:
@@ -116,4 +118,5 @@ Mit `RTM_AUTO_DEPTH=1` versucht `depth_mesh.py`, `Surface`-Wurzeln, die "opak, f
 - `real_time_manim/mesh.py`: `MeshBatch`, `MeshGroup`, `from_surface`, indexierte/belichtete Konstruktion
 - `real_time_manim/mesh_mobject.py`: `MeshMobject`, Szenentransformationen
 - `real_time_manim/window/depth_mesh.py`: `RTM_AUTO_DEPTH`
+- `real_time_manim/window/fast_surface.py`: dichter Surface-GPU-Batch + schnelles starres Rotate
 - `native/vulkan_draw.c`, `native/platform.c`: `AddMesh*` und die lit-Pipeline

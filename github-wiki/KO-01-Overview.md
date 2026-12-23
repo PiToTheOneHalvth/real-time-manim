@@ -16,7 +16,7 @@ RTM은 ManimCE의 "연출" 역할과 Vulkan의 "래스터라이즈" 역할을 �
   └─ Scene / Mobject / Animation   (ManimCE 데이터 모델)
        └─ MLWindow                  (RTM 창 + 네이티브 바인딩)
             ├─ sync / paint          (Python 쪽: 순서, 투영, 명령)
-            └─ vulkan_core.dll/.dylib (네이티브 쪽: Vulkan)
+            └─ vulkan_core.dll/.dylib/.so (네이티브 쪽: Vulkan)
 ```
 
 ## 컴포넌트
@@ -27,7 +27,7 @@ RTM은 ManimCE의 "연출" 역할과 Vulkan의 "래스터라이즈" 역할을 �
 | 창과 그리기 | `real_time_manim/window/` | `MLWindow`, `sync`, 그리기 큐, 녹화 |
 | 발송기 | `real_time_manim/render/` | 도형/텍스트/이미지/메시를 네이티브 명령으로 변환 |
 | 네이티브 계층 | `native/` | Vulkan 초기화, 파이프라인, 정점 구성, 읽어오기, 포스트 처리 |
-| 플랫폼 계층 | `native/platform.c`, `native/platform_mac.m` | Win32 / Cocoa + MoltenVK |
+| 플랫폼 계층 | `native/platform.c`, `native/platform_linux.c`, `native/platform_mac.m` | Win32 / Linux (X11/XCB) / Cocoa + MoltenVK |
 
 ## 다섯 가지 실행 모드
 
@@ -39,12 +39,14 @@ RTM은 ManimCE의 "연출" 역할과 Vulkan의 "래스터라이즈" 역할을 �
 | 실시간 녹화 | `record_scene` | 표시 창, 렌더 스레드가 프레임 샘플링 |
 | 병렬 녹화 | `jobs=N` | 멀티 프로세스 분할 후 무손실 결합 |
 
+`FramePreview`는 같은 프레임 그리드 위에 슬라이더/터미널 대화형 스크럽 UI를 제공합니다.
+
 ## 설계 상의 선택
 
 1. **프레임 주소 지정을 최우선으로**: 씬은 타임라인이 되어 임의의 `t`를 0부터 다시 재생하지 않고 바로 평가합니다.
 2. **그리기 경로는 하나**: 라이브·스틸·녹화·병렬 워커가 모두 `sync → paint → native`를 통과하므로, 미리보기와 최종 영상이 어긋날 수 없습니다.
 3. **프로세스당 창 하나**: 네이티브 Vulkan 상태는 프로세스 전역(`g_inst` / `g_dev` / `g_swapchain`)이며, 다중 창은 아직 지원하지 않습니다.
-4. **출력 고정**: 1920×1080@60은 해상도 때문에 생기는 문제군을 통째로 없앱니다. 더 작게 필요하면 렌더 후 축소하세요.
+4. **명시적 출력**: 크기와 프레임 레이트는 API가 정합니다(`MLWindow(w, h, fps=)` 또는 레코더의 `width=`/`height=`/`fps=`). 기본값은 1920×1080@60이며, 테스트 매트릭스 밖의 합법적인 조합에는 warning 한 줄이 출력됩니다.
 5. **ManimCE 호환**: `finish()`, `clean_up_from_scene()`, 업데이터, `z_index`는 가능한 한 CE의 시맨틱을 따릅니다.
 
 ## 코드 맵
@@ -61,6 +63,7 @@ real_time_manim/
     paint.py           # mobject별 → 네이티브 Add* 발송기
     paint_order.py     # CE 그리기 순서와 _PaintQueue
     play.py            # play 루프, 타임라인 렌더, 정적 레이어
+    fast_surface.py    # 밀집 Surface GPU 배치 + 빠른 강체 Rotate
     recording.py       # 스크린샷, ffmpeg 파이프, 녹화 생명 주기
   render/              # 도형/텍스트/이미지 발송, 셰이딩, 캐시
 native/
@@ -68,7 +71,9 @@ native/
   vulkan_draw.c        # 명령 재생, 정점 전송, 커맨드 버퍼 기록
   vulkan_texture.c     # 이미지 텍스처 파이프라인과 인터리브 드로잉
   vulkan_post.c        # bloom / 톤매핑 포스트 처리
-  platform.c/.m        # 플랫폼 진입점, 도형 풀, 읽어오기
+  platform.c/.m/.linux.c        # 플랫폼 진입점, 도형 풀, 읽어오기
+  readback_common.c    # Windows/Linux 공유 readback 링
+  draw_state.c         # 공유 프리미티브 큐 + 빠른 run 전송
 ```
 
 > 다음 장은 `Scene` 생명 주기와 `MLWindow`부터 시작합니다.

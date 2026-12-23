@@ -4,7 +4,7 @@
 
 ## Initialisierung
 
-`Render_Init` (unter Windows als `Vulkan_InitEx` exportiert; MoltenVK auf macOS) erzeugt der Reihe nach:
+`Render_Init` (unter Windows als `Vulkan_InitEx` exportiert; Linux XCB/X11; MoltenVK auf macOS) erzeugt der Reihe nach:
 
 ```text
 Instance → Surface → Physical Device → Logical Device
@@ -19,7 +19,7 @@ Wichtige Konstanten:
 - Swapchain-Format: `B8G8R8A8_UNORM`
 - MSAA: 8× unter Windows, 4× unter macOS/MoltenVK (Metal-Limit)
 - Tiefe: `D32_SFLOAT`
-- Ausgabe: 1920×1080, 60 fps
+- Ausgabe: Standard 1920×1080@60fps (konfigurierbar über `MLWindow(w, h, fps=)`)
 
 ## Renderpass
 
@@ -110,6 +110,7 @@ Screenshots und Aufnahme teilen sich einen Rücklesepfad:
 
 - `Vulkan_RequestReadback` markiert den nächsten Frame zum Kopieren vor dem Present;
 - `Platform_RecordReadbackCopy` (Windows) bzw. MoltenVKs zweistufiger Pfad kopiert die Swapchain in einen host-sichtbaren Staging-Buffer;
+- Windows und Linux teilen `native/readback_common.c` (Request + Readback-Ring/Slots); macOS nutzt MoltenVKs zweistufigen Pfad;
 - Python holt die Pixel mit `SaveScreenshotRaw` / `SaveScreenshotRawBGRA`;
 - die Zeilen-Stride kann gepolstert sein, Kodierung und PNG-Write müssen `row_bytes` beachten.
 
@@ -128,4 +129,5 @@ Das Rücklesen passiert vor dem Present, weil der Presentation-Engine das Bild d
 - `native/vulkan_draw.c`: Kommando-Wiedergabe, Vertex-Upload, CommandBuffer-Aufzeichnung, Present
 - `native/vulkan_texture.c`: Bildtexturen und interleaved Draws
 - `native/vulkan_post.c`: Bloom/Tonemapping
-- `native/platform.c` / `native/platform_mac.m`: Plattform-Einstiege, Rücklesen
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`: Plattform-Einstiege, Rücklesen
+- `native/readback_common.c`, `native/draw_state.c`

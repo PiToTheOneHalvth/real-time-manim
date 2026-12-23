@@ -26,7 +26,7 @@ L'implémentation est `record.scene_lifecycle()`. Vous n'écrivez que `construct
 
 `MLWindow.__init__` fait à peu près ceci :
 
-- localise et charge `vulkan_core.dll` / `vulkan_core.dylib` avec `ctypes.CDLL` ;
+- localise et charge `vulkan_core.dll` / `vulkan_core.dylib` / `vulkan_core.so` avec `ctypes.CDLL` ;
 - lie les fonctions exportées (`Vulkan_Init`, `AddRect`, `AddImageQuad`, `AddMesh...`) ;
 - appelle `Vulkan_InitEx(w, h, hidden)` pour créer instance/surface/périphérique/swapchain ;
 - en cas d'échec, appelle `Vulkan_Shutdown()` avant de lever, pour ne rien laisser à moitié initialisé.

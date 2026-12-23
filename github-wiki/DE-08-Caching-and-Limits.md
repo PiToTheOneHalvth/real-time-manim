@@ -78,11 +78,11 @@ Bedeutung:
 
 ## Harte Constraints
 
-- **1920×1080@60**: Auflösung und Rate festgelegt; andere Werte werden mit Hinweis korrigiert.
+- **Ausgabeformat**: Standard 1920×1080@60; jede gerade Kantenlänge 320–7680 px (Fläche ≤ 33.2 Mpx) und jede ganzzahlige Rate 1–240 fps werden akzeptiert, mit einer Warnung außerhalb der getesteten Matrix und `OutputFormatError` bei absurden Werten.
 - **Ein Fenster pro Prozess**: der native Vulkan-Zustand ist prozessglobal; parallele Aufnahme nutzt mehrere Prozesse.
 - **Kein pixelfeiner Transparenzsort bei Meshes**: koplanare durchscheinende Geometrie mischt in Einreichreihenfolge.
 - **Zustandsbehaftete Animationen**: `Rotate`, `SpeedModifier`, Animationen mit Updatern und von externem Zustand abhängige, eigene `interpolate_mobject` garantieren für beliebige Seeks keine reine-Funktions-Semantik.
-- **macOS**: MoltenVK nötig; die neuen nativen Funktionen (Bloom, lit Mesh, Painter-Tiefe) sollten auf einem Mac zur Laufzeit verifiziert werden.
+- **macOS**: benötigt MoltenVK (`brew install molten-vk`); Bloom, lit Mesh und Painter-Tiefe sind in 2.0.14 unter macOS verifiziert; optionale Batching-Helfer, die in der dylib fehlen, fallen automatisch auf Python-Pfade zurück.
 - **ffmpeg**: zum Aufnehmen im `PATH` Pflicht.
 
 ## Übliche Engpässe

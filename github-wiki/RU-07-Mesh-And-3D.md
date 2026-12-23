@@ -39,6 +39,8 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` запекает обычную `Surface` в индексный батч; `MeshMobject.from_surface(...)` делает из mesh mobject сцены, поэтому `shift/rotate/scale/.animate` реально её двигают.
 
+**Быстрый путь для плотной `Surface` (2.0.14):** плотные корни `Surface` могут пакетироваться на GPU через `window/fast_surface.py` (`AddMesh`), а жёсткий `Rotate` обновляет один непрерывный массив граней (`manim/animation/rotation.py`); нежёсткие и пользовательские пути остаются на стандартном Transform.
+
 ## Нативная индексная отправка
 
 Текущий нативный путь отправляет **4 вершины + 6 uint32-индексов** на квад:
@@ -116,4 +118,5 @@ img.set_shade_in_3d(True)
 - `real_time_manim/mesh.py`: `MeshBatch`, `MeshGroup`, `from_surface`, построение индексных и освещённых mesh
 - `real_time_manim/mesh_mobject.py`: `MeshMobject`, трансформации сцены
 - `real_time_manim/window/depth_mesh.py`: `RTM_AUTO_DEPTH`
+- `real_time_manim/window/fast_surface.py`: GPU-батч плотной Surface + быстрый жёсткий Rotate
 - `native/vulkan_draw.c`, `native/platform.c`: `AddMesh*` и lit-конвейер

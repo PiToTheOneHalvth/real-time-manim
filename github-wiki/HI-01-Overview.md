@@ -16,7 +16,7 @@ RTM ManimCE की "निर्देशक" की भूमिका और V
   └─ Scene / Mobject / Animation   (ManimCE डेटा मॉडल)
        └─ MLWindow                  (RTM विंडो + native bindings)
             ├─ sync / paint          (Python पक्ष: क्रम, प्रक्षेपण, कमांड)
-            └─ vulkan_core.dll/.dylib (native पक्ष: Vulkan)
+            └─ vulkan_core.dll/.dylib/.so (native पक्ष: Vulkan)
 ```
 
 ## घटक
@@ -27,7 +27,7 @@ RTM ManimCE की "निर्देशक" की भूमिका और V
 | विंडो और ड्रॉइंग | `real_time_manim/window/` | `MLWindow`, `sync`, paint क्यू, रिकॉर्डिंग |
 | एमीटर | `real_time_manim/render/` | आकृतियाँ/टेक्स्ट/छवियाँ/mesh को native कमांड में बदलना |
 | नेटिव परत | `native/` | Vulkan आरंभ, pipelines, vertex निर्माण, readback, post |
-| प्लेटफ़ॉर्म परत | `native/platform.c`, `native/platform_mac.m` | Win32 / Cocoa + MoltenVK |
+| प्लेटफ़ॉर्म परत | `native/platform.c`, `native/platform_linux.c`, `native/platform_mac.m` | Win32 / Linux (X11/XCB) / Cocoa + MoltenVK |
 
 ## पाँच execution modes
 
@@ -39,12 +39,14 @@ RTM ManimCE की "निर्देशक" की भूमिका और V
 | लाइव रिकॉर्डिंग | `record_scene` | दिखती विंडो, render थ्रेड फ़्रेम सैंपल करता है |
 | समानांतर रिकॉर्डिंग | `jobs=N` | बहु-प्रक्रिया खंड, अंत में बिना-हानि जोड़ |
 
+`FramePreview` उसी फ़्रेम ग्रिड पर स्लाइडर/टर्मिनल का इंटरैक्टिव scrub UI देता है।
+
 ## डिज़ाइन के फ़ैसले
 
 1. **फ़्रेम-एड्रेसिंग पहले**: दृश्य टाइमलाइन बन जाता है, इसलिए कोई भी `t` 0 से दोहराने के बजाए सीधे evaluate होता है।
 2. **एक ही ड्रॉ पथ**: लाइव, स्थिर-छवियाँ, रिकॉर्डिंग और समानांतर workers सब `sync → paint → native` से गुज़रते हैं, इसलिए preview और अंतिम वीडियो अलग नहीं हो सकते।
 3. **प्रति प्रक्रिया एक विंडो**: native Vulkan स्थिति प्रक्रिया-वैश्विक है (`g_inst` / `g_dev` / `g_swapchain`); बहु-विंडो अभी समर्थित नहीं।
-4. **स्थिर आउटपुट**: 1920×1080@60 resolution-निर्भर बगों का एक पूरा वर्ग मिटा देता है; छोटा चाहिए तो रेंडर के बाद घटाएँ।
+4. **स्पष्ट आउटपुट**: आकार और दर API तय करता है (`MLWindow(w, h, fps=)` या रिकॉर्डर का `width=`/`height=`/`fps=`), डिफ़ॉल्ट 1920×1080@60; परखे गए matrix से बाहर का वैध जोड़ एक warning छापता है।
 5. **ManimCE अनुरूपता**: `finish()`, `clean_up_from_scene()`, अपडेटर और `z_index` की CE सेमैंटिक्स जितना हो सके उतने करीब।
 
 ## कोड नक्शा
@@ -61,6 +63,7 @@ real_time_manim/
     paint.py           # प्रति-mobject → native Add* एमीटर
     paint_order.py     # CE ड्रॉ क्रम और _PaintQueue
     play.py            # play लूप, टाइमलाइन रेंडरिंग, static परत
+    fast_surface.py    # घनी Surface GPU batch + तेज़ rigid Rotate
     recording.py       # स्क्रीनशॉट, ffmpeg pipe, रिकॉर्डिंग जीवन-चक्र
   render/              # आकृति/टेक्स्ट/छवि उत्सर्जन, शेडिंग, कैश
 native/
@@ -68,7 +71,9 @@ native/
   vulkan_draw.c        # कमांड पुनर्वाचन, vertex अपलोड, command buffer रिकॉर्डिंग
   vulkan_texture.c     # छवि-टेक्सचर pipeline और interleaved draws
   vulkan_post.c        # bloom / tonemapping post-processing
-  platform.c/.m        # प्लेटफ़ॉर्म entry points, आकृति pool, readback
+  platform.c/.m/.linux.c        # प्लेटफ़ॉर्म entry points, आकृति pool, readback
+  readback_common.c    # Windows/Linux साझा readback ring
+  draw_state.c         # साझा primitive queues + तेज़ run senders
 ```
 
 > अगला अध्याय `Scene` के जीवन-चक्र और `MLWindow` से शुरू होता है।

@@ -16,7 +16,7 @@ script utilisateur
   └─ Scene / Mobject / Animation   (modèle de données ManimCE)
        └─ MLWindow                  (fenêtre RTM + liaisons natives)
             ├─ sync / paint          (côté Python : ordre, projection, commandes)
-            └─ vulkan_core.dll/.dylib (côté natif : Vulkan)
+            └─ vulkan_core.dll/.dylib/.so (côté natif : Vulkan)
 ```
 
 ## Composants
@@ -27,7 +27,7 @@ script utilisateur
 | Fenêtre et rendu | `real_time_manim/window/` | `MLWindow`, `sync`, file de rendu, enregistrement |
 | Émetteurs | `real_time_manim/render/` | transforment formes/texte/images/maillages en commandes natives |
 | Couche native | `native/` | initialisation Vulkan, pipelines, construction des sommets, lecture retour, post |
-| Couche plateforme | `native/platform.c`, `native/platform_mac.m` | Win32 / Cocoa + MoltenVK |
+| Couche plateforme | `native/platform.c`, `native/platform_linux.c`, `native/platform_mac.m` | Win32 / Linux (X11/XCB) / Cocoa + MoltenVK |
 
 ## Cinq modes d'exécution
 
@@ -39,12 +39,14 @@ script utilisateur
 | Enregistrement en direct | `record_scene` | fenêtre visible, un fil de rendu échantillonne les images |
 | Enregistrement parallèle | `jobs=N` | segments multi-processus, assemblage sans perte ensuite |
 
+`FramePreview` enveloppe la même grille d'images dans une interface interactive à curseur/terminal.
+
 ## Arbitrages de conception
 
 1. **Adressabilité d'abord** : une scène devient un timeline, donc n'importe quel `t` s'évalue directement au lieu d'être rejoué depuis 0.
 2. **Un seul chemin de dessin** : direct, photos, enregistrement et workers parallèles passent tous par `sync → paint → native`, ce qui empêche l'aperçu et la vidéo finale de diverger.
 3. **Une fenêtre par processus** : l'état Vulkan natif est global au processus (`g_inst` / `g_dev` / `g_swapchain`) ; le multi-fenêtres n'est pas pris en charge.
-4. **Sortie fixe** : 1920×1080@60 supprime toute une classe de bugs dépendants de la résolution ; pour plus petit, réduisez après le rendu.
+4. **Sortie explicite** : la taille et la cadence appartiennent à l'API (`MLWindow(w, h, fps=)` ou `width=`/`height=`/`fps=` du recorder), 1920×1080@60 par défaut ; une paire légale hors de la matrice testée imprime un avertissement.
 5. **Compatibilité ManimCE** : `finish()`, `clean_up_from_scene()`, updaters et `z_index` suivent la sémantique CE au plus près.
 
 ## Plan du code
@@ -61,6 +63,7 @@ real_time_manim/
     paint.py           # par mobject → émetteurs Add* natifs
     paint_order.py     # ordre de rendu CE et _PaintQueue
     play.py            # boucle de play, rendu du timeline, couche statique
+    fast_surface.py    # batch GPU Surface dense + Rotate rigide rapide
     recording.py       # captures, pipe ffmpeg, cycle d'enregistrement
   render/              # émission formes/texte/images, ombrage, caches
 native/
@@ -68,7 +71,9 @@ native/
   vulkan_draw.c        # rejeu des commandes, montée des sommets, écriture du command buffer
   vulkan_texture.c     # pipeline textures d'images et dessins entrelacés
   vulkan_post.c        # post-traitement bloom / tonemapping
-  platform.c/.m        # entrées plateforme, pool de formes, lecture retour
+  platform.c/.m/.linux.c        # entrées plateforme, pool de formes, lecture retour
+  readback_common.c    # anneau readback partagé Windows/Linux
+  draw_state.c         # files de primitives partagées + envoi rapide des runs
 ```
 
 > Le chapitre suivant commence par le cycle de vie `Scene` et `MLWindow`.

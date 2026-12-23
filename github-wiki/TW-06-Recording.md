@@ -32,8 +32,9 @@ fast_record_scene(SceneCls, out.mp4)
 ## ffmpeg pipe
 
 - 錄製時打開一個 ffmpeg 子進程，像素從 staging buffer 直接寫 stdin；
-- 默認 BGRA（Windows）或 BGR24（舊原生回退）；
+- fast record 在 Windows/Linux 透過共享的零拷貝 readback 環讀取 BGRA 像素；macOS 預設使用 VideoToolbox（`RTM_MAC_VT=0` 強制走 x264 pipe），隱藏錄製預設跳過 present（`RTM_NO_PRESENT=0` 關閉此行為）；舊的 BGR24/BMP 路徑僅作回退；
 - 編碼參數在 `window/recording.py::fast_pipe_ffmpeg_args`；
+- 硬體編碼器需明確開啟：`encoder=` / `RTM_VIDEO_ENCODER`（`h264_nvenc`、`h264_qsv`、`h264_vaapi`、`h264_videotoolbox`）；可用 `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` 調整；
 - `ffmpeg` 必須在 `PATH`，否則會給出明確錯誤。
 
 `_finish_fast_record` 關閉 stdin 並等待編碼器退出；`close()` 的順序保證編碼完成後再銷燬 Vulkan。
@@ -109,7 +110,7 @@ worker 會把 `add_sound` 的 cue 和 `play(subcaption=...)` 寫到 `.sounds.jso
 
 - 一個進程只能有一個 `MLWindow`；並行靠多進程，不是多窗口。
 - `jobs=N` 的 worker 不執行每個動畫的 `finish()` / `clean_up_from_scene()`；依賴這些副作用的場景請用 `jobs=None`。
-- fast record 的幀率固定 60；輸出總是 1920×1080。
+- fast record 遵循請求的 `width=`/`height=`/`fps=`；預設 1920×1080 @ 60fps。
 - `cleanup=True` 只刪除本次運行的臨時輸出，不刪 `media/Tex` / `media/texts` 緩存。
 
 ## 關鍵文件

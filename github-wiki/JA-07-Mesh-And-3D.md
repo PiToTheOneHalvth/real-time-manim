@@ -39,6 +39,8 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` は通常の `Surface` をインデックス済み batch へベイクします。`MeshMobject.from_surface(...)` は mesh をシーン mobject にするので、`shift/rotate/scale/.animate` が実際に動かします。
 
+**密な `Surface` 高速路（2.0.14）：** 密な `Surface` ルートは `window/fast_surface.py`（`AddMesh`）で GPU バッチできる。剛体 `Rotate` は一続きの面配列を直接更新（`manim/animation/rotation.py`）、非剛体・独自パスは通常の Transform。
+
 ## ネイティブのインデックス提出
 
 現在ネイティブ経路は quad あたり **頂点 4 + uint32 インデックス 6** で提出します：
@@ -116,4 +118,5 @@ img.set_shade_in_3d(True)
 - `real_time_manim/mesh.py`：`MeshBatch`、`MeshGroup`、`from_surface`、インデックス/ライティング構築
 - `real_time_manim/mesh_mobject.py`：`MeshMobject`、シーン変換
 - `real_time_manim/window/depth_mesh.py`：`RTM_AUTO_DEPTH`
+- `real_time_manim/window/fast_surface.py`：密な Surface の GPU バッチ + 高速な剛体 Rotate
 - `native/vulkan_draw.c`、`native/platform.c`：`AddMesh*` と lit パイプライン
