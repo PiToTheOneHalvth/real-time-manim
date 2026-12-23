@@ -51,9 +51,18 @@ Vulkan सपोर्ट वाला GPU/ड्राइवर चाहिए
 **macOS** पर रनटाइम में MoltenVK भी चाहिए (`brew install molten-vk`); Intel Mac पर
 `bash native/build_mac.sh` से dylib बना सकते हैं।
 
-**Linux** XCB के ज़रिए X11 से बात करता है, इसलिए XWayland डेस्कटॉप भी चलेगा। PyPI पर Linux के लिए
-wheel अभी नहीं है: शेयर्ड लाइब्रेरी एक बार खुद बनाएँ, फिर वह पैकेज के पास से लोड हो जाएगी।
+**Linux** XCB के ज़रीए X11 से बात करता है, इसलिए XWayland डेस्कटॉप भी चलेगा। PyPI पर Linux के लिए
+wheel अभी नहीं है; सोर्स डिस्ट्रिब्यूशन में पहले से बना x86-64 `vulkan_core.so` शामिल है, इसलिए
+रनटाइम लाइब्रेरी इंस्टॉल करने के बाद `pip install` काम करता है।
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # रनटाइम (Debian/Ubuntu)
+pip install real-time-manim
+python -c "import real_time_manim"            # स्मोक टेस्ट
+
+# वैकल्पिक: दूसरी आर्किटेक्चर के लिए या सोर्स चेकआउट से दोबारा बनाएँ
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # रनटाइम (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # सिर्फ़ बिल्ड के लिए
@@ -109,9 +118,13 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 - **LaTeX के बिना गणित** — `MathTex` इन-प्रोसेस **Typst** बैकएंड पर जाता है
   (`RTM_TYPST=0` से बंद)।
 
-**2.0.13 में नया:** दस्तावेज़ अपडेट — नया पैकेज पेज, चीनी README, और `PR_HISTORY.md` में बहाल
-PR इतिहास। इंजन में कोई बदलाव नहीं: `native/` 2.0.12 जैसा है, और `real_time_manim/` में सिर्फ़
-version fallback बदला है।
+**2.0.14 में नया:** Linux सपोर्ट — नेटिव X11/XCB बैकएंड, `native/build_linux.sh`,
+`vulkan_core.so` के लिए लोडर, और डिस्प्ले न होने पर साफ़ `RuntimeError`। आउटपुट आकार और फ़्रेम दर
+अब कॉन्फ़िगर करने योग्य हैं (डिफ़ॉल्ट 1920×1080 @ 60 fps; परखे गए मैट्रिक्स से बाहर की वैल्यू
+चेतावनी के साथ मान्य), टेक्स्ट/छवि रेंडरिंग और घनी `Surface` रोटेशन के लिए GPU तेज़ पथ, और
+`FramePreview` में सख़्त कोनों वाली मोनोक्रोम बार है (slider/input मोड, चौकोर नियंत्रण,
+पारदर्शी-सफ़ेद RTM चिह्न और हमेशा दिखने वाला `SAVE → <out_dir>` लेबल)। Windows और macOS का
+व्यवहार पहले जैसा है।
 
 ---
 

@@ -70,6 +70,7 @@ TIP_CLASSES = [ArrowTriangleTip, ArrowTriangleFilledTip, ArrowCircleTip,
                ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
                StealthTip]
 SHAFT_CALLS = ("AddLine", "AddDashedLine")
+STRIP_CALLS = ("AddLineStrip", "AddLineStripF")
 
 
 class Recorder(object):
@@ -158,7 +159,7 @@ def head_points(name, args):
         if name == "AddBezierPath":
             flat, n = list(args[0]), int(args[1])
             return _verts(flat, n, len(flat) // n)
-        if name == "AddLineStrip":
+        if name in STRIP_CALLS:
             flat, n = list(args[0]), int(args[2])
             return _verts(flat, n, len(flat) // n)
         if name == "AddPolygon":
@@ -169,10 +170,17 @@ def head_points(name, args):
     return []
 
 
+def _is_shaft_call(name, args):
+    """Shaft calls: classic AddLine/AddDashedLine or a 2-point strip."""
+    if name in SHAFT_CALLS:
+        return True
+    return name in STRIP_CALLS and len(args) > 2 and int(args[2]) == 2
+
+
 def head_bbox(calls):
     pts = []
     for name, args in calls:
-        if name in SHAFT_CALLS:
+        if _is_shaft_call(name, args):
             continue
         pts.extend(head_points(name, args))
     if not pts:
@@ -186,6 +194,8 @@ def shaft_end(calls):
     for name, args in calls:
         if name == "AddLine":
             return float(args[2]), float(args[3])
+        if _is_shaft_call(name, args) and name in STRIP_CALLS:
+            return float(args[0][-2]), float(args[0][-1])
     return None
 
 
@@ -213,15 +223,17 @@ def test_hollow_tip_is_stroked_and_filled_tip_is_solid(renderer):
     """
     hollow = capture(renderer, arrow(ArrowCircleTip))
     filled = capture(renderer, arrow(ArrowCircleFilledTip))
-    hollow_names = [n for n, _a in hollow]
-    filled_names = [n for n, _a in filled]
-    assert "AddLineStrip" in hollow_names, (
+    hollow_tip = [n for n, a in hollow
+                  if n in STRIP_CALLS and not _is_shaft_call(n, a)]
+    filled_tip = [n for n, a in filled
+                  if n in STRIP_CALLS and not _is_shaft_call(n, a)]
+    assert hollow_tip, (
         "the hollow ArrowCircleTip was not stroked (calls: %s) -- an outline "
         "tip drawn as a solid shape is the report #9 defect"
-        % hollow_names)
-    assert "AddLineStrip" not in filled_names, (
+        % [n for n, _a in hollow])
+    assert not filled_tip, (
         "the filled ArrowCircleTip was stroked instead of filled (calls: %s)"
-        % filled_names)
+        % [n for n, _a in filled])
     assert sig(hollow) != sig(filled), (
         "hollow and filled circle tips produced identical output")
 

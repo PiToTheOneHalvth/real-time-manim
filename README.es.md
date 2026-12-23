@@ -52,9 +52,17 @@ requiere MoltenVK en tiempo de ejecución (`brew install molten-vk`); en Mac Int
 el dylib con `bash native/build_mac.sh`.
 
 **Linux** habla con X11 a través de XCB, así que un escritorio XWayland también sirve. Todavía no
-hay wheel para Linux en PyPI: compila la biblioteca compartida una vez y después se carga junto al
-paquete.
+hay wheel para Linux en PyPI; la distribución de código fuente incluye un `vulkan_core.so` x86-64
+precompilado, por lo que `pip install` funciona tras instalar las bibliotecas de ejecución.
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
+pip install real-time-manim
+python -c "import real_time_manim"            # prueba rápida
+
+# opcional: recompilar para otra arquitectura o desde un checkout del código
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # solo para compilar
@@ -113,9 +121,13 @@ del bloque.
 - **Matemáticas sin LaTeX** — `MathTex` se enruta a un backend **Typst** integrado en el proceso
   (`RTM_TYPST=0` para desactivarlo).
 
-**Novedades en 2.0.13:** actualización de documentación — página del paquete rediseñada, README
-en chino e historia de PR recuperada en `PR_HISTORY.md`. Sin cambios en el motor: `native/` es
-idéntico a 2.0.12 y `real_time_manim/` solo difiere en el valor de respaldo de la versión.
+**Novedades en 2.0.14:** soporte para Linux — backend nativo X11/XCB, `native/build_linux.sh`, un
+cargador para `vulkan_core.so` y un `RuntimeError` claro cuando no hay pantalla. El tamaño de
+salida y la tasa de fotogramas ahora son configurables (por defecto 1920×1080 @ 60 fps; los valores
+fuera de la matriz probada se aceptan con una advertencia), el renderizado de texto/imágenes y la
+rotación de `Surface` densas tienen rutas rápidas para GPU, y `FramePreview` usa una barra
+monocroma de aristas rectas (modo slider o input, controles cuadrados, marca RTM blanca transparente
+y una etiqueta permanente `SAVE → <out_dir>`). Windows y macOS mantienen su comportamiento.
 
 ---
 

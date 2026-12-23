@@ -51,18 +51,20 @@ pip install "real-time-manim[typst]"   # optional: in-process Typst math backend
 | --- | --- | --- | --- |
 | **Windows 10+** (x86-64) | yes | bundled `vulkan_core.dll` | a Vulkan driver (comes with the GPU driver) |
 | **macOS 12+** (Apple Silicon) | yes | bundled `vulkan_core.dylib` | `brew install molten-vk` |
-| **Linux** (x86-64, X11) | **not yet** — use the sdist | build once (below) | `libvulkan1`, `libxcb1` |
+| **Linux** (x86-64, X11) | **not yet** — use the sdist | bundled x86-64 `vulkan_core.so` (rebuild optional) | `libvulkan1`, `libxcb1` |
 
 **Linux** talks to X11 through XCB, so a Wayland desktop works through XWayland. There is no
-Linux wheel on PyPI yet, so `pip install` falls back to the sdist; build the shared object once
-and it is picked up from next to the package:
+Linux wheel on PyPI yet, so `pip install` falls back to the sdist, which includes a prebuilt
+x86-64 `vulkan_core.so`. If the bundled binary does not fit your system, or you use a source
+checkout, rebuild it once:
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg                 # runtime (Debian/Ubuntu)
-sudo apt install build-essential libvulkan-dev libxcb1-dev # only to build
 pip install real-time-manim
-bash native/build_linux.sh --install                       # -> real_time_manim/vulkan_core.so
 python -c "import real_time_manim"                         # smoke test
+
+sudo apt install build-essential libvulkan-dev libxcb1-dev # only to rebuild
+bash native/build_linux.sh --install                       # -> real_time_manim/vulkan_core.so
 ```
 
 A machine **without a desktop** (server, container, bare SSH) has no display to attach to and
@@ -142,21 +144,42 @@ into `prepare()` so every worker shares it.
 - `native/platform_linux.c` — XCB window creation (hidden when offline), event pump, swapchain
   rebuild on resize, `WM_DELETE_WINDOW` handling, shutdown;
 - `vulkan_init.c` selects `VK_KHR_xcb_surface` on Linux; Windows and macOS keep their existing
-  branches untouched;
-- the readback ring and the primitive queues are now shared by Windows and Linux
+  branches;
+- the readback ring and the primitive queues are shared by Windows and Linux
   (`readback_common.c`, `draw_state.c`) instead of duplicated per platform;
 - `native/build_linux.sh` builds `vulkan_core.so`; `core.py` finds it next to the package;
 - a machine with no display fails with an actionable `RuntimeError` that names `Xvfb`.
 
-**Verified on three platforms in CI:** Linux (Ubuntu + Xvfb + Mesa lavapipe, which renders a
-frame with no GPU at all), Windows (MSVC build with an export check) and macOS (dylib + wheel).
-The port was also checked on real hardware: on macOS the dylib built from this tree is
-byte-identical to the one built from 2.0.13 on the same machine, with unchanged frame hashes; on
-Windows the refactored readback produces identical PNGs.
+**Configurable output.** `MLWindow`, `FrameServer` and the recorders accept sizes and frame rates
+beyond 1920×1080 @ 60 fps: any even dimensions from 320 to 7680 (up to 33.2 M pixels) and integer
+rates from 1 to 240 are accepted, with a warning outside the tested matrix. The 1920×1080 @ 60
+default stays byte-identical. `RTM_RESOLUTION` and `RTM_FPS` set process-wide defaults.
 
-**Smaller changes:** `FramePreview` opens with the draggable progress bar by default
-(`controls="input"` restores the text field); the Linux install path is documented in all eleven
-READMEs and in the wiki.
+**Faster rendering and recording.** Moving text and images take native senders and glyph fast
+paths; `jobs=N` workers keep the frame grid identical to a single pass; hidden fast-record skips
+window presentation and uses zero-copy readback where available; dense `Surface` roots can be
+GPU-batched, and rigid `Rotate` on a dense `Surface` updates one contiguous face array. On the
+9,800-face Surface benchmark, the GPU-batched path renders 60 frames in ~0.6 s (9.7 ms/frame)
+against 0.729 s for ManimGL and 133.5 s for ManimCE.
+
+**FramePreview redesigned.** Both `controls="slider"` and `controls="input"` share a compact 64 px
+hard-edged monochrome bar: pure black/white/grey, square corners, a square scrubber thumb, uppercase
+buttons and status row, the transparent-white RTM mark, and a persistent `SAVE → <out_dir>` label
+on the bottom right so the PNG destination is visible before clicking `SAVE PNG`. Windows, macOS
+and Linux share the layout.
+
+**Fixes.** `AnimationGroup` children are no longer presented when removed, matching ManimCE;
+nested submobjects are removed with their remover; 3D fixed-in-frame overlays flush before the
+viewport swap; sub-pixel Write outlines and zero-length/disconnected stroke subpaths stay
+continuous; `MoveToTarget` works without an explicit `.target`; `TextDecimalNumber.text` follows
+`set_value`; malformed inputs are handled without crashes.
+
+**Verification.** CI builds the native libraries on Linux (X11/XCB, with a headless Xvfb + Mesa
+lavapipe runtime smoke), Windows (MSVC + export checks) and macOS (dylib + wheel). The Linux
+runtime job renders a frame without a GPU and checks that a headless machine gets the clear
+`RuntimeError`.
+
+---
 
 ---
 

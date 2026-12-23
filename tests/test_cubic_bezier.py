@@ -84,7 +84,7 @@ def _points(calls):
         if name == "AddLine":
             pts.append((float(args[0]), float(args[1])))
             pts.append((float(args[2]), float(args[3])))
-        elif name == "AddLineStrip":
+        elif name in ("AddLineStrip", "AddLineStripF"):
             flat = list(args[0])
             n = int(args[2])
             stride = len(flat) // n if n else 0
@@ -191,13 +191,19 @@ def test_straight_small_path_keeps_one_chord():
     straight = CubicBezier((0.0, 0.0, 0.0), (1.0, 0.0, 0.0),
                            (2.0, 0.0, 0.0), (3.0, 0.0, 0.0))
     counts, pts = _capture(straight)
-    assert counts.get("AddLine", 0) > 0, (
-        "a straight 4-point path emitted no AddLine: %r" % counts)
+    calls = [c for c in _all_calls(straight)
+             if c[0] in ("AddLine", "AddLineStrip", "AddLineStripF")]
+    assert calls, ("a straight 4-point path emitted no stroke call: %r"
+                   % counts)
     # 1 chord x 2 layers (fractional edge + opaque core) = 2 calls.
-    assert counts.get("AddLine", 0) == 2, (
-        "a straight cubic must still be ONE chord; got %d AddLine calls %r -- "
+    assert len(calls) == 2, (
+        "a straight cubic must still be ONE chord; got %d stroke calls %r -- "
         "tessellating straight runs wastes a primitive per sample"
-        % (counts.get("AddLine", 0), counts))
+        % (len(calls), counts))
+    for name, args in calls:
+        if name in ("AddLineStrip", "AddLineStripF"):
+            assert int(args[2]) == 2, (
+                "the straight cubic was tessellated into %d points" % int(args[2]))
 
 
 def test_stroke_layers_and_colour_are_untouched():
@@ -219,7 +225,9 @@ def test_stroke_layers_and_colour_are_untouched():
     for name, args in _all_calls(_scene_bezier()):
         if name == "AddLine":
             got.add((int(args[4]), round(float(args[8]), 4)))
-    assert got, "no AddLine was emitted: %r" % counts
+        elif name in ("AddLineStrip", "AddLineStripF"):
+            got.add((int(round(float(args[3]))), round(float(args[7]), 4)))
+    assert got, "no stroke primitive was emitted: %r" % counts
     assert got == expected, (
         "the tessellation changed the stroke decomposition: %r != pinned %r"
         % (sorted(got), sorted(expected)))

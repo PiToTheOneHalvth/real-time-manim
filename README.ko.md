@@ -53,8 +53,17 @@ Vulkan을 지원하는 GPU/드라이버가 필요하고, 녹화에는 `ffmpeg`�
 `bash native/build_mac.sh`로 dylib을 직접 빌드할 수 있습니다.
 
 **Linux**는 XCB를 통해 X11과 통신하므로 XWayland 데스크톱에서도 동작합니다. Linux용 wheel은 아직
-PyPI에 없습니다. 공유 라이브러리를 한 번 빌드하면 패키지 옆에서 자동으로 로드됩니다.
+PyPI에 없지만 sdist에 미리 빌드된 x86-64 `vulkan_core.so`가 들어 있어 런타임 라이브러리를 설치한
+뒤 `pip install`로 바로 사용할 수 있습니다.
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # 런타임 (Debian/Ubuntu)
+pip install real-time-manim
+python -c "import real_time_manim"            # 스모크 테스트
+
+# 선택: 다른 아키텍처 또는 소스 체크아웃에서 재빌드
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # 런타임 (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # 빌드할 때만
@@ -111,9 +120,12 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 - **LaTeX 없는 수식** — `MathTex`는 프로세스 내 **Typst** 백엔드로 라우팅됩니다
   (`RTM_TYPST=0`으로 비활성화).
 
-**2.0.13 신규:** 문서 업데이트 — 패키지 페이지 재설계, 중국어 README 추가,
-`PR_HISTORY.md`의 PR 기록 복원. 엔진 변경은 없습니다. `native/`는 2.0.12와 동일하고,
-`real_time_manim/`은 버전 폴백 값만 다릅니다.
+**2.0.14 신규:** Linux 지원 — 네이티브 X11/XCB 백엔드, `native/build_linux.sh`,
+`vulkan_core.so` 로더, 디스플레이가 없을 때 명확한 `RuntimeError`. 출력 크기와 프레임 속도를
+설정할 수 있으며(기본 1920×1080 @ 60 fps, 테스트 매트릭스 밖의 값은 경고와 함께 허용), 텍스트/
+이미지 렌더링과 밀집 `Surface` 회전에 GPU 고속 경로를 추가했고, `FramePreview`는 직각 모노크롬
+바로 바뀌었습니다(slider/input 모드, 사각 컨트롤, 투명 배경의 흰색 RTM 마크, 항상 표시되는
+`SAVE → <out_dir>` 라벨). Windows와 macOS 동작은 그대로입니다.
 
 ---
 

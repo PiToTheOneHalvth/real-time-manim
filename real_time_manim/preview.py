@@ -948,13 +948,15 @@ if sys.platform == "win32":  # pragma: no cover - Windows only
         if _f is not None:
             _f.restype = _res
             _f.argtypes = _args
-    _gdi.StretchDIBits.restype = ctypes.c_int
-    _gdi.StretchDIBits.argtypes = [
-        ctypes.c_void_p,
-        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
-        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
-        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint, ctypes.c_uint,
-    ]
+    _stretch_dibits = getattr(_gdi, "StretchDIBits", None)
+    if _stretch_dibits is not None:
+        _stretch_dibits.restype = ctypes.c_int
+        _stretch_dibits.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+            ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint, ctypes.c_uint,
+        ]
     _DIB_RGB_COLORS, _SRCCOPY = 0, 0x00CC0020
     _BG_BRUSH = None
 
@@ -1208,10 +1210,11 @@ class Win32Bar:  # pragma: no cover - needs a Windows desktop
         bmi.biPlanes = 1
         bmi.biBitCount = 32
         bmi.biCompression = 0
-        _gdi.StretchDIBits(
-            hdc, 0, 0, w, h, 0, 0, w, h, bits,
-            ctypes.cast(ctypes.byref(bmi), ctypes.c_void_p),
-            _DIB_RGB_COLORS, _SRCCOPY)
+        if _stretch_dibits is not None:
+            _stretch_dibits(
+                hdc, 0, 0, w, h, 0, 0, w, h, bits,
+                ctypes.cast(ctypes.byref(bmi), ctypes.c_void_p),
+                _DIB_RGB_COLORS, _SRCCOPY)
 
     # -- hit testing --------------------------------------------------------
     def _metrics(self):

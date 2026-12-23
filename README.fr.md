@@ -52,9 +52,17 @@ aussi MoltenVK à l'exécution (`brew install molten-vk`) ; sur Mac Intel, vous 
 dylib avec `bash native/build_mac.sh`.
 
 **Linux** communique avec X11 via XCB : un bureau XWayland fonctionne donc aussi. Il n'y a pas
-encore de wheel Linux sur PyPI : compilez la bibliothèque partagée une fois, elle sera ensuite
-chargée à côté du paquet.
+encore de wheel Linux sur PyPI ; la distribution source contient un `vulkan_core.so` x86-64
+précompilé, donc `pip install` fonctionne après l'installation des bibliothèques d'exécution.
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # exécution (Debian/Ubuntu)
+pip install real-time-manim
+python -c "import real_time_manim"            # test rapide
+
+# facultatif : recompiler pour une autre architecture ou depuis un checkout source
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # exécution (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # seulement pour compiler
@@ -113,9 +121,14 @@ sortant du bloc.
 - **Maths sans LaTeX** — `MathTex` est routé vers un backend **Typst** dans le processus
   (`RTM_TYPST=0` pour le désactiver).
 
-**Nouveautés 2.0.13 :** mise à jour de la documentation — page du paquet repensée, README en
-chinois et historique des PR récupéré dans `PR_HISTORY.md`. Aucun changement moteur : `native/`
-est identique à 2.0.12 et `real_time_manim/` ne diffère que par la valeur de repli de version.
+**Nouveautés 2.0.14 :** prise en charge de Linux — backend natif X11/XCB, `native/build_linux.sh`,
+un chargeur pour `vulkan_core.so` et une `RuntimeError` explicite quand aucun affichage n'est
+disponible. La taille de sortie et la fréquence d'images sont désormais configurables (par défaut
+1920×1080 @ 60 i/s ; les valeurs hors de la matrice testée sont acceptées avec un avertissement),
+le rendu texte/image et la rotation des `Surface` denses disposent de chemins rapides GPU, et
+`FramePreview` utilise une barre monochrome à angles droits (mode slider ou input, contrôles
+carrés, marque RTM blanche transparente et libellé permanent `SAVE → <out_dir>`). Windows et macOS
+conservent leur comportement.
 
 ---
 
