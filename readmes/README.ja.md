@@ -1,10 +1,10 @@
 # Real-Time-Manim (RTM)
 
 <p align="center">
-  <img src="banner.jpg" alt="Real-Time-Manim V2 banner" width="880"/>
+  <img src="../banner.jpg" alt="Real-Time-Manim V2 banner" width="880"/>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 
 **Vulkan で高速化された [ManimCE](https://www.manim.community/) のリアルタイムレンダリング
 バックエンド**です。RTM は ManimCE 自身の `Mobject` / `Animation` モデルをネイティブ Vulkan
@@ -17,16 +17,22 @@
 > [プロジェクトサイト](https://team-axioviva.github.io/real-time-manim_website/)、
 > ソースレベルの解説は
 > [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki) をご覧ください。
-> 完全な日本語マニュアルは [`RTM-Wiki/ja_JP/`](RTM-Wiki/ja_JP/README.md) にあります。
+> 完全な日本語マニュアルは [`RTM-Wiki/ja_JP/`](../RTM-Wiki/ja_JP/README.md) にあります。
 >
-> **AI エージェント：** まず [`RTM-Wiki/agent/README.md`](RTM-Wiki/agent/README.md) を読んで
+> **AI エージェント：** まず [`RTM-Wiki/agent/README.md`](../RTM-Wiki/agent/README.md) を読んで
 > ください——API 全体を grep しやすい 1 つのリファレンスにまとめてあり、
-> [`gotchas.md`](RTM-Wiki/agent/gotchas.md)、[`patterns.md`](RTM-Wiki/agent/patterns.md)、
-> [`llms.txt`](llms.txt) も用意しています。
+> [`gotchas.md`](../RTM-Wiki/agent/gotchas.md)、[`patterns.md`](../RTM-Wiki/agent/patterns.md)、
+> [`llms.txt`](../llms.txt) も用意しています。
+> 動画を作るときは [`runbook.md`](../RTM-Wiki/agent/runbook.md) がテスト済みの手順です。
+> 新しいマシンでは [`setup.md`](../RTM-Wiki/agent/setup.md) の順に確認してください
+> （ディスプレイ、GPU、ffmpeg、フォント）。1 秒のレンダーで 4 つすべてを確かめられます。
+> クローンではなくインストール済みパッケージを使う場合は `python -m real_time_manim` がその索引を表示します。
+> `--full` で wiki 全体を 1 ファイルに、`--path` でそのディレクトリを表示し、Python では
+> `real_time_manim.agent_docs()` と `real_time_manim.llms()` が同じファイルを指します。
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 [![PyPI](https://img.shields.io/pypi/v/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS-lightgrey.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)
 [![PyPI downloads since v2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FTeam-Axioviva%2Freal-time-manim%2Fmain%2Fassets%2Fv2-downloads.json)](https://pypi.org/project/real-time-manim/)
 ![GitHub stars](https://img.shields.io/github/stars/Team-Axioviva/real-time-manim.svg)
@@ -54,7 +60,7 @@ Vulkan 対応の GPU / ドライバーが必要で、録画には `ffmpeg` が `
 
 **Linux** は XCB 経由で X11 と通信するため、XWayland のデスクトップでも動作します。Linux 用の
 wheel はまだ PyPI にありませんが、sdist にはビルド済みの x86-64 `vulkan_core.so` が含まれるため、
-実行時ライブラリを入れれば `pip install` で使えます。
+実行時ライブラリを入れれば `pip install` で使えます。 各 GitHub Release には Linux x86-64 wheel も添付されています。
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # 実行時（Debian/Ubuntu）
@@ -98,11 +104,22 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 
 ---
 
+## リファレンスフィルム
+
+ハウス基準は 38.8 秒、1920×1080 @ 60 fps の短編です：複素平面のヒーロー画像 → 輪郭から
+旋盤加工した四元数 3D スライス → 4D 超平面の切断 → エンドカード。構成・配色・テンポのルールは
+agent ドキュメントの [`RTM-Wiki/agent/filmcraft.md`](../RTM-Wiki/agent/filmcraft.md) と
+[`RTM-Wiki/agent/runbook.md`](../RTM-Wiki/agent/runbook.md) にあります。RTM はライブラリであり
+デモホストではないため、`real_time_manim/` にデモフィルムは同梱しません。
+
+---
+
 ## ハイライト
 
 - **リアルタイムウィンドウ** —— 既定は 1920×1080 @ 60 fps（設定可能）。コードと映像の間に書き出し工程がありません。
 - **高速録画** —— ManimCE Cairo より約 **1.9–2.8 倍**高速。play ごとの静的ルートは 1 枚の
   テクスチャにベイクされ、`Wait` はシーンを再描画せずにエンコードされます。
+  両エンジンをそれぞれ最適な設定（CE の `max_inflight_encoders`、RTM の `jobs`）にすると、同じワークロードが 16 コアのノート PC で **1.7–7.3 倍**に達します——性能ページの *Best of each* 表を参照。
 - **フレーム並列** —— `jobs="auto"` が長いシーンをワーカーに分割します。`prepare()` /
   `shared_prepare()` により、高コストな準備を各ワーカーで繰り返しません。
 - **フレーム単位のシーク** —— 準備済みシーンの任意のフレームを O(1) で取得。
@@ -199,8 +216,55 @@ FramePreview(MyScene).run()
 
 レコーダーは `Scene` サブクラス / インスタンス / 引数なし callable を受け取り、
 `{out_path, windows, files, with_audio}` を返します。`jobs="auto"` はインポート可能で
-単一ウィンドウ、240 フレーム以上のシーンだけを分割します。重い純粋な準備処理は
+単一ウィンドウ、480 フレーム以上（60 fps で 8 秒）のシーンだけを分割します。重い純粋な準備処理は
 `prepare()` に移してワーカー間で共有してください。
+
+### エンコーダーオプション
+
+両レコーダーは同じコーデック指定を受け付けます。既定値は公開済みの全クリップを録画したコマンド
+（x264 `-crf 18 -preset fast`）と同じなので、引数なしの呼び出しは以前とバイト単位で同一です。
+
+| 引数 | 環境変数 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | ffmpeg の任意の H.264 エンコーダー：`h264_vaapi`、`h264_nvenc`、`h264_qsv`、`h264_videotoolbox` |
+| `crf` | `RTM_VIDEO_CRF` | `18` | 品質 0–51（x264 CRF / NVENC CQ / VAAPI QP）。ハードウェアではビットレートを置き換える |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | x264 / NVENC の速度プリセット |
+| `bitrate` | `RTM_VIDEO_BITRATE` | ハードウェアでは `12M` | 品質数値の代わりにレート制御 |
+| `threads` | — | エンコーダーの既定 | エンコーダーのスレッドプールを上限設定 |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | 最初の `/dev/dri/renderD*` | `*_vaapi` 用のレンダーノード |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   # Linux ハードウェアエンコード
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")
+```
+
+全フレームが変化する 1080p60 で、Intel Arc iGPU の `h264_vaapi` は 1 フレームを **5.3 ms** で
+エンコードし、同等画質の x264 は **14.2 ms**、CPU 使用率は 6 分の 1 です。単一シーンは通常
+レンダー律速なので、ハードウェア経路の主な利点は CPU の余裕（と `jobs=N` 用のコア）です。既定は
+x264 のままです。VAAPI には Intel の iHD ドライバー（`intel-media-driver`）が必要で、使えない
+エンコーダーは黙ってフォールバックせず ffmpeg のエラーをそのまま出します。
+
+**macOS** では fast record が ffmpeg pipe ではなく VideoToolbox を既定にします。フレームはメディア
+エンジンがエンコードし（1080p の読み戻しも pipe もなし）、隠し録画はウィンドウ present も省略します
+（`RTM_NO_PRESENT`）。M4 の実測はテキスト 10 / 静的 8 ms/フレームで CE も 10 / 8、出力は決定的です。
+`RTM_MAC_VT=0` は x264 pipe を強制し（上のオプションはそこで有効）、`RTM_VT_BITRATE`（整数 bit/s、
+既定 `12000000`、つまり 12 Mbit/s）がメディアエンジンの目標レートを設定します。`Vulkan_VTStart` を
+持たないビルドは pipe に自動フォールバックします。
+
+### GPU の選択
+
+RTM は**ディスクリート GPU** を優先し、使用したカードを表示します
+（`[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]`）。これでハイブリッド
+マシンが誤って内蔵 GPU で録画することがなくなります。`MLWindow`、`fast_record_scene`、`record_scene`、
+`FrameServer` の `device=`、または `RTM_VULKAN_DEVICE` で別の GPU を選べます。インデックス（`0`）、
+種類（`"discrete"` / `"integrated"`）、名前の一部（`"5080"`）のいずれかです。何にも一致しない指定は
+別のカードを黙って使わず、デバイス一覧を出して失敗します。
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   # 名前で
+MLWindow(1920, 1080, device=0)                          # インデックスで
+record_scene(MyScene, "live.mp4", device="discrete")    # 種類で
+```
 
 ---
 
@@ -225,13 +289,13 @@ FramePreview(MyScene).run()
 
 ## ライセンス
 
-[MIT](LICENSE)。ManimCE、Vulkan、Typst はそれぞれのプロジェクトに帰属します。
+[MIT](../LICENSE)。ManimCE、Vulkan、Typst はそれぞれのプロジェクトに帰属します。
 
 ---
 
 ## Downloads
 
-![PyPI downloads for real-time-manim](assets/pypi-downloads.svg)
+![PyPI downloads for real-time-manim](../assets/pypi-downloads.svg)
 
 Refreshed weekly, Mondays 00:00 GMT (UTC), from [pypistats.org](https://pypistats.org/packages/real-time-manim).
 The chart counts file downloads, not unique users.

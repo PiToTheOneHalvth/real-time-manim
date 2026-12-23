@@ -4,7 +4,7 @@
   <img src="banner.jpg" alt="Real-Time-Manim V2 banner" width="880"/>
 </p>
 
-<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><b>English</b> · <a href="readmes/README.zh-CN.md">简体中文</a> · <a href="readmes/README.zh-TW.md">繁體中文</a> · <a href="readmes/README.ja.md">日本語</a> · <a href="readmes/README.ko.md">한국어</a> · <a href="readmes/README.hi.md">हिन्दी</a> · <a href="readmes/README.es.md">Español</a> · <a href="readmes/README.pt-BR.md">Português</a> · <a href="readmes/README.fr.md">Français</a> · <a href="readmes/README.de.md">Deutsch</a> · <a href="readmes/README.ru.md">Русский</a></p>
 
 A **Vulkan-accelerated, real-time rendering backend for [ManimCE](https://www.manim.community/)**.
 RTM drives ManimCE's own `Mobject` / `Animation` model through a native Vulkan pipeline, so you can
@@ -30,7 +30,7 @@ faster than the default renderer.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 [![PyPI](https://img.shields.io/pypi/v/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS-lightgrey.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)
 [![PyPI downloads since v2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FTeam-Axioviva%2Freal-time-manim%2Fmain%2Fassets%2Fv2-downloads.json)](https://pypi.org/project/real-time-manim/)
 ![GitHub stars](https://img.shields.io/github/stars/Team-Axioviva/real-time-manim.svg)
@@ -57,7 +57,8 @@ runtime (`brew install molten-vk`); Intel Macs can build the dylib with `bash na
 
 **Linux** talks to X11 through XCB, so an XWayland desktop works too. There is no Linux wheel on
 PyPI yet; the source distribution includes a prebuilt x86-64 `vulkan_core.so`, so `pip install`
-works after installing the runtime libraries.
+works after installing the runtime libraries. A Linux x86-64 wheel is also attached to each GitHub
+Release.
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
@@ -212,7 +213,8 @@ FramePreview(MyScene).run()
 
 The recorders accept a `Scene` subclass / instance / no-arg callable and return
 `{out_path, windows, files, with_audio}`. `jobs="auto"` splits only for an importable single-window
-scene of at least 240 frames; move expensive pure setup into `prepare()` so every worker shares it.
+scene of at least 480 frames (8 s at 60 fps); move expensive pure setup into `prepare()` so every
+worker shares it.
 
 ### Encoder options
 
@@ -243,8 +245,8 @@ On **macOS** the fast-record path defaults to VideoToolbox instead of the ffmpeg
 encoded by the media engine (no 1080p readback, no pipe) and hidden records also skip the window
 present (`RTM_NO_PRESENT`). M4 measurements: text 10 / static 8 ms/frame against CE's 10 / 8, with
 deterministic output. `RTM_MAC_VT=0` forces the x264 pipe (where the options above apply);
-`RTM_VT_BITRATE` (default `12M`) sets the media engine's target. A build without
-`Vulkan_VTStart` falls back to the pipe automatically.
+`RTM_VT_BITRATE` (integer bits/s, default `12000000`, i.e. 12 Mbit/s) sets the media engine's
+target. A build without `Vulkan_VTStart` falls back to the pipe automatically.
 
 ### GPU selection
 
