@@ -1,10 +1,10 @@
 # Real-Time-Manim (RTM)
 
 <p align="center">
-  <img src="banner.jpg" alt="Real-Time-Manim V2 banner" width="880"/>
+  <img src="../banner.jpg" alt="Real-Time-Manim V2 banner" width="880"/>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="../README.md">English</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 
 **[ManimCE](https://www.manim.community/) 的 Vulkan 加速实时渲染后端**。RTM 直接驱动
 ManimCE 自己的 `Mobject` / `Animation` 数据模型，通过原生 Vulkan 管线渲染，因此同一个场景可以
@@ -15,15 +15,21 @@ ManimCE 自己的 `Mobject` / `Animation` 数据模型，通过原生 Vulkan 管
 > **从这里开始：** 先看[项目官网](https://team-axioviva.github.io/real-time-manim_website/)
 > （概览、演示和交互式 wiki 图谱），再看
 > [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki)（源码级讲解）。
-> 中文完整手册在 [`RTM-Wiki/zh_CN/`](RTM-Wiki/zh_CN/README.md)。
+> 中文完整手册在 [`RTM-Wiki/zh_CN/`](../RTM-Wiki/zh_CN/README.md)。
 >
-> **AI agent 请从这里开始：** 先读 [`RTM-Wiki/agent/README.md`](RTM-Wiki/agent/README.md)
-> —— 整套 API 已压缩成一份可 grep 的参考，另有 [`gotchas.md`](RTM-Wiki/agent/gotchas.md)、
-> [`patterns.md`](RTM-Wiki/agent/patterns.md) 和 [`llms.txt`](llms.txt)。
+> **AI agent 请从这里开始：** 先读 [`RTM-Wiki/agent/README.md`](../RTM-Wiki/agent/README.md)
+> —— 整套 API 已压缩成一份可 grep 的参考，另有 [`gotchas.md`](../RTM-Wiki/agent/gotchas.md)、
+> [`patterns.md`](../RTM-Wiki/agent/patterns.md) 和 [`llms.txt`](../llms.txt)。
+> 拍片？[`runbook.md`](../RTM-Wiki/agent/runbook.md) 是经过测试的流程。
+> 在一台新机器上，[`setup.md`](../RTM-Wiki/agent/setup.md) 给出检查顺序（显示器、GPU、ffmpeg、字体），
+> 并用一秒渲染同时验证这四项。
+> 用的是已安装的包而不是克隆仓库？`python -m real_time_manim` 会打印那份索引，
+> `--full` 打印合并成单文件的整份 wiki，`--path` 打印这些文件所在目录；在 Python 中可用
+> `real_time_manim.agent_docs()` 和 `real_time_manim.llms()` 访问同一批文件。
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 [![PyPI](https://img.shields.io/pypi/v/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS-lightgrey.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)
 [![PyPI downloads since v2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FTeam-Axioviva%2Freal-time-manim%2Fmain%2Fassets%2Fv2-downloads.json)](https://pypi.org/project/real-time-manim/)
 ![GitHub stars](https://img.shields.io/github/stars/Team-Axioviva/real-time-manim.svg)
@@ -49,7 +55,7 @@ Vulkan 的 GPU/驱动，录制视频还需要 `ffmpeg` 在 `PATH` 中。**macOS*
 （`brew install molten-vk`）；Intel Mac 可用 `bash native/build_mac.sh` 自行构建 dylib。
 
 **Linux** 通过 XCB 走 X11，所以 XWayland 桌面同样可用。Linux 的 wheel 还没上 PyPI；源码发布包
-（sdist）已经自带预编译的 x86-64 `vulkan_core.so`，装好运行时库后 `pip install` 即可使用。
+（sdist）已经自带预编译的 x86-64 `vulkan_core.so`，装好运行时库后 `pip install` 即可使用。 各个 GitHub Release 也附带 Linux x86-64 wheel。
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # 运行时（Debian/Ubuntu）
@@ -90,6 +96,16 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 
 ---
 
+## 参考影片
+
+标准参考片是一支 38.8 秒、1920×1080 @ 60 fps 的短片：复平面主视觉 → 由轮廓车削出的四元数
+3D 切片 → 四维超平面切割 → 片尾卡。它的结构、配色和节奏规则写在 agent 文档
+[`RTM-Wiki/agent/filmcraft.md`](../RTM-Wiki/agent/filmcraft.md) 与
+[`RTM-Wiki/agent/runbook.md`](../RTM-Wiki/agent/runbook.md) 中。RTM 是库，不是演示宿主——
+包内的 `real_time_manim/` 不带演示影片。
+
+---
+
 ## 亮点
 
 - **实时窗口** —— 默认 1920×1080 @ 60 fps（可配置），代码和画面之间没有导出步骤。
@@ -97,6 +113,7 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
   烘焙成一张纹理，`Wait` 不需要重绘场景。这个倍率与机器和负载强相关：GPU 密集的场景
   （图片、mesh）收益大得多，纯文字场景在 CPU 很快的机器上可能反而更慢——见
   [性能页](https://github.com/Team-Axioviva/real-time-manim/wiki/ZH-09-Performance)。
+  两个引擎都调到各自最佳配置（CE 的 `max_inflight_encoders`、RTM 的 `jobs`）时，同一批负载在 16 核笔记本上可达到 **1.7–7.3×**——见性能页的 *Best of each* 表。
 - **并行帧** —— `jobs="auto"` 把长场景拆分到多个 worker；`prepare()` /
   `shared_prepare()` 避免每个 worker 重复做昂贵准备。
 - **帧精确跳转** —— 已准备场景的任意一帧都是 O(1)，由 `FrameServer` / `FramePreview` 提供。
@@ -184,8 +201,52 @@ FramePreview(MyScene).run()
 ```
 
 录制器都接受 `Scene` 子类 / 实例 / 无参可调用对象，返回
-`{out_path, windows, files, with_audio}`。`jobs="auto"` 只对可导入、单窗口且至少 240 帧的
+`{out_path, windows, files, with_audio}`。`jobs="auto"` 只对可导入、单窗口且至少 480 帧（60 fps 下 8 秒）的
 场景拆分；把昂贵的纯准备逻辑放进 `prepare()`，所有 worker 即可共享。
+
+### 编码器选项
+
+两个录制器接受同一组编码参数；默认值就是所有已发布片段录制时使用的命令（x264 `-crf 18 -preset fast`），
+所以不带参数调用与以前逐字节一致。
+
+| 参数 | 环境变量 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | 任意 ffmpeg H.264 编码器：`h264_vaapi`、`h264_nvenc`、`h264_qsv`、`h264_videotoolbox` |
+| `crf` | `RTM_VIDEO_CRF` | `18` | 质量 0–51（x264 CRF / NVENC CQ / VAAPI QP）；硬件编码时替代码率 |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | x264 / NVENC 速度预设 |
+| `bitrate` | `RTM_VIDEO_BITRATE` | 硬件上 `12M` | 用码率控制代替质量数值 |
+| `threads` | — | 编码器默认 | 限制编码器线程池 |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | 第一个 `/dev/dri/renderD*` | `*_vaapi` 使用的渲染节点 |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   # Linux 硬件编码
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")
+```
+
+在每帧都在变化的 1080p60 下，Intel Arc 核显用 `h264_vaapi` 编码一帧需要 **5.3 ms**，而 x264 在
+相近画质下需要 **14.2 ms**，CPU 占用少 6 倍。单个场景通常受渲染限制，所以硬件路径主要换来 CPU
+余量（以及 `jobs=N` 可用的核心）；默认仍是 x264。VAAPI 需要 Intel 的 iHD 驱动
+（`intel-media-driver`）；编码器不可用时会暴露 ffmpeg 自己的错误，而不是静默回退。
+
+在 **macOS** 上，fast record 默认走 VideoToolbox 而不是 ffmpeg pipe：帧由媒体引擎编码（无需
+1080p 读回，也无需 pipe），隐藏录制还会跳过窗口 present（`RTM_NO_PRESENT`）。M4 实测：文本 10 /
+静态 8 ms/帧，CE 同为 10 / 8，且输出确定。`RTM_MAC_VT=0` 强制走 x264 pipe（上面的选项在那里生效）；
+`RTM_VT_BITRATE`（整数 bit/s，默认 `12000000`，即 12 Mbit/s）设置媒体引擎的目标码率。没有
+`Vulkan_VTStart` 的构建会自动回退到 pipe。
+
+### GPU 选择
+
+RTM 优先选择**独立 GPU**，并打印实际使用的显卡
+（`[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]`），所以混合显卡
+机器不会再意外用核显录制。可用 `MLWindow`、`fast_record_scene`、`record_scene` 或 `FrameServer` 的
+`device=`，或环境变量 `RTM_VULKAN_DEVICE` 另选：索引（`0`）、类型（`"discrete"` / `"integrated"`）
+或名称片段（`"5080"`）。匹配不到任何设备的规则会列出设备并失败，而不是静默换卡。
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   # 按名称
+MLWindow(1920, 1080, device=0)                          # 按索引
+record_scene(MyScene, "live.mp4", device="discrete")    # 按类型
+```
 
 ---
 
@@ -209,13 +270,13 @@ Bug 与功能请求：[提交 issue](https://github.com/Team-Axioviva/real-time-
 
 ## 许可证
 
-[MIT](LICENSE)。ManimCE、Vulkan 和 Typst 归各自项目所有。
+[MIT](../LICENSE)。ManimCE、Vulkan 和 Typst 归各自项目所有。
 
 ---
 
 ## Downloads
 
-![PyPI downloads for real-time-manim](assets/pypi-downloads.svg)
+![PyPI downloads for real-time-manim](../assets/pypi-downloads.svg)
 
 Refreshed weekly, Mondays 00:00 GMT (UTC), from [pypistats.org](https://pypistats.org/packages/real-time-manim).
 The chart counts file downloads, not unique users.

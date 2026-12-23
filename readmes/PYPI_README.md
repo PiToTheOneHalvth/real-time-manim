@@ -20,7 +20,7 @@ from real_time_manim import *          # NOT `import manim` — see below
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)     # always 1920x1080 @ 60
+        win = MLWindow(1920, 1080)     # default 1920x1080@60; w, h, fps= choose another
         win.scene = self               # required
         win.play(Create(Circle()), run_time=1.0)
         win.close()                    # required: flushes the encoder
@@ -31,7 +31,8 @@ fast_record_scene(Hello, "hello.mp4")
 > **Start here:** the [project website](https://team-axioviva.github.io/real-time-manim_website/)
 > for demos, the [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki)
 > for the source-level walkthrough (10 chapters), and the
-> [Chinese README](https://github.com/Team-Axioviva/real-time-manim/blob/main/README.zh-CN.md).
+> [Chinese README](https://github.com/Team-Axioviva/real-time-manim/blob/main/readmes/README.zh-CN.md);
+> all translations are in [`readmes/`](https://github.com/Team-Axioviva/real-time-manim/tree/main/readmes).
 >
 > **AI agents:** start with
 > [`RTM-Wiki/agent/README.md`](https://github.com/Team-Axioviva/real-time-manim/blob/main/RTM-Wiki/agent/README.md)
@@ -51,12 +52,12 @@ pip install "real-time-manim[typst]"   # optional: in-process Typst math backend
 | --- | --- | --- | --- |
 | **Windows 10+** (x86-64) | yes | bundled `vulkan_core.dll` | a Vulkan driver (comes with the GPU driver) |
 | **macOS 12+** (Apple Silicon) | yes | bundled `vulkan_core.dylib` | `brew install molten-vk` |
-| **Linux** (x86-64, X11) | **not yet** — use the sdist | bundled x86-64 `vulkan_core.so` (rebuild optional) | `libvulkan1`, `libxcb1` |
+| **Linux** (x86-64, X11) | **not yet** — use the sdist or the GitHub Releases wheel | bundled x86-64 `vulkan_core.so` (rebuild optional) | `libvulkan1`, `libxcb1` |
 
 **Linux** talks to X11 through XCB, so a Wayland desktop works through XWayland. There is no
 Linux wheel on PyPI yet, so `pip install` falls back to the sdist, which includes a prebuilt
-x86-64 `vulkan_core.so`. If the bundled binary does not fit your system, or you use a source
-checkout, rebuild it once:
+x86-64 `vulkan_core.so`; a Linux x86-64 wheel is also attached to each GitHub Release. If the
+bundled binary does not fit your system, or you use a source checkout, rebuild it once:
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg                 # runtime (Debian/Ubuntu)
@@ -81,7 +82,7 @@ from real_time_manim.record import fast_record_scene
 
 class Hello(Scene):
     def construct(self):
-        win = MLWindow(960, 540)      # size is forced to 1920x1080
+        win = MLWindow(960, 540)      # default 1920x1080@60; w, h, fps= choose another
         win.scene = self              # required
         win.play(Create(Square(side_length=1.5, color=BLUE).set_fill(BLUE, 0.6)), run_time=1.0)
         win.play(Wait(0.5))
@@ -132,8 +133,57 @@ FramePreview(MyScene).run()           # draggable bar by default; controls="inpu
 
 The recorders accept a `Scene` subclass / instance / no-arg callable and return
 `{out_path, windows, files, with_audio}`. `jobs="auto"` splits only for an
-importable single-window scene of at least 240 frames; move expensive pure setup
+importable single-window scene of at least 480 frames (8 s at 60 fps); move expensive pure setup
 into `prepare()` so every worker shares it.
+
+---
+
+### Encoder options
+
+Both recorders take the same codec knobs; the defaults are the command every published clip was
+recorded with (x264 `-crf 18 -preset fast`), so an argument-free call is byte-identical to before.
+
+| kwarg | env | default | |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | any ffmpeg H.264 encoder: `h264_vaapi`, `h264_nvenc`, `h264_qsv`, `h264_videotoolbox` |
+| `crf` | `RTM_VIDEO_CRF` | `18` | quality 0–51 (x264 CRF / NVENC CQ / VAAPI QP); on hardware it replaces the bitrate |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | x264 / NVENC speed preset |
+| `bitrate` | `RTM_VIDEO_BITRATE` | `12M` on hardware | rate control instead of a quality number |
+| `threads` | — | encoder default | cap the encoder's thread pool |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | first `/dev/dri/renderD*` | render node for `*_vaapi` |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   # Linux hardware encode
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")
+```
+
+On an Intel Arc iGPU at 1080p60 with every frame changing, `h264_vaapi` encodes a frame in
+**5.3 ms** against x264's **14.2 ms** at comparable quality, with 6× less CPU. A single scene is
+usually render-bound, so the hardware path mainly buys CPU headroom (and cores for `jobs=N`); the
+default stays x264. VAAPI needs Intel's iHD driver (`intel-media-driver`); an unavailable encoder
+surfaces ffmpeg's own error instead of silently falling back.
+
+On **macOS** the fast-record path defaults to VideoToolbox instead of the ffmpeg pipe: the frame is
+encoded by the media engine (no 1080p readback, no pipe) and hidden records also skip the window
+present (`RTM_NO_PRESENT`). M4 measurements: text 10 / static 8 ms/frame against CE's 10 / 8, with
+deterministic output. `RTM_MAC_VT=0` forces the x264 pipe (where the options above apply);
+`RTM_VT_BITRATE` (integer bits/s, default `12000000`, i.e. 12 Mbit/s) sets the media engine's
+target. A build without `Vulkan_VTStart` falls back to the pipe automatically.
+
+### GPU selection
+
+RTM prefers a **discrete GPU** and prints the card it took
+(`[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]`), so a hybrid
+machine no longer records on the integrated GPU by accident. Pick another one with `device=` on
+`MLWindow`, `fast_record_scene`, `record_scene` or `FrameServer`, or with `RTM_VULKAN_DEVICE`:
+an index (`0`), a type (`"discrete"` / `"integrated"`), or part of the name (`"5080"`). A spec
+that matches nothing lists the devices and fails instead of silently using another card.
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   # by name
+MLWindow(1920, 1080, device=0)                          # by index
+record_scene(MyScene, "live.mp4", device="discrete")    # by type
+```
 
 ---
 
@@ -248,8 +298,13 @@ class Terrain(ThreeDScene):
 
 ## Constraints
 
-- Output is **fixed at 1920x1080 @ 60 fps**; other values are corrected with a
-  `[rtm] forcing ...` line.
+- Output **defaults to 1920×1080 @ 60 fps** and is configurable: `MLWindow(w, h, fps=...)`,
+  `fast_record_scene(..., width=, height=, fps=)`, `RTM_RESOLUTION=WxH`, `RTM_FPS=N`. Any even
+  side 320–7680 px (area ≤ 33.2 Mpx) and any integer 1–240 fps are honoured; the tested set is
+  in `RESOLUTION_PLAN.md`, anything legal but untested prints one warning, and an absurd value
+  raises `OutputFormatError` naming the rule (`real_time_manim/output_format.py`). At a
+  non-16:9 aspect `config.frame_width` follows the pixel aspect (`8 * w / h`), so layout lands
+  where ManimCE puts it.
 - **One window per process**; `win.scene = self` and `win.close()` are required
   (`atexit` is only a best-effort fallback and cannot report encoder errors).
 - There is no `manim` CLI — RTM is a library: `MLWindow`, the recorders,

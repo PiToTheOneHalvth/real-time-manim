@@ -1,10 +1,10 @@
 # Real-Time-Manim (RTM)
 
 <p align="center">
-  <img src="banner.jpg" alt="Real-Time-Manim V2 banner" width="880"/>
+  <img src="../banner.jpg" alt="Real-Time-Manim V2 banner" width="880"/>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <b>Español</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <b>Español</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a></p>
 
 Un **backend de renderizado en tiempo real para [ManimCE](https://www.manim.community/)
 acelerado por Vulkan**. RTM maneja el propio modelo `Mobject` / `Animation` de ManimCE mediante
@@ -17,15 +17,21 @@ fotograma al instante y grabarse a MP4 varias veces más rápido que el renderiz
 > para una visión general, demos y el grafo wiki interactivo, y la
 > [GitHub Wiki](https://github.com/Team-Axioviva/real-time-manim/wiki) para el recorrido a nivel
 > de código.
-> El manual completo en español está en [`RTM-Wiki/es_ES/`](RTM-Wiki/es_ES/README.md).
+> El manual completo en español está en [`RTM-Wiki/es_ES/`](../RTM-Wiki/es_ES/README.md).
 >
-> **Agentes de IA:** empieza por [`RTM-Wiki/agent/README.md`](RTM-Wiki/agent/README.md) — toda la
-> API condensada en una referencia fácil de grep, con [`gotchas.md`](RTM-Wiki/agent/gotchas.md),
-> [`patterns.md`](RTM-Wiki/agent/patterns.md) y [`llms.txt`](llms.txt).
+> **Agentes de IA:** empieza por [`RTM-Wiki/agent/README.md`](../RTM-Wiki/agent/README.md) — toda la
+> API condensada en una referencia fácil de grep, con [`gotchas.md`](../RTM-Wiki/agent/gotchas.md),
+> [`patterns.md`](../RTM-Wiki/agent/patterns.md) y [`llms.txt`](../llms.txt).
+> ¿Vas a hacer una película? [`runbook.md`](../RTM-Wiki/agent/runbook.md) es el flujo probado.
+> En una máquina nueva, [`setup.md`](../RTM-Wiki/agent/setup.md) es el orden de comprobación
+> (pantalla, GPU, ffmpeg, fuentes) con un render de un segundo que demuestra los cuatro.
+> ¿Usas el paquete instalado en vez de un clon? `python -m real_time_manim` imprime ese índice,
+> `--full` todo el wiki en un archivo, `--path` el directorio que los contiene; en Python,
+> `real_time_manim.agent_docs()` y `real_time_manim.llms()` llegan a los mismos archivos.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 [![PyPI](https://img.shields.io/pypi/v/real-time-manim.svg)](https://pypi.org/project/real-time-manim/)
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS-lightgrey.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2B%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)
 [![PyPI downloads since v2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FTeam-Axioviva%2Freal-time-manim%2Fmain%2Fassets%2Fv2-downloads.json)](https://pypi.org/project/real-time-manim/)
 ![GitHub stars](https://img.shields.io/github/stars/Team-Axioviva/real-time-manim.svg)
@@ -53,7 +59,7 @@ el dylib con `bash native/build_mac.sh`.
 
 **Linux** habla con X11 a través de XCB, así que un escritorio XWayland también sirve. Todavía no
 hay wheel para Linux en PyPI; la distribución de código fuente incluye un `vulkan_core.so` x86-64
-precompilado, por lo que `pip install` funciona tras instalar las bibliotecas de ejecución.
+precompilado, por lo que `pip install` funciona tras instalar las bibliotecas de ejecución Cada GitHub Release incluye además una wheel Linux x86-64.
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
@@ -97,12 +103,24 @@ del bloque.
 
 ---
 
+## Película de referencia
+
+La referencia de la casa es un corto de 38.8 s a 1920×1080 @ 60 fps: imagen principal del plano
+complejo → corte 3D de cuaterniones torneado a partir del contorno → corte por hiperplano 4D →
+tarjeta final. Su estructura, paleta y reglas de ritmo viven en los documentos de agentes
+[`RTM-Wiki/agent/filmcraft.md`](../RTM-Wiki/agent/filmcraft.md) y
+[`RTM-Wiki/agent/runbook.md`](../RTM-Wiki/agent/runbook.md). RTM es una biblioteca, no un host de
+demos: el paquete no incluye películas de demostración dentro de `real_time_manim/`.
+
+---
+
 ## Puntos destacados
 
 - **Ventana en tiempo real** — 1920×1080 @ 60 fps por defecto, sin paso de exportación entre el código y la
   imagen.
 - **Grabación rápida** — alrededor de **1.9–2.8×** más rápida que ManimCE Cairo. Las raíces
   estáticas se hornean en una textura por play y un `Wait` se codifica sin redibujar la escena.
+  Con ambos motores afinados a su mejor configuración (CE `max_inflight_encoders`, RTM `jobs`), las mismas cargas llegan a **1.7–7.3×** en un portátil de 16 núcleos — mira la tabla *Best of each* de la página de rendimiento.
 - **Fotogramas en paralelo** — `jobs="auto"` reparte una escena larga entre workers;
   `prepare()` / `shared_prepare()` evitan repetir la preparación costosa en cada worker.
 - **Búsqueda exacta de fotogramas** — cualquier fotograma de una escena preparada en O(1), con
@@ -199,8 +217,58 @@ FramePreview(MyScene).run()
 
 Los grabadores aceptan una subclase / instancia de `Scene` o un callable sin argumentos y
 devuelven `{out_path, windows, files, with_audio}`. `jobs="auto"` solo divide escenas importables
-de una sola ventana con al menos 240 fotogramas; la parte costosa de preparación pura va en
+de una sola ventana con al menos 480 fotogramas (8 s a 60 fps); la parte costosa de preparación pura va en
 `prepare()`, así todos los workers la comparten.
+
+### Opciones del codificador
+
+Ambos grabadores aceptan los mismos controles de códec; los valores por defecto son el comando con el que
+se grabó cada clip publicado (x264 `-crf 18 -preset fast`), así que una llamada sin argumentos es
+idéntica byte a byte a antes.
+
+| argumento | entorno | defecto | |
+| --- | --- | --- | --- |
+| `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | cualquier codificador H.264 de ffmpeg: `h264_vaapi`, `h264_nvenc`, `h264_qsv`, `h264_videotoolbox` |
+| `crf` | `RTM_VIDEO_CRF` | `18` | calidad 0–51 (CRF de x264 / CQ de NVENC / QP de VAAPI); en hardware sustituye al bitrate |
+| `preset` | `RTM_VIDEO_PRESET` | `fast` | preset de velocidad x264 / NVENC |
+| `bitrate` | `RTM_VIDEO_BITRATE` | `12M` en hardware | control por tasa en lugar de un número de calidad |
+| `threads` | — | defecto del codificador | limita el pool de hilos del codificador |
+| `vaapi_device` | `RTM_VAAPI_DEVICE` | primer `/dev/dri/renderD*` | nodo de render para `*_vaapi` |
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", encoder="h264_vaapi", crf=22)   # codificación hardware Linux
+record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")
+```
+
+En una iGPU Intel Arc a 1080p60 con cada fotograma cambiando, `h264_vaapi` codifica un fotograma en
+**5.3 ms** frente a los **14.2 ms** de x264 con calidad comparable, con 6× menos CPU. Una escena
+suele estar limitada por el render, así que la ruta hardware sobre todo da margen de CPU (y núcleos
+para `jobs=N`); el defecto sigue siendo x264. VAAPI necesita el driver iHD de Intel
+(`intel-media-driver`); un codificador no disponible muestra el error de ffmpeg en lugar de
+retroceder en silencio.
+
+En **macOS** la ruta de fast record usa VideoToolbox por defecto en vez del pipe de ffmpeg: el motor de
+medios codifica el fotograma (sin lectura de 1080p ni pipe) y las grabaciones ocultas también omiten
+el present de la ventana (`RTM_NO_PRESENT`). Mediciones en M4: texto 10 / estático 8 ms/fotograma
+frente a los 10 / 8 de CE, con salida determinista. `RTM_MAC_VT=0` fuerza el pipe x264 (donde aplican
+las opciones de arriba); `RTM_VT_BITRATE` (entero en bits/s, por defecto `12000000`, es decir 12 Mbit/s)
+fija el objetivo del motor de medios. Una compilación sin `Vulkan_VTStart` vuelve al pipe
+automáticamente.
+
+### Selección de GPU
+
+RTM prefiere una **GPU discreta** e imprime la tarjeta que tomó
+(`[rtm] Vulkan device 1/2: NVIDIA GeForce RTX 5080 (discrete, 16303 MB) [auto]`), así que una máquina
+híbrida ya no graba por accidente en la GPU integrada. Elige otra con `device=` en `MLWindow`,
+`fast_record_scene`, `record_scene` o `FrameServer`, o con `RTM_VULKAN_DEVICE`: un índice (`0`), un
+tipo (`"discrete"` / `"integrated"`) o parte del nombre (`"5080"`). Una especificación que no coincide
+con nada lista los dispositivos y falla en vez de usar otra tarjeta en silencio.
+
+```python
+fast_record_scene(MyScene, "gpu.mp4", device="5080")   # por nombre
+MLWindow(1920, 1080, device=0)                          # por índice
+record_scene(MyScene, "live.mp4", device="discrete")    # por tipo
+```
 
 ---
 
@@ -227,13 +295,13 @@ Correo: **axioviva@gmail.com**.
 
 ## Licencia
 
-[MIT](LICENSE). ManimCE, Vulkan y Typst pertenecen a sus respectivos proyectos.
+[MIT](../LICENSE). ManimCE, Vulkan y Typst pertenecen a sus respectivos proyectos.
 
 ---
 
 ## Downloads
 
-![PyPI downloads for real-time-manim](assets/pypi-downloads.svg)
+![PyPI downloads for real-time-manim](../assets/pypi-downloads.svg)
 
 Refreshed weekly, Mondays 00:00 GMT (UTC), from [pypistats.org](https://pypistats.org/packages/real-time-manim).
 The chart counts file downloads, not unique users.
