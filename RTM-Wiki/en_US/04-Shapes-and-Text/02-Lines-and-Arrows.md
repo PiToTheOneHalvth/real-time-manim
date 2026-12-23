@@ -60,9 +60,11 @@ Tangents and right angles:
 The left column has four lines from top to bottom: the default straight line, an arc bent out of the same endpoints with `path_arc=0.6`, and a teal dashed line with `dash_length=0.15`; on the upper right an arc carries a red tangent at its midpoint, and on the lower right two `Elbow`s are drawn with `angle=0` and `angle=PI/2`.
 
 ```python
-from real_time_manim import Scene, Line, DashedLine, TangentLine, Elbow, Arc, Text, \
-    BLUE, YELLOW, ORANGE, TEAL, GREEN, RED, GREY_B, UP, DOWN, PI, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, DashedLine, TangentLine, Elbow, Arc, Arrow, Vector, DoubleArrow,
+    Text, BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, PURPLE, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, UR, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LinesDemo(Scene):
@@ -157,9 +159,11 @@ Four groups of arrows:
 - two `Vector`s below, the right one labelling `(2, 1)` next to its endpoint with `coordinate_label()`.
 
 ```python
-from real_time_manim import Scene, Arrow, Vector, DoubleArrow, Text, \
-    BLUE, RED, GREEN, TEAL, PURPLE, YELLOW, WHITE, GREY_B, UP, DOWN, UR, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, DashedLine, TangentLine, Elbow, Arc, Arrow, Vector, DoubleArrow,
+    Text, BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, PURPLE, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, UR, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowsDemo(Scene):

@@ -51,8 +51,12 @@ Internally it is four 0-1 floats `[r, g, b, a]`.
 Five blocks in a row, each built with a different `value` form; above each block is the source form and below it the `to_hex()` output. The last block also demonstrates the translucent effect of the `alpha` parameter.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, WHITE, \
-    GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
@@ -124,8 +128,12 @@ ManimColor.lighter(blend: float = 0.2) -> Self
 Starting from `RED`, two steps brighter and two steps darker, with the original kept in the middle — the gradient toward white / toward black is obvious at a glance.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, GREY_B, \
-    UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
@@ -178,8 +186,12 @@ Uniformly expands a list of reference colors into `length_of_output` colors (lin
 Three reference colors `RED → YELLOW → BLUE` expand into two ramps of 6 and 14 colors; only the count differs.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, color_gradient, RED, YELLOW, \
-    BLUE, GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):

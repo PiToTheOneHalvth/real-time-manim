@@ -52,11 +52,11 @@ Adds a value label to the top of each bar (above for positive bars, below for ne
 Construction lays out the bars, adds numbers to the y axis and `bar_names` labels to the x axis automatically; `get_bar_labels` additionally **returns** top-of-bar value labels. The sample uses `values` with negative numbers so negative bars point down automatically, and gives `y_range` as only a 2-tuple so the step is filled in automatically.
 
 ```python
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BarChart, DOWN, FadeIn, GREY_B, Scene, Text, UP, WHITE, YELLOW,
     Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class BasicDemo(Scene):
     def construct(self):
@@ -94,11 +94,11 @@ What this code does:
 `change_bar_values(values)` **changes the bar heights in place** without rebuilding the chart; playing it through `.animate` gives smooth growth / shrink. The sample goes from `[3, 4, 2]` to `[7, 5, 3]` and then `[1, 2, 9]`.
 
 ```python
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BarChart, DOWN, FadeIn, GREY_B, Scene, Text, UP, WHITE, YELLOW,
     Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class ChangeValuesDemo(Scene):
     def construct(self):

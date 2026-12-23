@@ -38,7 +38,7 @@ class RateCurveCommonDemo(Scene):
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=1.0)   #write out the title
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #plot area: t left to right, f(t) bottom to top
+        x0, x1, y0, y1 = -4.25, 2.45, -2.95, 0.45   #plot area: t left to right, f(t) bottom to top
         lo, hi = -0.05, 1.05   #vertical display range (5% margin at each end)
 
         def plot(f, color):   #draw a rate function as a curve: map screen x back to t, then map f(t) into the plot area
@@ -66,7 +66,8 @@ class RateCurveCommonDemo(Scene):
         cols = [GREY_B, BLUE, GREEN, RED]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #the i-th curve
-            lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #same-color legend on the right
+            lab = Text(nm, font_size=17, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #draw each curve in turn
             win.play(FadeIn(lab), run_time=0.7)   #then add its name
         win.play(Wait(1.6))   #wait 1.2s
@@ -81,7 +82,7 @@ class RateCurveFactoryDemo(Scene):
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=1.0)   #write out the title
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #plot area
+        x0, x1, y0, y1 = -4.85, 1.85, -2.95, 0.45   #plot area
         lo, hi = -1.1, 1.4   #this group overshoots 0-1 (wiggle oscillates, ease pulls back), so widen the range
 
         def ypos(v):   #convert an f value to a scene y coordinate (for tick labels)
@@ -113,7 +114,8 @@ class RateCurveFactoryDemo(Scene):
         cols = [PURPLE, RED, YELLOW, TEAL]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #the i-th curve
-            lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #same-color legend on the right
+            lab = Text(nm, font_size=16, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #draw each curve in turn
             win.play(FadeIn(lab), run_time=0.7)   #then add its name
         win.play(Wait(1.6))   #wait 1.2s

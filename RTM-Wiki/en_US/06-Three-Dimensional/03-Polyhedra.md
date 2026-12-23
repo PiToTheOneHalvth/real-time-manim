@@ -26,8 +26,12 @@ A convex polyhedron defined by a "vertex-coordinate table + face-index table" (t
 A hand-written 5-vertex square pyramid (4 side faces + 1 base); the 3rd side face is colored yellow and the apex red, then `graph[4].animate` drags the apex — the updater carries the whole solid's deformation.
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,6 +50,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # recolor the 3rd face (a side face)
         pyramid.graph[4].set_color(RED)   # color the apex vertex
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # confirm the structure on the console
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
         win.play(Wait(1.5))   # pause 1.5s to see the colored face and vertex
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # drag the apex: the updater deforms the whole solid
@@ -53,7 +61,7 @@ class PolyhedronDemo(ThreeDScene):
         win.close()   # close the RTM window
 ```
 
-What this code does: it first builds a translucent blue square pyramid from the vertex and face tables and shifts it left to leave room for the deformation; it colors `faces[2]` yellow and `graph[4]` (the apex) red and prints the face/vertex counts to confirm the structure. After the oblique view pauses 0.8s, `graph[4].animate.shift(...)` drags the apex down-right for 1s — because the faces follow the vertices via the updater, the whole pyramid slumps in real time into a skew cone.
+What this code does: it first builds a translucent blue square pyramid from the vertex and face tables and shifts it left to leave room for the deformation; it colors `faces[2]` yellow and `graph[4]` (the apex) red and prints the face/vertex counts to confirm the structure. After the oblique view pauses 1.5s, `graph[4].animate.shift(...)` drags the apex down-right for 1.7s — because the faces follow the vertices via the updater, the whole pyramid slumps in real time into a skew cone.
 
 <video src="assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ The four Platonic solids (4 / 8 / 20 / 12 faces), all `Polyhedron` presets; they
 Tetrahedron / octahedron / icosahedron / dodecahedron in a row, with one vertex of the octahedron colored red and one face yellow, orbiting 90° to show the four shapes.
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -117,7 +128,7 @@ class PlatonicDemo(ThreeDScene):
         win.close()   # close the RTM window
 ```
 
-What this code does: it lays the four Platonic solids in a row along the bottom of the frame with decreasing edge length and adds a ground label; then it takes the second (the octahedron) to demo structure access — `graph[0]` is colored red and `faces[2]` yellow. After the oblique view pauses 0.8s it orbits 90°, showing the icosahedron's near-spherical form and the shading shift of the dodecahedron's large pentagonal faces as it turns.
+What this code does: it lays the four Platonic solids in a row along the bottom of the frame with decreasing edge length and adds a ground label; then it takes the second (the octahedron) to demo structure access — `graph[0]` is colored red and `faces[2]` yellow. After the oblique view pauses 1.5s it orbits 90°, showing the icosahedron's near-spherical form and the shading shift of the dodecahedron's large pentagonal faces as it turns.
 
 <video src="assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ Given a set of 3D points, automatically computes the convex hull as a `Polyhedro
 6 scattered points (marked with small red spheres), automatically enclosed in a translucent green convex hull, orbiting 90° to show the envelope.
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -168,7 +183,7 @@ class HullDemo(ThreeDScene):
         win.close()   # close the RTM window
 ```
 
-What this code does: it scatters 6 points in space and marks them with small red spheres; `ConvexHull3D(*pts)` computes in one step the hull enclosing all of them (translucent green, with the interior red points visible), plus a ground label. After the oblique view pauses 0.8s it orbits 90°, and from the side you can see the hull "hug" the outermost points and bulge out, while points inside are wrapped behind the translucent faces.
+What this code does: it scatters 6 points in space and marks them with small red spheres; `ConvexHull3D(*pts)` computes in one step the hull enclosing all of them (translucent green, with the interior red points visible), plus a ground label. After the oblique view pauses 1.5s it orbits 90°, and from the side you can see the hull "hug" the outermost points and bulge out, while points inside are wrapped behind the translucent faces.
 
 <video src="assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 

@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 The same scene and the same set of animations, with only four constructor parameters swapped: the default step (`0.15`, `3×3`, top-right) and a harsher one (`0.08`, `4×2.5`, bottom-left).
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming
@@ -45,6 +47,7 @@ def make_target():   # a "small and dense" target: small text and dots, unreadab
         Dot(radius=0.04, color=GREEN),              # two small dots
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   # place it lower-left of centre in the frame
+
 
 class ZoomBase(ZoomedScene):
     LABEL = ""   # subclasses fill in this clip's title text
@@ -102,8 +105,10 @@ Enables zooming: it registers the small window into the main camera, puts it on 
 The same scene with only the `animate` parameter swapped, run as two clips: instant appearance vs. with entrance animations.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming
@@ -112,6 +117,7 @@ def make_target():   # a "small and dense" target: small text and dots, unreadab
         Dot(radius=0.04, color=GREEN),              # two small dots
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   # place it lower-left of centre in the frame
+
 
 class ZoomActivateBase(ZoomedScene):
     ANIMATE = False   # subclasses change it to True to see the small window's entrance animation
@@ -172,8 +178,10 @@ def get_zoom_factor(self) -> float:
 Do the three steps inside `activate_zooming(animate=True)` by hand, fully controlling the pacing, and print `get_zoom_factor()` at the end.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming
@@ -182,6 +190,7 @@ def make_target():   # a "small and dense" target: small text and dots, unreadab
         Dot(radius=0.04, color=GREEN),              # two small dots
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   # place it lower-left of centre in the frame
+
 
 class ManualZoomDemo(ZoomedScene):
     def __init__(self, **kwargs):

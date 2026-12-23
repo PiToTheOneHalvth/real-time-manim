@@ -29,8 +29,12 @@ A red square does a plain shift, chains "scale + rotate" into one two-step anima
 An orange rectangle demonstrates `set` with `animate`.
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 The left block is called directly and grows instantly; the right block is called through `.animate` and grows smoothly.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   #a custom subclass: pair a plain method with a dedicated animation
     def pulse(self, scale_factor):   #plain call: scale directly (instantly)
@@ -132,9 +139,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 Register "`FadeIn` becomes `FadeOut`" for `FlashSquare`: print the registry lookup, and playing `FadeIn(sq)` actually performs a fade-out — the visible square vanishes on the spot.
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   #just a carrier class for the registry
     pass

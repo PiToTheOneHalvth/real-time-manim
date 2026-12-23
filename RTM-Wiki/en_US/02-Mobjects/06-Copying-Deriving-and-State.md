@@ -23,8 +23,11 @@ def copy() -> Self
 A blue square is copied into a red twin and the original then turns green — the twin stays red, proving the two are completely independent.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, GREEN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CopyDemo(Scene):
@@ -74,8 +77,11 @@ def become(mobject: Mobject, match_height: bool = False, match_width: bool = Fal
 A circle first `become`s the rectangle on the right directly (shape and position both move over); then it `become`s the small circle on the left with `match_center=True, stretch=True` — the small circle is stretched into a 3.0×1.4 ellipse while the position stays put.
 
 ```python
-from real_time_manim import Scene, Circle, Rectangle, \
-    ORANGE, PURPLE, TEAL, RIGHT, LEFT, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BecomeDemo(Scene):
@@ -123,8 +129,11 @@ def restore() -> Self
 The square in the upper left first `save_state`s, then is scaled up, turned green and moved right, and `animate.restore()` takes it all the way back to the saved state.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, GREEN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SaveRestoreDemo(Scene):
@@ -163,8 +172,11 @@ def generate_target(use_deepcopy: bool = False) -> Self
 A yellow square generates a target snapshot; the snapshot is moved right, scaled up and recolored, and `MoveToTarget` plays the animation of the object turning into it.
 
 ```python
-from real_time_manim import Scene, Square, \
-    YELLOW, TEAL, LEFT, RIGHT, MoveToTarget
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TargetDemo(Scene):
@@ -206,8 +218,11 @@ def interpolate(self, starting_mobject: Mobject, target_mobject: Mobject,
 A green square keeps one copy each of its start and end states; `interpolate(s1, s2, 0.5)` takes the mid state instantly, then `become(s2)` compares against the end.
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, RIGHT, PI, straight_path
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -226,7 +241,7 @@ class InterpolateDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-What this code does: the green square in the middle of the canvas first pauses for 0.4 s (the start), then two `copy`s define the start and end states (moved right 2.5, scaled 1.5×, rotated 45°); `interpolate(s1, s2, 0.5, straight_path())` **instantly** places it exactly halfway — position/size/angle all right at the midpoint; finally `animate.become(s2)` animates it to the end, making the positional difference between the "mid state" and the "end state" easy to compare.
+What this code does: the green square in the middle of the canvas first pauses for 0.9 s (the start), then two `copy`s define the start and end states (moved right 2.5, scaled 1.5×, rotated 45°); `interpolate(s1, s2, 0.5, straight_path())` **instantly** places it exactly halfway — position/size/angle all right at the midpoint, then holds 1.0 s; finally `animate.become(s2)` animates it to the end, making the positional difference between the "mid state" and the "end state" easy to compare.
 
 <video src="assets/RTM output/06-Copying-Deriving-and-State-interpolate.mp4" controls width="560"></video>
 
@@ -258,8 +273,11 @@ def match_depth(mobject: Mobject, **kwargs: Any) -> Self
 A grey rectangle acts as the ruler: the blue square's `match_width` scales proportionally to the same width (the height follows to 2.6); the red square's `match_dim_size(ref, 1, stretch=True)` squashes only the height to match.
 
 ```python
-from real_time_manim import Scene, Rectangle, Square, \
-    BLUE, RED, GREY, UP, LEFT
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MatchSizeDemo(Scene):
@@ -315,8 +333,11 @@ def align_points(mobject: Mobject) -> Self
 A grey circle acts as the reference: the blue square's `match_x` (align x), the red square's `match_coord(ref, 1, direction=DOWN)` (align the bottom edge); the small circle's `match_points(ref)` turns it into the same circle as the reference, then `align_points` prints both point counts.
 
 ```python
-from real_time_manim import Scene, Circle, Square, \
-    BLUE, RED, TEAL, GREY, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MatchPosDemo(Scene):

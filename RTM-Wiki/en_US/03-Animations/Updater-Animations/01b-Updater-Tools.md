@@ -105,8 +105,6 @@ win.play(Wait(2))
 The finished clip for this page demonstrates one segment each in the order always_redraw → always/f_always → always_shift/always_rotate → turn_animation_into_updater/cycle_animation → TracedPath → AnimatedBoundary, with every parameter labelled on screen.
 
 ```python
-import os
-
 import numpy as np
 from real_time_manim import (
     BLUE,
@@ -148,8 +146,6 @@ from real_time_manim.vulkan_bind import (
     FadeOut,
     Wait,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  used by __main__ at the end of the file
-
 
 class Page_01b_Updater_Tools(Scene):
     def construct(self):
@@ -277,13 +273,6 @@ class Page_01b_Updater_Tools(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Updater_Tools,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Updater-Tools.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 What this code does: six segments of "it moves without play".

@@ -47,8 +47,13 @@ def __init__(self, width: float = 2, height: float = 1,
 From the left it first contrasts `AnnotationDot` with the default `Dot` (which one is "the emphasis dot" is obvious at a glance); in the middle it puts one `LabeledDot` whose radius adapts to its label and one with a manual `radius`; on the right it draws two ellipses, one flat and one tall, using `width` / `height`.
 
 ```python
-from real_time_manim import Scene, AnnotationDot, LabeledDot, Ellipse, Dot, Text, \
-    PURPLE, TEAL, YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, AnnotationDot, LabeledDot, Ellipse, AnnularSector, Sector, Annulus,
+    CubicBezier, ArcPolygon, ArcPolygonFromArcs, ArcBetweenPoints, Dot, Text,
+    ORANGE, RED, GREEN, BLUE, TEAL, PURPLE, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DotsEllipseDemo(Scene):
@@ -157,10 +162,13 @@ Hand-drawn curves and arc polygons:
 The top row has three filled shapes from left to right: an `AnnularSector` with an adjustable inner and outer radius, a pie-chart `Sector`, and a doughnut `Annulus`; the bottom row has three "lines": an S-shaped `CubicBezier` pulled from four points, an `ArcPolygon` whose three vertices are joined by edges bent `PI/6`, and an `ArcPolygonFromArcs` made from two arcs joined end to end.
 
 ```python
-from real_time_manim import Scene, AnnularSector, Sector, Annulus, CubicBezier, \
-    ArcPolygon, ArcPolygonFromArcs, ArcBetweenPoints, Text, \
-    ORANGE, RED, GREEN, BLUE, TEAL, PURPLE, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, PI, TAU, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, AnnotationDot, LabeledDot, Ellipse, AnnularSector, Sector, Annulus,
+    CubicBezier, ArcPolygon, ArcPolygonFromArcs, ArcBetweenPoints, Dot, Text,
+    ORANGE, RED, GREEN, BLUE, TEAL, PURPLE, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SectorsDemo(Scene):

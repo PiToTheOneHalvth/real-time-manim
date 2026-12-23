@@ -35,9 +35,12 @@ A row of four shapes is added to the scene with `self.add` first, then the five 
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, \
-    ShowIncreasingSubsets, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IncreasingSubsetsDemo(Scene):
@@ -101,9 +104,12 @@ The same batch of shapes is switched to `ShowSubmobjectsOneByOne(g2, int_func=np
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    RED, YELLOW, GREEN, GREY_B, UP, DOWN, RIGHT, FadeIn, \
-    ShowSubmobjectsOneByOne, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OneByOneDemo(Scene):
@@ -165,9 +171,12 @@ Inherits `SpiralIn(Animation)`. **Each submobject** of `shapes` flies into place
 In `samples`, `scale_factor=6` is non-default (default 8), and `fade_in_fraction=0.3` fades in during the first 30%; this segment does **not** `self.add` ahead of time.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, SpiralIn, \
-    Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpiralInDemo(Scene):

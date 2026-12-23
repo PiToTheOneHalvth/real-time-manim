@@ -74,7 +74,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #their polar angles, used to place the arc
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #arc between the two arrows
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #angle value
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #angle value
         win.play(Create(a), FadeIn(la), run_time=1.0)   #draw v1 first
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #then draw v2
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #measure the angle
@@ -85,10 +85,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #four vertices
         com = center_of_mass(pts)   #centroid = arithmetic mean of the points
         star = Dot(com, radius=0.12, color=GOLD)   #centroid dot
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #midpoint of the bottom edge
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #the irregular quadrilateral
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #centroid marker
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #midpoint marker
@@ -114,8 +114,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #left figure title
         area = shoelace(np.array(list(verts) + [verts[0]]))   #shoelace formula: signed area (feed np.array, append the first point to close)
         dire = shoelace_direction(np.array(verts))   #winding direction: "CW" or "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #area value
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #direction
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #area value
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #direction
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #the whole pentagon appears
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #the area and direction lines
 
@@ -126,11 +126,11 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #right figure title
         sarea = shoelace(np.array(sq + [sq[0]]))   #clockwise order + closed first point → signed area is positive
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #the clockwise square
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #its area and direction
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #bottom note: must be closed, must be np.array
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #bottom note: must be closed, must be np.array
         win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window

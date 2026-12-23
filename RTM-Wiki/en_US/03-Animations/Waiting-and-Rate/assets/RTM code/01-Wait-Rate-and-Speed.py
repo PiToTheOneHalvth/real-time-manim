@@ -42,9 +42,9 @@ class WaitDemo(Scene):
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # the blue square during the wait
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # the waiting hint text
         win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # the label and square fade in
-        win.play(Wait(1.7))   # parameter "run_time": wait 1 second doing nothing
+        win.play(Wait(1.7))   # parameter "run_time": wait 1.7s doing nothing
         win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # the whole group fades out to close
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 
 
@@ -72,7 +72,7 @@ class ChangeSpeedDemo(Scene):
             speedinfo={0.3: 1, 0.5: 0.25, 1: 2},   # parameter "speedinfo": normal speed for the first 30%, 0.25x in the middle, 2x at the end
             rate_func=linear,                      # parameter "rate_func"
             affects_speed_updaters=True))          # parameter "affects_speed_updaters"
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 
 
@@ -97,7 +97,7 @@ class ChangeSpeedUpdaterDemo(Scene):
         win.play(ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # parameter "speedinfo": 0.15x slow motion in the middle
                              affects_speed_updaters=True))
         m.clear_updaters()   # detach the updater
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 
 
@@ -113,8 +113,8 @@ class AnimationDemo(Scene):
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # signature label
         sq = Square(side_length=1.3, color=GREEN).set_fill(GREEN, 0.5).next_to(lab, DOWN, buff=0.6)   # the green square that stays put as a placeholder
         win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.9)   # the label and square fade in
-        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # parameter "mobject" / "run_time" / "rate_func": takes up 1.2 seconds
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # parameter "mobject" / "run_time" / "rate_func": takes up 2.0 seconds
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 
 
@@ -159,7 +159,7 @@ class RateFuncDemo(Scene):
         win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.8)   # the second batch's label fades in
         win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs2)])   # parameter "rate_func" x4: round-trip / decay / squish / wobble
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 
 

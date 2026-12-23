@@ -35,8 +35,11 @@ Inherits `Broadcast(LaggedStart) ← AnimationGroup`, from `animation/specialize
 A teal ring is copied 6 times; the copies scale up in a staggered way from a small circle and fade out, giving ring after ring of wave spreading outwards.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, UP, \
-    DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
@@ -73,8 +76,11 @@ What this code does: it puts a big ring on a teal focal point at the bottom of t
 The second parameter set: 4 rings, a wider start, finishing at 40% opacity, a wider stagger, and `rate_func=smooth`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, LEFT, \
-    UP, DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):

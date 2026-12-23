@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Text, ScreenRectangle, FullScreenRectangle, ManimBanner,
-    BLUE, GREEN, GREY_B, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
+    Scene, Square, Text, ScreenRectangle, FullScreenRectangle,
+    BLUE, GREEN, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -58,40 +58,14 @@ class FullScreenDemo(Scene):
         win.close()   # close the RTM window
 
 
-# ===== Sample 3: ManimBanner =============================================
-class BannerDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # create an RTM window
-        win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
-        banner = ManimBanner(dark_theme=True)   # dark-theme banner
-        banner.scale(0.8)   # must use the overridden scale: it scales the not-yet-mounted letter group in step
-        banner.to_edge(DOWN, buff=0.8)   # put it at the bottom
-        print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # common attributes
-        self.add(banner)   # add to the scene
-        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
-                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
-        self.add(cap)
-        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
-        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
-        try:
-            banner.expand(direction="up")   # an illegal direction raises ValueError
-        except ValueError as exc:
-            print("expand illegal direction ->", str(exc)[:50])
-        print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim is mounted only after expanding
-        win.play(Wait(1.6))   # pause 0.9s
-        win.close()   # close the RTM window
-
-
 SCENES = [
     ("screen_rect", ScreenRectDemo),
     ("fullscreen", FullScreenDemo),
-    ("banner", BannerDemo),
 ]
 
 PAIRS = [
     ("screen_rect", ["screen_rect"]),
     ("fullscreen", ["fullscreen"]),
-    ("banner", ["banner"]),
 ]
 
 PAGE = "11-Screen-Frame-and-Banners"

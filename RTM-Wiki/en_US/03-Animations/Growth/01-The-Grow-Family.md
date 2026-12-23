@@ -59,7 +59,6 @@ Grows out of **one edge** of the object's bounding box (the critical point in th
 `GrowFromPoint` (two origins: the coordinate `point=ORIGIN` and `point=another mobject` / `point_color=RED` and `BLUE`), `GrowFromCenter` (`point_color=GREEN`) and `GrowFromEdge` (`edge=RIGHT` / `point_color=ORANGE`).
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -91,7 +90,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_01_The_Grow_Family(Scene):
     def construct(self):
@@ -162,14 +160,6 @@ class Page_01_The_Grow_Family(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(l3, rect)), run_time=1.2)
         win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01_The_Grow_Family,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-The-Grow-Family.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 What this code does: three segments in turn.

@@ -19,11 +19,16 @@ The three samples draw "four common curves", "four decorated curves" and "one mo
 Four lanes draw the exact same movement track; in a small box to the left of each track is a thumbnail of that lane's rate curve, and four same-colored dots start together — only `rate_func` differs, and their positions separate immediately; the `there_and_back` dot even runs back to the start at the end.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, \
-    FunctionGraph, BLUE, GREEN, RED, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    FadeIn, Write, Create
-from real_time_manim import linear, rush_into, smooth, \
-    there_and_back
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateMotionDemo(Scene):
@@ -106,9 +111,16 @@ The same-colored curve in each small box is that lane's `f(t)` shape; the dot's 
 In a coordinate system with progress `t` on the x-axis and actual progress `f(t)` on the y-axis, draw the four curves `linear`, `smooth`, `rush_into`, `rush_from` one by one, with a same-colored legend on the right — when `f(t)` is above the diagonal the animation runs ahead, below it lags.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, BLUE, \
-    GREEN, RED, YELLOW, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create
-from real_time_manim import linear, rush_from, rush_into, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveCommonDemo(Scene):
@@ -118,7 +130,7 @@ class RateCurveCommonDemo(Scene):
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=1.0)   #write out the title
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #plot area: t left to right, f(t) bottom to top
+        x0, x1, y0, y1 = -4.25, 2.45, -2.95, 0.45   #plot area: t left to right, f(t) bottom to top
         lo, hi = -0.05, 1.05   #vertical display range (5% margin at each end)
 
         def plot(f, color):   #draw a rate function as a curve: map screen x back to t, then map f(t) into the plot area
@@ -146,7 +158,8 @@ class RateCurveCommonDemo(Scene):
         cols = [GREY_B, BLUE, GREEN, RED]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #the i-th curve
-            lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #same-color legend on the right
+            lab = Text(nm, font_size=17, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #draw each curve in turn
             win.play(FadeIn(lab), run_time=0.7)   #then add its name
         win.play(Wait(1.6))   #wait 1.2s
@@ -160,7 +173,7 @@ What this code does: it first sets up the "t across, f(t) up" coordinate system,
 - green `rush_into` stays below the diagonal throughout (slow start, catches up later);
 - red `rush_from` is the opposite (fast start, trailing end).
 
-The four curves share one `plot` wrapper: the screen x coordinate is mapped back to `t`, and `f(t)` is then mapped linearly into the plot area.
+The four curves share one `plot` wrapper: the screen x coordinate is mapped back to `t`, and `f(t)` is then mapped linearly into the plot area. The coordinate system is narrowed to `(-4.25..2.45) × (-2.95..0.45)`, and the right-hand legend is aligned consistently with a gap from the curve ends, so the whole composition is centred and no longer touches the edges or sits on the curves.
 
 <video src="assets/RTM output/02-Rate-Functions-curves_common.mp4" controls width="560"></video>
 
@@ -191,11 +204,17 @@ Four "decorated" rate functions in the same coordinate system:
 This group overshoots 0-1, so the y-axis range is widened to −1.1-1.4.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, RED, \
-    YELLOW, TEAL, PURPLE, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create, rate_functions
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
 from real_time_manim import rate_functions
-from real_time_manim import lingering, smooth, squish_rate_func, \
-    wiggle
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveFactoryDemo(Scene):
@@ -205,7 +224,7 @@ class RateCurveFactoryDemo(Scene):
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #page title
         win.play(Write(title), run_time=1.0)   #write out the title
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #plot area
+        x0, x1, y0, y1 = -4.85, 1.85, -2.95, 0.45   #plot area
         lo, hi = -1.1, 1.4   #this group overshoots 0-1 (wiggle oscillates, ease pulls back), so widen the range
 
         def ypos(v):   #convert an f value to a scene y coordinate (for tick labels)
@@ -237,7 +256,8 @@ class RateCurveFactoryDemo(Scene):
         cols = [PURPLE, RED, YELLOW, TEAL]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #the i-th curve
-            lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #same-color legend on the right
+            lab = Text(nm, font_size=16, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #draw each curve in turn
             win.play(FadeIn(lab), run_time=0.7)   #then add its name
         win.play(Wait(1.6))   #wait 1.2s
@@ -251,7 +271,7 @@ What this code does: each of the four curves is one "decoration".
 - yellow `lingering` completes 80% and then stays put;
 - teal `ease_out_bounce` is the landing bounce among the standard easings: it overshoots past 1 and bounces back.
 
-Together the four show that a rate function need not be a predefined name: you can machine one on the spot with a factory, and it may even overshoot 0-1.
+Together the four show that a rate function need not be a predefined name: you can machine one on the spot with a factory, and it may even overshoot 0-1. The layout is likewise re-centred for the longer right-hand names (`(-4.85..1.85) × (-2.95..0.45)`), with the names left-aligned and a gap from the curve endpoints, so nothing overlaps a curve or runs off screen.
 
 <video src="assets/RTM output/02-Rate-Functions-curves_factory.mp4" controls width="560"></video>
 

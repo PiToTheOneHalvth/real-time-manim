@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
-    Circle, Dot, Square, Text, DashedLine,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
     BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
     UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
     Create, FadeIn, Write,
@@ -104,11 +104,13 @@ class CircleDotDemo(Scene):
         # —— Circle.surround(): scale a circle until it encloses any object ——
         sq = Square(side_length=1.3, color=GREEN, fill_opacity=0.4).shift(LEFT * 4.2)   # the square to be enclosed
         cir = Circle(radius=0.55, color=BLUE, stroke_width=7).shift(LEFT * 4.2 + UP * 1.7)   # the circle starts out not enclosing it
-        l1 = Text("Circle.surround()", font_size=24, color=GREY_B)
-        l1.next_to(sq, DOWN, buff=0.5)   # put the label below the square
+        l1 = VGroup(
+            Text("Circle.surround(sq,", font_size=22, color=GREY_B),
+            Text("buffer_factor=1.4)", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(sq, DOWN, buff=1.0)   # two label lines below the circle, clear of the ring and left edge
         self.add(sq)   # add the square to the scene statically first
         win.play(FadeIn(cir), run_time=1.0)   # first see the small circle that encloses nothing
-        win.play(cir.animate.surround(sq), run_time=1.5)   # the circle moves and scales until it just encloses the square (1.2x margin)
+        win.play(cir.animate.surround(sq, buffer_factor=1.4), run_time=1.5)   # the circle moves and scales until it just encloses the square (1.2x margin)
         win.play(FadeIn(l1), run_time=0.8)   # fade in the label
         pdot = Dot(cir.point_at_angle(45 * DEGREES), radius=0.07, color=YELLOW)   # take a point at 45° on the circle
         win.play(FadeIn(pdot), run_time=0.8)   # dot that point on the circle

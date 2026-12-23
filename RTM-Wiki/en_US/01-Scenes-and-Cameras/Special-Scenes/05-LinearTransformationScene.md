@@ -33,9 +33,16 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 Four clips, each changing one step of the constructor parameters: the default staging, `show_coordinates=True`, both planes off (only the basis vectors left), and `leave_ghost_vectors=True` (with one shear to see the ghost).
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    Wait
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class CtorBase(LinearTransformationScene):
     KW = {}            # subclasses fill in the constructor parameters to pass to LinearTransformationScene.__init__
@@ -107,9 +114,16 @@ def apply_inverse_transpose(self, t_matrix: np.ndarray | list | tuple, **kwargs:
 One shear matrix walks through four steps: apply (horizontal shear) → invert to undo → transpose (becoming a vertical shear) → inverse transpose to undo. Four plays in a row, and the direction the grid changes is visible to the eye.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
     old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
@@ -118,6 +132,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class ApplyDemo(LinearTransformationScene):
     def construct(self):
@@ -183,10 +198,16 @@ Two point-by-point functions played in a row: `swirl` (the further from the orig
 ```python
 import math
 import numpy as np
-
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
     old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
@@ -195,6 +216,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class NonlinearDemo(LinearTransformationScene):
     def construct(self):
@@ -279,17 +301,16 @@ def add_transformable_label(self, vector: Vector, label: MathTex | str, transfor
 The methods above are chained into one complete "linear algebra class": title → unit square → vector → coordinate matrix → rewritable label → rotate 90°, all linked together.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, DOWN, YELLOW, Wait
-from real_time_manim.vulkan_bind import MLWindow, Wait
-
-def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
-    old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
-    if old_bg is not None:
-        cap.remove(old_bg)
-    cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
-    cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 def say_low(cap, text):   # for ComposeDemo only: put the caption at the bottom to make room for add_title at the top; same opaque backing + top z-order
     old_bg = getattr(cap, "background_rectangle", None)   # drop the previous caption's black backing so they never pile up
@@ -298,6 +319,7 @@ def say_low(cap, text):   # for ComposeDemo only: put the caption at the bottom 
     cap.become(Text(text, font_size=26, color=YELLOW).to_edge(DOWN))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class ComposeDemo(LinearTransformationScene):
     def construct(self):

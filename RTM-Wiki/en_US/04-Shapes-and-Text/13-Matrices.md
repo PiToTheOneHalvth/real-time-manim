@@ -36,20 +36,15 @@ Methods: `get_rows()` / `get_columns()` / `get_entries()` / `get_brackets()` / `
 #### Sample: cycling through the twelve constructor parameters + three methods
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MatrixDemo(Scene):
     def construct(self):
@@ -153,20 +148,15 @@ def __init__(self, matrix: Iterable[Iterable[Any]], element_to_mobject: type[VMo
 #### Sample: 1 place / 3 places / 0 places + switching to `Integer` rendering
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DecimalMatrixDemo(Scene):
     def construct(self):
@@ -188,7 +178,7 @@ class DecimalMatrixDemo(Scene):
 
         # —— element_to_mobject_config: 0 decimal places = rounded display ——
         d3 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]],
-                           element_to_mobject_config={"num_decimal_places": 0, "font_size": 40}).move_to(DOWN * 1.8)
+                           element_to_mobject_config={"num_decimal_places": 0, "font_size": 40}).move_to(LEFT * 2.6 + DOWN * 1.8)
         cap3 = Text("num_decimal_places=0", font_size=18, color=GREY_B).next_to(d3, DOWN, buff=0.35)
         win.play(Write(d3), FadeIn(cap3), run_time=1.2)   # 0 places = rounded display
 
@@ -196,15 +186,14 @@ class DecimalMatrixDemo(Scene):
         # do not swap in Text/MathTex: they want strings, while DecimalMatrix's elements are floats,
         # so Text(1.2) raises AttributeError straight away (measured).
         d4 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]], element_to_mobject=Integer,
-                           element_to_mobject_config={"font_size": 40}).move_to(DOWN * 1.8)
-        win.play(FadeOut(d3), FadeOut(cap3), run_time=0.7)
+                           element_to_mobject_config={"font_size": 40}).move_to(RIGHT * 2.6 + DOWN * 1.8)
         cap4 = Text("element_to_mobject=Integer", font_size=18, color=GREY_B).next_to(d4, DOWN, buff=0.35)
         win.play(Write(d4), FadeIn(cap4), run_time=1.2)   # switch to Integer rendering (wipes out the decimals)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
 
-What this code does: the three decimal matrices differ only in `num_decimal_places` inside `element_to_mobject_config` — 1 place (the default), 3 places (keeping more decimals) and 0 places (rounded display). The 0-place one is placed at the same spot as the last `element_to_mobject=Integer` one, showing that the two render identically.
+What this code does: the four decimal matrices differ only in `num_decimal_places` inside `element_to_mobject_config` or in `element_to_mobject` — the top row is 1 place (the default) and 3 places (keeping more decimals), and the bottom row compares 0 places (rounded display) with `element_to_mobject=Integer` (switch to integer rendering) side by side; both are visible at once instead of redrawing the same spot, so you can directly see that they render identically.
 
 <video src="assets/RTM output/13-Matrices-decimal.mp4" controls width="560"></video>
 
@@ -225,20 +214,15 @@ def __init__(self, matrix: Iterable[Iterable[Any]], element_to_mobject: type[VMo
 #### Sample: default / switching to `DecimalNumber` / row and column spacing
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class IntegerMatrixDemo(Scene):
     def construct(self):
@@ -291,20 +275,15 @@ def __init__(self, matrix: Iterable[Iterable[Any]], element_to_mobject: type[VMo
 #### Sample: placing ready-made objects / shrinking with a conversion function
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MobjectMatrixDemo(Scene):
     def construct(self):
@@ -355,20 +334,15 @@ def get_det_text(matrix: Matrix, determinant: int | str | None = None, backgroun
 #### Sample: just det / with a value / background and enlarged
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DetTextDemo(Scene):
     def construct(self):
@@ -382,16 +356,21 @@ class DetTextDemo(Scene):
 
         # —— determinant=None: only writes det(...) ——
         d0 = get_det_text(m, initial_scale_factor=1.0)   # the "matrix / initial_scale_factor" parameters
-        win.play(Write(d0), run_time=1.4)   #the matrix sits inside the parens: det( [1 2; 3 4] )
+        cap0 = Text("get_det_text(m, determinant=None): brackets only", font_size=22, color=GREY_B).to_edge(DOWN, buff=0.75)
+        win.play(Write(d0), FadeIn(cap0), run_time=1.4)   #the matrix sits inside the parens: det( [1 2; 3 4] )
 
         # —— determinant given a value: writes det(A) = value ——
         d1 = get_det_text(m, determinant=-2, initial_scale_factor=1.0)   # the "determinant" parameter
-        win.play(FadeOut(d0), Write(d1), run_time=1.4)
+        cap1 = Text("determinant=-2: appends = -2 on the right", font_size=22, color=GREY_B).to_edge(DOWN, buff=0.75)
+        win.play(FadeOut(d0), FadeOut(cap0), run_time=0.4)
+        win.play(Write(d1), FadeIn(cap1), run_time=1.2)
 
         # —— background_rect=True: pads this text with a black background ——
         d2 = get_det_text(m, determinant=-2, background_rect=True,
                           initial_scale_factor=1.4)   # the "background_rect / initial_scale_factor" parameters
-        win.play(FadeOut(d1), Write(d2), run_time=1.4)   # larger text with a background
+        cap2 = Text("background_rect=True, initial_scale_factor=1.4: shaded det, larger", font_size=22, color=GREY_B).to_edge(DOWN, buff=0.75)
+        win.play(FadeOut(d1), FadeOut(cap1), run_time=0.4)
+        win.play(Write(d2), FadeIn(cap2), run_time=1.2)   # larger text with a background
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
@@ -412,23 +391,19 @@ def matrix_to_tex_string(matrix: np.ndarray) -> str:
 | --- | --- | --- | --- |
 | `matrix` | `list \| np.ndarray` | required | 2D data; returns a **bracket-free** bare-array LaTeX string |
 
-#### Sample: converting two array sizes to strings and printing them on screen
+#### Sample: converting two array sizes to LaTeX strings and rendering them with `MathTex`
 
 ```python
-import os
-import subprocess
-import sys
 import numpy as np
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TexStringDemo(Scene):
     def construct(self):
@@ -441,15 +416,15 @@ class TexStringDemo(Scene):
         for i, data in enumerate([np.array([[1, 2], [3, 4]]),
                                   np.array([[1, 2, 3], [4, 5, 6]])]):
             s = matrix_to_tex_string(data)   # the "matrix" parameter
-            lbl = Text(s.replace(" ", ""), font_size=20, color=TEAL).move_to([0, 0.9 - i * 1.8, 0])
-            cap = Text("matrix_to_tex_string(%d x %d)" % data.shape,
-                       font_size=18, color=GREY_B).next_to(lbl, DOWN, buff=0.25)
-            win.play(FadeIn(lbl), FadeIn(cap), run_time=1.0)   # print the string straight onto the screen
+            rendered = MathTex(s, font_size=56).move_to([0, 1.0 - i * 2.1, 0])
+            cap = Text("MathTex(matrix_to_tex_string(%d x %d))" % data.shape,
+                       font_size=22, color=GREY_B).next_to(rendered, DOWN, buff=0.35)
+            win.play(Write(rendered), FadeIn(cap), run_time=1.2)   # render the returned LaTeX with MathTex
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
 
-What this code does: the 2×2 and 2×3 arrays are each converted into a LaTeX string, and the string itself is printed straight onto the screen (the caption labels the array size) — this is the low-level function to reach for when you "want to assemble LaTeX yourself", beyond `MathTex(..., tex_to_color_map=...)`.
+What this code does: the 2×2 and 2×3 arrays are each converted into a LaTeX string `s = matrix_to_tex_string(data)` and then handed to `MathTex(s)` to render as a matrix on screen (the caption labels the array size and call chain) — this is the low-level function to reach for when you "want to assemble LaTeX yourself", beyond `MathTex(..., tex_to_color_map=...)`.
 
 <video src="assets/RTM output/13-Matrices-texstr.mp4" controls width="560"></video>
 
@@ -468,20 +443,16 @@ def matrix_to_mobject(matrix: np.ndarray) -> MathTex:
 #### Sample: converting an integer array and a decimal array to objects
 
 ```python
-import os
-import subprocess
-import sys
 import numpy as np
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TexMobjectDemo(Scene):
     def construct(self):

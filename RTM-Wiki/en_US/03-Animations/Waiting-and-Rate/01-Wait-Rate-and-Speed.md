@@ -32,13 +32,17 @@ Related API: `Scene.wait(duration=1.0, stop_condition=None, frozen_frame=None)`,
 
 > **Returns**: an `Animation` (hand it to `play`, or put it on a `Succession`/`AnimationGroup` timeline).
 
-#### Sample: run_time pure wait of 1 second
+#### Sample: run_time pure wait of 1.7 seconds
 
-A blue square with `Wait(run_time=1.0)` just stops for 1 second, entering and leaving the scene with `FadeIn`/`FadeOut` around it.
+A blue square with `Wait(1.7)` just stops for 1.7 seconds, entering and leaving the scene with `FadeIn`/`FadeOut` around it.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
@@ -53,15 +57,15 @@ class WaitDemo(Scene):
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # the blue square during the wait
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # the waiting hint text
         win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # the label and square fade in
-        win.play(Wait(1.7))   # parameter "run_time": wait 1 second doing nothing
+        win.play(Wait(1.7))   # parameter "run_time": wait 1.7s doing nothing
         win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # the whole group fades out to close
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
-What this code does: after the label fades in, `win.play(Wait(1.0))` stops for 1 second — `run_time` is the number of seconds it stops, the picture freezes and nothing happens, then the whole group fades out to close.
+What this code does: after the label fades in, `win.play(Wait(1.7))` stops for 1.7 seconds — `run_time` is the number of seconds it stops, the picture freezes and nothing happens, then the whole group fades out to close.
 
-0.6 seconds are left before and after the wait so the result settles.
+The 0.9-second fade-in and fade-out around the wait let the result settle before and after.
 
 <video src="assets/RTM output/01-Wait-Rate-and-Speed-wait.mp4" controls width="560"></video>
 
@@ -94,8 +98,16 @@ Static method `ChangeSpeed.add_updater(mobject, update_function, index=None, cal
 Two colliding dots each run a 1-second translation (`AnimationGroup` starts them together), wrapped in `ChangeSpeed` to pace them by progress percentage: normal speed for the first 30%, 0.25× slow motion in the middle, 2× fast-forward at the end.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, RED, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, AnimationGroup, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
@@ -121,7 +133,7 @@ class ChangeSpeedDemo(Scene):
             speedinfo={0.3: 1, 0.5: 0.25, 1: 2},   # parameter "speedinfo": normal speed for the first 30%, 0.25x in the middle, 2x at the end
             rate_func=linear,                      # parameter "rate_func"
             affects_speed_updaters=True))          # parameter "affects_speed_updaters"
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
@@ -133,11 +145,15 @@ What this code does: the red and blue dots translate toward each other, and `spe
 
 #### Sample: an updater attached with add_updater follows the speed change
 
-The yellow dot's displacement is not played as an animation but accumulated by an updater attached with `ChangeSpeed.add_updater` according to `dt`; wrapped in `ChangeSpeed(Wait(1.6), ...)`, **even the updater follows the speed change** — during the 0.15× middle segment the yellow dot almost stops.
+The yellow dot's displacement is not played as an animation but accumulated by an updater attached with `ChangeSpeed.add_updater` according to `dt`; wrapped in `ChangeSpeed(Wait(2.5), ...)`, **even the updater follows the speed change** — during the 0.15× middle segment the yellow dot almost stops.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, YELLOW, GREY_B, UP, DOWN, \
-    LEFT, RIGHT, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
@@ -160,11 +176,11 @@ class ChangeSpeedUpdaterDemo(Scene):
         win.play(ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1},   # parameter "speedinfo": 0.15x slow motion in the middle
                              affects_speed_updaters=True))
         m.clear_updaters()   # detach the updater
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
-What this code does: the yellow dot's displacement is accumulated by the updater attached with `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` according to `dt`, wrapped in `ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` — normal-speed glide for the first 30%, almost stopping at 0.15× in the middle, then back to normal speed to finish.
+What this code does: the yellow dot's displacement is accumulated by the updater attached with `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` according to `dt`, wrapped in `ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` — normal-speed glide for the first 30%, almost stopping at 0.15× in the middle, then back to normal speed to finish.
 
 After playing, `clear_updaters` detaches it.
 
@@ -202,13 +218,21 @@ It is also the starting point for custom animations: subclass it and override `i
 
 > **Returns**: an `Animation`. A bare `Animation` does not change the picture; `name` / `lag_ratio` / `suspend_mobject_updating` / `introducer` / `use_override` / `reverse_rate_function` have no visible effect (see "Not demonstrable").
 
-#### Sample: base-class placeholder for 1.2 seconds
+#### Sample: base-class placeholder for 2.0 seconds
 
-A bare `Animation` takes up 1.2 seconds without changing anything — the green square does not move at all, which is exactly how it is used as a placeholder on a timeline.
+A bare `Animation` takes up 2.0 seconds without changing anything — the green square does not move at all, which is exactly how it is used as a placeholder on a timeline.
 
 ```python
-from real_time_manim import Scene, Text, Square, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    Animation, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
@@ -222,12 +246,12 @@ class AnimationDemo(Scene):
                    font_size=30, color=GREY_B).next_to(title, DOWN, buff=0.4)   # signature label
         sq = Square(side_length=1.3, color=GREEN).set_fill(GREEN, 0.5).next_to(lab, DOWN, buff=0.6)   # the green square that stays put as a placeholder
         win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), run_time=0.9)   # the label and square fade in
-        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # parameter "mobject" / "run_time" / "rate_func": takes up 1.2 seconds
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Animation(sq, run_time=2.0, rate_func=linear))   # parameter "mobject" / "run_time" / "rate_func": takes up 2.0 seconds
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 
-What this code does: `Animation(sq, run_time=1.2, rate_func=linear)` interpolates the green square back to itself every frame — nothing happens on screen, and the timeline really does elapse 1.2 seconds.
+What this code does: `Animation(sq, run_time=2.0, rate_func=linear)` interpolates the green square back to itself every frame — nothing happens on screen, and the timeline really does elapse 2.0 seconds.
 
 <video src="assets/RTM output/01-Wait-Rate-and-Speed-animation.mp4" controls width="560"></video>
 
@@ -242,10 +266,16 @@ The same translation animation is compared against the 8 most commonly used rate
 Four colored dots run the same `dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)`, changing only `rate_func`: the first batch `linear` / `smooth` / `rush_into` / `rush_from`, and after the reset the second batch `there_and_back` / `exponential_decay` / `squish(.35,.65)` / `wiggle`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, GREY_B, ORANGE, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, FadeOut, Write
-from real_time_manim import exponential_decay, linear, rush_from, \
-    rush_into, smooth, squish_rate_func, there_and_back, wiggle
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):
@@ -288,7 +318,7 @@ class RateFuncDemo(Scene):
         win.play(FadeIn(lab2, shift=DOWN), FadeIn(labels2), run_time=0.8)   # the second batch's label fades in
         win.play(*[d.animate(run_time=2.9, rate_func=f).shift(RIGHT * 6.4)
                    for d, f in zip(dots1, funcs2)])   # parameter "rate_func" x4: round-trip / decay / squish / wobble
-        win.play(Wait(1.6))   # pause 1.2s
+        win.play(Wait(1.6))   # pause 1.6s
         win.close()   # close the RTM window
 ```
 

@@ -27,8 +27,12 @@ def __init__(self, color: ParsableManimColor | list[ParsableManimColor] = WHITE,
 Two same-sized squares offset to overlap: the one added to the scene later is blue, but red has the larger `z_index=2`, so at the overlap red always sits on top of blue — that is what `z_index` does. `name` does not change the frame, only the object name in console output. `dim` / `target` are internal parameters; the sample just prints their current values for a look.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
@@ -76,8 +80,12 @@ def Group(*mobjects: Mobject, **kwargs: Any) -> None:
 A square, a text and a dot — three objects of different types — are put into one `Group`, then placed and faded in as a single object; the sample also shows that a duplicate add is ignored and that `VGroup` rejects non-vector objects.
 
 ```python
-from real_time_manim import Scene, Mobject, Group, VGroup, Square, Circle, Text, Dot, \
-    BLUE, YELLOW, GREEN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
@@ -136,8 +144,12 @@ def insert(index: int, mobject: Mobject) -> Self
 A red square and a blue disc repeatedly adjust their layering: appended to the tail it covers the square, `remove` takes it off leaving only the square, `add_to_back` prepends it to the head and it goes under the square, and `insert(1, ...)` puts it back at the tail.
 
 ```python
-from real_time_manim import Scene, Group, Square, Circle, \
-    RED, BLUE, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
@@ -167,7 +179,7 @@ What this code does: a red square and a blue disc go into a `Group`, and a few c
 - `add_to_back` prepends it to the head, so it goes under the square (its center covered by the red square).
 - Finally `remove` first and then `insert(1, disc)` inserts it by index at the tail, and the disc is back on top of the square.
 
-The three `Wait`s each pause 0.4 seconds, just to let you see the result of each step.
+The first two `Wait`s pause 0.9 seconds each and the last pauses 1.6 seconds, just to let you see the result of each step.
 
 <video src="assets/RTM output/01-Construction-and-Containers-add_remove.mp4" controls width="560"></video>
 
@@ -196,8 +208,12 @@ def __len__() -> int
 Five squares line up in a row: an index pulls out the 3rd and moves it up, a slice takes the two middle ones and recolors them, and finally the whole group is iterated to print the types.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, ORANGE, RIGHT, UP
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):

@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 from real_time_manim import (
     Scene, Group, VGroup, Square, Circle, Text, Rectangle,
-    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, BLACK, TEAL,
-    UP, DOWN, LEFT, RIGHT, FadeIn,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -125,22 +125,28 @@ class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #three colored vertical bars
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   #busy background
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #white text
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   #put a semi-transparent black block behind it
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #fade in the background and the text together
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #give each letter its own block
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #give each member with vertices its own block
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #fade in the two groups
-        win.play(Wait(1.6))   #wait 0.9s
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   #close the RTM window
 
 

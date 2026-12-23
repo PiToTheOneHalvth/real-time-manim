@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
@@ -97,7 +97,7 @@ class TableDemo(Scene):
                    background_rectangle_color=GREEN,
                    element_to_mobject=Text, element_to_mobject_config={"font_size": 32}).scale(0.8).move_to([-2.6, 0.2, 0])
         win.play(FadeOut(stage), run_time=0.7)
-        win.play(Write(t7), FadeIn(Text("whole-table bg GREEN", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.3)), run_time=0.6)
+        win.play(Write(t7), FadeIn(Text("whole-table bg GREEN", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.3)), run_time=1.2)
 
         # —— methods: reading rows/columns/cells, colouring rows and columns, frame and inner segments, adding a background afterwards ——
         info = VGroup(
@@ -131,7 +131,7 @@ class MathTableDemo(Scene):
         mt = MathTable([[r"x^2", r"\sqrt{y}"], [r"\frac{a}{b}", r"\sum_{i=1}^{n} i"]],
                        include_outer_lines=True, fill_opacity=0)   # the "table" parameter
         mt.scale(0.9).move_to([-3.4, 1.0, 0])
-        win.play(Write(mt), FadeIn(Text("MathTable (LaTeX cells)", font_size=18, color=GREY_B).next_to(mt, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(mt), FadeIn(Text("MathTable (LaTeX cells)", font_size=18, color=GREY_B).next_to(mt, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject: switch to Text (only meaningful for cells that can be read as text) ——
         mt2 = MathTable([["x", "y"], ["a", "b"]],
@@ -151,9 +151,9 @@ class MathTableDemo(Scene):
                         line_config={"stroke_width": 3, "color": ORANGE},
                         v_buff=1.0, h_buff=1.6,
                         add_background_rectangles_to_entries=True,
-                        entries_background_color=BLUE)
-        mt3.scale(0.8).move_to([0, -2.0, 0])
-        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+                        entries_background_color=GREY_D)
+        mt3.scale(0.8).move_to([0, -1.15, 0])
+        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=19, color=GREY_B).move_to([0, -3.4, 0])), run_time=1.5)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
@@ -188,8 +188,8 @@ class MobjectTableDemo(Scene):
                            [Text("square", font_size=30, color=GREEN), Square(side_length=0.55, color=GREEN)]],
                           include_outer_lines=True, v_buff=1.0, h_buff=1.4,
                           line_config={"stroke_width": 3, "color": GREY_B})
-        m3.scale(0.9).move_to([0, -2.0, 0])
-        win.play(Create(m3), FadeIn(Text("shapes and text mixed", font_size=18, color=GREY_B).next_to(m3, DOWN, buff=0.35)), run_time=0.9)
+        m3.scale(0.9).move_to([0, -1.7, 0])
+        win.play(Create(m3), FadeIn(Text("shapes and text mixed", font_size=18, color=GREY_B).next_to(m3, DOWN, buff=0.35)), run_time=1.6)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
@@ -222,8 +222,8 @@ class IntegerTableDemo(Scene):
                            col_labels=[Text("c1", font_size=26), Text("c2", font_size=26)],
                            include_outer_lines=True, v_buff=1.2, h_buff=2.0,
                            color=TEAL)
-        it3.scale(0.85).move_to([0, -2.0, 0])
-        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+        it3.scale(0.72).move_to([0, -1.75, 0])
+        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.68, 0])), run_time=1.5)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
@@ -239,7 +239,7 @@ class DecimalTableDemo(Scene):
         # —— default num_decimal_places=1 ——
         dt = DecimalTable([[1.25, 3.5], [7.75, 9.0]], include_outer_lines=True)   # the "table" parameter
         dt.scale(0.9).move_to([-3.2, 1.0, 0])
-        win.play(Write(dt), FadeIn(Text("default 1 decimal", font_size=18, color=GREY_B).next_to(dt, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(dt), FadeIn(Text("default 1 decimal", font_size=18, color=GREY_B).next_to(dt, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject_config: 3 decimal places ——
         dt2 = DecimalTable([[1.2345, 3.4567], [5.6789, 7.891]],

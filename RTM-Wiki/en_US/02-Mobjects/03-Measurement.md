@@ -22,8 +22,10 @@ mob.width / mob.height / mob.depth -> float
 A 4×2 rectangle: first the three sizes are printed, then `width` is assigned 2.0 (height scales uniformly to 1.0), then `height` is assigned 3.0 (width scales uniformly to 6.0).
 
 ```python
-from real_time_manim import Scene, Rectangle, \
-    BLUE
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SizeDemo(Scene):
@@ -65,8 +67,10 @@ def get_top() -> Point3D   # get_bottom / get_left / get_right same shape
 A 2.4-by-2.4 square; five red dots mark `get_center` / `get_top` / `get_bottom` / `get_left` / `get_right`, and the coordinates are printed as well.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Dot, \
-    BLUE, RED, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgesDemo(Scene):
@@ -119,8 +123,10 @@ def get_critical_point(direction: Vector3DLike) -> Point3D
 A square moved right by 1.5: it prints `get_x` / `get_x(LEFT)` / `get_y` / `get_z` / `get_coord`, then drops red dots on `get_corner(UR)` / `get_edge_center(DOWN)` / `get_critical_point(LEFT)`.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Dot, \
-    GREEN, RED, UR, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsGetDemo(Scene):
@@ -167,11 +173,13 @@ def get_all_points() -> Point3D_Array
 
 #### Sample: dimension lengths and the point cloud
 
-A circle of radius 1.2: it prints the three dimension lengths (2.4 / 2.4 / 0.0), then drops a small red dot on each of `get_all_points()`'s 32 vertices — the distribution of the Bézier control points is plain to see.
+A circle of radius 1.2: it prints the three dimension lengths (2.4 / 2.4 / 0.0), then drops a red dot of radius `0.07` on each of `get_all_points()`'s 32 vertices (about 19 px across at 1080p, no longer too small to see) — the distribution of the Bézier control points is plain to see.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, Dot, \
-    YELLOW, RED, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeasurePointsDemo(Scene):
@@ -183,7 +191,7 @@ class MeasurePointsDemo(Scene):
         print("length_over_dim(0/1/2) =", [float(circ.length_over_dim(i)) for i in range(3)])   # 2.4 2.4 0.0
         pts = circ.get_all_points()   # all vertices of self and every descendant
         print("get_all_points =", pts.shape)   # (32, 3)
-        cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   # a small red dot on each vertex
+        cloud = VGroup(*[Dot(color=RED, radius=0.07).move_to(p) for p in pts])   # a small red dot on each vertex
         self.add(cloud)   # add the point cloud to the scene
         cap = VGroup(
             Text("length_over_dim = 2.40 / 2.40 / 0 (width / height / depth)", font_size=24, color=GREY_B),
@@ -195,7 +203,7 @@ class MeasurePointsDemo(Scene):
         win.close()   # close the RTM window
 ```
 
-What this code does: for a circle of radius 1.2, `length_over_dim` over the three dimensions is width 2.4, height 2.4, depth 0.0 (a flat object); `get_all_points()` pulls out all 32 of the circle's Bézier control points (shape `(32, 3)`), and a small red dot is dropped on each — on screen you can see the anchors land on the circle while the handles sit slightly outside it, which is what "vertices" really means.
+What this code does: for a circle of radius 1.2, `length_over_dim` over the three dimensions is width 2.4, height 2.4, depth 0.0 (a flat object); `get_all_points()` pulls out all 32 of the circle's Bézier control points (shape `(32, 3)`), and a red dot of radius 0.07 is dropped on each — on screen you can clearly see the anchors land on the circle while the handles sit slightly outside it, which is what "vertices" really means.
 
 <video src="assets/RTM output/03-Measurement-points.mp4" controls width="560"></video>
 
@@ -231,8 +239,10 @@ def reduce_across_dimension(reduce_func, dim) -> float | None
 A circle of radius 1.4: five red dots mark the vertex mean, the path midpoint, the farthest point in the UR direction, the zenith and the sorting reference point; then the values of `get_extremum_along_dim` / `reduce_across_dimension` / `get_merged_array` / `get_points_defining_boundary` are printed to the console.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, Dot, \
-    BLUE, RED, UR, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StatsDemo(Scene):

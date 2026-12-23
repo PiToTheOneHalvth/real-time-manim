@@ -96,7 +96,7 @@ class MeasurePointsDemo(Scene):
         print("length_over_dim(0/1/2) =", [float(circ.length_over_dim(i)) for i in range(3)])   # 2.4 2.4 0.0
         pts = circ.get_all_points()   # all vertices of self and every descendant
         print("get_all_points =", pts.shape)   # (32, 3)
-        cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   # a small red dot on each vertex
+        cloud = VGroup(*[Dot(color=RED, radius=0.07).move_to(p) for p in pts])   # a small red dot on each vertex
         self.add(cloud)   # add the point cloud to the scene
         cap = VGroup(
             Text("length_over_dim = 2.40 / 2.40 / 0 (width / height / depth)", font_size=24, color=GREY_B),

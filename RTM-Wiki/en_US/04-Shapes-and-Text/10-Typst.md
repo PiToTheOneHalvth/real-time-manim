@@ -29,9 +29,6 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 #### Sample: font size / colour and stroke / preamble / not centred + height
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -39,7 +36,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TypstDemo(Scene):
     def construct(self):
@@ -61,7 +61,7 @@ class TypstDemo(Scene):
         t3 = Typst("#let hot = rgb(\"#ff6600\")\nA #text(fill: hot)[hot] word",
                    font_size=36, typst_preamble='#set text(size: 12pt)')   # the "typst_preamble" parameter
         t3.move_to([0, -1.8, 0])
-        win.play(Write(t3), FadeIn(cap("typst_preamble definitions", t3)), run_time=0.7)
+        win.play(Write(t3), FadeIn(cap("typst_preamble definitions", t3)), run_time=1.3)
 
         # —— should_center / height: not centred, scaled by height ——
         t4 = Typst("H", font_size=72, should_center=False, height=1.2)   # the "should_center / height" parameters
@@ -96,9 +96,6 @@ def __init__(self, math_expression: str, **kwargs) -> None:
 #### Sample: sum / integral / matrix / square root
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -106,7 +103,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TypstMathDemo(Scene):
     def construct(self):
@@ -117,7 +117,7 @@ class TypstMathDemo(Scene):
 
         # —— default: write the expression directly (wrapped as display/block $ ... $, not inline math) ——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   # the "math_expression" parameter
-        win.play(Write(m1), FadeIn(cap("TypstMath(display sum formula)", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("TypstMath(display sum formula)", m1)), run_time=1.5)
 
         # —— the remaining parameters pass through to Typst: color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,
@@ -158,9 +158,6 @@ MathTex(r"\frac{a}{b} + \sqrt{x}")   # under RTM it is converted to Typst typese
 #### Sample: `MathTex` / `TypstMath` side by side on the same formula / part colouring
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -168,7 +165,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class AutoRouteDemo(Scene):
     def construct(self):
@@ -188,7 +188,7 @@ class AutoRouteDemo(Scene):
         # —— MathTex's part-colouring and other interfaces still work as usual ——
         mt2 = MathTex(r"E = mc^2").move_to([0, -2.2, 0])
         mt2[0].set_color(YELLOW)
-        win.play(Write(mt2), FadeIn(cap("MathTex part colouring as usual", mt2)), run_time=0.8)
+        win.play(Write(mt2), FadeIn(cap("MathTex part colouring as usual", mt2)), run_time=1.5)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```

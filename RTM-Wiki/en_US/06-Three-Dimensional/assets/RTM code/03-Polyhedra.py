@@ -72,6 +72,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # recolor the 3rd face (a side face)
         pyramid.graph[4].set_color(RED)   # color the apex vertex
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # confirm the structure on the console
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # set an oblique view
         win.play(Wait(1.5))   # pause 1.5s to see the colored face and vertex
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # drag the apex: the updater deforms the whole solid

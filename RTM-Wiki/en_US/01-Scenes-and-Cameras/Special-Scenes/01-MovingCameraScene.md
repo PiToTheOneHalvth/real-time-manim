@@ -31,8 +31,13 @@ The four keywords `**kwargs` accepts:
 The view frame `self.camera.frame` only exists when `camera_class` is `MovingCamera` (the default); switch to a plain `Camera` and `frame` is gone, so the whole pan and zoom stops working.
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -66,7 +71,7 @@ During playback it fades in the left square, then checks whether `self.camera` h
 
 <video src="assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> Note: `MLWindow(1920, 1080)` is forcibly corrected to 1920×1080 and prints one line; it is not an error, so don't change the size.
+> Note: `MLWindow(w, h)` renders exactly the size requested; a legal but untested combination prints one notice line, and an out-of-range size raises `OutputFormatError`.
 >
 > The two labels sit **inside** the square (world coordinates), so they scale up along with it when the camera zooms in — which is exactly the proof that "the camera really is moving".
 >
@@ -78,9 +83,13 @@ During playback it fades in the left square, then checks whether `self.camera` h
 
 ```python
 import random
-
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -142,8 +151,13 @@ The properties you can read and write directly are below (changing them with `.a
 `set(width=...)` only changes the zoom and `move_to(...)` only changes the centre — the two jobs are clearly separated; `save_state()` + `Restore(...)` pulls the camera back to the initial full view.
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):

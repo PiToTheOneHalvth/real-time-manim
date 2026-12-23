@@ -49,7 +49,7 @@ def frame_center(self, frame_center: Point3DLike | Mobject) -> None:
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -112,7 +112,7 @@ Automatically aims the camera at a group of objects and zooms to exactly frame t
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

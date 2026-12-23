@@ -18,5 +18,5 @@
 | [08b-Updater-Utilities](08b-Updater-Utilities.md) | always_redraw · always / f_always · always_shift / always_rotate · turn_animation_into_updater / cycle_animation |
 | [09-Updater-Animations](09-Updater-Animations.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
 | [10-ValueTracker](10-ValueTracker.md) | ValueTracker construction · get_value / set_value / increment_value · interpolate · ComplexValueTracker |
-| [11-Screen-Frame-and-Banners](11-Screen-Frame-and-Banners.md) | ScreenRectangle · FullScreenRectangle · ManimBanner |
+| [11-Screen-Frame-and-Banners](11-Screen-Frame-and-Banners.md) | ScreenRectangle · FullScreenRectangle |
 | [11b-Misc-APIs](11b-Misc-APIs.md) | get_image / show / save_image · sort / shuffle / invert · apply_to_family · get_start / get_end / get_start_and_end / get_pieces / point_from_proportion / proportion_from_point · mobject/utils.py renderer base-class factories |

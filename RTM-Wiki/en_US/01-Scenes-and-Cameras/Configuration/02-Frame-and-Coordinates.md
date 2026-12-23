@@ -182,9 +182,9 @@ In the video you can clearly see these four anchors touching the exact centres o
 > Note:
 >
 > - `top` / `bottom` / `left_side` / `right_side` are computed read-only properties; don't try to assign to them. To put something at the edge, either `move_to(config.top)` or `to_edge(UP, buff=...)` works.
-> - `aspect_ratio` / `frame_size` are likewise read-only — "changing the frame" cannot be done; RTM's pixel output is always 1920×1080 (for a demonstration of the forced correction see the `MLWindow` sample in [05-RTM-Record-and-Window-Options](05-RTM-Record-and-Window-Options.md)).
+> - `aspect_ratio` / `frame_size` are likewise read-only — change the frame through `MLWindow(w, h)`: the pixel aspect ratio sets `frame_width = frame_height * w / h` (see the `MLWindow` sample in [05-RTM-Record-and-Window-Options](05-RTM-Record-and-Window-Options.md)).
 
-Of the three samples, `frame_layout` and `edge_points` are pixel-for-pixel identical (114 frames / 1.90s, 156 frames / 2.60s); `frame_override` has the same frame count (114 frames), and the two sides end up consistent (the curve/straight-line conversion inconsistency bug was fixed on 2026-10-16, clip re-rendered on 2026-10-17); for the comparison see `assets/README.md`.
+Of the three samples, `frame_layout` and `edge_points` are pixel-for-pixel identical (114 frames / 1.90s, 156 frames / 2.60s); `frame_override` has the same frame count (114 frames), and the two sides end up consistent (the curve/straight-line conversion inconsistency bug was fixed on 2026-10-16, clip re-rendered on 2026-10-17).
 
 ---
 

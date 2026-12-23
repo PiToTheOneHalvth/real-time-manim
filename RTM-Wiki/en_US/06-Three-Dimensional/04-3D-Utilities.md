@@ -26,12 +26,16 @@ Four corner/endpoint query functions: the coordinates of the start corner (`poin
 Takes one face of a translucent cube, marks its start corner (red sphere) and end corner (yellow sphere), and prints the gradient endpoints and start/end normals to the console.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Dot3D, Arrow3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_start_corner, get_3d_vmob_end_corner, \
-    get_3d_vmob_end_corner_index, \
-    get_3d_vmob_gradient_start_and_end_points, \
-    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
@@ -99,9 +103,16 @@ Looks up the unit normal at any position by anchor index; the two start/end wrap
 Takes the start / middle / end anchors of a cube's side face and draws a green normal arrow perpendicular to the face at each.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, VGroup, Arrow3D, Text, \
-    GREEN, GREY_B, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_end_corner_index, get_3d_vmob_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):

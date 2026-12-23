@@ -88,7 +88,7 @@ class AngleThreePointsDemo(Scene):
         c = ORIGIN + RIGHT * 0.6 + UP * 0.8   # the "C" parameter: end point
         dots = VGroup(Dot(a, radius=0.07, color=WHITE), Dot(b, radius=0.07, color=WHITE),
                       Dot(c, radius=0.07, color=WHITE))   # mark the three vertices with small dots
-        ang = Angle.from_three_points(a, b, c, radius=0.7, color=GOLD)   # an angle from three points (B is the vertex)
+        ang = Angle.from_three_points(a, b, c, radius=0.7, other_angle=True, color=GOLD)   # an angle from three points (B is the vertex)
         names = VGroup(
             Text("A", font_size=24, color=WHITE).next_to(dots[0], DOWN, buff=0.2),
             Text("B", font_size=24, color=GOLD).next_to(dots[1], DOWN, buff=0.2),

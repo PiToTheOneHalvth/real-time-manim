@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo line-width multiple; **not wired up**: RTM rasterizes strokes itself and does not use this factor |
 | `use_z_index` | `bool` | `True` | whether to draw sorted by `z_index`; **accepts** `True`/`False`, effective in both engines (changing the attribute at runtime works too, see sample 3) |
 | `background` | `PixelArray \| None` | `None` | initial background pixel array; **not wired up**, pixel-array only |
-| `pixel_height` | `int \| None` | `None` → takes `config` | output pixel height; **not advisable to change**: RTM only outputs 1920×1080, so nothing you pass changes the picture |
-| `pixel_width` | `int \| None` | `None` → takes `config` | output pixel width; as above |
-| `frame_height` | `float \| None` | `None` → takes `config` | logical frame height (default 8.0); **not advisable to change**: coordinate conversion always follows the `config` frame, so changing it has no effect |
-| `frame_width` | `float \| None` | `None` → takes `config` | logical frame width (default 14.222); as above |
-| `frame_rate` | `float \| None` | `None` → takes `config` | frame rate; **not advisable to change**: RTM is fixed at 60fps |
+| `pixel_height` | `int \| None` | `None` → takes `config` | pixel height recorded by the Cairo camera; **does not decide RTM's output**: output height comes from `MLWindow(w, h)` / the recorder's `width=`/`height=` (default 1080), so changing this does not alter the picture |
+| `pixel_width` | `int \| None` | `None` → takes `config` | pixel width recorded by the Cairo camera; likewise, output width comes from `MLWindow(w, h)` (default 1920) |
+| `frame_height` | `float \| None` | `None` → takes `config` | logical frame height (default 8.0); **not advisable to change**: coordinates follow the `config` frame, and constructor parameters cannot reach the camera anyway |
+| `frame_width` | `float \| None` | `None` → takes `config` | logical frame width (default 14.222, updated from `MLWindow`'s pixel aspect ratio); as above |
+| `frame_rate` | `float \| None` | `None` → takes `config` | frame rate recorded by the Cairo camera; **does not decide RTM's output**: frame rate comes from `MLWindow(..., fps=)` / the recorder's `fps=` (default 60) |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | background color; any color is accepted, but the constructor parameter cannot get through (see below), so the property is more direct (sample 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | background opacity 0–1; readable and writable but the output does not change (sample 1) |
 | `**kwargs` | `Any` | — | extra keyword parameters (listed in the signature) |
@@ -98,7 +98,7 @@ Then it writes `background_opacity = 0.6` and prints the current value on screen
 >
 > - the background color can be changed at any time and takes effect at once, so a "color-swap transition" needs no extra animation.
 > - `background_opacity` is just a number recorded on the camera and is discarded when exporting the video — for a translucent effect set `fill_opacity` on the mobject itself, and don't expect the background to fade.
-> - `MLWindow(1920, 1080)` is forcibly corrected to 1920×1080 and prints a hint line; this is not an error.
+> - `MLWindow(w, h)` renders exactly the size requested; a legal but untested combination prints one notice line, and an out-of-range size raises `OutputFormatError`.
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | the object to test; **accepts** any mobject (its children are not counted separately) |
 
-**Returns**: `bool`. A purely mathematical test against the viewfinder bounds: if the whole object is off screen it returns `False`, and **showing even a sliver counts as `True`** (under RTM the viewfinder is fixed at the default 14.222×8 frame with center `ORIGIN`; under `MovingCamera` it is computed from its `frame`).
+**Returns**: `bool`. A purely mathematical test against the viewfinder bounds: if the whole object is off screen it returns `False`, and **showing even a sliver counts as `True`** (under RTM the viewfinder follows the current frame: default 1920×1080 corresponds to 14.222×8, `config.frame_width` changes with `MLWindow(w, h)`'s aspect ratio, center `ORIGIN`; under `MovingCamera` it is computed from its `frame`).
 
 #### Sample: is_in_frame
 
@@ -150,7 +150,7 @@ The whole test is pure geometric computation that does not touch rendering, so c
 > Note:
 >
 > - the criterion is "does it intersect the viewfinder", and an object half off screen still returns `True`; the circle placed at `RIGHT * 10` and added to the scene is completely invisible, which is exactly the effect of `False` — you don't have to guess whether something is on screen, just ask it.
-> - a plain `Camera`'s viewfinder is always the default frame; if `frame_center` changes it changes too (but the picture does not move, see the table above), so if unsure, leave `frame_center` alone.
+> - a plain `Camera`'s viewfinder follows the current frame (default 14.222×8, updated with `MLWindow`'s aspect ratio); `frame_center` shifts the test center too (but the picture does not move, see the table above), so if unsure, leave `frame_center` alone.
 
 ### Camera.use_z_index
 

@@ -29,7 +29,6 @@ Two "beeps": the first 0.5 seconds in, with +6 dB gain; the second at the instan
 
 ```python
 import os
-
 from real_time_manim import Scene, Circle, ORANGE, Create, Indicate
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

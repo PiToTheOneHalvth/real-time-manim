@@ -82,7 +82,6 @@ This sample does not demonstrate a single parameter; instead it animates the "wh
 from real_time_manim import Scene, Text, MathTex, VGroup, ORANGE, GREY_B, UP, DOWN, LEFT, RIGHT, Write, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-
 def arrow_row(left, right, font_size=30, color=GREY_B):
     # left/right stay in Text's code font; the arrow uses MathTex(r"\to"), auto-routed to Typst (no LaTeX needed)
     return VGroup(

@@ -63,11 +63,11 @@ This sample demonstrates three sets of usage:
 - three blue dots demonstrate "pass two arrays to convert a batch at once".
 
 ```python
-import numpy as np
-
-from real_time_manim import Scene, Axes, Dot, Text, VGroup, \
-    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Text, VGroup, np,
+    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class C2PDemo(Scene):
