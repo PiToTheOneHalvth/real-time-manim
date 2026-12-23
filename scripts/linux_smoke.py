@@ -47,7 +47,7 @@ def main() -> int:
     from PIL import Image
 
     image = Image.open(target).convert("L")
-    bright = sum(1 for value in image.get_flattened_data() if value > 40)
+    bright = sum(1 for value in image.tobytes() if value > 40)
     print(f"saved {target} {image.size} bright-pixels={bright}")
     if image.size != (1920, 1080):
         print(f"error: unexpected frame size {image.size}")
