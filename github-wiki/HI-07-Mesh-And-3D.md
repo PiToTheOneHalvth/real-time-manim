@@ -39,6 +39,8 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` सादे `Surface` को indexed batch में बेक करता है; `MeshMobject.from_surface(...)` mesh को दृश्य का mobject बना देता है, इसलिए `shift/rotate/scale/.animate` उसे सचमुच हिलाते हैं।
 
+**घनी `Surface` तेज़ रास्ता (2.0.14):** घनी `Surface` roots को `window/fast_surface.py` (`AddMesh`) GPU-batch कर सकता है, और rigid `Rotate` एक सतत face array अपडेट करता है (`manim/animation/rotation.py`); non-rigid/कस्टम paths सामान्य Transform रखते हैं।
+
 ## native indexed सबमिशन
 
 मौजूदा native मार्ग प्रति quad **4 vertices + 6 uint32 indices** सबमिट करता है:
@@ -116,4 +118,5 @@ img.set_shade_in_3d(True)
 - `real_time_manim/mesh.py`: `MeshBatch`, `MeshGroup`, `from_surface`, indexed/प्रकाश निर्माण
 - `real_time_manim/mesh_mobject.py`: `MeshMobject`, दृश्य-transforms
 - `real_time_manim/window/depth_mesh.py`: `RTM_AUTO_DEPTH`
+- `real_time_manim/window/fast_surface.py`: घनी Surface GPU batch + तेज़ rigid Rotate
 - `native/vulkan_draw.c`, `native/platform.c`: `AddMesh*` और lit pipeline

@@ -16,7 +16,7 @@ user script
   └─ Scene / Mobject / Animation   (ManimCE data model)
        └─ MLWindow                  (RTM window + native bindings)
             ├─ sync / paint          (Python: order, projection, commands)
-            └─ vulkan_core.dll/.dylib (native: Vulkan)
+            └─ vulkan_core.dll/.dylib/.so (native: Vulkan)
 ```
 
 ## Components
@@ -27,7 +27,7 @@ user script
 | Window & drawing | `real_time_manim/window/` | `MLWindow`, `sync`, paint queue, recording |
 | Emitters | `real_time_manim/render/` | turn shapes/text/images/meshes into native commands |
 | Native layer | `native/` | Vulkan init, pipelines, vertex building, readback, post |
-| Platform layer | `native/platform.c`, `native/platform_mac.m` | Win32 / Cocoa + MoltenVK |
+| Platform layer | `native/platform.c`, `native/platform_linux.c`, `native/platform_mac.m` | Win32 / Linux (X11/XCB) / Cocoa + MoltenVK |
 
 ## Five execution modes
 
@@ -38,6 +38,8 @@ user script
 | Offline recording | `fast_record_scene` | hidden window, per-frame readback → ffmpeg |
 | Live recording | `record_scene` | visible window, render thread samples frames |
 | Parallel recording | `jobs=N` | multi-process segments, then lossless join |
+
+`FramePreview` wraps the same frame grid in an interactive slider/terminal scrub UI.
 
 ## Design trade-offs
 
@@ -61,6 +63,7 @@ real_time_manim/
     paint.py           # per-mobject -> native Add* emitters
     paint_order.py     # CE paint order and _PaintQueue
     play.py            # play loop, timeline rendering, static layer
+    fast_surface.py    # dense Surface GPU batch + fast rigid Rotate
     recording.py       # screenshots, ffmpeg pipe, recording lifecycle
   render/              # shape/text/image emission, shading, caches
 native/
@@ -68,7 +71,9 @@ native/
   vulkan_draw.c        # command replay, vertex upload, command buffer recording
   vulkan_texture.c     # image texture pipeline and interleaved draws
   vulkan_post.c        # bloom/tonemap post-processing
-  platform.c/.m        # platform entry points, shape pool, readback
+  platform.c/.m/.linux.c        # platform entry points, shape pool, readback
+  readback_common.c    # shared Windows/Linux readback ring
+  draw_state.c         # shared primitive queues + fast run senders
 ```
 
 > The next chapter starts with the `Scene` lifecycle and `MLWindow`.

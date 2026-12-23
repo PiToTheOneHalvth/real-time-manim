@@ -39,6 +39,8 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` 把普通 `Surface` 的面直接烘焙成索引 batch；`MeshMobject.from_surface(...)` 则把 mesh 变成场景 mobject，`shift/rotate/scale/.animate` 会真正移动它。
 
+**密集 `Surface` 快速路径（2.0.14）：** 密集 `Surface` 根对象可由 `window/fast_surface.py` 做 GPU 批量提交（`AddMesh`），刚性 `Rotate` 直接更新一整块连续面数组（`manim/animation/rotation.py`）；非刚性或自定义路径走标准 Transform。
+
 ## 原生索引提交
 
 最新的原生路径每四边形提交 **4 个顶点 + 6 个 uint32 索引**：
@@ -116,4 +118,5 @@ img.set_shade_in_3d(True)
 - `real_time_manim/mesh.py`：`MeshBatch`、`MeshGroup`、`from_surface`、索引/受光构建
 - `real_time_manim/mesh_mobject.py`：`MeshMobject`、场景变换
 - `real_time_manim/window/depth_mesh.py`：`RTM_AUTO_DEPTH`
+- `real_time_manim/window/fast_surface.py`：密集 Surface GPU 批量 + 快速刚体 Rotate
 - `native/vulkan_draw.c`、`native/platform.c`：`AddMesh*` 与 lit 管线

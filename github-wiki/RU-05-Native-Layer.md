@@ -4,7 +4,7 @@
 
 ## Инициализация
 
-`Render_Init` (в Windows экспортируется как `Vulkan_InitEx`; в macOS — MoltenVK) создаёт по порядку:
+`Render_Init` (в Windows экспортируется как `Vulkan_InitEx`; в Linux — XCB/X11; в macOS — MoltenVK) создаёт по порядку:
 
 ```text
 instance → surface → physical device → logical device
@@ -19,7 +19,7 @@ instance → surface → physical device → logical device
 - формат swapchain: `B8G8R8A8_UNORM`
 - MSAA: 8× в Windows, 4× в macOS/MoltenVK (предел Metal)
 - глубина: `D32_SFLOAT`
-- вывод: 1920×1080, 60 fps
+- вывод: по умолчанию 1920×1080@60fps (настраивается через `MLWindow(w, h, fps=)`)
 
 ## Render pass
 
@@ -110,6 +110,7 @@ draw solid[n1..n2) → bind texture → draw image 2
 
 - `Vulkan_RequestReadback` помечает следующий кадр на копирование до present;
 - `Platform_RecordReadbackCopy` (Windows) либо двухтактный путь MoltenVK копируют swapchain в host-visible staging-буфер;
+- Windows и Linux используют общий `native/readback_common.c` (request + кольцо/слоты readback); macOS идёт двухтактным путём MoltenVK;
 - python-шные `SaveScreenshotRaw` / `SaveScreenshotRawBGRA` забирают пиксели;
 - шаг строки может быть с выравниванием — кодирование и запись PNG обязаны учитывать `row_bytes`.
 
@@ -128,4 +129,5 @@ draw solid[n1..n2) → bind texture → draw image 2
 - `native/vulkan_draw.c`: воспроизведение команд, загрузка вершин, запись command buffer, present
 - `native/vulkan_texture.c`: текстуры изображений и чередованные draws
 - `native/vulkan_post.c`: bloom/tonemapping
-- `native/platform.c` / `native/platform_mac.m`: точки входа платформы, обратное чтение
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`: точки входа платформы, обратное чтение
+- `native/readback_common.c`, `native/draw_state.c`

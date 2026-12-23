@@ -26,7 +26,7 @@ scene.tear_down()
 
 `MLWindow.__init__` लगभग इतना करता है:
 
-- `ctypes.CDLL` से `vulkan_core.dll` / `vulkan_core.dylib` को खोजकर लोड करना;
+- `ctypes.CDLL` से `vulkan_core.dll` / `vulkan_core.dylib` / `vulkan_core.so` को खोजकर लोड करना;
 - निर्यातित फंक्शन बाइंड करना (`Vulkan_Init`, `AddRect`, `AddImageQuad`, `AddMesh...`);
 - `Vulkan_InitEx(w, h, hidden)` बुलाकर instance/surface/device/swapchain बनाना;
 - असफल होने पर exception उठाने से पहले `Vulkan_Shutdown()` बुलाना, ताकि आधा-आरंभित अवस्था न बचे।

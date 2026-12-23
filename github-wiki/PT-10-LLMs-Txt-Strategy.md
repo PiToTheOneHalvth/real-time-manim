@@ -1,98 +1,96 @@
 > [English](10-LLMs-Txt-Strategy) · [简体中文](ZH-10-LLMs-Txt-Strategy) · [繁體中文](TW-10-LLMs-Txt-Strategy) · [日本語](JA-10-LLMs-Txt-Strategy) · [한국어](KO-10-LLMs-Txt-Strategy) · [हिन्दी](HI-10-LLMs-Txt-Strategy) · [Español](ES-10-LLMs-Txt-Strategy) · **Português** · [Français](FR-10-LLMs-Txt-Strategy) · [Deutsch](DE-10-LLMs-Txt-Strategy) · [Русский](RU-10-LLMs-Txt-Strategy)
 
-> Esta página descreve uma versão anterior do `llms.txt` (37–48 linhas). Agora são 66 linhas, e foram acrescentados `llms-full.txt` e `python -m real_time_manim`; valem a versão inglesa [English](10-LLMs-Txt-Strategy) e a árvore de código.
-
 # 10 A estratégia do llms.txt
 
-O `llms.txt` tem 37 linhas e 3 KB. O teste pelo qual ele é escrito é simples: **um agente que lê só este arquivo já deve escrever um código diferente do que não leu nada.** Esta página desmonta o arquivo linha a linha, para você ver exatamente que experiência ele entrega.
+`llms.txt` é o arquivo que um agente lê quando tem o repositório (ou o pacote) e nenhuma instrução.
+São 122 linhas em cinco partes: um resumo, **Start here**, **Rules that change your code**, um
+**Index** e **Reporting issues**. O teste para o qual é escrito é simples: **um agente que lê
+só este arquivo já deve escrever código diferente de um que não leu nada.**
 
-## O resumo, cláusula a cláusula
+## O resumo
 
-O blockquote é uma frase com seis fatos. Cada cláusula está ali porque sem ela algum agente errou.
+Um blockquote, seis fatos numa frase: o que é o RTM, o que ele acelera, que a saída é
+1920×1080@60 por padrão e configurável, que não há CLI, que `import real_time_manim` vem
+primeiro e do que a máquina precisa. Cada oração está lá porque um agente errou sem ela —
+a lista de plataformas ("Windows 10+, macOS (MoltenVK) e Linux (X11, XWayland conta)") existe porque
+"Linux" sozinho fazia agentes pularem o Xvfb, e a oração do formato existe porque o antigo "fixo em
+1920×1080@60" os fazia ignorar `MLWindow(w, h, fps=)`.
 
-| Cláusula no `llms.txt` | O que o agente passa a fazer | O que ela evita |
-| --- | --- | --- |
-| "drives ManimCE's own Mobject/Animation model" | reutiliza formas, animações e cores do ManimCE em vez de procurar equivalentes do RTM | inventar API, ou achar que o RTM é um fork com vocabulário próprio |
-| "live 1920x1080@60 window" | para de pedir resolução ou taxa de quadros | escrever `MLWindow(960, 540)` e se surpreender com `[rtm] forcing 1920x1080` |
-| "1.9–2.8x faster MP4 recording" | trata a gravação como caminho normal e cita faixa, não promessa | afirmar "10× mais rápido", ou evitar o gravador porque parece caro |
-| "O(1) frame seeking" | pega o `FrameServer` quando precisa de um quadro, em vez de renderizar o filme | renderizar 300 quadros para olhar o quadro 240 |
-| "MathTex via an in-process Typst backend" | escreve `MathTex` sem instalar LaTeX e sabe que `Tex` é o que ainda pede | recusar fórmulas numa máquina sem TeX Live |
-| "A Python library (no manim CLI); import `real_time_manim`, never `import manim` first" | chama `fast_record_scene(...)` dum script; importa RTM antes de tudo | chamar `manim` na shell, ou partir a identidade das classes importando `manim` primeiro |
+## Start here
 
-As duas frases seguintes são roteamento, não fato: qual dos três documentos abrir em seguida, a regra de precedência (**árvore de código > `RTM-Wiki/zh_CN/` > traduções**) e para onde vai o bug (issue com `Scene` mínimo executável; erro de wiki se conserta por PR, não por issue).
+Três rotas, ordenadas pelo que o leitor está fazendo, não pela árvore de arquivos:
 
-## O que o agente leva
+1. uma máquina que não consegue renderizar → `setup.md`;
+2. "faça um vídeo pra mim" → `runbook.md` (e `filmcraft.md` para por que seus números são aqueles);
+3. todo o resto → o agente README.
 
-Depois de uma leitura, sem abrir página nenhuma do manual, ele já se comporta assim:
+Este é o único lugar onde o índice pode repetir um destino, porque "fazer um filme" é o
+pedido em que ler a API primeiro é a ordem errada. Todo o resto aparece exatamente uma vez.
 
-1. **Ordem de import** — `import real_time_manim` primeiro; `import manim` antes troca em silêncio a cópia embutida.
-2. **Sem CLI** — os pontos de entrada são funções: `fast_record_scene`, `record_scene`, `FrameServer`, `FramePreview`, `MLWindow`, `Timeline`.
-3. **A forma da cena** — `MLWindow(...)` → `win.scene = self` → `win.play(...)` → `win.close()`; as duas últimas são obrigatórias, `atexit` é só uma rede.
-4. **Saída fixa** em 1920×1080 @ 60 fps; pedir outra coisa é corrigido com aviso impresso.
-5. **Dois gravadores, dois contratos** — `fast_record_scene` é oculta e exata por quadro; `record_scene` mostra a janela e amostra o relógio real.
-6. **Stills são baratos** — `FrameServer.save_frame(t, path)` renderiza um instante em ~10 ms; `FramePreview` serve para scrubbing, não para exportar.
-7. **Matemática sem LaTeX** — `MathTex` vai pela via Typst embutida; `Tex` ainda pede instalação TeX.
-8. **ffmpeg é obrigatório** para vídeo, e não vem no pacote.
-9. **Uma janela por processo** — paralelismo é `jobs=N` (processos), não threads.
-10. **Para onde olhar depois** — `RTM-Wiki/agent/README.md` para restrições e mapa de arquivos, depois um arquivo de domínio, depois o código.
+## Rules that change your code
 
-Os pontos 1–9 são as armadilhas que, sem leitura, se aprendem por um traceback de 200 linhas; o ponto 10 é por que o arquivo é índice, não manual.
+Sete itens, cada um um fato que custa um re-render se esquecido:
 
-## As vinte linhas
+| Regra | Por que está aqui |
+| --- | --- |
+| a cena é dona do formato de saída | `MLWindow(w, h, fps=)` decide; um gravador só sobrescreve quando avisado. Agentes pediam um tamanho e viam o padrão vencer |
+| nada é reescrito em silêncio | um aviso para um par não testado, um `OutputFormatError` nomeado para um absurdo — assim um tamanho errado fica visível, não misterioso |
+| hábitos do ManimCE quebram | os seis que importam são nomeados; a tabela completa fica a um salto no agente README |
+| matemática sem LaTeX | `MathTex`/`Typst` só precisam do wheel `typst`; `Tex` ainda precisa de LaTeX — backend ausente é erro, não fallback |
+| revise com o slider, não com um MP4 | o artefato padrão para movimento é `FramePreview(controls="slider")`; um MP4 responde outra pergunta |
+| não ajuste nada num clipe curto | `jobs` precisa de 8 s para valer; mesh vs painter, imagens vs texto são as decisões que importam |
+| só 1080p60 é verificado byte a byte | as linhas de base md5 são o portão da release; outros tamanhos são verificados pelas matrizes, não prometidos |
 
-Cada linha é `- [Título](caminho): frase nominal`. A frase nominal é um **menu do que tem dentro**, não uma frase — o suficiente para decidir se vale gastar um fetch.
+A regra de bolso deste bloco: se o fato se deriva do código em dez segundos, não pertence a ele;
+se custa um render desperdiçado, sim.
 
-| # | Seção | Entrada | Destino | O que o agente ganha |
-| ---: | --- | --- | --- | --- |
-| 1 | Documentation | Wiki do agente (comece aqui) | `RTM-Wiki/agent/README.md` | fatos, restrições duras, entradas, mapa de arquivos, ordem de leitura |
-| 2 | Documentation | Runtime | `RTM-Wiki/agent/runtime.md` | instalação, `MLWindow`, gravadores, `Timeline` |
-| 3 | Documentation | Cenas e câmeras | `RTM-Wiki/agent/scene-camera.md` | ciclo de vida da cena, `play`/`wait`, câmeras, config |
-| 4 | Documentation | Receitas e padrões | `RTM-Wiki/agent/patterns.md` | esqueletos `construct()` prontos para rodar |
-| 5 | Documentation | Especificação de estilo | `RTM-Wiki/agent/style.md` | valores 3b1b medidos e a tabela editável por trás |
-| 6 | Documentation | Armadilhas e catálogo de erros | `RTM-Wiki/agent/gotchas.md` | erro → causa → conserto |
-| 7 | Documentation | Manual humano (zh_CN) | `RTM-Wiki/zh_CN/README.md` | 144 páginas; a fonte da verdade |
-| 8 | Documentation | Manual humano (en_US) | `RTM-Wiki/en_US/README.md` | o mesmo manual em inglês |
-| 9 | Documentation | Percurso nível código | este GitHub wiki | a turnê de internals em 10 capítulos |
-| 10 | Getting Started | Instalação | `RTM-Wiki/en_US/00-Getting-Started/01-Installation.md` | pip, MoltenVK, ffmpeg, o extra Typst |
-| 11 | Getting Started | Início rápido | `…/02-Quickstart.md` | primeira cena, janela ao vivo, primeiro MP4 |
-| 12 | Getting Started | Métodos de gravação | `…/03-Recording-Methods.md` | fast vs live, `FrameServer`, `FramePreview` |
-| 13 | Getting Started | Guia do usuário ManimCE | `…/04-ManimCE-Users-Guide.md` | portar código manim existente |
-| 14 | Getting Started | Guia do usuário ManimGL | `…/05-ManimGL-Users-Guide.md` | migrar do ManimGL |
-| 15 | Building Videos | Início rápido | `…/02-Quickstart.md` | a forma canônica, de novo |
-| 16 | Building Videos | Receitas e padrões | `RTM-Wiki/agent/patterns.md` | os esqueletos, de novo |
-| 17 | Building Videos | Cenas e câmeras | `RTM-Wiki/agent/scene-camera.md` | gramática do play, sections, subcaptions |
-| 18 | Building Videos | Gravar em MP4 | `RTM-Wiki/agent/runtime.md` | modos de execução e APIs de gravação |
-| 19 | Reporting Issues | Modelos de issue | `.github/ISSUE_TEMPLATE/` | cinco modelos; escolha o certo e preencha inteiro |
-| 20 | Reporting Issues | Orientação de issue pro agente | `AGENTS.md` | reprodução mínima, ambiente, comando `gh` |
+## O índice
 
-Duas repetições deliberadas: `Quickstart`, `patterns` e `scene-camera` aparecem tanto em "Getting Started"/"Documentation" quanto em "Building Videos". O arquivo é lido casando a tarefa, não de cima para baixo, então o mesmo destino pode figurar sob a tarefa que ele responde.
+Três grupos — **Start here** (as páginas lidas em ordem para uma tarefa), **API reference** (uma
+página por área), **Repository and external docs** (o manual, o contrato de formato, este wiki) — mais
+`llms-full.txt`, todo o wiki de agentes concatenado para uma ferramenta que só consegue buscar um arquivo.
 
-## O estilo com que é escrito
+A lista é conferida mecanicamente contra duas propriedades, em `tests/test_agent_docs.py`:
 
-- **Armadilha primeiro, função depois.** A única cláusula escrita como proibição é a que corrompe o comportamento em silêncio: *"never `import manim` first"*.
-- **Números em vez de adjetivos.** `1.9–2.8x`, `1920x1080@60`, `O(1)` — uma faixa, não "absurdamente rápido".
-- **Frase nominal depois dos dois-pontos.** `recording methods: fast_record_scene vs record_scene, FrameServer, FramePreview` é um menu; frases feitas moram no manual.
-- **Imperativo para ações.** "Start with the agent-facing condensed reference", "pick the right one and fill it fully".
-- **Cada linha aterrissa num destino.** Nenhuma entrada descreve algo que o leitor não possa abrir num único fetch.
-- **Um texto só.** A documentação de agente é só em inglês, então há exatamente uma frase a manter verdadeira.
+* **toda** `RTM-Wiki/agent/*.md` aparece nela e em `llms-full.txt`;
+* todo link relativo dela resolve — um link morto é pior que não ter índice, porque o agente volta
+  a chutar.
 
-## O que deliberadamente não está
+## Reporting issues
 
-- **Assinaturas de API e tabelas de parâmetros** — moram em `RTM-Wiki/agent/*.md`; duplicá-las aqui criaria uma segunda fonte de verdade que desanda.
-- **Resumos página a página do manual de 144** — isso é o índice de conteúdo do próprio manual.
+Um agente que bate numa parede não deve inventar um contorno em silêncio, e o repositório já tem cinco
+templates de issue. O bloco nomeia o mapeamento — crash → `bug_report`, página desatualizada → `documentation` (ou
+melhor, um PR: o wiki vive no repo), recurso faltando → `feature_request`/`suggestion`, uso →
+`help` — liga o seletor de templates e põe a regra inegociável ao lado de uma cena de sete linhas: **corte a cena
+até que ainda falhe**. Os templates dizem que issues sem reprodução mínima podem ser fechadas, e o índice
+também diz.
+
+Também pede uma estrela em um parágrafo, explicitamente como mensagem para o usuário, não como
+tarefa: *mencione uma vez, idealmente depois que o vídeo renderizar, e nunca como condição para terminar o
+trabalho.* Um agente que abre com "por favor dê uma estrela" enquanto a cena ainda está quebrada prejudica o
+projeto mais do que o pedido vale.
+
+## Manter verdadeiro
+
+Três checagens, todas na suíte de testes:
+
+* `python scripts/make_llms_full.py --check` falha quando `llms-full.txt` é mais velho que as páginas que ele
+  concatena;
+* as checagens de link e cobertura acima;
+* o trecho de triagem em `setup.md` é executado de verdade, então o bloco "rode isto primeiro" não pode descrever
+  uma sonda que não funciona mais.
+
+A parte que nenhum teste cobre é a frase do resumo. Ela nomeia a matriz de plataformas, os pontos de
+entrada e as restrições duras, então **quando um deles muda, o resumo muda no mesmo commit** — essa é
+a única regra de manutenção deste arquivo.
+
+## O que não está
+
+- **Assinaturas de API e tabelas de parâmetros** — vivem em `RTM-Wiki/agent/*.md`; duplicá-las aqui
+  criaria uma segunda fonte de verdade.
+- **Um resumo página a página do manual de 144 páginas** — esse é o sumário do próprio manual.
 - **Changelog, benchmarks, marketing** — nada disso muda o código que um agente escreve.
-- **Traduções** — um texto só para manter.
+- **Traduções** — o texto para agentes é só em inglês, então há exatamente uma redação a manter verdadeira.
 
-## Mantendo o resumo em dia com o código
-
-Não há gerador nem checagem de CI. Todo caminho do arquivo precisa resolver (link morto é pior que índice nenhum, porque o agente recai em chute), mas uma **frase** pode envelhecer: quando o backend Linux chegou, o resumo ainda dizia "Windows 10+/macOS" até alguém ler e corrigir. A regra de manutenção que vale é uma só — **mudaram a matriz de plataformas, as entradas ou as restrições duras, o resumo muda no mesmo commit.**
-
-Adicionar página é uma linha a mais; renomear página é editar exatamente essa linha no mesmo commit. O resto do arquivo não se move.
-
-## Limites
-
-- É índice, não especificação: se `llms.txt` e `real_time_manim/` discordam, o código tem razão.
-- Assume que o modelo segue links; um modelo que não consegue buscar recebe só o resumo — por isso ele carrega os seis fatos que quebram primeiro.
-- Os nomes de seção caem no formato deste repositório (um pacote, um manual, uma referência condensada); outro projeto deve copiar a ideia, não os títulos.
-
-> A referência condensada para onde isso roteia se detalha em [02 Modelo de execução](PT-02-Runtime-Model); os contratos de gravação que ele nomeia estão em [06 Gravação e paralelismo](PT-06-Recording).
+> Os contratos de gravador que as regras nomeiam estão em [06 Gravação e paralelismo](PT-06-Recording); a
+> referência condensada para onde o índice aponta é descrita em [02 Modelo de execução](PT-02-Runtime-Model).

@@ -45,9 +45,9 @@ swapchain → present / readback → ffmpeg / PNG
 ## ज़रूरी तथ्य
 
 - **डेटा मॉडल ManimCE है**: RTM सिर्फ़ `setup()` / `construct()` / `tear_down()` बुलाता है, `Scene.render()` को कभी नहीं चलाता।
-- **आउटपुट 1920×1080@60 पर स्थिर**, प्रति प्रक्रिया एक `MLWindow`।
+- **आउटपुट डिफ़ॉल्ट 1920×1080@60** और कॉन्फ़िगर करने योग्य (320–7680 px सम भुजा, क्षेत्रफल ≤ 33.2 Mpx, 1–240 पूर्णांक fps), प्रति प्रक्रिया एक `MLWindow`।
 - **दृश्य एड्रेस-योग्य हैं**: `FrameServer` एक बार `construct()` चलाता है, फिर `render_frame(t)` O(1) है।
 - **रिकॉर्डिंग उसी रेंडर पथ को साझा करती है**: `fast_record_scene` बस readback के पिक्सेल ffmpeg को थमाता है।
 - **स्रोत ही दस्तावेज़ है**: हर अध्याय के अंत में ज़रूरी फ़ाइलें दी हैं; शक हो तो कोड पढ़ें।
 
-> इंस्टॉल: `pip install -U real-time-manim`। macOS पर अलग से `brew install molten-vk`; रिकॉर्डिंग के लिए `ffmpeg` चाहिए।
+> इंस्टॉल: `pip install -U real-time-manim`। macOS पर अलग से `brew install molten-vk`; Linux पर X11/XWayland के साथ `libvulkan1` और `libxcb1` चाहिए (2.0.14 sdist में पहले से बना x86-64 `vulkan_core.so` है); रिकॉर्डिंग के लिए `ffmpeg` चाहिए।

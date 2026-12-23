@@ -39,6 +39,8 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` hornea un `Surface` ordinario en un batch indexado; `MeshMobject.from_surface(...)` convierte la malla en un mobject de escena, así `shift/rotate/scale/.animate` la mueven de verdad.
 
+**Ruta rápida de `Surface` densa (2.0.14):** las raíces `Surface` densas pueden agruparse en GPU con `window/fast_surface.py` (`AddMesh`), y un `Rotate` rígido actualiza un solo arreglo continuo de caras (`manim/animation/rotation.py`); rutas no rígidas o personalizadas usan el Transform estándar.
+
 ## Sumisión indexada nativa
 
 La ruta nativa actual somete **4 vértices + 6 índices uint32** por quad:
@@ -116,4 +118,5 @@ Con `RTM_AUTO_DEPTH=1`, `depth_mesh.py` intenta derivar al canal de profundidad 
 - `real_time_manim/mesh.py`: `MeshBatch`, `MeshGroup`, `from_surface`, construcción indexada/iluminada
 - `real_time_manim/mesh_mobject.py`: `MeshMobject`, transformaciones de escena
 - `real_time_manim/window/depth_mesh.py`: `RTM_AUTO_DEPTH`
+- `real_time_manim/window/fast_surface.py`: lote GPU de Surface densa + Rotate rígido rápido
 - `native/vulkan_draw.c`, `native/platform.c`: `AddMesh*` y el pipeline lit

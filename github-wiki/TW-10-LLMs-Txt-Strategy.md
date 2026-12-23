@@ -1,98 +1,70 @@
 > [English](10-LLMs-Txt-Strategy) · [简体中文](ZH-10-LLMs-Txt-Strategy) · **繁體中文** · [日本語](JA-10-LLMs-Txt-Strategy) · [한국어](KO-10-LLMs-Txt-Strategy) · [हिन्दी](HI-10-LLMs-Txt-Strategy) · [Español](ES-10-LLMs-Txt-Strategy) · [Português](PT-10-LLMs-Txt-Strategy) · [Français](FR-10-LLMs-Txt-Strategy) · [Deutsch](DE-10-LLMs-Txt-Strategy) · [Русский](RU-10-LLMs-Txt-Strategy)
 
-> 本頁描述的是 `llms.txt` 的早期版本（37–48 行）。目前檔案為 66 行，並新增 `llms-full.txt` 與 `python -m real_time_manim` 入口；以 [English](10-LLMs-Txt-Strategy) 與原始碼樹為準。
-
 # 10 llms.txt 的策略
 
-`llms.txt` 只有 37 行、3 KB。它面對的檢驗很簡單：**只讀這一個文件的 agent，寫出來的代碼應該和什麼都沒讀的 agent 不一樣。** 這一頁逐行拆開它，讓你看清它到底交出了哪些經驗。
+`llms.txt` 是 agent 拿到倉庫（或只裝了套件）又沒有任何提示時會先讀的檔案。
+它共 122 行、五個部分：摘要、**Start here**、**Rules that change your code**、**Index**、**Reporting issues**。寫它只對著一個標準：**只讀這個檔案的 agent，寫出來的程式碼應該已經和什麼都沒讀的不同。**
 
-## 摘要逐句拆
+## 摘要
 
-blockquote 是一句話，裡面塞了六個事實。每一個分句的存在，都是因為曾經有 agent 在沒有它的時候寫錯了。
+一個引用塊、一句話六個事實：RTM 是什麼、加速了什麼、輸出預設 1920×1080@60 且可設定、沒有 CLI、必須先 `import real_time_manim`、機器需要什麼。每個子句都是因為「不寫就有 agent 搞錯」才存在——平台列表寫成「Windows 10+、macOS（MoltenVK）、Linux（X11，XWayland 也算）」是因為只寫「Linux」會讓 agent 跳過 Xvfb；格式那句是因為舊的「固定 1920×1080@60」會讓它們無視 `MLWindow(w, h, fps=)`。
 
-| `llms.txt` 中的分句 | agent 讀到之後會怎麼做 | 它擋住了什麼 |
-| --- | --- | --- |
-| 「drives ManimCE's own Mobject/Animation model」 | 直接複用 ManimCE 的形狀、動畫、顏色，不再去找 RTM 專有的等價物 | 自己發明 API，或誤以為 RTM 是自帶一套詞彙的 fork |
-| 「live 1920x1080@60 window」 | 不再傳分辨率或幀率 | 寫 `MLWindow(960, 540)`，然後被 `[rtm] forcing 1920x1080` 頂回來 |
-| 「1.9–2.8x faster MP4 recording」 | 把錄製當正常路徑，並且引用區間而不是承諾 | 宣稱「快 10 倍」，或因為聽起來昂貴而繞開錄製器 |
-| 「O(1) frame seeking」 | 需要某一幀時用 `FrameServer`，而不是渲染整片 | 為了看第 240 幀先渲染 300 幀 |
-| 「MathTex via an in-process Typst backend」 | 不做 LaTeX 安裝也敢寫 `MathTex`，同時知道 `Tex` 仍然需要 | 在沒有 TeX Live 的機器上拒絕寫公式 |
-| 「A Python library (no manim CLI); import `real_time_manim`, never `import manim` first」 | 在腳本里調 `fast_record_scene(...)`，並且先 import RTM | 去 shell 中敲 `manim`，或先 import `manim` 把類身份拆成兩份 |
+## Start here
 
-後面兩句不是事實而是路由：先開哪份文檔、衝突時誰優先（**源碼樹 > `RTM-Wiki/zh_CN/` > 各種翻譯**）、以及 bug 該報到哪裡（issue + 最小可運行 `Scene`；wiki 錯誤走 PR 而不是 issue）。
+三條路徑，依照讀者正在做什麼排序，而不是檔案樹：
 
-## 十條行為
+1. 機器跑不出來 → `setup.md`；
+2. 「幫我做支影片」→ `runbook.md`（為什麼它那幾個數字是那樣，見 `filmcraft.md`）；
+3. 其餘一切 → agent README。
 
-只讀這一個文件，還沒打開任何手冊頁，它就已經具備這十條行為：
+這是索引裡唯一允許重複指向同一個目的地的位置，因為「拍片」正是先讀 API 會讀錯順序的那件事。其他頁面只出現一次。
 
-1. **import 順序** —— 先 `import real_time_manim`；先 `import manim` 會悄悄替換掉內置副本。
-2. **沒有 CLI** —— 入口是函數：`fast_record_scene`、`record_scene`、`FrameServer`、`FramePreview`、`MLWindow`、`Timeline`。
-3. **場景骨架** —— `MLWindow(...)` → `win.scene = self` → `win.play(...)` → `win.close()`；後兩步是必需的，`atexit` 只是兜底。
-4. **輸出固定** 1920×1080 @ 60 fps，傳別的會被糾正並打印提示。
-5. **兩個錄製器（兩份契約）** —— `fast_record_scene` 隱藏窗口、幀精確；`record_scene` 彈窗、按牆鍾採樣。
-6. **抓單幀很便宜** —— `FrameServer.save_frame(t, path)` 約 10 ms 出一張；`FramePreview` 用來拖看，不是用來導出的。
-7. **不用 LaTeX 也能寫公式** —— `MathTex` 走內置 Typst；`Tex` 仍然要裝 TeX。
-8. **錄視頻必須有 ffmpeg**，而且不隨包安裝。
-9. **一個進程一個窗口** —— 並行是 `jobs=N`（多進程），不是多線程。
-10. **下一步去哪** —— 先 `RTM-Wiki/agent/README.md` 看約束和文件地圖，再讀對應的單個領域文件，最後才讀代碼。
+## Rules that change your code
 
-前九條是那種「不讀就得靠一條 200 行報錯才學會」的坑；第十條解釋了為什麼這個文件是索引而不是手冊。
+七條，每條都是「漏了就要重新渲染一次」的事實：
 
-## 那二十行
+| 規則 | 為什麼在這裡 |
+| --- | --- |
+| 輸出格式由場景決定 | `MLWindow(w, h, fps=)` 說得算，錄製器只有被告知時才覆寫。以前 agent 指定了尺寸卻看著預設值生效 |
+| 不會靜默改寫 | 未測試的組合給一行 warning，離譜值拋具名規則的 `OutputFormatError`——錯誤的尺寸是可見的，不是玄學 |
+| ManimCE 習慣會壞 | 只寫最要緊的六條，完整表格在 agent README 裡一跳可達 |
+| 數學不必裝 LaTeX | `MathTex`/`Typst` 只需 `typst` wheel；`Tex` 仍要 LaTeX——缺少後端是報錯，不是回退 |
+| 用滑條審運動，不要用 MP4 | 運動問題的預設產物是 `FramePreview(controls="slider")`；MP4 回答的是另一個問題 |
+| 短片別調參 | `jobs` 要 8 秒才划算；真正影響結果的是 mesh vs painter、圖片 vs 文字 |
+| 只有 1080p60 是逐位元組校驗 | md5 基準是發佈閘門；其他尺寸由矩陣驗證，不做承諾 |
 
-每一行都是 `- [標題](路徑)：名詞短語`。冒號後面是**裡面有什麼的菜單**，不是句子——夠用來判斷值不值得花一次 fetch。
+這一節的取捨標準：**十秒內能從程式碼推出來的事實不寫；會浪費一次渲染的才寫。**
 
-| # | 分節 | 條目 | 指向 | agent 拿它做什麼 |
-| ---: | --- | --- | --- | --- |
-| 1 | Documentation | Agent wiki（從這裡開始） | `RTM-Wiki/agent/README.md` | 事實、硬約束、入口、文件地圖、閲讀順序 |
-| 2 | Documentation | Runtime | `RTM-Wiki/agent/runtime.md` | 安裝、`MLWindow`、錄製器、`Timeline` |
-| 3 | Documentation | Scenes & cameras | `RTM-Wiki/agent/scene-camera.md` | 場景生命週期、`play`/`wait`、相機、config |
-| 4 | Documentation | Recipes & patterns | `RTM-Wiki/agent/patterns.md` | 可直接跑的 `construct()` 骨架 |
-| 5 | Documentation | Style spec | `RTM-Wiki/agent/style.md` | 實測的 3b1b 取值，以及背後的可編輯參數表 |
-| 6 | Documentation | Gotchas 與錯誤目錄 | `RTM-Wiki/agent/gotchas.md` | 報錯 → 原因 → 修法 |
-| 7 | Documentation | 人類手冊（zh_CN） | `RTM-Wiki/zh_CN/README.md` | 144 頁；事實來源 |
-| 8 | Documentation | 人類手冊（en_US） | `RTM-Wiki/en_US/README.md` | 同一本手冊的英文版 |
-| 9 | Documentation | 源碼級講解 | 本 GitHub wiki | 10 章內部機制導覽 |
-| 10 | Getting Started | 安裝 | `RTM-Wiki/en_US/00-Getting-Started/01-Installation.md` | pip、MoltenVK、ffmpeg、Typst 擴展 |
-| 11 | Getting Started | 快速開始 | `…/02-Quickstart.md` | 第一個場景、實時窗口、第一個 MP4 |
-| 12 | Getting Started | 三種錄製方法 | `…/03-Recording-Methods.md` | fast vs live、`FrameServer`、`FramePreview` |
-| 13 | Getting Started | ManimCE 用户指南 | `…/04-ManimCE-Users-Guide.md` | 遷移已有 manim 代碼 |
-| 14 | Getting Started | ManimGL 用户指南 | `…/05-ManimGL-Users-Guide.md` | 從 ManimGL 遷移 |
-| 15 | Building Videos | 快速開始 | `…/02-Quickstart.md` | 標準場景骨架，再給一次 |
-| 16 | Building Videos | 配方 | `RTM-Wiki/agent/patterns.md` | 骨架，再給一次 |
-| 17 | Building Videos | 場景與相機 | `RTM-Wiki/agent/scene-camera.md` | play 語法、sections、subcaption |
-| 18 | Building Videos | 錄成 MP4 | `RTM-Wiki/agent/runtime.md` | 執行模式與錄製器 API |
-| 19 | Reporting Issues | issue 模板 | `.github/ISSUE_TEMPLATE/` | 五個模板，挑對的那個 |
-| 20 | Reporting Issues | 給 agent 的 issue 指引 | `AGENTS.md` | 最小復現、環境信息、`gh` 命令 |
+## Index
 
-有兩處刻意重複：`Quickstart`、`patterns`、`scene-camera` 同時出現在「Getting Started」/「Documentation」和「Building Videos」下面。這個文件是按任務命中來讀的，不是從頭讀到尾，所以同一個目標可以出現在它所回答的那個任務下。
+三組——**Start here**（依任務順序讀的頁面）、**API reference**（每個領域一頁）、**Repository and external docs**（手冊、格式契約、這個 wiki）——再加上 `llms-full.txt`：整份 agent wiki 拼接成一個檔案，給「只能抓一個檔案」的工具。
 
-## 風格規則
+這份清單由 `tests/test_agent_docs.py` 機械地檢查兩條性質：
 
-- **先説坑，再説功能。** 唯一寫成禁令的分句，是那個會靜默破壞行為的：*"never `import manim` first"*。
-- **寫數字，不寫形容詞。** `1.9–2.8x`、`1920x1080@60`、`O(1)`——是區間，不是「極速」。
-- **冒號後是名詞短語。** `recording methods: fast_record_scene vs record_scene, FrameServer, FramePreview` 是菜單；成句的地方在手冊中。
-- **動詞開頭寫動作。** 「Start with the agent-facing condensed reference」「pick the right one and fill it fully」。
-- **每行都落在一個可打開的目的地。** 沒有任何一條描述了讀者一次 fetch 打不開的東西。
-- **只有一種措辭。** agent 文檔只寫英文，於是只有一句話需要保持正確。
+* `RTM-Wiki/agent/*.md` **每一頁**都在清單裡，也都在 `llms-full.txt` 裡；
+* 清單裡的每個相對連結都能解析——死鏈比沒有索引更糟，因為 agent 會退回去猜。
 
-## 不放什麼
+## Reporting issues
 
-- **API 簽名和參數表** —— 它們在 `RTM-Wiki/agent/*.md` 中；在這裡複述會多出第二個會漂移的事實來源。
-- **144 頁手冊的逐頁摘要** —— 那是手冊自己的目錄。
-- **更新日誌、基準數字、宣傳語** —— 沒有一條會改變 agent 寫出的代碼。
-- **譯文** —— 只有一種措辭要維護。
+agent 撞牆時不該自己發明繞法，而倉庫本來就有五個 issue 模板。這一節給出對應——崩潰 → `bug_report`，頁面過期 → `documentation`（更好的是直接 PR，wiki 就在倉庫裡），缺功能 → `feature_request`/`suggestion`，用法問題 → `help`——附上模板選擇器，並把不能讓步的那條放在一個七行場景旁邊：**把場景刪到它仍然失敗為止**。模板自己寫著「沒有最小重現的 issue 可能被關」，所以索引也這麼寫。
 
-## 讓摘要與代碼同步
+它還替作者要一個 star，只有一段，並且明確寫成「給使用者的話，不是任務」：*提一次、最好在影片出來之後、永遠不作為完成工作的條件*。場景還壞著就開口要 star，比不提更傷專案。
 
-沒有生成器，也沒有 CI 檢查。文件中每條路徑都能解析（死鏈比沒有索引更糟，因為 agent 會退化成猜測），但**句子**會過期：Linux 後端落地時，摘要中還寫着「Windows 10+/macOS」，直到有人讀到才改。所以真正要緊的維護規則只有一條——**平台矩陣、入口或硬約束變了，摘要要在同一次提交中一起改。**
+## 怎麼保證它一直是真的
 
-加一個頁面是加一行；重命名一個頁面是在同一次提交中改那一行。文件中其它東西都不用動。
+三條檢查都在測試裡：
 
-## 侷限
+* `python scripts/make_llms_full.py --check`：`llms-full.txt` 比它拼接的頁面舊就失敗；
+* 上面那兩條連結與覆蓋檢查；
+* `setup.md` 裡的分診腳本會被真的執行，所以「先跑這個」不可能描述一個已經跑不起來的探針。
 
-- 它是索引不是規範：`llms.txt` 和 `real_time_manim/` 衝突時，代碼是對的。
-- 它假設模型會跟隨鏈接；不能聯網取文件的模型只拿得到摘要——所以摘要把最容易先失效的六個事實寫在裡面。
-- 分節名貼合的是本倉庫的形態（一個包、一套手冊、一份濃縮參考）；別的項目該借的是這個想法，不是這些標題。
+測試管不到的是摘要那句話。它寫著平台矩陣、入口與硬約束，所以**這些一改，摘要必須在同一個 commit 裡改**——這是這份檔案唯一的維護規則。
 
-> 它路由到的濃縮參考在 [02 運行時模型](TW-02-Runtime-Model) 展開；它點名的錄製契約見 [06 錄製與並行](TW-06-Recording)。
+## 什麼不寫
+
+- **API 簽名與參數表**——在 `RTM-Wiki/agent/*.md` 裡；寫到這裡就是第二個事實源。
+- **144 頁手冊的逐頁摘要**——那是手冊自己的目錄。
+- **變更日誌、跑分、行銷**——都不改變 agent 寫出來的程式碼。
+- **翻譯**——agent 文字只有英文，所以只有一句話需要保持為真。
+
+> 規則裡點名的錄製契約見 [06 錄製與並行](TW-06-Recording)；索引指向的壓縮參考見 [02 執行模型](TW-02-Runtime-Model)。

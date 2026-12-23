@@ -32,8 +32,9 @@ fast_record_scene(SceneCls, out.mp4)
 ## Le pipe ffmpeg
 
 - l'enregistrement ouvre un sous-processus ffmpeg et verse les pixels du tampon staging directement sur stdin ;
-- le format par défaut est BGRA (Windows) ou BGR24 (l'ancien repli natif) ;
+- fast record lit les pixels BGRA via l'anneau readback zero-copy partagé sous Windows/Linux ; macOS utilise VideoToolbox par défaut (`RTM_MAC_VT=0` force le pipe x264) et les enregistrements cachés sautent le present par défaut (`RTM_NO_PRESENT=0` désactive) ; l'ancien chemin BGR24/BMP n'est qu'un repli ;
 - les arguments d'encodage vivent dans `window/recording.py::fast_pipe_ffmpeg_args` ;
+- les encodeurs matériels sont opt-in : `encoder=` / `RTM_VIDEO_ENCODER` (`h264_nvenc`, `h264_qsv`, `h264_vaapi`, `h264_videotoolbox`) ; réglez avec `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` ;
 - `ffmpeg` doit être dans le `PATH`, sinon l'erreur est explicite.
 
 `_finish_fast_record` ferme stdin et attend la sortie de l'encodeur ; l'ordre de `close()` garantit que l'encodage finit avant le démontage Vulkan.
@@ -109,7 +110,7 @@ Les workers écrivent les repères `add_sound` et les entrées `play(subcaption=
 
 - une `MLWindow` par processus ; le parallélisme veut dire plusieurs processus, pas plusieurs fenêtres.
 - les workers `jobs=N` n'exécutent pas le `finish()` / `clean_up_from_scene()` de chaque animation ; si votre scène dépend de ces effets, utilisez `jobs=None`.
-- fast record reste à 60 fps et toujours 1920×1080.
+- fast record respecte le `width=`/`height=`/`fps=` demandé ; par défaut 1920×1080 à 60 fps.
 - `cleanup=True` ne retire que la sortie transitoire de cette exécution, jamais les caches partagés `media/Tex` / `media/texts`.
 
 ## Fichiers clés

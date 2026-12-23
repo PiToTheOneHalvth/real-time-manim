@@ -32,8 +32,9 @@ fast_record_scene(SceneCls, out.mp4)
 ## The ffmpeg pipe
 
 - recording opens an ffmpeg subprocess and writes pixels from the staging buffer straight to stdin;
-- the default format is BGRA (Windows) or BGR24 (the older native fallback);
+- fast record reads BGRA pixels through the shared zero-copy readback ring on Windows/Linux; macOS uses VideoToolbox by default (`RTM_MAC_VT=0` forces the x264 pipe) and hidden records skip present by default (`RTM_NO_PRESENT=0` disables that); the old BGR24/BMP path is only a fallback;
 - encoder arguments live in `window/recording.py::fast_pipe_ffmpeg_args`;
+- hardware encoders are opt-in: `encoder=` / `RTM_VIDEO_ENCODER` (`h264_nvenc`, `h264_qsv`, `h264_vaapi`, `h264_videotoolbox`); tune with `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`;
 - `ffmpeg` must be on `PATH`, otherwise you get an explicit error.
 
 `_finish_fast_record` closes stdin and waits for the encoder to exit; `close()` ordering guarantees encoding finishes before Vulkan is torn down.

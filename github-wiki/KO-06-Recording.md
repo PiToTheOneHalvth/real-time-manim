@@ -32,8 +32,9 @@ fast_record_scene(SceneCls, out.mp4)
 ## ffmpeg 파이프
 
 - 녹화는 ffmpeg 하위 프로세스를 열어 staging 버퍼의 픽셀을 stdin에 바로 씁니다;
-- 기본 포맷은 BGRA(Windows) 또는 BGR24(구 네이티브 폴백);
+- fast record는 Windows/Linux에서 공유 zero-copy readback 링으로 BGRA 픽셀을 읽고, macOS는 기본적으로 VideoToolbox(`RTM_MAC_VT=0`이면 x264 pipe)를 사용합니다. 숨김 녹화는 기본적으로 present를 생략(`RTM_NO_PRESENT=0`으로 해제). 기존 BGR24/BMP 경로는 폴백일 뿐;
 - 인코더 인자는 `window/recording.py::fast_pipe_ffmpeg_args`;
+- 하드웨어 인코더는 명시적으로 선택: `encoder=` / `RTM_VIDEO_ENCODER`(`h264_nvenc`, `h264_qsv`, `h264_vaapi`, `h264_videotoolbox`); `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`로 조정;
 - `ffmpeg`는 `PATH`에 있어야 하고, 없으면 명시적 오류가 납니다.
 
 `_finish_fast_record`는 stdin을 닫고 인코더가 끝날 때까지 기다립니다. `close()` 순서 덕분에 Vulkan을 내리기 전에 인코딩이 확실히 끝납니다.
@@ -109,7 +110,7 @@ class Film(Scene):
 
 - 프로세스당 `MLWindow` 하나. 병렬은 창 여러 개가 아니라 프로세스 여러 개입니다.
 - `jobs=N` 워커는 각 애니메이션의 `finish()` / `clean_up_from_scene()`을 실행하지 않습니다. 이 부작용에 의존하는 씬은 `jobs=None`을 쓰세요.
-- fast record는 프레임 레이트 60 고정, 출력은 언제나 1920×1080.
+- fast record는 요청한 `width=`/`height=`/`fps=`를 따르며 기본값은 1920×1080 @ 60fps입니다.
 - `cleanup=True`는 이번 실행의 임시 산출물만 지우고, `media/Tex` / `media/texts` 캐시는 건드리지 않습니다.
 
 ## 핵심 파일

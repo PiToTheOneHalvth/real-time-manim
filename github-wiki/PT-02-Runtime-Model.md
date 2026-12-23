@@ -26,7 +26,7 @@ O `MLWindow` mantém um registro que permite exatamente uma janela viva por proc
 
 O `MLWindow.__init__` faz aproximadamente o seguinte:
 
-- localiza e carrega `vulkan_core.dll` / `vulkan_core.dylib` com `ctypes.CDLL`;
+- localiza e carrega `vulkan_core.dll` / `vulkan_core.dylib` / `vulkan_core.so` com `ctypes.CDLL`;
 - vincula as funções exportadas (`Vulkan_Init`, `AddRect`, `AddImageQuad`, `AddMesh...`);
 - chama `Vulkan_InitEx(w, h, hidden)` para criar instância/superfície/dispositivo/swapchain;
 - em falha, chama `Vulkan_Shutdown()` antes de lançar, para não deixar estado meio inicializado.

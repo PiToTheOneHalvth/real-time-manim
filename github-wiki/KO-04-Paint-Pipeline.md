@@ -43,7 +43,7 @@ sync(scene)
 
 - `Text`는 글자나 줄 단위로 여러 단위에 나뉠 수 있음;
 - 컨테이너는 갈라져 서로 다른 루트의 자식들이 깊이로 엇갈릴 수 있음;
-- `fixed_in_frame_mobjects`는 깊이 정렬에 들어가지만, 화면 좌표에 남음;
+- `fixed_in_frame_mobjects`는 깊이 정렬을 건너뛰고 화면 좌표에 남음;
 - 평평한 Square / Polygon은 조건이 맞으면 일괄 발송(`_send_quad_batch` / `_send_polygon_batch`) 사용.
 
 ## 발송기 → 네이티브 명령 리스트

@@ -4,7 +4,7 @@
 
 ## आरंभ
 
-`Render_Init` (Windows पर `Vulkan_InitEx` के नाम से निर्यातित; macOS पर MoltenVK) क्रम से बनाता है:
+`Render_Init` (Windows पर `Vulkan_InitEx` के नाम से निर्यातित; Linux पर XCB/X11; macOS पर MoltenVK) क्रम से बनाता है:
 
 ```text
 instance → surface → physical device → logical device
@@ -19,7 +19,7 @@ instance → surface → physical device → logical device
 - swapchain स्वरूप: `B8G8R8A8_UNORM`
 - MSAA: Windows पर 8×, macOS/MoltenVK पर 4× (Metal की सीमा)
 - गहराई: `D32_SFLOAT`
-- आउटपुट: 1920×1080, 60 fps
+- आउटपुट: डिफ़ॉल्ट 1920×1080@60fps (`MLWindow(w, h, fps=)` से कॉन्फ़िगर करें)
 
 ## render pass
 
@@ -110,6 +110,7 @@ post बंद हो तो यहाँ कुछ रिकॉर्ड नह
 
 - `Vulkan_RequestReadback` अगली फ़्रेम को present से पहले कॉपी करने का चिह्न लगाता है;
 - `Platform_RecordReadbackCopy` (Windows) या MoltenVK का दो-चरणीय मार्ग swapchain को host-visible staging buffer में कॉपी करता है;
+- Windows और Linux `native/readback_common.c` (request + readback ring/slots) साझा करते हैं; macOS MoltenVK का दो-चरणीय मार्ग लेता है;
 - Python के `SaveScreenshotRaw` / `SaveScreenshotRawBGRA` पिक्सेल उठाते हैं;
 - row stride में padding हो सकता है, इसलिए एन्कोडिंग/PNG-राइटिंग `row_bytes` का मान रखे।
 
@@ -128,4 +129,5 @@ readback present से पहले इसलिए, कि present के ब�
 - `native/vulkan_draw.c`: कमांड पुनर्वाचन, vertex अपलोड, command buffer रिकॉर्डिंग, present
 - `native/vulkan_texture.c`: छवि-टेक्सचर pipeline और interleaved draws
 - `native/vulkan_post.c`: bloom/tonemapping
-- `native/platform.c` / `native/platform_mac.m`: प्लेटफ़ॉर्म entry points, readback
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`: प्लेटफ़ॉर्म entry points, readback
+- `native/readback_common.c`, `native/draw_state.c`

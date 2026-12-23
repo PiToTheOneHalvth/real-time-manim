@@ -4,7 +4,7 @@
 
 ## Initialisation
 
-`Render_Init` (exposed as `Vulkan_InitEx` on Windows; MoltenVK on macOS) creates, in order:
+`Render_Init` (exposed as `Vulkan_InitEx` on Windows; Linux XCB/X11; MoltenVK on macOS) creates, in order:
 
 ```text
 instance → surface → physical device → logical device
@@ -19,7 +19,7 @@ Key constants:
 - swapchain format: `B8G8R8A8_UNORM`
 - MSAA: 8× on Windows, 4× on macOS/MoltenVK (a Metal limit)
 - depth: `D32_SFLOAT`
-- output: 1920×1080, 60 fps
+- output: 1920×1080, 60 fps default (configurable via `MLWindow(w, h, fps=)`)
 
 ## Render pass
 
@@ -110,6 +110,7 @@ Screenshots and recording share one readback path:
 
 - `Vulkan_RequestReadback` flags the next frame to copy before present;
 - `Platform_RecordReadbackCopy` (Windows) or MoltenVK's two-stage path copies the swapchain into a host-visible staging buffer;
+- Windows and Linux share `native/readback_common.c` (request + readback ring/slots); macOS uses MoltenVK's two-stage path;
 - Python `SaveScreenshotRaw` / `SaveScreenshotRawBGRA` fetches the pixels;
 - the row stride may be padded, so encoding/PNG writing must honour `row_bytes`.
 
@@ -128,4 +129,5 @@ Readback happens before present because the presentation engine may repurpose th
 - `native/vulkan_draw.c`: command replay, vertex upload, command buffer recording, present
 - `native/vulkan_texture.c`: image textures and interleaved draws
 - `native/vulkan_post.c`: bloom/tonemap
-- `native/platform.c` / `native/platform_mac.m`: platform entry points, readback
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`: platform entry points, readback
+- `native/readback_common.c`, `native/draw_state.c`

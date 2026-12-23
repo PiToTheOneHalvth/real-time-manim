@@ -4,7 +4,7 @@
 
 ## Inicialización
 
-`Render_Init` (expuesto como `Vulkan_InitEx` en Windows; MoltenVK en macOS) crea, en orden:
+`Render_Init` (expuesto como `Vulkan_InitEx` en Windows; Linux XCB/X11; MoltenVK en macOS) crea, en orden:
 
 ```text
 instancia → superficie → dispositivo físico → dispositivo lógico
@@ -19,7 +19,7 @@ Constantes clave:
 - formato del swapchain: `B8G8R8A8_UNORM`
 - MSAA: 8× en Windows, 4× en macOS/MoltenVK (tope de Metal)
 - profundidad: `D32_SFLOAT`
-- salida: 1920×1080, 60 fps
+- salida: por defecto 1920×1080@60fps (configurable con `MLWindow(w, h, fps=)`)
 
 ## Render pass
 
@@ -110,6 +110,7 @@ Capturas y grabación comparten una sola ruta de lectura:
 
 - `Vulkan_RequestReadback` marca el próximo fotograma para copiarse antes de presentar;
 - `Platform_RecordReadbackCopy` (Windows) o el camino de dos etapas de MoltenVK copian el swapchain a un buffer staging host-visible;
+- Windows y Linux comparten `native/readback_common.c` (request + anillo/slots de readback); macOS usa el camino de dos etapas de MoltenVK;
 - `SaveScreenshotRaw` / `SaveScreenshotRawBGRA` en Python traen los píxeles;
 - el stride de fila puede venir con padding: la codificación y el PNG deben respetar `row_bytes`.
 
@@ -128,4 +129,5 @@ La lectura ocurre antes de presentar porque, después, el presentador puede reut
 - `native/vulkan_draw.c`: reproducción de comandos, subida de vértices, registro del command buffer, presentación
 - `native/vulkan_texture.c`: texturas de imagen y draws intercalados
 - `native/vulkan_post.c`: bloom/tonemapping
-- `native/platform.c` / `native/platform_mac.m`: entradas de plataforma, lectura de vuelta
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`: entradas de plataforma, lectura de vuelta
+- `native/readback_common.c`, `native/draw_state.c`

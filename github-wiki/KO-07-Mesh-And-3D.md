@@ -39,6 +39,8 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)`는 평범한 `Surface`를 인덱스 batch로 베이크합니다. `MeshMobject.from_surface(...)`은 메시를 씬 mobject로 만들어, `shift/rotate/scale/.animate`가 실제로 움직이도록 합니다.
 
+**밀집 `Surface` 고속 경로(2.0.14):** 밀집 `Surface` 루트는 `window/fast_surface.py`(`AddMesh`)로 GPU 배치 가능하며, 강체 `Rotate`는 연속된 면 배열을 직접 갱신(`manim/animation/rotation.py`), 비강체/사용자 지정 경로는 표준 Transform 사용.
+
 ## 네이티브 인덱스 제출
 
 현재 네이티브 경로는 quad당 **정점 4 + uint32 인덱스 6**을 제출합니다:
@@ -116,4 +118,5 @@ img.set_shade_in_3d(True)
 - `real_time_manim/mesh.py`: `MeshBatch`, `MeshGroup`, `from_surface`, 인덱스/조명 생성
 - `real_time_manim/mesh_mobject.py`: `MeshMobject`, 씬 변환
 - `real_time_manim/window/depth_mesh.py`: `RTM_AUTO_DEPTH`
+- `real_time_manim/window/fast_surface.py`: 밀집 Surface GPU 배치 + 빠른 강체 Rotate
 - `native/vulkan_draw.c`, `native/platform.c`: `AddMesh*`와 lit 파이프라인

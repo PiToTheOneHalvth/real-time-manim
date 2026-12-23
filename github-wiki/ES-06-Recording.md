@@ -32,8 +32,9 @@ fast_record_scene(SceneCls, out.mp4)
 ## El pipe de ffmpeg
 
 - la grabación abre un subproceso ffmpeg y escribe los píxeles del buffer staging directo a stdin;
-- el formato por defecto es BGRA (Windows) o BGR24 (el viejo fallback nativo);
+- fast record lee píxeles BGRA por el anillo readback zero-copy compartido en Windows/Linux; macOS usa VideoToolbox por defecto (`RTM_MAC_VT=0` fuerza el pipe x264) y las grabaciones ocultas omiten present por defecto (`RTM_NO_PRESENT=0` lo desactiva); el viejo camino BGR24/BMP es solo respaldo;
 - los argumentos del codificador viven en `window/recording.py::fast_pipe_ffmpeg_args`;
+- los codificadores hardware son opt-in: `encoder=` / `RTM_VIDEO_ENCODER` (`h264_nvenc`, `h264_qsv`, `h264_vaapi`, `h264_videotoolbox`); ajuste con `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`;
 - `ffmpeg` debe estar en `PATH`, si no hay un error explícito.
 
 `_finish_fast_record` cierra stdin y espera a que el codificador termine; el orden de `close()` garantiza que la codificación finaliza antes de desmontar Vulkan.
@@ -109,7 +110,7 @@ Los workers escriben los cues de `add_sound` y las entradas de `play(subcaption=
 
 - una `MLWindow` por proceso; el paralelismo significa múltiples procesos, no múltiples ventanas.
 - los workers de `jobs=N` no corren el `finish()` / `clean_up_from_scene()` de cada animación; si su escena depende de esos efectos, use `jobs=None`.
-- fast record queda fijado a 60 fps y siempre 1920×1080.
+- fast record respeta el `width=`/`height=`/`fps=` pedido; por defecto 1920×1080 a 60 fps.
 - `cleanup=True` elimina solo la salida transitoria de esta corrida y nunca toca los cachés `media/Tex` / `media/texts`.
 
 ## Archivos clave

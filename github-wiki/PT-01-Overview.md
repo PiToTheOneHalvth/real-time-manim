@@ -16,7 +16,7 @@ script do usuário
   └─ Scene / Mobject / Animation   (modelo de dados do ManimCE)
        └─ MLWindow                  (janela RTM + ligações nativas)
             ├─ sync / paint          (lado Python: ordem, projeção, comandos)
-            └─ vulkan_core.dll/.dylib (lado nativo: Vulkan)
+            └─ vulkan_core.dll/.dylib/.so (lado nativo: Vulkan)
 ```
 
 ## Componentes
@@ -27,7 +27,7 @@ script do usuário
 | Janela e desenho | `real_time_manim/window/` | `MLWindow`, `sync`, fila de desenho, gravação |
 | Emissores | `real_time_manim/render/` | convertem formas/texto/imagens/malhas em comandos nativos |
 | Camada nativa | `native/` | inicialização Vulkan, pipelines, construção de vértices, leitura de volta, post |
-| Camada de plataforma | `native/platform.c`, `native/platform_mac.m` | Win32 / Cocoa + MoltenVK |
+| Camada de plataforma | `native/platform.c`, `native/platform_linux.c`, `native/platform_mac.m` | Win32 / Linux (X11/XCB) / Cocoa + MoltenVK |
 
 ## Cinco modos de execução
 
@@ -39,12 +39,14 @@ script do usuário
 | Gravação ao vivo | `record_scene` | janela visível, a thread de render amostra os quadros |
 | Gravação paralela | `jobs=N` | segmentos multiprocesso, união sem perdas no fim |
 
+O `FramePreview` envolve a mesma grade de quadros numa interface interativa de slider/terminal para navegar.
+
 ## Escolhas de projeto
 
 1. **Endereçamento de quadros primeiro**: a cena vira uma timeline, então qualquer `t` é avaliado direto, sem repassar do zero.
 2. **Um único caminho de desenho**: ao vivo, stills, gravação e workers paralelos passam todos por `sync → paint → native`; preview e vídeo final não podem divergir.
 3. **Uma janela por processo**: o estado Vulkan nativo é global ao processo (`g_inst` / `g_dev` / `g_swapchain`); multi-janela ainda não é suportado.
-4. **Saída fixa**: 1920×1080@60 elimina uma classe inteira de bugs dependentes de resolução; se quiser menor, escale depois de renderizar.
+4. **Saída explícita**: o tamanho e a taxa são da API (`MLWindow(w, h, fps=)` ou `width=`/`height=`/`fps=` do gravador), com padrão 1920×1080@60; um par legal fora da matriz testada imprime um aviso.
 5. **Compatibilidade com ManimCE**: `finish()`, `clean_up_from_scene()`, updaters e `z_index` seguem a semântica do CE o mais fielmente possível.
 
 ## Mapa do código
@@ -61,6 +63,7 @@ real_time_manim/
     paint.py           # por mobject → emissores Add* nativos
     paint_order.py     # ordem de desenho do CE e _PaintQueue
     play.py            # laço de play, renderização da timeline, camada estática
+    fast_surface.py    # lote GPU de Surface densa + Rotate rígido rápido
     recording.py       # capturas, pipe do ffmpeg, ciclo de gravação
   render/              # emissão de forma/texto/imagem, sombreamento, caches
 native/
@@ -68,7 +71,9 @@ native/
   vulkan_draw.c        # repetição de comandos, upload de vértices, gravação do command buffer
   vulkan_texture.c     # pipeline de texturas de imagem e draws intercalados
   vulkan_post.c        # pós-processamento bloom/tonemapping
-  platform.c/.m        # entradas de plataforma, pool de formas, leitura de volta
+  platform.c/.m/.linux.c        # entradas de plataforma, pool de formas, leitura de volta
+  readback_common.c    # anel readback compartilhado Windows/Linux
+  draw_state.c         # filas de primitivas compartilhadas + envio rápido de runs
 ```
 
 > O próximo capítulo começa pelo ciclo de vida da `Scene` e o `MLWindow`.

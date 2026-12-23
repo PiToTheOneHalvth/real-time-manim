@@ -4,7 +4,7 @@
 
 ## 初期化
 
-`Render_Init`（Windows では `Vulkan_InitEx` として公開、macOS は MoltenVK）は次の順に生成します：
+`Render_Init`（Windows では `Vulkan_InitEx` として公開、Linux は XCB/X11、macOS は MoltenVK）は次の順に生成します：
 
 ```text
 instance → surface → physical device → logical device
@@ -19,7 +19,7 @@ instance → surface → physical device → logical device
 - スワップチェーンのフォーマット：`B8G8R8A8_UNORM`
 - MSAA：Windows は 8×、macOS/MoltenVK は 4×（Metal の上限）
 - 深度：`D32_SFLOAT`
-- 出力：1920×1080、60 fps
+- 出力：既定 1920×1080@60fps（`MLWindow(w, h, fps=)` で設定可能）
 
 ## レンダーパス
 
@@ -110,6 +110,7 @@ draw solid[n1..n2) → bind texture → draw image 2
 
 - `Vulkan_RequestReadback` が次フレームを present 前にコピーするよう印付ける；
 - `Platform_RecordReadbackCopy`（Windows）または MoltenVK の 2 段階パスで swapchain を host-visible の staging buffer へコピー；
+- Windows と Linux は `native/readback_common.c` を共有（request + readback リング/スロット）、macOS は MoltenVK の 2 段階パス；
 - Python の `SaveScreenshotRaw` / `SaveScreenshotRawBGRA` がピクセルを取り出す；
 - 行の stride に padding が入ることがあるので、エンコード/PNG 書き出しは `row_bytes` を守ること。
 
@@ -128,4 +129,5 @@ draw solid[n1..n2) → bind texture → draw image 2
 - `native/vulkan_draw.c`：コマンド再生、頂点転送、コマンドバッファー記録、present
 - `native/vulkan_texture.c`：画像テクスチャとインターリーブ描画
 - `native/vulkan_post.c`：bloom / トーンマップ
-- `native/platform.c` / `native/platform_mac.m`：プラットフォームエントリ、読み戻し
+- `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`：プラットフォームエントリ、読み戻し
+- `native/readback_common.c`, `native/draw_state.c`
