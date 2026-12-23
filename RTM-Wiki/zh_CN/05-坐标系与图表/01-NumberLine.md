@@ -57,8 +57,11 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 最常用的四个参数一次到位：数据范围 `[-4,4]`、总长 `8`、带箭头、带数字；红点用 `n2p` 沿轴移动。
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
@@ -116,8 +119,11 @@ def __init__(self, unit_size: float = 10, numbers_with_elongated_ticks: list[flo
 默认参数直接可用：0~1 铺满 10 个单位、0.1 步长刻度、一位小数标签、两端刻度加长。
 
 ```python
-from real_time_manim import Scene, UnitInterval, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):

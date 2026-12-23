@@ -42,8 +42,13 @@ Create(mobject, run_time=1.7, lag_ratio=1.0, **kwargs)
 一个 Text 吃满 `Animation` 全套公共参数：`lag_ratio=0.3` 让字母错峰依次画出，其余逐个点名。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
@@ -112,8 +117,13 @@ Write(mobject, rate_func=linear, reverse=False, run_time=None, lag_ratio=None, *
 "Hello Manim" 用 `Write` 写出，`run_time=1.5` / `lag_ratio=0.2` 压过按长度自动取的默认值。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
@@ -176,8 +186,13 @@ DrawBorderThenFill(mobject, run_time=3.2, stroke_width=2, stroke_color=None,
 橙色实心方块走一遍两段式：先用 `stroke_width=6` 的 `stroke_color=BLUE` 描出粗轮廓，顿一下再填橙色。
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, ORANGE, YELLOW, GREY_B, \
-    UP, DOWN, double_smooth, DrawBorderThenFill, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
@@ -241,8 +256,13 @@ RTM **自有**的 `Create` / `ShowPassingFlash` 都**不是**它的子类（各�
 `ShowPartial(obj4, run_time=1.3, introducer=True)` 直接构造播一发，看它和 `Create` 同族的"画一部分"效果（RTM 下靠 compat 补丁可播）。
 
 ```python
-from real_time_manim import Scene, Text, Circle, YELLOW, GREY_B, UP, DOWN, \
-    FadeIn, ShowPartial, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):

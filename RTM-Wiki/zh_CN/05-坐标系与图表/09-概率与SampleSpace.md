@@ -58,11 +58,12 @@ RTM 走通用矢量回退出图（2026-10-11 实渲染验证，回退能正确�
 
 ```python
 import numpy as np
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class VerticalDemo(Scene):
     def construct(self):
@@ -108,12 +109,12 @@ class VerticalDemo(Scene):
 `divide_horizontally` 是同一套逻辑的横向版本，结果存 `grid.horizontal_parts`。样例只给 `[0.4, 0.25]`，剩下的 0.35 自动补成第三块。
 
 ```python
-import numpy as np
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class HorizontalDemo(Scene):
     def construct(self):

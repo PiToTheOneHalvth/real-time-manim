@@ -28,7 +28,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None`（`RTM_JOBS` 可改默认） | 并行的 worker 进程数，见下面的「并行录制」 |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | 见「编码器参数」 | 编码器与质量/码率；默认 x264 `-crf 18 -preset fast` |
 
-**返回**：`dict` —— `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`，`files` 是磁盘上真实存在的输出（`count_only` 时为空）。
+**返回**：`dict` —— `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`，`files` 是磁盘上真实存在的输出（`count_only` 时为空），`elapsed` 是本次录制的墙钟用时（秒）、`frames` 是输出帧数（`record_scene` 只返回前四项）。
 
 **并行录制**（`jobs=N`）会把场景分到多个进程。每个 worker 仍然要重建 mobject（manim 场景不能 pickle），但昂贵的纯数据可以只准备一次：放到 `@classmethod prepare()` 里，用 `prepared()` 读取。父进程算一次，各 worker 直接加载 pickle。
 
@@ -36,7 +36,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 
 单进程录制只用一个 Python 核加编码器（16 核机器上约 3 核），**并行是唯一能吃多核的开关**。实测 1080 帧场景：单进程 14.0 s / 3.4 核，`RTM_JOBS=auto` 8.9 s / 8.5 核。
 
-**但短片别开 `jobs`（实测）**：每个 worker 都要重新 import 并重建场景（约 2–4 s），而 `jobs="auto"` 即使最后判定「不拆分」，也已经付了探测成本（建一次 `FrameServer`、试跑几帧计时）。所以 4 s / 240 帧的片子反而更慢：
+**但短片别开 `jobs`（实测）**：每个 worker 都要重新 import 并重建场景（约 2–4 s），而 `jobs="auto"` 只在至少 480 帧（60 fps 下 8 秒）时才拆分，即使最后判定「不拆分」也已经付了探测成本（建一次 `FrameServer`、试跑几帧计时）。所以 4 s / 240 帧的片子反而更慢：
 
 | 配置 | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -72,11 +72,8 @@ class Film(Scene):
 同一个场景用三种传法各录一段：传类（RTM 自己建实例、跑 `setup()`+`construct()`）、传实例、传一个不收参数的函数。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   #传法标签：类 / 实例 / 无参可调用
@@ -106,11 +103,8 @@ class SceneFormDemo(Scene):
 `out_path` 就是「文件落在哪」：直接给文件路径，不存在的子目录自动创建，不走 `media_dir` 那套目录模板。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -124,10 +118,6 @@ class OutPathDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方块放大
         win.play(Wait(0.5))   #进行 0.5s 的等待
         win.close()   #关闭 RTM 窗口
-
-
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   #out_path 直接给文件路径，子目录自动创建
 ```
 
 这段代码在做什么：场景内容和上一个样例一样，只是调用里 `out_path="clips/demo.mp4"` ——输出直接落到 `clips/` 子目录下的 `demo.mp4`，`clips/` 不存在会自动建。
@@ -146,11 +136,8 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 同一个场景分别请求 `fps=30` 和 `fps=60` 各录一段：**两段都按请求出片**——30 fps 是 57 帧，60 fps 是 114 帧，时长都是 1.90 s。帧网格（`ce_frame_count`）也按该帧率排，所以 `scene.time` 的推进和动画节奏跟着帧率走，不是把 60 fps 的片子快放/慢放。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   #请求的帧率：30 就真的出 30 fps（帧数是 60 fps 的一半）
@@ -237,8 +224,6 @@ def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
 同一个动画走实时录制：弹出可见窗口、按墙钟播完、后台抓屏合成 mp4。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
@@ -255,23 +240,6 @@ class RecordSceneDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方块放大
         win.play(Wait(0.5))   #进行 0.5s 的等待
         win.close()   #关闭 RTM 窗口
-
-
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   #实时可见窗口录制：弹窗、按真实时间跑
-
-
-# ===== 不产视频的参数：count_only / segment / overwrite / cleanup / verbose ==
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   #count_only：只数帧，不采集也不写文件
-    print("count_only 的返回值：", result)   #out_path 照常返回，但磁盘上没有这个文件
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   #segment：按帧区间导出 BMP 目录，不是 MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   #cleanup=False：保留本次运行的临时输出
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   #overwrite=False：目标已存在就报错
-    except FileExistsError as exc:
-        print("overwrite=False 的报错：", exc)   #FileExistsError：target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   #verbose=False：不打进度行
 ```
 
 这段代码在做什么：场景内容和前面一样（标签换成 `record_scene = live window`），但录制走的是 `record_scene`——你会看到窗口真的弹出来把动画播完，控制台打印 `[Record] Recording to ... at 60 fps`，收尾时报告 `Captured N frames in X.Xs (... fps), encoding ...`。
@@ -281,8 +249,6 @@ if __name__ == "__main__" and "probes" in sys.argv[1:]:
 <video src="assets/RTM output/05-RTM的录制与窗口参数-record_scene.mp4" controls width="560"></video>
 
 > 提醒：`record_scene` 是**逐帧抓取**——渲染线程每画完一帧就读一次 framebuffer 直接送编码器，所以帧数与离线渲染一致（本机实测 114 帧 / 1.90s，和上面的离线片同长）。它需要一块可见窗口、按真实时间把动画播完；要帧级可复现又不想弹窗，用 `fast_record_scene`。
->
-> 要帧级可复现的输出，用 `fast_record_scene`。
 
 ### 编码器参数（`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`）
 
@@ -316,13 +282,13 @@ macOS 上的离线录制**默认不再走 ffmpeg 管道**：帧在 GPU 上直接
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`** 回到 x264 管道；上面的「编码器参数」只作用于管道，对 VT 无效。
-- **`RTM_VT_BITRATE`**（默认 `12000000`）设置媒体引擎的目标码率。
+- **`RTM_VT_BITRATE`**（整数 bits/s，默认 `12000000`，即 12 Mbit/s）设置媒体引擎的目标码率。
 - 构建里没有 `Vulkan_VTStart`（旧 dylib）或机器没有硬件编码器时，**自动回退**到管道，不会报错。
 - 回归检查：`python scripts/bench/mac_vt_verify.py`（frozen hold 240 帧、present/no-present 的 framemd5 一致、pipe 逐字节一致）。
 
 ### 运行开关（诊断 / 静帧层 / 编译提示）
 
-这几个开关不进函数签名，直接设环境变量，设成非空即生效：
+这几个开关不进函数签名，直接设环境变量，按表里的取值生效：
 
 | 环境变量 | 默认 | 作用 |
 | --- | --- | --- |
@@ -337,12 +303,14 @@ macOS 上的离线录制**默认不再走 ffmpeg 管道**：帧在 GPU 上直接
 #### `RTM_DIAGNOSTICS=1`：每次 `play` 一行
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | 字段 | 含义 |
 | --- | --- |
-| `240f` / `1.79s` | 这段 `play` 的帧数与墙钟时间 |
+| `240f` / `4.04s` | 这段 `play` 的帧数与墙钟时间 |
+| `render=15.3ms` | 每帧平均渲染耗时（`tl.render_at`：场景求值 + 绘制） |
+| `write=1.5ms` | 每帧平均写出耗时（读回 / 送编码器 / 写 BMP） |
 | `static=on` / `off` | 静帧层有没有在这段生效 |
 | `mesh=0v` | 这段里最大的一次三维网格批的顶点数 |
 | `tex_uploads` | 这段新上传的纹理张数 |
@@ -406,11 +374,8 @@ record_scene(MyScene, "live.mp4", device="discrete")    #按类型
 两段各请求一个尺寸（960×540 / 1080×1080），输出就是这两个尺寸——窗口不再参与决定输出大小，显隐只影响桌面弹不弹窗。1:1 那段同时演示了新的宽高比规则：`frame_width` 变成 8，居中和 `to_edge(UP)` 的位置与 ManimCE 一致。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
     SIZE = "MLWindow(960, 540)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）

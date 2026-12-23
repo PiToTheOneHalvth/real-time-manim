@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo 线宽倍数； **未接线**：RTM 自己光栅化描边，不用这个系数 |
 | `use_z_index` | `bool` | `True` | 是否按 `z_index` 排序绘制；**能填** `True`/`False`，两引擎都生效（运行期改属性同样生效，见样例 3） |
 | `background` | `PixelArray \| None` | `None` | 初始背景像素数组； **未接线**，像素数组专用 |
-| `pixel_height` | `int \| None` | `None` → 取 `config` | 输出像素高度；**不建议改**：RTM 只输出 1920×1080，填什么都不改变画面 |
-| `pixel_width` | `int \| None` | `None` → 取 `config` | 输出像素宽度；同上 |
-| `frame_height` | `float \| None` | `None` → 取 `config` | 逻辑画幅高（默认 8.0）；**不建议改**：坐标换算固定按 `config` 画幅走，改了不生效 |
-| `frame_width` | `float \| None` | `None` → 取 `config` | 逻辑画幅宽（默认 14.222）；同上 |
-| `frame_rate` | `float \| None` | `None` → 取 `config` | 帧率；**不建议改**：RTM 固定 60fps |
+| `pixel_height` | `int \| None` | `None` → 取 `config` | Cairo 相机记录的像素高度；**不决定 RTM 输出**：输出尺寸由 `MLWindow(w, h)` / 录制器 `width=`/`height=` 决定（默认 1080），改这里不改变画面 |
+| `pixel_width` | `int \| None` | `None` → 取 `config` | Cairo 相机记录的像素宽度；同上，输出宽度由 `MLWindow(w, h)` 决定（默认 1920） |
+| `frame_height` | `float \| None` | `None` → 取 `config` | 逻辑画幅高（默认 8.0）；**不建议改**：坐标换算按 `config` 画幅走，构造参数本身也递不进相机 |
+| `frame_width` | `float \| None` | `None` → 取 `config` | 逻辑画幅宽（默认 14.222，随 `MLWindow` 的像素宽高比更新）；同上 |
+| `frame_rate` | `float \| None` | `None` → 取 `config` | Cairo 相机记录的帧率；**不决定 RTM 输出**：帧率由 `MLWindow(..., fps=)` / 录制器 `fps=` 决定（默认 60） |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | 背景色；能填任意颜色，但构造参数传不进来（见下），用 property 更直接（样例 1） |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | 背景不透明度 0~1；能读能写但出片无变化（样例 1） |
 | `**kwargs` | `Any` | — | 额外关键字参数（签名中列出） |
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | 待判断对象；**能填**任意 mobject（不算子对象的单独成员） |
 
-**返回**：`bool`。按取景框边界做纯数学判定：整个对象都在画面外返回 `False`，**露出一点就算 `True`**（RTM 下取景框固定为默认画幅 14.222×8、中心 ORIGIN；`MovingCamera` 下按它的 `frame` 算）。
+**返回**：`bool`。按取景框边界做纯数学判定：整个对象都在画面外返回 `False`，**露出一点就算 `True`**（RTM 下取景框按当前画幅：默认 1920×1080 对应 14.222×8，`MLWindow(w, h)` 改宽高比时 `config.frame_width` 跟着变，中心 ORIGIN；`MovingCamera` 下按它的 `frame` 算）。
 
 #### 样例：is_in_frame
 
@@ -150,7 +150,7 @@ class IsInFrameDemo(Scene):
 > 提醒：
 >
 > - 判定标准是「和取景框有没有交集」，对象一半在画面外照样返回 `True`；圆放在 `RIGHT * 10` 加进场景后完全看不见，这正是 `False` 的效果——出不出画不用肉眼猜，问它就行。
-> - 普通 `Camera` 的取景框永远是默认画幅，`frame_center` 改了它也跟着变（但画面不动，见上表），拿不准就别动 `frame_center`。
+> - 普通 `Camera` 的取景框按当前画幅（默认 14.222×8，随 `MLWindow` 的宽高比更新），`frame_center` 改了判定中心也跟着变（但画面不动，见上表），拿不准就别动 `frame_center`。
 
 ### Camera.use_z_index
 

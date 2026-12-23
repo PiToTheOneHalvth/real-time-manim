@@ -57,7 +57,6 @@ def wait_until(stop_condition, max_time=60) -> None:
 一次 `play` 播多个动画，play 级 `run_time=1.6` / `rate_func=linear` 会逐个 setattr 到每个动画；再用列表展开 `win.play(*[FadeIn(m) for m in dots])`。最后 `win.play(Wait(1.2))` 静止 1.2 秒。
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -87,7 +86,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_02_play与wait参数(Scene):
     def construct(self):
@@ -134,13 +132,6 @@ class Page_02_play与wait参数(Scene):
 
         win.play(FadeOut(VGroup(title, l4, tr, txt)), run_time=1.2)
         win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_play与wait参数,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-play与wait参数.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 这段代码在做什么：三步走——

@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 同一个场景跑两遍，只换构造参数 `basis_vector_stroke_width`：先 `Create` 画网格，再换成画坐标轴，最后放上基向量看线宽差别。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
@@ -52,6 +53,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
     cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
+
 
 class PlaneAxesBase(VectorScene):
     STROKE = 6.0   #子类改小，看基向量变细
@@ -112,8 +114,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 同一张网格上：`add_vector` 加一个自动出场的黄色向量，`get_vector` 生成另一个后手动 `self.add`。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
@@ -123,6 +126,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
     cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
+
 
 class VectorAddDemo(VectorScene):
     def construct(self):
@@ -179,8 +183,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 一个向量依次做三件事：写出列矩阵 `[2, 1]`、`label_vector` 写上标签（单字符排成箭头字母）、`get_vector_label` 在尖端生成另一个标签手动加上。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
@@ -190,6 +195,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
     cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
+
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
@@ -254,8 +260,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 同屏先放默认配色（`X_COLOR` / `Y_COLOR`）的基向量 + 标签，再换成 `GREEN` / `RED` 对比。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
@@ -265,6 +272,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
     cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
+
 
 class BasisDemo(VectorScene):
     def construct(self):
@@ -311,15 +319,16 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 | `integer_labels` | `bool` | `True` | 标签取整显示（`-1` 而不是 `-1.0`）；**能填** `False` 看小数标签 |
 | `clean_up` | `bool` | `True` | 动画结束后恢复场景原状（分解线、矩阵自动退场） |
 
-> **返回**：`(矩阵, x 线, y 线)` 三元组（方法内部自己播动画，RTM 里要先 `self.play = win.play`；这段方法没有 `run_time` 可传，节奏固定，单次约 6 秒）。
+> **返回**：`(矩阵, x 线, y 线)` 三元组（方法内部自己播动画，RTM 里要先 `self.play = win.play`；这段方法没有 `run_time` 可传，节奏固定，单次约 5–6 秒）。
 
 #### 样例：`vector_to_coords`改动
 
 同一场景连做两次分解：整数向量 `[-1, 2]`（`integer_labels=True`）和小数向量 `[1.5, -1]`（`integer_labels=False`）。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑底置顶，网格/坐标轴不挡字
@@ -329,6 +338,7 @@ def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间；黑
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底盖住背后的网格线
     cap.set_z_index(10, family=True)   #说明文字固定在网格/坐标轴之上
+
 
 class CoordsDemo(VectorScene):
     def construct(self):
@@ -361,7 +371,7 @@ class CoordsDemo(VectorScene):
 
 <video src="assets/RTM output/04-向量场景VectorScene-coords.mp4" controls width="560"></video>
 
-> 提醒：`vector_to_coords` 内部连播两个动画、**没有 `run_time` 参数**（签名固定），单次约 6 秒，整条视频 13 秒就是这么来的。
+> 提醒：`vector_to_coords` 内部连续播多段动画（两个坐标变换同屏，再单独写括号）、**没有 `run_time` 参数**（签名固定），单次约 5–6 秒，整条视频约 13 秒就是这么来的。
 >
 > `clean_up=True` 会在结束时把分解线和矩阵收掉，想留住过程就传 `False`。
 >

@@ -36,7 +36,6 @@ def __init__(self, focal_distance: float = 20.0, shading_factor: float = 0.2, de
 
 ```python
 from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -105,8 +104,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### 样例：get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -175,8 +172,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### 样例：add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -237,8 +232,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### 样例：project_point / project_points、exponential_projection
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,

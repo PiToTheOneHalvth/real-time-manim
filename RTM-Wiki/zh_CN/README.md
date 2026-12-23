@@ -1,6 +1,6 @@
 # RTM-Wiki（中文手册）
 
-Real-Time-Manim（RTM）的中文使用手册快照：**123 页**、9 个章节、**354 条**不重复的样例成片。
+Real-Time-Manim（RTM）的中文使用手册快照：**123 页**、9 个章节、**352 条**不重复的样例成片（页面内共 353 处视频嵌入）。
 
 每个 API 一节，每节配一条样例视频；参数表里写清"能填什么 / 不建议填什么 / 不生效的原因"。
 
@@ -39,14 +39,14 @@ RTM-Wiki/
 
 ## 怎么跑出样例
 
-样例脚本只依赖 RTM 本身（`fast_record_scene` 离线渲染，无需窗口）：
+样例脚本只依赖 RTM 本身（`fast_record_scene` 离线渲染，不弹可见窗口）：
 
-```powershell
+```bash
 # 单页：渲染该页全部样例并拼成页面里的视频（输出到 assets/RTM output/）
-python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py"
+python "RTM-Wiki/zh_CN/04-图形与文本/assets/RTM code/12-数字与变量.py"
 
 # 只渲染其中一条
-python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py" decimal
+python "RTM-Wiki/zh_CN/04-图形与文本/assets/RTM code/12-数字与变量.py" decimal
 ```
 
 - 输出默认 **1920×1080@60**（`MLWindow(w, h, fps=)` 可另选：偶数边长 320–7680 px、整数 1–240 fps；合法但未测试的组合打印一行提示，越界值抛 `OutputFormatError`）；

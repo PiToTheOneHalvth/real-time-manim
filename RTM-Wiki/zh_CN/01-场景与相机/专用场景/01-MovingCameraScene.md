@@ -31,8 +31,13 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 取景框 `self.camera.frame` 只在 `camera_class` 是 `MovingCamera`（默认）时存在；换成普通 `Camera`，`frame` 就没有了，推拉摇移整段失效。
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -78,9 +83,13 @@ class CameraClassDemo(MovingCameraScene):
 
 ```python
 import random
-
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -142,8 +151,13 @@ class RandomSeedDemo(MovingCameraScene):
 `set(width=...)` 只改缩放、`move_to(...)` 只改中心，两者分工明确；`save_state()` + `Restore(...)` 把镜头拉回初始全景。
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):
@@ -177,7 +191,7 @@ class FrameDemo(MovingCameraScene):
 
 这段代码在做什么：先在左右各放一个方块、底部放一个跟着镜头走的宽度标签，打印取景框的初始尺寸（`height=8.0`、`width=14.222`），然后 `save_state()` 记住全景。
 
-之后依次走三步——只改 `width`（画面中心不动，只推拉）、只改 `move_to`（缩放比例不变，只摇移）、`Restore` 一次性回到最初的全景，最后等 0.5 秒收工。控制台会打印推拉前后的尺寸，能看到宽度变成了 `WIDTH`，高度按 16:9 自动跟着变。
+之后依次走三步——只改 `width`（画面中心不动，只推拉）、只改 `move_to`（缩放比例不变，只摇移）、`Restore` 一次性回到最初的全景，最后等 1.6 秒收工。控制台会打印推拉前后的尺寸，能看到宽度变成了 `WIDTH`，高度按 16:9 自动跟着变。
 
 <video src="assets/RTM output/01-MovingCameraScene-camera_frame.mp4" controls width="560"></video>
 

@@ -60,7 +60,7 @@ RTM **没有命令行**：不装 `manim` CLI 那套旗标，画幅由 `MLWindow(
 
 > 提醒：这张表在 RTM 里不是「填了不生效」，而是**根本没有这些入口**——`manim` 命令**只有另外安装了 ManimCE 的环境**才有（RTM 本身不提供：`real_time_manim/manim/` 删掉了 `cli/` 与 `__main__.py`，`pyproject.toml` 也没有 console script）。
 >
-> 只装 RTM 时装不出 `manim` 命令；另装 ManimCE 后它照样能跑，只是渲出来的是 CE 画面。想用 RTM 渲，就写 Python 脚本调 `fast_record_scene` / `record_scene`。两边的画面对比可以看 `assets/README.md`。
+> 只装 RTM 时装不出 `manim` 命令；另装 ManimCE 后它照样能跑，只是渲出来的是 CE 画面。想用 RTM 渲，就写 Python 脚本调 `fast_record_scene` / `record_scene`；两边的画面对比可以把 `assets/RTM code/` 里的样例改成 ManimCE 写法自行渲染对照。
 
 ### manim 命令 ↔ RTM 调用
 
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):

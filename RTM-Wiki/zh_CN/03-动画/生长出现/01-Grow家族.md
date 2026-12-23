@@ -59,7 +59,6 @@ GrowFromEdge(mobject, edge, point_color=None, **kwargs)
 `GrowFromPoint`（`point=ORIGIN` 坐标与 `point=另一 mobject` 两种起点 / `point_color=RED` 与 `BLUE`）、`GrowFromCenter`（`point_color=GREEN`）与 `GrowFromEdge`（`edge=RIGHT` / `point_color=ORANGE`）。
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -91,7 +90,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_01_Grow家族(Scene):
     def construct(self):
@@ -162,14 +160,6 @@ class Page_01_Grow家族(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(l3, rect)), run_time=1.2)
         win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01_Grow家族,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Grow家族.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 这段代码在做什么：三段依次演示。

@@ -28,9 +28,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### 样例：字体 / 字号 / 粗细 / 斜体 / 行距 / 子串分色
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -38,7 +35,6 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TextDemo(Scene):
     def construct(self):
@@ -113,9 +109,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### 样例：`<b>`/`<i>` / 整体颜色 / 行距
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -123,7 +116,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class MarkupDemo(Scene):
     def construct(self):
@@ -172,9 +168,6 @@ def __init__(self, *text: str, line_spacing: float = -1, alignment: str | None =
 #### 样例：三段左对齐 / 段距 0.6 / 颜色与字体透传
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -182,7 +175,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class ParagraphDemo(Scene):
     def construct(self):
@@ -232,9 +228,6 @@ def register_font(font_file: str | Path) -> Iterator[None]:
 #### 样例：`with` 块内注册 + 块外沿用 + 未注册回退
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -242,7 +235,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class RegisterFontDemo(Scene):
     def construct(self):
@@ -273,7 +269,7 @@ class RegisterFontDemo(Scene):
 
 <video src="assets/RTM output/08-文本Text-registerfont.mp4" controls width="560"></video>
 
-> 提醒：注册是按**字体文件里的族名**生效的（不是文件名）；`with` 块只影响注册时机、不影响之后使用（同一进程内缓存），换进程要重新注册。
+> 提醒：注册是按**字体文件里的族名**生效的（不是文件名）；`with` 块只影响注册时机、不影响之后使用（同一进程内缓存），换进程要重新注册。样例里的 `C:\Windows\Fonts\arial.ttf` 是 Windows 路径，Linux / macOS 上换成系统字体文件的实际路径（如 `/usr/share/fonts/...` 或 `/System/Library/Fonts/...`）。
 
 ---
 

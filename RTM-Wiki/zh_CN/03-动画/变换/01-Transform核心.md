@@ -77,9 +77,6 @@ MoveToTarget(mobject, **kwargs)
 本页专属样例（`assets/RTM code/01-Transform核心.py`）：`Transform` 的 `path_arc` 圆弧路径与自定义 `path_func`、`ReplacementTransform` 的「源消失目标接管」、`MoveToTarget` 的 `generate_target()` 流程各占一段。源与目标在形状 / 位置 / 颜色上都不一样，方便看清每一步变了什么。
 
 ```python
-import os
-
-import numpy as np
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -112,14 +109,6 @@ from real_time_manim.vulkan_bind import (
     Wait,  # noqa: F401
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
-
-def arc_up(start_pts, end_pts, alpha):
-    """自定义 path_func：(start_pts, end_pts, alpha) -> pts，插值时向上拱一段。"""
-    pts = start_pts + (end_pts - start_pts) * alpha
-    return pts + np.array([0.0, 1.1 * np.sin(np.pi * alpha), 0.0])
-
 
 class Page_01_Transform核心(Scene):
     def construct(self):
@@ -193,15 +182,6 @@ class Page_01_Transform核心(Scene):
 
         win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=1.2)
         win.close()                                 # 参数 win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01_Transform核心,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Transform核心.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 这段代码在做什么：四段演示。

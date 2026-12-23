@@ -1,6 +1,6 @@
 # ManimGL 用户指南
 
-如果你以前用 **ManimGL**（3b1b 的 `manimgl` 交互式版本）写过动画，本页把它的各个函数在 real-time-manim 里对应成什么。RTM 和 manimGL 一样是**实时渲染引擎**（manimGL 用 OpenGL，RTM 用 Vulkan，快 1.8–2.8 倍），但互动方式完全不同：RTM **没有 `manimgl` 命令行、没有中途 `embed`、没有改代码自动重载**，交互换成「帧预览窗口」。
+如果你以前用 **ManimGL**（3b1b 的 `manimgl` 交互式版本）写过动画，本页把它的各个函数在 real-time-manim 里对应成什么。RTM 和 manimGL 一样是**实时渲染引擎**（manimGL 用 OpenGL，RTM 用 Vulkan，快约 1.9–2.8 倍），但互动方式完全不同：RTM **没有 `manimgl` 命令行、没有中途 `embed`、没有改代码自动重载**，交互换成「帧预览窗口」。
 
 ## 函数对照表
 
@@ -9,7 +9,7 @@
 | `manimgl scene.py`（弹窗口播动画） | 脚本直接跑 `construct`，或 `FramePreview(S).run()` | RTM 的窗口由 `MLWindow` 在 `construct` 里创建 |
 | `manimgl scene.py -w`（写视频） | `fast_record_scene(S, out_path="out.mp4")` | 离线快速出片，帧级精确 |
 | `manimgl scene.py -w -o`（写完自动打开） | 出片后自己打开 mp4 | 没有自动打开 |
-| `-l / -m / -h` 画质档 | 无 | 只有 1920×1080@60 一档 |
+| `-l / -m / -h` 画质档 | 无 | RTM 不分档位：默认 1920×1080@60，用 `MLWindow(w, h, fps=)` 或 `fast_record_scene(..., width=, height=, fps=)` 直接指定 |
 | `self.embed()`（中途掉进 Python REPL） | 无 | 想要「停在某一帧」用 `FramePreview` 跳帧 |
 | `self.wait()` 弹出输入框 | `FramePreview` 的 `p`（播放）/ `s`（存 PNG）/ `q`（退出） | 没有场景内的输入框 |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | 保留；但只在正向播放时生效（跳帧时不安全） |
@@ -34,9 +34,9 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   #创建一个 RTM 窗口（默认 1920×1080@60；w、h、fps= 选别的）
         win.scene = self   #把场景绑定给窗口（必须）
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.7)   #淡入一个圆，时长1秒
-        win.play(circle.animate.shift(RIGHT * 3), run_time=1.7)   #圆向右移
-        win.play(Wait(1.6))   #等待0.5秒
+        win.play(FadeIn(circle), run_time=1.7)   #淡入一个圆，时长1.7秒
+        win.play(circle.animate.shift(RIGHT * 3), run_time=1.7)   #圆向右移，时长1.7秒
+        win.play(Wait(1.6))   #等待1.6秒
         win.close()   #关闭窗口（必须，否则视频不落盘）
 
 fast_record_scene(MyScene, "my_scene.mp4")#导出到项目目录下的 my_scene.mp4

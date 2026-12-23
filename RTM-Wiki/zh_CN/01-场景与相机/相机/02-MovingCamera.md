@@ -48,7 +48,7 @@ def frame_center(self, frame_center: Point3DLike | Mobject) -> None:
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -111,7 +111,7 @@ def auto_zoom(self, mobjects: Iterable[Mobject], margin: float = 0, only_mobject
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
