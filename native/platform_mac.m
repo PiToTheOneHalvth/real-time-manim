@@ -291,6 +291,12 @@ static const CGFloat RTM_BAR_SAVE_W = 103.0;
 // Dock instead of the scrubber, so keep the whole bar above that strip.
 static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 
+@protocol RTMScrubberKeyTarget <NSObject>
+- (void)scrubberPlay;
+- (void)scrubberSave;
+- (void)scrubberQuit;
+@end
+
 @interface RTMScrubber : NSView {
     int _frameCount;
     int _value;
@@ -379,6 +385,33 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 }
 
 - (void)keyDown:(NSEvent *)event {
+    // The hint advertises SPACE / S / Q (Esc also quits).  Handle them here
+    // while the scrubber is first responder; the bar itself only receives
+    // arrows/page/home/end historically.
+    NSEventModifierFlags mods = [event modifierFlags] &
+        (NSEventModifierFlagCommand | NSEventModifierFlagControl |
+         NSEventModifierFlagOption);
+    if (mods == 0) {
+        unsigned short code = [event keyCode];
+        NSString *chars = [[event charactersIgnoringModifiers] lowercaseString];
+        unichar ch = chars.length > 0 ? [chars characterAtIndex:0] : 0;
+        id<RTMScrubberKeyTarget> target = (id<RTMScrubberKeyTarget>)_target;
+        if (code == 49 || ch == ' ') {               // space -> play
+            if ([target respondsToSelector:@selector(scrubberPlay)])
+                [target scrubberPlay];
+            return;
+        }
+        if (ch == 's' || code == 1) {                // S -> save
+            if ([target respondsToSelector:@selector(scrubberSave)])
+                [target scrubberSave];
+            return;
+        }
+        if (ch == 'q' || code == 12 || code == 53 || ch == 27) { // Q / Esc -> quit
+            if ([target respondsToSelector:@selector(scrubberQuit)])
+                [target scrubberQuit];
+            return;
+        }
+    }
     int last = _frameCount > 1 ? _frameCount - 1 : 0;
     int step = 0;
     switch ([event keyCode]) {
@@ -392,6 +425,13 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     }
     [self setFrameValue:_value + step];
     [self notify];
+}
+
+- (void)cancelOperation:(id)sender {
+    (void)sender;
+    id<RTMScrubberKeyTarget> target = (id<RTMScrubberKeyTarget>)_target;
+    if ([target respondsToSelector:@selector(scrubberQuit)])
+        [target scrubberQuit];
 }
 
 - (void)drawRect:(NSRect)dirtyRect {
@@ -493,7 +533,8 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 
 @end
 
-@interface RTMPreviewBar : NSObject <NSWindowDelegate, NSTextFieldDelegate> {
+@interface RTMPreviewBar : NSObject <NSWindowDelegate, NSTextFieldDelegate,
+                                   RTMScrubberKeyTarget> {
     NSWindow *_window;
     NSImageView *_logoView;
     NSTextField *_edit;
@@ -511,6 +552,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     int _head;
     int _tail;
     CGFloat _lastWidth;
+    BOOL _editFocused;
 }
 - (BOOL)createWithFrames:(int)frames mode:(int)slider title:(const char *)title;
 - (void)destroy;
@@ -528,6 +570,10 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 - (void)focusInput;
 - (void)push:(int)kind value:(int)value text:(NSString *)text;
 - (void)styleEditFocused:(BOOL)focused;
+- (void)syncEditFocus;
+- (void)scrubberPlay;
+- (void)scrubberSave;
+- (void)scrubberQuit;
 @end
 
 @implementation RTMPreviewBar
@@ -558,9 +604,53 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 
 - (void)styleEditFocused:(BOOL)focused {
     if (!_edit) return;
+    _editFocused = focused ? YES : NO;
     [_edit.layer setBorderColor:(focused ? RTMBarColor(255, 255, 255)
                                          : RTMBarColor(58, 58, 58)).CGColor];
     [_edit.layer setBorderWidth:(focused ? 2.0 : 1.0)];
+    if (focused) {
+        NSTextView *editor = (NSTextView *)[_edit currentEditor];
+        if ([editor isKindOfClass:[NSTextView class]] &&
+            [editor respondsToSelector:@selector(setInsertionPointColor:)])
+            [editor setInsertionPointColor:RTMBarColor(242, 242, 242)];
+    }
+}
+
+- (void)syncEditFocus {
+    if (!_edit || !_window || _sliderMode || [_edit isHidden]) {
+        if (_editFocused) [self styleEditFocused:NO];
+        return;
+    }
+    NSResponder *fr = [_window firstResponder];
+    BOOL focused = NO;
+    if (fr == _edit) {
+        focused = YES;
+    } else if ([fr isKindOfClass:[NSTextView class]]) {
+        NSTextView *tv = (NSTextView *)fr;
+        if ([tv delegate] == (id)_edit || fr == [_edit currentEditor])
+            focused = YES;
+    }
+    if (focused != _editFocused) [self styleEditFocused:focused];
+    if (focused) {
+        // AppKit resets the field editor's caret colour on some focus paths
+        // (including click-refocus); re-assert the achromatic white caret.
+        NSTextView *editor = (NSTextView *)[_edit currentEditor];
+        if ([editor isKindOfClass:[NSTextView class]] &&
+            [editor respondsToSelector:@selector(setInsertionPointColor:)])
+            [editor setInsertionPointColor:RTMBarColor(242, 242, 242)];
+    }
+}
+
+- (void)scrubberPlay {
+    [self push:RTM_BAR_SUBMIT value:0 text:@"p"];
+}
+
+- (void)scrubberSave {
+    [self push:RTM_BAR_SAVE value:0 text:nil];
+}
+
+- (void)scrubberQuit {
+    [self push:RTM_BAR_QUIT value:0 text:nil];
 }
 
 - (BOOL)createWithFrames:(int)frames mode:(int)slider title:(const char *)title {
@@ -570,6 +660,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     _closing = NO;
     _head = _tail = 0;
     _lastWidth = 0;
+    _editFocused = NO;
 
     CGFloat width = 900.0;
     if (g_window) width = MAX(360.0, NSWidth([g_window frame]));
@@ -808,7 +899,27 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     if (x + width > NSMaxX(vis)) x = NSMaxX(vis) - width;
     if (x < vis.origin.x) x = vis.origin.x;
     CGFloat y = vf.origin.y - wf.size.height - RTM_BAR_GAP;
-    if (y < vis.origin.y) y = vf.origin.y + RTM_BAR_GAP;
+    CGFloat bottomLimit = vis.origin.y + RTM_BAR_BOTTOM_MARGIN;
+    if (y < bottomLimit) {
+        // No room below the video without entering the Dock reveal strip:
+        // flip to just above the video's top edge instead of overlapping it.
+        CGFloat above = NSMaxY(vf) + RTM_BAR_GAP;
+        if (above + wf.size.height <= NSMaxY(vis)) {
+            y = above;
+        } else {
+            // Extremely tall video: keep the bar inside the visible frame,
+            // preferring the side with more room.
+            CGFloat belowRoom = vf.origin.y - bottomLimit;
+            CGFloat aboveRoom = NSMaxY(vis) - NSMaxY(vf);
+            if (aboveRoom >= belowRoom)
+                y = NSMaxY(vis) - wf.size.height;
+            else
+                y = bottomLimit;
+        }
+    }
+    if (y + wf.size.height > NSMaxY(vis))
+        y = NSMaxY(vis) - wf.size.height;
+    if (y < vis.origin.y) y = vis.origin.y;
     NSRect target = NSMakeRect(x, y, width, wf.size.height);
     if (!NSEqualRects(wf, target)) [_window setFrame:target display:YES];
     if (fabs(width - _lastWidth) > 0.5) {
@@ -818,6 +929,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
 }
 
 - (void)tick {
+    [self syncEditFocus];
     [self dock];
 }
 
@@ -826,8 +938,10 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     if (_edit && ![_edit isHidden]) {
         [_window makeFirstResponder:_edit];
         [self styleEditFocused:YES];
+        [self syncEditFocus];
     } else if (_scrubber) {
         [_window makeFirstResponder:_scrubber];
+        [self styleEditFocused:NO];
     }
 }
 
@@ -975,6 +1089,7 @@ static const CGFloat RTM_BAR_BOTTOM_MARGIN = 64.0;
     _saveLabel = nil;
     _head = _tail = 0;
     _lastWidth = 0;
+    _editFocused = NO;
 }
 
 @end
