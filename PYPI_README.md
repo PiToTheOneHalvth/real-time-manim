@@ -181,8 +181,6 @@ runtime job renders a frame without a GPU and checks that a headless machine get
 
 ---
 
----
-
 ## Highlights
 
 - **Real-time window** — 1920x1080 @ 60 fps, no export step.
