@@ -35,8 +35,11 @@ Broadcast(mobject, focal_point=ORIGIN, n_mobs=5, initial_opacity=1, final_opacit
 青緑色のリングが6回コピーされます。コピーは小さな円からスタッガーして拡大し、フェードアウトして、次々と波が外側へ広がります。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, UP, \
-    DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
@@ -73,8 +76,11 @@ class BroadcastDemo(Scene):
 2番目のパラメータセット: 4リング、より広い開始幅、40%の不透明度で終了、より広いスタッガー、そして `rate_func=smooth`。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, LEFT, \
-    UP, DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):

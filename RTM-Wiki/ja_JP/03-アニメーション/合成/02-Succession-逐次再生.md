@@ -29,8 +29,12 @@ Succession(*animations, lag_ratio=1, **kwargs)
 3つの正方形が並び、1つの `play` が4つのセグメント「移動 → 移動 → `Wait` 空白 → 色変更」すべてを直列タイムラインにスケジュールします。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREEN, GREY_B, RED, YELLOW, \
-    UP, DOWN, LEFT, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
@@ -71,8 +75,12 @@ class SuccessionDemo(Scene):
 2つの円が順番に上へ移動します。グループレベルの `rate_func=smooth` が直列タイムライン全体に適用されます。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, RED, BLUE, GREY_B, YELLOW, UP, \
-    DOWN, LEFT, RIGHT, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):

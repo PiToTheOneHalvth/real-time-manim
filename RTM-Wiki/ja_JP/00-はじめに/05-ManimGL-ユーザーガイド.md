@@ -1,6 +1,6 @@
 # ManimGL ユーザーガイド
 
-これまでに **ManimGL**（3b1bのインタラクティブな `manimgl` バージョン）でアニメーションを書いたことがあるなら、本ページはその関数を real-time-manim の対応物に対応付けます。RTM は manimGL と同様の **リアルタイムレンダリングエンジン**です（manimGL は OpenGL を使用し、RTM は Vulkan を使用して1.8〜2.8倍高速）。ただし、インタラクションモデルは完全に異なります。RTM には **`manimgl` コマンドライン、アニメーション途中の `embed`、ライブコードリロードはありません**。インタラクションは「フレームプレビューウィンドウ」に置き換えられます。
+これまでに **ManimGL**（3b1bのインタラクティブな `manimgl` バージョン）でアニメーションを書いたことがあるなら、本ページはその関数を real-time-manim の対応物に対応付けます。RTM は manimGL と同様の **リアルタイムレンダリングエンジン**です（manimGL は OpenGL を使用し、RTM は Vulkan を使用して約1.9〜2.8倍高速）。ただし、インタラクションモデルは完全に異なります。RTM には **`manimgl` コマンドライン、アニメーション途中の `embed`、ライブコードリロードはありません**。インタラクションは「フレームプレビューウィンドウ」に置き換えられます。
 
 ## 関数対応表
 
@@ -9,7 +9,7 @@
 | `manimgl scene.py`（ウィンドウをポップアップしてアニメーションを再生） | スクリプトの `construct` を直接実行するか、`FramePreview(S).run()` | RTM ではウィンドウは `construct` 内部の `MLWindow` によって作成されます |
 | `manimgl scene.py -w`（動画を書き出す） | `fast_record_scene(S, out_path="out.mp4")` | オフラインの高速レンダリング、フレーム単位で正確 |
 | `manimgl scene.py -w -o`（書き込み後に自動で開く） | mp4 を自分で開く | 自動で開く機能はない |
-| `-l / -m / -h` 品質フラグ | なし | 品質は 1920×1080@60 のみ |
+| `-l / -m / -h` 品質フラグ | なし | RTM にティアはありません：既定は 1920×1080@60 で、`MLWindow(w, h, fps=)` または `fast_record_scene(..., width=, height=, fps=)` で別のサイズ/レートを選べます |
 | `self.embed()`（アニメーションの途中で Python REPL に入る） | なし | 「フレームで停止」するには `FramePreview` のスクラブを使用 |
 | `self.wait()` の入力ボックス | `FramePreview` の `p`（再生）/ `s`（PNG保存）/ `q`（終了） | シーン内の入力ボックスはない |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | 保持されていますが、順方向再生中のみ有効（スクラブ時は安全でない） |

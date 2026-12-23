@@ -34,9 +34,13 @@ RTMは**フレームごとのベイキング**を使用します。明示的な 
 オレンジ色の点が回転中心です。青い正方形がその周りを120°回転します。`rate_func=smooth` によりイージングイン/アウトします。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, Dot, BLUE, GREY_B, ORANGE, YELLOW, \
-    UP, DOWN, RIGHT, ORIGIN, PI, FadeIn, Write, smooth
-from real_time_manim.vulkan_bind import MLWindow, Rotate, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotateDemo(Scene):
     def construct(self):
@@ -97,9 +101,13 @@ Rotating(mobject, angle=TAU, axis=None, about_point=None, about_edge=None,
 金色の矢印が `Rotating` で連続的に180°回転し、`axis=IN` により2Dフレームでの回転方向が反転します。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, GOLD, GREY_B, YELLOW, UP, DOWN, \
-    RIGHT, ORIGIN, IN, DEGREES, FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotatingAxisDemo(Scene):
     def construct(self):
@@ -128,9 +136,13 @@ class RotatingAxisDemo(Scene):
 ティール色の三角形が上辺を蝶番として90°回転します。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Triangle, TEAL, GREY_B, YELLOW, UP, DOWN, \
-    DEGREES, FadeIn, Write, rush_into
-from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotatingEdgeDemo(Scene):
     def construct(self):

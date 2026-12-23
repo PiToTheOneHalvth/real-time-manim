@@ -60,7 +60,7 @@ RTM **にはコマンドラインがありません**。`manim` CLI のフラグ
 
 > 注意: RTM ではこの表は「記入されているが無効」というわけではなく、**これらの入口そのものが存在しません**。`manim` コマンドは **ManimCE を別途インストールした環境でのみ利用可能**です（RTM 自体は提供しません：`real_time_manim/manim/` には `cli/` と `__main__.py` がなく、`pyproject.toml` にもコンソールスクリプトがありません）。
 >
-> RTM のみをインストールした状態では `manim` コマンドを生成できません。ManimCE を別途インストールすれば動作しますが、レンダリングされるのは CE の映像です。RTM でレンダリングするには、`fast_record_scene` / `record_scene` を呼び出す Python スクリプトを書いてください。両者の画像比較は `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md` を参照。
+> RTM のみをインストールした状態では `manim` コマンドを生成できません。ManimCE を別途インストールすれば動作しますが、レンダリングされるのは CE の映像です。RTM でレンダリングするには、`fast_record_scene` / `record_scene` を呼び出す Python スクリプトを書いてください。両者の画像を比較するには、`assets/RTM code/` のサンプルを ManimCE 向けに書き換えて自分でレンダリングしてください。
 
 ### manim コマンド <-> RTM 呼び出し
 
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):

@@ -29,8 +29,12 @@ def animate(**play_kwargs) -> _AnimationBuilder
 オレンジの長方形が `animate` を使った `set` を示します。
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 左のブロックは直接呼び出されて即座に大きくなり、右のブロックは `.animate` 経由で呼び出されてスムーズに大きくなります。
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   #カスタムサブクラス：通常メソッドを専用アニメーションとペアにする
     def pulse(self, scale_factor):   #通常呼び出し：直接スケール（即座に）
@@ -134,9 +141,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 `FlashSquare` に対して「`FadeIn` が `FadeOut` になる」ことを登録します。レジストリの検索結果を出力し、`FadeIn(sq)` を再生すると実際にはフェードアウトが実行され、可視の正方形がその場で消えます。
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   #レジストリのための入れ物クラス
     pass

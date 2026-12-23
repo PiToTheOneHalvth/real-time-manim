@@ -21,11 +21,14 @@ def add_updater(update_function: _Updater, index: int | None = None,
 
 #### サンプル: 時間ベース vs 非時間ベース
 
-1つの回転する正方形が時間ベースのアップデータ（`f(mob, dt)`）を1つ持ち、ラベルが非時間ベースのものを2つ持つ——1つは毎フレーム幅を読み取って数値を書き、もう1つは `index=0, call_updater=True` を使って即座に正方形の下面にスナップし、ずっと追従する。
+1つの回転する正方形が時間ベースのアップデータ（`f(mob, dt)`）を1つ持ち、ラベルが非時間ベースのものを2つ持つ——1つは毎フレーム固定の辺長 `1.00` を書き込み（回転に伴って変化するバウンディングボックス幅を読まないので、数値はジッターせず安定する）、もう1つは `index=0, call_updater=True` を使って即座に正方形の下面にスナップし、ずっと追従する。
 
 ```python
-from real_time_manim import Scene, Square, DecimalNumber, \
-    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
@@ -34,10 +37,10 @@ class AddUpdaterDemo(Scene):
         win.scene = self   #「self」という名前のmanimウィンドウを「win」という名前のRTMウィンドウにバインド
         sq = Square(color=BLUE, side_length=1.0, fill_opacity=0.6).shift(LEFT * 3.5)   #青い正方形
         self.add(sq)   #シーンに追加（アップデータを持つオブジェクトは駆動されるためにシーン内にある必要がある）
-        spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #時間ベース f(mob, dt): 1.7秒あたり90°回転
+        spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #時間ベース f(mob, dt): 1秒あたり90°回転
         sq.add_updater(spin)   #アップデータをアタッチ
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #読み出しラベル
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #非時間ベース f(mob): 毎フレーム正方形のバウンディングボックス幅を読み取る
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #読み出しラベル
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #非時間ベース: ラベルが正方形に追従
         lbl.add_updater(val)   #既定ではリスト末尾に追加
         lbl.add_updater(pos, index=0, call_updater=True)   #先頭に挿入し、アタッチ時に一度だけ即座に実行
@@ -48,11 +51,11 @@ class AddUpdaterDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：青い正方形は**時間ベース**のアップデータを持ち——`f(mob, dt)` が各フレームで `dt × 90°` 回転し（1秒でちょうど90°）——1秒の `Wait` の間、目に見えて安定した速度で回転する。
+このコードの動作：青い正方形は**時間ベース**のアップデータを持ち——`f(mob, dt)` が各フレームで `dt × 90°` 回転し（1秒でちょうど90°）——1.7秒の `Wait` の間、目に見えて安定した速度で回転する。
 
-回転に伴い、そのバウンディングボックス幅が変化し続ける。下の黄色い数値ラベル（2つの**非時間ベース**アップデータ）がその幅をリアルタイムで表示し、正方形の底に張り付いて追従する。`index=0` が位置アップデータを実行リストの先頭に挿入し、`call_updater=True` がアタッチされた瞬間にそれを所定の位置に置く。
+正方形が回転するとバウンディングボックス幅は変化し続けるはずだが、黄色い数値ラベルのアップデータは毎フレーム固定の `sq.side_length`（`1.00`）を書き込むため、数値は動かず飛び回らなくなります。もう1つの非時間ベースのアップデータがラベルを正方形の下に張り付けたままにします。`index=0` が位置アップデータを実行リストの先頭に挿入し、`call_updater=True` がアタッチされた瞬間にそれを所定の位置に置きます。
 
-最後の `animate.shift` アニメーション中も、回転と読み出しは通常どおり続行される。
+最後の `animate.shift` アニメーション中も回転は続き、ラベルは正方形とともに移動し、数値は安定した `1.00` のままです。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-add_updater.mp4" controls width="560"></video>
 
@@ -79,8 +82,11 @@ def clear_updaters(recursive: bool = True) -> Self
 名前付きの `spin` がアタッチされて回転する。`remove_updater(spin)` が同じ関数オブジェクトによってそれを取り除く。匿名関数が入れ替わって落下させ、最後に `clear_updaters()` が一括ですべてを消去する——各ステップはカウントを出力して確認される。
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
@@ -95,7 +101,7 @@ class RemoveClearDemo(Scene):
         win.play(Wait(1.2))   #回転し始める
         sq.remove_updater(spin)   #同じ関数オブジェクトによって削除
         print("updaters after remove =", len(sq.get_updaters()))   #0
-        sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #別の匿名関数をアタッチ：1.7秒あたり1落下
+        sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #別の匿名関数をアタッチ：1秒あたり1落下
         win.play(Wait(1.0))   #落下する
         sq.clear_updaters()   #すべてのアップデータをクリア（再帰的）
         print("updaters after clear =", len(sq.get_updaters()))   #0
@@ -103,7 +109,7 @@ class RemoveClearDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：緑の正方形は最初に名前付きの `spin` をアタッチして0.6秒回転する（コンソールは `updaters after attach = 1`）。`remove_updater(spin)` が**同じ関数オブジェクト**を渡してそれを取り除き、正方形はすぐに停止する（`0`）。その後、匿名関数がアタッチされて0.5秒安定して落下する。最後に `clear_updaters()` がすべてを空にし、落下も停止する（`0`）。
+このコードの動作：緑の正方形は最初に名前付きの `spin` をアタッチして1.2秒回転する（コンソールは `updaters after attach = 1`）。`remove_updater(spin)` が**同じ関数オブジェクト**を渡してそれを取り除き、正方形はすぐに停止する（`0`）。その後、匿名関数がアタッチされて1.0秒安定して落下する。最後に `clear_updaters()` がすべてを空にし、落下も停止する（`0`）。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-remove_clear.mp4" controls width="560"></video>
 
@@ -128,11 +134,14 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 
 #### サンプル: 回転 → 停止 → 再回転 → 手動トリガー
 
-回転する正方形が0.5秒再生し、その後一時停止（0.5秒停止）し、再開後に再び回転し、最後に `update(dt=0)` で手動で一度トリガーされる。
+回転する正方形が1.0秒再生し、その後一時停止（1.0秒停止）し、再開後に0.8秒再び回転し、最後に `update(dt=0)` で手動で一度トリガーされます。
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, UP, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
@@ -140,7 +149,7 @@ class SuspendDemo(Scene):
         win = MLWindow(1920, 1080)   #RTMウィンドウを作成
         win.scene = self   #「self」という名前のmanimウィンドウを「win」という名前のRTMウィンドウにバインド
         sq = Square(color=RED, side_length=1.0, fill_opacity=0.6).shift(UP * 1.5)   #赤い正方形
-        sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #1.7秒あたり120°回転
+        sq.add_updater(lambda m, dt: m.rotate(dt * 120 * DEGREES))   #1秒あたり120°回転
         self.add(sq)   #シーンに追加
         win.play(Wait(1.0))   #回転し始める
         sq.suspend_updating(recursive=True)   #一時停止：関数はまだリストにあるが実行されない
@@ -184,8 +193,11 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 1行、`tag.always.next_to(sq, UP, buff=0.3)` が追従を設定する——正方形が動く間、ラベルは常にその上に張り付いている。
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    BLUE, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
@@ -202,7 +214,7 @@ class AlwaysDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作：1行、`tag.always.next_to(sq, UP, buff=0.3)` が「ラベルは常に正方形の上0.3の位置」というアップデータをアタッチする（アタッチ時に一度実行されるため、最初から正しい位置にある）。0.8秒の間に正方形が右へ動く間、黄色い `tag` はずっと張り付いたままである。これは `add_updater(lambda m: m.next_to(...), call_updater=True)` の糖衣構文である。
+このコードの動作：1行、`tag.always.next_to(sq, UP, buff=0.3)` が「ラベルは常に正方形の上0.3の位置」というアップデータをアタッチする（アタッチ時に一度実行されるため、最初から正しい位置にある）。1.5秒の間に正方形が右へ動く間、黄色い `tag` はずっと張り付いたままである。これは `add_updater(lambda m: m.next_to(...), call_updater=True)` の糖衣構文である。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -230,8 +242,11 @@ def match_updaters(mobject: Mobject) -> Self
 正方形が回転をアタッチした後、3つのクエリ結果が出力される。赤い点の `match_updaters(square)` がそれらをコピーした後、それも回転する。
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    GREEN, RED, RIGHT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):

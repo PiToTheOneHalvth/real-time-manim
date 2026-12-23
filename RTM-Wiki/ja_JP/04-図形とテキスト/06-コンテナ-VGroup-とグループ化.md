@@ -24,9 +24,6 @@ def __init__(self, *vmobjects: VMobject, **kwargs) -> None:
 #### サンプル: 構築 / グループ全体の変形 / `add`+`remove` / インデックスによる色付け / グループ全体のグラデーション
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -35,7 +32,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VGroupDemo(Scene):
     def construct(self):
@@ -107,9 +103,6 @@ def __init__(self, mapping_or_iterable: Mapping[Hashable, VMobject] | Iterable[t
 #### サンプル: 辞書形式 / リスト形式 / キーによる取得 / 3 つの追加・削除メソッド
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -118,7 +111,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VDictDemo(Scene):
     def construct(self):
@@ -131,7 +123,7 @@ class VDictDemo(Scene):
         vd = VDict({"c": Circle(radius=0.55, color=BLUE),
                     "s": Square(side_length=0.9, color=GREEN)},
                    show_keys=True)   # "mapping_or_iterable / show_keys" パラメータ
-        vd.arrange(RIGHT, buff=1.1).move_to([-3.2, 1.2, 0])
+        vd.arrange(RIGHT, buff=1.1).move_to([-3.6, 1.2, 0])
         cap = Text('VDict({"c":…, "s":…}, show_keys=True)', font_size=18, color=GREY_B).next_to(vd, DOWN, buff=0.4)
         win.play(FadeIn(vd), FadeIn(cap), run_time=1.2)
 
@@ -139,7 +131,7 @@ class VDictDemo(Scene):
         vd2 = VDict([("tri", Triangle(color=ORANGE).scale(0.55)),
                      ("dot", Dot([0.5, 0, 0], color=RED, radius=0.16))],
                     show_keys=False)   # "mapping_or_iterable" パラメータにイテラブルを指定
-        vd2.arrange(RIGHT, buff=1.0).move_to([1.6, 1.2, 0])
+        vd2.arrange(RIGHT, buff=1.0).move_to([2.2, 1.2, 0])
         win.play(FadeIn(vd2), FadeIn(Text('[("tri",…), ("dot",…)] show_keys=False', font_size=18, color=GREY_B).next_to(vd2, DOWN, buff=0.4)), run_time=1.2)
 
         # —— キーによる取得: vd["c"] でそのサブモブジェクトを取得 ——
@@ -200,9 +192,6 @@ def __init__(self, vmobject: VMobject, num_dashes: int = 15, dashed_ratio: float
 #### サンプル: `num_dashes` / `dashed_ratio` / `dash_offset` / `equal_lengths` / 別の図形
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -211,7 +200,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DashedDemo(Scene):
     def construct(self):
@@ -229,9 +217,9 @@ class DashedDemo(Scene):
 
         # —— dashed_ratio: 実線部分の割合 (0.5 対 0.1) ——
         d50 = DashedVMobject(base, num_dashes=20, dashed_ratio=0.5, color=ORANGE).move_to([1.2, 1.3, 0])   # "dashed_ratio" パラメータ
-        ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.0, 1.3, 0])
+        ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.35, 1.3, 0])
         win.play(FadeIn(d50), FadeIn(Text("dashed_ratio=0.5", font_size=18, color=GREY_B).next_to(d50, DOWN, buff=0.25)), run_time=1.0)
-        win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=1.0)
 
         # —— dash_offset: 開始オフセット (パス上のどこから破線が始まるか) ——
         off0 = DashedVMobject(base, num_dashes=12, color=GREEN).move_to([-4.6, -1.6, 0])   # "dash_offset" パラメータ、既定値 0
@@ -241,13 +229,13 @@ class DashedDemo(Scene):
 
         # —— equal_lengths=False: セグメントが不均等 (長いものは弧長比例に従う) ——
         circle = Circle(radius=0.85, color=BLUE).move_to([1.2, -1.6, 0])
-        eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([1.2, -1.6, 0])   # "equal_lengths" パラメータ
+        eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([0.95, -1.6, 0])   # "equal_lengths" パラメータ
         win.play(FadeIn(eq), FadeIn(Text("equal_lengths=False", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.25)), run_time=1.0)
 
         # —— 円に限らない: どんなベクターオブジェクトでも破線化できる ——
         rr = DashedVMobject(Rectangle(width=2.4, height=1.2, color=RED), num_dashes=24,
-                            dashed_ratio=0.6, color=RED).move_to([4.0, -1.6, 0])
-        win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=0.5)
+                            dashed_ratio=0.6, color=RED).move_to([4.55, -1.6, 0])
+        win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=1.0)
         win.play(Wait(1.6))   # 結果を見るために保持
         win.close()   # RTM ウィンドウを閉じる
 
@@ -287,9 +275,6 @@ def __init__(self, location: Point3DLike = ORIGIN, color: ManimColor = BLACK, fi
 #### サンプル: 既定では見えない / 報告サイズの拡大 / 可視ドット化 / アンカーとして移動
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -298,7 +283,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VectorizedPointDemo(Scene):
     def construct(self):
@@ -371,9 +355,6 @@ def __init__(self, vmobject: VMobject, **kwargs) -> None:
 #### サンプル: 円の分割 + セグメントごとの色付け + セグメントごとの移動 + `Star` でのセグメントごとの色
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -382,7 +363,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class CurvesDemo(Scene):
     def construct(self):
@@ -404,7 +384,6 @@ class CurvesDemo(Scene):
             win.play(part.animate.set_color(colors[i % len(colors)]), run_time=0.5)
         win.play(*[part.animate.shift(DR * 0.22 * (i % 3)) for i, part in enumerate(cs)],
                  run_time=1.2)
-        cap.become(Text("per-segment set_color", font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8))
 
         # —— セグメントごとのアニメーション: 各セグメントを少し離して、独立していることを示す ——
 

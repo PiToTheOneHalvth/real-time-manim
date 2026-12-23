@@ -20,9 +20,6 @@ def set_color_by_tex(self, tex: str, color: ParsableManimColor, **kwargs) -> Sel
 #### サンプル：x / y / z を順番に色付け + 2 回連鎖
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -30,7 +27,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ColorByTexDemo(Scene):
     def construct(self):
@@ -81,9 +77,6 @@ def set_color_by_tex_to_color_map(self, texs_to_color_map: dict[str, ParsableMan
 #### サンプル：メソッド形式 + 構築引数形式
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -91,7 +84,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ColorMapDemo(Scene):
     def construct(self):
@@ -141,9 +133,6 @@ def get_part_by_tex(self, tex: str, **kwargs) -> Mobject:
 #### サンプル：一部分を取得してボックス化 / 単独で移動
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -151,7 +140,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class GetPartDemo(Scene):
     def construct(self):
@@ -201,9 +189,6 @@ def set_opacity_by_tex(self, tex: str, opacity: float = 0.5, remaining_opacity: 
 #### サンプル：デフォルト / 明示的な強調 / フォーカスの変更
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -211,7 +196,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class OpacityByTexDemo(Scene):
     def construct(self):
@@ -271,9 +255,6 @@ class OpacityByTexDemo(Scene):
 #### サンプル：部分を反復処理し、それぞれの `tex_string` をリスト表示
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -281,7 +262,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PartsDemo(Scene):
     def construct(self):
@@ -331,9 +311,6 @@ def __init__(self, *items: str, buff: float = MED_LARGE_BUFF, dot_scale_factor: 
 #### サンプル：デフォルト間隔 / 狭い間隔 + 拡大ドット / `fade_all_but` によるフォーカス変更
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -341,7 +318,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BulletedListDemo(Scene):
     def construct(self):
@@ -408,9 +384,6 @@ def __init__(self, *text_parts: str, include_underline: bool = True, match_under
 #### サンプル：4 つの組み合わせ（デフォルト / テキスト幅の帯 / 下線なし / 広い間隔）
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -418,7 +391,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TitleDemo(Scene):
     def construct(self):

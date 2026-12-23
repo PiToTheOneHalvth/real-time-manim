@@ -38,13 +38,15 @@ StreamLines(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimColor 
 
 #### サンプル: create がランダムな順序で線を1本ずつ描画
 
-`sx*sin + sy*cos` 場、生成グリッド `x∈[-4,4]`、`y∈[-2.5,2.5]`、ステップ1。青、線の太さ3、アンカーを15に間引き、`virtual_time=1` で構築を軽くします。`sl.create(run_time=1.4)` でランダムな順序で線を1本ずつ描画します。
+`sx*sin + sy*cos` 場、生成グリッド `x∈[-5.4,5.4]`、`y∈[-2.7,0.9]`、ステップ0.9。ヘッダーに重ならないよう全体を下にずらしています。均一なティール色、線の太さ4、`padding=0.45`、アンカー上限50、`virtual_time=3.0` により、より長く滑らかな連続流線になります。`sl.create(run_time=2.3)` でランダムな順序で線を1本ずつ描画します。
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesCreateDemo(Scene):
@@ -59,20 +61,21 @@ class StreamLinesCreateDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 場の関数
         sl = StreamLines(
             func,                                   # 引数 "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # 生成グリッド
-            color=BLUE,                             # 引数 "color": 場全体を青に
-            stroke_width=3,                         # 引数 "stroke_width"
-            max_anchors_per_line=15,                # アンカーを間引く: 構築が速くなり、線が滑らかに
-            virtual_time=1,                         # 引数 "virtual_time": シミュレートする軌跡の持続時間
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width": thicker lines
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time": longer continuous streamlines
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=2.3), run_time=2.3)   # ランダムな順序で線を1本ずつ描画
         win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 構築時に各流線の全軌跡がすでに積分されています。`virtual_time=1` は仮想時間で1秒だけシミュレートし、`max_anchors_per_line=15` の間引きと合わせて構築が高速です。
+このコードの動作: 構築時に各流線の全軌跡がすでに積分されています。`virtual_time=3.0` は仮想時間で3秒をシミュレートして軌跡を長くし、`max_anchors_per_line=50` が弧を滑らかに保ちます（アンカーを増やすと構築は遅くなります）。`padding=0.45` により線は生成ボックスの縁で切られず、少し外まで伸びます。
 
-その後 `sl.create(run_time=1.4)` がこれらの曲線を**ランダムな順序**で1本ずつ描画します。既定の `lag_ratio` は `run_time/2/線の数` として自動的に分散され、全体に段階的な成長リズムを与えます。
+その後 `sl.create(run_time=2.3)` がこれらの曲線を**ランダムな順序**で1本ずつ描画します。既定の `lag_ratio` は `run_time/2/線の数` として自動的に分散され、全体に段階的な成長リズムを与えます。
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02b-StreamLines-create.mp4" controls width="560"></video>
 
@@ -83,13 +86,15 @@ class StreamLinesCreateDemo(Scene):
 
 #### サンプル: start_animation / end_animation の連続フロー
 
-同じ流線をまず `create` で描画し、その後 `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` で連続フローをアタッチし、2秒後に `win.play(sl.end_animation(), ...)` でスムーズに終了します。
+同じ流線をまず `create` で描画し、その後 `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` で連続フローをアタッチし、3.2秒後に `win.play(sl.end_animation(), ...)` でスムーズに終了します。
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesFlowDemo(Scene):
@@ -104,21 +109,22 @@ class StreamLinesFlowDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 場の関数
         sl = StreamLines(
             func,                                   # 引数 "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # 生成グリッド
-            color=BLUE,                             # 引数 "color": 場全体を青に
-            stroke_width=3,                         # 引数 "stroke_width"
-            max_anchors_per_line=15,                # アンカーを間引く
-            virtual_time=1,                         # 引数 "virtual_time"
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width"
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time"
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=1.5), run_time=1.5)   # まず流線を描画
         self.add(sl)   # "sl"自体をシーンに追加: アップデータはsl上にあり、追加しないと場全体が真っ黒になる
         sl.start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)   # 引数 "flow_speed" / "time_width"
-        win.play(Wait(3.2))   # 光点が線に沿って2秒間流れ続ける
+        win.play(Wait(3.2))   # 光点が線に沿って3.2秒間流れ続ける
         win.play(sl.end_animation(), run_time=1.2)   # 連続アニメーションをスムーズに終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: `start_animation` は**アップデータを直接アタッチ**します（戻り値がなく、単独では `play` できません）。そのため、`win.play(Wait(2.0))` の前に呼び出すだけです。
+このコードの動作: `start_animation` は**アップデータを直接アタッチ**します（戻り値がなく、単独では `play` できません）。そのため、`win.play(Wait(3.2))` の前に呼び出すだけです。
 
 3つの引数がそれぞれ1つの役割を担います:
 

@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo 線幅倍率; **配線されていません**：RTM は自身でストロークをラスタライズし、この係数を使用しません |
 | `use_z_index` | `bool` | `True` | `z_index` でソートして描画するか; **許容** `True`/`False`、両エンジンで有効（実行時に属性を変更しても機能、サンプル3参照） |
 | `background` | `PixelArray \| None` | `None` | 初期背景ピクセル配列; **配線されていません**、ピクセル配列専用 |
-| `pixel_height` | `int \| None` | `None` → `config` 参照 | 出力ピクセル高さ; **変更は推奨されません**：RTM は 1920×1080 のみ出力するため、何を渡しても画面は変わりません |
-| `pixel_width` | `int \| None` | `None` → `config` 参照 | 出力ピクセル幅; 同上 |
-| `frame_height` | `float \| None` | `None` → `config` 参照 | 論理フレーム高さ（デフォルト8.0）; **変更は推奨されません**：座標変換は常に `config` のフレームに従うため、変更しても効果がありません |
-| `frame_width` | `float \| None` | `None` → `config` 参照 | 論理フレーム幅（デフォルト14.222）; 同上 |
-| `frame_rate` | `float \| None` | `None` → `config` 参照 | フレームレート; **変更は推奨されません**：RTM は 60fps 固定です |
+| `pixel_height` | `int \| None` | `None` → `config` 参照 | Cairo カメラが記録するピクセル高さ; **RTM の出力を決めません**：出力高さは `MLWindow(w, h)` / レコーダーの `width=`/`height=`（既定 1080）で決まるため、変更しても画面は変わりません |
+| `pixel_width` | `int \| None` | `None` → `config` 参照 | Cairo カメラが記録するピクセル幅; 同様に、出力幅は `MLWindow(w, h)`（既定 1920）で決まります |
+| `frame_height` | `float \| None` | `None` → `config` 参照 | 論理フレーム高さ（既定8.0）; **変更は推奨されません**：座標は `config` のフレームに従い、そもそもコンストラクタ引数はカメラに届きません |
+| `frame_width` | `float \| None` | `None` → `config` 参照 | 論理フレーム幅（既定14.222、`MLWindow` のピクセルアスペクト比で更新）; 同上 |
+| `frame_rate` | `float \| None` | `None` → `config` 参照 | Cairo カメラが記録するフレームレート; **RTM の出力を決めません**：フレームレートは `MLWindow(..., fps=)` / レコーダーの `fps=`（既定 60）で決まります |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | 背景色; 任意の色を受け付けますが、コンストラクタ引数は渡せないため（下記参照）、プロパティの方が直接的です（サンプル1） |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | 背景不透明度 0–1; 読み書き可能ですが、出力には反映されません（サンプル1） |
 | `**kwargs` | `Any` | — | 追加のキーワード引数（シグネチャに記載） |
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - 背景色はいつでも変更でき、即座に反映されるため、「色交換トランジション」に追加のアニメーションは不要です。
 > - `background_opacity` はカメラに記録された単なる数値で、ビデオ書き出し時に破棄されます — 半透明効果には mobject 自身の `fill_opacity` を設定し、背景がフェードすることは期待しないでください。
-> - `MLWindow(1920, 1080)` は強制的に 1920×1080 に修正され、ヒント行を出力します; これはエラーではありません。
+> - `MLWindow(w, h)` は要求したサイズのまま出力されます。合法でも未テストの組み合わせでは1行の通知が表示され、範囲外のサイズは `OutputFormatError` を送出します。
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | テスト対象のオブジェクト; **許容** 任意の mobject（子オブジェクトは個別にカウントされません） |
 
-**戻り値**: `bool`。ビューファインダー境界に対する純粋な数学的テストです。オブジェクト全体が画面外なら `False` を返し、**わずかでも見えていれば `True` とカウントされます**（RTM ではビューファインダーはデフォルトの 14.222×8 フレームで中心 `ORIGIN` に固定; `MovingCamera` の場合はその `frame` から計算されます）。
+**戻り値**: `bool`。ビューファインダー境界に対する純粋な数学的テストです。オブジェクト全体が画面外なら `False` を返し、**わずかでも見えていれば `True` とカウントされます**（RTM ではビューファインダーは現在のフレームに従います：既定の 1920×1080 は 14.222×8 に対応し、`config.frame_width` は `MLWindow(w, h)` のアスペクト比で変わります。中心は `ORIGIN`；`MovingCamera` の場合はその `frame` から計算されます）。
 
 #### サンプル: is_in_frame
 
@@ -150,7 +150,7 @@ class IsInFrameDemo(Scene):
 > 注意:
 >
 > - 基準は「ビューファインダーと交差するか」であり、半分画面外のオブジェクトでも `True` を返します。`RIGHT * 10` に配置してシーンに追加された円は完全に見えず、それが `False` の効果です — 画面上にあるかどうかを推測する必要はなく、尋ねればよいのです。
-> - 通常の `Camera` のビューファインダーは常にデフォルトフレームです。`frame_center` が変わればそれも変わりますが（ただし画像は動きません、上の表参照）、確信がなければ `frame_center` をいじらないでください。
+> - 通常の `Camera` のビューファインダーは現在のフレームに従います（既定 14.222×8、`MLWindow` のアスペクト比で更新）。`frame_center` はテストの中心もずらしますが（ただし画像は動きません、上の表参照）、確信がなければ `frame_center` はいじらないでください。
 
 ### Camera.use_z_index
 

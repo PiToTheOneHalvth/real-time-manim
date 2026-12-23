@@ -41,8 +41,10 @@ def increment_value(d_value: float) -> Self
 画面上部の表示が tracker の値をリアルタイムで示します。0→5 をアニメーション、-2 をアニメーション、`+= 2` で即座に変更。その後、各種の算術結果が表示されます（すべて**新しいオブジェクト**です）。
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
@@ -92,8 +94,10 @@ def interpolate(mobject1: Mobject, mobject2: Mobject, alpha: float,
 4 にアニメーションした後、`interpolate(ValueTracker(0), ValueTracker(2), 0.5)` が即座に値を 1.0（0 と 2 の中点）に設定し、表示が1フレームでジャンプします。
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP, straight_path
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -142,8 +146,10 @@ def ComplexValueTracker(value: float = 0, **kwargs: Any) -> None
 `ComplexValueTracker(-2 + 1j)` から始め、青いドットが updater で `ct.points` を直接追従します。`animate.set_value(3 + 2j)` でドットが (-2, 1) から (3, 2) へ滑らかに移動します。
 
 ```python
-from real_time_manim import Scene, Dot, ComplexValueTracker, \
-    BLUE
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
@@ -169,7 +175,7 @@ class ComplexDemo(Scene):
 
 このコードの動作: `ComplexValueTracker(-2 + 1j)` は値をポイント座標として `[実部, 虚部, 0]` に格納し、青いドットの updater が直接 `move_to(ct.points)` を呼び出します。複素数が文字通り画面座標です。
 
-`ct.animate.set_value(3 + 2j)` は実部を -2 から 3 へ、虚部を 1 から 2 へ 1 秒かけて変化させ、青いドットは直線に沿って右上へ滑らかに飛びます。値の変更が終わると追従を停止し、`ct.get_value()`（`3+2j`）を出力します。
+`ct.animate.set_value(3 + 2j)` は実部を -2 から 3 へ、虚部を 1 から 2 へ 1.7 秒かけて変化させ、青いドットは直線に沿って右上へ滑らかに飛びます。値の変更が終わると追従を停止し、`ct.get_value()`（`3+2j`）を出力します。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/10-ValueTracker-complex.mp4" controls width="560"></video>
 

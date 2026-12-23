@@ -33,8 +33,15 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 4 つのクリップで、コンストラクタパラメータを一段階ずつ変更します：デフォルトのステージング、`show_coordinates=True`、両方のプレーンをオフ（基底ベクトルのみ）、そして `leave_ghost_vectors=True`（1 回のせん断でゴーストを確認）。
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorBase(LinearTransformationScene):
@@ -115,8 +122,15 @@ def apply_inverse_transpose(self, t_matrix: np.ndarray | list | tuple, **kwargs:
 1 つのせん断行列が 4 段階を巡回します：適用（水平せん断）→ 逆行列で元に戻す → 転置（縦せん断になる）→ 逆転置で元に戻す。連続 4 回の再生で、グリッドの変化方向が目に見えます。
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 上のキャプションテキストをアニメーション時間を消費せずに即座に交換
@@ -191,9 +205,16 @@ def apply_function(self, function: MappingFunction, added_anims: list[Animation]
 ```python
 import math
 import numpy as np
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 上のキャプションテキストをアニメーション時間を消費せずに即座に交換
@@ -287,17 +308,17 @@ def add_transformable_label(self, vector: Vector, label: MathTex | str, transfor
 上記のメソッドを連鎖させて 1 つの完全な「線形代数の授業」にします：タイトル → 単位正方形 → ベクトル → 座標行列 → 書き換え可能ラベル → 90° 回転、すべてが連動します。
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, DOWN, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # 上のキャプションテキストをアニメーション時間を消費せずに即座に交換
-    old_bg = getattr(cap, "background_rectangle", None)
-    if old_bg is not None:
-        cap.remove(old_bg)
-    cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # ComposeDemo 専用：add_title を上部に置くため、キャプションを下部に配置
     old_bg = getattr(cap, "background_rectangle", None)

@@ -1,8 +1,6 @@
 # RTM-Wiki（日本語マニュアル）
 
-> **この翻訳は 1 リビジョン遅れています。** 出力フォーマット（既定 1920×1080@60、320–7680 px / 1–240 fps まで設定可）などの新しい記述は英語版 [en_US](../en_US/README.md) とソースツリーが正です。
-
-Real-Time-Manim (RTM) の日本語マニュアルスナップショット: **123 ページ**、9 章、**354** 個のサンプルクリップ。
+Real-Time-Manim (RTM) の日本語マニュアルスナップショット: **123 ページ**、9 章、**352** 個の個別サンプルクリップ（ページ全体で **353** 箇所の動画埋め込み）。
 
 各 API は独自のセクションを持ち、それぞれにサンプル動画があります。引数表には「渡してよいもの / 渡すべきでないもの / 効果がない理由」が明記されています。
 
@@ -41,17 +39,17 @@ RTM-Wiki/
 
 ## サンプルの生成方法
 
-サンプルスクリプトは RTM 自体にのみ依存します（`fast_record_scene` はオフラインでレンダリングし、ウィンドウは不要です）。
+サンプルスクリプトは RTM 自体にのみ依存します（`fast_record_scene` はオフラインでレンダリングし、可視ウィンドウを表示しません）。
 
-```powershell
-# 1 ページ: ページ上のすべてのサンプルをレンダリングし、ページ動画に連結（../en_US/<chapter>/assets/RTM output に出力）
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
+```bash
+# 1 ページ: ページ上のすべてのサンプルをレンダリングし、ページ動画に連結（assets/RTM output/ に出力）
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py"
 
 # 単一のサンプルをレンダリング
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py" decimal
 ```
 
-- 出力は **1920×1080@60** に固定されます（`MLWindow(1920, 1080)` を書いたスクリプトは修正され、通知が表示されます。これは想定どおりです）。
+- 出力は既定で **1920×1080@60** です（`MLWindow(w, h, fps=)` で別の値を選べます：偶数辺長 320〜7680 px、整数 1〜240 fps。合法でも未テストの組み合わせは1行のヒントを表示し、範囲外の値は `OutputFormatError` を送出します）。
 - スクリプトの実行には、`PYTHONPATH` が real-time-manim リポジトリのルートを指している必要があります（またはそのリポジトリ内から実行します）。
 - 各ページの `<video>` は `../en_US/<chapter>/assets/RTM output` の下にあり、名前は `<page>-<sample>.mp4` です。
 

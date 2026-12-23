@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 同じシーンと同じアニメーションセットで、コンストラクタ引数を4つだけ入れ替えます。デフォルトの段階（`0.15`、`3×3`、右上）と、より強力なもの（`0.08`、`4×2.5`、左下）です。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # ズームなしでは読めない「小さくて密度の高い」ターゲット：小さなテキストとドット
@@ -106,8 +108,10 @@ def activate_zooming(self, animate: bool = False) -> None:
 同じシーンで `animate` パラメータだけを入れ替え、2つのクリップとして実行します。即座に表示 vs 登場アニメーションあり。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # ズームなしでは読めない「小さくて密度の高い」ターゲット：小さなテキストとドット
@@ -178,8 +182,10 @@ def get_zoom_factor(self) -> float:
 `activate_zooming(animate=True)` の中の3つのステップを手動で実行し、ペースを完全に制御し、最後に `get_zoom_factor()` を表示します。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # ズームなしでは読めない「小さくて密度の高い」ターゲット：小さなテキストとドット

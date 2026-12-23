@@ -42,8 +42,13 @@ Create(mobject, run_time=1.0, lag_ratio=1.0, **kwargs)
 1つのTextが`Animation`の共通引数の全セットを受け取ります。`lag_ratio=0.3`により文字がずれて1つずつ出現し、残りも1つずつ指定されています。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
@@ -112,8 +117,13 @@ Write(mobject, rate_func=linear, reverse=False, run_time=None, lag_ratio=None, *
 「Hello Manim」が`Write`で書き出されます。`run_time=1.5` / `lag_ratio=0.2`が長さに基づくデフォルトを上書きします。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
@@ -176,8 +186,13 @@ DrawBorderThenFill(mobject, run_time=2.0, stroke_width=2, stroke_color=None,
 オレンジ色の塗りつぶされた正方形が両方の段階を経ます。最初に`stroke_width=6`、`stroke_color=BLUE`で太い輪郭がストロークされ、その後一時停止してからオレンジ色で塗りつぶされます。
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, ORANGE, YELLOW, GREY_B, \
-    UP, DOWN, double_smooth, DrawBorderThenFill, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
@@ -241,8 +256,13 @@ RTM独自の**`Create`** / **`ShowPassingFlash`**はそのサブクラスでは*
 `ShowPartial(obj4, run_time=1.3, introducer=True)`が構築され、`Create`と共有する「一部を描く」効果を見るために一度再生されます（compatパッチのおかげでRTMで再生可能）。
 
 ```python
-from real_time_manim import Scene, Text, Circle, YELLOW, GREY_B, UP, DOWN, \
-    FadeIn, ShowPartial, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):

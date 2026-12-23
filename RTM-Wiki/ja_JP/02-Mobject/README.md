@@ -18,5 +18,5 @@
 | [08b-Updater-ユーティリティ.md](08b-アップデータユーティリティ-モジュールレベル.md) | always_redraw · always / f_always · always_shift / always_rotate · turn_animation_into_updater / cycle_animation |
 | [09-Updater-アニメーション.md](09-アップデーターアニメーションクラス-Scene.play-で直接再生.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
 | [10-ValueTracker.md](10-ValueTracker-アニメーション可能な数値.md) | ValueTracker 構築 · get_value / set_value / increment_value · interpolate · ComplexValueTracker |
-| [11-スクリーン・フレーム・バナー.md](11-画面フレームとブランドバナー.md) | ScreenRectangle · FullScreenRectangle · ManimBanner |
+| [11-スクリーン・フレーム・バナー.md](11-画面フレームとブランドバナー.md) | ScreenRectangle · FullScreenRectangle |
 | [11b-その他API.md](11b-APIの残り-低頻度だが公開されているもの.md) | get_image / show / save_image · sort / shuffle / invert · apply_to_family · get_start / get_end / get_start_and_end / get_pieces / point_from_proportion / proportion_from_point · mobject/utils.py レンダラー基底クラスファクトリ |

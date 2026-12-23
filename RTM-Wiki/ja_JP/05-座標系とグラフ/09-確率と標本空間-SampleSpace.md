@@ -60,7 +60,8 @@ RTM は汎用ベクトルフォールバックレンダラーを使用します�
 import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -108,10 +109,10 @@ class VerticalDemo(Scene):
 `divide_horizontally` は同じロジックの水平バージョンです。結果は `grid.horizontal_parts` に格納されます。このサンプルでは `[0.4, 0.25]` のみを与え、残りの 0.35 が3番目のブロックとして自動的に補完されます。
 
 ```python
-import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

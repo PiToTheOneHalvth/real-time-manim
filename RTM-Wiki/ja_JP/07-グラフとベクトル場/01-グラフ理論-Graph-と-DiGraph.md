@@ -36,9 +36,11 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 `vertex_config` / `edge_config` はどちらも「共通パラメータ + 項目ごとの上書き」の二重用途辞書です。共通キーはすべての頂点/辺に適用され、頂点名または `(u, v)` の辺タプルをキーとするエントリはその項目だけを上書きします。
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # 2行のパラメータ概要
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # 5つの頂点
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # 6つの辺
             layout="circular", layout_scale=2.4,               # 円形レイアウト、少し拡大
-            labels=True,                                       # パラメータ "labels"
-            label_fill_color=BLACK,                            # パラメータ "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # 共通の頂点スタイル
                            3: {"color": RED, "radius": 0.26}}, # 頂点3は個別に上書き
             edge_config={"stroke_width": 5, "color": BLUE,     # 共通の辺スタイル
                          (1, 3): {"stroke_width": 10,          # この辺は個別に上書き
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM ウィンドウを閉じる
 ```
 
-このコードの動作: 5頂点、6辺のリンググラフを構築します。各頂点は半径0.16の黄色いドット（頂点3はより大きな赤いドットに上書き）、各辺は幅5の青い線（`(1, 3)` の辺は幅10のオレンジの線に上書き）で、`labels=True` により各頂点に黒い数字ラベルが付けられます。`Create` がグラフ全体をストロークごとに描画します。
+このコードの動作: 5頂点、6辺のリンググラフを構築します。各頂点は半径0.16の黄色いドット（頂点3はより大きな赤いドットに上書き）、各辺は幅5の青い線（`(1, 3)` の辺は幅10のオレンジの線に上書き）です。`labels` には `{頂点: MathTex(..., font_size=20)}` を渡して小さな黒いカスタム数値ラベルを付け、数字が頂点の縁をぼかさずはっきり内側に収まるようにしています。`g.move_to(DOWN * 0.75)` はグラフ全体を下に移動し、2行のヘッダーに重ならないようにします。`Create` がグラフ全体をストロークごとに描画します。
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > 注意:
 >
 > - `vertex_config`/`edge_config` の「項目ごとの上書き」エントリは**全体置換であり、マージではありません**。頂点に `{color: RED}` と書くと、共通の `radius` はその頂点には適用されなくなります。
-> - `labels=True` のラベルは `MathTex` を経由します。白いドット上の黒いテキストが読みやすいので、`label_fill_color` を頂点と同じ色に設定しないでください。
+> - `labels=True` の既定は大きな `MathTex` の数字で、頂点が小さいと辺を覆ったりキャプションと重なったりします。サンプルのように `labels={頂点: MathTex(..., font_size=20)}` を渡して小さなラベルにし、明るい頂点には黒いテキストを使い、ラベルの色を頂点の色と同じにしないでください。
 
 ### layout — レイアウト（12種類の値のチートシート）
 
@@ -105,9 +108,11 @@ class GraphConfigDemo(Scene):
 同じグラフで `layout` のみを変更: `"circular"` はリング、`"spring"` は力指向（`layout_config={"seed": 7}` でランダム結果を固定し、両エンジンがフレームごとに一致）、`"partite"` は `partitions` に従って2列に分割。
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ DiGraph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]]
 同じ有向グラフを2回描画: デフォルトの先端と、`tip_config={"tip_length": 0.3, "tip_width": 0.26}` で一段階拡大した先端。
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,12 @@ GenericGraph.from_networkx(nxgraph: nx.Graph | nx.DiGraph, **kwargs)  # classmet
 
 ```python
 import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +264,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # パラメータ概要
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         nxg = nx.wheel_graph(7)   # networkx ホイールグラフ: 中心 0 と外周リング 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # 既存の networkx グラフ
             layout="spring", layout_config={"seed": 5},          # レイアウト名とランダムシード
-            labels=True, label_fill_color=BLACK,                # パラメータ "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # 共通の頂点スタイル
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM ウィンドウを閉じる
 ```
 
-このコードの動作: まず networkx で7頂点、12辺のホイールグラフ（中心1点と外周6点のリング）を構築し、それを `Graph.from_networkx(...)` で1ステップで manim グラフに変換します。スプリングレイアウト（シード5で結果固定）、小さな緑の頂点、黒い数字ラベル。`Create` がストロークごとに描画します。
+このコードの動作: まず networkx で7頂点、12辺のホイールグラフ（中心1点と外周6点のリング）を構築し、それを `Graph.from_networkx(...)` で1ステップで manim グラフに変換します。スプリングレイアウト（シード5で結果固定）、小さな緑の頂点、0〜6の小さな黒い数値ラベル。`g.move_to(DOWN * 0.65)` はグラフ全体を下に移動し、数字が隣の頂点に迫ったりヘッダーに触れたりしないようにします。`Create` がストロークごとに描画します。
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

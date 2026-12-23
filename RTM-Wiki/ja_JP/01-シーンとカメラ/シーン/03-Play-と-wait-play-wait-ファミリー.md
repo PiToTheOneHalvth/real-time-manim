@@ -28,7 +28,7 @@ def play(self, *args: Animation | Mobject | _AnimationBuilder, subcaption: str |
 from real_time_manim import (
     Scene,
     Square, Circle, Text,
-    YELLOW,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Write, linear,
 )
@@ -65,11 +65,15 @@ class PlayDemo(Scene):
 #RTM の Wait（real_time_manim.vulkan_bind からインポート）。manim の Wait と同じ引数
 class Wait(Animation):
     def __init__(self, run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs):
+        ...
 
 #manim の wait 形式（内部的にはすべて1つの再生になるため、最初に self.play = win.play を結線）
 def wait(self, duration: float = DEFAULT_WAIT_TIME, stop_condition: Callable[[], bool] | None = None, frozen_frame: bool | None = None) -> None:
+    ...
 def pause(self, duration: float = DEFAULT_WAIT_TIME) -> None:
+    ...
 def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -> None:
+    ...
 ```
 
 | 引数 | 型 | 既定値 | 説明 |
@@ -86,10 +90,10 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, YELLOW,
-    UP, DOWN,
-    FadeIn,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -107,9 +111,9 @@ class WaitDemo(Scene):
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #RTM形式：win.play(Wait(秒数))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #manim形式：self.play経由で転送され、1.0秒待機
+            self.wait(0.5)   #manim形式：self.play経由で転送され、0.5秒待機
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #画面をフリーズするポーズ、0.8秒待機
+            self.pause(0.3)   #画面をフリーズするポーズ、0.3秒待機
         else:
             self.wait_until(lambda: True, max_time=0.3)   #条件付き待機。条件は最初のフレーム後に真なので、待機は即終了
         win.close()   #RTMウィンドウを閉じる
@@ -160,9 +164,10 @@ Mobject レベルアップデータ（`mobject.add_updater`）も毎フレーム
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, RED,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

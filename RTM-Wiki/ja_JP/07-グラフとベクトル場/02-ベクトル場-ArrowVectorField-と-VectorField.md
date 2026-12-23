@@ -38,9 +38,11 @@ ArrowVectorField(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimC
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, \
-    RED, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowVectorFieldDemo(Scene):
@@ -71,12 +73,13 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # 引数 "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # サンプリンググリッド
             )
+        vf.shift(DOWN * 0.75)   # shift the field down, so the top arrows clear the parameter caption
         win.play(FadeIn(vf), run_time=1.5)   # 矢印場全体がフェードイン
         win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: `sin/cos`で位置→ベクトルの場関数を構築し、`x∈[-4,4]`、`y∈[-2.5,2.5]`のグリッド上に1単位ごとに1本の矢印をサンプリングします。
+このコードの動作: `sin/cos`で位置→ベクトルの場関数を構築し、`x∈[-4,4]`、`y∈[-2.5,2.5]`のグリッド上に1単位ごとに1本の矢印をサンプリングします。`vf.shift(DOWN * 0.75)` は場全体を下に移動し、最上段の矢印がヘッダーのキャプションの下に隙間を残すようにします。
 
 最初のセグメントではコンストラクタのデフォルト動作を使用します。矢印は大きさに応じて青→緑→黄→赤のグラデーションになり、長さはシグモイドで圧縮されます。
 
@@ -128,9 +131,11 @@ VectorField(func: Callable[[Point3D], Vector3D], color: ParsableManimColor | Non
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Line, ArrowVectorField, \
-    RED, ORANGE, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
@@ -144,13 +149,13 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
+            Text("red dot flows along the arrows; orange line = one step", font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # 2行のシグネチャラベル
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 場関数
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-3.3, 0.7, 0.8],
                               opacity=0.4)   # 背景として半透明の場
-        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
-        dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # 開始点
+        dot = Dot(radius=0.12, color=RED).move_to([1.5, -2.2, 0])   # starting point where the arrows point up-left
         win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # 場と赤いドットがフェードイン
         start = dot.get_center().copy()   # 開始点を記憶
         vf.nudge(dot, dt=1, substeps=20)   # 引数 "dt" / "substeps": 1回の大きなRK4ステップ（瞬時、アニメーションなし）
@@ -158,17 +163,17 @@ class NudgeDemo(Scene):
         win.play(Create(step), run_time=0.9)   # オレンジの線分が1ステップの変位を示す
         win.play(Wait(0.8))   # 0.8秒待機
         dot.add_updater(vf.get_nudge_updater(speed=1))   # 引数 "speed": 場に沿った連続的な流れに切り替え
-        win.play(Wait(3.2))   # 赤いドットが場に沿って2秒間流れる
+        win.play(Wait(2.0))   # 赤いドットが場に沿って2秒間流れる
         dot.clear_updaters()   # アップデータを外す。ドットは停止
         win.play(Wait(1.6))   # 1.6秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: `opacity=0.4` の矢印グリッドを背景にし、左下隅に赤いドットを配置します。
+このコードの動作: `opacity=0.4` の矢印グリッドを背景にし、`y_range=[-3.3, 0.7, 0.8]` で下にずらして3行のヘッダーの余白を確保します。赤いドットは `[1.5, -2.2]` に置かれ、そこでは矢印が一貫して左上を向いているため流れを追いやすくなっています。
 
-`vf.nudge(dot, dt=1, substeps=20)` は**ワンショット**です。ドットは新しい位置に直接ジャンプするため、開始点からこのステップの変位を示すオレンジの線分を手動で描きます。
+`vf.nudge(dot, dt=1, substeps=20)` は**ワンショット**です。ドットは矢印に沿って新しい左上の位置へ直接ジャンプするため、開始点からこのステップの変位を示すオレンジの線分を手動で描きます。
 
-その後 `add_updater(vf.get_nudge_updater(speed=1))` で連続モードに切り替わります。赤いドットは2秒間にわたって場の線に沿って曲がりくねり、`clear_updaters()` を1回呼ぶと停止します。
+その後 `add_updater(vf.get_nudge_updater(speed=1))` で連続モードに切り替わります。赤いドットは同じ場の線に沿って左上へ流れ続け（矢印の向きと一致し、フレームの外へは出ません）、`clear_updaters()` を1回呼ぶと停止します。
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-nudge.mp4" controls width="560"></video>
 
@@ -180,17 +185,19 @@ class NudgeDemo(Scene):
 
 ### start_submobject_movement / stop_submobject_movement — グループドリフト
 
-`ArrowVectorField` 全体に対して `start_submobject_movement(speed=1.5)` を呼び出すと（`StreamLines` も同様に動作します）、各矢印が場に沿って個別にドリフトします。`stop_submobject_movement()` で現在位置で停止します。
+`ArrowVectorField` 全体に対して `start_submobject_movement(speed=...)` を呼び出すと（`StreamLines` も同様に動作します）、各矢印が場に沿って個別にドリフトします。`stop_submobject_movement()` で現在位置で停止します。サンプルでは場を下にずらし、`speed=0.6` を使ってドリフトがキャプションの下かつフレーム内に収まるようにしています。
 
 #### サンプル: サブモブジェクトのグループドリフト
 
-やや疎らな緑の矢印グリッド: `start_submobject_movement(speed=1.5)` の後、すべての矢印が場に沿って2秒間一緒にドリフトし、その後 `stop_submobject_movement()` で停止します。
+やや疎らな緑の矢印グリッド（`y_range=[-2.6, 0.4, 1.0]`、全体を下にずらす）: `start_submobject_movement(speed=0.6)` の後、すべての矢印が場に沿って2秒間一緒にドリフトし、その後 `stop_submobject_movement()` で停止します。
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, ArrowVectorField, \
-    GREEN, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
@@ -199,21 +206,21 @@ class SubmobjectMoveDemo(Scene):
         win.scene = self   # "self"という名前のmanimシーンを"win"という名前のRTMウィンドウにバインド
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # ページタイトル
         win.play(Write(title), run_time=1.0)   # タイトルを書き出す
-        lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
+        lab = Text("vf.start_submobject_movement(speed=0.6) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # シグネチャラベル
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # ラベルが下からフェードイン
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # 場関数
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.6, 0.4, 1.0],
                               color=GREEN)   # やや疎らな緑の矢印グリッド
         win.play(FadeIn(vf), run_time=1.0)   # 矢印場全体がフェードイン
-        vf.start_submobject_movement(speed=1.5)   # 引数 "speed": すべての矢印が場に沿って一緒にドリフト
-        win.play(Wait(3.2))   # 3.2秒間ドリフト
+        vf.start_submobject_movement(speed=0.6)   # 引数 "speed": すべての矢印が場に沿って一緒にドリフト
+        win.play(Wait(2.0))   # 2秒間ドリフト
         vf.stop_submobject_movement()   # 現在位置で停止
-        win.play(Wait(1.6))   # 1.6秒待機
+        win.play(Wait(2.8))   # 2.8秒待機
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: グリッドステップを1.5に広げ、場全体を緑色にして疎らな矢印の配列を作ります。`start_submobject_movement(speed=1.5)` は**各矢印**に場に沿ったアップデータを取り付け、2秒間にわたって場全体が風に吹かれるように一斉にドリフトします。`stop_submobject_movement()` を1回呼ぶとすべて停止します。
+このコードの動作: グリッドステップを1.5に広げ、場全体を緑色にして疎らな矢印の配列を作ります。`start_submobject_movement(speed=0.6)` は**各矢印**に場に沿ったアップデータを取り付け、2秒間にわたって場全体が風に吹かれるように一斉にドリフトします。`stop_submobject_movement()` を1回呼ぶとすべて停止します。
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-submobject.mp4" controls width="560"></video>
 

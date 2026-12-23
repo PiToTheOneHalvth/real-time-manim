@@ -22,9 +22,14 @@ path_along_arc(arc_angle: float, axis: Vector3DLike = OUT) -> PathFuncType
 3つのレーンは同じ開始点と終了点 (同じ弦) を持ち、同時に出発します。上段のレーンは `path_along_arc(-TAU / 2)` で弦の上に膨らみ、中段はデフォルトの直線、下段は `path_along_arc(TAU / 2)` で弦の下に膨らみます。半回転の円弧は、弦を直径とするちょうど半円になります。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, Circle, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, TAU, path_along_arc, Transform, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
@@ -110,12 +115,17 @@ class PathArcDemo(Scene):
 
 #### サンプル: `adjacent_pairs` の閉じたエッジと3つの小さな数学関数
 
-左側では、4つの点の辺が `adjacent_pairs` によって1本ずつ描画されます。4番目の辺は自動的に最後の点から **最初の点に戻り**、四角形を閉じます。右側では、3行が `choose(5, 2)`、`clip(3.7, 0, 1)`、`sigmoid(0)` の実際の値を示し、最下行は `remove_list_redundancies` の重複除去結果です。
+左側では、4つの点の辺が `adjacent_pairs` によって1本ずつ描画されます。4番目の辺は自動的に最後の点から **最初の点に戻り**、四角形を閉じます。右側では、3行が `choose(5, 2)`（`\binom{5}{2} = 10` として組版）、`clip(3.7, 0, 1)`、`sigmoid(0)` の実際の値を示します。ヘッダー、3つの数式行、最下行の注はすべて `MathTex`（Typst 経路）で `\to` 矢印を使って組版されており、単純な ASCII の `->` ではありません。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, RED, \
-    YELLOW, GREY_B, TEAL, WHITE, UP, DOWN, LEFT, adjacent_pairs, choose, \
-    clip, sigmoid, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
@@ -127,7 +137,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #左側の4点 (不規則な四角形)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #左図のタイトル
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #4つの頂点
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #タイトルと頂点をまず配置
@@ -137,14 +148,14 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   #4本の辺を1本ずつ描画 (4本目は始点に戻る)
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #右側の3行の値
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   #3行の値がフェードイン
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   #最後の出現を保持する重複除去
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
         win.play(FadeIn(note), run_time=0.8)   #下部の注釈がフェードイン
         win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTM ウィンドウを閉じる

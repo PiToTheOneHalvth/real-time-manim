@@ -33,9 +33,14 @@ Uncreate(mobject, run_time=1.0, lag_ratio=1.0, remover=True,
 まず `Create` で青い正方形を描画し、その後5つの `Uncreate` 引数を1つずつ指定して逆再生で消去し、終了時にシーンから削除します。
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Uncreate, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UncreateDemo(Scene):
     def construct(self):
@@ -99,9 +104,14 @@ Unwrite(mobject, rate_func=linear, reverse=True, run_time=1.0, **kwargs)
 まず "Goodbye Manim" を書き出し、その後デフォルトでない `reverse=False` を使用して最初の文字から手で消去します。`run_time`/`lag_ratio` は自動値を明示的に上書きします。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Unwrite, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UnwriteDemo(Scene):
     def construct(self):
@@ -155,13 +165,18 @@ Add(*mobjects, run_time=0.0, **kwargs)
 
 > **戻り値**: `Add` インスタンス。
 
-#### サンプル: Successionタイムライン上で順序付けられたAdd、瞬時追加 vs 0.5秒ホールド
+#### サンプル: Successionタイムライン上で順序付けられたAdd、瞬時追加 vs 1.0秒ホールド
 
-黄色いボックス内の3つのドットが2つのバッチでシーンに入ります: 緑のドットは `run_time=0.0` で瞬時に追加され、0.4秒後に赤と青のドットが `Group` にラップされ、一緒に追加されて0.5秒間ホールドされます — すべて1つの `Succession` タイムライン上で順序付けられます。
+黄色いボックス内の3つのドットが2つのバッチでシーンに入ります: 緑のドットは `run_time=0.0` で瞬時に追加され、0.9秒後に赤と青のドットが `Group` にラップされ、一緒に追加されて1.0秒間ホールドされます — すべて1つの `Succession` タイムライン上で順序付けられます。
 
 ```python
-from real_time_manim import Scene, Text, Rectangle, Circle, BLUE, GREEN, RED, YELLOW, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class AddDemo(Scene):
@@ -184,14 +199,14 @@ class AddDemo(Scene):
             Succession(
                 Add(dot_a, run_time=0.0),           # 引数 "run_time=0.0": 瞬時に追加
                 Wait(0.9),                          # 0.9秒の間隔
-                Add(dot_b, dot_c, run_time=1.0),    # 2つ以上はGroupにラップ。run_time=0.5で0.5秒ホールド
+                Add(dot_b, dot_c, run_time=1.0),    # 2つ以上はGroupにラップ。run_time=1.0で1.0秒ホールド
             ),
         )
         win.play(Wait(1.6))   # 1.6秒停止
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 黄色いボックスが描画された後、1つの `Succession` が3つのステップを並べます — `Add(dot_a, run_time=0.0)` は緑のドットを瞬時にシーンに配置し(挿入が完了)、`Wait(0.4)` は0.4秒待機し、`Add(dot_b, dot_c, run_time=0.5)` は赤と青のドットを `Group` にラップして一緒に追加し、0.5秒間ホールドします。3つのドットはそれぞれのスロットに到達したときにのみ現れ、`run_time=0`(瞬時)と `run_time>0`(追加後にホールド)の対比が明確です。
+このコードの動作: 黄色いボックスが描画された後、1つの `Succession` が3つのステップを並べます — `Add(dot_a, run_time=0.0)` は緑のドットを瞬時にシーンに配置し(挿入が完了)、`Wait(0.9)` は0.9秒待機し、`Add(dot_b, dot_c, run_time=1.0)` は赤と青のドットを `Group` にラップして一緒に追加し、1.0秒間ホールドします。3つのドットはそれぞれのスロットに到達したときにのみ現れ、`run_time=0`(瞬時)と `run_time>0`(追加後にホールド)の対比が明確です。
 
 <video src="../../../en_US/03-Animations/Creation-and-Removal/assets/RTM output/02-Reverse-Removal-add.mp4" controls width="560"></video>
 
