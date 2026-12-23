@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 範圍 `[-4,4]×[-3,3]`、屏幕 `8×5`、去掉軸端箭頭、縮小軸上字號，再掛刻度數字、軸名稱並畫一條拋物線。
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ def add_coordinates(self, *axes_numbers: Iterable[float] | None | dict, **kwargs
 x 軸用 dict 把數值 1/2 映射成 "Mon"/"Tue"，y 軸用 list 只顯示 -2/0/2 三個數；不傳參數的軸保持默認數字。
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

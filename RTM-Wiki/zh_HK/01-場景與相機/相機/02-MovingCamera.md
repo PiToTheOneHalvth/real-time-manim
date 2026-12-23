@@ -48,7 +48,7 @@ def frame_center(self, frame_center: Point3DLike | Mobject) -> None:
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -63,19 +63,17 @@ class FrameScaleDemo(MovingCameraScene):
         b = Square(color=RED).set_stroke(width=4).shift(RIGHT * 2.5)   #右邊的目標
         info = MathTex(r"\text{frame: } %.2f \times %.2f"
                        % (cam.frame_height, cam.frame_width),
-                       font_size=44, color=WHITE).move_to(UP * 1.6)   #取景框的高和宽（用数学排版，乘号才好看；放画面里侧，推近后贴边会出画）
+                       font_size=44, color=WHITE).move_to(UP * 1.6)   #取景框的高和寬（用數學排版，乘號才好看；放畫面裏側，推近後貼邊會出畫）
         self.add(a, b, info)   #把兩個方塊和讀數放進場景
         win.play(FadeIn(a, b), run_time=1.0)   #兩個方塊淡入：此刻還是默認畫幅
-        win.play(Wait(0.9))   #停 1.6s
+        win.play(Wait(0.9))   #停 0.9s
         cam.frame_height = self.HEIGHT   #改高度
         cam.frame_width = self.HEIGHT * 16 / 9   #寬度按 16:9 跟着改：成對賦值才是等比縮放
         info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
                             % (cam.frame_height, cam.frame_width),
-                            font_size=44, color=WHITE).move_to(UP * 1.6))   #读数刷新
-        win.play(Wait(1.7))   #停 1.7s 看清放大后的画面
+                            font_size=44, color=WHITE).move_to(UP * 1.6))   #讀數刷新
+        win.play(Wait(1.7))   #停 1.7s 看清放大後的畫面
         win.close()   #關閉 RTM 窗口
-
-
 ```
 
 這段代碼在做什麼：第一段先按默認畫幅（`8.00 × 14.22`）顯示兩個相距 5 單位的方塊，然後把 `frame_height` 設成 4.0、`frame_width` 按 16:9 配成 7.11——兩個都賦值才是一次乾淨的等比放大，畫面瞬間變成 2 倍近景，讀數同步刷新。
@@ -113,7 +111,7 @@ def auto_zoom(self, mobjects: Iterable[Mobject], margin: float = 0, only_mobject
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -131,10 +129,6 @@ class AutoZoomAnimDemo(MovingCameraScene):
         win.play(cam.auto_zoom(group, margin=0.5), run_time=1.7)   #帶動畫地推近，恰好框住三個對象
         win.play(Wait(1.6))   #停 1.6s
         win.close()   #關閉 RTM 窗口
-
-
-
-
 ```
 
 這段代碼在做什麼：視頻依次是三段。

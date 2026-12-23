@@ -29,8 +29,12 @@ Succession(*animations, lag_ratio=1, **kwargs)
 三個方塊排開，一次 `play` 把"移動→移動→`Wait` 留白→變色"四段動作全部排進串行時間軸。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREEN, GREY_B, RED, YELLOW, \
-    UP, DOWN, LEFT, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
@@ -71,8 +75,12 @@ class SuccessionDemo(Scene):
 兩個圓依次上移，組級 `rate_func=smooth` 作用於整條串行時間軸。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, RED, BLUE, GREY_B, YELLOW, UP, \
-    DOWN, LEFT, RIGHT, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):

@@ -24,9 +24,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### 樣例：字號 / 顏色 / 換環境
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -34,7 +31,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TexDemo(Scene):
     def construct(self):
@@ -57,9 +57,6 @@ class TexDemo(Scene):
         win.play(Write(t3), FadeIn(cap('tex_environment="align*"', t3)), run_time=1.3)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 2：MathTex —— 純公式、可拆片段 =================================
 ```
 
 這段代碼在做什麼：
@@ -87,9 +84,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### 樣例：整串公式 / 顯式分片上色 / 整體樣式
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -97,7 +91,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class MathTexDemo(Scene):
     def construct(self):
@@ -123,9 +120,6 @@ class MathTexDemo(Scene):
         win.play(Write(m3), FadeIn(cap("color=ORANGE, font_size=44", m3)), run_time=1.5)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 3：SingleStringMathTex —— 單個公式串 ===========================
 ```
 
 這段代碼在做什麼：第一段直接寫一整串公式；第二段用 `{{ }}` 把 `x^2+y^2=z^2` 拆成五片並給 `x`/`y`/`z` 三片分別上紅綠藍；第三段是定積分，給 `color=ORANGE` 與 44 號字號。
@@ -149,9 +143,6 @@ def __init__(self, tex_string: str, font_size: float = 48, color: ParsableManimC
 #### 樣例：求和 / 整串上色 / 放大字號
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -159,7 +150,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class SingleStringDemo(Scene):
     def construct(self):

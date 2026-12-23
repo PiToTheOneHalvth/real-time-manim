@@ -18,5 +18,5 @@
 | [08b-更新器工具函數](08b-更新器工具函數.md) | always_redraw · always / f_always · always_shift / always_rotate · turn_animation_into_updater / cycle_animation |
 | [09-更新器動畫](09-更新器動畫.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
 | [10-ValueTracker](10-ValueTracker.md) | ValueTracker 構造 · get_value / set_value / increment_value · interpolate · ComplexValueTracker |
-| [11-屏幕框架與橫幅](11-屏幕框架與橫幅.md) | ScreenRectangle · FullScreenRectangle · ManimBanner |
+| [11-屏幕框架與橫幅](11-屏幕框架與橫幅.md) | ScreenRectangle · FullScreenRectangle |
 | [11b-低頻其餘API](11b-低頻其餘API.md) | get_image / show / save_image · sort / shuffle / invert · apply_to_family · get_start / get_end / get_start_and_end / get_pieces / point_from_proportion / proportion_from_point · mobject/utils.py 渲染器基類工廠 |

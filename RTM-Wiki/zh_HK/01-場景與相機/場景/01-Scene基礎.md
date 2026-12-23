@@ -28,13 +28,12 @@ def __init__(self, renderer: CairoRenderer | OpenGLRenderer | None = None, camer
 
 ```python
 import random
-
 from real_time_manim import (
     Scene,
-    Square, Text, VGroup,
+    Square, Text, MathTex, VGroup,
     BLUE, RED, GREEN, YELLOW, WHITE,
     UP, DOWN, LEFT, RIGHT,
-    FadeIn,
+    FadeIn, Create, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -93,7 +92,13 @@ def tear_down(self) -> None:
 `setup` 裏準備的方塊在 `construct` 裏被畫出來，就證明 `setup` 確實先跑；`tear_down` 裏的打印會在場景收尾時出現。
 
 ```python
-from real_time_manim import Scene, Square, Text, MathTex, Create
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -106,16 +111,16 @@ class LifeDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 場景，綁定給名為 “win” 的 RTM 窗口
-        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #on-screen title (Typst math typesetting)
+        title = MathTex(r"\text{setup} \to \text{construct}", font_size=40, color=YELLOW).to_edge(UP)   #屏幕標題（Typst 數學排版）
         self.add(title)   #把標題放進場景
         win.play(Create(self.square), run_time=1.5)   #畫出 setup() 裏準備好的方塊
         win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
-這段代碼在做什麼：`setup()` 裏創建一個藍色方塊，掛在 `self.square` 上；`construct()` 裏開一個 RTM 窗口、放一行標題，然後用 `Create` 把那個方塊畫出來，最後等 0.5 秒收工。
+這段代碼在做什麼：`setup()` 裏創建一個藍色方塊，掛在 `self.square` 上；`construct()` 裏開一個 RTM 窗口、放一行標題，然後用 `Create` 把那個方塊畫出來，最後等 1.6 秒收工。
 
-方塊能被畫出來，就説明 `setup()` 先於 `construct()` 執行。`tear_down()` 在場景收尾時跑，控制台會打出 `tear_down ran`——想驗證，跑一次看控制台。
+方塊能被畫出來，就説明 `setup()` 先於 `construct()` 執行。`tear_down()` 在場景收尾時跑，控制台會打出 `tear_down ran`——想驗證，跑一次看控制台。標題裏的箭頭改用 `MathTex(r"\text{setup} \to \text{construct}")`：RTM 會自動路由到內置 Typst 排版（無需安裝 LaTeX）。
 
 <video src="../../../zh_CN/01-场景与相机/场景/assets/RTM output/01-Scene基础-life.mp4" controls width="560"></video>
 
@@ -156,7 +161,13 @@ def time(self) -> float: ...
 方塊在動、時間在流逝，標籤跟着每幀刷新——這就是 `self.time` 隨出幀累加的直接證據。
 
 ```python
-from real_time_manim import Scene, Square, Text, UP, DOWN, RIGHT, linear
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TimeDemo(Scene):

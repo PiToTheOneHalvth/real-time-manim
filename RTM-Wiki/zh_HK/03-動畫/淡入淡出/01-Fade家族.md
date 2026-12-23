@@ -26,7 +26,7 @@ FadeIn(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 | `shift` | `np.ndarray \| None` | `None` | 淡入時的位移向量（從 `-shift` 處進入）。**能填** `UP`/`DOWN`/`LEFT`/`RIGHT`/任意向量；`None` 且未給 `target_position` 時為 `ORIGIN`（純透明度變化） |
 | `target_position` | `np.ndarray \| Mobject \| None` | `None` | 淡入的起點位置。**能填**座標或 mobject（取其**中心**，並自動算出 `shift = target_position - mobject.get_center()`） |
 | `scale` | `float` | `1` | 起始縮放倍數：從 `scale` 倍縮放回原大小的同時淡入。**能填**任意正數。2026-10-16 起對**葉子 VMobject**（`Circle`/`Square`/`Dot`）也生效（此前只對有子對象的容器生效、葉子被靜默忽略） |
-| `introducer` | `bool` | `False` | RTM 側**未固定**、可傳（默認 `False`）
+| `introducer` | `bool` | `False` | RTM 側**未固定**、可傳（默認 `False`） |
 | 其餘 | — | — | `Animation` 通用參數（`run_time=1.0`、`rate_func=smooth`、`lag_ratio=0`、`name`、`suspend_mobject_updating`、`reverse_rate_function`、`use_override`）。RTM 自有 `FadeIn` **不是 `Transform` 子類**，沒有 `path_arc` / `path_func` 這些形參（傳了會被 `**kwargs` 吞掉、無效） |
 
 > **返回**：`FadeIn` 實例。
@@ -38,9 +38,13 @@ FadeIn(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 同一行還把 `run_time` / `lag_ratio` / `name` 等 `Animation` 公共參數逐個點名，兩條 `FadeIn` 放進一個 `win.play` 一起播完。
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    smooth, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeInDemo(Scene):
@@ -48,14 +52,14 @@ class FadeInDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("01-FadeIn", font_size=34, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=1.0)   #写出标题
+        win.play(Write(title), run_time=1.0)   #寫出標題
+
         l1 = Text("FadeIn(mobject, shift=DOWN, scale=0.5, run_time=1.8,",
                   font_size=24, color=GREY_B)
         l2 = Text("        lag_ratio=0.0, name='FadeIn')",
                   font_size=24, color=GREY_B)
         l3 = Text("FadeIn(c, target_position=ORIGIN)", font_size=24, color=GREY_B)
-        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #两行 “FadeIn” 签名标签
-
+        lab1 = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #兩行 “FadeIn” 簽名標籤
         sq = Square(side_length=1.3, color=BLUE).next_to(lab1, DOWN, buff=0.6).shift(LEFT * 2.2)   #演示對象 “sq”
         ci = Circle(radius=0.6, color=GREEN).next_to(lab1, DOWN, buff=0.6).shift(RIGHT * 2.2)   #演示對象 “ci”
         win.play(FadeIn(lab1, shift=DOWN), run_time=0.9)   #標籤從下方淡入
@@ -113,17 +117,21 @@ FadeOut(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 
 #### 樣例：shift 飄出 / scale 縮出 / target_position 淡走
 
-本段把只含 `FadeOut` 呼叫的簽名標籤與兩個待淡出對象直接靜態擺進場景，再用兩條 `FadeOut` 分別演示（不再帶上上一段的 `FadeIn` 文案）：
+本段把只含 `FadeOut` 調用的簽名標籤與兩個待淡出對象直接靜態擺進場景，再用兩條 `FadeOut` 分別演示（不再帶上上一段的 `FadeIn` 文案）：
 
 - `FadeOut(sq, shift=UP, ...)` 讓方塊朝上飄走；
 - `FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)` 讓圓一邊縮到三成大一邊淡向中心。
 
-標籤上只出現 `FadeOut` 呼叫，留 0.9s 後開始淡出。
+標籤上只出現 `FadeOut` 調用，留 0.9s 後開始淡出。
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    linear, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeOutDemo(Scene):
@@ -135,11 +143,11 @@ class FadeOutDemo(Scene):
 
         l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
         l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
-        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
-        self.add(lab, sq, ci)
-        win.play(Wait(0.9))
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)   #只顯示本段的 FadeOut 簽名標籤
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)   #待淡出的對象 “sq”
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)   #待淡出的對象 “ci”
+        self.add(lab, sq, ci)   #演示對象先靜態進場景（本樣例的主角是 “FadeOut”）
+        win.play(Wait(0.9))   #留 0.9s 看清標籤與兩個待淡出對象
         win.play(
             FadeOut(sq,                              #“*mobjects” 之一
                     shift=UP,                        #參數 “shift”：朝上飄出
@@ -176,9 +184,13 @@ class FadeOutDemo(Scene):
 紅方塊先 `Create` 畫出來，然後 `AnimationGroup(FadeOut(x, shift=UP), FadeIn(ya, yb, shift=UP), lag_ratio=0.0)` 一條把它換成"黃圓 + 綠三角"。
 
 ```python
-from real_time_manim import Scene, Square, Circle, Triangle, Text, \
-    RED, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, \
-    AnimationGroup, Create, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SwapGroupDemo(Scene):

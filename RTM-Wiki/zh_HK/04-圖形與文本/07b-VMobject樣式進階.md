@@ -18,10 +18,6 @@ def set_opacity(self, opacity: float, family: bool = True) -> Self:
 #### 樣例：三檔不透明度 + `family` 兩種取值
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -29,7 +25,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class OpacityDemo(Scene):
     def construct(self):
@@ -62,9 +57,6 @@ class OpacityDemo(Scene):
         win.play(FadeIn(g2), FadeIn(cap2), run_time=1.0)   #子對象保持自己的 0.9
         win.play(Wait(1.6))   #停留對比兩組
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 2：set_sheen / set_sheen_direction —— 光澤漸變 ==================
 ```
 
 這段代碼在做什麼：第一行三個方塊分給 `opacity` 0.25 / 0.6 / 1.0，越右越實。
@@ -92,10 +84,6 @@ def set_sheen_direction(self, direction: Vector3DLike, family: bool = True) -> S
 #### 樣例：三檔強度 + 兩個方向 + 單獨改方向
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -103,7 +91,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SheenDemo(Scene):
     def construct(self):
@@ -134,9 +121,6 @@ class SheenDemo(Scene):
         win.play(Create(sq3), FadeIn(cap3), run_time=1.0)
         win.play(Wait(1.6))   #停留看漸變方向
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 3：make_smooth —— 折線變平滑曲線 ==============================
 ```
 
 這段代碼在做什麼：上面三個藍方塊只差 `factor`——0 是純色、0.6 有淡淡的高光、1.5 幾乎變成白到藍的漸變。
@@ -158,10 +142,6 @@ def make_smooth(self) -> Self:
 #### 樣例：同一條折線的原樣與平滑版並排
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -169,7 +149,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MakeSmoothDemo(Scene):
     def construct(self):
@@ -184,18 +163,15 @@ class MakeSmoothDemo(Scene):
         smoothed.make_smooth()   #把角點改成平滑錨點：折線變曲線
         raw.shift(DOWN * 1.4)   #上：原樣
         smoothed.shift(DOWN * 1.4)
-        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)   #說明放左側，避開與另一條重疊
-        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)   #說明放右側
+        cap1 = Text("jagged (raw)", font_size=20, color=GREY_B).next_to(raw, LEFT, buff=0.35)   #説明放左側，避開與另一條重疊
+        cap2 = Text("make_smooth()", font_size=20, color=GREEN).next_to(smoothed, RIGHT, buff=0.35)   #説明放右側
         win.play(Create(raw), FadeIn(cap1), run_time=1.2)   #先看折線
         win.play(Create(smoothed), FadeIn(cap2), run_time=1.2)   #再看平滑後的同一條路徑
         win.play(Wait(1.6))   #停留對比
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 4：make_jagged —— 平滑曲線改回折線 ============================
 ```
 
-這段代碼在做什麼：同一組頂點畫兩份——灰色那份保持折角，綠色那份調用 `make_smooth()`。兩條路徑先後畫出來，綠色那條在原來每個拐角處都鼓成了弧，這就是"折線變曲線"；頂點個數與位置都沒變，變的只是錨點模式。
+這段代碼在做什麼：同一組頂點畫兩份——灰色那份保持折角，綠色那份調用 `make_smooth()`。兩條路徑先後畫出來，綠色那條在原來每個拐角處都鼓成了弧，這就是"折線變曲線"；頂點個數與位置都沒變，變的只是錨點模式。兩條説明分別放在圖形左右兩側，避免疊字。
 
 <video src="../../zh_CN/04-图形与文本/assets/RTM output/07b-VMobject样式进阶-smooth.mp4" controls width="560"></video>
 
@@ -212,10 +188,6 @@ def make_jagged(self) -> Self:
 #### 樣例：同一個圓的原樣與"折線版"
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -223,7 +195,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MakeJaggedDemo(Scene):
     def construct(self):
@@ -243,9 +214,6 @@ class MakeJaggedDemo(Scene):
         win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   #再看同半徑的"折線圓"
         win.play(Wait(1.6))   #停留對比
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 5：pointwise_become_partial —— 沿路徑截取一段 ==================
 ```
 
 這段代碼在做什麼：兩個半徑相同的圓，右邊那個調用 `make_jagged()` 後輪廓變成多邊形（點數不變，每段之間不再平滑過渡），一眼看出它是在同一批點上切換錨點模式，而不是真的重建了一個多邊形。
@@ -269,10 +237,6 @@ def pointwise_become_partial(self, vmobject: VMobject, a: float, b: float) -> Se
 #### 樣例：四段四分之一 + 整條路徑
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -280,7 +244,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PartialDemo(Scene):
     def construct(self):
@@ -309,9 +272,6 @@ class PartialDemo(Scene):
         win.play(Create(whole), FadeIn(cap), run_time=1.0)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 6：get_stroke_width —— 讀出當前線寬 ============================
 ```
 
 這段代碼在做什麼：同一半徑的圓當源，四個"接收對象"分別 `pointwise_become_partial(src, a, b)`，於是每個只拿到四分之一段弧，字幕標着各自的 `[a, b]`。最後一條 `[0, 1]` 拿到整條路徑，弧長與源對象一致——這就是 `ShowPassingFlash` 一類"只顯現一段"效果的底層方法。
@@ -335,10 +295,6 @@ def get_stroke_width(self, background: bool = False) -> float:
 #### 樣例：讀線寬 → 改線寬 → 再讀
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -346,7 +302,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class GetWidthDemo(Scene):
     def construct(self):
@@ -372,9 +327,6 @@ class GetWidthDemo(Scene):
         win.play(FadeIn(info2), run_time=0.9)   #參數 “background=True”
         win.play(Wait(1.6))   #停留看讀數
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 7：set_cap_style —— 三種線端點樣式 ============================
 ```
 
 這段代碼在做什麼：先用 `stroke_width=4` 畫一條線，把 `get_stroke_width()` 的讀數打在字幕上（4.0）；接着 `set_stroke(width=14)` 把線加粗，同一個讀數變成 14.0；最後一行顯示 `background=True` 的讀數——它是"背景描邊"通道，這個對象從沒設置過，所以是 0.0。
@@ -396,10 +348,6 @@ def set_cap_style(self, cap_style: CapStyleType) -> Self:
 #### 樣例：三種端點樣式，粗線才看得清
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -407,7 +355,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class CapStyleDemo(Scene):
     def construct(self):
@@ -427,9 +374,6 @@ class CapStyleDemo(Scene):
             win.play(Create(ln), FadeIn(cap), run_time=1.0)   #三種端點依次出現
         win.play(Wait(1.6))   #停留對比
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 8：change_anchor_mode —— smooth / jagged 兩檔 =================
 ```
 
 這段代碼在做什麼：三條一樣長、一樣粗（`stroke_width=40`）的線，從上到下依次設成 `ROUND` / `BUTT` / `SQUARE`：圓頭兩端鼓成半圓，平頭正好停在端點，方頭往兩側各伸出半個線寬（所以看起來最長）。線細的時候這三種幾乎看不出差別，必須用粗線演示。
@@ -451,10 +395,6 @@ def change_anchor_mode(self, mode: Literal["jagged", "smooth"]) -> Self:
 #### 樣例：同一組頂點的平滑檔與折角檔
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -462,7 +402,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class AnchorModeDemo(Scene):
     def construct(self):
@@ -484,9 +423,6 @@ class AnchorModeDemo(Scene):
         win.play(Create(jagged), FadeIn(cap2), run_time=1.2)   #折角檔
         win.play(Wait(1.6))   #停留對比
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 9：apply_function —— 自定義形變與參考點 ========================
 ```
 
 這段代碼在做什麼：同一組頂點畫兩份，一份 `change_anchor_mode("smooth")`、一份 `"jagged"`，兩檔上下並排——綠色那條在拐角處是弧，橙色那條是硬折角；`make_smooth()` / `make_jagged()` 就是這兩個取值的封裝。
@@ -510,9 +446,6 @@ def apply_function(self, function: MappingFunction, *, about_point: Point3DLike 
 #### 樣例：四種逐點映射
 
 ```python
-import os
-import subprocess
-import sys
 import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
@@ -521,7 +454,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ApplyFunctionDemo(Scene):
     def construct(self):
@@ -546,7 +478,7 @@ class ApplyFunctionDemo(Scene):
         # —— 縮放 + 平移：p * 0.8 + UP * 0.4 ——
         c = Square(side_length=1.2, color=RED).set_fill(RED, 0.6).move_to([1.2, -1.4, 0])
         c.apply_function(lambda p: p * 0.8 + UP * 0.4)   #參數 “function”：縮放後再整體上移
-        cap3 = Text("function = p * 0.8 + UP*0.4", font_size=18, color=GREY_B).next_to(c, UP, buff=0.3)   #说明放上方：下方让给紫块
+        cap3 = Text("function = p * 0.8 + UP*0.4", font_size=18, color=GREY_B).next_to(c, UP, buff=0.3)   #説明放上方：下方讓給紫塊
         win.play(Create(c), FadeIn(cap3), run_time=1.0)   #縮小並上移
 
         # —— 只改一個座標：把 y 壓扁 ——

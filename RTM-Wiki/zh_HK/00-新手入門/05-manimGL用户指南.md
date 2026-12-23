@@ -1,6 +1,6 @@
 # ManimGL 用户指南
 
-如果你以前用 **ManimGL**（3b1b 的 `manimgl` 交互式版本）寫過動畫，本頁把它的各個函數在 real-time-manim 裏對應成什麼。RTM 和 manimGL 一樣是**實時渲染引擎**（manimGL 用 OpenGL，RTM 用 Vulkan，快 1.8–2.8 倍），但互動方式完全不同：RTM **沒有 `manimgl` 命令行、沒有中途 `embed`、沒有改代碼自動重載**，交互換成「幀預覽窗口」。
+如果你以前用 **ManimGL**（3b1b 的 `manimgl` 交互式版本）寫過動畫，本頁把它的各個函數在 real-time-manim 裏對應成什麼。RTM 和 manimGL 一樣是**實時渲染引擎**（manimGL 用 OpenGL，RTM 用 Vulkan，快約 1.9–2.8 倍），但互動方式完全不同：RTM **沒有 `manimgl` 命令行、沒有中途 `embed`、沒有改代碼自動重載**，交互換成「幀預覽窗口」。
 
 ## 函數對照表
 
@@ -9,12 +9,12 @@
 | `manimgl scene.py`（彈窗口播動畫） | 腳本直接跑 `construct`，或 `FramePreview(S).run()` | RTM 的窗口由 `MLWindow` 在 `construct` 裏創建 |
 | `manimgl scene.py -w`（寫視頻） | `fast_record_scene(S, out_path="out.mp4")` | 離線快速出片，幀級精確 |
 | `manimgl scene.py -w -o`（寫完自動打開） | 出片後自己打開 mp4 | 沒有自動打開 |
-| `-l / -m / -h` 畫質檔 | 無 | 只有 1920×1080@60 一檔 |
+| `-l / -m / -h` 畫質檔 | 無 | RTM 不分檔位：默認 1920×1080@60，用 `MLWindow(w, h, fps=)` 或 `fast_record_scene(..., width=, height=, fps=)` 直接指定 |
 | `self.embed()`（中途掉進 Python REPL） | 無 | 想要「停在某一幀」用 `FramePreview` 跳幀 |
 | `self.wait()` 彈出輸入框 | `FramePreview` 的 `p`（播放）/ `s`（存 PNG）/ `q`（退出） | 沒有場景內的輸入框 |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | 保留；但只在正向播放時生效（跳幀時不安全） |
 | 改代碼自動重載（live edit） | 無 | 改完重跑腳本 |
-| `%%manim -w` IPython magic | 無 | 在腳本裏跑，不用 magic |
+| `%%manim -w` IPython magic | 無 | 在腳本里跑，不用 magic |
 | `config.renderer = "opengl"` | 無 | RTM 固定 Vulkan，沒得選 |
 | `-s, --skip_animations`（跳到結尾） | `FrameServer.save_frame(fs.duration, path)` | 任意幀 O(1) 直達，含最後一幀 |
 | `gui` 面板（pyqt 控件） | 無 | 控制條只有幀預覽那一條（輸入框 / 滑塊） |
@@ -34,9 +34,9 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口（默認 1920×1080@60；w、h、fps= 選別的）
         win.scene = self   #把場景綁定給窗口（必須）
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.7)   #淡入一個圓，時長1秒
-        win.play(circle.animate.shift(RIGHT * 3), run_time=1.7)   #圓向右移
-        win.play(Wait(1.6))   #等待0.5秒
+        win.play(FadeIn(circle), run_time=1.7)   #淡入一個圓，時長1.7秒
+        win.play(circle.animate.shift(RIGHT * 3), run_time=1.7)   #圓向右移，時長1.7秒
+        win.play(Wait(1.6))   #等待1.6秒
         win.close()   #關閉窗口（必須，否則視頻不落盤）
 
 fast_record_scene(MyScene, "my_scene.mp4")#導出到項目目錄下的 my_scene.mp4

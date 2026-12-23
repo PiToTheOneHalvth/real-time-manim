@@ -31,8 +31,13 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 取景框 `self.camera.frame` 只在 `camera_class` 是 `MovingCamera`（默認）時存在；換成普通 `Camera`，`frame` 就沒有了，推拉搖移整段失效。
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -47,14 +52,14 @@ class CameraClassDemo(MovingCameraScene):
         left = Square(color=BLUE, side_length=2).shift(LEFT * 4)   #創建一個藍色方塊，放在畫面左側
         right = Square(color=RED, side_length=2).shift(RIGHT * 4)   #創建一個紅色方塊，放在畫面右側
         head = VGroup(
-            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   #第一行：當前相機類名
+            Text(type(self.camera).__name__, font_size=16, color=YELLOW),   #第一行：當前相機類名（放進 side=2 方塊內不溢邊）
             Text("frame=%s" % hasattr(self.camera, "frame"), font_size=12, color=GREEN),   #第二行：有沒有取景框
         ).arrange(DOWN, buff=0.08)   #兩行文字上下排好
         head.move_to(left)   #把兩行文字放進左邊方塊裏，鏡頭推近時它們也跟着放大
         self.add(left, right, head)   #把三個對象放進場景
         win.play(FadeIn(left), run_time=0.9)   #淡入左邊的方塊
         if hasattr(self.camera, "frame"):   #只有 “MovingCamera” 才有 “frame”，普通 “Camera” 走不進這個分支
-            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   #取景框縮到 4 並移到左邊 = 推近
+            win.play(self.camera.frame.animate.set(width=5.5).move_to(left), run_time=1.5)   #取景框縮到 5.5 並移到左邊 = 推近
             win.play(self.camera.frame.animate.set(width=14.0).move_to(ORIGIN), run_time=1.5)   #取景框放大到 14 並回中 = 拉回全景
         win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
@@ -62,7 +67,7 @@ class CameraClassDemo(MovingCameraScene):
 
 這段代碼在做什麼：先開一個 RTM 窗口、把當前場景綁上去，然後在畫面左右各放一個方塊，並把「現在用的是哪個相機」和「這個相機有沒有取景框」兩行字放進左邊的方塊裏。
 
-播放時先淡入左邊的方塊，接着判斷 `self.camera` 有沒有 `frame`：有就把取景框縮到 4 並移到左邊方塊（推近），再放大到 14 回到正中（拉回全景）；沒有就什麼都不做，直接等 0.5 秒收工。所以把 `CAM` 改成 `Camera` 再跑一次，推拉會整段不發生，兩行字也從 `frame=True` 變成 `frame=False`。
+播放時先淡入左邊的方塊，接着判斷 `self.camera` 有沒有 `frame`：有就把取景框縮到 5.5 並移到左邊方塊（推近），再放大到 14 回到正中（拉回全景）；沒有就什麼都不做，直接等 1.6 秒收工。所以把 `CAM` 改成 `Camera` 再跑一次，推拉會整段不發生，兩行字也從 `frame=True` 變成 `frame=False`。
 
 <video src="../../../zh_CN/01-场景与相机/专用场景/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
@@ -78,9 +83,13 @@ class CameraClassDemo(MovingCameraScene):
 
 ```python
 import random
-
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -96,11 +105,11 @@ class RandomSeedDemo(MovingCameraScene):
         order = [0, 1, 2, 3, 4]   #準備一個 0~4 的下標列表
         random.shuffle(order)   #洗牌；洗牌結果由構造參數 “random_seed” 決定
         colors = [BLUE, RED, GREEN, YELLOW, WHITE]   #五種顏色
-        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #按洗牌后的下标创建方块
-        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #从左到右排成一行，颜色顺序 = 洗牌顺序
-        order_txt = Text("洗牌顺序 = %s" % " ".join(str(i) for i in order),
-                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #把顺序也写出来，一眼能对上
-        self.add(tag, g, order_txt)   #把标签、这一行方块和顺序说明放进场景
+        g = VGroup(*[Square(color=colors[i], side_length=1.1) for i in order])   #按洗牌後的下標創建方塊
+        g.arrange(RIGHT, buff=0.3).next_to(tag, DOWN, buff=1.0)   #從左到右排成一行，顏色順序 = 洗牌順序
+        order_txt = Text("洗牌順序 = %s" % " ".join(str(i) for i in order),
+                         font_size=24, color=WHITE).next_to(g, DOWN, buff=0.7)   #把順序也寫出來，一眼能對上
+        self.add(tag, g, order_txt)   #把標籤、這一行方塊和順序説明放進場景
         print("random_seed=%d 洗牌順序 =" % self.SEED, order)   #把順序打到控制台，方便對照
         win.play(FadeIn(g), run_time=1.0)   #整行淡入
         win.play(Wait(1.6))   #進行 1.6s 的等待
@@ -142,12 +151,17 @@ class RandomSeedDemo(MovingCameraScene):
 `set(width=...)` 只改縮放、`move_to(...)` 只改中心，兩者分工明確；`save_state()` + `Restore(...)` 把鏡頭拉回初始全景。
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):
-    WIDTH = 4.0   #取景框寬度：改成 2.0 看更近的一檔，改成 14.0 就是全景
+    WIDTH = 4.0   #取景框寬度：4.0 推近檔 / 3.6 更近檔 / 14.0 全景（三個子類共用）
 
     def construct(self):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
@@ -177,17 +191,17 @@ class FrameDemo(MovingCameraScene):
 
 這段代碼在做什麼：先在左右各放一個方塊、底部放一個跟着鏡頭走的寬度標籤，打印取景框的初始尺寸（`height=8.0`、`width=14.222`），然後 `save_state()` 記住全景。
 
-之後依次走三步——只改 `width`（畫面中心不動，只推拉）、只改 `move_to`（縮放比例不變，只搖移）、`Restore` 一次性回到最初的全景，最後等 0.5 秒收工。控制台會打印推拉前後的尺寸，能看到寬度變成了 `WIDTH`，高度按 16:9 自動跟着變。
+之後依次走三步——只改 `width`（畫面中心不動，只推拉）、只改 `move_to`（縮放比例不變，只搖移）、`Restore` 一次性回到最初的全景，最後等 1.6 秒收工。控制台會打印推拉前後的尺寸，能看到寬度變成了 `WIDTH`，高度按 16:9 自動跟着變。
 
 <video src="../../../zh_CN/01-场景与相机/专用场景/assets/RTM output/01-MovingCameraScene-camera_frame.mp4" controls width="560"></video>
 
 > 提醒：取景框是 16:9，`set(width=...)` 會自動算好 `height`（`width=4` → `height=2.25`），所以**不要**自己去改 `height`，否則畫幅比例會亂。
 >
-> 推近也別太狠——`width` 小到一個對象都裝不下時，整屏就是黑的；樣例把兩個方塊放在 `±1.5`，就是為了讓 `width=2.0` 時畫面裏還有東西。
+> 推近也別太狠——`width` 小到一個對象都裝不下時，整屏就是黑的；樣例把兩個邊長 0.9 的方塊放在 `±0.55`，推近檔 `width=4.0`、更近檔 `width=3.6`（輸出沿用 `frame_width_2` 的內部場景名）都能完整留在畫面裏，哪一檔更近就由這兩個子類給出。
 >
 > 寬度標籤釘在取景框底部、並按取景框寬度縮放，所以無論怎麼推拉，它在屏幕上看起來一樣大。
 
-三種取景框寬度渲染出的畫面內容各不相同；每段裏 `move_to(a)` 只移動中心，`Restore` 再把縮放和中心一起復位。
+三種取景框寬度（14.0 全景、4.0 推近、3.6 更近）渲染出的畫面內容各不相同；每段裏 `move_to(a)` 只移動中心，`Restore` 再把縮放和中心一起復位。
 
 ---
 

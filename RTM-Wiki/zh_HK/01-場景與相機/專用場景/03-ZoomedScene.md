@@ -22,7 +22,7 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 | `zoomed_display_corner_buff` | `float` | `DEFAULT_MOBJECT_TO_EDGE_BUFFER`（`0.4`） | 小窗與邊角的間距；**能填**正數，樣例 2 用了 `0.3` |
 | `zoomed_camera_config` | `dict` | `{"default_frame_stroke_width": 2, "background_opacity": 1}` | 放大相機（取景框）配置，一般不改 |
 | `zoomed_camera_image_mobject_config` | `dict` | `{}` | 小窗圖像 `ImageMobject` 的配置，一般留空 |
-| `zoomed_camera_frame_starting_position` | `Point3DLike` | `ORIGIN` | 放大取景框初始位置（決定剛開啓時放大哪兒）；可以改，但樣例裏用 `frame.move_to()` 現場挪 |
+| `zoomed_camera_frame_starting_position` | `Point3DLike` | `ORIGIN` | 放大取景框初始位置（決定剛開啓時放大哪兒）；可以改，樣例 2 把它設成 `LEFT * 2 + DOWN * 0.8`（目標處），讓 `animate=True` 的入場動畫直接收攏到目標、播完不瞬移 |
 | `zoom_factor` | `float` | `0.15` | 放大倍數的倒數：取景框尺寸 = 小窗 × `zoom_factor`，**越小放得越大**；**能填** `0.05` ~ `0.5`，樣例對比 `0.15` 與 `0.08` |
 | `image_frame_stroke_width` | `float` | `3` | 小窗白色邊框線寬；**能填** `0`（無邊框）~ `6` |
 | `zoom_activated` | `bool` | `False` | **不建議手動填**：由 `activate_zooming()` 管理，手動置 `True` 只會跳過註冊步驟直接出錯 |
@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 同一個場景、同一套動畫，只換四個構造參數：默認檔（`0.15`、`3×3`、右上角）和狠檔（`0.08`、`4×2.5`、左下角）。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   #一個“小而密”的目標：字小、點也小，不放大看不清
@@ -45,6 +47,7 @@ def make_target():   #一個“小而密”的目標：字小、點也小，不�
         Dot(radius=0.04, color=GREEN),              #兩個小圓點
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   #擺到畫面左下偏中的位置
+
 
 class ZoomBase(ZoomedScene):
     LABEL = ""   #子類填本段的標題文字
@@ -60,19 +63,15 @@ class ZoomBase(ZoomedScene):
         self.add(target)   #放進場景（這時小得看不清）
         corner = self.KW.get("zoomed_display_corner", UP + RIGHT)   #小窗在哪一角
         cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(
-            DOWN if corner[1] > 0 else UP)   #说明放在小窗的对侧，免得被方格挡字
+            DOWN if corner[1] > 0 else UP)   #説明放在小窗的對側，免得被方格擋字
         self.add(cap)   #放進場景（2D 場景裏文字默認就釘在屏幕上）
         self.activate_zooming(animate=False)   #開啓放大：小窗瞬間出現，不播動畫
         self.zoomed_camera.frame.move_to(target)   #把放大鏡的取景框套到目標上
-        win.play(Wait(1.5))   #停 2.4s 看放大結果
+        win.play(Wait(1.5))   #停 1.5s 看放大結果
         win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   #目標右移，滑出取景框
         win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #取景框再追過去
         win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
-
-
-
-
 ```
 
 這段代碼在做什麼：兩段各放一個小到看不清的目標（小字 + 兩個小圓點），`activate_zooming(animate=False)` 讓小窗瞬間出現，再把放大取景框 `move_to` 套到目標上——小窗裏立刻顯示放大的畫面。接着目標右移滑出取景框（小窗裏變空白），取景框再 `animate.move_to` 追過去重新對準。
@@ -106,8 +105,10 @@ def activate_zooming(self, animate: bool = False) -> None:
 同一場景只換 `animate` 一個參數，各跑一段：瞬間出現 vs 帶入場動畫。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   #一個“小而密”的目標：字小、點也小，不放大看不清
@@ -117,14 +118,17 @@ def make_target():   #一個“小而密”的目標：字小、點也小，不�
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   #擺到畫面左下偏中的位置
 
+
 class ZoomActivateBase(ZoomedScene):
     ANIMATE = False   #子類改 True，看小窗的入場動畫
     LABEL = ""        #子類填本段的標題文字
 
     def __init__(self, **kwargs):
+        #取景框初始就擺在目標位置（make_target 的 LEFT * 2 + DOWN * 0.8），
+        #這樣 animate=True 的推近動畫直接朝目標收攏，播完不用瞬移過去
         super().__init__(zoom_factor=0.15,
                          zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8,
-                         **kwargs)   #兩個類共用同一 zoom_factor，只比 animate
+                         **kwargs)   #兩個類共用同一 zoom_factor / 起始位置，只比 animate
 
     def construct(self):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
@@ -132,21 +136,17 @@ class ZoomActivateBase(ZoomedScene):
         self.play = win.play   #animate=True 時 activate_zooming 內部會調 self.play，先接到窗口上
         target = make_target()   #要放大的小目標
         self.add(target)   #放進場景
-        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   #小窗默认在右上角，说明放底部就不会被挡
+        cap = Text(self.LABEL, font_size=28, color=YELLOW).to_edge(DOWN)   #小窗默認在右上角，説明放底部就不會被擋
         self.add(cap)   #放進場景
         self.activate_zooming(animate=self.ANIMATE)   #False=小窗瞬間出現；True=先“推進鏡頭”再讓小窗彈出
         self.zoomed_camera.frame.move_to(target)   #把放大鏡的取景框套到目標上
-        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #目标右移：小窗里的画面跟着动
+        win.play(target.animate.shift(RIGHT * 1.1), run_time=2.0)   #目標右移：小窗裏的畫面跟着動
         win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   #取景框追上去
-        win.play(Wait(1.6))   #停 1.6s 看放大结果
+        win.play(Wait(1.6))   #停 1.6s 看放大結果
         win.close()   #關閉 RTM 窗口
-
-
-
-
 ```
 
-這段代碼在做什麼：基類把 `zoom_factor` 固定在 `0.15`，只讓子類切換 `ANIMATE`。第一段 `animate=False`：小窗一幀出現，直接把取景框套到目標上就開始放大；第二段 `animate=True`：先播"鏡頭推進"（取景框從全屏縮回放大尺寸），再播"小窗彈出"（小窗從角上展開出來），動畫放完才對準目標。
+這段代碼在做什麼：基類把 `zoom_factor` 固定在 `0.15`，並把取景框初始位置就放在目標處（`zoomed_camera_frame_starting_position=LEFT * 2 + DOWN * 0.8`），只讓子類切換 `ANIMATE`。第一段 `animate=False`：小窗一幀出現，取景框本來就在目標上，直接開始放大；第二段 `animate=True`：先播"鏡頭推進"（取景框從全屏平滑收攏到目標處的放大尺寸），再播"小窗彈出"（小窗從目標處展開到右上角），動畫播完取景框仍停在目標上、不需要瞬移。
 
 兩段最終畫面一致，差別只在小窗怎麼登場。
 
@@ -154,7 +154,7 @@ class ZoomActivateBase(ZoomedScene):
 
 > 提醒：`animate=True` 時 `activate_zooming` 內部會連播兩個動畫，RTM 裏必須先寫 `self.play = win.play`，否則動畫不播。
 >
-> `activate_zooming` 之前小窗還沒註冊進主相機，畫面裏根本看不到它，所以 `frame.move_to(target)` 一定要放在它**之後**。兩個子類只差一個布爾值，可以對照着改 `ANIMATE` 重跑。
+> `activate_zooming` 之前小窗還沒註冊進主相機，畫面里根本看不到它，所以取景框/小窗的後續操作要放在它**之後**；樣例把起始位置設在目標處，隨後的 `frame.move_to(target)` 只是對齊、不再瞬移。兩個子類只差一個布爾值，可以對照着改 `ANIMATE` 重跑。
 
 ### get_zoom_in_animation / get_zoomed_display_pop_out_animation / get_zoom_factor
 
@@ -178,8 +178,10 @@ def get_zoom_factor(self) -> float:
 手動完成 `activate_zooming(animate=True)` 內部的三步，節奏完全自己控制，最後打印 `get_zoom_factor()`。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   #一個“小而密”的目標：字小、點也小，不放大看不清
@@ -188,6 +190,7 @@ def make_target():   #一個“小而密”的目標：字小、點也小，不�
         Dot(radius=0.04, color=GREEN),              #兩個小圓點
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   #擺到畫面左下偏中的位置
+
 
 class ManualZoomDemo(ZoomedScene):
     def __init__(self, **kwargs):

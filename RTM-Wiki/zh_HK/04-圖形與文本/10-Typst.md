@@ -29,9 +29,6 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 #### 樣例：字號 / 顏色描邊 / 前置定義 / 不居中 + 高度
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -39,7 +36,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TypstDemo(Scene):
     def construct(self):
@@ -69,9 +69,6 @@ class TypstDemo(Scene):
         win.play(Write(t4), FadeIn(cap("height=1.2", t4)), run_time=1.2)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 2：TypstMath —— 只寫數學表達式 =================================
 ```
 
 這段代碼在做什麼：四個 `Typst` 對象各演示一組參數。
@@ -99,9 +96,6 @@ def __init__(self, math_expression: str, **kwargs) -> None:
 #### 樣例：求和 / 積分 / 矩陣 / 根號
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -109,7 +103,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TypstMathDemo(Scene):
     def construct(self):
@@ -120,7 +117,7 @@ class TypstMathDemo(Scene):
 
         # —— 默認：直接寫表達式（自動包成塊級/顯示式 $ ... $，不是行內公式）——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   #參數 “math_expression”
-        win.play(Write(m1), FadeIn(cap("TypstMath(显示式求和公式)", m1)), run_time=1.5)
+        win.play(Write(m1), FadeIn(cap("TypstMath(顯示式求和公式)", m1)), run_time=1.5)
 
         # —— 其餘參數透傳給 Typst：color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,
@@ -134,9 +131,6 @@ class TypstMathDemo(Scene):
         win.play(Write(m4), FadeIn(cap("sqrt(2)", m4)), run_time=1.3)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 3：自動路由 —— MathTex 在 RTM 下走 Typst ======================
 ```
 
 這段代碼在做什麼：
@@ -164,9 +158,6 @@ MathTex(r"\frac{a}{b} + \sqrt{x}")   # RTM 下內部轉 Typst 排版
 #### 樣例：`MathTex` / `TypstMath` 同式對照 / 片段上色
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -174,7 +165,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class AutoRouteDemo(Scene):
     def construct(self):

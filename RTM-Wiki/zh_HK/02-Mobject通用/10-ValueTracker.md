@@ -41,8 +41,10 @@ def increment_value(d_value: float) -> Self
 頂部讀數實時顯示 tracker 的值：動畫 0→5、動畫 -2、`+= 2` 瞬間改值；再打印各種算術運算的結果（全是**新對象**）。
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
@@ -50,7 +52,7 @@ class BasicDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         tracker = ValueTracker(0.0)   #初始值 0
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #读数标签：放在画面正中，一眼能盯住
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #讀數標籤：放在畫面正中，一眼能盯住
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   #每幀讀值顯示
         self.add(lbl, tracker)   #tracker 必須進場景才會被驅動
         win.play(tracker.animate.set_value(5.0), run_time=1.5)   #動畫式改值：0 → 5
@@ -92,8 +94,10 @@ def interpolate(mobject1: Mobject, mobject2: Mobject, alpha: float,
 動畫到 4 後，`interpolate(ValueTracker(0), ValueTracker(2), 0.5)` 瞬間把值設為 1.0（0 與 2 的中點）——讀數一幀跳變。
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP, straight_path
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -101,7 +105,7 @@ class InterpolateDemo(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         tracker = ValueTracker(0.0)   #數值追蹤器
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #读数标签：放在画面正中，一眼能盯住
+        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(1.6).move_to(ORIGIN)   #讀數標籤：放在畫面正中，一眼能盯住
         lbl.add_updater(lambda d: d.set_value(round(float(tracker.get_value()), 2)))   #每幀讀值顯示
         self.add(lbl, tracker)   #進場景
         win.play(tracker.animate.set_value(4.0), run_time=1.2)   #先動畫到 4.0
@@ -142,8 +146,10 @@ def ComplexValueTracker(value: float = 0, **kwargs: Any) -> None
 `ComplexValueTracker(-2 + 1j)` 起步，一個藍點用 updater 直接跟着 `ct.points`；`animate.set_value(3 + 2j)` 讓點從 (-2, 1) 平滑走到 (3, 2)。
 
 ```python
-from real_time_manim import Scene, Dot, ComplexValueTracker, \
-    BLUE
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
@@ -153,12 +159,12 @@ class ComplexDemo(Scene):
         ct = ComplexValueTracker(-2 + 1j)   #複數追蹤器：值內部存成 [實部, 虛部, 0]
         cdot = Dot(color=BLUE, radius=0.12)   #藍點
         cdot.add_updater(lambda x: x.move_to(ct.points))   #點直接跟着內部座標走
-        lab = Text("z = -2.0 +1.0i", font_size=44, color=YELLOW).move_to(UP * 2.6)   #复数读数
+        lab = Text("z = -2.0 +1.0i", font_size=44, color=YELLOW).move_to(UP * 2.6)   #複數讀數
         lab.add_updater(lambda m: m.become(
             Text("z = %.1f %+.1fi" % (ct.get_value().real, ct.get_value().imag),
-                 font_size=44, color=YELLOW).move_to(UP * 2.6)))   #每帧把实部/虚部写出来
-        self.add(cdot, ct, lab)   #进场景
-        win.play(ct.animate.set_value(3 + 2j), run_time=1.7)   #动画式改值：点从 (-2, 1) 走到 (3, 2)
+                 font_size=44, color=YELLOW).move_to(UP * 2.6)))   #每幀把實部/虛部寫出來
+        self.add(cdot, ct, lab)   #進場景
+        win.play(ct.animate.set_value(3 + 2j), run_time=1.7)   #動畫式改值：點從 (-2, 1) 走到 (3, 2)
         cdot.clear_updaters()   #停掉跟隨
         print("ct.get_value() =", ct.get_value())   #3+2j
         #無法演示：ct * 1j / ct + 1 等算術運算
@@ -169,7 +175,7 @@ class ComplexDemo(Scene):
 
 這段代碼在做什麼：`ComplexValueTracker(-2 + 1j)` 的值以 `[實部, 虛部, 0]` 存在點座標裏，藍點的 updater 直接 `move_to(ct.points)`——複數就是畫面座標。
 
-`ct.animate.set_value(3 + 2j)` 在 1 秒裏把實部從 -2 拖到 3、虛部從 1 拖到 2，藍點沿直線平滑飛到右上；改值完成後停掉跟隨、打印 `ct.get_value()`（`3+2j`）。
+`ct.animate.set_value(3 + 2j)` 在 1.7 秒裏把實部從 -2 拖到 3、虛部從 1 拖到 2，藍點沿直線平滑飛到右上；改值完成後停掉跟隨、打印 `ct.get_value()`（`3+2j`）。
 
 <video src="../../zh_CN/02-Mobject通用/assets/RTM output/10-ValueTracker-complex.mp4" controls width="560"></video>
 

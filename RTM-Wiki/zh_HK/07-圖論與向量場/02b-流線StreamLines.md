@@ -38,13 +38,15 @@ StreamLines(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimColor 
 
 #### 樣例：create 逐條隨機順序畫出
 
-`sx*sin + sy*cos` 的場，出生網格 `x∈[-4,4]`、`y∈[-2.5,2.5]` 步長 1。藍色 3 號線寬，錨點抽到 15，`virtual_time=1` 控制創建成本；`sl.create(run_time=1.4)` 逐條隨機順序畫出。
+`sx*sin + sy*cos` 的場，出生網格 `x∈[-5.4,5.4]`、`y∈[-2.7,0.9]` 步長 0.9 並整體偏下，避開頂部説明。統一青色 4 號線寬、`padding=0.45`，錨點上限 50、`virtual_time=3.0` 得到更長更平滑的連續流線；`sl.create(run_time=2.3)` 逐條隨機順序畫出。
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesCreateDemo(Scene):
@@ -59,18 +61,19 @@ class StreamLinesCreateDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   #場函數
         sl = StreamLines(
             func,                                   #參數 “func”
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   #出生網格
-            color=BLUE,                             #參數 “color”：整體藍色
-            stroke_width=3,                         #參數 “stroke_width”
-            max_anchors_per_line=15,                #抽稀錨點：創建更快、線更順
-            virtual_time=1,                         #參數 “virtual_time”：軌跡模擬時長
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   #出生網格：居中偏下，避開頂部説明
+            color=TEAL,                             #參數 “color”：統一青色
+            stroke_width=4,                         #參數 “stroke_width”：4 號線寬更飽滿
+            max_anchors_per_line=50,                #抽稀錨點：保留平滑弧線
+            virtual_time=3.0,                       #參數 “virtual_time”：更長的連續流線
+            padding=0.45,                           #允許延伸到出生框外一點，弧線不斷在邊界
         )
         win.play(sl.create(run_time=2.3), run_time=2.3)   #逐條隨機順序畫出
         win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
-這段代碼在做什麼：構造時就已經把每條流線的完整軌跡積分出來了。`virtual_time=1` 只模擬 1 個虛擬秒，再配合 `max_anchors_per_line=15` 抽稀，創建很快。
+這段代碼在做什麼：構造時就已經把每條流線的完整軌跡積分出來了。`virtual_time=3.0` 模擬 3 個虛擬秒得到較長軌跡，`max_anchors_per_line=50` 保留平滑弧線（錨點越多創建越慢）；`padding=0.45` 允許弧線延伸到出生網格外一點，避免貼邊截斷。
 
 隨後 `sl.create(run_time=1.4)` 把這批曲線**隨機順序**逐條畫出來——默認 `lag_ratio` 會按 `run_time/2/條數` 自動攤開，所以整段是錯落生長的節奏。
 
@@ -83,13 +86,15 @@ class StreamLinesCreateDemo(Scene):
 
 #### 樣例：start_animation / end_animation 持續流動
 
-同一張流線先 `create` 畫出來，再 `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` 掛上持續流動，2 秒後 `win.play(sl.end_animation(), ...)` 平滑收束。
+同一張流線先 `create` 畫出來，再 `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` 掛上持續流動，3.2 秒後 `win.play(sl.end_animation(), ...)` 平滑收束。
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesFlowDemo(Scene):
@@ -104,11 +109,12 @@ class StreamLinesFlowDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   #場函數
         sl = StreamLines(
             func,                                   #參數 “func”
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   #出生網格
-            color=BLUE,                             #參數 “color”：整體藍色
-            stroke_width=3,                         #參數 “stroke_width”
-            max_anchors_per_line=15,                #抽稀錨點
-            virtual_time=1,                         #參數 “virtual_time”
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   #出生網格：居中偏下，避開頂部説明
+            color=TEAL,                             #參數 “color”：統一青色
+            stroke_width=4,                         #參數 “stroke_width”
+            max_anchors_per_line=50,                #抽稀錨點：保留平滑弧線
+            virtual_time=3.0,                       #參數 “virtual_time”：更長的連續流線
+            padding=0.45,                           #允許延伸到出生框外一點，弧線不斷在邊界
         )
         win.play(sl.create(run_time=1.5), run_time=1.5)   #先把流線畫出來
         self.add(sl)   #把 “sl” 收進場景：updater 掛在它身上，不 add 就整片黑屏
@@ -118,7 +124,7 @@ class StreamLinesFlowDemo(Scene):
         win.close()   #關閉 RTM 窗口
 ```
 
-這段代碼在做什麼：`start_animation` 是**直接掛 updater**（沒有返回值，不能單獨 `play`），所以放在 `win.play(Wait(2.0))` 前面調用即可。
+這段代碼在做什麼：`start_animation` 是**直接掛 updater**（沒有返回值，不能單獨 `play`），所以放在 `win.play(Wait(3.2))` 前面調用即可。
 
 三個參數各管一件事：
 

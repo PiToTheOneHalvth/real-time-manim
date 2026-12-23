@@ -5,7 +5,7 @@
 > **三個容易踩的點（都在樣例裏驗證過，兩引擎一致）**
 > 1. 類名是 **`ImageMobject`**（小寫 `m`），不是舊文檔裏的 `ImageMObject`；`real_time_manim` 頂層直接導出 `ImageMobject`、`ImageMobjectFromCamera`、`SVGMobject`、`VMobjectFromSVGPath`、`Camera`；`AbstractImageMobject` **不在**頂層，要從 `manim.mobject.types.image_mobject` 導入（一般不直接構造它）。
 > 2. `SVGMobject(..., svg_default={...})` 是**整份**默認樣式表：鍵必須齊全（`color` / `fill_color` / `fill_opacity` / `stroke_color` / `stroke_opacity` / `stroke_width` / `opacity`），少一個就 `KeyError: 'color'`。
-> 3. `VMobjectFromSVGPath(path_obj, ...)` 要的是**已解析的 `svgelements.Path`**（`se.Path("M 0 0 L 2 0 L 2 2 Z")`），直接傳 `d` 字符串會拋 `AttributeError: 'str' object has no attribute 'approximate_arcs_with_quads'`——頁面舊錶格裏寫的 `str` 是不對的。
+> 3. `VMobjectFromSVGPath(path_obj, ...)` 要的是**已解析的 `svgelements.Path`**（`se.Path("M 0 0 L 2 0 L 2 2 Z")`），直接傳 `d` 字符串會拋 `AttributeError: 'str' object has no attribute 'approximate_arcs_with_quads'`——頁面舊錶格里寫的 `str` 是不對的。
 
 ## 參數
 
@@ -28,8 +28,6 @@ def __init__(self, filename_or_array: StrPath | np.ndarray, scale_to_resolution:
 
 ```python
 import os
-import sys
-import svgelements as se
 from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
@@ -39,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ImageDemo(Scene):
     def construct(self):
@@ -62,27 +59,25 @@ class ImageDemo(Scene):
         win.play(FadeIn(b), FadeIn(cap2), run_time=1.0)
 
         # —— invert=True：顏色反轉 ——
-        c = ImageMobject(photo, invert=True).scale_to_fit_width(3.6).move_to([4.4, 0.9, 0])   #参数 “invert”
+        c = ImageMobject(photo, invert=True).scale_to_fit_width(3.6).move_to([4.4, 0.9, 0])   #參數 “invert”
         cap3 = Text("invert=True", font_size=18, color=GREY_B).next_to(c, DOWN, buff=0.3)
         win.play(FadeIn(c), FadeIn(cap3), run_time=1.0)
 
         # —— set_opacity + image_mode：半透明疊在另一張上 ——
-        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(3.0).move_to([-1.4, -1.9, 0])   #参数 “image_mode”
-        e = ImageMobject(photo).scale_to_fit_width(3.0).move_to([-0.2, -1.9, 0])   #垫在下面的一张
+        # 兩張圖縮到 2.2 寬、左右分開只留一小段重疊：d 在上層半透明，重疊帶能看到下面的 e 透出來。
+        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(2.2).move_to([-0.95, -1.95, 0])   #參數 “image_mode”
+        e = ImageMobject(photo).scale_to_fit_width(2.2).move_to([0.85, -1.95, 0])   #墊在下面的一張
         d.set_opacity(0.5)   #方法 “set_opacity(alpha)”
-        cap4 = Text("set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.3)
+        cap4 = Text("d: set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).move_to([-0.05, -3.05, 0])
         win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=1.2)
 
         # —— get_pixel_array：把像素數組的形狀打成讀數 ——
         arr = d.get_pixel_array()   #方法 “get_pixel_array()”
-        cap5 = Text("pixel_array %s %s" % (arr.shape, arr.dtype),
-                    font_size=18, color=GREY_B).next_to(e, DOWN, buff=1.0)
+        cap5 = Text("d.get_pixel_array() -> %s %s" % (arr.shape, arr.dtype),
+                    font_size=18, color=GREY_B).next_to(cap4, DOWN, buff=0.16)
         win.play(FadeIn(cap5), run_time=0.9)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 2：ImageMobjectFromCamera —— 把相機畫面當圖片 ==================
 ```
 
 這段代碼在做什麼：同一個文件渲染五遍。
@@ -90,7 +85,7 @@ class ImageDemo(Scene):
 - 第一張默認（`scale_to_resolution=1080`）。
 - 第二張把分辨率壓到 120，並把重採樣算法換成 `NEAREST`，放大看就是馬賽克。
 - 第三張 `invert=True`，顏色整體反轉。
-- 第四張 `image_mode='RGB'` 並 `set_opacity(0.5)`，半透明地疊在另一張同圖上，能看到下面那張透出來。
+- 第四張 `image_mode='RGB'` 並 `set_opacity(0.5)`，與另一張同圖左右錯開、只留一小段重疊：半透明的那張能透出下面那張，也能看清自身 0.5 的透明度變化。
 - 最後把 `get_pixel_array()` 的形狀與 dtype 打成讀數。
 
 <video src="../../zh_CN/04-图形与文本/assets/RTM output/15-图片与SVG-image.mp4" controls width="560"></video>
@@ -113,10 +108,6 @@ def __init__(self, camera: MovingCamera, default_display_frame_config: dict | No
 #### 樣例：`capture_mobject` + 構造參數外框 + `add_display_frame`
 
 ```python
-import os
-import sys
-import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -125,7 +116,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ImageFromCameraDemo(Scene):
     def construct(self):
@@ -154,9 +144,6 @@ class ImageFromCameraDemo(Scene):
         win.play(FadeIn(img2), run_time=1.3)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 3：AbstractImageMobject —— 像素數組三個方法 ====================
 ```
 
 這段代碼在做什麼：先在場景裏擺三個對象（方、三角、點），並用 `self.camera.capture_mobject(...)` 把它們"拍"進相機。然後用同一張相機畫面做兩個圖片對象——左邊那個在構造時就給了粗黃外框（`default_display_frame_config`），右邊那個用默認外框，並在事後 `add_display_frame(stroke_color=TEAL, buff=0.1)` 換成青色框。
@@ -183,8 +170,6 @@ def __init__(self, scale_to_resolution: int, pixel_array_dtype: str = "uint8", r
 
 ```python
 import os
-import sys
-import svgelements as se
 from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
@@ -194,7 +179,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class AbstractImageDemo(Scene):
     def construct(self):
@@ -207,7 +191,7 @@ class AbstractImageDemo(Scene):
         # —— 抽象基類不直接構造：拿一個具體實例來用它的方法 ——
         img = ImageMobject(photo, scale_to_resolution=200, pixel_array_dtype="uint8")   #參數 “scale_to_resolution / pixel_array_dtype”
         img.set_resampling_algorithm(Image.Resampling.NEAREST)   #方法 “set_resampling_algorithm”
-        img.scale_to_fit_width(4.6).move_to([-3.4, 0.4, 0])   #按宽度收进来：原生宽度是像素/100，直接 scale(1.3) 会糊满整屏
+        img.scale_to_fit_width(4.6).move_to([-3.4, 0.4, 0])   #按寬度收進來：原生寬度是像素/100，直接 scale(1.3) 會糊滿整屏
         arr = img.get_pixel_array()   #方法 “get_pixel_array()”
         cap = Text("dtype=%s shape=%s" % (arr.dtype, arr.shape),
                    font_size=18, color=GREY_B).next_to(img, DOWN, buff=0.35)
@@ -225,9 +209,6 @@ class AbstractImageDemo(Scene):
         win.play(FadeIn(img2), FadeIn(cap3), run_time=1.0)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 4：SVGMobject —— 矢量文件 ======================================
 ```
 
 這段代碼在做什麼：拿一個 `ImageMobject` 實例來演示基類接口。
@@ -269,9 +250,6 @@ def __init__(self, file_name: str | Path | None = None, should_center: bool = Tr
 
 ```python
 import os
-import sys
-import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -280,7 +258,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SVGDemo(Scene):
     def construct(self):
@@ -328,9 +305,6 @@ class SVGDemo(Scene):
         win.play(FadeIn(i7), FadeIn(Text("i7[0] / i7[1] 分別變色", font_size=18, color=GREY_B).next_to(i7, DOWN, buff=0.2)), run_time=1.2)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 5：VMobjectFromSVGPath —— 手頭的 path 數據 =====================
 ```
 
 這段代碼在做什麼：同一個圖標七連拍。
@@ -365,10 +339,7 @@ def __init__(self, path_obj: svgelements.Path, long_lines: bool = False, should_
 #### 樣例：三角形 / `long_lines` / 三個開關 / 從 SVG 文件抄來的 `d`
 
 ```python
-import os
-import sys
 import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -377,7 +348,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SVGPathDemo(Scene):
     def construct(self):

@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo 線寬倍數； **未接線**：RTM 自己光柵化描邊，不用這個係數 |
 | `use_z_index` | `bool` | `True` | 是否按 `z_index` 排序繪製；**能填** `True`/`False`，兩引擎都生效（運行期改屬性同樣生效，見樣例 3） |
 | `background` | `PixelArray \| None` | `None` | 初始背景像素數組； **未接線**，像素數組專用 |
-| `pixel_height` | `int \| None` | `None` → 取 `config` | 輸出像素高度；**不建議改**：RTM 只輸出 1920×1080，填什麼都不改變畫面 |
-| `pixel_width` | `int \| None` | `None` → 取 `config` | 輸出像素寬度；同上 |
-| `frame_height` | `float \| None` | `None` → 取 `config` | 邏輯畫幅高（默認 8.0）；**不建議改**：座標換算固定按 `config` 畫幅走，改了不生效 |
-| `frame_width` | `float \| None` | `None` → 取 `config` | 邏輯畫幅寬（默認 14.222）；同上 |
-| `frame_rate` | `float \| None` | `None` → 取 `config` | 幀率；**不建議改**：RTM 固定 60fps |
+| `pixel_height` | `int \| None` | `None` → 取 `config` | Cairo 相機記錄的像素高度；**不決定 RTM 輸出**：輸出尺寸由 `MLWindow(w, h)` / 錄製器 `width=`/`height=` 決定（默認 1080），改這裏不改變畫面 |
+| `pixel_width` | `int \| None` | `None` → 取 `config` | Cairo 相機記錄的像素寬度；同上，輸出寬度由 `MLWindow(w, h)` 決定（默認 1920） |
+| `frame_height` | `float \| None` | `None` → 取 `config` | 邏輯畫幅高（默認 8.0）；**不建議改**：座標換算按 `config` 畫幅走，構造參數本身也遞不進相機 |
+| `frame_width` | `float \| None` | `None` → 取 `config` | 邏輯畫幅寬（默認 14.222，隨 `MLWindow` 的像素寬高比更新）；同上 |
+| `frame_rate` | `float \| None` | `None` → 取 `config` | Cairo 相機記錄的幀率；**不決定 RTM 輸出**：幀率由 `MLWindow(..., fps=)` / 錄製器 `fps=` 決定（默認 60） |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | 背景色；能填任意顏色，但構造參數傳不進來（見下），用 property 更直接（樣例 1） |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | 背景不透明度 0~1；能讀能寫但出片無變化（樣例 1） |
 | `**kwargs` | `Any` | — | 額外關鍵字參數（簽名中列出） |
@@ -75,10 +75,10 @@ class BackgroundDemo(Scene):
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #頂部説明
         self.add(sq, cap)   #把方塊和説明放進場景
         win.play(FadeIn(sq), run_time=1.0)   #方塊淡入：此刻還是默認的黑背景
-        win.play(Wait(0.9))   #停 1.6s
+        win.play(Wait(0.9))   #停 0.9s
         self.camera.background_color = "#1E3A5F"   #改背景色：賦值立即生效
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #説明文字換成背景色
-        win.play(Wait(1.5))   #停 2.4s 看清深藍背景
+        win.play(Wait(1.5))   #停 1.5s 看清深藍背景
         self.camera.background_opacity = 0.6   #改背景不透明度：可讀可寫
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #讀回透明度：出片是不透明的 MP4
         self.add(info)   #把讀數放進場景
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | 待判斷對象；**能填**任意 mobject（不算子對象的單獨成員） |
 
-**返回**：`bool`。按取景框邊界做純數學判定：整個對象都在畫面外返回 `False`，**露出一點就算 `True`**（RTM 下取景框固定為默認畫幅 14.222×8、中心 ORIGIN；`MovingCamera` 下按它的 `frame` 算）。
+**返回**：`bool`。按取景框邊界做純數學判定：整個對象都在畫面外返回 `False`，**露出一點就算 `True`**（RTM 下取景框按當前畫幅：默認 1920×1080 對應 14.222×8，`MLWindow(w, h)` 改寬高比時 `config.frame_width` 跟着變，中心 ORIGIN；`MovingCamera` 下按它的 `frame` 算）。
 
 #### 樣例：is_in_frame
 
@@ -133,7 +133,7 @@ class IsInFrameDemo(Scene):
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #第一組讀數：方塊 True、圓 False
         self.add(near, far, cap, info)   #把四個對象放進場景
         win.play(FadeIn(near), run_time=1.0)   #方塊淡入
-        win.play(Wait(1.0))   #停 1.7s
+        win.play(Wait(1.0))   #停 1.0s
         win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #把方塊推出取景框
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #第二組讀數：方塊變 False
@@ -150,7 +150,7 @@ class IsInFrameDemo(Scene):
 > 提醒：
 >
 > - 判定標準是「和取景框有沒有交集」，對象一半在畫面外照樣返回 `True`；圓放在 `RIGHT * 10` 加進場景後完全看不見，這正是 `False` 的效果——出不出畫不用肉眼猜，問它就行。
-> - 普通 `Camera` 的取景框永遠是默認畫幅，`frame_center` 改了它也跟着變（但畫面不動，見上表），拿不準就別動 `frame_center`。
+> - 普通 `Camera` 的取景框按當前畫幅（默認 14.222×8，隨 `MLWindow` 的寬高比更新），`frame_center` 改了判定中心也跟着變（但畫面不動，見上表），拿不準就別動 `frame_center`。
 
 ### Camera.use_z_index
 
@@ -182,7 +182,7 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #z 序低：只按添加順序繪製時反而在上面
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #頂部説明
         self.add(a, b, cap)   #先 a 後 b 放進場景
-        win.play(Wait(1.7))   #停 2.6s：藍色在上（按 z_index 排序繪製）
+        win.play(Wait(1.7))   #停 1.7s：藍色在上（按 z_index 排序繪製）
         self.camera.use_z_index = False   #關掉 z 序：改成按添加順序繪製
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #説明文字跟着換
         win.play(Wait(1.7))   #停 1.7s：紅色在上（後加的畫在上面）

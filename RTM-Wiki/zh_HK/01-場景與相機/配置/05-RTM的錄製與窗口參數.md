@@ -25,18 +25,18 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `overwrite` | `bool` | `True` | `False` 時目標文件已存在就拋 `FileExistsError` |
 | `cleanup` | `bool` | `True` | 錄完刪本次運行的臨時輸出；共享的 `media/Tex` / `media/texts` 緩存保留。`False` 連本次臨時輸出也保留 |
 | `verbose` | `bool` | `True` | 打不打每個窗口的進度行 |
-| `jobs` | `int \| "auto" \| None` | `None`（`RTM_JOBS` 可改預設） | 並行的 worker 進程數，見下面的「並行錄製」 |
+| `jobs` | `int \| "auto" \| None` | `None`（`RTM_JOBS` 可改默認） | 並行的 worker 進程數，見下面的「並行錄製」 |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | 見「編碼器參數」 | 編碼器與質量/碼率；默認 x264 `-crf 18 -preset fast` |
 
-**返回**：`dict` —— `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`，`files` 是磁盤上真實存在的輸出（`count_only` 時為空）。
+**返回**：`dict` —— `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`，`files` 是磁盤上真實存在的輸出（`count_only` 時為空），`elapsed` 是本次錄製的牆鍾用時（秒）、`frames` 是輸出幀數（`record_scene` 只返回前四項）。
 
-**並行錄製**（`jobs=N`）會把場景分到多個進程。每個 worker 仍然要重建 mobject（manim 場景不能 pickle），但昂貴的純數據可以只準備一次：放到 `@classmethod prepare()` 裏，用 `prepared()` 讀取。父進程算一次，各 worker 直接加載 pickle。
+**並行錄製**（`jobs=N`）會把場景分到多個進程。每個 worker 仍然要重建 mobject（manim 場景不能 pickle），但昂貴的純數據可以只准備一次：放到 `@classmethod prepare()` 裏，用 `prepared()` 讀取。父進程算一次，各 worker 直接加載 pickle。
 
-不想每次調用都寫 `jobs=`，可以設環境變數：`export RTM_JOBS=auto`（或 `RTM_JOBS=4`），之後這個 shell 裏的每次 `fast_record_scene` 都按它來。顯式參數優先，包括用 `jobs=1` 在變數開着時強制單進程；寫錯的值會被忽略，不會讓渲染失敗。
+不想每次調用都寫 `jobs=`，可以設環境變量：`export RTM_JOBS=auto`（或 `RTM_JOBS=4`），之後這個 shell 裏的每次 `fast_record_scene` 都按它來。顯式參數優先，包括用 `jobs=1` 在變量開着時強制單進程；寫錯的值會被忽略，不會讓渲染失敗。
 
 單進程錄製只用一個 Python 核加編碼器（16 核機器上約 3 核），**並行是唯一能吃多核的開關**。實測 1080 幀場景：單進程 14.0 s / 3.4 核，`RTM_JOBS=auto` 8.9 s / 8.5 核。
 
-**但短片別開 `jobs`（實測）**：每個 worker 都要重新 import 並重建場景（約 2–4 s），而 `jobs="auto"` 即使最後判定「不拆分」，也已經付了探測成本（建一次 `FrameServer`、試跑幾幀計時）。所以 4 s / 240 幀的片子反而更慢：
+**但短片別開 `jobs`（實測）**：每個 worker 都要重新 import 並重建場景（約 2–4 s），而 `jobs="auto"` 只在至少 480 幀（60 fps 下 8 秒）時才拆分，即使最後判定「不拆分」也已經付了探測成本（建一次 `FrameServer`、試跑幾幀計時）。所以 4 s / 240 幀的片子反而更慢：
 
 | 配置 | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 
 **編碼參數對速度幾乎沒有影響**：`crf` 18（默認）和 23 的耗時差在噪聲內（4 s 短片：text 3.24 vs 3.07 s，heavy 4.25 vs 4.41 s），`preset` 默認 `fast`。和 ManimCE 比速度時用 `RTM_CRF=23` 對齊 CE 寫死的 23，別拿 RTM 的 18 去比 CE 的 23。
 
-**和 ManimCE 比速度**：用 `scripts/bench/compare.py`（每個 case 交替 RTM→CE、取 3 次中位數），不要分兩批跑——同一台筆記本前後能漂 ±15%。CE 的 `max_inflight_encoders`（環境變數 `CE_INFLIGHT`）在這裏不是槓桿：1→4 實測沒有變化（vector 29→30、heavy 105→107、圖片 133→145 ms/幀），因為 CE 卡在 CPU 光柵化，不是編碼。實測 1080p60、4 s 短片、RTM `crf=23`：vector 13 vs 29（2.2×）、heavy 18 vs 105（5.8×）、text 13 vs 25（1.9×）、static 9 vs 19（2.1×）、圖片 10 vs 133（13×）、圖片+遮罩 9 vs 236（26×）。
+**和 ManimCE 比速度**：用 `scripts/bench/compare.py`（每個 case 交替 RTM→CE、取 3 次中位數），不要分兩批跑——同一枱筆記本前後能漂 ±15%。CE 的 `max_inflight_encoders`（環境變量 `CE_INFLIGHT`）在這裏不是槓桿：1→4 實測沒有變化（vector 29→30、heavy 105→107、圖片 133→145 ms/幀），因為 CE 卡在 CPU 光柵化，不是編碼。實測 1080p60、4 s 短片、RTM `crf=23`：vector 13 vs 29（2.2×）、heavy 18 vs 105（5.8×）、text 13 vs 25（1.9×）、static 9 vs 19（2.1×）、圖片 10 vs 133（13×）、圖片+遮罩 9 vs 236（26×）。
 
 > `jobs=N` 渲染出的**幀**和單進程（`jobs=None`）逐幀一致（240 幀和 1080 幀、帶 updater 的場景都驗過），但兩個 `.mp4` 文件不是逐字節相同：每個 worker 各自編碼自己的片段，再用 `-c copy` 拼接，每段都從 IDR 開始，x264 對這些幀的重建會略有差異。要判斷「渲染器是否一致」，用無損編碼（`crf=0`，此時重建就是輸入）再比幀；具體命令見 `tests/README.md`。依賴每個動畫 `finish()` 副作用的場景仍然建議用 `jobs=None`。
 
@@ -72,11 +72,8 @@ class Film(Scene):
 同一個場景用三種傳法各錄一段：傳類（RTM 自己建實例、跑 `setup()`+`construct()`）、傳實例、傳一個不收參數的函數。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   #傳法標籤：類 / 實例 / 無參可調用
@@ -91,14 +88,6 @@ class SceneFormDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方塊放大
         win.play(Wait(0.5))   #進行 0.5s 的等待
         win.close()   #關閉 RTM 窗口
-
-
-
-
-
-
-
-
 ```
 
 這段代碼在做什麼：三個子類只是把標籤換成了 `scene = class` / `scene = instance` / `scene = callable`，場景內容一模一樣；然後用三條 `fast_record_scene` 調用分別以**類、實例、無參可調用**三種形態錄製，出來的三段畫面對應視頻裏的三格。
@@ -107,18 +96,15 @@ class SceneFormDemo(Scene):
 
 <video src="../../../zh_CN/01-场景与相机/配置/assets/RTM output/05-RTM的录制与窗口参数-scene_forms.mp4" controls width="560"></video>
 
-> 提醒：傳無參可調用時 RTM **不會**替你調 `setup()`——如果你的場景依賴 `setup()`（比如 `MovingCameraScene` 的取景框是在 `setup()` 裏建的），要麼傳類/實例，要麼在函數裏自己調。日常一律傳類就好。
+> 提醒：傳無參可調用時 RTM **不會**替你調 `setup()`——如果你的場景依賴 `setup()`（比如 `MovingCameraScene` 的取景框是在 `setup()` 裏建的），要麼傳類/實例，要麼在函數里自己調。日常一律傳類就好。
 
 #### 樣例：`out_path`（輸出路徑）
 
 `out_path` 就是「文件落在哪」：直接給文件路徑，不存在的子目錄自動創建，不走 `media_dir` 那套目錄模板。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -132,10 +118,6 @@ class OutPathDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方塊放大
         win.play(Wait(0.5))   #進行 0.5s 的等待
         win.close()   #關閉 RTM 窗口
-
-
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   #out_path 直接給文件路徑，子目錄自動創建
 ```
 
 這段代碼在做什麼：場景內容和上一個樣例一樣，只是調用裏 `out_path="clips/demo.mp4"` ——輸出直接落到 `clips/` 子目錄下的 `demo.mp4`，`clips/` 不存在會自動建。
@@ -154,11 +136,8 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 同一個場景分別請求 `fps=30` 和 `fps=60` 各錄一段：**兩段都按請求出片**——30 fps 是 57 幀，60 fps 是 114 幀，時長都是 1.90 s。幀網格（`ce_frame_count`）也按該幀率排，所以 `scene.time` 的推進和動畫節奏跟着幀率走，不是把 60 fps 的片子快放/慢放。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   #請求的幀率：30 就真的出 30 fps（幀數是 60 fps 的一半）
@@ -173,10 +152,6 @@ class FpsDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方塊放大
         win.play(Wait(0.5))   #進行 0.5s 的等待
         win.close()   #關閉 RTM 窗口
-
-
-
-
 ```
 
 這段代碼在做什麼：兩段只差調用裏的 `fps=30` / `fps=60`（場景裏只是把數字打到標籤上）。區別全在時間軸上：30 fps 那段 1.90 s 只有 57 幀，60 fps 那段是 114 幀，動作在屏幕上的速度一樣。
@@ -193,7 +168,7 @@ class FpsDemo(Scene):
 
 #### 樣例：`count_only` / `segment` / `overwrite` / `cleanup` / `verbose`（不出片）
 
-這五個參數改的是「錄不錄、錄到哪、覆蓋不覆蓋、留不留臨時目錄、説不説話」，畫面內容一模一樣（甚至不產視頻），所以只給代碼和實測輸出，不貼視頻。下面這段探針在 demo 腳本裏，跑 `python 05-RTM的錄製與窗口參數.py probes` 可復現：
+這五個參數改的是「錄不錄、錄到哪、覆蓋不覆蓋、留不留臨時目錄、説不説話」，畫面內容一模一樣（甚至不產視頻），所以只給代碼和實測輸出，不貼視頻。下面這段探針在 demo 腳本里，跑 `python 05-RTM的錄製與窗口參數.py probes` 可復現：
 
 ```python
 if __name__ == "__main__" and "probes" in sys.argv[1:]:
@@ -221,7 +196,7 @@ if __name__ == "__main__" and "probes" in sys.argv[1:]:
 > 提醒：
 >
 > - `segment` 導出的是**BMP 序列**（未壓縮，很佔盤），拿它對接逐幀工具鏈；只想知道「這段動畫有多少幀」就用 `count_only=True`，最快。
-> - `overwrite=False` 的保護只看文件存不存在，不比內容——批量腳本裏很適合用來防覆蓋。
+> - `overwrite=False` 的保護只看文件存不存在，不比內容——批量腳本里很適合用來防覆蓋。
 
 ### `record_scene(...)`（實時可見窗口錄製）
 
@@ -249,8 +224,6 @@ def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
 同一個動畫走實時錄製：彈出可見窗口、按牆鍾播完、後台抓屏合成 mp4。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
@@ -267,20 +240,6 @@ class RecordSceneDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方塊放大
         win.play(Wait(0.5))   #進行 0.5s 的等待
         win.close()   #關閉 RTM 窗口
-
-
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   #實時可見窗口錄製：彈窗、按真實時間跑
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   #count_only：只数帧，不采集也不写文件
-    print("count_only 的返回值：", result)   #out_path 照常返回，但磁盘上没有这个文件
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   #segment：按帧区间导出 BMP 目录，不是 MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   #cleanup=False：保留本次运行的临时输出
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   #overwrite=False：目标已存在就报错
-    except FileExistsError as exc:
-        print("overwrite=False 的报错：", exc)   #FileExistsError：target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   #verbose=False：不打进度行
 ```
 
 這段代碼在做什麼：場景內容和前面一樣（標籤換成 `record_scene = live window`），但錄製走的是 `record_scene`——你會看到窗口真的彈出來把動畫播完，控制台打印 `[Record] Recording to ... at 60 fps`，收尾時報告 `Captured N frames in X.Xs (... fps), encoding ...`。
@@ -289,13 +248,13 @@ if __name__ == "__main__" and "probes" in sys.argv[1:]:
 
 <video src="../../../zh_CN/01-场景与相机/配置/assets/RTM output/05-RTM的录制与窗口参数-record_scene.mp4" controls width="560"></video>
 
-> 提醒：`record_scene` 是**逐幀擷取**——渲染執行緒每畫完一幀就讀一次 framebuffer 直接送編碼器，所以幀數與離線渲染一致（本機實測 114 幀 / 1.90s，和上面的離線片同長）。它需要一塊可見視窗、按真實時間把動畫播完；要幀級可重現又不想彈窗，用 `fast_record_scene`。
+> 提醒：`record_scene` 是**逐幀抓取**——渲染線程每畫完一幀就讀一次 framebuffer 直接送編碼器，所以幀數與離線渲染一致（本機實測 114 幀 / 1.90s，和上面的離線片同長）。它需要一塊可見窗口、按真實時間把動畫播完；要幀級可復現又不想彈窗，用 `fast_record_scene`。
 
 ### 編碼器參數（`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`）
 
 兩個錄製函數都接受同一組編碼參數，默認值就是文檔裏所有數據、所有成片的出處：**x264 `-crf 18 -preset fast`**。一個都不傳時，ffmpeg 命令與之前逐字節相同。
 
-| 參數 | 環境變數 | 默認值 | 説明 |
+| 參數 | 環境變量 | 默認值 | 説明 |
 | --- | --- | --- | --- |
 | `encoder` | `RTM_VIDEO_ENCODER` | `libx264` | 任意 ffmpeg H.264 編碼器：`h264_vaapi`（Linux 核顯/獨顯）、`h264_nvenc`（NVIDIA）、`h264_qsv`（Intel QSV）、`h264_videotoolbox`（macOS） |
 | `crf` | `RTM_VIDEO_CRF` | `18` | 質量 0–51（越小越好）：x264 的 CRF、NVENC 的 CQ、VAAPI 的 QP、QSV 的 global_quality。給硬件編碼器時用它替代碼率 |
@@ -323,15 +282,15 @@ macOS 上的離線錄製**默認不再走 ffmpeg 管道**：幀在 GPU 上直接
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`** 回到 x264 管道；上面的「編碼器參數」只作用於管道，對 VT 無效。
-- **`RTM_VT_BITRATE`**（默認 `12000000`）設置媒體引擎的目標碼率。
+- **`RTM_VT_BITRATE`**（整數 bits/s，默認 `12000000`，即 12 Mbit/s）設置媒體引擎的目標碼率。
 - 構建裏沒有 `Vulkan_VTStart`（舊 dylib）或機器沒有硬件編碼器時，**自動回退**到管道，不會報錯。
-- 回歸檢查：`python scripts/bench/mac_vt_verify.py`（frozen hold 240 幀、present/no-present 的 framemd5 一致、pipe 逐字節一致）。
+- 迴歸檢查：`python scripts/bench/mac_vt_verify.py`（frozen hold 240 幀、present/no-present 的 framemd5 一致、pipe 逐字節一致）。
 
 ### 運行開關（診斷 / 靜幀層 / 編譯提示）
 
-這幾個開關不進函數簽名，直接設環境變數，設成非空即生效：
+這幾個開關不進函數簽名，直接設環境變量，按表裏的取值生效：
 
-| 環境變數 | 默認 | 作用 |
+| 環境變量 | 默認 | 作用 |
 | --- | --- | --- |
 | `RTM_DIAGNOSTICS` | 未設置 | 非空：每次 `play` 結束打印一行統計（見下） |
 | `RTM_NO_STATIC_LAYER` | 未設置（靜幀層開着） | 非空：關掉靜幀層，逐幀全繪 |
@@ -344,12 +303,14 @@ macOS 上的離線錄製**默認不再走 ffmpeg 管道**：幀在 GPU 上直接
 #### `RTM_DIAGNOSTICS=1`：每次 `play` 一行
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | 字段 | 含義 |
 | --- | --- |
-| `240f` / `1.79s` | 這段 `play` 的幀數與牆鐘時間 |
+| `240f` / `4.04s` | 這段 `play` 的幀數與牆鍾時間 |
+| `render=15.3ms` | 每幀平均渲染耗時（`tl.render_at`：場景求值 + 繪製） |
+| `write=1.5ms` | 每幀平均寫出耗時（讀回 / 送編碼器 / 寫 BMP） |
 | `static=on` / `off` | 靜幀層有沒有在這段生效 |
 | `mesh=0v` | 這段裏最大的一次三維網格批的頂點數 |
 | `tex_uploads` | 這段新上傳的紋理張數 |
@@ -396,7 +357,7 @@ def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
 | `"discrete"` / `"integrated"` / `"virtual"` / `"cpu"` | 該類型裏顯存最大的設備 |
 | `"5080"`、`"nvidia"`、`"radeon"` | 設備名的**不分大小寫子串** |
 
-`MLWindow`、`fast_record_scene`、`record_scene`、`FrameServer` 都接受 `device=`，也可以直接設環境變數 `RTM_VULKAN_DEVICE`。**匹配不到會列出所有設備並報錯**，不會悄悄換一張卡：
+`MLWindow`、`fast_record_scene`、`record_scene`、`FrameServer` 都接受 `device=`，也可以直接設環境變量 `RTM_VULKAN_DEVICE`。**匹配不到會列出所有設備並報錯**，不會悄悄換一張卡：
 
 ```python
 fast_record_scene(MyScene, "gpu.mp4", device="5080")   #按名字
@@ -410,18 +371,15 @@ record_scene(MyScene, "live.mp4", device="discrete")    #按類型
 
 #### 樣例：`w` / `h` / `hidden`（一組強相關參數）
 
-兩段各請求一個尺寸（960×540 / 1080×1080），輸出就是這兩個尺寸——窗口不再參與決定輸出大小，顯隱只影響桌面彈不彈窗。1:1 那段同時演示了新的寬高比規則：`frame_width` 變成 8，居中和 `to_edge(UP)` 的位置與 ManimCE 一致。
+兩段各請求一個尺寸（960×540 / 1080×1080），輸出就是這兩個尺寸——窗口不再參與決定輸出大小，顯隱隻影響桌面彈不彈窗。1:1 那段同時演示了新的寬高比規則：`frame_width` 變成 8，居中和 `to_edge(UP)` 的位置與 ManimCE 一致。
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(960, 540)"   #窗口参数：宽高就是输出尺寸（偶数边长，320–7680）
-    W, H = 960, 540   #窗口尺寸：請求多少就出多少（偶數邊長，320–7680）
+    SIZE = "MLWindow(960, 540)"   #窗口參數：寬高就是輸出尺寸（偶數邊長，320–7680）
+    W, H = 960, 540   #請求 960x540：真的出 960x540
 
     def construct(self):
         win = MLWindow(self.W, self.H)   #創建一個 RTM 窗口：“w” / “h” 就是這兩個參數
@@ -433,10 +391,6 @@ class MLWindowDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   #方塊放大
         win.play(Wait(0.5))   #進行 0.5s 的等待
         win.close()   #關閉 RTM 窗口
-
-
-
-
 ```
 
 這段代碼在做什麼：`MLWindowDemo` 請求 `MLWindow(960, 540)`、`MLWindowBig` 請求 `MLWindow(1080, 1080)`；兩段都 `hidden=True`（離線滿速、不彈窗），標籤把請求的尺寸寫在畫面上。

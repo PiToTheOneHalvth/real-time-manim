@@ -8,7 +8,7 @@ real-time-manim 是個年輕的項目，通用大模型（ChatGPT、Claude、通
 | --- | --- |
 | ManimCE 全部類、動畫、顏色（RTM 內置 ManimCE 0.21.0，命名空間完全相同） | `MLWindow`、`win.play`、`win.scene`、`win.close` 這套窗口層 |
 | 寫 Python、讀 traceback | RTM **沒有 manim 命令行**，出片靠 `fast_record_scene` |
-| 通用 Manim 教程裏的一切 | 固定 1920×1080@60、Vulkan、typst 路由等 RTM 規則 |
+| 通用 Manim 教程裏的一切 | 輸出默認 1920×1080@60（可配置）、Vulkan、typst 路由等 RTM 規則 |
 
 結論：**別讓它重學 ManimCE，只補 RTM 這層**。下面就是這層。
 
@@ -59,8 +59,8 @@ Hard facts (do not contradict these):
 | 文件 | 內容 |
 | --- | --- |
 | `README.md` | 心智模型、與 ManimCE 的差異、規則、入口、執行模式、緩存、文件地圖、手冊地圖（**先讀它**） |
-| `setup.md` | 機器本身：各平台安裝、顯示/Xvfb、GPU 選擇、ffmpeg、字體、環境變數、CI 配方，以及一個一秒鐘就能證明這些的探針 |
-| `debug.md` | 怎麼看產物：靜幀、contact sheet、運動用滑條、`count_only`/`segment`、環境變數軌跡、視覺問題病歷表 |
+| `setup.md` | 機器本身：各平台安裝、顯示/Xvfb、GPU 選擇、ffmpeg、字體、環境變量、CI 配方，以及一個一秒鐘就能證明這些的探針 |
+| `debug.md` | 怎麼看產物：靜幀、contact sheet、運動用滑條、`count_only`/`segment`、環境變量軌跡、視覺問題病歷表 |
 | `perf.md` | 什麼快：為什麼 8 秒以下默認就比 `jobs` 快、mesh vs painter、圖片/文字的成本模型、`RTM_DIAGNOSTICS` |
 | `runtime.md` | 安裝、運行、`MLWindow`、錄製、任意幀、`Timeline` |
 | `scene-camera.md` | 場景生命週期、play/wait、上屏、專用場景、相機、config |
@@ -71,8 +71,8 @@ Hard facts (do not contradict these):
 
 三種喂法：
 
-1. **agent 在倉庫裏跑**（Claude Code / Codex / Hermes）：什麼都不用做——倉庫根目錄的 `AGENTS.md` 會把它們自動導向 `RTM-Wiki/agent/README.md`；
-2. **agent 只裝了包、沒有倉庫**：`python -m real_time_manim` 打印索引，`--full` 打印拼接後的全文本，`--path` 打印目錄；Python 裏用 `real_time_manim.llms()`；
+1. **agent 在倉庫裏跑**（Claude Code / Codex / Hermes）：什麼都不用做——倉庫根的 `AGENTS.md` 會把它導向 `RTM-Wiki/agent/README.md`；
+2. **agent 只裝了包、沒有倉庫**：`python -m real_time_manim` 打印索引，`--full` 打印拼接後的全文，`--path` 打印目錄；Python 裏用 `real_time_manim.llms()`；
 3. **只能粘一段的網頁聊天**：給它 `llms-full.txt`（整份 agent wiki 一個文件，約 750 KB），或者第 2 節那段上下文。
 
 ## 4. 最小場景骨架
@@ -84,11 +84,11 @@ from real_time_manim import *
 
 class MyScene(Scene):
     def construct(self):
-        win = MLWindow(1920, 1080)   #創建一個 RTM 窗口（默認 1920×1080@60；w、h、fps= 選別的）
+        win = MLWindow(960, 540)   #創建一個 RTM 窗口（默認 1920×1080@60；w、h、fps= 選別的）
         win.scene = self   #把場景綁定給窗口（必須）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.0)   #畫出方塊，時長1秒
-        win.play(Wait(0.5))   #等待0.5秒
+        win.play(Create(sq), run_time=1.7)   #畫出方塊，時長1.7秒
+        win.play(Wait(1.6))   #等待1.6秒
         win.close()   #關閉窗口（必須，否則不落盤）
 
 fast_record_scene(MyScene, "out.mp4")#導出到項目目錄下的 out.mp4
