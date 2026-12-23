@@ -46,7 +46,8 @@ def test_set_value_reformats_and_keeps_the_centre():
 
 def test_repeated_values_reuse_one_cache_entry():
     mob = _make(0.0, 2)
-    cache = TextDecimalNumber._value_cache[(48, "Times New Roman")]
+    cache = TextDecimalNumber._value_cache[
+        TextDecimalNumber._cache_key(48, "Times New Roman", {})]
     assert len(cache) == 0          # the bucket exists, nothing cached yet
 
     mob.set_value(1.25)
@@ -61,7 +62,8 @@ def test_repeated_values_reuse_one_cache_entry():
 def test_set_value_shares_the_cache_between_instances():
     a = _make(0.0, 2)
     b = TextDecimalNumber(0.0, num_decimal_places=2)
-    cache = TextDecimalNumber._value_cache[(48, "Times New Roman")]
+    cache = TextDecimalNumber._value_cache[
+        TextDecimalNumber._cache_key(48, "Times New Roman", {})]
     a.set_value(4.5)
     before = len(cache)
     b.set_value(4.5)
@@ -73,8 +75,8 @@ def test_font_and_size_get_their_own_cache_bucket():
     TextDecimalNumber(0.0, font_size=24, font="Unifont")
     TextDecimalNumber(0.0, font_size=48, font="Unifont")
     keys = set(TextDecimalNumber._value_cache)
-    assert (24, "Unifont") in keys
-    assert (48, "Unifont") in keys
+    assert TextDecimalNumber._cache_key(24, "Unifont", {}) in keys
+    assert TextDecimalNumber._cache_key(48, "Unifont", {}) in keys
 
 
 def test_the_glyph_count_follows_the_formatted_string():
