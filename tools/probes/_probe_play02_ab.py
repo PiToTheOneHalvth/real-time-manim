@@ -7,10 +7,20 @@ Part 1 found that the variant is 348 frames where the checked-in RTM output
 is 480 -- the current workspace renders the explicit `win.play(Wait(...))`
 segments shorter.  So the A/B numbers are taken on the time-aligned prefix
 (frames both renders share) and on content-matched frozen frames.
+
+Usage (from the repository root):
+    python tools/probes/_probe_play02_ab.py
+
+The RTM clip defaults to the checked-in manual (RTM-Wiki/zh_CN) and the CE
+twin is generated/gitignored (see tools/README.md). Optionally point at a
+swapped-string variant render with RTM_PLAY02_VARIANT:
+
+    RTM_PLAY02_VARIANT=/path/to/variant.mp4 python tools/probes/_probe_play02_ab.py
 """
 import os
 import subprocess
 import sys
+import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if REPO not in sys.path:
@@ -19,9 +29,15 @@ if REPO not in sys.path:
 import numpy as np  # noqa: E402
 from tools.wiki.wiki_diff import decode  # noqa: E402
 
-CE = "C:/Users/begin/Desktop/RTM-Wiki/03-动画/通用/assets/ManimCE output/02-play与wait参数-manimce.mp4"
-RTM = "C:/Users/begin/Desktop/RTM-Wiki/03-动画/通用/assets/RTM output/02-play与wait参数.mp4"
-VAR = "C:/Users/begin/AppData/Local/Temp/opencode/play02_ab/02-play与wait参数.mp4"
+# Defaults to the checked-in manual; RTM_WIKI overrides the tree root.  The
+# variant clip is a temporary swapped-string render; point RTM_PLAY02_VARIANT
+# at it (default: <tempdir>/rtm_play02_ab/02-play与wait参数.mp4).
+WIKI = os.environ.get("RTM_WIKI") or os.path.join(REPO, "RTM-Wiki", "zh_CN")
+ASSETS = os.path.join(WIKI, "03-动画", "通用", "assets")
+RTM = os.path.join(ASSETS, "RTM output", "02-play与wait参数.mp4")
+CE = os.path.join(ASSETS, "ManimCE output", "02-play与wait参数-manimce.mp4")
+VAR = os.environ.get("RTM_PLAY02_VARIANT") or os.path.join(
+    tempfile.gettempdir(), "rtm_play02_ab", "02-play与wait参数.mp4")
 
 
 def frame(path, idx):

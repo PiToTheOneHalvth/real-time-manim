@@ -6,7 +6,13 @@ YELLOW rectangle band frame by frame: bbox, per-column top/bottom edge and the
 vertical ink profile of the centre column.  Everything is printed as numbers /
 ASCII so it never touches an image viewer.
 
-    python tools/_probe_homotopy_shape.py
+Run from the repository root (defaults to the checked-in manual):
+
+    python tools/probes/_probe_homotopy_shape.py
+
+Point RTM_WIKI at another RTM-Wiki/<lang> tree if your clips live elsewhere:
+
+    RTM_WIKI=/path/to/RTM-Wiki/zh_CN python tools/probes/_probe_homotopy_shape.py
 """
 import os
 import sys
@@ -19,9 +25,11 @@ if REPO not in sys.path:
 
 from tools.wiki.wiki_diff import decode  # noqa: E402
 
-WIKI = "C:/Users/begin/Desktop/RTM-Wiki/03-动画/移动与旋转"
-RTM = os.path.join(WIKI, "assets", "RTM output", "02-沿路径与同态变换-homotopy.mp4")
-CE = os.path.join(WIKI, "assets", "ManimCE output", "02-沿路径与同态变换-homotopy-manimce.mp4")
+# Defaults to the checked-in manual; RTM_WIKI overrides the tree root.
+WIKI = os.environ.get("RTM_WIKI") or os.path.join(REPO, "RTM-Wiki", "zh_CN")
+CHAPTER = os.path.join(WIKI, "03-动画", "移动与旋转")
+RTM = os.path.join(CHAPTER, "assets", "RTM output", "02-沿路径与同态变换-homotopy.mp4")
+CE = os.path.join(CHAPTER, "assets", "ManimCE output", "02-沿路径与同态变换-homotopy-manimce.mp4")
 SCALE = (480, 270)
 
 
