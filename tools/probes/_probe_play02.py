@@ -1,7 +1,12 @@
 """Probe: localize the RTM-vs-CE diff of 02-play与wait参数 over time and space.
 
-Usage:
-    python tools/_probe_play02.py [--scale 480x270]
+Usage (from the repository root):
+    python tools/probes/_probe_play02.py [--scale 480x270]
+
+Reads the checked-in manual by default (RTM-Wiki/zh_CN); set RTM_WIKI to
+another RTM-Wiki/<lang> tree if needed. The ManimCE twin is generated and
+gitignored -- render it first (see tools/README.md) if the probe reports a
+missing CE clip.
 
 Prints (ASCII only):
   1. per-frame mean|diff| timeline at 0.25 s resolution
@@ -20,8 +25,11 @@ if REPO not in sys.path:
 import numpy as np  # noqa: E402
 from tools.wiki.wiki_diff import decode  # noqa: E402
 
-RTM = "C:/Users/begin/Desktop/RTM-Wiki/03-动画/通用/assets/RTM output/02-play与wait参数.mp4"
-CE = "C:/Users/begin/Desktop/RTM-Wiki/03-动画/通用/assets/ManimCE output/02-play与wait参数-manimce.mp4"
+# Defaults to the checked-in manual; RTM_WIKI overrides the tree root.
+WIKI = os.environ.get("RTM_WIKI") or os.path.join(REPO, "RTM-Wiki", "zh_CN")
+ASSETS = os.path.join(WIKI, "03-动画", "通用", "assets")
+RTM = os.path.join(ASSETS, "RTM output", "02-play与wait参数.mp4")
+CE = os.path.join(ASSETS, "ManimCE output", "02-play与wait参数-manimce.mp4")
 
 # scene timeline from the sources (win.play durations, seconds)
 SEGMENTS = [

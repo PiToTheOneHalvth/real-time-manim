@@ -285,12 +285,10 @@ def test_text_send_path_applies_no_rounding():
 # --------------------------------------------------------------------------
 # checked-in artifacts: the measured shift pattern of the actual videos
 # --------------------------------------------------------------------------
-#: The wiki tree that holds the two checked-in videos.  A hard-coded
-#: `C:/Users/...` path here made six tests skip on every machine but the
-#: author's -- including CI, where the in-repo manual *is* the same tree.
+#: The wiki tree that holds the two checked-in videos.  Override with
+#: RTM_WIKI=/path/to/RTM-Wiki/<lang> if your manual tree lives elsewhere;
+#: otherwise the checked-in copy (the same tree CI has) is used.
 WIKI = os.environ.get("RTM_WIKI") or os.path.join(REPO, "RTM-Wiki", "zh_CN")
-if not os.path.isdir(WIKI):                      # author's layout, kept as fallback
-    WIKI = "C:/Users/begin/Desktop/RTM-Wiki"
 RTM_MP4 = os.path.join(WIKI, "03-动画/通用/assets/RTM output/02-play与wait参数.mp4")
 CE_MP4 = os.path.join(WIKI, "03-动画/通用/assets/ManimCE output/02-play与wait参数-manimce.mp4")
 

@@ -5,15 +5,17 @@ migrated page, a per-sample table with frame counts for both engines plus the
 conclusions, and the 复现 command list.  Doing that by hand for every page is
 noisy, so this tool does it from the clips themselves.
 
-Usage:
-  python tools/wiki_readme_section.py "13-矩阵" [--chapter "04-图形与文本"]
+Usage (run from the repository root):
+  python tools/wiki/wiki_readme_section.py "13-矩阵" [--chapter "04-图形与文本"]
                                                 [--note "…"]… [--write]
 
 Notes:
   * the section is inserted right before the README's "## 复现" heading;
     an existing "## <page>" section is replaced in place;
   * the 复现 block gets the page's RTM line appended to the RTM list and its
-    ManimCE line appended to the CE list.
+    ManimCE line appended to the CE list;
+  * new command lines use repo-relative paths so they work on any machine
+    (run them from the repository root).
 """
 import argparse
 import glob
@@ -81,29 +83,33 @@ def patch(md, page, section):
     return md.replace(anchor, "\n" + section + "\n" + anchor, 1), "added"
 
 
-def patch_commands(md, page):
-    """Append the page's scripts to the RTM / ManimCE lists inside 复现."""
+def patch_commands(md, page, chapter):
+    """Append the page's scripts to the RTM / ManimCE lists inside 复现.
+
+    Commands are written relative to the repository root so the README works
+    on any OS/machine; pass --chapter if the page is not in the default one.
+    """
     i = md.find("## 复现")
     j = md.find("```", i)
     k = md.find("```", j + 3)
     block = md[j:k]
-    rtm_line = 'python "C:\\Users\\begin\\Desktop\\RTM-Wiki\\%s\\RTM code\\%s.py"'
-    ce_line = 'python "C:\\Users\\begin\\Desktop\\RTM-Wiki\\%s\\ManimCE code\\%s-manimce.py"'
+    rtm_line = 'python "RTM-Wiki/zh_CN/%s/assets/RTM code/%s.py"' % (
+        chapter, page)
+    ce_line = 'python "RTM-Wiki/zh_CN/%s/assets/ManimCE code/%s-manimce.py"' % (
+        chapter, page)
     lines = block.splitlines()
-    rtm = [n for n, l in enumerate(lines) if "\\RTM code\\" in l]
-    ce = [n for n, l in enumerate(lines) if "\\ManimCE code\\" in l]
-    tail = rtm_line.split("\\RTM-Wiki\\")[1]          # '<chapter>\RTM code\<page>.py"'
-    chapter = tail[:tail.find("\\RTM code\\")]
+    rtm = [n for n, l in enumerate(lines) if "RTM code" in l]
+    ce = [n for n, l in enumerate(lines) if "ManimCE code" in l]
     added = 0
-    if rtm and ("\\%s.py" % page) not in block:
-        lines.insert(rtm[-1] + 1, rtm_line % (chapter, page))
+    if rtm and (page + ".py") not in block:
+        lines.insert(rtm[-1] + 1, rtm_line)
         added += 1
-    if ce and ("\\%s-manimce.py" % page) not in block:
+    if ce and (page + "-manimce.py") not in block:
         # recompute after the possible insert
-        ce = [n for n, l in enumerate(lines) if "\\ManimCE code\\" in l]
-        lines.insert(ce[-1] + 1, ce_line % (chapter, page))
+        ce = [n for n, l in enumerate(lines) if "ManimCE code" in l]
+        lines.insert(ce[-1] + 1, ce_line)
         added += 1
-    return md[:j] + "\n".join(lines) + md[k:], added
+    return md[:j] + "\n".join(lines) + "\n" + md[k:], added
 
 
 def main():
@@ -124,7 +130,7 @@ def main():
     md = io.open(path, encoding="utf-8").read()
     section = build_section(args.page, assets, args.note)
     md, how = patch(md, args.page, section)
-    md, added = patch_commands(md, args.page)
+    md, added = patch_commands(md, args.page, args.chapter)
     print("page:", args.page, "| section", how, "| commands added:", added)
     print("\n".join(section.splitlines()[2:6]))
     if args.write:

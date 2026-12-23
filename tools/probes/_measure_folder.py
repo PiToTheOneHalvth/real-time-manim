@@ -3,7 +3,11 @@
 Text-only (never views images).  Mirrors tools/issues_baseline.py but works
 on a folder of clips instead of the issues.txt table.
 
-    python tools/_measure_folder.py "C:/Users/begin/Desktop/RTM-Wiki/03-动画/移动与旋转"
+Run from the repository root and pass a chapter folder from the manual
+(relative to the repo root or absolute).  Both engines' clips must exist under
+that chapter's ``assets/RTM output`` and ``assets/ManimCE output``:
+
+    python tools/probes/_measure_folder.py RTM-Wiki/zh_CN/03-动画/移动与旋转
 """
 import argparse
 import contextlib
@@ -27,8 +31,16 @@ def main():
     w, h = args.scale.lower().split("x")
     scale = (int(w), int(h))
 
-    out_dir = os.path.join(args.folder, "assets", "RTM output")
-    ce_dir = os.path.join(args.folder, "assets", "ManimCE output")
+    folder = args.folder
+    if not os.path.isdir(folder) and not os.path.isabs(folder):
+        folder = os.path.join(REPO, folder)
+    out_dir = os.path.join(folder, "assets", "RTM output")
+    ce_dir = os.path.join(folder, "assets", "ManimCE output")
+    if not os.path.isdir(out_dir):
+        raise SystemExit(
+            "No 'assets/RTM output' under %s\n"
+            "Pass a chapter folder from the manual, e.g. "
+            "RTM-Wiki/zh_CN/03-动画/移动与旋转" % folder)
     rows = []
     for name in sorted(os.listdir(out_dir)):
         if not name.endswith(".mp4"):
