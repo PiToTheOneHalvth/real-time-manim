@@ -62,11 +62,6 @@ python -c "import real_time_manim"            # дымовой тест
 # необязательно: пересобрать для другой архитектуры или из исходников
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # для запуска (Debian/Ubuntu)
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # только для сборки
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # дымовой тест
 ```
 
 На машине **без рабочего стола** (сервер, контейнер, чистый SSH-сеанс) подключаться не к чему, и

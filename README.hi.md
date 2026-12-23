@@ -63,11 +63,6 @@ python -c "import real_time_manim"            # स्मोक टेस्ट
 # वैकल्पिक: दूसरी आर्किटेक्चर के लिए या सोर्स चेकआउट से दोबारा बनाएँ
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # रनटाइम (Debian/Ubuntu)
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # सिर्फ़ बिल्ड के लिए
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # स्मोक टेस्ट
 ```
 
 **डेस्कटॉप के बिना** मशीन (सर्वर, कंटेनर, सिर्फ़ SSH सेशन) के पास कोई डिस्प्ले नहीं होता और वह

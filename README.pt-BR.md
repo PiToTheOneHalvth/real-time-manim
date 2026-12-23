@@ -63,11 +63,6 @@ python -c "import real_time_manim"            # teste rápido
 # opcional: recompilar para outra arquitetura ou a partir de um checkout fonte
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # só para compilar
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # teste rápido
 ```
 
 Uma máquina **sem desktop** (servidor, contêiner, sessão SSH pura) não tem display e lança

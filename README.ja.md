@@ -64,11 +64,6 @@ python -c "import real_time_manim"            # スモークテスト
 # 任意: 別アーキテクチャやソースチェックアウトから再ビルド
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # 実行時（Debian/Ubuntu）
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # ビルドする場合のみ
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # スモークテスト
 ```
 
 **デスクトップのない**マシン（サーバー、コンテナ、素の SSH セッション）には表示先がないため、

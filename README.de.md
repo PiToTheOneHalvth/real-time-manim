@@ -66,11 +66,6 @@ python -c "import real_time_manim"            # Smoke-Test
 # optional: für andere Architekturen oder aus einem Quellcheckout neu bauen
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # Laufzeit (Debian/Ubuntu)
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # nur zum Bauen
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # Smoke-Test
 ```
 
 Eine Maschine **ohne Desktop** (Server, Container, reine SSH-Sitzung) hat kein Display und wirft

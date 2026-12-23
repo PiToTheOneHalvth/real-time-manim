@@ -59,11 +59,6 @@ python -c "import real_time_manim"            # 冒烟测试
 # 可选：其他架构或从源码 checkout 重新编译
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # 生成 real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # 运行时（Debian/Ubuntu）
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # 仅在需要编译时
-bash native/build_linux.sh --install          # 生成 real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # 冒烟测试
 ```
 
 **没有桌面的机器**（服务器、容器、纯 SSH 会话）没有可挂载的显示，会抛出

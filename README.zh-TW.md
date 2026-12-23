@@ -60,11 +60,6 @@ python -c "import real_time_manim"            # 快速驗證
 # 可選：其他架構或從原始碼 checkout 重新編譯
 sudo apt install build-essential libvulkan-dev libxcb1-dev
 bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-```bash
-sudo apt install libvulkan1 libxcb1 ffmpeg   # 執行期（Debian/Ubuntu）
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # 僅在需要編譯時
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
-python -c "import real_time_manim"            # 快速驗證
 ```
 
 **沒有桌面的機器**（伺服器、容器、純 SSH 連線）沒有可顯示的畫面，會拋出
