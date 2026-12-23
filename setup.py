@@ -2,7 +2,8 @@
 
 The renderer bundles platform-native Vulkan binaries
 (``real_time_manim/vulkan_core.dll`` on Windows,
-``real_time_manim/vulkan_core.dylib`` on macOS), so the wheel must be tagged
+``real_time_manim/vulkan_core.dylib`` on macOS,
+``real_time_manim/vulkan_core.so`` on Linux), so the wheel must be tagged
 per-platform (``win_amd64`` / ``macosx_12_0_arm64``) rather than
 ``py3-none-any``.  Metadata lives in ``pyproject.toml``; this file overrides
 
@@ -97,9 +98,32 @@ class PlatformBuildPy(build_py):
     #: `llms.txt`, no `AGENTS.md`, no `RTM-Wiki/agent/`.
     _AGENT_DOCS = ("llms.txt", "llms-full.txt", "AGENTS.md")
 
+    @staticmethod
+    def _target_platform(distribution):
+        """The wheel's target platform, honouring an explicit --plat-name.
+
+        Cross-building the Windows/macOS wheels on another host only works if
+        the foreign binaries are chosen from the *target* platform tag, not
+        from the build host's ``sys.platform``.
+        """
+        plat = ""
+        try:
+            cmd = distribution.get_command_obj("bdist_wheel")
+            plat = str(getattr(cmd, "plat_name", "") or "")
+        except Exception:
+            plat = ""
+        plat = plat.lower()
+        if "win" in plat:
+            return "win32"
+        if plat.startswith("macosx") or "darwin" in plat:
+            return "darwin"
+        if "linux" in plat or "manylinux" in plat or "musllinux" in plat:
+            return "linux"
+        return sys.platform
+
     def run(self):
         super().run()
-        foreign = self._FOREIGN.get(sys.platform)
+        foreign = self._FOREIGN.get(self._target_platform(self.distribution))
         if foreign:
             for name in foreign:
                 stale = os.path.join(self.build_lib, "real_time_manim", name)

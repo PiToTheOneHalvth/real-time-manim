@@ -95,7 +95,7 @@ def head_centroid(calls):
         try:
             if name == "AddBezierPath":
                 pts += _verts(args[0], args[1])
-            elif name == "AddLineStrip":
+            elif name in ("AddLineStrip", "AddLineStripF") and int(args[2]) > 2:
                 pts += _verts(args[0], args[2])
             elif name == "AddPolygon":
                 pts += _verts(args[10], args[9])

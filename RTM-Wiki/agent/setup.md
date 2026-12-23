@@ -85,7 +85,7 @@ was overridden — see `llms.txt` → "the scene owns the output format".
 | Platform | What it costs |
 | --- | --- |
 | Windows 10/11 | `pip install real-time-manim`; the wheel ships `vulkan_core.dll`. No compiler, no Vulkan SDK. |
-| Linux | `pip install real-time-manim` on x86-64; the wheel ships `vulkan_core.so`. Needs a Vulkan loader + driver (`libvulkan1`) and an X11/XCB session. |
+| Linux | `pip install real-time-manim` on x86-64; the sdist ships a prebuilt `vulkan_core.so` (rebuild with `native/build_linux.sh` for another architecture). Needs a Vulkan loader + driver (`libvulkan1`) and an X11/XCB session. |
 | macOS 12+ | `brew install molten-vk`, then `pip install real-time-manim`; if the wheel has no `vulkan_core.dylib`, build it (`native/build_mac.sh`) and reinstall. |
 
 ```bash

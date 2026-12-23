@@ -170,7 +170,7 @@ def test_polyline_is_pure_yellow():
     win = _window()
     win._send(graph)
     stroked = [a for n, a in win.dll.calls
-               if n == "AddLineStrip" and int(a[2]) >= 2]
+               if n in ("AddLineStrip", "AddLineStripF") and int(a[2]) >= 2]
     assert stroked, "the polyline emitted no stroke strip"
     _coords, _n, _count, _sw, r, g, b, _a = stroked[0][:8]
     assert (int(r), int(g), int(b)) == (255, 255, 0), (

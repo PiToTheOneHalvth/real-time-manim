@@ -89,10 +89,14 @@ def capture(renderer, mob):
 
 
 def shaft(calls):
-    """(x1, y1, x2, y2) of the first `AddLine` -- the shaft, in screen px."""
+    """(x1, y1, x2, y2) of the first shaft primitive, in screen px."""
     for name, args in calls:
         if name == "AddLine":
             return tuple(float(args[i]) for i in range(4))
+        if name in ("AddLineStrip", "AddLineStripF") and int(args[2]) == 2:
+            pts = list(args[0])
+            return (float(pts[0]), float(pts[1]),
+                    float(pts[-2]), float(pts[-1]))
     return None
 
 
@@ -150,7 +154,7 @@ def head_points(name, args):
     try:
         if name == "AddBezierPath":
             return verts(args[0], args[1])
-        if name == "AddLineStrip":
+        if name in ("AddLineStrip", "AddLineStripF"):
             return verts(args[0], args[2])
         if name == "AddPolygon":
             return verts(args[10], args[9])
@@ -165,7 +169,11 @@ def test_both_heads_are_still_drawn(renderer):
     `start_tip` -- on top of it."""
     mob = DoubleArrow(np.array(START), np.array(END), buff=0)
     calls = capture(renderer, mob)
-    heads = [head_points(n, a) for n, a in calls if n != "AddLine"]
+    def _shaft(n, a):
+        if n == "AddLine":
+            return True
+        return n in ("AddLineStrip", "AddLineStripF") and int(a[2]) == 2
+    heads = [head_points(n, a) for n, a in calls if not _shaft(n, a)]
     heads = [h for h in heads if h]
     assert len(heads) == 2, "expected two heads, got %d" % len(heads)
     mid = (screen(START)[0] + screen(END)[0]) / 2.0

@@ -54,9 +54,18 @@ Du brauchst eine Vulkan-fähige GPU mit passendem Treiber und `ffmpeg` im `PATH`
 kannst du die dylib mit `bash native/build_mac.sh` selbst bauen.
 
 **Linux** spricht über XCB mit X11, ein XWayland-Desktop funktioniert also ebenfalls. Ein
-Linux-Wheel gibt es noch nicht auf PyPI: die Shared Library einmal selbst bauen, danach wird sie
-neben dem Paket gefunden.
+Linux-Wheel gibt es noch nicht auf PyPI; die Source-Distribution enthält eine vorgebaute
+x86-64-`vulkan_core.so`, daher funktioniert `pip install` nach der Installation der
+Laufzeitbibliotheken.
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # Laufzeit (Debian/Ubuntu)
+pip install real-time-manim
+python -c "import real_time_manim"            # Smoke-Test
+
+# optional: für andere Architekturen oder aus einem Quellcheckout neu bauen
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # Laufzeit (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # nur zum Bauen
@@ -114,9 +123,14 @@ des Blocks.
 - **Mathe ohne LaTeX** — `MathTex` wird an ein prozessinternes **Typst**-Backend geleitet
   (`RTM_TYPST=0` deaktiviert es).
 
-**Neu in 2.0.13:** Dokumentations-Update — neu gestaltete Paketseite, chinesisches README und
-wiederhergestellte PR-Historie in `PR_HISTORY.md`. Keine Engine-Änderungen: `native/` ist
-identisch zu 2.0.12, `real_time_manim/` unterscheidet sich nur im Versions-Fallback.
+**Neu in 2.0.14:** Linux-Unterstützung — ein natives X11/XCB-Backend, `native/build_linux.sh`,
+ein Lader für `vulkan_core.so` und ein klarer `RuntimeError`, wenn kein Display vorhanden ist.
+Ausgabegröße und Bildrate sind jetzt konfigurierbar (Standard 1920×1080 @ 60 fps; Werte außerhalb
+der getesteten Matrix werden mit Warnung akzeptiert), Text-/Bildrendering und das Drehen dichter
+`Surface`-Objekte haben GPU-freundliche Fast-Paths, und `FramePreview` nutzt eine hartkantige
+monochrome Leiste (Slider- oder Eingabemodus, eckige Bedienelemente, transparent-weiße RTM-Marke
+und einen dauerhaft sichtbaren `SAVE → <out_dir>`-Hinweis). Windows und macOS verhalten sich wie
+bisher.
 
 ---
 

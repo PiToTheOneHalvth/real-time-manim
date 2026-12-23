@@ -51,7 +51,7 @@ fast_record_scene(MyScene, "out.mp4")
 
 ## 2. What RTM is
 
-- Package `real-time-manim`; import name `real_time_manim`; version `2.0.13` (`pyproject.toml`).
+- Package `real-time-manim`; import name `real_time_manim`; version `2.0.14` (`pyproject.toml`).
 - A **Vulkan real-time rendering backend** for ManimCE. Not a Manim fork: it **drives** ManimCE's
   `Mobject`/`VMobject`/`Animation` data model.
 - **Bundles ManimCE 0.21.0** (`real_time_manim/manim/`, `MANIM_BUNDLE_VERSION`). `import

@@ -52,9 +52,17 @@ requer MoltenVK em tempo de execução (`brew install molten-vk`); em Macs Intel
 o dylib com `bash native/build_mac.sh`.
 
 **Linux** conversa com o X11 via XCB, então um desktop XWayland também funciona. Ainda não há
-wheel para Linux no PyPI: compile a biblioteca compartilhada uma vez e ela passa a ser carregada ao
-lado do pacote.
+wheel para Linux no PyPI; a distribuição fonte inclui um `vulkan_core.so` x86-64 pré-compilado,
+então `pip install` funciona depois de instalar as bibliotecas de execução.
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
+pip install real-time-manim
+python -c "import real_time_manim"            # teste rápido
+
+# opcional: recompilar para outra arquitetura ou a partir de um checkout fonte
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # só para compilar
@@ -114,9 +122,13 @@ sair do bloco.
 - **Matemática sem LaTeX** — `MathTex` é roteado para um backend **Typst** no próprio processo
   (`RTM_TYPST=0` para desativar).
 
-**Novidades em 2.0.13:** atualização de documentação — página do pacote redesenhada, README em
-chinês e histórico de PR recuperado em `PR_HISTORY.md`. Sem mudanças no motor: `native/` é
-idêntico ao 2.0.12 e `real_time_manim/` difere apenas no valor de fallback da versão.
+**Novidades em 2.0.14:** suporte a Linux — backend nativo X11/XCB, `native/build_linux.sh`, um
+carregador para `vulkan_core.so` e um `RuntimeError` claro quando não há display. O tamanho da saída
+e a taxa de quadros agora são configuráveis (padrão 1920×1080 @ 60 fps; valores fora da matriz
+testada são aceitos com aviso), a renderização de texto/imagem e a rotação de `Surface` densas
+ganharam caminhos rápidos de GPU, e o `FramePreview` usa uma barra monocromática de cantos retos
+(modo slider ou input, controles quadrados, marca RTM branca transparente e rótulo permanente
+`SAVE → <out_dir>`). Windows e macOS mantêm o comportamento anterior.
 
 ---
 

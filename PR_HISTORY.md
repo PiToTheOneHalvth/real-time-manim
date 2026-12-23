@@ -77,6 +77,115 @@
 | #74 | docs(pypi): rewrite the long description for 2.0.14 | `ed12c55b48` | 2026-12-02 |
 | #76 | chore(chart): weekly refresh and a "downloads since v2" badge | `d5e792ada4` | 2026-12-02 |
 | #77 | docs: English style table (rtm-style-spec.md) and updated references | `5aa10e515a` | 2026-12-02 |
+| #79 | docs: keep a live PR table in PR_HISTORY.md | `274878bcc9` | 2026-12-02 |
+| #81 | docs: keep a copy of the GitHub wiki in github-wiki/ | `30ee11a783` | 2026-12-02 |
+| #82 | docs: humanize wording in READMEs and wiki (no factual changes) | `b283112814` | 2026-12-03 |
+| #83 | docs: ch10 heading fixes + last 5 commits that missed merged #82 | `5187df778d` | 2026-12-03 |
+| #84 | docs(github-wiki): Traditional Chinese pages (mirror of live-wiki 0d585fc) | `2e9e878aa1` | 2026-12-03 |
+| #85 | docs(github-wiki): Japanese pages (mirror of live-wiki e6cd545) | `7e08493fc9` | 2026-12-03 |
+| #86 | docs(github-wiki): Korean pages (mirror of live-wiki 394e24d) | `a590a7b8ee` | 2026-12-03 |
+| #87 | docs(github-wiki): Spanish pages (mirror of live-wiki 41fb40f) | `e9cf103d02` | 2026-12-03 |
+| #88 | docs(github-wiki): French pages (mirror of live-wiki ff531cd) | `fe94ad47b0` | 2026-12-03 |
+| #89 | docs(github-wiki): Hindi pages (mirror of live-wiki 68749f7) | `d316b999fa` | 2026-12-03 |
+| #90 | docs(github-wiki): German pages (mirror of live-wiki d032484) | `69c9ec2661` | 2026-12-03 |
+| #91 | docs(github-wiki): Portuguese pages (mirror of live-wiki 77e394c) | `a9c54ad858` | 2026-12-03 |
+| #92 | docs(github-wiki): Russian pages (mirror of live-wiki 3fba03d) | `9f0c41c1b4` | 2026-12-03 |
+| #93 | docs(github-wiki): 11-language bar, sidebar, snapshot metadata | `92cf7d5aae` | 2026-12-03 |
+| #94 | tools: track the scene-type benchmark harness behind chapter 09 | `2e10166a63` | 2026-12-03 |
+| #95 | tests: track the test suite | `e30e476d48` | 2026-12-03 |
+| #96 | fix: untracked open paths at every polygon sender; camera dies with its window | `c93e0745e5` | 2026-12-03 |
+| #97 | tests: land the four suite fixes #95 missed by merging mid-flight | `ad4d39f901` | 2026-12-03 |
+| #98 | tests: make the suite portable to a clean macOS clone | `34c0a16e2c` | 2026-12-03 |
+| #99 | docs: qualify the speed ratio and add the measured macOS numbers | `8619184381` | 2026-12-03 |
+| #100 | bench: interleave RTM and ManimCE so the ratio survives a drifting laptop | `46d3c089a1` | 2026-12-04 |
+| #101 | record: opt-in hardware encoder for the pipe (default bitstream untouched) | `c79c1a10bf` | 2026-12-04 |
+| #102 | mac: probe the zero-copy Metal -> VideoToolbox path | `388ba75399` | 2026-12-04 |
+| #105 | perf: cut Linux fast-record time with an overlapped encoder (text/vector 1.5x) | `22e490dfd1` | 2026-12-08 |
+| #106 | feat(preview): a Linux control bar for FramePreview | `46b2d15f9d` | 2026-12-08 |
+| #107 | docs(wiki): add the Linux/XWayland machine to page 09 | `6d3a964235` | 2026-12-08 |
+| #108 | mac: accumulate the VideoToolbox recorder (VT + capture-slot fix) | `cc6b7d89ab` | 2026-12-09 |
+| #110 | mac: repeat the captured frame during a frozen VT wait | `8c4cb30d7e` | 2026-12-09 |
+| #111 | perf(record): skip the hidden-window present while fast-recording | `e145a14611` | 2026-12-09 |
+| #113 | mac: drain pending VT captures before a frozen repeat | `9849f34346` | 2026-12-09 |
+| #114 | mac: hold two images while no-present so VT is not a frame ahead | `bfac446ec9` | 2026-12-09 |
+| #115 | perf(manim): fast 2D rotate and updater dispatch | `978b43e227` | 2026-12-09 |
+| #116 | feat(record): hardware encoders and quality/bitrate options | `4fab26fc51` | 2026-12-09 |
+| #117 | test(mac): verify the VT recorder against the round-2 defects | `7dc855e40d` | 2026-12-09 |
+| #119 | mac: VideoToolbox recorder and hidden no-present fast-record | `2c93e2173c` | 2026-12-09 |
+| #120 | feat(mac): make the VideoToolbox recorder the macOS default | `4a67b59558` | 2026-12-10 |
+| #121 | feat(vulkan): prefer a discrete GPU and let the user pick one | `aa5f38dd80` | 2026-12-10 |
+| #122 | perf(paint): cut per-mobject Python/ctypes work in dense 2D frames | `daa32737fa` | 2026-12-10 |
+| #124 | docs(wiki): document the runtime switches and the Linux preview bar | `27894b8368` | 2026-12-10 |
+| #125 | fix(static): keep paint order when baking the static layer | `db7206f252` | 2026-12-10 |
+| #127 | bench: compare best-of-each instead of defaults, and publish it | `825a88c5dd` | 2026-12-10 |
+| #128 | tests: cover the untested surfaces, and unskip the paint-order suite | `42b7887ef5` | 2026-12-11 |
+| #129 | fix(record): make jobs=N frame-identical to a single pass | `5727ac8a6b` | 2026-12-10 |
+| #131 | perf(scene): skip the family walk for leaves when adding mobjects | `b48bf642af` | 2026-12-11 |
+| #132 | ux: explain a missing TeX install, and return elapsed/frames with the result | `d2c8278577` | 2026-12-11 |
+| #134 | ux: estimate a record before rendering, and show where the time goes | `0c5523d9a1` | 2026-12-11 |
+| #135 | perf(rotate): pass the point buffer as void* to skip a ctypes wrapper | `97bfb300ff` | 2026-12-11 |
+| #136 | perf(paint): classify a circle run in C instead of numpy | `bbfd8931b9` | 2026-12-11 |
+| #137 | perf(paint): emit a whole circle run in one native call | `8a2fb51ccb` | 2026-12-11 |
+| #138 | perf(rotate): share one rotation matrix across a repeated angle | `6adb7c9f3a` | 2026-12-11 |
+| #139 | perf(jobs): skip the replay a split worker does not need | `a5cb2ff753` | 2026-12-11 |
+| #140 | feat(record): RTM_JOBS for the worker split, and the wiki sync | `718a80e7e3` | 2026-12-11 |
+| #141 | perf(text): send a root's glyph fills in one native call | `4d425596cc` | 2026-12-11 |
+| #142 | perf(paint): stamp a leaf's kind for the sync instead of memoising a tuple key | `ae4a147dee` | 2026-12-11 |
+| #143 | perf(native): write frame vertices straight into the mapped buffer | `90af4395f3` | 2026-12-11 |
+| #144 | perf(text): resolve a plain glyph's colours in native, skipping the Python block | `e76da8feb8` | 2026-12-11 |
+| #145 | perf(text): project a small path with numpy instead of a per-point loop | `1386b3cf22` | 2026-12-11 |
+| #146 | test(studio): a GUI case-pack builder and a headless runner | `ce5fb9e8b9` | 2026-12-11 |
+| #147 | test(parity): RTM-vs-CE frame metrics and opt-in speed guards | `86777ca459` | 2026-12-11 |
+| #148 | test(stress): five hostile profiles with frame-cost and memory ceilings | `fd7fe66488` | 2026-12-11 |
+| #149 | test(robustness): fuzz the input edges and fix the four it found | `86c01dd8e0` | 2026-12-11 |
+| #150 | test(leak): repeat construct/close and judge RSS growth | `433582ae51` | 2026-12-11 |
+| #152 | perf(surface): batch a Surface's shaded cells in one native run | `190d5ecda2` | 2026-12-11 |
+| #153 | test(concurrency): prove shared_prepare builds once across processes | `4f50ff25e0` | 2026-12-11 |
+| #154 | perf(import): defer scipy until a non-Z rotation is asked for | `3f4d7a3b7d` | 2026-12-11 |
+| #155 | chore: drop two unused statements; load each suite's runner under its own name | `27bb7dbe79` | 2026-12-11 |
+| #156 | docs(tests): record the duplicate-module-name trap | `71fec306c8` | 2026-12-11 |
+| #158 | docs: finalize the output-format policy and the 1080p style baseline | `279b2ba352` | 2026-12-12 |
+| #159 | feat(output): make output size and frame rate configurable (S0/S1/S2/S5) | `197189f39b` | 2026-12-12 |
+| #160 | native: derive per-frame budgets from the surface size (S4) | `07fc59aa62` | 2026-12-12 |
+| #161 | docs(perf): record what actually moves the clock (jobs, crf, CE knobs) | `cd3bb7eb3a` | 2026-12-12 |
+| #163 | test(wiki): a whole-wiki RTM-vs-CE parity sweep | `969b593ae7` | 2026-12-12 |
+| #165 | docs: translated READMEs + agent references now describe the configurable output | `c7ef055579` | 2026-12-12 |
+| #166 | fix(record): visible-window recording follows the drawable size (#164) | `c093e9887f` | 2026-12-12 |
+| #167 | fix(record): a scene that picks its own size is no longer overridden | `182f7f49af` | 2026-12-12 |
+| #168 | docs(manual): page 05 teaches the configurable output, with re-rendered samples | `c083082382` | 2026-12-12 |
+| #169 | ci: let a release revision be built on demand | `ed1a26e347` | 2026-12-12 |
+| #171 | test: the skips were hiding two real binding defects | `ae4f8f56fc` | 2026-12-12 |
+| #172 | docs(agent): tell an agent what RTM is before it writes CE-style code | `8e689eb3c2` | 2026-12-12 |
+| #173 | test: the wiki-video verdicts could not run anywhere but one Windows box | `7203ecf1a4` | 2026-12-12 |
+| #174 | docs(wiki): a four-column 09 Performance table, with the ratio named | `7cfa503dd5` | 2026-12-12 |
+| #175 | docs(agent): rewrite the entry point and the index, not just patch them | `73bb5759c3` | 2026-12-12 |
+| #176 | docs(manual): read the pages, not just their headings | `f6b07d7b61` | 2026-12-13 |
+| #177 | fix(static): never bake a mobject the animation repaints but does not own | `5a75b90caf` | 2026-12-13 |
+| #178 | fix(render): finish Write for nested text and sync the manual | `11411afba3` | 2026-12-16 |
+| #179 | fix: sync latest renderer, recorder and wiki-tool fixes | `32352ae5d8` | 2026-12-16 |
+| #180 | fix(render): fade unmatched Text in TransformMatchingShapes; recorder faststart | `003727433c` | 2026-12-18 |
+| #182 | fix(render): smooth Flash rays with exact butt-capped strips | `9afd87d698` | 2026-12-18 |
+| #183 | fix(render): sample cubic strokes by sagitta, not arc length | `c5d54c6c45` | 2026-12-18 |
+| #184 | fix(render): keep sub-pixel Write outlines continuous | `92efa4ec88` | 2026-12-18 |
+| #185 | fix(render): don't bridge zero-length and close disconnected stroke subpaths | `24f47af28c` | 2026-12-18 |
+| #186 | fix(render): flush pending 3D faces before fixed-in-frame viewport swap | `7d1a67ffd4` | 2026-12-18 |
+| #187 | perf(render): match ManimGL on moving text and image benches | `b98b00b34c` | 2026-12-18 |
+| #201 | fix(wiki): clean up 03-Animation demo labels and frames | `dccc4b199f` | 2026-12-18 |
+| #202 | fix(wiki): clarify Mobject and Text samples and remove ManimBanner clip | `c06b05af1b` | 2026-12-18 |
+| #203 | fix(wiki): fix Scene basics/config arrows, z-order demo, and dt-scaled updaters | `8d46b7a0e7` | 2026-12-18 |
+| #204 | fix(wiki): clean up Special Scenes layouts and 3D captions | `12fbf3d086` | 2026-12-18 |
+| #205 | fix(anim): drop align padding before re-applying animate methods | `36696dc3f9` | 2026-12-18 |
+| #206 | fix(wiki): keep VectorScene and LinearTransformationScene captions readable over grids | `7228c29688` | 2026-12-18 |
+| #207 | fix(wiki): typeset 08-Tools formulas and re-center demo layouts | `101ccc71e8` | 2026-12-18 |
+| #208 | fix(wiki): fix image opacity and from-camera preview, clarify image/number-line samples | `aeb0881f2e` | 2026-12-18 |
+| #209 | fix(wiki): clean up graph and vector-field labels, layouts, and streamlines | `1b41554d7b` | 2026-12-18 |
+| #210 | fix(wiki): repair graphics annotation, boolean, and brace samples | `24ce44859c` | 2026-12-18 |
+| #211 | fix(typst): render multi-part MathTex with joint layout and clean up text/math/Typst samples | `7a604a1af9` | 2026-12-18 |
+| #212 | fix(wiki): repair 05-Coordinates plots, 3D captions, and LogBase rendering | `0d78fc6b60` | 2026-12-18 |
+| #213 | fix(wiki): clean up number, variable, matrix, and table samples | `19513e3166` | 2026-12-18 |
+| #214 | fix: sync latest runtime bug fixes (code only) | `537e5642c5` | 2026-12-20 |
+| #216 | perf(surface): GPU-batch dense Surface roots and restore remove parity | `3eb47bb95e` | 2026-12-21 |
+| #217 | feat(preview): redesign FramePreview control bars in hard-edged monochrome | `29a7ac3419` | 2026-12-22 |
 
 ## Recovered history (pre-deletion repository)
 

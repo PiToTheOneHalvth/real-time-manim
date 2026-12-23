@@ -50,9 +50,18 @@ Silicon); нативная сборка не нужна.
 время выполнения (`brew install molten-vk`); на Intel Mac dylib можно собрать командой
 `bash native/build_mac.sh`.
 
-**Linux** общается с X11 через XCB, поэтому рабочий стол XWayland тоже подходит. wheel-сборок для Linux
-на PyPI пока нет: соберите разделяемую библиотеку один раз, дальше она подхватывается рядом с пакетом.
+**Linux** общается с X11 через XCB, поэтому рабочий стол XWayland тоже подходит. wheel-сборок для
+Linux на PyPI пока нет; sdist содержит заранее собранную x86-64 `vulkan_core.so`, поэтому
+`pip install` работает после установки библиотек времени выполнения.
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # для запуска (Debian/Ubuntu)
+pip install real-time-manim
+python -c "import real_time_manim"            # дымовой тест
+
+# необязательно: пересобрать для другой архитектуры или из исходников
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # для запуска (Debian/Ubuntu)
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # только для сборки
@@ -110,9 +119,13 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 - **Математика без LaTeX** — `MathTex` обрабатывается встроенным **Typst**-бэкендом
   (`RTM_TYPST=0` отключает).
 
-**Новое в 2.0.13:** обновление документации — переработанная страница пакета, README на
-китайском и восстановленная история PR в `PR_HISTORY.md`. Движок не менялся: `native/`
-идентичен 2.0.12, а `real_time_manim/` отличается только значением версии по умолчанию.
+**Новое в 2.0.14:** поддержка Linux — нативный бэкенд X11/XCB, `native/build_linux.sh`,
+загрузчик `vulkan_core.so` и понятная `RuntimeError`, когда нет дисплея. Размер вывода и частоту
+кадров теперь можно настраивать (по умолчанию 1920×1080 @ 60 fps; значения вне проверенной
+матрицы принимаются с предупреждением), отрисовка текста/изображений и поворот плотных `Surface`
+получили быстрые GPU-пути, а `FramePreview` теперь использует строгую прямоугольную монохромную
+панель (режим slider или input, квадратные элементы, белый прозрачный знак RTM и постоянно
+видимая подпись `SAVE → <out_dir>`). Поведение Windows и macOS не изменилось.
 
 ---
 

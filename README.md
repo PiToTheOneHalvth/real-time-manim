@@ -55,14 +55,18 @@ Silicon); no native build step.
 You need a Vulkan GPU/driver, and `ffmpeg` on `PATH` to record. **macOS** also needs MoltenVK at
 runtime (`brew install molten-vk`); Intel Macs can build the dylib with `bash native/build_mac.sh`.
 
-**Linux** talks to X11 through XCB, so an XWayland desktop works too. A Linux wheel is not on PyPI
-yet: build the shared object once, then it is picked up from next to the package.
+**Linux** talks to X11 through XCB, so an XWayland desktop works too. There is no Linux wheel on
+PyPI yet; the source distribution includes a prebuilt x86-64 `vulkan_core.so`, so `pip install`
+works after installing the runtime libraries.
 
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # runtime (Debian/Ubuntu)
-sudo apt install build-essential libvulkan-dev libxcb1-dev   # only to build
-bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
+pip install real-time-manim
 python -c "import real_time_manim"            # smoke test
+
+# optional: rebuild for another architecture or from a source checkout
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # -> real_time_manim/vulkan_core.so
 ```
 
 A machine **without a desktop** (a server, a container, a bare SSH session) has no display to
@@ -126,9 +130,13 @@ the package ships no demo films inside `real_time_manim/`.
 - **Math without LaTeX** — `MathTex` routes to an in-process **Typst** backend (`RTM_TYPST=0` to
   disable).
 
-**New in 2.0.13:** documentation refresh — a redesigned package page, a Chinese README, and the
-recovered pull-request history in `PR_HISTORY.md`. No engine changes: `native/` is identical to
-2.0.12, and `real_time_manim/` differs only in the version fallback.
+**New in 2.0.14:** Linux support — a native X11/XCB backend, `native/build_linux.sh`, a loader
+for `vulkan_core.so`, and a clear `RuntimeError` where no display exists. Output size and frame
+rate are now configurable (default 1920×1080 @ 60 fps; values outside the tested matrix are
+accepted with a warning), text/image rendering and dense `Surface` rotation have GPU-friendly fast
+paths, and `FramePreview` uses a hard-edged monochrome bar (slider or input; square controls,
+transparent-white RTM mark, and a persistent `SAVE → <out_dir>` label showing where PNGs go).
+Windows and macOS keep their existing behaviour.
 
 ---
 

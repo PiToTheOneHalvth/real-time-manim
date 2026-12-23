@@ -98,8 +98,18 @@ def _stroke_opacity(bezier):
 
 
 def _line_alphas(calls):
-    # AddLine(x1, y1, x2, y2, w, r, g, b, a) -> alpha at index 8
-    return [float(a[8]) for n, a in calls if n == "AddLine"]
+    # AddLine(x1, y1, x2, y2, w, r, g, b, a) -> alpha at index 8;
+    # AddLineStrip/F(coords, alphas, n, w, r, g, b, a) -> per-vertex or global.
+    out = []
+    for n, a in calls:
+        if n == "AddLine":
+            out.append(float(a[8]))
+        elif n in ("AddLineStrip", "AddLineStripF"):
+            if a[1] is not None and len(a[1]):
+                out.append(float(max(a[1])))
+            else:
+                out.append(float(a[7]))
+    return out
 
 
 def test_fade_in_alpha_zero_strokes_nothing():

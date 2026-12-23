@@ -81,8 +81,8 @@ def _frame_lengths(rec):
     """Total stroked length of each frame the recorder saw.
 
     A frame starts at its ``ClearShapes``; strokes arrive as ``AddLine``
-    (one quad per edge) or ``AddLineStrip`` (a whole polyline) -- both
-    contribute their true arc length.
+    (one quad per edge), ``AddLineStrip`` or ``AddLineStripF`` (a whole
+    polyline, exact-width) -- all contribute their true arc length.
     """
     out, cur = [], None
     for name, args in rec.calls:
@@ -104,7 +104,7 @@ def _stroke_length(name, args):
     if name == 'AddLine':
         return math.hypot(float(args[2]) - float(args[0]),
                           float(args[3]) - float(args[1]))
-    if name == 'AddLineStrip':
+    if name in ('AddLineStrip', 'AddLineStripF'):
         pts = list(args[0])
         m = int(args[2])
         return sum(math.hypot(float(pts[2 * i + 2]) - float(pts[2 * i]),

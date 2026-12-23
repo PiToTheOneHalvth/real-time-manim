@@ -72,6 +72,7 @@ def _capture(mob):
         return 0
 
     renderer.dll.AddLineStrip = _ls
+    renderer.dll.AddLineStripF = _ls
     renderer.dll.AddBezierPath = _bez
     try:
         renderer._send(mob)

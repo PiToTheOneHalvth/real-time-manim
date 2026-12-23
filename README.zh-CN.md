@@ -48,9 +48,17 @@ wheel 内置对应平台的二进制（Windows 为 `vulkan_core.dll`，Apple Sil
 Vulkan 的 GPU/驱动，录制视频还需要 `ffmpeg` 在 `PATH` 中。**macOS** 运行时还需要 MoltenVK
 （`brew install molten-vk`）；Intel Mac 可用 `bash native/build_mac.sh` 自行构建 dylib。
 
-**Linux** 通过 XCB 走 X11，所以 XWayland 桌面同样可用。Linux 的 wheel 还没上 PyPI：先本地编译一次，
-编译产物放在包目录旁即可被自动加载。
+**Linux** 通过 XCB 走 X11，所以 XWayland 桌面同样可用。Linux 的 wheel 还没上 PyPI；源码发布包
+（sdist）已经自带预编译的 x86-64 `vulkan_core.so`，装好运行时库后 `pip install` 即可使用。
 
+```bash
+sudo apt install libvulkan1 libxcb1 ffmpeg   # 运行时（Debian/Ubuntu）
+pip install real-time-manim
+python -c "import real_time_manim"            # 冒烟测试
+
+# 可选：其他架构或从源码 checkout 重新编译
+sudo apt install build-essential libvulkan-dev libxcb1-dev
+bash native/build_linux.sh --install          # 生成 real_time_manim/vulkan_core.so
 ```bash
 sudo apt install libvulkan1 libxcb1 ffmpeg   # 运行时（Debian/Ubuntu）
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # 仅在需要编译时
@@ -103,8 +111,11 @@ fast_record_scene(Hello)              # -> ~/Downloads/output.mp4
 - **完整 ManimCE** —— 现有场景无需修改，包括仍写着 `from manim import ...` 的代码。
 - **无需 LaTeX 的数学** —— `MathTex` 会路由到进程内 **Typst** 后端（`RTM_TYPST=0` 可关闭）。
 
-**2.0.13 新增：** 文档更新 —— 重做包页面、新增中文 README、恢复 `PR_HISTORY.md` 的 PR
-历史。引擎没有改动：`native/` 与 2.0.12 完全一致，`real_time_manim/` 只改了版本号回退值。
+**2.0.14 新增：** Linux 支持 —— 原生 X11/XCB 后端、`native/build_linux.sh`、`vulkan_core.so`
+的加载逻辑，以及没有显示器时明确的 `RuntimeError`。输出尺寸和帧率现在可以配置（默认
+1920×1080 @ 60 fps；超出测试矩阵的值会给出警告），文本/图像渲染和密集 `Surface` 旋转增加了 GPU
+快速路径，`FramePreview` 换成了硬朗直角黑白控制条（slider 或 input 模式，方形控件、透明底白色
+RTM 图标，并常驻显示 `SAVE → <out_dir>` 保存位置）。Windows 与 macOS 保持原有行为。
 
 ---
 
