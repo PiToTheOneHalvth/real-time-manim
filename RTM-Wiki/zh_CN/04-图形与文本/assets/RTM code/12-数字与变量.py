@@ -66,9 +66,9 @@ class DecimalNumberDemo(Scene):
         row([(d4, "include_sign=True"), (d5, "commas=True"), (d6, "commas=False")])
 
         # —— digit_buff_per_font_unit / unit + unit_buff_per_font_unit ——
-        d7 = DecimalNumber(2024, num_decimal_places=0, digit_buff_per_font_unit=0.06, font_size=60)
+        d7 = DecimalNumber(2024, num_decimal_places=0, digit_buff_per_font_unit=0.02, font_size=60)
         d8 = DecimalNumber(3.14, unit=r"\pi", unit_buff_per_font_unit=0.02)
-        row([(d7, "digit_buff=0.06"), (d8, "unit=pi")])
+        row([(d7, "digit_buff=0.02"), (d8, "unit=pi")])
 
         # —— mob_class / include_background_rectangle / stroke_width / fill_opacity ——
         d9 = DecimalNumber(42, num_decimal_places=0, mob_class=Text)
