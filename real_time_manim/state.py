@@ -34,9 +34,6 @@ _anim_rotation = WeakKeyDictionary()
 _anim_rotation_delta = WeakKeyDictionary()
 
 
-_MISSING = object()
-
-
 def _store(registry, attr, mob, val):
     """Park ``val`` on ``mob`` inside ``registry``, weakly where possible.
 
@@ -64,11 +61,12 @@ def _load(registry, attr, mob, default):
     """Read ``mob``'s verdict back, defaulting when it never earned one."""
     d = getattr(mob, "__dict__", None)
     if d is not None:
-        val = d.get(attr, _MISSING)
-        if val is not _MISSING:
-            return val
-    # Fallback for a value that was parked before the __dict__ mirror, or on
-    # an object without a __dict__.  Mobject.__getattr__ is avoided above.
+        # The mirror is authoritative for `__dict__` owners: `_store` writes
+        # both the weak registry and the mirror.  Falling back to the registry
+        # on a miss cost a WeakKeyDictionary hash plus a Mobject.__getattr__
+        # call per glyph per frame (the default path for every plain glyph).
+        return d.get(attr, default)
+    # No instance dict: use the weak registry, then an attribute if present.
     try:
         val = registry.get(mob, None)
     except TypeError:

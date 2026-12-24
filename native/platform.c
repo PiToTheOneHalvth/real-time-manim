@@ -14,6 +14,11 @@
 
 static double g_aspect_ratio = 16.0 / 9.0;
 static int g_min_width = 320;
+/* Hidden/offline windows must be able to be larger than the desktop: a small
+   session (remote/headless/service desktop, 1024x768) otherwise clamps a
+   requested 1920x1080 hidden window through WM_GETMINMAXINFO and fast_record
+   silently records a smaller surface scaled back up. */
+static int g_window_init_hidden = 0;
 // Window icon loaded for the current window; destroyed in Vulkan_Shutdown so a
 // long batch does not leak one GDI/USER handle per window.
 static HICON g_win_icon = NULL;
@@ -72,6 +77,10 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             int caption = (int)(GetSystemMetrics(SM_CYCAPTION) + GetSystemMetrics(SM_CYEDGE) * 2);
             mmi->ptMinTrackSize.x = g_min_width + border;
             mmi->ptMinTrackSize.y = (LONG)(g_min_width / g_aspect_ratio + 0.5) + caption;
+            if (g_window_init_hidden) {
+                mmi->ptMaxTrackSize.x = 16384;
+                mmi->ptMaxTrackSize.y = 16384;
+            }
             return 0;
         }
         default:
@@ -152,6 +161,7 @@ RTM_EXPORT int Vulkan_InitEx(int w, int h, int hidden) {
     g_aspect_ratio = (double)w / (double)h;
     g_min_width = w / 4;
     if (g_min_width < 320) g_min_width = 320;
+    g_window_init_hidden = hidden ? 1 : 0;
     HICON win_icon = LoadWindowIcon();
     WNDCLASSEXW wc = {
         .cbSize = sizeof(WNDCLASSEXW),

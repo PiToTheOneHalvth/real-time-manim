@@ -383,10 +383,24 @@ int Render_DrawFrame(uint32_t vertex_count) {
         if (ar == VK_ERROR_OUT_OF_DATE_KHR) g_framebuffer_resized = true;
         return 0;
     }
-    if (g_no_present && g_held_count < 2 && g_held_count < (int)g_swapchain_img_count) {
+    /* macOS VideoToolbox needs two held images (Method A wraps frame N's
+       image during capture N+1, so it must not be overwritten first).  The
+       Windows/Linux in-frame readback copies into the staging ring inside the
+       frame's own command buffer, so one held image is enough -- and on
+       Windows asking for a second swapchain image without ever presenting the
+       first returns VK_NOT_READY on NVIDIA (observed: only frame 0 captured),
+       so only acquire one there. */
+#ifdef _WIN32
+    const int max_held = 1;
+#else
+    const int max_held = 2;
+#endif
+    if (g_no_present && g_held_count < max_held
+            && g_held_count < (int)g_swapchain_img_count) {
         g_held_img[g_held_count++] = img_idx;
         /* After the first image, acquire the second; after that, alternate. */
-        g_held_next = (g_held_count == 1 && g_swapchain_img_count > 1) ? 1 : 0;
+        g_held_next = (max_held > 1 && g_held_count == 1
+                       && g_swapchain_img_count > 1) ? 1 : 0;
     }
     }
     g_last_img_idx = img_idx;

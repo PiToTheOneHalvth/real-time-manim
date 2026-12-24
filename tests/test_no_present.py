@@ -40,13 +40,12 @@ def test_set_no_present_passes_the_flag_through():
     assert win.dll.calls == [1, 0]
 
 
-def test_default_is_macos_only(monkeypatch):
+def test_default_is_hidden_only(monkeypatch):
     monkeypatch.delenv("RTM_NO_PRESENT", raising=False)
-    monkeypatch.setattr(sys, "platform", "darwin")
-    assert RecordingMixin._no_present_enabled(True) is True
-    monkeypatch.setattr(sys, "platform", "linux")
-    assert RecordingMixin._no_present_enabled(True) is False
-    assert RecordingMixin._no_present_enabled(False) is False
+    for platform in ("darwin", "linux", "win32"):
+        monkeypatch.setattr(sys, "platform", platform)
+        assert RecordingMixin._no_present_enabled(True) is True
+        assert RecordingMixin._no_present_enabled(False) is False
 
 
 def test_env_override_wins(monkeypatch):

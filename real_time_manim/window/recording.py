@@ -738,17 +738,20 @@ class RecordingMixin:
 
     @staticmethod
     def _no_present_enabled(hidden):
-        """Hidden recording skips present by default on macOS only.
+        """Hidden recording skips the swapchain present by default.
 
-        The M4 report measured 6-9 ms/frame in the hidden-window present; X11
-        and Windows measured near-zero, where holding one image and waiting
-        for its fence is not a win.  ``RTM_NO_PRESENT=1``/``0`` overrides.
+        A hidden fast record never shows its frames, so presenting them is
+        pure cost: measured 6-9 ms/frame on MoltenVK (M4), 2-3 ms/frame on
+        X11/llvmpipe and up to 5 ms/frame on Windows GPUs.  The native side
+        holds the rendered swapchain image and still copies it for readback /
+        VT capture, so the file is byte-identical.  ``RTM_NO_PRESENT=1``/``0``
+        overrides.
         """
         if not hidden:
             return False
         value = os.environ.get("RTM_NO_PRESENT")
         if value is None:
-            return sys.platform == "darwin"
+            return True
         return value != "0"
 
     def _set_no_present(self, enabled):
