@@ -22,9 +22,14 @@ Para `Transform(m1, m2, path_func=...)`: hace que cada punto viaje a lo largo de
 Tres carriles tienen puntos de inicio y fin idénticos (la misma cuerda) y parten juntos: el carril superior `path_along_arc(-TAU / 2)` se abomba por encima de la cuerda, el carril central es una trayectoria recta por defecto y el carril inferior `path_along_arc(TAU / 2)` se abomba por debajo; el arco de media vuelta es exactamente un semicírculo con la cuerda como diámetro.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, Circle, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, TAU, path_along_arc, Transform, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
@@ -110,12 +115,17 @@ Qué hace este código: la cuerda translúcida gris de cada carril es la referen
 
 #### Ejemplo: bordes cerrados de `adjacent_pairs` y tres funciones matemáticas sencillas
 
-A la izquierda, se dibujan uno a uno los bordes de cuatro puntos con `adjacent_pairs`; observe que el cuarto borde va automáticamente del último punto **de vuelta al primero**, cerrando el cuadrilátero. A la derecha, tres líneas dan los valores reales de `choose(5, 2)`, `clip(3.7, 0, 1)` y `sigmoid(0)`, y la línea inferior es el resultado de deduplicación de `remove_list_redundancies`.
+A la izquierda, los bordes de cuatro puntos se dibujan uno a uno con `adjacent_pairs`. Obsérvese que el cuarto borde va automáticamente desde el último punto **hasta el primero**, cerrando el cuadrilátero. A la derecha, tres líneas dan los valores reales de `choose(5, 2)` (escrito como `\binom{5}{2} = 10`), `clip(3.7, 0, 1)` y `sigmoid(0)`. El encabezado, las tres líneas matemáticas y la nota inferior se han compuesto con `MathTex` (vía Typst) utilizando flechas `\to` en lugar de ASCII `->` simple.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, RED, \
-    YELLOW, GREY_B, TEAL, WHITE, UP, DOWN, LEFT, adjacent_pairs, choose, \
-    clip, sigmoid, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
@@ -127,7 +137,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #cuatro puntos a la izquierda (un cuadrilátero irregular)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #título de la figura izquierda
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #cuatro vértices
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #título y vértices se posicionan primero
@@ -137,14 +148,14 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   #dibujar los cuatro bordes uno a uno (el cuarto vuelve al inicio)
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #tres líneas de valores a la derecha
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   #las tres líneas de valores aparecen con fundido
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   #deduplicación conservando la última aparición
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
         win.play(FadeIn(note), run_time=0.8)   #la nota inferior aparece con fundido
         win.play(Wait(1.6))   #esperar 1.6 s
         win.close()   #cerrar la ventana RTM

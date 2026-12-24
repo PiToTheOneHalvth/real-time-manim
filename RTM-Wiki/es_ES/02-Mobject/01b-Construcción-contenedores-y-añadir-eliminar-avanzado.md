@@ -24,8 +24,12 @@ def split() -> list[Mobject]
 Un `Group` externo contiene un `VGroup` de dos cuadrados, un `Group` vacío y un cuadrado independiente: lo que devuelve cada uno de los tres recorridos se ve con claridad y, por último, se colorea cada objeto de `family_members_with_points`; solo se colorean los tres cuadrados reales.
 
 ```python
-from real_time_manim import Scene, Group, VGroup, Square, \
-    RED, BLUE, GREEN, ORANGE, YELLOW, PURPLE, RIGHT, UP, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FamilyDemo(Scene):
@@ -82,8 +86,12 @@ def get_num_points() -> int
 Se consulta el recuento de puntos de cada uno de los tres objetos: el `Group` vacío es todo «vacío», `Square` posee 16 vértices, y `Text` en sí tiene 0 puntos, con los puntos repartidos entre sus hijos de glifo.
 
 ```python
-from real_time_manim import Scene, Group, Square, Text, \
-    BLUE, YELLOW, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PointsDemo(Scene):
@@ -128,9 +136,13 @@ def set(**kwargs: Any) -> Self
 
 ```python
 import warnings
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 
-from real_time_manim import Scene, Rectangle, \
-    BLUE, ORANGE
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDemo(Scene):
@@ -173,8 +185,12 @@ def set_default(**kwargs: Any) -> None
 Construya un cuadrado → cambie la longitud de lado por defecto de `Square` a 1 y el color a amarillo → construya otro (usando los nuevos valores por defecto) → llame sin argumentos para restaurar → construya uno más; los tres cuadrados se alinean en fila para compararlos.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    YELLOW, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDefaultDemo(Scene):
@@ -224,9 +240,12 @@ def init_colors(propagate_colors: bool = True) -> Self
 Una `WideCircle` personalizada sobrescribe `generate_points` para estirar un círculo y convertirlo en una elipse ancha; un círculo simple para comparación se lleva manualmente por «borrar → regenerar → recolorear», observando cómo desaparece y reaparece en el origen.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, \
-    GREEN, BLUE, DOWN, FadeIn
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 
 class WideCircle(Circle):   # subclase personalizada: cambiar la forma en un hook de construcción
     def generate_points(self):   # el constructor llama a esto para generar la forma

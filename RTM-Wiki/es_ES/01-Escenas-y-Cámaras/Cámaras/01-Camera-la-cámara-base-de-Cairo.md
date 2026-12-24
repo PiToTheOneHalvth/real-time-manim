@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | múltiplo del ancho de línea de Cairo; **sin conexión**: RTM rasteriza los trazos por sí mismo y no usa este factor |
 | `use_z_index` | `bool` | `True` | si se dibuja ordenado por `z_index`; **acepta** `True`/`False`, efectivo en ambos motores (cambiar el atributo en tiempo de ejecución también funciona, véase el ejemplo 3) |
 | `background` | `PixelArray \| None` | `None` | pixel-array de fondo inicial; **sin conexión**, solo pixel-array |
-| `pixel_height` | `int \| None` | `None` → toma `config` | altura en píxeles de la salida; **no recomendado cambiarlo**: RTM solo produce 1920×1080, así que lo que pase no cambia la imagen |
-| `pixel_width` | `int \| None` | `None` → toma `config` | ancho en píxeles de la salida; igual que arriba |
-| `frame_height` | `float \| None` | `None` → toma `config` | altura lógica del fotograma (por defecto 8.0); **no recomendado cambiarlo**: la conversión de coordenadas siempre sigue el fotograma de `config`, así que cambiarlo no tiene efecto |
-| `frame_width` | `float \| None` | `None` → toma `config` | ancho lógico del fotograma (por defecto 14.222); igual que arriba |
-| `frame_rate` | `float \| None` | `None` → toma `config` | tasa de fotogramas; **no recomendado cambiarlo**: RTM está fijo a 60fps |
+| `pixel_height` | `int \| None` | `None` → toma `config` | píxeles de altura grabados por la cámara Cairo; **no decide la salida de RTM**: la altura de salida procede de `MLWindow(w, h)` / `width=`/`height=` del grabador (1080 por defecto), por lo que cambiar esto no altera la imagen |
+| `pixel_width` | `int \| None` | `None` → toma `config` | píxeles de ancho registrados por la cámara Cairo; del mismo modo, el ancho de salida procede de `MLWindow(w, h)` (por defecto 1920) |
+| `frame_height` | `float \| None` | `None` → toma `config` | altura del fotograma lógico (por defecto 8.0); **no se recomienda cambiar**: las coordenadas siguen el fotograma `config` y los parámetros del constructor no pueden llegar a la cámara de todos modos |
+| `frame_width` | `float \| None` | `None` → toma `config` | ancho del fotograma lógico (por defecto 14.222, actualizado a partir de la relación de aspecto de píxeles de `MLWindow`); como se ha indicado anteriormente |
+| `frame_rate` | `float \| None` | `None` → toma la `config` | frecuencia de fotogramas grabada por la cámara Cairo; **no decide la salida del RTM**: la frecuencia de fotogramas procede de `MLWindow(..., fps=)` / `fps=` de la grabadora (60 por defecto) |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | color de fondo; se acepta cualquier color, pero el parámetro del constructor no puede pasar (véase abajo), así que la propiedad es más directa (ejemplo 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | opacidad del fondo 0–1; legible y escribible pero la salida no cambia (ejemplo 1) |
 | `**kwargs` | `Any` | — | parámetros de palabra clave extra (listados en la firma) |
@@ -98,7 +98,7 @@ Después escribe `background_opacity = 0.6` e imprime el valor actual en pantall
 >
 > - el color de fondo puede cambiarse en cualquier momento y surte efecto al instante, así que una "transición por cambio de color" no necesita ninguna animación adicional.
 > - `background_opacity` es solo un número registrado en la cámara y se descarta al exportar el vídeo — para un efecto translúcido establezca `fill_opacity` en el propio mobject, y no espere que el fondo se desvanezca.
-> - `MLWindow(w, h)` produce exactamente lo que se pide; una combinación legal pero no probada solo imprime una línea de aviso, y un tamaño fuera de rango lanza `OutputFormatError`.
+> - `MLWindow(w, h)` devuelve exactamente el tamaño solicitado; una combinación válida pero no probada imprime una línea de aviso, y un tamaño fuera de rango genera `OutputFormatError`.
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | el objeto a probar; **acepta** cualquier mobject (sus hijos no se cuentan por separado) |
 
-**Devuelve**: `bool`. Una prueba puramente matemática contra los límites del visor: si el objeto queda completamente fuera de pantalla devuelve `False`, y **mostrar aunque sea una porción cuenta como `True`** (con RTM el visor está fijo al fotograma por defecto de 14.222×8 con centro `ORIGIN`; con `MovingCamera` se calcula a partir de su `frame`).
+**Devuelve**: `bool`. Una prueba puramente matemática con los límites del visor: si todo el objeto está fuera de la pantalla, devuelve `False`, y **el hecho de que se vea aunque sea una porción cuenta como `True`** (en el modo RTM, el visor sigue el fotograma actual: 1920 × 1080 por defecto corresponde a 14.222 × 8, `config.frame_width` cambia con la relación de aspecto de `MLWindow(w, h)`, `ORIGIN` central; en el modo `MovingCamera`, se calcula a partir de su `frame`).
 
 #### Ejemplo: is_in_frame
 
@@ -150,7 +150,7 @@ Toda la prueba es un cálculo geométrico puro que no toca el renderizado, por l
 > Nota:
 >
 > - el criterio es "¿se intersecta con el visor?", y un objeto medio fuera de pantalla sigue devolviendo `True`; el círculo colocado en `RIGHT * 10` y añadido a la escena es completamente invisible, que es exactamente el efecto de `False` — no hay que adivinar si algo está en pantalla, basta con preguntarlo.
-> - el visor de una `Camera` simple es siempre el fotograma por defecto; si `frame_center` cambia, él también cambia (pero la imagen no se mueve, véase la tabla de arriba), así que en caso de duda, deje `frame_center` en paz.
+> - El visor sencillo de `Camera` sigue el fotograma actual (por defecto 14.222×8, actualizado con la relación de aspecto de `MLWindow`). `frame_center` también desplaza el centro de prueba (pero la imagen no se mueve, véase la tabla anterior), así que, si no está seguro, deje `frame_center` tal cual.
 
 ### Camera.use_z_index
 

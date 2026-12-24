@@ -34,9 +34,12 @@ Una superficie paramétrica en rampa espiral, damero azul por defecto; a mitad `
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -61,7 +64,7 @@ class SurfaceDemo(ThreeDScene):
 
 Qué hace este código: define una rampa en espiral con `lambda u, v` — `u` da una vuelta completa fijando el azimut mientras la altura sube como `u * 0.5`, y `v` fija la longitud del "radio" desde el radio interior 0.3 hasta el exterior 1.8. Con `resolution=(16, 8)` se corta en celdas de baja resolución, así que las celdas se leen con claridad y el renderizado sigue siendo rápido.
 
-Hace una pausa de 0.8 s para mostrar el damero azul por defecto, luego `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` lo recolorea en el sitio a un esquema alterno verde/amarillo, y por último orbita 90° para mostrar la forma 3D de la rampa.
+Hace una pausa de 1,5 s para mostrar el tablero de ajedrez azul predeterminado, luego `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` lo recolorea con un patrón alterno verde/amarillo (durante 1,2 s) y, por último, gira 90° para mostrar la forma 3D de la rampa.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Una esfera estándar; cambie `u_range` (azimut) / `v_range` (ángulo polar) para
 Una esfera completa frente al hemisferio superior (casquete esférico) recortado con `v_range=(0, PI/2)`, orbitando 90° para mostrar el borde del corte.
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -160,8 +166,11 @@ Un anillo/toro con forma de salvavidas; `major_radius` es el radio del anillo y 
 Un anillo completo frente al medio tubo recortado con `v_range=(0, PI)` (cortado a la mitad por la sección transversal del tubo), orbitando 90° para mostrar la sección transversal.
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -360,6 +369,10 @@ Su profundidad en unidades de pintado (la misma clave de espacio de cámara que 
 ### Profundidad automática (experimental)
 
 Desde RTM 2.0.3, una `Surface` apta puede usar el búfer de profundidad sin escribir `MeshBatch` a mano:
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

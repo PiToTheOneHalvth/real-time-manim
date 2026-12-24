@@ -26,9 +26,6 @@ Unión: fusiona varias formas en un solo contorno, conservando solo una capa don
 #### Ejemplo: 2 formas / 3 formas / kwargs de estilo / los originales no se modifican
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Union, Difference, Intersection, Exclusion,
     Circle, Square, Triangle, Text, VGroup,
@@ -37,7 +34,9 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def inputs(*shapes):
+    """Build the "faint fill + solid stroke" comparison version of the two shapes taking part."""
+    return VGroup(*[m.copy().set_fill(opacity=0.12) for m in shapes])
 
 class UnionDemo(Scene):
     def construct(self):
@@ -70,8 +69,8 @@ class UnionDemo(Scene):
         win.play(FadeIn(styled), FadeIn(Text("color=GOLD stroke_width=6 fill=0.85", font_size=18, color=GREY_B).next_to(styled, DOWN, buff=0.25)), run_time=1.2)
 
         # —— los originales no se ven afectados: volver a colocar a / b como estaban, para comparar ——
-        originals = VGroup(a.copy(), b.copy()).move_to([2.7, -1.7, 0])
-        win.play(FadeIn(originals), FadeIn(Text("originals a / b unchanged", font_size=18, color=GREY_B).next_to(originals, DOWN, buff=0.25)), run_time=0.6)
+        originals = VGroup(a.copy(), b.copy()).move_to([3.35, -1.7, 0])
+        win.play(FadeIn(originals), FadeIn(Text("originals a / b unchanged", font_size=18, color=GREY_B).next_to(originals, DOWN, buff=0.25)), run_time=1.2)
         win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
@@ -110,9 +109,6 @@ Diferencia: resta de `subject` la parte que se superpone con `clip`. **La resta 
 #### Ejemplo: círculo menos cuadrado / cuadrado menos círculo / kwargs de estilo / recortar un agujero para hacer un anillo
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Union, Difference, Intersection, Exclusion,
     Circle, Square, Triangle, Text, VGroup,
@@ -121,7 +117,9 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def inputs(*shapes):
+    """Build the "faint fill + solid stroke" comparison version of the two shapes taking part."""
+    return VGroup(*[m.copy().set_fill(opacity=0.12) for m in shapes])
 
 class DifferenceDemo(Scene):
     def construct(self):
@@ -135,14 +133,14 @@ class DifferenceDemo(Scene):
         clip = Square(side_length=1.4, color=RED).move_to([-3.8, 0.9, 0])
         diff = Difference(subj, clip, color=GREEN).set_fill(GREEN, 0.5).move_to([-1.0, 1.3, 0])   # los parámetros "subject / clip"
         win.play(FadeIn(inputs(subj, clip)), FadeIn(diff),
-                 FadeIn(Text("Difference(circle, square)", font_size=18, color=GREY_B).next_to(diff, DOWN, buff=0.25)), run_time=0.7)
+                 FadeIn(Text("Difference(circle, square)", font_size=18, color=GREY_B).next_to(diff, DOWN, buff=0.25)), run_time=1.3)
 
         # —— intercambiados: cuadrado menos círculo (la resta tiene dirección) ——
         subj2 = Square(side_length=1.6, color=ORANGE).move_to([2.2, 1.3, 0])
         clip2 = Circle(radius=0.85, color=TEAL).move_to([2.9, 1.3, 0])
         diff2 = Difference(subj2, clip2, color=ORANGE).set_fill(ORANGE, 0.5).move_to([4.7, 1.3, 0])
         win.play(FadeIn(inputs(subj2, clip2)), FadeIn(diff2),
-                 FadeIn(Text("Difference(square, circle)", font_size=18, color=GREY_B).next_to(diff2, DOWN, buff=0.25)), run_time=0.7)
+                 FadeIn(Text("Difference(square, circle)", font_size=18, color=GREY_B).next_to(diff2, DOWN, buff=0.25)), run_time=1.3)
 
         # —— kwargs de estilo ——
         subj3 = Circle(radius=0.95, color=PURPLE).move_to([-4.4, -1.7, 0])
@@ -152,10 +150,10 @@ class DifferenceDemo(Scene):
                  FadeIn(Text("color=PURPLE stroke_width=6 fill=0.8", font_size=18, color=GREY_B).next_to(diff3, DOWN, buff=0.25)), run_time=1.3)
 
         # —— recorte: cuando clip está completamente dentro de subject el resultado es un "agujero" ——
-        ring = Difference(Circle(radius=0.95, color=RED).move_to([2.7, -1.7, 0]),
-                          Circle(radius=0.5, color=RED).move_to([2.7, -1.7, 0]),
+        ring = Difference(Circle(radius=0.95, color=RED).move_to([3.45, -1.7, 0]),
+                          Circle(radius=0.5, color=RED).move_to([3.45, -1.7, 0]),
                           color=RED).set_fill(RED, 0.7)   # el círculo interior queda vacío = un anillo
-        win.play(FadeIn(ring), FadeIn(Text("cut out inside (ring)", font_size=18, color=GREY_B).next_to(ring, DOWN, buff=0.25)), run_time=0.7)
+        win.play(FadeIn(ring), FadeIn(Text("cut out inside (ring)", font_size=18, color=GREY_B).next_to(ring, DOWN, buff=0.25)), run_time=1.3)
         win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
@@ -193,9 +191,6 @@ Intersección: conserva solo la región común donde se superponen todas las for
 #### Ejemplo: dos círculos / tres círculos / kwargs de estilo / un resultado vacío con formas completamente separadas
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Union, Difference, Intersection, Exclusion,
     Circle, Square, Triangle, Text, VGroup,
@@ -204,7 +199,9 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def inputs(*shapes):
+    """Build the "faint fill + solid stroke" comparison version of the two shapes taking part."""
+    return VGroup(*[m.copy().set_fill(opacity=0.12) for m in shapes])
 
 class IntersectionDemo(Scene):
     def construct(self):
@@ -219,14 +216,15 @@ class IntersectionDemo(Scene):
         inter = Intersection(a, b, color=YELLOW).set_fill(YELLOW, 0.8).move_to([-1.4, 1.2, 0])   # el parámetro "*vmobjects"
         win.play(FadeIn(inputs(a, b)), FadeIn(inter),
                  FadeIn(Text("Intersection(a, b)", font_size=18, color=GREY_B).next_to(inter, DOWN, buff=0.25)), run_time=1.3)
+        c = Circle(radius=0.95, color=TEAL).move_to([1.30, 1.45, 0])
+        d = Circle(radius=0.95, color=GREEN).move_to([2.20, 1.45, 0])
+        e = Circle(radius=0.95, color=PURPLE).move_to([1.75, 0.66, 0])
+        three = Intersection(c, d, e, color=WHITE).set_fill(WHITE, 0.8)
+        three.scale(1.8).move_to([4.85, 1.25, 0])
 
         # —— tres formas: la región común es más pequeña ——
-        c = Circle(radius=0.85, color=TEAL).move_to([2.1, 1.4, 0])
-        d = Circle(radius=0.85, color=GREEN).move_to([3.3, 1.4, 0])
-        e = Circle(radius=0.85, color=PURPLE).move_to([2.7, 0.4, 0])
-        three = Intersection(c, d, e, color=WHITE).set_fill(WHITE, 0.8).move_to([2.7, 1.3, 0])
         win.play(FadeIn(inputs(c, d, e)), FadeIn(three),   #draw the three input circles too, or only the intersection shows
-                 FadeIn(Text("Intersection(c, d, e)", font_size=18, color=GREY_B).next_to(three, DOWN, buff=0.25)), run_time=1.3)
+                 FadeIn(Text("Intersection(c, d, e)", font_size=18, color=GREY_B).next_to(three, DOWN, buff=0.35)), run_time=1.3)
 
         # —— kwargs de estilo ——
         a2 = Square(side_length=1.5, color=BLUE).move_to([-4.6, -1.8, 0])
@@ -238,7 +236,7 @@ class IntersectionDemo(Scene):
         # —— cuando no hay superposición la intersección está vacía: dar una pequeña pista (un resultado vacío no dibuja nada) ——
         far = Intersection(Circle(radius=0.6, color=GOLD).move_to([2.0, -1.8, 0]),
                            Circle(radius=0.6, color=GOLD).move_to([4.4, -1.8, 0]), color=GOLD)
-        win.play(FadeIn(Text("fully separated -> empty result", font_size=18, color=GREY_B).move_to([3.2, -2.6, 0])), run_time=0.5)
+        win.play(FadeIn(Text("fully separated -> empty result", font_size=18, color=GREY_B).move_to([3.2, -2.6, 0])), run_time=1.0)
         win.play(FadeIn(far.set_fill(GOLD, 0.8)), run_time=1.0)
         win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
@@ -250,7 +248,7 @@ class IntersectionDemo(Scene):
 Qué hace este código: los cuatro ejemplos dibujan un caso cada uno.
 
 - Los dos círculos de la izquierda producen la región en forma de "lente" en el centro.
-- Los tres círculos de arriba a la derecha se intersecan y la región común es más pequeña.
+- Los tres círculos de la parte superior derecha se acercan con un radio mayor, de modo que la intersección común es más grande; el resultado se amplía y se coloca por separado a la derecha, con su leyenda debajo para que no quede nada tapado.
 - Abajo a la izquierda se cambia a un cuadrado y un círculo y se aplica un estilo.
 - Abajo a la derecha se colocan dos círculos completamente separados; no hay nada en la intersección, así que en pantalla solo queda una línea de explicación — por lo tanto, no ver ninguna forma nueva en la imagen es un **resultado normal**, no un fallo de renderizado.
 
@@ -278,9 +276,6 @@ Diferencia simétrica (XOR): conserva las partes de `subject` y `clip` que **no*
 #### Ejemplo: círculo y cuadrado / círculo y círculo (dos medialunas) / kwargs de estilo
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Union, Difference, Intersection, Exclusion,
     Circle, Square, Triangle, Text, VGroup,
@@ -289,7 +284,9 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def inputs(*shapes):
+    """Build the "faint fill + solid stroke" comparison version of the two shapes taking part."""
+    return VGroup(*[m.copy().set_fill(opacity=0.12) for m in shapes])
 
 class ExclusionDemo(Scene):
     def construct(self):
@@ -303,14 +300,17 @@ class ExclusionDemo(Scene):
         b = Square(side_length=1.5, color=RED).move_to([-3.7, 1.2, 0])
         ex = Exclusion(a, b, color=GREEN).set_fill(GREEN, 0.5).move_to([-1.3, 1.2, 0])   # los parámetros "subject / clip"
         win.play(FadeIn(inputs(a, b)), FadeIn(ex),
-                 FadeIn(Text("Exclusion(circle, square)", font_size=18, color=GREY_B).next_to(ex, DOWN, buff=0.25)), run_time=0.7)
+                 FadeIn(Text("Exclusion(circle, square)", font_size=18, color=GREY_B).next_to(ex, DOWN, buff=0.25)), run_time=1.3)
+        c = Circle(radius=0.85, color=ORANGE).move_to([1.20, 1.2, 0])
+        d = Circle(radius=0.85, color=TEAL).move_to([1.80, 1.2, 0])
+        ex2 = Exclusion(c, d, color=YELLOW).set_fill(YELLOW, 0.7).move_to([4.9, 1.2, 0])
+        cap2 = VGroup(
+            Text("Exclusion(circle, circle)", font_size=18, color=GREY_B),
+            Text("= two crescents", font_size=18, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(ex2, DOWN, buff=0.25)
+        win.play(FadeIn(inputs(c, d)), FadeIn(ex2), FadeIn(cap2), run_time=1.3)
 
         # —— dos círculos: se obtienen dos medialunas (XOR) ——
-        c = Circle(radius=0.85, color=ORANGE).move_to([2.2, 1.2, 0])
-        d = Circle(radius=0.85, color=TEAL).move_to([3.2, 1.2, 0])
-        ex2 = Exclusion(c, d, color=YELLOW).set_fill(YELLOW, 0.7).move_to([4.6, 1.2, 0])
-        win.play(FadeIn(inputs(c, d)), FadeIn(ex2),
-                 FadeIn(Text("Exclusion(circle, circle) = two crescents", font_size=18, color=GREY_B).next_to(ex2, DOWN, buff=0.25)), run_time=0.7)
 
         # —— kwargs de estilo ——
         a2 = Circle(radius=0.9, color=PURPLE).move_to([-4.5, -1.7, 0])
@@ -325,7 +325,7 @@ class ExclusionDemo(Scene):
 Qué hace este código: tres ejemplos.
 
 - El primero calcula la diferencia simétrica de un círculo y un cuadrado, y se recorta la región superpuesta.
-- El segundo calcula la diferencia simétrica de dos círculos que se intersecan y da dos medialunas, a izquierda y derecha — así se ve el XOR en la práctica.
+- La segunda toma la diferencia simétrica de dos círculos que se cruzan y da lugar a dos medialunas, una a la izquierda y otra a la derecha. Los elementos de partida están más juntos y el resultado se coloca por separado a la derecha, con espacio para respirar, de modo que ambas medialunas se ven fácilmente.
 - El tercero aplica `color`/`stroke_width`/`.set_fill`, lo que muestra que el valor de retorno es un `VMobject` normal igual que en las otras tres funciones.
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/05-Boolean-Operations-exclusion.mp4" controls width="560"></video>

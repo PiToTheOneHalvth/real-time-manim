@@ -182,9 +182,9 @@ En el vídeo se ve claramente cómo estos cuatro anclajes tocan los centros exac
 > Nota:
 >
 > - `top` / `bottom` / `left_side` / `right_side` son propiedades de solo lectura calculadas; no intente asignarles valores. Para colocar algo en el borde, sirve tanto `move_to(config.top)` como `to_edge(UP, buff=...)`.
-> - `aspect_ratio` / `frame_size` también son de solo lectura — «cambiar el fotograma» exige cambiar `MLWindow(w, h)`: la relación de aspecto en píxeles determina `frame_width = frame_height * w / h` (demostración en el ejemplo de `MLWindow` de [05-Opciones de grabación y ventana de RTM](05-Opciones-de-grabación-y-ventana-de-RTM.md)).
+> - `aspect_ratio` / `frame_size` también son de solo lectura: cambie el fotograma a través de `MLWindow(w, h)`; la relación de aspecto de píxeles establece `frame_width = frame_height * w / h` (consulte el ejemplo de `MLWindow` en [05-Opciones-de-grabación-y-ventana-de-RTM](05-Opciones-de-grabación-y-ventana-de-RTM.md)).
 
-De los tres ejemplos, `frame_layout` y `edge_points` son idénticos píxel por píxel (114 fotogramas / 1,90 s, 156 fotogramas / 2,60 s); `frame_override` tiene el mismo recuento de fotogramas (114 fotogramas), y ambos lados terminan siendo coherentes (el error de inconsistencia de conversión entre curvas y líneas rectas se corrigió el 2026-10-16; el clip se volvió a renderizar el 2026-10-17); para la comparación, véase `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
+De las tres muestras, `frame_layout` y `edge_points` son idénticas píxel a píxel (114 fotogramas / 1,90 s, 156 fotogramas / 2,60 s); `frame_override` tiene el mismo número de fotogramas (114 fotogramas), y los dos lados acaban siendo coherentes (el error de incoherencia en la conversión de curva a línea recta se corrigió el 2026-10-16, el clip se volvió a renderizar el 2026-10-17).
 
 ---
 

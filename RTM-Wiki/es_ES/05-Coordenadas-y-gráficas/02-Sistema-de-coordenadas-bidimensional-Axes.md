@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 Rango `[-4,4]×[-3,3]`, pantalla `8×5`, sin flechas en los extremos de los ejes, un tamaño de fuente menor en los ejes y, además, números de marca, nombres de ejes y una parábola.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ Recupere las etiquetas con `ax.coordinate_labels` (un `VGroup`).
 El eje x usa un dict para asignar los valores 1/2 a "Mon"/"Tue"; el eje y usa una lista para mostrar solo los tres números -2/0/2; un eje al que no se le pasa argumento mantiene sus números por defecto.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

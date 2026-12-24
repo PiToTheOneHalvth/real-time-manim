@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 La misma escena ejecutada dos veces cambiando solo el parámetro de constructor `basis_vector_stroke_width`: primero se hace `Create` de la cuadrícula, luego se pasa a dibujar ejes y, por último, se ponen en pantalla los vectores base para ver la diferencia de grosor de trazo.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # cambia al instante el texto del rótulo superior sin gastar tiempo de animación
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 Sobre una misma cuadrícula: `add_vector` añade un vector amarillo que entra automáticamente, mientras que `get_vector` construye otro que usted añade a mano con `self.add`.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # cambia al instante el texto del rótulo superior sin gastar tiempo de animación
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 Un mismo vector protagoniza tres acciones sucesivas: escribir la matriz columna `[2, 1]`, poner una etiqueta con `label_vector` (un solo carácter compuesto como letra con flecha) y construir otra etiqueta en la punta con `get_vector_label` y añadirla a mano.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # cambia al instante el texto del rótulo superior sin gastar tiempo de animación
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 En una misma pantalla, primero los vectores base + etiquetas en los colores por defecto (`X_COLOR` / `Y_COLOR`) y luego cambiados a `GREEN` / `RED` para comparar.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # cambia al instante el texto del rótulo superior sin gastar tiempo de animación
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 Una escena que descompone dos veces seguidas: el vector entero `[-1, 2]` (`integer_labels=True`) y el vector decimal `[1.5, -1]` (`integer_labels=False`).
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # cambia al instante el texto del rótulo superior sin gastar tiempo de animación
@@ -365,7 +370,7 @@ La segunda vez cambia al vector decimal `[1.5, -1]` y desactiva `integer_labels`
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> Nota: `vector_to_coords` reproduce dos animaciones seguidas y **no tiene parámetro `run_time`** (la firma es fija), unos 6 segundos por llamada, que es de donde salen los 13 segundos del vídeo completo.
+> Nota: `vector_to_coords` reproduce varias animaciones en secuencia (el vector se expande, se dibujan las líneas y las etiquetas de los componentes y, a continuación, se escribe la matriz de columnas) y **no tiene ningún parámetro `run_time`** (la firma es fija). Cada llamada tarda aproximadamente 5-6 segundos, por lo que un clip que la llama dos veces dura algo más de 10 segundos, más el tiempo de espera final.
 >
 > `clean_up=True` retira al final las líneas de descomposición y la matriz; pase `False` para mantener el proceso en pantalla.
 >

@@ -36,9 +36,11 @@ Los vértices son cualquier objeto hashable y las aristas son tuplas `(u, v)` (e
 `vertex_config` / `edge_config` son diccionarios de uso dual de "parámetros comunes + anulaciones por elemento": las claves comunes se aplican a cada vértice/arista, mientras que las entradas con clave de nombre de vértice o de tupla de arista `(u, v)` anulan solo esa.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # resumen de parámetros en dos líneas
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # la etiqueta aparece desde abajo
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # cinco vértices
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # seis aristas
             layout="circular", layout_scale=2.4,               # layout circular, un poco más grande
-            labels=True,                                       # parámetro "labels"
-            label_fill_color=BLACK,                            # parámetro "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # estilo común de vértice
                            3: {"color": RED, "radius": 0.26}}, # vértice 3 anulado individualmente
             edge_config={"stroke_width": 5, "color": BLUE,     # estilo común de arista
                          (1, 3): {"stroke_width": 10,          # esta arista anulada individualmente
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # cerrar la ventana RTM
 ```
 
-Qué hace este código: construye un grafo anillo de cinco vértices y seis aristas: cada vértice es un punto amarillo de radio 0,16 (el vértice 3 se anula como un punto rojo más grande), cada arista es una línea azul de grosor 5 (la arista `(1, 3)` se anula como una línea naranja de grosor 10) y `labels=True` estampa una etiqueta numérica negra en cada vértice. `Create` dibuja todo el grafo trazo a trazo.
+Qué hace este código: crea un grafo circular de cinco vértices y seis aristas. Cada vértice es un punto amarillo de radio 0.16 (el vértice 3 se sustituye por un punto rojo más grande), y cada arista es una línea azul de ancho 5 (la arista `(1, 3)` se sustituye por una línea naranja de ancho 10). A `labels` se le asigna `{vertex: MathTex(..., font_size=20)}` para pequeñas etiquetas numéricas negras personalizadas, de modo que los dígitos se sitúen claramente dentro de los vértices en lugar de emborronar sus aristas; `g.move_to(DOWN * 0.75)` desplaza todo el gráfico hacia abajo, dejando libres las dos líneas de la cabecera. `Create` dibuja todo el gráfico trazo a trazo.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > Nota:
 >
 > - Las entradas de "anulación por elemento" de `vertex_config`/`edge_config` son **reemplazos completos, no fusiones**: escribir `{color: RED}` para un vértice significa que el `radius` común ya no se le aplica.
-> - Las etiquetas de `labels=True` pasan por `MathTex`; el texto negro sobre puntos blancos es lo que se mantiene legible, así que no configure `label_fill_color` del mismo color que los vértices.
+> - `labels=True` utiliza por defecto dígitos `MathTex` grandes, que pueden tapar los bordes o solaparse con los pies de foto cuando los vértices son pequeños; pase `labels={vertex: MathTex(..., font_size=20)}` como en el ejemplo para etiquetas pequeñas, mantenga el texto en negro sobre puntos claros y no establezca el color de la etiqueta igual al color del vértice.
 
 ### layout — layouts (tabla resumen de los 12 valores)
 
@@ -105,9 +108,11 @@ Qué hace este código: construye un grafo anillo de cinco vértices y seis aris
 El mismo grafo cambiando solo `layout`: `"circular"` un anillo, `"spring"` dirigido por fuerzas (con `layout_config={"seed": 7}` fijando el resultado aleatorio para que ambos motores coincidan fotograma a fotograma), `"partite"` dividido en dos columnas según `partitions`.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ Lo único exclusivo de `DiGraph` es `tip_config` dentro de `edge_config`:
 El mismo grafo dirigido se renderiza dos veces: la punta por defecto frente a una punta agrandada un punto con `tip_config={"tip_length": 0.3, "tip_width": 0.26}`.
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,12 @@ Convierte un grafo de networkx existente directamente en un `Graph`/`DiGraph` (`
 
 ```python
 import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +264,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # resumen de parámetros
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # la etiqueta aparece desde abajo
         nxg = nx.wheel_graph(7)   # grafo de rueda de networkx: centro 0 más anillo exterior 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # el grafo de networkx existente
             layout="spring", layout_config={"seed": 5},          # nombre de layout y semilla aleatoria
-            labels=True, label_fill_color=BLACK,                # parámetro "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # estilo común de vértice
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # cerrar la ventana RTM
 ```
 
-Qué hace este código: primero construye con networkx un grafo de rueda de 7 vértices y 12 aristas (un punto central más un anillo exterior de seis puntos) y luego lo convierte en un grafo de manim en un solo paso con `Graph.from_networkx(...)`: layout `spring` (semilla 5 fijando el resultado), vértices verdes pequeños y etiquetas numéricas negras. `Create` lo dibuja trazo a trazo.
+Qué hace este código: primero crea un grafo en forma de rueda con 7 vértices y 12 aristas con networkx (un punto central más un anillo exterior de seis puntos), luego lo convierte en un grafo de manim en un solo paso con `Graph.from_networkx(...)`: disposición en forma de resorte (semilla 5 fijando el resultado), vértices verdes pequeños, etiquetas numéricas negras pequeñas para 0–6; `g.move_to(DOWN * 0.65)` desplaza todo el grafo hacia abajo para que los dígitos no se amontonen en los vértices adyacentes ni toquen el encabezado. `Create` lo dibuja trazo a trazo.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

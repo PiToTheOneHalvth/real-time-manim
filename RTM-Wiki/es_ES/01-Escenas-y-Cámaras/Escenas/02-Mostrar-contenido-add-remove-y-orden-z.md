@@ -21,9 +21,9 @@ Tres formas añadidas una a una, de modo que quién cubre a quién se ve de un v
 ```python
 from real_time_manim import (
     Scene,
-    Square, Circle, Triangle, Text,
-    BLUE, RED, GREEN, YELLOW, WHITE,
-    UP, RIGHT,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
     FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -67,7 +67,13 @@ def remove(self, *mobjects: Mobject) -> Self:
 El círculo cubre el cuadrado; quite el círculo con `remove` y el cuadrado de debajo queda a la vista.
 
 ```python
-from real_time_manim import Scene, Square, Circle, BLUE, RED
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveDemo(Scene):
@@ -83,7 +89,7 @@ class RemoveDemo(Scene):
         win.close()   #cerrar la ventana RTM
 ```
 
-Qué hace este código: primero pone el cuadrado y el círculo en la escena (el círculo añadido después, cubriendo el cuadrado) y espera 0.5 segundos para que se vea la oclusión; luego `remove` quita el círculo de la pantalla —el cuadrado azul cubierto queda inmediatamente a la vista— y espera otros 0.5 segundos para terminar.
+Qué hace este código: primero coloca el cuadrado y el círculo en la escena (el círculo se añade después, cubriendo el cuadrado) y espera 1.0 segundos para que puedas ver la oclusión; luego, `remove` saca el círculo de la pantalla (el cuadrado azul cubierto queda inmediatamente completamente al descubierto) y espera otros 1.6 segundos para finalizar.
 
 `remove` surte efecto de inmediato y no necesita animación.
 
@@ -106,7 +112,13 @@ def clear(self) -> Self:
 Después de limpiar la pantalla, se coloca un nuevo título, igual que al pasar una página.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, YELLOW, GREEN, LEFT, RIGHT, UP
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ClearDemo(Scene):
@@ -123,7 +135,7 @@ class ClearDemo(Scene):
         win.close()   #cerrar la ventana RTM
 ```
 
-Qué hace este código: primero coloca un cuadrado, un círculo y un título amarillo y espera 0.5 segundos para ver el contenido; después `clear()` quita todo de la pantalla a la vez (también vacía la lista de primer plano), coloca un nuevo título verde y espera 0.5 segundos: la pantalla pasa de «tres objetos» a «un título», lo que equivale a pasar una página.
+Qué hace este código: primero coloca un cuadrado, un círculo y un título amarillo y espera 1.0 segundos para ver el contenido; luego, `clear()` elimina todo de la pantalla a la vez (borrando también la lista de primer plano), coloca un nuevo título verde y espera 1.6 segundos; la pantalla pasa de «tres objetos» a «un título», que es una vuelta de página.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/02-Displaying-Content-clear.mp4" controls width="560"></video>
 
@@ -150,7 +162,13 @@ def remove_foreground_mobject(self, mobject: Mobject) -> Scene:
 Un cuadrado cambia de capa y un círculo grande barre la etiqueta de demostración `front` debajo del título: primero se ve cómo cambia «quién está encima» con `bring_to_front` / `bring_to_back`, y después cómo la etiqueta, una vez registrada como primer plano, cubre el círculo grande y, una vez dada de baja, vuelve a quedar cubierta por él; el título de la página `z-order` permanece arriba y nunca queda cubierto por el círculo.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, GREEN, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZorderDemo(Scene):
@@ -216,7 +234,13 @@ def get_mobject_family_members(self) -> list[Mobject]:
 El triángulo se cambia por un cuadrado en el sitio mientras el punto rojo que está al lado se queda quieto: el mismo orden de dibujo, una sola posición intercambiada.
 
 ```python
-from real_time_manim import Scene, Square, Triangle, Dot, GREEN, ORANGE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ReplaceDemo(Scene):

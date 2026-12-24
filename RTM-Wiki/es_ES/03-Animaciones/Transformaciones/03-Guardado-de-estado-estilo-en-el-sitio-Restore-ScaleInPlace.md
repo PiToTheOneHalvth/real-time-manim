@@ -42,7 +42,6 @@ Un envoltorio de animación para el escalado en el sitio (equivalente a `ApplyMe
 Ejemplo específico de la página (`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`): primero `sq.save_state()`, luego se usa `.animate` para volver el cuadrado morado y ampliarlo, y `Restore` con `run_time` / `rate_func` lo devuelve a su sitio; `ScaleInPlace` usa los dos factores no predeterminados 1.8 / 0.6 para mostrar el agrandamiento y la reducción en el sitio.
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace no están en la lista de exportación de RTM; se importan desde real_time_manim con el ManimCE incluido; probado y funciona
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # parámetro win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Qué hace este código: primero construye un cuadrado azul y llama a `save_state()` mientras todavía está «normal»; luego usa `.animate` para volverlo morado y ampliarlo 1.8x (la fase de desordenarlo); después, un único `Restore(sq)` devuelve el cuadrado a su tamaño, color y posición guardados. El tercer segmento usa `ScaleInPlace` sobre texto verde, primero ampliándolo 1.8x y luego reduciéndolo a 0.6x — el factor se escribe directamente en el argumento, así que nunca se calcula el tamaño objetivo por cuenta propia.

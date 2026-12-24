@@ -35,9 +35,12 @@ Una fila de cuatro formas se añade primero a la escena con `self.add`; luego se
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, \
-    ShowIncreasingSubsets, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IncreasingSubsetsDemo(Scene):
@@ -101,9 +104,12 @@ El mismo conjunto de formas se cambia a `ShowSubmobjectsOneByOne(g2, int_func=np
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    RED, YELLOW, GREEN, GREY_B, UP, DOWN, RIGHT, FadeIn, \
-    ShowSubmobjectsOneByOne, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OneByOneDemo(Scene):
@@ -165,9 +171,12 @@ Hereda de `SpiralIn(Animation)`. **Cada submobject** de `shapes` vuela hasta su 
 En `samples`, `scale_factor=6` no es el valor predeterminado (el predeterminado es 8), y `fade_in_fraction=0.3` hace el fundido de entrada durante el primer 30 %; este segmento **no** hace `self.add` con antelación.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, SpiralIn, \
-    Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpiralInDemo(Scene):

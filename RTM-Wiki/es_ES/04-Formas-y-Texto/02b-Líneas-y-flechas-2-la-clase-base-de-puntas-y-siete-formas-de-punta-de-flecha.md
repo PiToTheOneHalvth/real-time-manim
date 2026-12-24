@@ -46,9 +46,13 @@ Cinco filas:
 - a la derecha, un arco también tiene una punta instalada en su cola.
 
 ```python
-from real_time_manim import Scene, Line, Arc, Text, \
-    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B, UP, DOWN, PI, \
-    ArrowSquareTip, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipsBaseDemo(Scene):
@@ -141,10 +145,13 @@ ArrowSquareFilledTip(fill_opacity=1, stroke_width=0, **kwargs)
 Siete flechas azules con los mismos parámetros (`buff=0`, `stroke_width=6`), cambiando solo `tip_shape=` en cada una, con los nombres de las clases listados a la derecha. Tenga en cuenta que `tip_shape` recibe una **clase** (sin paréntesis); `StealthTip` es una punta rellena corta, y los tres grupos `Arrow*Tip` emparejan cada uno una versión hueca y una rellena.
 
 ```python
-from real_time_manim import Scene, Arrow, Text, \
-    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip, \
-    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip, \
-    YELLOW, GREY_B, UP, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipShapesDemo(Scene):

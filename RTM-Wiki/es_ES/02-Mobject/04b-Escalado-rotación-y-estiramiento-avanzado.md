@@ -24,8 +24,11 @@ def rescale_to_fit(length: float, dim: int, stretch: bool = False, **kwargs: Any
 A un cuadrado de 1×1 primero se le fija el ancho en 4 (`stretch=False`, proporcional, así que la altura también pasa a ser 4); después se fuerza su altura a 1 (`stretch=True`, el ancho sigue siendo 4).
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE
+from real_time_manim import (
+    Scene, Square, Rectangle, Circle, Triangle, Line, Dot, Arc, VGroup, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, GREY, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, TAU, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RescaleDemo(Scene):
@@ -68,8 +71,11 @@ def scale_to_fit_depth(depth: float, ...) -> Self              # stretch_to_fit_
 Dos rectángulos de 1×1: el de la izquierda usa `scale_to_fit_*` (proporcional; la segunda llamada anula la primera y vuelve a 1×1), el de la derecha usa `stretch_to_fit_*` (distorsionante; termina en 3×1).
 
 ```python
-from real_time_manim import Scene, Rectangle, \
-    BLUE, RED, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Circle, Triangle, Line, Dot, Arc, VGroup, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, GREY, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, TAU, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FitDemo(Scene):
@@ -90,8 +96,17 @@ class FitDemo(Scene):
                         color=GREY_B).to_edge(DOWN))
         a.scale_to_fit_height(1.0)   #proporcional: establecer la altura en 1; el ancho vuelve también a 1
         print("after scale_to_fit:", round(a.width, 2), round(a.height, 2))   #1.0 1.0
+        win.play(Wait(1.0))   #instant methods also need a pause or they look like a jump
+        cap.become(Text("stretch_to_fit_width(3.0) -> width only, height unchanged", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(b.animate.stretch_to_fit_width(3.0), run_time=1.2)   #width only, height unchanged
+        win.play(Wait(0.6))
+        cap.become(Text("stretch_to_fit_height(1.0) -> height only, width stays 3", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
         b.stretch_to_fit_height(1.0)   #aplastar solo la altura
         print("after stretch_to_fit:", round(b.width, 2), round(b.height, 2))   #3.0 1.0
+        win.play(Wait(1.0))
+        win.play(Wait(1.6))
         win.close()   #cerrar la ventana RTM
 ```
 
@@ -118,8 +133,11 @@ def pose_at_angle(**kwargs: Any) -> Self
 Un triángulo posado a 25.7° alrededor del eje diagonal (su caja envolvente se encoge tras la proyección oblicua); el triángulo gris de la derecha permanece quieto como referencia.
 
 ```python
-from real_time_manim import Scene, Triangle, \
-    YELLOW, GREY, RIGHT, UP
+from real_time_manim import (
+    Scene, Square, Rectangle, Circle, Triangle, Line, Dot, Arc, VGroup, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, GREY, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, TAU, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PoseDemo(Scene):
@@ -168,9 +186,12 @@ Tres círculos demuestran, por turnos, un cizallamiento por punto (`apply_functi
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Square, Rectangle, Circle, Triangle, Line, Dot, Arc, VGroup, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, GREY, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, TAU, FadeIn,
+)
 
-from real_time_manim import Scene, Circle, Dot, VGroup, \
-    BLUE, RED, GREEN, YELLOW, TEAL, UP, DOWN, LEFT, RIGHT
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyDemo(Scene):
@@ -237,9 +258,12 @@ Una línea horizontal primero multiplica su arreglo de puntos por 1.6 alrededor 
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Square, Rectangle, Circle, Triangle, Line, Dot, Arc, VGroup, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, GREY, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, TAU, FadeIn,
+)
 
-from real_time_manim import Scene, Line, \
-    BLUE, UP, ORIGIN
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PointsFuncDemo(Scene):
@@ -281,8 +305,11 @@ def reverse_points() -> Self
 Un arco abierto: un punto rojo marca el punto al 25% de la trayectoria y, tras `reverse_points()`, salta al otro extremo del arco al invertirse la dirección; después, `repeat(2)` lleva el número de puntos de 32 a 64.
 
 ```python
-from real_time_manim import Scene, Arc, Dot, \
-    YELLOW, RED, TAU
+from real_time_manim import (
+    Scene, Square, Rectangle, Circle, Triangle, Line, Dot, Arc, VGroup, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, GREY, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, TAU, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RepeatRevDemo(Scene):

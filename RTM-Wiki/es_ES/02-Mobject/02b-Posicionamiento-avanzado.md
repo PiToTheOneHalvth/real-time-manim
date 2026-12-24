@@ -22,8 +22,11 @@ def align_on_border(direction: Vector3DLike, buff: float = 0.5) -> Self
 El cuadrado rojo se ajusta al borde superior y el cuadrado azul a la esquina inferior derecha, ambos con un margen de 0.4.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, UP, DR, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderDemo(Scene):
@@ -68,8 +71,11 @@ def set_z(z: float, direction: Vector3DLike = ORIGIN) -> Self
 En tres pasos el cuadrado fija x a -3, y a 1.5, luego usa `set_coord` para fijar x a 2.5; por último `direction=LEFT` respeta solo el borde izquierdo, y el cambio de z se imprime en la consola.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, LEFT, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsDemo(Scene):
@@ -115,8 +121,11 @@ def arrange(direction: Vector3DLike = RIGHT, buff: float = 0.25,
 Tres cuadrados se alinean primero en una fila centrada, luego animan a una columna (separación 0.6) y finalmente `center=False` los dispone de nuevo en fila en el sitio.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, RIGHT, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrangeDemo(Scene):
@@ -170,8 +179,11 @@ def arrange_in_grid(rows: int | None = None, cols: int | None = None,
 Seis cuadrados de colores distintos se disponen primero en 2×3 (espaciado de filas 0.4, de columnas 0.8), luego animan a 3×2 rellenado por columnas: dónde va cada color es el efecto de `flow_order`.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GridDemo(Scene):
@@ -220,8 +232,11 @@ def replace(mobject: Mobject, dim_to_match: int = 0, stretch: bool = False) -> S
 Un texto es envuelto primero por un marco rojo con `surround`, luego un cuadrado azul se estira con `replace` hasta convertirse en un fondo translúcido del mismo tamaño.
 
 ```python
-from real_time_manim import Scene, Rectangle, Text, \
-    RED, BLUE, YELLOW
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurroundReplaceDemo(Scene):
@@ -269,8 +284,11 @@ def put_start_and_end_on(start: Point3DLike, end: Point3DLike) -> Self
 Los dos extremos de una línea horizontal se fijan exactamente sobre dos puntos rojos (escala + rotación + traslación en una sola llamada).
 
 ```python
-from real_time_manim import Scene, Line, Dot, \
-    BLUE, RED, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PutEndsDemo(Scene):
@@ -310,8 +328,11 @@ def is_off_screen() -> bool
 El cuadrado se mueve primero muy fuera del fotograma (`is_off_screen=True`), `shift_onto_screen` lo recupera dentro del borde izquierdo, y el resultado de la comprobación se imprime de nuevo.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, LEFT, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OffScreenDemo(Scene):
@@ -356,8 +377,11 @@ def space_out_submobjects(factor: float = 1.5, **kwargs: Any) -> Self
 Tres cuadrados casi en contacto se separan primero 1.8× (tamaño sin cambios) y luego se aprietan de vuelta 0.5×.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    BLUE, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpaceOutDemo(Scene):

@@ -24,9 +24,6 @@ Devuelve un `VGroup` (marco + caja de fondo + texto, tres capas), que puede `.sc
 #### Ejemplo: el valor predeterminado / cada uno de los tres diccionarios cambiado una vez / pasar un objeto ya preparado
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -35,7 +32,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabelDemo(Scene):
     def construct(self):
@@ -72,7 +68,7 @@ class LabelDemo(Scene):
         l5 = Label(Text("hi", color=YELLOW, font_size=40),
                    label_config={"color": RED})   # al parámetro "label" se le da un Mobject: se ignora config
         l5.move_to([-0.6, -1.0, 0])
-        cap5 = Text("Label(Text(...))  config ignored", font_size=18, color=GREY_B).next_to(l5, DOWN, buff=0.3)
+        cap5 = Text("Label(Text(...))  config ignored", font_size=20, color=GREY_B).next_to(l5, DOWN, buff=0.3)
         win.play(FadeIn(l5), FadeIn(cap5), run_time=1.0)
         win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
@@ -111,9 +107,6 @@ def __init__(self, label: str | ManimTextLabel, label_position: float = 0.5, lab
 #### Ejemplo: tres valores de `label_position` + el trío de configuración + un objeto ya preparado como etiqueta
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -122,7 +115,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabeledLineDemo(Scene):
     def construct(self):
@@ -183,9 +175,6 @@ def __init__(self, *args, **kwargs) -> None:   # reenvía a LabeledLine / Arrow;
 #### Ejemplo: dos valores de `label_position` + el trío de configuración
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -194,7 +183,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabeledArrowDemo(Scene):
     def construct(self):
@@ -250,9 +238,6 @@ Coloca solo **una** etiqueta: cuando se pasan varios grupos de vértices juntos,
 #### Ejemplo: un solo anillo / `precision` / dos anillos / el trío de configuración
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -261,7 +246,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabeledPolygramDemo(Scene):
     def construct(self):

@@ -27,8 +27,12 @@ def __init__(self, color: ParsableManimColor | list[ParsableManimColor] = WHITE,
 Dos cuadrados del mismo tamaño se desplazan para solaparse: el que se añade después a la escena es azul, pero el rojo tiene el `z_index=2` mayor, así que en la zona de solapamiento el rojo siempre queda por encima del azul — eso es lo que hace `z_index`. `name` no cambia el fotograma, solo el nombre del objeto en la salida de consola. `dim` / `target` son parámetros internos; el ejemplo solo imprime sus valores actuales para echar un vistazo.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
@@ -76,8 +80,12 @@ def Group(*mobjects: Mobject, **kwargs: Any) -> None:
 Un cuadrado, un texto y un punto —tres objetos de tipos diferentes— se meten en un único `Group`, luego se colocan y se hacen aparecer como un solo objeto; el ejemplo también muestra que una adición duplicada se ignora y que `VGroup` rechaza los objetos no vectoriales.
 
 ```python
-from real_time_manim import Scene, Mobject, Group, VGroup, Square, Circle, Text, Dot, \
-    BLUE, YELLOW, GREEN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
@@ -136,8 +144,12 @@ def insert(index: int, mobject: Mobject) -> Self
 Un cuadrado rojo y un disco azul ajustan repetidamente su orden de capas: al añadirlo al final, el disco cubre el cuadrado; `remove` lo quita y deja solo el cuadrado; `add_to_back` lo antepone a la cabeza y queda debajo del cuadrado; e `insert(1, ...)` lo vuelve a poner al final.
 
 ```python
-from real_time_manim import Scene, Group, Square, Circle, \
-    RED, BLUE, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
@@ -167,7 +179,7 @@ Qué hace este código: un cuadrado rojo y un disco azul entran en un `Group`, y
 - `add_to_back` lo antepone a la cabeza, así que queda debajo del cuadrado (su centro queda cubierto por el cuadrado rojo).
 - Por último, primero `remove` y luego `insert(1, disc)` lo inserta por índice al final, y el disco vuelve a estar encima del cuadrado.
 
-Los tres `Wait` pausan 0.4 segundos cada uno, solo para permitir ver el resultado de cada paso.
+Los dos primeros `Wait` pausan 0.9 segundos cada uno y el último 1.6 segundos, solo para permitir ver el resultado de cada paso.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/01-Construction-and-Containers-add_remove.mp4" controls width="560"></video>
 
@@ -196,8 +208,12 @@ def __len__() -> int
 Cinco cuadrados se alinean en una fila: un índice extrae el tercero y lo mueve hacia arriba, una segmentación toma los dos del medio y los recolorea, y finalmente se itera el grupo completo para imprimir los tipos.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, ORANGE, RIGHT, UP
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):

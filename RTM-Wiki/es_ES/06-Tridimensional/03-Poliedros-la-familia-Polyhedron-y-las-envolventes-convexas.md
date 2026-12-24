@@ -26,8 +26,12 @@ Un poliedro convexo definido por una «tabla de coordenadas de vértices + tabla
 Una pirámide cuadrada de 5 vértices escrita a mano (4 caras laterales + 1 base); la 3.ª cara lateral se colorea de amarillo y el ápice de rojo, y luego `graph[4].animate` arrastra el ápice: el updater propaga la deformación de todo el sólido.
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,6 +50,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # recolorea la 3.ª cara (una cara lateral)
         pyramid.graph[4].set_color(RED)   # colorea el vértice del ápice
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # confirma la estructura en la consola
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # establece una vista oblicua
         win.play(Wait(1.5))   # pausa 0,8 s para ver la cara y el vértice coloreados
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # arrastra el ápice: el updater deforma todo el sólido
@@ -53,7 +61,7 @@ class PolyhedronDemo(ThreeDScene):
         win.close()   # cierra la ventana RTM
 ```
 
-Qué hace este código: primero construye una pirámide cuadrada azul translúcida a partir de las tablas de vértices y caras y la desplaza a la izquierda para dejar sitio a la deformación; colorea `faces[2]` de amarillo y `graph[4]` (el ápice) de rojo e imprime los recuentos de caras y vértices para confirmar la estructura. Tras una pausa de 0,8 s en la vista oblicua, `graph[4].animate.shift(...)` arrastra el ápice hacia abajo y a la derecha durante 1 s; como las caras siguen a los vértices mediante el updater, toda la pirámide se desploma en tiempo real hasta convertirse en un cono oblicuo.
+Qué hace este código: primero construye una pirámide cuadrada azul translúcida a partir de las tablas de vértices y caras y la desplaza hacia la izquierda para dejar espacio para la deformación; colorea `faces[2]` de amarillo y `graph[4]` (el vértice) de rojo, e imprime los recuentos de caras/vértices para confirmar la estructura. Después de que la vista oblicua se detenga durante 1,5 s, `graph[4].animate.shift(...)` arrastra el vértice hacia abajo a la derecha durante 1,7 s. Como las caras siguen a los vértices a través del actualizador, toda la pirámide se hunde en tiempo real y se convierte en un cono inclinado.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ Los cuatro sólidos platónicos (4 / 8 / 20 / 12 caras), todos ellos presets de 
 Tetraedro / octaedro / icosaedro / dodecaedro en fila, con un vértice del octaedro coloreado de rojo y una cara de amarillo, orbitando 90° para mostrar las cuatro formas.
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -117,7 +128,7 @@ class PlatonicDemo(ThreeDScene):
         win.close()   # cierra la ventana RTM
 ```
 
-Qué hace este código: dispone los cuatro sólidos platónicos en fila a lo largo de la parte inferior del fotograma con longitud de arista decreciente y añade una etiqueta en el suelo; luego toma el segundo (el octaedro) para demostrar el acceso a la estructura: `graph[0]` se colorea de rojo y `faces[2]` de amarillo. Tras una pausa de 0,8 s en la vista oblicua, orbita 90°, mostrando la forma casi esférica del icosaedro y el cambio de sombreado de las grandes caras pentagonales del dodecaedro al girar.
+Qué hace este código: coloca los cuatro sólidos platónicos en fila a lo largo de la parte inferior del marco con una longitud de arista decreciente y añade una etiqueta de base; a continuación, toma el segundo (el octaedro) para hacer una demostración del acceso a la estructura: `graph[0]` es de color rojo y `faces[2]` es de color amarillo. Después de que la vista oblicua se detenga durante 1,5 s, gira 90°, mostrando la forma casi esférica del icosaedro y el cambio de sombreado de las grandes caras pentagonales del dodecaedro a medida que gira.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ Dado un conjunto de puntos 3D, calcula automáticamente la envolvente convexa co
 6 puntos dispersos (marcados con pequeñas esferas rojas), encerrados automáticamente en una envolvente convexa verde translúcida, orbitando 90° para mostrar la envolvente.
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -168,7 +183,7 @@ class HullDemo(ThreeDScene):
         win.close()   # cierra la ventana RTM
 ```
 
-Qué hace este código: dispersa 6 puntos en el espacio y los marca con pequeñas esferas rojas; `ConvexHull3D(*pts)` calcula en un solo paso la envolvente que los encierra a todos (verde translúcida, con los puntos rojos interiores visibles), además de una etiqueta en el suelo. Tras una pausa de 0,8 s en la vista oblicua, orbita 90°, y desde el lado se ve cómo la envolvente «abraza» los puntos más externos y se abomba hacia fuera, mientras que los puntos interiores quedan envueltos detrás de las caras translúcidas.
+Qué hace este código: dispersa 6 puntos en el espacio y los marca con pequeñas esferas rojas; `ConvexHull3D(*pts)` calcula en un solo paso el casco que los engloba a todos (de color verde translúcido, con los puntos rojos interiores visibles), además de una etiqueta de base. Después de que la vista oblicua se detenga durante 1,5 s, gira 90° y, desde un lado, se puede ver cómo el casco «abraza» los puntos más externos y se abomba, mientras que los puntos interiores quedan ocultos detrás de las caras translúcidas.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 
