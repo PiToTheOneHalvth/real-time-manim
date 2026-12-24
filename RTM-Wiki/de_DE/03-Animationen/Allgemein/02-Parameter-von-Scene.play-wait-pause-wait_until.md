@@ -57,7 +57,6 @@ def wait_until(stop_condition, max_time=60) -> None:
 Ein `play` spielt mehrere Animationen ab; die Play-Ebene `run_time=1.6` / `rate_func=linear` wird der Reihe nach per setattr auf jede Animation gesetzt; dann wird eine Liste mit `win.play(*[FadeIn(m) for m in dots])` entpackt. Schließlich hält `win.play(Wait(1.2))` 1,2 Sekunden still.
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -87,7 +86,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_02_play_and_wait_Parameters(Scene):
     def construct(self):
@@ -136,11 +134,6 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_play_and_wait_Parameters,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-play-and-wait-Parameters.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Was dieser Code tut: drei Schritte —

@@ -46,9 +46,13 @@ Fünf Zeilen:
 - rechts bekommt außerdem ein Bogen an seinem Ende eine Spitze.
 
 ```python
-from real_time_manim import Scene, Line, Arc, Text, \
-    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B, UP, DOWN, PI, \
-    ArrowSquareTip, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipsBaseDemo(Scene):
@@ -141,10 +145,13 @@ ArrowSquareFilledTip(fill_opacity=1, stroke_width=0, **kwargs)
 Sieben blaue Pfeile mit denselben Parametern (`buff=0`, `stroke_width=6`), bei denen jeweils nur `tip_shape=` geändert wird, wobei die Klassennamen rechts aufgeführt sind. Beachten Sie, dass `tip_shape` eine **Klasse** nimmt (keine Klammern); `StealthTip` ist eine kurze gefüllte Spitze, und die drei Gruppen von `Arrow*Tip` kombinieren jeweils eine hohle und eine gefüllte Version.
 
 ```python
-from real_time_manim import Scene, Arrow, Text, \
-    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip, \
-    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip, \
-    YELLOW, GREY_B, UP, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipShapesDemo(Scene):

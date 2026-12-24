@@ -24,8 +24,12 @@ def split() -> list[Mobject]
 Eine äußere `Group` enthält eine `VGroup` aus zwei Quadraten, eine leere `Group` und ein einzelnes Quadrat: Was die drei Traversierungen jeweils zurückgeben, ist klar zu sehen, und schließlich wird jedes Objekt aus `family_members_with_points` eingefärbt — nur die drei echten Quadrate werden eingefärbt.
 
 ```python
-from real_time_manim import Scene, Group, VGroup, Square, \
-    RED, BLUE, GREEN, ORANGE, YELLOW, PURPLE, RIGHT, UP, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FamilyDemo(Scene):
@@ -82,8 +86,12 @@ def get_num_points() -> int
 Bei jedem der drei Objekte wird die Punktzahl abgefragt: Die leere `Group` ist durchweg „leer“, `Square` besitzt 16 Vertices, und `Text` selbst hat 0 Punkte, wobei die Punkte über seine Glyph-Kinder verteilt sind.
 
 ```python
-from real_time_manim import Scene, Group, Square, Text, \
-    BLUE, YELLOW, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PointsDemo(Scene):
@@ -128,9 +136,13 @@ def set(**kwargs: Any) -> Self
 
 ```python
 import warnings
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 
-from real_time_manim import Scene, Rectangle, \
-    BLUE, ORANGE
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDemo(Scene):
@@ -173,8 +185,12 @@ def set_default(**kwargs: Any) -> None
 Ein Quadrat konstruieren → die Standard-Seitenlänge von `Square` auf 1 und die Farbe auf Gelb ändern → ein weiteres konstruieren (mit den neuen Standardwerten) → ohne Argumente aufrufen, um wiederherzustellen → noch eines konstruieren; die drei Quadrate werden für den Vergleich in einer Reihe angeordnet.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    YELLOW, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetDefaultDemo(Scene):
@@ -224,9 +240,12 @@ def init_colors(propagate_colors: bool = True) -> Self
 Eine benutzerdefinierte `WideCircle` überschreibt `generate_points`, um einen Kreis zu einer breiten Ellipse zu strecken; ein einfacher Kreis zum Vergleich wird manuell durch „Leeren → Neu erzeugen → Neu einfärben“ geführt, wobei man beobachtet, wie er verschwindet und am Ursprung wieder erscheint.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, \
-    GREEN, BLUE, DOWN, FadeIn
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Group, VGroup,
+    Square, Rectangle, Circle, Text,
+    WHITE, RED, BLUE, YELLOW, GREEN, ORANGE, PURPLE,
+    RIGHT, DOWN, UP, LEFT, FadeIn,
+)
 
 class WideCircle(Circle):   # benutzerdefinierte Unterklasse: die Form in einem Konstruktions-Hook ändern
     def generate_points(self):   # der Konstruktor ruft dies auf, um die Form zu erzeugen

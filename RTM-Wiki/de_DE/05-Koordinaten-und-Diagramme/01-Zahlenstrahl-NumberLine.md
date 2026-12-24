@@ -57,8 +57,11 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 Die vier am häufigsten verwendeten Parameter auf einmal: Datenbereich `[-4,4]`, Gesamtlänge `8`, mit Pfeil und mit Zahlen; der rote Punkt bewegt sich mit `n2p` entlang der Achse.
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
@@ -116,8 +119,11 @@ Ein auf das Intervall `[0, 1]` spezialisierter Zahlenstrahl; er ist eine Unterkl
 Die Standardwerte funktionieren sofort: 0~1 über 10 Einheiten, ein Skalenschritt von 0,1, Beschriftungen mit einer Nachkommastelle und verlängerte Skalenstriche an beiden Enden.
 
 ```python
-from real_time_manim import Scene, UnitInterval, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):

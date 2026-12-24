@@ -60,7 +60,8 @@ Ein 2D-rechteckiger „Ereignisraum“-Block (die Box, die in Wahrscheinlichkeit
 import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -108,10 +109,10 @@ Was dieser Code tut:
 `divide_horizontally` ist die horizontale Version derselben Logik; das Ergebnis wird in `grid.horizontal_parts` gespeichert. Das Beispiel gibt nur `[0.4, 0.25]` an; die restlichen 0.35 werden automatisch als dritter Block aufgefüllt.
 
 ```python
-import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

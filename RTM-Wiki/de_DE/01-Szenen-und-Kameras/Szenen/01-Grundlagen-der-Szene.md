@@ -31,10 +31,10 @@ import random
 
 from real_time_manim import (
     Scene,
-    Square, Text, VGroup,
+    Square, Text, MathTex, VGroup,
     BLUE, RED, GREEN, YELLOW, WHITE,
     UP, DOWN, LEFT, RIGHT,
-    FadeIn,
+    FadeIn, Create, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -93,7 +93,13 @@ def tear_down(self) -> None:
 Das in `setup` vorbereitete Quadrat wird in `construct` gezeichnet, was beweist, dass `setup` wirklich zuerst läuft; die Ausgabe in `tear_down` erscheint, wenn die Szene abgeschlossen wird.
 
 ```python
-from real_time_manim import Scene, Square, Text, MathTex, Create
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -113,13 +119,13 @@ class LifeDemo(Scene):
         win.close()   #schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: `setup()` erstellt ein blaues Quadrat und legt es in `self.square` ab; `construct()` öffnet ein RTM-Fenster, setzt eine Titelzeile oben hin, zeichnet dann dieses Quadrat mit `Create` und wartet schließlich 0,5 Sekunden, um zu enden.
+Was dieser Code tut: `setup()` erstellt ein blaues Quadrat und legt es in `self.square` ab; `construct()` öffnet ein RTM-Fenster, setzt eine Titelzeile oben hin, zeichnet dann dieses Quadrat mit `Create` und wartet schließlich 1,6 Sekunden, um zu enden.
 
 Dass das Quadrat gezeichnet werden kann, beweist, dass `setup()` vor `construct()` läuft. `tear_down()` läuft beim Abschluss der Szene und gibt `tear_down ran` auf der Konsole aus — führen Sie es einmal aus, um dies zu überprüfen.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 
-> Hinweis: `MLWindow(w, h)` gibt aus, was angefordert wird (gerade Kantenlänge 320–7680); gültige, aber ungetestete Kombinationen geben eine Hinweiszeile aus, Größen außerhalb der Grenzen lösen `OutputFormatError` aus.
+> Hinweis: `MLWindow(w, h)` verwendet die übergebene Größe; eine gültige, aber ungetestete Kombination gibt eine Hinweiszeile aus, und eine Größe außerhalb der Grenzen löst `OutputFormatError` aus.
 >
 > Legen Sie jede Vorbereitung, die mehrere Szenen gemeinsam nutzen, in `setup()` — RTM hat dafür einen eigenen Lebenszyklus-Aufruf hinzugefügt, und der Sucher `self.camera.frame` von `MovingCameraScene` wird in `setup()` erstellt.
 
@@ -156,7 +162,13 @@ def time(self) -> float: ...
 Das Quadrat bewegt sich und die Zeit vergeht, während die Beschriftung bei jedem Frame aktualisiert wird — ein direkter Beleg dafür, dass `self.time` mit ausgegebenen Frames akkumuliert.
 
 ```python
-from real_time_manim import Scene, Square, Text, UP, DOWN, RIGHT, linear
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TimeDemo(Scene):

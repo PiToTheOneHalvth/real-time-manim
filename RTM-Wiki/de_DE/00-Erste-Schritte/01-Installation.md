@@ -1,6 +1,6 @@
 # Installation
 
-Diese Seite führt Sie durch die Installation aller Abhängigkeiten von real-time-manim. real-time-manim läuft unter **Windows 10/11**, **macOS** und **Linux** (X11, oder ein Wayland-Desktop über XWayland). Das Wheel ist plattformspezifisch und enthält die native Bibliothek unter Windows und Linux x86-64; unter macOS — und auf jeder Plattform ohne Wheel — bauen Sie sie einmal, wie unten beschrieben. Python 3.11 oder neuer ist erforderlich.
+Diese Seite führt Sie durch die Installation aller Abhängigkeiten von real-time-manim. real-time-manim läuft unter **Windows 10/11**, **macOS** und **Linux** (X11, oder ein Wayland-Desktop über XWayland). Das Paket ist plattformspezifisch: Die Wheels für Windows und macOS (Apple Silicon) bringen die native Bibliothek mit; unter Linux installiert PyPI aus dem sdist, das bereits eine vorgebaute x86-64-`vulkan_core.so` enthält (ein Linux-x86-64-Wheel liegt außerdem jedem GitHub-Release bei); auf anderen Plattformen oder Architekturen bauen Sie sie einmal, wie unten beschrieben. Python 3.11 oder neuer ist erforderlich.
 
 Sobald alles hier installiert ist, lesen Sie [Schnellstart](02-Schnellstart.md), um Ihre erste Animation zu rendern.
 
@@ -68,7 +68,7 @@ macOS hat kein natives Vulkan; RTM läuft über **MoltenVK** (eine Übersetzungs
 brew install molten-vk   # MoltenVK mit Homebrew installieren
 ```
 
-PyPI veröffentlicht ein vorgebautes macOS-arm64-Wheel, das `pip install` direkt verwendet. Wenn pip auf das sdist zurückfällt (Intel-Mac oder ein nicht passendes Plattform-Tag), enthält das sdist die nativen Quellen plus eine vorgebaute `vulkan_core.dylib` und baut das Wheel lokal. Wenn dieser Build auf Apple Silicon fehlschlägt, versuchen Sie es erneut mit dieser Umgebungsvariable:
+PyPI veröffentlicht ein vorgebautes macOS-arm64-Wheel (Apple Silicon), das `pip install` direkt verwendet. Auf einem Intel-Mac oder bei einem nicht passenden Plattform-Tag fällt pip möglicherweise auf das sdist zurück: Das sdist enthält die nativen Quellen plus eine vorgebaute arm64-`vulkan_core.dylib`, sodass Apple Silicon das Wheel lokal bauen kann; auf einem Intel-Mac bauen Sie die x86_64-`vulkan_core.dylib` vor der Installation mit `bash native/build_mac.sh` neu. Wenn dieser Build auf Apple Silicon fehlschlägt, versuchen Sie es erneut mit dieser Umgebungsvariable:
 
 ```bash
 MACOSX_DEPLOYMENT_TARGET=12 python3 -m pip install real-time-manim
@@ -92,7 +92,7 @@ sudo dnf install vulkan-loader libxcb
 sudo pacman -S vulkan-icd-loader libxcb
 ```
 
-Das Linux-x86-64-Wheel enthält `vulkan_core.so` bereits — kein Build nötig. Nur auf einer anderen Architektur oder wenn Sie den Renderer selbst ändern, müssen Sie einmal bauen:
+Auf PyPI gibt es noch kein Linux-Wheel: `pip install` verwendet das sdist, das bereits eine vorgebaute x86-64-`vulkan_core.so` enthält; mit den oben installierten Laufzeitbibliotheken ist die Installation also vollständig — kein Build-Schritt nötig. Jedes GitHub-Release hängt außerdem ein Linux-x86-64-Wheel an. Die Shared Library nur auf einer anderen Architektur oder dann bauen, wenn Sie am Renderer selbst arbeiten:
 
 ```bash
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # Compiler + Header
@@ -185,7 +185,7 @@ Wenn es funktioniert, erscheint `hello.mp4` im Projektverzeichnis und die Konsol
 
 | Fehler | Ursache | Behebung |
 | --- | --- | --- |
-| `FileNotFoundError: vulkan_core.dll not found...` | Fehlende native Bibliothek | Windows: Wheel neu installieren; macOS: `bash native/build_mac.sh` ausführen und anschließend neu installieren |
+| `FileNotFoundError: vulkan_core.dll / .so / .dylib not found...` | Fehlende native Bibliothek | Windows / Linux: das Paket neu installieren (unter Linux können Sie auch `bash native/build_linux.sh --install` ausführen); macOS: `bash native/build_mac.sh` ausführen und anschließend neu installieren |
 | `RuntimeError: Vulkan_Init failed` | Initialisierung des Vulkan-Geräts/-Treibers fehlgeschlagen | GPU-Treiber aktualisieren (macOS: bestätigen, dass `brew install molten-vk` erfolgreich war) |
 | `[Record] ffmpeg not found` | ffmpeg liegt nicht im PATH | ffmpeg wie in Abschnitt 4 installieren |
 | `latex error converting to dvi` | `Tex`/`MathTex` ohne LaTeX verwendet | LaTeX installieren oder typst für `MathTex` installieren (Abschnitt 3) |

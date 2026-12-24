@@ -67,11 +67,11 @@ record_scene(Demo, "demo_live.mp4")# das Fenster erscheinen und live abspielen l
 
 **Was Sie sehen werden**: ein echtes Fenster erscheint und spielt die Animation bis zum Ende ab (zu Beginn `[Record] Recording to ... at 60 fps`, am Ende `[Record] Captured N frames in X.Xs ... encoding ...`). Die Dauer des aufgezeichneten mp4 entspricht der tatsächlichen Wiedergabe.
 
-> Hinweis: `record_scene` erfasst **Bild für Bild** — der Render-Thread liest pro gezeichnetem Frame einmal den Framebuffer und speist ihn direkt in den Encoder; die Frame-Anzahl entspricht daher dem Offline-Rendering (auf dieser Maschine gemessen: 114 Frames / 1,90 s, so lang wie der Offline-Clip). Dafür braucht es ein sichtbares Fenster; für exakte, reproduzierbare Ausgabe ohne Fenster `fast_record_scene` verwenden.
+> Hinweis: `record_scene` erfasst **Bild für Bild** — der Render-Thread liest pro gezeichnetem Frame einmal den Framebuffer und speist ihn direkt in den Encoder; die Frame-Anzahl entspricht daher dem Offline-Rendering (auf dieser Maschine gemessen: 150 Frames / 2,50 s, so lang wie der Offline-Clip oben). Dafür braucht es ein sichtbares Fenster und die Wiedergabe läuft in Echtzeit; für exakte, reproduzierbare Ausgabe ohne Fenster `fast_record_scene` verwenden.
 
 ## 3. `FramePreview` — Frame-Vorschau (durchblättern, kein Video)
 
-Es erscheint ein **statisches Fenster + eine Steuerleiste**, die standardmäßig nichts abspielt. Geben Sie eine beliebige Frame-Nummer oder Zeit in die Steuerleiste ein, und dieser Frame **erscheint sofort** im Fenster — kein erneutes Abspielen ab Frame 0, kein Vorab-Rendern des gesamten Videos.
+Es erscheint ein **statisches Fenster + eine Steuerleiste**, die standardmäßig nichts abspielt. Ziehen Sie den Schieberegler (oder wechseln Sie in den Eingabemodus, geben Sie eine Frame-Nummer oder Zeit ein bzw. tippen Sie im Terminal), und dieser Frame **erscheint sofort** im Fenster — kein erneutes Abspielen ab Frame 0, kein Vorab-Rendern des gesamten Videos.
 
 Nehmen Sie die Datei aus Abschnitt 1, ersetzen Sie die letzte Zeile `fast_record_scene(Demo, "demo.mp4")` durch den folgenden Ausschnitt (lassen Sie die `Demo`-Szene unverändert) und fügen Sie oben in der Datei einen Import hinzu:
 
@@ -81,7 +81,7 @@ from real_time_manim import FramePreview   # oben in der Datei hinzufügen
 FramePreview(Demo).run()   # das Frame-Vorschaufenster öffnen (Standard: Schieberegler)
 ```
 
-**Was Sie sehen werden**: ein Videofenster, direkt darunter eine Steuerleiste (ein ziehbarer Fortschrittsbalken plus die beiden Schaltflächen Save PNG / Quit), und die Titelleiste zeigt live `frame 0/150   t=0.000s`. Ziehen Sie den Fortschrittsbalken, um einen beliebigen Frame abzutasten; im Eingabefeld-Modus (`controls="input"`, Textfeld + Jump / Save PNG / Quit) können Sie eingeben:
+**Was Sie sehen werden**: ein Videofenster mit einer direkt darunterliegenden 64 px hohen, hart begrenzten monochromen Steuerleiste (transparent-weißes RTM-Logo, quadratischer Schieberegler, weißes SAVE PNG, dunkles QUIT); die untere Zeile zeigt live `Frame 0 / 150  ·  t = 0.000 s` und rechts das PNG-Ziel `SAVE → <out_dir>`. Ziehen Sie den Schieberegler, um einen beliebigen Frame abzutasten; der Schieberegler-Modus unterstützt außerdem die Tastatur (`←/→` schrittweise, `Leertaste` abspielen, `S` PNG speichern, `Q` beenden). Im Eingabefeld-Modus (`controls="input"`, Textfeld + Jump / Save PNG / Quit) können Sie eingeben:
 
 | Eingabe | Bedeutung |
 | --- | --- |
@@ -104,7 +104,7 @@ python -m real_time_manim.preview my_scene:Hello --at 300   # direkt bei Frame 3
 python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
 ```
 
-`--out DIR` ist das Verzeichnis, in das `s` die PNGs speichert (Standard `frames/`), `--fps` legt fest, wie Frame-Nummern und Sekunden umgerechnet werden, `--quiet` druckt weniger.
+`--out DIR` ist das Verzeichnis, in das `s` / `Save PNG` die PNGs schreibt (Standard `frames/` relativ zum aktuellen Verzeichnis; die Leiste zeigt den aufgelösten Pfad), `--fps` legt fest, wie Frame-Nummern und Sekunden umgerechnet werden, `--quiet` druckt weniger.
 
 Um einen bestimmten Frame direkt aus einem Skript abzugreifen und zu speichern (ohne Steuerleiste), hängen Sie den dahinterliegenden `FrameServer` an die `Demo`-Szene aus Abschnitt 1 an (fügen Sie ebenfalls den Import oben in der Datei hinzu):
 

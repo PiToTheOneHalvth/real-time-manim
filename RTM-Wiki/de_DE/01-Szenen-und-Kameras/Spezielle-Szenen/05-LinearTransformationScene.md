@@ -33,8 +33,15 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 Vier Clips, jeder ändert einen Schritt der Konstruktorparameter: die Standardinszenierung, `show_coordinates=True`, beide Ebenen aus (nur die Basisvektoren bleiben übrig) und `leave_ghost_vectors=True` (mit einer Scherung, um den Geist zu sehen).
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorBase(LinearTransformationScene):
@@ -115,8 +122,15 @@ def apply_inverse_transpose(self, t_matrix: np.ndarray | list | tuple, **kwargs:
 Eine Scherungsmatrix durchläuft vier Schritte: anwenden (horizontale Scherung) → invertieren zum Rückgängigmachen → transponieren (wird zur vertikalen Scherung) → inverse Transponierte zum Rückgängigmachen. Vier Plays hintereinander, und die Richtung, in die sich das Gitter ändert, ist mit dem Auge sichtbar.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # den oberen Beschriftungstext sofort austauschen, ohne Animationszeit zu verbrauchen
@@ -191,9 +205,16 @@ Zwei punktweise Funktionen hintereinander abgespielt: `swirl` (je weiter vom Urs
 ```python
 import math
 import numpy as np
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # den oberen Beschriftungstext sofort austauschen, ohne Animationszeit zu verbrauchen
@@ -287,17 +308,17 @@ def add_transformable_label(self, vector: Vector, label: MathTex | str, transfor
 Die obigen Methoden werden zu einer vollständigen „Lineare-Algebra-Stunde“ verkettet: Titel → Einheitsquadrat → Vektor → Koordinatenmatrix → umschreibbare Beschriftung → 90°-Drehung, alles miteinander verknüpft.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, DOWN, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # den oberen Beschriftungstext sofort austauschen, ohne Animationszeit zu verbrauchen
-    old_bg = getattr(cap, "background_rectangle", None)
-    if old_bg is not None:
-        cap.remove(old_bg)
-    cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # nur für ComposeDemo: die Beschriftung nach unten legen, um Platz für add_title oben zu schaffen
     old_bg = getattr(cap, "background_rectangle", None)

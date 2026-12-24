@@ -27,11 +27,14 @@ Die zweiseitige Umrechnung „Wert ↔ Szenenkoordinate" auf einer Zahlenachse u
 
 #### Beispiel: zweiseitige Umrechnung mit `n2p`/`p2n`/`@`
 
-Der rote Punkt landet zunächst über `n2p(1.5)` und bewegt sich dann entlang der Achse; sobald er angekommen ist, liest `p2n` die Szenenkoordinate wieder in einen numerischen Text ein. Der gelbe Punkt demonstriert die `@`-Form `number_line @ value`.
+Der rote Punkt landet zunächst über `n2p(1.5)` (ein rotes `n2p(1.5)`-Tag darüber zeigt mit einem Pfeil auf den Punkt, während die Anzeige unten `p2n(red point) = 1.50` ausgibt); dann bewegt er sich nach `n2p(-1.5)`, das Tag wechselt auf `n2p(-1.5)`, und die Anzeige unten aktualisiert sich auf `p2n(red point) = -1.50` mit einer Beschriftung, die „point -> value (inverse of n2p)“ vermerkt. Der gelbe Punkt demonstriert `line @ 3 == n2p(3)`, wieder mit einem Pfeil-Tag und einer Beschriftung unten. Die feste Anzeige unten und die Schritt-Beschriftungen machen jede „Wert ⇄ Punkt“-Zuordnung direkt lesbar.
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREEN, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, Dot, Text, VGroup, Arrow,
+    YELLOW, RED, BLUE, GREEN, GREY_B, UP, DOWN,
+    Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class N2PP2NDemo(Scene):
@@ -41,30 +44,56 @@ class N2PP2NDemo(Scene):
         title = Text("01b-n2p-p2n", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
-        line = NumberLine(x_range=[-2.5, 3, 0.5], length=10)   # Zahlenachse mit Halbschritten
+        line = NumberLine(x_range=[-2.5, 3, 0.5], length=10).shift(UP * 0.5)   # half-unit-step number line with room below for captions
         line.add_numbers(x_values=[-2, 0, 2])   # nur -2/0/2 beschriften
-        lab = Text("n2p/p2n  value <-> point", font_size=28,
-                   color=GREY_B).next_to(line, UP, buff=0.5)   # method description label
-        win.play(Create(line), run_time=1.5)   # die Zahlenachse zeichnen
-        win.play(FadeIn(lab), run_time=0.8)   # die Beschriftung wird eingeblendet
+        legend = Text("n2p: value -> point      p2n: point -> value", font_size=24,
+                      color=GREY_B).next_to(title, DOWN, buff=0.3)   # both directions explained
+        win.play(Create(line), FadeIn(legend), run_time=1.5)   # draw the number line and the two-way legend
+        step = Text("n2p(1.5): value 1.5 -> red dot on the line", font_size=24,
+                    color=YELLOW).to_edge(DOWN, buff=1.45)
+        readout = Text("p2n(red point) = %.2f" % line.p2n(line.n2p(1.5)),
+                       font_size=28, color=GREEN).next_to(step, UP, buff=0.35)
+        red = Dot(line.n2p(1.5), color=RED, radius=0.1)   # "n2p": value 1.5 -> scene point
+        tag1 = Text("n2p(1.5)", font_size=24, color=RED).next_to(red, UP, buff=1.05)
+        arrow1 = Arrow(tag1.get_bottom(), red.get_top() + UP * 0.06, buff=0.05,
+                       color=RED, stroke_width=4, tip_length=0.18)   # arrow points at the red dot
+        callout1 = VGroup(tag1, arrow1)
+        win.play(FadeIn(red), FadeIn(callout1), FadeIn(step), FadeIn(readout), run_time=0.9)
+        win.play(Wait(1.4))   # hold 1.4s to read the n2p result and the p2n read-back
+        dest = Dot(line.n2p(-1.5))
+        tag2 = Text("n2p(-1.5)", font_size=24, color=RED).next_to(dest, UP, buff=1.05)
+        arrow2 = Arrow(tag2.get_bottom(), dest.get_top() + UP * 0.06, buff=0.05,
+                       color=RED, stroke_width=4, tip_length=0.18)
+        callout2 = VGroup(tag2, arrow2)
+        step_move = Text("n2p(-1.5): value -1.5 -> red dot moves", font_size=24,
+                         color=YELLOW).to_edge(DOWN, buff=1.45)
+        step.become(step_move)
+        win.play(FadeOut(callout1), FadeOut(readout),
+                 red.animate.move_to(line.n2p(-1.5)), run_time=1.7)   # move the red dot to -1.5
+        readout2 = Text("p2n(red point) = %.2f" % line.p2n(red.get_center()),
+                        font_size=28, color=GREEN).next_to(step, UP, buff=0.35)
+        step_inv = Text("p2n(red point) = %.2f: point -> value (inverse of n2p)"
+                        % line.p2n(red.get_center()), font_size=24,
+                        color=YELLOW).to_edge(DOWN, buff=1.45)
+        step.become(step_inv)
+        win.play(FadeIn(callout2), FadeIn(readout2), run_time=0.8)   # new callout and read-out
+        win.play(Wait(1.4))   # hold 1.4s to see the read-back result -1.50
+        yel = Dot(line @ 3, color=YELLOW, radius=0.1)   # the "@" form: equivalent to n2p(3)
+        tag3 = Text("line @ 3 == n2p(3)", font_size=24, color=YELLOW)
+        tag3.next_to(yel, UP, buff=1.0)
+        arrow3 = Arrow(tag3.get_bottom(), yel.get_top() + UP * 0.06, buff=0.05,
+                       color=YELLOW, stroke_width=4, tip_length=0.18)
+        step_at = Text("line @ 3 == n2p(3): value 3 -> yellow dot", font_size=24,
+                       color=YELLOW).to_edge(DOWN, buff=1.45)
+        step.become(step_at)
+        win.play(FadeIn(yel), FadeIn(tag3), FadeIn(arrow3), run_time=0.9)
 
-        red = Dot(line.n2p(1.5), color=RED)   # "n2p": Wert 1.5 -> Szenenpunkt
-        readout = Text("p2n=0.00", font_size=28, color=GREEN).next_to(lab, UP, buff=0.3)
-        win.play(FadeIn(red), FadeIn(readout), run_time=0.9)   # der rote Punkt und die Ablesebeschriftung werden eingeblendet
-        win.play(red.animate.move_to(line.n2p(-1.5)), run_time=1.7)   # den roten Punkt zum Wert -1.5 bewegen
-        point = red.get_center()   # die aktuelle Szenenkoordinate des roten Punktes nehmen
-        readout.become(Text("p2n=%.2f" % line.p2n(point),   # "p2n": Szenenpunkt -> Wert, als Text zurückgelesen
-                            font_size=28, color=GREEN).next_to(lab, UP, buff=0.3))
-        win.play(Wait(1.2))   # 0,6 s pausieren, um das Rückleseergebnis zu sehen
 
-        yel = Dot(line @ 3, color=YELLOW)   # die "@"-Form: äquivalent zu n2p(3)
-        tag = Text("line @ 3", font_size=28, color=YELLOW).next_to(yel, UP, buff=0.3)
-        win.play(FadeIn(yel), FadeIn(tag), run_time=0.9)   # der gelbe Punkt und die Beschriftung werden eingeblendet
         win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Der rote Punkt entsteht bei `n2p(1.5)` (dem Szenenpunkt für den Wert 1.5); nachdem er sich zu -1.5 bewegt hat, kehrt `p2n(red.get_center())` seine Szenenkoordinate wieder in einen Wert um, und `-1.50` wird direkt unten auf dem Bildschirm angezeigt — die beiden Methoden sind zueinander invers. Der gelbe Punkt sitzt mit `line @ 3` beim Wert 3, mit genau demselben Effekt wie `n2p(3)`.
+Was dieser Code tut: Der rote Punkt entsteht bei `n2p(1.5)` (dem Szenenpunkt für den Wert 1.5), und die grüne Anzeige unten zeigt sofort `1.50` über `p2n(red.get_center())`; nachdem der rote Punkt zu `n2p(-1.5)` gewandert ist, wird die Anzeige zu `-1.50` und vermerkt, dass `p2n` einen Szenenpunkt wieder in einen Wert umkehrt — die beiden Methoden sind zueinander invers. Der gelbe Punkt sitzt mit `line @ 3` beim Wert 3, wobei das Pfeil-Tag und die Beschriftung erklären, dass dies äquivalent zu `n2p(3)` ist.
 
 <video src="../../en_US/05-Coordinates-and-Plots/assets/RTM output/01b-NumberLine-Methods-n2p_p2n.mp4" controls width="560"></video>
 
@@ -101,8 +130,11 @@ def add_labels(self, dict_values: dict[float, str | float | VMobject], direction
 Auf derselben Zahlenachse mit Halbschritten: `add_numbers([-2,0,2], num_decimal_places=1)` beschriftet nur drei Werte mit einer Nachkommastelle, und `add_labels({0:"start", 3:"end"}, direction=UP)` setzt zwei Textbeschriftungen über die Achse.
 
 ```python
-from real_time_manim import Scene, NumberLine, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, Dot, Text, VGroup, Arrow,
+    YELLOW, RED, BLUE, GREEN, GREY_B, UP, DOWN,
+    Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddNumbersLabelsDemo(Scene):
@@ -162,8 +194,11 @@ def get_unit_vector(self) -> Vector3D                   # der gerichtete Schritt
 Zuerst eine Zahlenachse ohne Teilstriche bauen, dann füllt `add_ticks()` sie nachträglich ein, `get_tick_marks()` greift jeden Teilstrich und färbt sie alle gelb, danach wird der Wert von `get_unit_size()` angezeigt und die gesamte Achse um 0,5 Radianten um den Wert 0 rotiert.
 
 ```python
-from real_time_manim import Scene, NumberLine, Text, VGroup, \
-    YELLOW, GREEN, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, Dot, Text, VGroup, Arrow,
+    YELLOW, RED, BLUE, GREEN, GREY_B, UP, DOWN,
+    Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TicksRotateDemo(Scene):
@@ -173,22 +208,23 @@ class TicksRotateDemo(Scene):
         title = Text("01b-ticks-rotate", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=1.0)   # den Titel schreiben
 
-        line = NumberLine(x_range=[-2, 2, 1], length=6, include_ticks=False)   # zunächst keine Teilstriche zeichnen
+        line = NumberLine(x_range=[-2, 2, 1], length=6, include_ticks=False).shift(UP * 0.5)   # no ticks at first; lift it to leave room to rotate
         line.add_ticks()   # "add_ticks": die Teilstriche nachträglich aus x_range einfügen
         line.get_tick_marks().set_color(YELLOW)   # "get_tick_marks": alle Teilstriche greifen und auf einmal umfärben
         lab1 = Text("add_ticks() + get_tick_marks().set_color(YELLOW)",
-                    font_size=24, color=GREY_B).next_to(line, DOWN, buff=0.6)   # Beschriftung der Methodenbeschreibung
+                    font_size=24, color=GREY_B)   # method description label
         lab2 = Text("unit_size=%.2f" % line.get_unit_size(),   # "get_unit_size": die Bildschirmlänge von 1 Werteeinheit
-                    font_size=26, color=GREEN).next_to(lab1, DOWN, buff=0.3)
+                    font_size=26, color=GREEN)
+        labels = VGroup(lab1, lab2).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.85)   # fixed at the bottom, clear of the rotating line
         win.play(Create(line), run_time=1.5)   # die Zahlenachse zeichnen (einschließlich der hinzugefügten gelben Teilstriche)
-        win.play(FadeIn(VGroup(lab1, lab2)), run_time=0.9)   # die beiden Beschriftungszeilen werden eingeblendet
+        win.play(FadeIn(labels), run_time=0.9)   # the two label lines fade in
         win.play(Wait(0.9))   # pausieren, um die Teilstrichfarbe zu betrachten
         win.play(line.animate(run_time=1.7).rotate(0.5, about_point=line.n2p(0)))   # die gesamte Achse um den Punkt für den Wert 0 rotieren
         win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: `include_ticks=False` baut eine nackte Achse, `add_ticks()` setzt die Teilstriche anschließend aus `x_range` wieder ein, und `get_tick_marks()` greift sie alle auf einmal und färbt sie gelb (`get_tick(2.0)` kann auch einen einzelnen bauen oder bearbeiten). Unten auf dem Bildschirm wird `get_unit_size()` angezeigt — hier `length=6` über eine Spanne von 4, also genau 1,5 Manim-Einheiten pro Werteeinheit. Schließlich dreht `rotate(0.5, about_point=line.n2p(0))` die gesamte Achse um den Szenenpunkt für den Wert 0, mit demselben Effekt wie `rotate_about_number(0, 0.5)`.
+Was dieser Code tut: `include_ticks=False` baut eine nackte Achse, `add_ticks()` setzt die Teilstriche anschließend aus `x_range` wieder ein, und `get_tick_marks()` greift sie alle auf einmal und färbt sie gelb (`get_tick(2.0)` kann auch einen einzelnen bauen oder bearbeiten). Unten auf dem Bildschirm wird `get_unit_size()` angezeigt — hier `length=6` über eine Spanne von 4, also genau 1,5 Manim-Einheiten pro Werteeinheit. Schließlich dreht `rotate(0.5, about_point=line.n2p(0))` die gesamte Achse um den Szenenpunkt für den Wert 0, mit demselben Effekt wie `rotate_about_number(0, 0.5)`. Die Achse ist angehoben und die beiden Beschriftungszeilen sind unten festgesetzt, sodass der vom linken Ende überstrichene Bogen die Beschriftungen nie verdeckt.
 
 <video src="../../en_US/05-Coordinates-and-Plots/assets/RTM output/01b-NumberLine-Methods-ticks.mp4" controls width="560"></video>
 

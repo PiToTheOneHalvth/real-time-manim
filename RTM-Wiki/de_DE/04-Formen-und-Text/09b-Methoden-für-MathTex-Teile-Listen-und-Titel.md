@@ -20,9 +20,6 @@ def set_color_by_tex(self, tex: str, color: ParsableManimColor, **kwargs) -> Sel
 #### Beispiel: x / y / z nacheinander einfärben + zweimal verketten
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -30,7 +27,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ColorByTexDemo(Scene):
     def construct(self):
@@ -81,9 +77,6 @@ def set_color_by_tex_to_color_map(self, texs_to_color_map: dict[str, ParsableMan
 #### Beispiel: die Methodenform + die Konstruktorargument-Form
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -91,7 +84,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ColorMapDemo(Scene):
     def construct(self):
@@ -141,9 +133,6 @@ Gibt das Unterobjekt des übereinstimmenden Teils zurück.
 #### Beispiel: einen Teil abrufen, um ihn einzurahmen / eigenständig zu bewegen
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -151,7 +140,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class GetPartDemo(Scene):
     def construct(self):
@@ -201,9 +189,6 @@ def set_opacity_by_tex(self, tex: str, opacity: float = 0.5, remaining_opacity: 
 #### Beispiel: Standard / explizites Hervorheben / Wechsel des Fokus
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -211,7 +196,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class OpacityByTexDemo(Scene):
     def construct(self):
@@ -271,9 +255,6 @@ Was dieser Code tut:
 #### Beispiel: die Teile durchlaufen und den `tex_string` jedes einzelnen auflisten
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -281,7 +262,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PartsDemo(Scene):
     def construct(self):
@@ -331,9 +311,6 @@ def __init__(self, *items: str, buff: float = MED_LARGE_BUFF, dot_scale_factor: 
 #### Beispiel: Standardabstand / verringerter Abstand + vergrößerter Punkt / `fade_all_but` wechselt den Fokus
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -341,7 +318,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BulletedListDemo(Scene):
     def construct(self):
@@ -408,9 +384,6 @@ def __init__(self, *text_parts: str, include_underline: bool = True, match_under
 #### Beispiel: vier Kombinationen (Standard / textbreites Band / keine Unterstreichung / weiter Abstand)
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -418,7 +391,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TitleDemo(Scene):
     def construct(self):

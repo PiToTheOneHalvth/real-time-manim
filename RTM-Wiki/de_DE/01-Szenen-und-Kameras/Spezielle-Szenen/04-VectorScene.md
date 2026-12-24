@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 Dieselbe Szene zweimal ausgeführt, wobei nur der Konstruktorparameter `basis_vector_stroke_width` getauscht wird: zuerst das Gitter mit `Create` zeichnen, dann zum Zeichnen der Achsen wechseln und schließlich die Basisvektoren auf den Bildschirm bringen, um den Unterschied der Konturstärke zu sehen.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne Animationszeit zu verbrauchen
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 Auf einem Gitter: `add_vector` fügt einen gelben Vektor hinzu, der automatisch eintritt, während `get_vector` einen weiteren baut, den man von Hand mit `self.add` hinzufügt.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne Animationszeit zu verbrauchen
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 Ein Vektor erledigt nacheinander drei Dinge: die Spaltenmatrix `[2, 1]` schreiben, mit `label_vector` eine Beschriftung anbringen (ein einzelnes Zeichen, als Buchstabe mit Pfeil gesetzt) und mit `get_vector_label` eine weitere Beschriftung an der Spitze bauen und von Hand hinzufügen.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne Animationszeit zu verbrauchen
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 Auf einem Bildschirm zuerst die Basisvektoren + Beschriftungen in den Standardfarben (`X_COLOR` / `Y_COLOR`), dann zum Vergleich auf `GREEN` / `RED` getauscht.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne Animationszeit zu verbrauchen
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 Eine Szene zerlegt zweimal hintereinander: den ganzzahligen Vektor `[-1, 2]` (`integer_labels=True`) und den Dezimalvektor `[1.5, -1]` (`integer_labels=False`).
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # tauscht den oberen Beschriftungstext sofort aus, ohne Animationszeit zu verbrauchen
@@ -365,7 +370,7 @@ Beim zweiten Mal setzt er den Dezimalvektor `[1.5, -1]` ein und schaltet `intege
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> Hinweis: `vector_to_coords` spielt zwei Animationen hintereinander ab und **hat keinen `run_time`-Parameter** (die Signatur ist fest), etwa 6 Sekunden pro Aufruf, woraus sich die gesamte Laufzeit des 13-Sekunden-Videos ergibt.
+> Hinweis: `vector_to_coords` spielt mehrere Animationen nacheinander ab (der Vektor wächst heraus, die Komponentenlinien und -beschriftungen werden gezeichnet, dann wird die Spaltenmatrix geschrieben) und **hat keinen `run_time`-Parameter** (die Signatur ist fest) — jeder Aufruf dauert etwa 5–6 Sekunden, ein Clip mit zwei Aufrufen läuft also etwas über 10 Sekunden plus die abschließende Pause.
 >
 > `clean_up=True` entfernt am Ende die Zerlegungslinien und die Matrix; bei `False` bleibt der Prozess auf dem Bildschirm.
 >

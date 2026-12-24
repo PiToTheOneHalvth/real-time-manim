@@ -24,8 +24,12 @@ Ein Zylinder mit Dicke, der als „Linie“ im 3D-Raum dient; `Arrow3D` ist sein
 Ein dickerer gelber Hauptabschnitt, der mit `Create` Stück für Stück gezeichnet wird, zusammen mit zwei Referenzsegmenten, die mit den Klassenmethoden `parallel_to` / `perpendicular_to` erzeugt werden; eine 90°-Kameradrehung zeigt die räumliche Beziehung.
 
 ```python
-from real_time_manim import ThreeDScene, Line3D, Text, \
-    GREY_B, YELLOW, UP, DOWN, DEGREES, Create
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Line3DDemo(ThreeDScene):
@@ -52,7 +56,7 @@ Was dieser Code tut: Er platziert zunächst die beiden Referenzsegmente.
 - Eines wird mit `Line3D.parallel_to(Hauptsegment, point=..., length=4)` erzeugt, verläuft durch den gegebenen Punkt und ist parallel zum Hauptsegment.
 - Das andere wird mit `perpendicular_to` erzeugt und steht senkrecht auf dem Hauptsegment.
 
-Anschließend zeichnet `Create` das gelbe Hauptsegment Stück für Stück vom Start- zum Endpunkt; nach einer Pause von 0,5 s wird die Kamera um 90° gedreht, wodurch aus der Seitenansicht bestätigt wird, dass die Parallel-/Senkrecht-Beziehung der drei Segmente im 3D-Raum gilt.
+Anschließend zeichnet `Create` das gelbe Hauptsegment Stück für Stück vom Start- zum Endpunkt; nach einer Pause von 1,0 s wird die Kamera um 90° gedreht, wodurch aus der Seitenansicht bestätigt wird, dass die Parallel-/Senkrecht-Beziehung der drei Segmente im 3D-Raum gilt.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01b-Basic-3D-Objects-Advanced-line3d.mp4" controls width="560"></video>
 
@@ -86,8 +90,12 @@ Ein 3D-Pfeil aus zylindrischem Schaft + konischer Spitze (eine Unterklasse von `
 Der standardmäßige weiße Pfeil im Kontrast zu einem roten Pfeil mit „großem Kegel“ (`height=0.6`, `base_radius=0.18`), mit einem mitwandernden Label, das aus den von `get_end()` ausgelesenen Spitzenkoordinaten erstellt wird.
 
 ```python
-from real_time_manim import ThreeDScene, Arrow3D, Text, \
-    GREY_B, RED, YELLOW, UP, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Arrow3DDemo(ThreeDScene):
@@ -150,8 +158,12 @@ Ein Kegel, definiert durch Basisradius und Höhe (eine Unterklasse von `Surface`
 Links ein Standardkegel mit Basisfläche (`show_base=True`); rechts ein fächerförmiger Kegel, der durch `u_min=0.5` (oben abgestumpft) + `v_range=(0, PI)` (nur eine halbe Umdrehung) beschnitten ist.
 
 ```python
-from real_time_manim import ThreeDScene, Cone, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConeDemo(ThreeDScene):
@@ -219,8 +231,12 @@ Ein Zylinder mit `direction` als Mittelachse (eine Unterklasse von `Surface`), s
 Links der Standardzylinder (mit Deckel und Boden); rechts `show_ends=False` + `v_range=(0, PI)` halbe Umdrehung Wand + `direction=RIGHT` horizontal gelegt.
 
 ```python
-from real_time_manim import ThreeDScene, Cylinder, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CylinderDemo(ThreeDScene):

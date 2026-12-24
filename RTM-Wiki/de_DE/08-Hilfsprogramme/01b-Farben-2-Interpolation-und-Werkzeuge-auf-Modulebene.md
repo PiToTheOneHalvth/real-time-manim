@@ -24,8 +24,12 @@ Lineare Interpolation im RGBA-Raum: `alpha=0` entspricht der Farbe selbst, `alph
 `alpha` wird gleichmäßig in 9 Schritte von 0 bis 1 aufgeteilt und Block für Block eingeblendet; der mittlere Block wechselt zur Funktionsform auf Modulebene `interpolate_color(...)` — seine Farbe ist bitidentisch mit der von `interpolate`.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, interpolate_color, \
-    RED, BLUE, YELLOW, WHITE, GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, MathTex, VGroup,
+    ManimColor, average_color, interpolate_color, random_bright_color, random_color,
+    RED, BLUE, YELLOW, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorInterpolateDemo(Scene):
@@ -39,11 +43,11 @@ class ColorInterpolateDemo(Scene):
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 Farbblöcke
         sq.arrange(RIGHT, buff=0.12).move_to(UP * 0.55)   #als Interpolationsband anordnen, von links nach rechts
         sq[4].set_fill(interpolate_color(RED, BLUE, 0.5), 1)   #der mittlere Block wechselt zur Funktionsform; die Farbe ist bitidentisch zu interpolate
-        lab = Text("RED.interpolate(BLUE, i / 8)", font_size=18, color=GREY_B)
+        lab = MathTex(r"\text{RED.interpolate}(\text{BLUE},\, i/8)", font_size=28, color=GREY_B)
         lab.next_to(sq, UP, buff=0.3)   #beschriftet den Aufruf über dem Band
-        l0 = Text("alpha=0  RED", font_size=16, color=GREY_B).next_to(sq[0], DOWN, buff=0.22)   #linkes Ende = Ausgangsfarbe
-        l1 = Text("alpha=1  BLUE", font_size=16, color=GREY_B).next_to(sq[-1], DOWN, buff=0.22)   #rechtes Ende = Zielfarbe
-        lm = Text("interpolate_color(RED, BLUE, 0.5)", font_size=16, color=WHITE)
+        l0 = MathTex(r"\alpha = 0\;\; \text{RED}", font_size=28, color=GREY_B).next_to(sq[0], DOWN, buff=0.22)   #left end = self
+        l1 = MathTex(r"\alpha = 1\;\; \text{BLUE}", font_size=28, color=GREY_B).next_to(sq[-1], DOWN, buff=0.22)   #right end = target color
+        lm = MathTex(r"\text{interpolate_color}(\text{RED}, \text{BLUE}, 0.5)", font_size=24, color=WHITE)
         lm.next_to(sq[4], DOWN, buff=0.55)   #der mittlere Block = dasselbe Ergebnis wie die Funktionsform
         self.add(lab, l0, l1, lm)   #fügt die Beschriftungen zuerst zur Szene hinzu (die Blöcke werden später einzeln eingeblendet)
         for m in sq:   #Block für Block mit steigendem alpha einblenden, damit die Farbänderung sichtbar ist
@@ -53,7 +57,7 @@ class ColorInterpolateDemo(Scene):
         win.close()   #schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Neun Blöcke leuchten nacheinander von Rot nach Blau auf, bei `alpha = 0, 1/8, …, 1`; der mittlere Block wird absichtlich als `interpolate_color(RED, BLUE, 0.5)` neu geschrieben — es ist kein Farbunterschied sichtbar, was beweist, dass beide Formen dasselbe Ergebnis liefern. Das linke Ende ist mit `alpha=0` (Original) beschriftet und das rechte Ende mit `alpha=1` (Ziel), was zeigt, dass die Interpolation jeweils um eine Stufe weiterschreitet.
+Was dieser Code tut: Neun Blöcke leuchten nacheinander von Rot nach Blau auf, bei `alpha = 0, 1/8, …, 1`; der mittlere Block wird absichtlich als `interpolate_color(RED, BLUE, 0.5)` neu geschrieben — es ist kein Farbunterschied sichtbar, was beweist, dass beide Formen dasselbe Ergebnis liefern. Das linke Ende ist mit `alpha=0` (Original) beschriftet und das rechte Ende mit `alpha=1` (Ziel), was zeigt, dass die Interpolation jeweils um eine Stufe weiterschreitet. Die Interpolationsformel, die `α = 0/1`-Beschriftungen und der Funktionsname sind alle mit `MathTex` (Typst-Route) als mathematischer Text gesetzt.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/01b-Colors-Advanced-interpolate.mp4" controls width="560"></video>
 
@@ -115,10 +119,13 @@ Drei Zeilen, die jeweils eine Gruppe demonstrieren:
 
 ```python
 import random
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, MathTex, VGroup,
+    ManimColor, average_color, interpolate_color, random_bright_color, random_color,
+    RED, BLUE, YELLOW, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Square, Rectangle, Text, VGroup, ManimColor, \
-    average_color, random_color, random_bright_color, RED, BLUE, YELLOW, \
-    WHITE, GREY_B, UP, DOWN, LEFT, RIGHT, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorHelpersDemo(Scene):
@@ -149,12 +156,12 @@ class ColorHelpersDemo(Scene):
         # —— Zeile 3: contrasting wählt eine lesbare Textfarbe ——
         dark = Rectangle(width=3.6, height=1.0, stroke_width=2).set_fill("#333333", 1)
         dark.set_stroke(GREY_B, 1).move_to(LEFT * 2.1 + DOWN * 2.5)   #dunkles Hintergrundpanel
-        dtx = Text("dark bg -> white text", font_size=20,
-                   color=ManimColor("#333333").contrasting()).move_to(dark)   #wählt weißen Text auf dem dunklen Panel
+        dtx = MathTex(r"\text{dark bg} \to \text{white text}", font_size=30,
+                      color=ManimColor("#333333").contrasting()).move_to(dark)   #picks white text on the dark panel
         lite = Rectangle(width=3.6, height=1.0, stroke_width=2).set_fill("#DDDDDD", 1)
         lite.set_stroke(GREY_B, 1).move_to(RIGHT * 2.1 + DOWN * 2.5)   #helles Hintergrundpanel
-        ltx = Text("light bg -> black text", font_size=20,
-                   color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #wählt schwarzen Text auf dem hellen Panel
+        ltx = MathTex(r"\text{light bg} \to \text{black text}", font_size=30,
+                      color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #picks black text on the light panel
         self.add(gt, gh, mt)   #Beschriftungen kommen zuerst hinein
         win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #Blöcke und Beschriftungen von Zeile 1
         win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #Blöcke und Beschriftungen von Zeile 2
@@ -167,7 +174,7 @@ Was dieser Code tut: Drei Zeilen, die jeweils eine Gruppe demonstrieren.
 
 - Die drei Blöcke der ersten Zeile sind der „Rot-Blau-Durchschnitt“ (ein Rosaviolett), die von `random_color()` gezogene Farbe und die blasse Farbe, die `random_bright_color()` durch Mischen zur Hälfte mit Weiß erzeugt; über jedem Block steht sein `to_hex()`.
 - Die zweite Zeile beginnt mit reinem Rot: `invert()` ergibt das cyanblaue Komplement, `opacity(0.35)` ergibt ein durchscheinendes Rot (Dunkelrot auf dem schwarzen Hintergrund).
-- Die beiden Panels der dritten Zeile sind dunkel und hell, und `contrasting()` wählt weißen bzw. schwarzen Text dafür — eine Einzeiler-Lösung für „dunkler Hintergrund, weißer Text; heller Hintergrund, schwarzer Text“.
+- Die beiden Panels der dritten Zeile sind dunkel und hell, und `contrasting()` wählt weißen bzw. schwarzen Text dafür — die Beschriftungen sind mit `MathTex` als Mathetext mit `\to`-Pfeilen gesetzt (dunkler Hintergrund → weißer Text, heller Hintergrund → schwarzer Text), nicht mehr als schlichtes ASCII `->`.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/01b-Colors-Advanced-helpers.mp4" controls width="560"></video>
 

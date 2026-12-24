@@ -38,9 +38,13 @@ Das Quadrat `FadeIn(sq, shift=DOWN, scale=0.5, ...)` wächst in halber Größe v
 Dieselbe Zeile benennt außerdem die `Animation`-gemeinsamen Parameter `run_time` / `lag_ratio` / `name` usw. einzeln und packt die beiden `FadeIn`s in ein einziges `win.play`, um gemeinsam fertig zu werden.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    smooth, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeInDemo(Scene):
@@ -121,9 +125,13 @@ Dieser Abschnitt setzt die nur aus `FadeOut`-Aufrufen bestehende Beschriftung un
 Die Beschriftung enthält nur die beiden `FadeOut`-Aufrufe und bleibt vor dem Ausblenden 0,9 s stehen.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    linear, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeOutDemo(Scene):
@@ -176,9 +184,13 @@ Das von der obersten Ebene von `real_time_manim` importierte `AnimationGroup` fu
 Ein rotes Quadrat wird zuerst mit `Create` gezeichnet, dann tauscht ein `AnimationGroup(FadeOut(x, shift=UP), FadeIn(ya, yb, shift=UP), lag_ratio=0.0)` es gegen „gelber Kreis + grünes Dreieck“ aus.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Triangle, Text, \
-    RED, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, \
-    AnimationGroup, Create, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SwapGroupDemo(Scene):

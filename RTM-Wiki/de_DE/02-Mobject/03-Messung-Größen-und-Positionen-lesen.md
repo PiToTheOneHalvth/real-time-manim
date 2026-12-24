@@ -22,8 +22,10 @@ mob.width / mob.height / mob.depth -> float
 Ein Rechteck mit 4×2: Zuerst werden die drei Größen ausgegeben, dann wird `width` auf 2.0 gesetzt (die Höhe skaliert gleichmäßig auf 1.0), anschließend wird `height` auf 3.0 gesetzt (die Breite skaliert gleichmäßig auf 6.0).
 
 ```python
-from real_time_manim import Scene, Rectangle, \
-    BLUE
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SizeDemo(Scene):
@@ -65,8 +67,10 @@ def get_top() -> Point3D   # get_bottom / get_left / get_right gleiche Form
 Ein Quadrat mit 2.4 × 2.4; fünf rote Punkte markieren `get_center` / `get_top` / `get_bottom` / `get_left` / `get_right`, und die Koordinaten werden ebenfalls ausgegeben.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Dot, \
-    BLUE, RED, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgesDemo(Scene):
@@ -119,8 +123,10 @@ def get_critical_point(direction: Vector3DLike) -> Point3D
 Ein um 1.5 nach rechts verschobenes Quadrat: Es werden `get_x` / `get_x(LEFT)` / `get_y` / `get_z` / `get_coord` ausgegeben, anschließend werden rote Punkte auf `get_corner(UR)` / `get_edge_center(DOWN)` / `get_critical_point(LEFT)` gesetzt.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Dot, \
-    GREEN, RED, UR, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsGetDemo(Scene):
@@ -167,11 +173,13 @@ def get_all_points() -> Point3D_Array
 
 #### Beispiel: Dimensionslängen und die Punktwolke
 
-Ein Kreis mit Radius 1.2: Es werden die drei Dimensionslängen (2.4 / 2.4 / 0.0) ausgegeben, anschließend wird auf jeden der 32 Vertices von `get_all_points()` ein kleiner roter Punkt gesetzt — die Verteilung der Bézier-Kontrollpunkte ist deutlich zu erkennen.
+Ein Kreis mit Radius 1.2: Es werden die drei Dimensionslängen (2.4 / 2.4 / 0.0) ausgegeben, anschließend wird auf jeden der 32 Vertices von `get_all_points()` ein roter Punkt mit Radius `0.07` gesetzt (bei 1080p etwa 19 px groß, nicht mehr zu klein zum Erkennen) — die Verteilung der Bézier-Kontrollpunkte ist deutlich zu erkennen.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, Dot, \
-    YELLOW, RED, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeasurePointsDemo(Scene):
@@ -183,7 +191,7 @@ class MeasurePointsDemo(Scene):
         print("length_over_dim(0/1/2) =", [float(circ.length_over_dim(i)) for i in range(3)])   # 2.4 2.4 0.0
         pts = circ.get_all_points()   # alle Vertices von self und allen Nachfahren
         print("get_all_points =", pts.shape)   # (32, 3)
-        cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   # ein kleiner roter Punkt auf jedem Vertex
+        cloud = VGroup(*[Dot(color=RED, radius=0.07).move_to(p) for p in pts])   # ein kleiner roter Punkt auf jedem Vertex
         self.add(cloud)   # die Punktwolke zur Szene hinzufügen
         cap = VGroup(
             Text("length_over_dim = 2.40 / 2.40 / 0 (width / height / depth)", font_size=24, color=GREY_B),
@@ -195,7 +203,7 @@ class MeasurePointsDemo(Scene):
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Bei einem Kreis mit Radius 1.2 ergibt `length_over_dim` über die drei Dimensionen Breite 2.4, Höhe 2.4 und Tiefe 0.0 (ein flaches Objekt); `get_all_points()` holt alle 32 Bézier-Kontrollpunkte des Kreises heraus (Form `(32, 3)`), und auf jeden wird ein kleiner roter Punkt gesetzt — auf dem Bildschirm sieht man, dass die Ankerpunkte auf dem Kreis liegen, während die Handles etwas außerhalb sitzen, was „Vertices“ wirklich bedeutet.
+Was dieser Code tut: Bei einem Kreis mit Radius 1.2 ergibt `length_over_dim` über die drei Dimensionen Breite 2.4, Höhe 2.4 und Tiefe 0.0 (ein flaches Objekt); `get_all_points()` holt alle 32 Bézier-Kontrollpunkte des Kreises heraus (Form `(32, 3)`), und auf jeden wird ein roter Punkt mit Radius 0.07 gesetzt — auf dem Bildschirm sieht man deutlich, dass die Ankerpunkte auf dem Kreis liegen, während die Handles etwas außerhalb sitzen, was „Vertices“ wirklich bedeutet.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/03-Measurement-points.mp4" controls width="560"></video>
 
@@ -231,8 +239,10 @@ def reduce_across_dimension(reduce_func, dim) -> float | None
 Ein Kreis mit Radius 1.4: Fünf rote Punkte markieren den Vertex-Mittelwert, den Pfadmittelpunkt, den am weitesten in UR-Richtung liegenden Punkt, den Zenit und den Sortierreferenzpunkt; anschließend werden die Werte von `get_extremum_along_dim` / `reduce_across_dimension` / `get_merged_array` / `get_points_defining_boundary` auf der Konsole ausgegeben.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, Dot, \
-    BLUE, RED, UR, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StatsDemo(Scene):

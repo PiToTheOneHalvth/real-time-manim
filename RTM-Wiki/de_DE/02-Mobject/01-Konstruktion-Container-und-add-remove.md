@@ -27,8 +27,12 @@ def __init__(self, color: ParsableManimColor | list[ParsableManimColor] = WHITE,
 Zwei gleich große, versetzt überlappende Quadrate: Das später zur Szene hinzugefügte ist blau, doch Rot hat den größeren `z_index=2`, daher liegt Rot an der Überlappung stets über Blau — das bewirkt `z_index`. `name` ändert nicht den Frame, sondern nur den Objektnamen in der Konsolenausgabe. `dim` / `target` sind interne Parameter; das Beispiel gibt nur ihre aktuellen Werte zur Ansicht aus.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
@@ -76,8 +80,12 @@ def Group(*mobjects: Mobject, **kwargs: Any) -> None:
 Ein Quadrat, ein Text und ein Punkt — drei Objekte unterschiedlichen Typs — werden in eine `Group` gesteckt, dann als einzelnes Objekt platziert und eingeblendet; das Beispiel zeigt außerdem, dass ein doppeltes Hinzufügen ignoriert wird und dass `VGroup` Nicht-Vektorobjekte zurückweist.
 
 ```python
-from real_time_manim import Scene, Mobject, Group, VGroup, Square, Circle, Text, Dot, \
-    BLUE, YELLOW, GREEN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
@@ -136,8 +144,12 @@ def insert(index: int, mobject: Mobject) -> Self
 Ein rotes Quadrat und eine blaue Scheibe ändern wiederholt ihre Schichtung: ans Ende angehängt überdeckt die Scheibe das Quadrat, `remove` nimmt sie heraus und lässt nur das Quadrat übrig, `add_to_back` stellt sie an den Anfang, sodass sie unter das Quadrat wandert, und `insert(1, ...)` setzt sie wieder ans Ende.
 
 ```python
-from real_time_manim import Scene, Group, Square, Circle, \
-    RED, BLUE, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
@@ -167,7 +179,7 @@ Was dieser Code tut: Ein rotes Quadrat und eine blaue Scheibe kommen in eine `Gr
 - `add_to_back` stellt sie an den Anfang, sodass sie unter das Quadrat wandert (ihre Mitte wird vom roten Quadrat überdeckt).
 - Schließlich wird sie zuerst per `remove` entfernt und dann mit `insert(1, disc)` per Index ans Ende eingefügt, und die Scheibe liegt wieder über dem Quadrat.
 
-Die drei `Wait`s pausieren jeweils 0,4 Sekunden, nur damit Sie das Ergebnis jedes Schritts sehen.
+Die ersten beiden `Wait`s pausieren jeweils 0,9 Sekunden und das letzte 1,6 Sekunden, nur damit Sie das Ergebnis jedes Schritts sehen.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/01-Construction-and-Containers-add_remove.mp4" controls width="560"></video>
 
@@ -196,8 +208,12 @@ def __len__() -> int
 Fünf Quadrate werden in einer Reihe angeordnet: Ein Index holt das 3. heraus und bewegt es nach oben, ein Slice nimmt die beiden mittleren und färbt sie um, und schließlich wird die gesamte Gruppe durchlaufen, um die Typen auszugeben.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, ORANGE, RIGHT, UP
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):

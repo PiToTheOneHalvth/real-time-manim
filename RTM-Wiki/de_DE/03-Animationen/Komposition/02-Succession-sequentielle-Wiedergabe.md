@@ -29,8 +29,12 @@ Erbt von `Succession(AnimationGroup)`, Quelle `animation/composition.py`. **Eine
 Drei Quadrate stehen in einer Reihe, und ein einziges `play` legt alle vier Segmente „verschieben → verschieben → `Wait`-Pause → umfärben“ in die serielle Zeitleiste.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREEN, GREY_B, RED, YELLOW, \
-    UP, DOWN, LEFT, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
@@ -71,8 +75,12 @@ Die vier Segmente werden in einem einzigen `play` gebündelt; jeweils bewegt sic
 Zwei Kreise bewegen sich nacheinander nach oben; das `rate_func=smooth` auf Gruppenebene wirkt auf die gesamte serielle Zeitleiste.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, RED, BLUE, GREY_B, YELLOW, UP, \
-    DOWN, LEFT, RIGHT, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):

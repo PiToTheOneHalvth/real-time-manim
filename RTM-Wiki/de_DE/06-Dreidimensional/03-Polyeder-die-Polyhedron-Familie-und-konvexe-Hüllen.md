@@ -26,8 +26,12 @@ Ein konvexes Polyeder, definiert durch eine „Eckpunkt-Koordinatentabelle + Fl�
 Eine von Hand geschriebene quadratische Pyramide mit 5 Eckpunkten (4 Seitenflächen + 1 Grundfläche); die 3. Seitenfläche wird gelb und die Spitze rot gefärbt, danach zieht `graph[4].animate` die Spitze — der updater überträgt die Verformung auf den gesamten Körper.
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,6 +50,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # färbt die 3. Fläche (eine Seitenfläche) um
         pyramid.graph[4].set_color(RED)   # färbt den Spitzen-Eckpunkt
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # bestätigt die Struktur auf der Konsole
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # stellt eine schräge Ansicht ein
         win.play(Wait(1.5))   # 0,8 s pausieren, um die gefärbte Fläche und den Eckpunkt zu sehen
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # zieht die Spitze: der updater verformt den gesamten Körper
@@ -53,7 +61,7 @@ class PolyhedronDemo(ThreeDScene):
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Zuerst wird aus der Eckpunkt- und Flächentabelle eine durchscheinende blaue quadratische Pyramide gebaut und nach links verschoben, um Platz für die Verformung zu lassen; dann werden `faces[2]` gelb und `graph[4]` (die Spitze) rot gefärbt und die Flächen-/Eckpunktanzahl auf der Konsole ausgegeben, um die Struktur zu bestätigen. Nachdem die schräge Ansicht 0,8 s pausiert hat, zieht `graph[4].animate.shift(...)` die Spitze 1 s lang nach unten rechts — da die Flächen über den updater den Eckpunkten folgen, sackt die gesamte Pyramide in Echtzeit zu einem schiefen Kegel zusammen.
+Was dieser Code tut: Zuerst wird aus der Eckpunkt- und Flächentabelle eine durchscheinende blaue quadratische Pyramide gebaut und nach links verschoben, um Platz für die Verformung zu lassen; dann werden `faces[2]` gelb und `graph[4]` (die Spitze) rot gefärbt und die Flächen-/Eckpunktanzahl auf der Konsole ausgegeben, um die Struktur zu bestätigen. Nachdem die schräge Ansicht 1,5 s pausiert hat, zieht `graph[4].animate.shift(...)` die Spitze 1,7 s lang nach unten rechts — da die Flächen über den updater den Eckpunkten folgen, sackt die gesamte Pyramide in Echtzeit zu einem schiefen Kegel zusammen.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ Die vier platonischen Körper (4 / 8 / 20 / 12 Flächen), alle Presets von `Poly
 Tetraeder / Oktaeder / Ikosaeder / Dodekaeder in einer Reihe, wobei ein Eckpunkt des Oktaeders rot und eine Fläche gelb gefärbt werden; eine 90°-Umkreisung zeigt die vier Formen.
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -117,7 +128,7 @@ class PlatonicDemo(ThreeDScene):
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Er legt die vier platonischen Körper mit abnehmender Kantenlänge in einer Reihe entlang des unteren Frame-Rands aus und fügt ein Label am Boden hinzu; dann nimmt er den zweiten (das Oktaeder), um den Strukturzugriff zu demonstrieren — `graph[0]` wird rot und `faces[2]` gelb gefärbt. Nachdem die schräge Ansicht 0,8 s pausiert hat, umkreist sie 90° und zeigt dabei die nahezu kugelförmige Gestalt des Ikosaeders und die Verschiebung der Schattierung auf den großen fünfeckigen Flächen des Dodekaeders während der Drehung.
+Was dieser Code tut: Er legt die vier platonischen Körper mit abnehmender Kantenlänge in einer Reihe entlang des unteren Frame-Rands aus und fügt ein Label am Boden hinzu; dann nimmt er den zweiten (das Oktaeder), um den Strukturzugriff zu demonstrieren — `graph[0]` wird rot und `faces[2]` gelb gefärbt. Nachdem die schräge Ansicht 1,5 s pausiert hat, umkreist sie 90° und zeigt dabei die nahezu kugelförmige Gestalt des Ikosaeders und die Verschiebung der Schattierung auf den großen fünfeckigen Flächen des Dodekaeders während der Drehung.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ Aus einer Menge von 3D-Punkten wird automatisch die konvexe Hülle als `Polyhedr
 6 verstreute Punkte (mit kleinen roten Kugeln markiert), automatisch von einer durchscheinenden grünen konvexen Hülle umschlossen; eine 90°-Umkreisung zeigt die Hülle.
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -168,7 +183,7 @@ class HullDemo(ThreeDScene):
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Er verteilt 6 Punkte im Raum und markiert sie mit kleinen roten Kugeln; `ConvexHull3D(*pts)` berechnet in einem Schritt die Hülle, die alle umschließt (durchscheinendes Grün, wobei die inneren roten Punkte sichtbar bleiben), dazu ein Label am Boden. Nachdem die schräge Ansicht 0,8 s pausiert hat, umkreist sie 90°, und von der Seite sieht man, wie die Hülle die äußersten Punkte „umschmiegt“ und sich nach außen wölbt, während die inneren Punkte hinter den durchscheinenden Flächen liegen.
+Was dieser Code tut: Er verteilt 6 Punkte im Raum und markiert sie mit kleinen roten Kugeln; `ConvexHull3D(*pts)` berechnet in einem Schritt die Hülle, die alle umschließt (durchscheinendes Grün, wobei die inneren roten Punkte sichtbar bleiben), dazu ein Label am Boden. Nachdem die schräge Ansicht 1,5 s pausiert hat, umkreist sie 90°, und von der Seite sieht man, wie die Hülle die äußersten Punkte „umschmiegt“ und sich nach außen wölbt, während die inneren Punkte hinter den durchscheinenden Flächen liegen.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 

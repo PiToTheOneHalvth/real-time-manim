@@ -47,8 +47,11 @@ Die allgemeine Version hinter den beiden obigen Methoden: zeichnet eine Linie vo
 Drei Arten von Hilfslinien nacheinander auf demselben Koordinatensystem: eine blaue vertikale gestrichelte Linie von der x-Achse zu einem Punkt, ein graues Paar aus horizontaler und vertikaler Linie sowie eine grüne **durchgezogene** Linie von der y-Achse zu einem Punkt (die allgemeine Version mit `line_func=Line`).
 
 ```python
-from real_time_manim import Scene, Axes, Dot, Line, Text, \
-    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GuideLinesDemo(Scene):
@@ -116,8 +119,11 @@ Zeichnet ein Liniendiagramm aus **diskreten Datenpunkten** (keine Funktionsabtas
 Vier diskrete Datenpunkte werden zu einer goldenen Polylinie (Konturstärke 4) verbunden, anschließend blenden die Scheitelpunkt-Punkte ein – die „Ecke“ zwischen den beiden Segmenten ist der Datenpunkt selbst.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, GOLD_E, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LineGraphDemo(Scene):

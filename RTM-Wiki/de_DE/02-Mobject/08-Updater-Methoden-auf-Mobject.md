@@ -21,11 +21,14 @@ def add_updater(update_function: _Updater, index: int | None = None,
 
 #### Beispiel: zeitbasiert vs. nicht zeitbasiert
 
-Ein rotierendes Quadrat trägt einen zeitbasierten Updater (`f(mob, dt)`); ein Label trägt zwei nicht zeitbasierte — der eine liest jeden Frame die Breite, um die Zahl zu schreiben, der andere nutzt `index=0, call_updater=True`, um sich sofort an die Unterseite des Quadrats zu setzen und ihm überallhin zu folgen.
+Ein rotierendes Quadrat trägt einen zeitbasierten Updater (`f(mob, dt)`); ein Label trägt zwei nicht zeitbasierte — der eine schreibt jeden Frame die feste Seitenlänge `1.00` (er liest nicht die Bounding-Box-Breite, die sich mit der Rotation ändert, sodass die Zahl stabil bleibt statt zu zittern), der andere nutzt `index=0, call_updater=True`, um sich sofort an die Unterseite des Quadrats zu setzen und ihm überallhin zu folgen.
 
 ```python
-from real_time_manim import Scene, Square, DecimalNumber, \
-    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
@@ -36,8 +39,8 @@ class AddUpdaterDemo(Scene):
         self.add(sq)   #add to the scene (an object with an updater must be in the scene to be driven)
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #time-based f(mob, dt): rotate 90° per second
         sq.add_updater(spin)   #attach the updater
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #readout label
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #readout label
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #non-time-based: the label follows the square
         lbl.add_updater(val)   #appended to the end of the list by default
         lbl.add_updater(pos, index=0, call_updater=True)   #insert at the head and run once immediately on attach
@@ -48,11 +51,11 @@ class AddUpdaterDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-Was dieser Code tut: Das blaue Quadrat trägt einen **zeitbasierten** Updater — `f(mob, dt)` rotiert jeden Frame um `dt × 90°` (in einer Sekunde exakt 90°) — und dreht sich während des einsekündigen `Wait` sichtbar gleichmäßig.
+Was dieser Code tut: Das blaue Quadrat trägt einen **zeitbasierten** Updater — `f(mob, dt)` rotiert jeden Frame um `dt × 90°` (in einer Sekunde exakt 90°) — und dreht sich während des 1,7-sekündigen `Wait` sichtbar gleichmäßig.
 
-Während es rotiert, ändert sich seine Bounding-Box-Breite fortlaufend; das gelbe Zahlenlabel darunter (zwei **nicht zeitbasierte** Updater) zeigt diese Breite in Echtzeit an und folgt mit, an der Unterseite des Quadrats befestigt. `index=0` fügt den Positions-Updater am Kopf der Ausführungsliste ein, und `call_updater=True` setzt ihn in dem Moment an Ort und Stelle, in dem er angehängt wird.
+Während das Quadrat rotiert, würde sich seine Bounding-Box-Breite fortlaufend ändern; der Updater des gelben Zahlenlabels schreibt aber jeden Frame die feste `sq.side_length` (`1.00`), sodass die Zahl stehen bleibt und nicht mehr umherspringt; der andere nicht zeitbasierte Updater hält das Label darunter am Quadrat befestigt. `index=0` fügt den Positions-Updater am Kopf der Ausführungsliste ein, und `call_updater=True` setzt ihn in dem Moment an Ort und Stelle, in dem er angehängt wird.
 
-Während der abschließenden `animate.shift`-Animation laufen Rotation und Anzeige wie gewohnt weiter.
+Während der abschließenden `animate.shift`-Animation läuft die Rotation weiter, das Label verschiebt sich mit dem Quadrat, und die Zahl bleibt eine stabile `1.00`.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-add_updater.mp4" controls width="560"></video>
 
@@ -79,8 +82,11 @@ def clear_updaters(recursive: bool = True) -> Self
 Ein benanntes `spin` wird angehängt und rotiert; `remove_updater(spin)` nimmt es über dasselbe Funktionsobjekt wieder ab; eine anonyme Funktion wird ausgetauscht, um es fallen zu lassen, und schließlich räumt `clear_updaters()` alles mit einem Schlag weg — jeder Schritt wird durch Ausgeben der Anzahl überprüft.
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
@@ -103,7 +109,7 @@ class RemoveClearDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-Was dieser Code tut: Das grüne Quadrat hängt zuerst das benannte `spin` an und rotiert 0,6 s lang (Konsole `updaters after attach = 1`); `remove_updater(spin)` übergibt **dasselbe Funktionsobjekt**, um es abzunehmen, und das Quadrat hält sofort an (`0`); dann wird eine anonyme Funktion angehängt, um es 0,5 s lang gleichmäßig fallen zu lassen; schließlich leert `clear_updaters()` alles, und auch das Fallen hört auf (`0`).
+Was dieser Code tut: Das grüne Quadrat hängt zuerst das benannte `spin` an und rotiert 1,2 s lang (Konsole `updaters after attach = 1`); `remove_updater(spin)` übergibt **dasselbe Funktionsobjekt**, um es abzunehmen, und das Quadrat hält sofort an (`0`); dann wird eine anonyme Funktion angehängt, um es 1,0 s lang gleichmäßig fallen zu lassen; schließlich leert `clear_updaters()` alles, und auch das Fallen hört auf (`0`).
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-remove_clear.mp4" controls width="560"></video>
 
@@ -128,11 +134,14 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 
 #### Beispiel: drehen → stoppen → wieder drehen → von Hand auslösen
 
-Ein rotierendes Quadrat läuft 0,5 s und pausiert dann (0,5 s angehalten), dreht sich nach dem Wiederaufnehmen erneut und wird schließlich einmal von Hand mit `update(dt=0)` ausgelöst.
+Ein rotierendes Quadrat läuft 1,0 s und pausiert dann (1,0 s angehalten), dreht sich nach dem Wiederaufnehmen 0,8 s lang erneut und wird schließlich einmal von Hand mit `update(dt=0)` ausgelöst.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, UP, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
@@ -184,8 +193,11 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 Eine Zeile, `tag.always.next_to(sq, UP, buff=0.3)`, richtet das Folgen ein — während sich das Quadrat bewegt, bleibt das Label die ganze Zeit über ihm kleben.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    BLUE, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
@@ -202,7 +214,7 @@ class AlwaysDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-Was dieser Code tut: Eine Zeile, `tag.always.next_to(sq, UP, buff=0.3)`, hängt „das Label immer 0,3 direkt über dem Quadrat" als Updater an (er läuft beim Anhängen einmal, ist also von Anfang an an der richtigen Stelle); während der 0,8 s, in denen sich das Quadrat nach rechts bewegt, bleibt das gelbe `tag` die ganze Zeit daran kleben. Das ist Zucker für `add_updater(lambda m: m.next_to(...), call_updater=True)`.
+Was dieser Code tut: Eine Zeile, `tag.always.next_to(sq, UP, buff=0.3)`, hängt „das Label immer 0,3 direkt über dem Quadrat" als Updater an (er läuft beim Anhängen einmal, ist also von Anfang an an der richtigen Stelle); während der 1,5 s, in denen sich das Quadrat nach rechts bewegt, bleibt das gelbe `tag` die ganze Zeit daran kleben. Das ist Zucker für `add_updater(lambda m: m.next_to(...), call_updater=True)`.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -230,8 +242,11 @@ def match_updaters(mobject: Mobject) -> Self
 Nachdem das Quadrat eine Rotation angehängt hat, werden drei Abfrageergebnisse ausgegeben; nachdem `match_updaters(square)` des roten Punkts sie kopiert hat, dreht auch er sich.
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    GREEN, RED, RIGHT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):

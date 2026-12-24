@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo-Linienbreiten-Multiplikator; **nicht angebunden**: RTM rastert Konturen selbst und nutzt diesen Faktor nicht |
 | `use_z_index` | `bool` | `True` | ob nach `z_index` sortiert gezeichnet wird; **akzeptiert** `True`/`False`, wirkt in beiden Engines (Ändern des Attributs zur Laufzeit funktioniert ebenfalls, siehe Beispiel 3) |
 | `background` | `PixelArray \| None` | `None` | anfängliches Hintergrund-Pixel-Array; **nicht angebunden**, nur Pixel-Array |
-| `pixel_height` | `int \| None` | `None` → übernimmt `config` | Pixelhöhe der Ausgabe; **Änderung nicht empfohlen**: RTM gibt nur 1920×1080 aus, es ändert sich also nichts am Bild |
-| `pixel_width` | `int \| None` | `None` → übernimmt `config` | Pixelbreite der Ausgabe; wie oben |
-| `frame_height` | `float \| None` | `None` → übernimmt `config` | logische Frame-Höhe (Standard 8.0); **Änderung nicht empfohlen**: die Koordinatenumrechnung folgt immer dem `config`-Frame, eine Änderung bleibt daher wirkungslos |
-| `frame_width` | `float \| None` | `None` → übernimmt `config` | logische Frame-Breite (Standard 14.222); wie oben |
-| `frame_rate` | `float \| None` | `None` → übernimmt `config` | Bildrate; **Änderung nicht empfohlen**: RTM ist fest auf 60fps eingestellt |
+| `pixel_height` | `int \| None` | `None` → übernimmt `config` | Pixelhöhe, die die Cairo-Kamera aufzeichnet; **entscheidet nicht über RTMs Ausgabe**: Die Ausgabehöhe kommt von `MLWindow(w, h)` / `width=`/`height=` des Recorders (Standard 1080), eine Änderung hier verändert das Bild also nicht |
+| `pixel_width` | `int \| None` | `None` → übernimmt `config` | Pixelbreite, die die Cairo-Kamera aufzeichnet; ebenso kommt die Ausgabebreite von `MLWindow(w, h)` (Standard 1920) |
+| `frame_height` | `float \| None` | `None` → übernimmt `config` | logische Frame-Höhe (Standard 8.0); **Änderung nicht empfohlen**: die Koordinaten folgen dem `config`-Frame, und Konstruktorparameter erreichen die Kamera ohnehin nicht |
+| `frame_width` | `float \| None` | `None` → übernimmt `config` | logische Frame-Breite (Standard 14.222, aktualisiert aus dem Pixel-Seitenverhältnis von `MLWindow`); wie oben |
+| `frame_rate` | `float \| None` | `None` → übernimmt `config` | Bildrate, die die Cairo-Kamera aufzeichnet; **entscheidet nicht über RTMs Ausgabe**: Die Bildrate kommt von `MLWindow(..., fps=)` / `fps=` des Recorders (Standard 60) |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | Hintergrundfarbe; jede Farbe wird akzeptiert, aber der Konstruktorparameter kommt nicht durch (siehe unten), daher ist die Property direkter (Beispiel 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | Hintergrunddeckkraft 0–1; les- und schreibbar, aber die Ausgabe ändert sich nicht (Beispiel 1) |
 | `**kwargs` | `Any` | — | zusätzliche Keyword-Parameter (in der Signatur aufgeführt) |
@@ -98,7 +98,7 @@ Danach wird `background_opacity = 0.6` geschrieben und der aktuelle Wert auf dem
 >
 > - die Hintergrundfarbe kann jederzeit geändert werden und wirkt sofort, ein „Farbwechsel-Übergang“ braucht also keine zusätzliche Animation.
 > - `background_opacity` ist nur eine auf der Kamera gespeicherte Zahl und wird beim Videoexport verworfen — für einen durchscheinenden Effekt setzt man `fill_opacity` am mobject selbst und erwartet nicht, dass der Hintergrund transparent wird.
-> - `MLWindow(w, h)` gibt aus, was angefordert wird; gültige, aber ungetestete Kombinationen geben nur eine Hinweiszeile aus, Größen außerhalb der Grenzen lösen `OutputFormatError` aus.
+> - `MLWindow(w, h)` gibt genau die angeforderte Größe aus; eine gültige, aber ungetestete Kombination gibt eine Hinweiszeile aus, und eine Größe außerhalb der Grenzen löst `OutputFormatError` aus.
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | das zu testende Objekt; **akzeptiert** jedes mobject (seine Kinder werden nicht separat gezählt) |
 
-**Rückgabe**: `bool`. Ein rein mathematischer Test gegen die Grenzen des Frames: Liegt das ganze Objekt außerhalb des Bildes, wird `False` zurückgegeben, und **schon ein winziger sichtbarer Rest zählt als `True`** (unter RTM ist der Frame fest auf den Standard von 14.222×8 mit Mittelpunkt `ORIGIN` gesetzt; unter `MovingCamera` wird er aus deren `frame` berechnet).
+**Rückgabe**: `bool`. Ein rein mathematischer Test gegen die Grenzen des Frames: Liegt das ganze Objekt außerhalb des Bildes, wird `False` zurückgegeben, und **schon ein winziger sichtbarer Rest zählt als `True`** (unter RTM folgt der Sucher dem aktuellen Frame: Standard 1920×1080 entspricht 14.222×8, `config.frame_width` ändert sich mit dem Seitenverhältnis von `MLWindow(w, h)`, Mittelpunkt `ORIGIN`; unter `MovingCamera` wird er aus deren `frame` berechnet).
 
 #### Beispiel: is_in_frame
 
@@ -150,7 +150,7 @@ Der ganze Test ist eine reine geometrische Berechnung, die das Rendering nicht b
 > Hinweis:
 >
 > - das Kriterium ist „schneidet es den Frame“, und ein halb aus dem Bild ragendes Objekt liefert weiterhin `True`; der bei `RIGHT * 10` platzierte und zur Szene hinzugefügte Kreis ist völlig unsichtbar, was genau dem Effekt von `False` entspricht — man muss nicht raten, ob etwas auf dem Bildschirm ist, man fragt einfach danach.
-> - der Frame einer einfachen `Camera` ist immer der Standard-Frame; ändert sich `frame_center`, ändert er sich mit (das Bild bewegt sich aber nicht, siehe Tabelle oben), daher lässt man `frame_center` im Zweifel besser unangetastet.
+> - der Sucher einer einfachen `Camera` folgt dem aktuellen Frame (Standard 14.222×8, aktualisiert mit dem Seitenverhältnis von `MLWindow`); `frame_center` verschiebt auch den Testmittelpunkt (das Bild bewegt sich aber nicht, siehe Tabelle oben), daher lässt man `frame_center` im Zweifel besser unangetastet.
 
 ### Camera.use_z_index
 
