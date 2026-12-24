@@ -57,8 +57,11 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 Четыре самых используемых параметра сразу: диапазон данных `[-4,4]`, общая длина `8`, со стрелкой и с числами; красная точка движется вдоль оси с помощью `n2p`.
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
@@ -116,8 +119,11 @@ def __init__(self, unit_size: float = 10, numbers_with_elongated_ticks: list[flo
 Значения по умолчанию работают сразу: 0~1 заполняет 10 единиц, шаг делений 0.1, подписи с одним десятичным знаком и удлинённые деления на обоих концах.
 
 ```python
-from real_time_manim import Scene, UnitInterval, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):

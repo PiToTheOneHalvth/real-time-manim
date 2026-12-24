@@ -60,7 +60,8 @@ RTM использует универсальный резервный ренд�
 import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -108,10 +109,10 @@ class VerticalDemo(Scene):
 `divide_horizontally` — горизонтальная версия той же логики; результат сохраняется в `grid.horizontal_parts`. В примере заданы только `[0.4, 0.25]`; оставшиеся 0.35 автоматически добавляются как третий блок.
 
 ```python
-import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

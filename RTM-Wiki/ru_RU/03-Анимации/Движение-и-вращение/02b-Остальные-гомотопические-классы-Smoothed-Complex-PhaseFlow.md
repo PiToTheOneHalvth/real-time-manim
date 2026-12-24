@@ -29,8 +29,11 @@ SmoothedVectorizedHomotopy(homotopy, mobject, run_time=3, apply_function_kwargs=
 Синий круг поточечно отображается функцией `squash(x, y, z, t)`: с ростом `t` он растягивается вдоль x и сжимается вдоль y, а его контур всё время остаётся гладким.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, SmoothedVectorizedHomotopy, Write, linear
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SmoothedHomotopyDemo(Scene):
@@ -87,9 +90,12 @@ ComplexHomotopy(complex_homotopy, mobject, **kwargs)
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Square, RED, GREY_B, YELLOW, UP, DOWN, \
-    ComplexHomotopy, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexHomotopyDemo(Scene):
@@ -142,9 +148,12 @@ PhaseFlow(function, mobject, virtual_time=1, suspend_mobject_updating=False,
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Dot, GREY_B, YELLOW, LEFT, UP, DOWN, \
-    FadeIn, PhaseFlow, Write, linear
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PhaseFlowDemo(Scene):

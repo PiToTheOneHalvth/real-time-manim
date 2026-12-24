@@ -31,8 +31,13 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 Кадр обзора `self.camera.frame` существует только когда `camera_class` — `MovingCamera` (по умолчанию); переключитесь на обычную `Camera`, и `frame` исчезнет, поэтому всё панорамирование и масштабирование перестанет работать.
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -66,7 +71,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> **Примечание**: `MLWindow(w, h)` — сколько запросили, столько и вышло (чётная сторона 320–7680); допустимая, но непроверенная комбинация печатает одну строку-подсказку, а размер за пределами допустимого вызывает `OutputFormatError`.
+> **Примечание**: `MLWindow(w, h)` выводит ровно запрошенный размер; допустимая, но непроверенная комбинация печатает одну строку-подсказку, а размер за пределами допустимого вызывает `OutputFormatError`.
 >
 > Две метки находятся **внутри** квадрата (мировые координаты), поэтому они увеличиваются вместе с ним при приближении камеры — это как раз доказательство того, что «камера действительно движется».
 >
@@ -78,9 +83,14 @@ class CameraClassDemo(MovingCameraScene):
 
 ```python
 import random
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -142,8 +152,13 @@ class RandomSeedDemo(MovingCameraScene):
 `set(width=...)` меняет только масштаб, а `move_to(...)` — только центр; эти две задачи чётко разделены; `save_state()` + `Restore(...)` возвращает камеру к исходному полному виду.
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):

@@ -18,5 +18,5 @@
 | [08b-Утилиты-updater-уровень-модуля](08b-Утилиты-updater-уровень-модуля.md) | always_redraw · always / f_always · always_shift / always_rotate · turn_animation_into_updater / cycle_animation |
 | [09-Классы-анимаций-с-updater-проигрываются-напрямую-через-Scene.play](09-Классы-анимаций-с-updater-проигрываются-напрямую-через-Scene.play.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
 | [10-ValueTracker-анимируемые-числа](10-ValueTracker-анимируемые-числа.md) | Создание ValueTracker · get_value / set_value / increment_value · interpolate · ComplexValueTracker |
-| [11-Экранные-рамки-и-фирменный-баннер](11-Экранные-рамки-и-фирменный-баннер.md) | ScreenRectangle · FullScreenRectangle · ManimBanner |
+| [11-Экранные-рамки-и-фирменный-баннер](11-Экранные-рамки-и-фирменный-баннер.md) | ScreenRectangle · FullScreenRectangle |
 | [11b-Остальная-часть-API-редко-используемые-но-публичные](11b-Остальная-часть-API-редко-используемые-но-публичные.md) | get_image / show / save_image · sort / shuffle / invert · apply_to_family · get_start / get_end / get_start_and_end / get_pieces / point_from_proportion / proportion_from_point · фабрики базовых классов рендерера в mobject/utils.py |

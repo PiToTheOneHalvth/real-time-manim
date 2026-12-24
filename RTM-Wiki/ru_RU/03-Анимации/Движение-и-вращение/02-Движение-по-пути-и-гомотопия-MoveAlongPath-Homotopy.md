@@ -30,9 +30,12 @@ MoveAlongPath(mobject, path, suspend_mobject_updating=False, **kwargs)
 Сначала рисуется серый круговой путь (чтобы траектория была видна), а оранжевая точка проходит по нему полный круг с постоянной скоростью.
 
 ```python
-from real_time_manim import Scene, Text, Circle, Dot, GREY_B, ORANGE, YELLOW, UP, DOWN, \
-    Create, FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
 class MoveAlongPathDemo(Scene):
     def construct(self):
@@ -87,10 +90,13 @@ Homotopy(homotopy, mobject, run_time=3, apply_function_kwargs=None, **kwargs)
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
-from real_time_manim import Scene, Text, Rectangle, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, Homotopy, Wait
 
 class HomotopyDemo(Scene):
     def construct(self):

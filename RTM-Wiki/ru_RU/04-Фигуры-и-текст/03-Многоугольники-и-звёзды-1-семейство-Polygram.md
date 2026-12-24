@@ -37,9 +37,12 @@ def __init__(self, **kwargs: Any) -> None:  # Triangle
 В верхнем ряду три фигуры: `Polygram` намеренно чередует свои четыре вершины как «верхний левый → нижний правый → верхний правый → нижний левый», и его рёбра **самопересекаются**, образуя «бант» (порядок определяет форму); `Polygon` принимает четыре вершины в обычном порядке для залитого четырёхугольника; `Triangle()` даёт равносторонний треугольник. В нижнем ряду на `RegularPolygon` меняется только `n`, рисуя набор n=4 / 6 / 8.
 
 ```python
-from real_time_manim import Scene, Polygram, Polygon, RegularPolygon, Triangle, Text, \
-    TEAL, GREEN, PURPLE, ORANGE, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
@@ -129,9 +132,12 @@ def round_corners(self, radius: float = 0.5,
 В верхнем ряду три звезды: золотая пентаграмма с вручную заданным внутренним радиусом, **каркас** пентаграммы из `RegularPolygram(density=2)` (со встроенными пересекающимися линиями) и семиконечная звезда, у которой `inner_radius=None` оставлен для вывода из `density=3`. В нижнем ряду пара одинаковых трапеций, у которых меняется только радиус `round_corners` (0.15 против 0.55), а шестиугольник справа размещает жёлтую точку в каждой вершине с помощью `get_vertices()`.
 
 ```python
-from real_time_manim import Scene, Polygon, RegularPolygon, Star, RegularPolygram, \
-    Dot, VGroup, Text, GOLD, TEAL, ORANGE, PURPLE, BLUE, YELLOW, GREY_B, \
-    UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):

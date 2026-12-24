@@ -26,8 +26,12 @@ Polyhedron(vertex_coords: Point3DLike_Array, faces_list: list[list[int]], faces_
 Вручную заданная квадратная пирамида из 5 вершин (4 боковые грани + 1 основание); 3-я боковая грань окрашена в жёлтый, а вершина — в красный, затем `graph[4].animate` перетаскивает вершину — updater переносит деформацию всего тела.
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,6 +50,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # перекрашиваем 3-ю грань (боковую)
         pyramid.graph[4].set_color(RED)   # окрашиваем вершину
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # подтверждаем структуру в консоли
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # задаём косой вид
         win.play(Wait(1.5))   # пауза 1.5 с, чтобы увидеть окрашенную грань и вершину
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # тянем вершину: updater деформирует всё тело
@@ -53,7 +61,7 @@ class PolyhedronDemo(ThreeDScene):
         win.close()   # закрываем окно RTM
 ```
 
-Что делает этот код: сначала он строит полупрозрачную синюю квадратную пирамиду из таблиц вершин и граней и сдвигает её влево, чтобы оставить место для деформации; он окрашивает `faces[2]` в жёлтый, а `graph[4]` (вершину) — в красный, и выводит в консоль количество граней и вершин для подтверждения структуры. После паузы 0.8 с в косом виде `graph[4].animate.shift(...)` тянет вершину вниз-вправо в течение 1 с — поскольку грани следуют за вершинами через updater, вся пирамида в реальном времени оседает в скошенный конус.
+Что делает этот код: сначала он строит полупрозрачную синюю квадратную пирамиду из таблиц вершин и граней и сдвигает её влево, чтобы оставить место для деформации; он окрашивает `faces[2]` в жёлтый, а `graph[4]` (вершину) — в красный, и выводит в консоль количество граней и вершин для подтверждения структуры. После паузы 1.5 с в косом виде `graph[4].animate.shift(...)` тянет вершину вниз-вправо в течение 1.7 с — поскольку грани следуют за вершинами через updater, вся пирамида в реальном времени оседает в скошенный конус.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ Dodecahedron(edge_length: float = 1, **kwargs)
 Тетраэдр / октаэдр / икосаэдр / додекаэдр в ряд, одна вершина октаэдра окрашена в красный, а одна грань — в жёлтый, с орбитой на 90°, показывающей четыре формы.
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -117,7 +128,7 @@ class PlatonicDemo(ThreeDScene):
         win.close()   # закрываем окно RTM
 ```
 
-Что делает этот код: он выстраивает четыре платоновых тела в ряд вдоль нижнего края кадра с убывающей длиной ребра и добавляет нижнюю подпись; затем берёт второе (октаэдр) для демонстрации доступа к структуре — `graph[0]` окрашивается в красный, а `faces[2]` — в жёлтый. После паузы 0.8 с в косом виде он совершает орбиту на 90°, показывая почти сферическую форму икосаэдра и сдвиг затенения больших пятиугольных граней додекаэдра при повороте.
+Что делает этот код: он выстраивает четыре платоновых тела в ряд вдоль нижнего края кадра с убывающей длиной ребра и добавляет нижнюю подпись; затем берёт второе (октаэдр) для демонстрации доступа к структуре — `graph[0]` окрашивается в красный, а `faces[2]` — в жёлтый. После паузы 1.5 с в косом виде он совершает орбиту на 90°, показывая почти сферическую форму икосаэдра и сдвиг затенения больших пятиугольных граней додекаэдра при повороте.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ ConvexHull3D(*points: Point3D, tolerance: float = 1e-5, **kwargs)
 6 разбросанных точек (отмечены маленькими красными сферами), автоматически заключённых в полупрозрачную зелёную выпуклую оболочку, с орбитой на 90°, показывающей оболочку.
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -168,7 +183,7 @@ class HullDemo(ThreeDScene):
         win.close()   # закрываем окно RTM
 ```
 
-Что делает этот код: он разбрасывает 6 точек в пространстве и отмечает их маленькими красными сферами; `ConvexHull3D(*pts)` за один шаг вычисляет оболочку, охватывающую их все (полупрозрачная зелёная, с видимыми внутренними красными точками), плюс нижнюю подпись. После паузы 0.8 с в косом виде он совершает орбиту на 90°, и сбоку видно, как оболочка «облегает» самые внешние точки и выдаётся наружу, а внутренние точки оказываются за полупрозрачными гранями.
+Что делает этот код: он разбрасывает 6 точек в пространстве и отмечает их маленькими красными сферами; `ConvexHull3D(*pts)` за один шаг вычисляет оболочку, охватывающую их все (полупрозрачная зелёная, с видимыми внутренними красными точками), плюс нижнюю подпись. После паузы 1.5 с в косом виде он совершает орбиту на 90°, и сбоку видно, как оболочка «облегает» самые внешние точки и выдаётся наружу, а внутренние точки оказываются за полупрозрачными гранями.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 

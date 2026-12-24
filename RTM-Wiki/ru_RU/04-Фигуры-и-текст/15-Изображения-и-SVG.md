@@ -28,8 +28,6 @@ def __init__(self, filename_or_array: StrPath | np.ndarray, scale_to_resolution:
 
 ```python
 import os
-import sys
-import svgelements as se
 from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
@@ -39,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ImageDemo(Scene):
     def construct(self):
@@ -67,16 +64,16 @@ class ImageDemo(Scene):
         win.play(FadeIn(c), FadeIn(cap3), run_time=1.0)
 
         # —— set_opacity + image_mode: наложить полупрозрачно на другое изображение ——
-        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(3.0).move_to([-1.4, -1.9, 0])   # the "image_mode" parameter
-        e = ImageMobject(photo).scale_to_fit_width(3.0).move_to([-0.2, -1.9, 0])   # the one underneath
+        d = ImageMobject(photo, image_mode="RGB").scale_to_fit_width(2.2).move_to([-0.95, -1.95, 0])   # the "image_mode" parameter
+        e = ImageMobject(photo).scale_to_fit_width(2.2).move_to([0.85, -1.95, 0])   # the one underneath
         d.set_opacity(0.5)   # метод "set_opacity(alpha)"
-        cap4 = Text("set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).next_to(d, DOWN, buff=0.3)
+        cap4 = Text("set_opacity(0.5)  image_mode='RGB'", font_size=18, color=GREY_B).move_to([-0.05, -3.05, 0])
         win.play(FadeIn(e), FadeIn(d), FadeIn(cap4), run_time=1.2)
 
         # —— get_pixel_array: вывести форму массива пикселей как показание ——
         arr = d.get_pixel_array()   # метод "get_pixel_array()"
         cap5 = Text("pixel_array %s %s" % (arr.shape, arr.dtype),
-                    font_size=18, color=GREY_B).next_to(e, DOWN, buff=1.0)
+                    font_size=18, color=GREY_B).next_to(cap4, DOWN, buff=0.16)
         win.play(FadeIn(cap5), run_time=0.9)
         win.play(Wait(1.6))   # задержать, чтобы увидеть результат
         win.close()   # закрыть окно RTM
@@ -90,7 +87,7 @@ class ImageDemo(Scene):
 - Первый использует значение по умолчанию (`scale_to_resolution=1080`).
 - Второй сжимает разрешение до 120 и переключает алгоритм ресемплинга на `NEAREST`, из-за чего при увеличении картинка выглядит как мозаика.
 - Третий — `invert=True`, инвертирующий все цвета.
-- Четвёртый — `image_mode='RGB'` с `set_opacity(0.5)`, полупрозрачно наложенный на другую копию того же изображения, так что видно просвечивающее нижнее.
+- Четвёртый — `image_mode='RGB'` с `set_opacity(0.5)`, расположенный рядом с другой копией того же изображения и лишь слегка перекрывающий её: полупрозрачная копия и пропускает просвечивающее нижнее изображение, и делает заметной собственную прозрачность 0.5.
 - Наконец, форма и dtype массива `get_pixel_array()` выводятся как показания.
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/15-Images-and-SVG-image.mp4" controls width="560"></video>
@@ -113,10 +110,6 @@ def __init__(self, camera: MovingCamera, default_display_frame_config: dict | No
 #### Пример: `capture_mobject` + рамка из конструктора + `add_display_frame`
 
 ```python
-import os
-import sys
-import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -125,7 +118,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ImageFromCameraDemo(Scene):
     def construct(self):
@@ -183,8 +175,6 @@ def __init__(self, scale_to_resolution: int, pixel_array_dtype: str = "uint8", r
 
 ```python
 import os
-import sys
-import svgelements as se
 from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
@@ -194,7 +184,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class AbstractImageDemo(Scene):
     def construct(self):
@@ -269,9 +258,6 @@ def __init__(self, file_name: str | Path | None = None, should_center: bool = Tr
 
 ```python
 import os
-import sys
-import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -280,7 +266,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SVGDemo(Scene):
     def construct(self):
@@ -310,7 +295,7 @@ class SVGDemo(Scene):
         i5 = SVGMobject(icon_path, height=1.5, opacity=0.6, fill_color=TEAL, fill_opacity=0.8,
                         stroke_color=ORANGE, stroke_opacity=1.0, stroke_width=8,
                         use_svg_cache=False).move_to([-4.6, -2.0, 0])   # параметры "opacity / fill_* / stroke_* / use_svg_cache"
-        win.play(FadeIn(i5), FadeIn(Text("fill/stroke set", font_size=18, color=GREY_B).next_to(i5, DOWN, buff=0.2)), run_time=0.6)
+        win.play(FadeIn(i5), FadeIn(Text("fill/stroke set", font_size=18, color=GREY_B).next_to(i5, DOWN, buff=0.2)), run_time=1.2)
 
         # —— svg_default / path_string_config: переопределить стили по умолчанию внутри файла ——
         # svg_default — это **вся** таблица стилей по умолчанию (каждый ключ должен присутствовать; если одного нет — KeyError)
@@ -319,13 +304,13 @@ class SVGDemo(Scene):
                                      "stroke_color": YELLOW, "stroke_opacity": 1.0,
                                      "stroke_width": 6, "opacity": None},
                         path_string_config={"long_lines": True}).move_to([-1.4, -2.0, 0])   # параметры "svg_default / path_string_config"
-        win.play(FadeIn(i6), FadeIn(Text("svg_default={full style table}", font_size=18, color=GREY_B).next_to(i6, DOWN, buff=0.2)), run_time=0.6)
+        win.play(FadeIn(i6), FadeIn(Text("svg_default={full style table}", font_size=18, color=GREY_B).next_to(i6, DOWN, buff=0.2)), run_time=1.2)
 
         # —— подчинённые объекты — это отдельные пути: их можно перекрашивать по одному ——
         i7 = SVGMobject(icon_path, height=1.5).move_to([2.2, -2.0, 0])
         i7[0].set_color(PURPLE)   # первый путь (звезда)
         i7[1].set_color(GREEN)   # второй путь (круг)
-        win.play(FadeIn(i7), FadeIn(Text("i7[0] / i7[1] recoloured", font_size=18, color=GREY_B).next_to(i7, DOWN, buff=0.2)), run_time=0.6)
+        win.play(FadeIn(i7), FadeIn(Text("i7[0] / i7[1] recoloured", font_size=18, color=GREY_B).next_to(i7, DOWN, buff=0.2)), run_time=1.2)
         win.play(Wait(1.6))   # задержать, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 
@@ -365,10 +350,7 @@ def __init__(self, path_obj: svgelements.Path, long_lines: bool = False, should_
 #### Пример: треугольник / `long_lines` / три переключателя / `d`, скопированный из SVG-файла
 
 ```python
-import os
-import sys
 import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -377,7 +359,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SVGPathDemo(Scene):
     def construct(self):
@@ -408,7 +389,7 @@ class SVGPathDemo(Scene):
         # —— d, скопированный из SVG-файла, можно использовать так же ——
         star = VMobjectFromSVGPath(se.Path("M 60 8 L 74 45 L 114 45 L 82 68 L 94 106 L 60 82 L 26 106 L 38 68 L 6 45 L 46 45 Z"),
                                    color=YELLOW).scale(0.02).move_to([1.2, -2.0, 0])
-        win.play(Create(star), FadeIn(Text("d copied from demo_icon.svg", font_size=18, color=GREY_B).next_to(star, DOWN, buff=0.25)), run_time=0.6)
+        win.play(Create(star), FadeIn(Text("d copied from demo_icon.svg", font_size=18, color=GREY_B).next_to(star, DOWN, buff=0.25)), run_time=1.2)
         win.play(Wait(1.6))   # задержать, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 ```

@@ -36,9 +36,11 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 `vertex_config` / `edge_config` — оба являются словарями двойного назначения «общие параметры + переопределения для отдельных элементов»: общие ключи применяются ко всем вершинам/рёбрам, а записи с ключом-именем вершины или кортежем `(u, v)` переопределяют только соответствующий элемент.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # сводка параметров в две строки
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу с затуханием
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # пять вершин
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # шесть рёбер
             layout="circular", layout_scale=2.4,               # круговая компоновка, немного увеличена
-            labels=True,                                       # параметр "labels"
-            label_fill_color=BLACK,                            # параметр "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # общий стиль вершин
                            3: {"color": RED, "radius": 0.26}}, # вершина 3 переопределена отдельно
             edge_config={"stroke_width": 5, "color": BLUE,     # общий стиль рёбер
                          (1, 3): {"stroke_width": 10,          # это ребро переопределено отдельно
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # закрываем окно RTM
 ```
 
-Что делает этот код: он строит кольцевой граф с пятью вершинами и шестью рёбрами — каждая вершина является жёлтой точкой радиуса 0.16 (вершина 3 переопределена в более крупную красную точку), каждое ребро — синяя линия толщиной 5 (ребро `(1, 3)` переопределено в оранжевую линию толщиной 10), а `labels=True` ставит на каждую вершину чёрную числовую подпись. `Create` рисует весь граф штрих за штрихом.
+Что делает этот код: он строит кольцевой граф с пятью вершинами и шестью рёбрами — каждая вершина является жёлтой точкой радиуса 0.16 (вершина 3 переопределена в более крупную красную точку), каждое ребро — синяя линия толщиной 5 (ребро `(1, 3)` переопределено в оранжевую линию толщиной 10). В `labels` передаётся `{vertex: MathTex(..., font_size=20)}` для маленьких чёрных числовых подписей, поэтому цифры чётко помещаются внутри вершин, а не размазываются по их краям; `g.move_to(DOWN * 0.75)` сдвигает весь граф вниз, подальше от двух строк заголовка. `Create` рисует весь граф штрих за штрихом.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > Примечание:
 >
 > - Записи «переопределение для отдельного элемента» в `vertex_config`/`edge_config` — это **полные замены, а не слияния** — если записать `{color: RED}` для вершины, общий `radius` к ней больше не применяется.
-> - Подписи при `labels=True` проходят через `MathTex`; чёрный текст на белых точках остаётся читаемым, поэтому не задавайте `label_fill_color` тем же цветом, что и вершины.
+> - При `labels=True` по умолчанию используются крупные цифры `MathTex`, которые при малых вершинах могут перекрывать рёбра или сталкиваться с подписями; передайте `labels={vertex: MathTex(..., font_size=20)}`, как в примере, для маленьких подписей, оставляйте чёрный текст на светлых точках и не задавайте цвет подписи равным цвету вершины.
 
 ### layout — компоновки (шпаргалка по 12 значениям)
 
@@ -105,9 +108,11 @@ class GraphConfigDemo(Scene):
 Один и тот же граф с изменённым только `layout`: `"circular"` — кольцо, `"spring"` — силовая компоновка (с `layout_config={"seed": 7}`, фиксирующим случайный результат, чтобы оба движка совпадали кадр за кадром), `"partite"` — разбиение на два столбца согласно `partitions`.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ DiGraph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]]
 Один и тот же ориентированный граф отрендерен дважды: наконечник по умолчанию против наконечника, увеличенного на один шаг с помощью `tip_config={"tip_length": 0.3, "tip_width": 0.26}`.
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,12 @@ GenericGraph.from_networkx(nxgraph: nx.Graph | nx.DiGraph, **kwargs)  # мето
 
 ```python
 import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +264,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # сводка параметров
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу с затуханием
         nxg = nx.wheel_graph(7)   # колесо networkx: центр 0 плюс внешнее кольцо 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # существующий граф networkx
             layout="spring", layout_config={"seed": 5},          # имя компоновки и random seed
-            labels=True, label_fill_color=BLACK,                # параметр "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # общий стиль вершин
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # закрываем окно RTM
 ```
 
-Что делает этот код: сначала строит граф-колесо с 7 вершинами и 12 рёбрами через networkx (одна центральная точка плюс внешнее кольцо из шести точек), затем одним шагом преобразует его в граф manim с помощью `Graph.from_networkx(...)`: spring-компоновка (seed 5 фиксирует результат), маленькие зелёные вершины, чёрные числовые подписи. `Create` рисует его штрих за штрихом.
+Что делает этот код: сначала строит граф-колесо с 7 вершинами и 12 рёбрами через networkx (одна центральная точка плюс внешнее кольцо из шести точек), затем одним шагом преобразует его в граф manim с помощью `Graph.from_networkx(...)`: spring-компоновка (seed 5 фиксирует результат), маленькие зелёные вершины, маленькие чёрные числовые подписи для 0–6; `g.move_to(DOWN * 0.65)` сдвигает весь граф вниз, чтобы цифры не теснились к соседним вершинам и не касались заголовка. `Create` рисует его штрих за штрихом.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

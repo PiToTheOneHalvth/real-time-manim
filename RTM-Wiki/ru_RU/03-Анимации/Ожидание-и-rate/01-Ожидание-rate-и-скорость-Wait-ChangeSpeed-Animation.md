@@ -32,13 +32,17 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 
 > **Возвращает**: `Animation` (передайте в `play` или поместите на таймлайн `Succession`/`AnimationGroup`).
 
-#### Пример: чистое ожидание `run_time` длительностью 1 секунда
+#### Пример: чистое ожидание `run_time` длительностью 1.7 секунды
 
-Синий квадрат с `Wait(run_time=1.0)` просто останавливается на 1 секунду, появляясь и исчезая со сцены с `FadeIn`/`FadeOut` вокруг этого.
+Синий квадрат с `Wait(1.7)` просто останавливается на 1.7 секунды, появляясь и исчезая со сцены с `FadeIn`/`FadeOut` вокруг этого.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
@@ -59,9 +63,9 @@ class WaitDemo(Scene):
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: после появления метки `win.play(Wait(1.0))` останавливается на 1 секунду — `run_time` задаёт количество секунд остановки, изображение замирает и ничего не происходит, затем вся группа исчезает для завершения.
+Что делает этот код: после появления метки `win.play(Wait(1.7))` останавливается на 1.7 секунды — `run_time` задаёт количество секунд остановки, изображение замирает и ничего не происходит, затем вся группа исчезает для завершения.
 
-Перед ожиданием и после него оставлено по 0.6 секунды, чтобы результат «устоялся».
+0.9-секундное появление и исчезновение вокруг ожидания дают результату «устояться» до и после.
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-wait.mp4" controls width="560"></video>
 
@@ -94,8 +98,16 @@ ChangeSpeed(anim, speedinfo, rate_func=None, affects_speed_updaters=True, **kwar
 Две сталкивающиеся точки каждая выполняют 1-секундное перемещение (`AnimationGroup` запускает их вместе), обёрнутое в `ChangeSpeed`, чтобы задать темп по проценту прогресса: обычная скорость первые 30%, замедление 0.25× в середине, ускорение 2× в конце.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, RED, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, AnimationGroup, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
@@ -133,11 +145,15 @@ class ChangeSpeedDemo(Scene):
 
 #### Пример: updater, прикреплённый через add_updater, следует за изменением скорости
 
-Смещение жёлтой точки не проигрывается как анимация, а накапливается updater'ом, прикреплённым через `ChangeSpeed.add_updater`, в соответствии с `dt`; обёрнутое в `ChangeSpeed(Wait(1.6), ...)`, **даже updater следует за изменением скорости** — на среднем участке с 0.15× жёлтая точка почти останавливается.
+Смещение жёлтой точки не проигрывается как анимация, а накапливается updater'ом, прикреплённым через `ChangeSpeed.add_updater`, в соответствии с `dt`; обёрнутое в `ChangeSpeed(Wait(2.5), ...)`, **даже updater следует за изменением скорости** — на среднем участке с 0.15× жёлтая точка почти останавливается.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, YELLOW, GREY_B, UP, DOWN, \
-    LEFT, RIGHT, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
@@ -164,7 +180,7 @@ class ChangeSpeedUpdaterDemo(Scene):
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: смещение жёлтой точки накапливается updater'ом, прикреплённым через `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))`, в соответствии с `dt`, обёрнутым в `ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` — скольжение с обычной скоростью первые 30%, почти остановка на 0.15× в середине, затем возврат к обычной скорости до завершения.
+Что делает этот код: смещение жёлтой точки накапливается updater'ом, прикреплённым через `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))`, в соответствии с `dt`, обёрнутым в `ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` — скольжение с обычной скоростью первые 30%, почти остановка на 0.15× в середине, затем возврат к обычной скорости до завершения.
 
 После проигрывания `clear_updaters` отсоединяет его.
 
@@ -202,13 +218,21 @@ Animation(mobject, lag_ratio=0.0, run_time=1.0, rate_func=smooth, reverse_rate_f
 
 > **Возвращает**: `Animation`. Голая `Animation` не меняет изображение; `name` / `lag_ratio` / `suspend_mobject_updating` / `introducer` / `use_override` / `reverse_rate_function` не дают видимого эффекта (см. «Не демонстрируется»).
 
-#### Пример: заглушка базового класса на 1.2 секунды
+#### Пример: заглушка базового класса на 2.0 секунды
 
-Голая `Animation` занимает 1.2 секунды, ничего не меняя — зелёный квадрат вообще не двигается, именно так она и используется как заглушка на таймлайне.
+Голая `Animation` занимает 2.0 секунды, ничего не меняя — зелёный квадрат вообще не двигается, именно так она и используется как заглушка на таймлайне.
 
 ```python
-from real_time_manim import Scene, Text, Square, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    Animation, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
@@ -227,7 +251,7 @@ class AnimationDemo(Scene):
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: `Animation(sq, run_time=1.2, rate_func=linear)` интерполирует зелёный квадрат обратно в себя каждый кадр — на экране ничего не происходит, а таймлайн действительно проходит 1.2 секунды.
+Что делает этот код: `Animation(sq, run_time=2.0, rate_func=linear)` интерполирует зелёный квадрат обратно в себя каждый кадр — на экране ничего не происходит, а таймлайн действительно проходит 2.0 секунды.
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-animation.mp4" controls width="560"></video>
 
@@ -242,10 +266,16 @@ class AnimationDemo(Scene):
 Четыре цветные точки выполняют **одну и ту же** анимацию перемещения `dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)`, меняя только `rate_func`: первая партия — `linear` / `smooth` / `rush_into` / `rush_from`, а после сброса вторая партия — `there_and_back` / `exponential_decay` / `squish(.35,.65)` / `wiggle`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, GREY_B, ORANGE, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, FadeOut, Write
-from real_time_manim import exponential_decay, linear, rush_from, \
-    rush_into, smooth, squish_rate_func, there_and_back, wiggle
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):

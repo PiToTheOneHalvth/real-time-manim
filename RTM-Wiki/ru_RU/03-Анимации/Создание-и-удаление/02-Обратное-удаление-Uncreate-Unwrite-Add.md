@@ -33,9 +33,14 @@ Uncreate(mobject, run_time=1.0, lag_ratio=1.0, remover=True,
 Сначала `Create` рисует синий квадрат, затем пять параметров `Uncreate` называются по одному, чтобы воспроизвести его в обратном направлении и стереть, удаляя со сцены по завершении.
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Uncreate, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UncreateDemo(Scene):
     def construct(self):
@@ -99,9 +104,14 @@ Unwrite(mobject, rate_func=linear, reverse=True, run_time=1.0, **kwargs)
 Сначала выводится «Goodbye Manim», затем используется нестандартное `reverse=False`, чтобы стереть вручную с первой буквы, при этом `run_time`/`lag_ratio` явно переопределяют автоматические значения.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Unwrite, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UnwriteDemo(Scene):
     def construct(self):
@@ -160,8 +170,13 @@ Add(*mobjects, run_time=0.0, **kwargs)
 Три точки в жёлтой рамке появляются на сцене двумя партиями: зелёная точка с `run_time=0.0` добавляется мгновенно, а через 0,4 секунды красная и синяя точки оборачиваются в `Group`, добавляются вместе и удерживаются полсекунды — всё выстроено в одну последовательность на таймлайне `Succession`.
 
 ```python
-from real_time_manim import Scene, Text, Rectangle, Circle, BLUE, GREEN, RED, YELLOW, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class AddDemo(Scene):

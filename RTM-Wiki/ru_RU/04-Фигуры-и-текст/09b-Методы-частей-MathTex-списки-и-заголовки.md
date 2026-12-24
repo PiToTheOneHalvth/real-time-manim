@@ -20,9 +20,6 @@ def set_color_by_tex(self, tex: str, color: ParsableManimColor, **kwargs) -> Sel
 #### Пример: поочерёдное окрашивание x / y / z + двойное связывание
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -30,7 +27,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ColorByTexDemo(Scene):
     def construct(self):
@@ -81,9 +77,6 @@ def set_color_by_tex_to_color_map(self, texs_to_color_map: dict[str, ParsableMan
 #### Пример: форма метода + форма аргумента конструктора
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -91,7 +84,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ColorMapDemo(Scene):
     def construct(self):
@@ -141,9 +133,6 @@ def get_part_by_tex(self, tex: str, **kwargs) -> Mobject:
 #### Пример: извлечение части, чтобы обвести её рамкой / переместить отдельно
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -151,7 +140,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class GetPartDemo(Scene):
     def construct(self):
@@ -201,9 +189,6 @@ def set_opacity_by_tex(self, tex: str, opacity: float = 0.5, remaining_opacity: 
 #### Пример: значение по умолчанию / явное выделение / смена фокуса
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -211,7 +196,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class OpacityByTexDemo(Scene):
     def construct(self):
@@ -271,9 +255,6 @@ class OpacityByTexDemo(Scene):
 #### Пример: перебор частей и вывод `tex_string` каждой
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -281,7 +262,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PartsDemo(Scene):
     def construct(self):
@@ -331,9 +311,6 @@ def __init__(self, *items: str, buff: float = MED_LARGE_BUFF, dot_scale_factor: 
 #### Пример: расстояние по умолчанию / уменьшенное расстояние + увеличенная точка / `fade_all_but` меняет фокус
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -341,7 +318,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BulletedListDemo(Scene):
     def construct(self):
@@ -408,9 +384,6 @@ def __init__(self, *text_parts: str, include_underline: bool = True, match_under
 #### Пример: четыре комбинации (по умолчанию / полоса по ширине текста / без подчёркивания / широкий зазор)
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, MathTex, BulletedList, Title, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -418,7 +391,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write, MED_LARGE_BUFF, SMALL_BUFF,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TitleDemo(Scene):
     def construct(self):

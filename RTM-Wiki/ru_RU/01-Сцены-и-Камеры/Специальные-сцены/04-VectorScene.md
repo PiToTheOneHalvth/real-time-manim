@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 Одна и та же сцена запускается дважды, меняется только параметр конструктора `basis_vector_stroke_width`: сначала `Create` сетки, затем переключение на рисование осей и, наконец, вывод базисных векторов на экран, чтобы увидеть разницу в толщине обводки.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 На одной сетке: `add_vector` добавляет жёлтый вектор, который появляется автоматически, а `get_vector` строит другой вектор, который вы добавляете вручную через `self.add`.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 Один вектор последовательно делает три вещи: записывает столбцовую матрицу `[2, 1]`, выводит подпись через `label_vector` (одиночный символ вёрстывается как буква со стрелкой) и строит ещё одну подпись на конце через `get_vector_label`, добавляя её вручную.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 На одном экране сначала базисные векторы + подписи в цветах по умолчанию (`X_COLOR` / `Y_COLOR`), затем они меняются на `GREEN` / `RED` для сравнения.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 Одна сцена разлагает дважды подряд: целочисленный вектор `[-1, 2]` (`integer_labels=True`) и десятичный вектор `[1.5, -1]` (`integer_labels=False`).
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
@@ -365,7 +370,7 @@ class CoordsDemo(VectorScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> **Примечание**: `vector_to_coords` воспроизводит две анимации подряд и **не имеет параметра `run_time`** (сигнатура фиксирована), примерно 6 секунд на вызов — отсюда и берётся всё 13-секундное видео.
+> **Примечание**: `vector_to_coords` последовательно воспроизводит несколько анимаций (вектор вырастает, рисуются линии и подписи компонент, затем записывается матрица-столбец) и **не имеет параметра `run_time`** (сигнатура фиксирована) — каждый вызов занимает примерно 5–6 секунд, поэтому клип, который вызывает его дважды, идёт чуть больше 10 секунд плюс финальная пауза.
 >
 > `clean_up=True` убирает линии разложения и матрицу в конце; передайте `False`, чтобы оставить процесс на экране.
 >

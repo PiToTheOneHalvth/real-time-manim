@@ -28,9 +28,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### Пример: шрифт / размер шрифта / насыщенность / наклон / межстрочный интервал / цвет отдельных подстрок
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -38,7 +35,6 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TextDemo(Scene):
     def construct(self):
@@ -114,9 +110,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### Пример: `<b>`/`<i>` / общий цвет / межстрочный интервал
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -124,7 +117,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class MarkupDemo(Scene):
     def construct(self):
@@ -176,9 +170,6 @@ def __init__(self, *text: str, line_spacing: float = -1, alignment: str | None =
 #### Пример: три блока с выравниванием по левому краю / интервал между блоками 0.6 / прокинутые цвет и шрифт
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -186,7 +177,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class ParagraphDemo(Scene):
     def construct(self):
@@ -239,9 +231,6 @@ def register_font(font_file: str | Path) -> Iterator[None]:
 #### Пример: регистрация внутри блока `with` + повторное использование снаружи + запасной вариант без регистрации
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -249,7 +238,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class RegisterFontDemo(Scene):
     def construct(self):
@@ -267,11 +257,11 @@ class RegisterFontDemo(Scene):
         # —— то же имя семейства вне блока: уже в кэше шрифтов, поэтому по-прежнему раскладывается ——
         t2 = Text("outside the with-block", font="Arial", font_size=36,
                   color=TEAL).move_to([0, -0.8, 0])
-        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=0.8)
+        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=1.5)
 
         # —— контрольный случай без регистрации: отсутствующее в системе имя семейства вызывает предупреждение и запасной шрифт ——
         t3 = Text("fallback family", font_size=36, color=GREY_B).move_to([0, -2.2, 0])
-        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=0.8)
+        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=1.5)
         win.play(Wait(1.6))   # задержка, чтобы увидеть результат
         win.close()   # закрыть окно RTM
 ```
@@ -280,7 +270,7 @@ class RegisterFontDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/08-Text-registerfont.mp4" controls width="560"></video>
 
-> Примечание: регистрация действует по **имени семейства внутри файла шрифта** (а не по имени файла); блок `with` влияет только на момент регистрации, но не на последующее использование (в пределах одного процесса оно кэшируется), поэтому в другом процессе регистрацию нужно выполнять заново.
+> Примечание: регистрация действует по **имени семейства внутри файла шрифта** (а не по имени файла); блок `with` влияет только на момент регистрации, но не на последующее использование (в пределах одного процесса оно кэшируется), поэтому в другом процессе регистрацию нужно выполнять заново. В примере используется путь к шрифту Windows `C:\Windows\Fonts\arial.ttf`; в macOS используйте, например, `/System/Library/Fonts/Supplemental/Arial.ttf`, а в Linux укажите путь к установленному Arial или Liberation Sans (например, `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf`).
 
 ---
 

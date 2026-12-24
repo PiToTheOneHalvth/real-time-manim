@@ -28,7 +28,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS` меняет значение по умолчанию) | число worker-процессов, см. «Параллельные записи» |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | см. «Параметры кодировщика» | кодировщик и качество/битрейт; по умолчанию x264 `-crf 18 -preset fast` |
 
-**Возвращает**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files` — это выходные файлы, которые действительно существуют на диске (пусто при `count_only`).
+**Возвращает**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`; `files` — это выходные файлы, которые действительно существуют на диске (пусто при `count_only`), `elapsed` — фактическое время этого запуска в секундах, а `frames` — число выходных кадров (`record_scene` возвращает только первые четыре ключа).
 
 **Параллельные записи** (`jobs=N`) запускают сцену в нескольких процессах. Каждому работнику всё равно приходится заново создавать mobject'ы (сцены manim не сериализуются через pickle), но дорогостоящие чистые данные можно подготовить один раз: поместить их в `@classmethod prepare()` и прочитать через `prepared()`. Родительский процесс вычисляет их один раз, а каждый работник загружает pickle.
 
@@ -36,7 +36,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 
 Один проход использует одно ядро Python плюс кодировщик (~3 ядра на 16-ядерной машине), поэтому **разделение — единственный переключатель, задействующий больше ядер**. Измерено на сцене из 1080 кадров: 14.0 с / 3.4 ядра за один проход, 8.9 с / 8.5 ядра с `RTM_JOBS=auto`.
 
-**Но для коротких клипов `jobs` не включайте (измерено)**: каждый worker заново импортирует модули и пересобирает сцену (около 2–4 с), а `jobs="auto"` уже заплатил за зондирование, даже если в итоге решил «не разделять» (создаёт `FrameServer` и пробегает несколько кадров для замера). Поэтому клип 4 с / 240 кадров получается наоборот медленнее:
+**Но для коротких клипов `jobs` не включайте (измерено)**: каждый worker заново импортирует модули и пересобирает сцену (около 2–4 с), а `jobs="auto"` разделяет только на 480 кадрах и больше (8 с при 60 fps), но всё равно платит за зондирование (создаёт `FrameServer` и пробегает несколько кадров для замера), даже если в итоге решил «не разделять». Поэтому клип 4 с / 240 кадров получается наоборот медленнее:
 
 | Конфигурация | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -72,11 +72,9 @@ class Film(Scene):
 Одна и та же сцена записывается трижды тремя разными способами передачи: передайте класс (RTM сам создаёт экземпляр и выполняет `setup()`+`construct()`), передайте экземпляр, передайте функцию без аргументов.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   # способ передачи: класс / экземпляр / вызываемый объект без аргументов
@@ -114,11 +112,9 @@ class SceneFormDemo(Scene):
 `out_path` — это просто «куда попадёт файл»: укажите путь к файлу напрямую, несуществующие подкаталоги создаются автоматически, и он не проходит через набор шаблонов каталогов `media_dir`.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -134,8 +130,6 @@ class OutPathDemo(Scene):
         win.close()   # закрыть окно RTM
 
 
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   # out_path задаёт путь к файлу напрямую, подкаталоги создаются автоматически
 ```
 
 Что делает этот код: содержимое сцены совпадает с предыдущим примером, за исключением того, что в вызове указано `out_path="clips/demo.mp4"` — результат попадает прямо в `demo.mp4` в подкаталоге `clips/`, и `clips/` создаётся автоматически, если его нет.
@@ -154,11 +148,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 Одна и та же сцена запрашивает `fps=30` и `fps=60` и записывает по одному клипу: **оба клипа выходят с запрошенной частотой** — при 30 fps это 57 кадров, при 60 fps — 114 кадров, длительность в обоих случаях 1,90 с. Сетка кадров (`ce_frame_count`) тоже строится по этой частоте, поэтому `scene.time` и ритм анимации идут за частотой кадров, а не ускоряют/замедляют клип на 60 fps.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   # запрошенная частота кадров: при 30 действительно выходит 30 fps (кадров вдвое меньше, чем при 60)
@@ -249,7 +241,6 @@ def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
 Та же анимация проходит через запись в реальном времени: появляется видимое окно, воспроизведение идёт до конца по фактическому времени, а фоновый поток захватывает экран и собирает mp4.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -269,18 +260,6 @@ class RecordSceneDemo(Scene):
         win.close()   # закрыть окно RTM
 
 
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # запись в реальном времени с видимым окном: показать окно и запустить в реальном времени
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
-    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
-    except FileExistsError as exc:
-        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 Что делает этот код: содержимое сцены прежнее (метка заменена на `record_scene = live window`), но запись идёт через `record_scene` — вы увидите, как окно действительно появляется и проигрывает анимацию до конца, консоль выводит `[Record] Recording to ... at 60 fps`, а в конце сообщает `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -323,13 +302,13 @@ record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")   # �
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`** возвращает конвейер x264; «Параметры кодировщика» выше действуют только на конвейер и на VT не влияют.
-- **`RTM_VT_BITRATE`** (по умолчанию `12000000`) задаёт целевой битрейт медиадвижка.
+- **`RTM_VT_BITRATE`** (целое число бит/с, по умолчанию `12000000`, то есть 12 Мбит/с) задаёт целевой битрейт медиадвижка.
 - Если в сборке нет `Vulkan_VTStart` (старая dylib) или на машине нет аппаратного кодировщика, происходит **автоматический откат** на конвейер, без ошибки.
 - Проверка регрессий: `python scripts/bench/mac_vt_verify.py` (frozen hold 240 кадров, совпадение framemd5 для present/no-present, побайтное совпадение pipe).
 
 ### Рабочие переключатели (диагностика / статический слой / подсказки компиляции)
 
-Эти переключатели не входят в сигнатуры функций: их задают переменными окружения, и любое непустое значение включает их.
+Эти переключатели не входят в сигнатуры функций: их задают переменными окружения; используйте значения из таблицы ниже.
 
 | Переменная окружения | По умолчанию | Действие |
 | --- | --- | --- |
@@ -344,12 +323,14 @@ record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")   # �
 #### `RTM_DIAGNOSTICS=1`: одна строка на каждый `play`
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | Поле | Значение |
 | --- | --- |
-| `240f` / `1.79s` | число кадров и фактическое время этого `play` |
+| `240f` / `4.04s` | число кадров и фактическое время этого `play` |
+| `render=15.3ms` | среднее время рендеринга одного кадра (`tl.render_at`: вычисление сцены + отрисовка) |
+| `write=1.5ms` | среднее время записи одного кадра (readback / передача кодировщику / запись BMP) |
 | `static=on` / `off` | работал ли статический слой в этом отрезке |
 | `mesh=0v` | наибольшее число вершин в одном пакете трёхмерной сетки за этот отрезок |
 | `tex_uploads` | сколько текстур загружено заново в этом отрезке |
@@ -370,14 +351,13 @@ record_scene(MyScene, "gpu-live.mp4", encoder="h264_nvenc", bitrate="20M")   # �
 ### `MLWindow(w, h, hidden, device)` (окно и кадр)
 
 ```python
-def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | Параметр | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `w` | `int \| None` | `None` → 1920 | ширина вывода (пиксели). Принимается любая чётная 320–7680; нечётная, <320, >7680 и площадь >33,2 Mpx вызывают `OutputFormatError` |
-| `h` | `int \| None` | `None` → 1080 | высота вывода, как выше; `w*h` определяет `config.frame_width = frame_height * w / h` |
-| `fps` | `int \| None` | `None` → 60 | частота кадров вывода, целое 1–240 (именованный параметр) |
+| `w` | `int \| None` | `None` → 1920 | ширина вывода в пикселях; принимается любая чётная 320–7680 (нечётные стороны, <320, >7680 и площадь >33,2 Mpx вызывают `OutputFormatError`) |
+| `h` | `int` | `1080` | высота окна/фреймбуфера, как выше |
 | `hidden` | `bool \| None` | `None` → следует атрибуту класса `_hidden_default` | **Можно передать** `True` (создать как скрытое окно) / `False` / `None` (следовать значению по умолчанию). Обычно не передаётся напрямую: `fast_record_scene(hidden=...)` уже задаёт его за вас |
 | `device` | `int \| str \| None` | `None` → автоматически | какую видеокарту использовать, см. «Выбор видеокарты» ниже |
 
@@ -413,14 +393,12 @@ record_scene(MyScene, "live.mp4", device="discrete")    # по типу
 Два клипа запрашивают разные размеры (960×540 / 1080×1080), и на выходе получаются именно эти размеры — окно больше не участвует в выборе размера вывода, а видимость влияет только на то, появится ли окно на рабочем столе. Клип 1:1 заодно показывает новое правило соотношения сторон: `frame_width` становится 8, а центрирование и положение `to_edge(UP)` совпадают с ManimCE.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   # параметры окна: размер + скрыто ли оно
+    SIZE = "MLWindow(960, 540)"   # размер окна равен размеру вывода (чётные стороны, 320–7680)
     W, H = 960, 540   # размер окна: сколько запрошено, столько и выходит (чётная сторона, 320–7680)
 
     def construct(self):

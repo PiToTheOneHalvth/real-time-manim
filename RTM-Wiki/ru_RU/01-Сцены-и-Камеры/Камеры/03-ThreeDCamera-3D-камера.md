@@ -84,7 +84,7 @@ class CtorAngleDemo(ThreeDScene):
 > - вывод, проверенный извлечением кадров: собственные параметры конструктора `ThreeDCamera` `phi`/`theta`/`gamma`/`zoom` **все работают** в RTM и ManimCE (сегмент 1); действительно «сохраняются, но не используются» `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` на стороне `ThreeDScene`.
 > - даже так в повседневном использовании всё же лучше явно вызывать `self.set_camera_orientation(...)` в `construct` — это не зависит от цепочки конструктора и является самым прямым и простым в изменении.
 > - `shading_factor`/`default_distance` — мёртвые параметры в 0.21, так что не стоит тратить время на их настройку.
-> - `MLWindow(w, h)` — сколько запросили, столько и вышло; допустимая, но непроверенная комбинация печатает одну строку-подсказку.
+> - `MLWindow(w, h)` выводит запрошенный размер; допустимая, но непроверенная комбинация печатает одну строку-подсказку, а размер за пределами допустимого вызывает `OutputFormatError`.
 
 ### Параметры вида ThreeDCamera (get_* / set_* / get_value_trackers)
 
@@ -111,7 +111,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### Пример: get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -185,7 +184,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### Пример: add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -247,7 +245,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### Пример: project_point / project_points, exponential_projection
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,

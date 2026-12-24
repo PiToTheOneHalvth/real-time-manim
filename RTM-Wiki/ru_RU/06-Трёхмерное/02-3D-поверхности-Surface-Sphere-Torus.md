@@ -34,9 +34,12 @@ Surface(func: Callable[[float, float], np.ndarray], u_range: tuple[float, float]
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -61,7 +64,7 @@ class SurfaceDemo(ThreeDScene):
 
 Что делает этот код: он задаёт спиральный пандус через `lambda u, v` — `u` делает полный оборот, задавая азимут, а высота растёт как `u * 0.5`; `v` задаёт длину «спицы» от внутреннего радиуса 0.3 до внешнего 1.8. При `resolution=(16, 8)` поверхность разбивается на ячейки низкого разрешения, поэтому ячейки хорошо читаются, а рендеринг остаётся быстрым.
 
-Он делает паузу 0.8 с, чтобы показать синий шахматный узор по умолчанию, затем `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` перекрашивает его в зелёно-жёлтую чередующуюся схему на месте, и в конце совершает поворот на 90°, показывая 3D-форму пандуса.
+Он делает паузу 1.5 с, чтобы показать синий шахматный узор по умолчанию, затем `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` перекрашивает его в зелёно-жёлтую чередующуюся схему на месте (с паузой 1.2 с), и в конце совершает поворот на 90°, показывая 3D-форму пандуса.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Sphere(center: Point3DLike = ORIGIN, radius: float = 1, resolution: int | Sequen
 Полная сфера против верхней полусферы (сферического сегмента), вырезанной через `v_range=(0, PI/2)`, с поворотом на 90°, показывающим границу среза.
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -160,8 +166,11 @@ Torus(major_radius: float = 3, minor_radius: float = 1, u_range: tuple[float, fl
 Полное кольцо против полутрубки, вырезанной через `v_range=(0, PI)` (разрезано пополам по сечению трубки), с поворотом на 90°, показывающим сечение.
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -360,6 +369,10 @@ img.set_shade_in_3d(True)
 ### Автоматическая глубина (экспериментально)
 
 Начиная с RTM 2.0.3 подходящая `Surface` может использовать буфер глубины без ручного написания `MeshBatch`:
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

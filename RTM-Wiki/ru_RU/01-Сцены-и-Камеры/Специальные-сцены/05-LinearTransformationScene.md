@@ -33,8 +33,15 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 Четыре фрагмента, каждый меняет один шаг параметров конструктора: стандартная компоновка, `show_coordinates=True`, обе плоскости отключены (остаются только базисные векторы) и `leave_ghost_vectors=True` (с одним сдвигом, чтобы увидеть «призрак»).
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorBase(LinearTransformationScene):
@@ -115,8 +122,15 @@ def apply_inverse_transpose(self, t_matrix: np.ndarray | list | tuple, **kwargs:
 Одна матрица сдвига проходит четыре шага: применение (горизонтальный сдвиг) → обратная матрица для отмены → транспонирование (становится вертикальным сдвигом) → обратная к транспонированной для отмены. Четыре проигрывания подряд, и направление изменения сетки видно невооружённым глазом.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
@@ -191,9 +205,16 @@ def apply_function(self, function: MappingFunction, added_anims: list[Animation]
 ```python
 import math
 import numpy as np
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
@@ -287,17 +308,17 @@ def add_transformable_label(self, vector: Vector, label: MathTex | str, transfor
 Перечисленные методы выстраиваются в один полноценный «урок линейной алгебры»: заголовок → единичный квадрат → вектор → матрица координат → переписываемая метка → поворот на 90°, всё связано вместе.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, DOWN, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # мгновенно заменить текст верхней подписи, не тратя время анимации
-    old_bg = getattr(cap, "background_rectangle", None)
-    if old_bg is not None:
-        cap.remove(old_bg)
-    cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # только для ComposeDemo: разместить подпись внизу, чтобы освободить место для add_title сверху
     old_bg = getattr(cap, "background_rectangle", None)

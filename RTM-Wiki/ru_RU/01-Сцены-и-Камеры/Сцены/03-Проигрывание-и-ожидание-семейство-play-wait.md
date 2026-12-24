@@ -28,7 +28,7 @@ def play(self, *args: Animation | Mobject | _AnimationBuilder, subcaption: str |
 from real_time_manim import (
     Scene,
     Square, Circle, Text,
-    YELLOW,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Write, linear,
 )
@@ -65,11 +65,15 @@ class PlayDemo(Scene):
 # Wait из RTM (импортируется из real_time_manim.vulkan_bind), те же параметры, что у Wait в manim
 class Wait(Animation):
     def __init__(self, run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs):
+        ...
 
 # формы ожидания manim (внутри все становятся одним воспроизведением, поэтому сначала свяжите self.play = win.play)
 def wait(self, duration: float = DEFAULT_WAIT_TIME, stop_condition: Callable[[], bool] | None = None, frozen_frame: bool | None = None) -> None:
+    ...
 def pause(self, duration: float = DEFAULT_WAIT_TIME) -> None:
+    ...
 def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -> None:
+    ...
 ```
 
 | Параметр | Тип | По умолчанию | Описание |
@@ -86,10 +90,10 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, YELLOW,
-    UP, DOWN,
-    FadeIn,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -160,9 +164,10 @@ Updater-ы уровня mobject (`mobject.add_updater`) тоже запуска�
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, RED,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

@@ -19,11 +19,16 @@ Rate function сопоставляет прогресс анимации `t ∈ 
 Четыре дорожки рисуют один и тот же трек перемещения; в маленьком прямоугольнике слева от каждой дорожки находится миниатюра кривой скорости этой дорожки, а четыре точки одного цвета стартуют вместе — отличается только `rate_func`, и их позиции сразу расходятся; точка с `there_and_back` в конце даже возвращается к старту.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, \
-    FunctionGraph, BLUE, GREEN, RED, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    FadeIn, Write, Create
-from real_time_manim import linear, rush_into, smooth, \
-    there_and_back
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateMotionDemo(Scene):
@@ -106,9 +111,16 @@ class RateMotionDemo(Scene):
 В системе координат, где по оси x отложен прогресс `t`, а по оси y — фактический прогресс `f(t)`, по одной рисуются четыре кривые `linear`, `smooth`, `rush_into`, `rush_from`, а справа появляется легенда того же цвета — когда `f(t)` выше диагонали, анимация опережает время, когда ниже — отстаёт.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, BLUE, \
-    GREEN, RED, YELLOW, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create
-from real_time_manim import linear, rush_from, rush_into, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveCommonDemo(Scene):
@@ -118,7 +130,7 @@ class RateCurveCommonDemo(Scene):
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
         win.play(Write(title), run_time=1.0)   #вывести заголовок
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #область графика: t слева направо, f(t) снизу вверх
+        x0, x1, y0, y1 = -4.25, 2.45, -2.95, 0.45   #область графика: t слева направо, f(t) снизу вверх
         lo, hi = -0.05, 1.05   #вертикальный диапазон отображения (по 5% запаса с каждого конца)
 
         def plot(f, color):   #нарисовать rate function как кривую: перевести экранный x обратно в t, затем отобразить f(t) в область графика
@@ -146,7 +158,8 @@ class RateCurveCommonDemo(Scene):
         cols = [GREY_B, BLUE, GREEN, RED]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #i-я кривая
-            lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #легенда того же цвета справа
+            lab = Text(nm, font_size=17, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #нарисовать каждую кривую по очереди
             win.play(FadeIn(lab), run_time=0.7)   #затем добавить её название
         win.play(Wait(1.6))   #подождать 1.6 с
@@ -160,7 +173,7 @@ class RateCurveCommonDemo(Scene):
 - зелёная `rush_into` всё время остаётся ниже диагонали (медленный старт, догоняет позже);
 - красная `rush_from` — наоборот (быстрый старт, отставание в конце).
 
-Все четыре кривые используют одну обёртку `plot`: экранная координата x переводится обратно в `t`, после чего `f(t)` линейно отображается в область графика.
+Все четыре кривые используют одну обёртку `plot`: экранная координата x переводится обратно в `t`, после чего `f(t)` линейно отображается в область графика. Система координат сужена до `(-4.25..2.45) × (-2.95..0.45)`, а правая легенда выровнена единообразно с зазором от концов кривых, поэтому вся композиция центрирована и больше не касается краёв и не лежит на кривых.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/02-Rate-Functions-curves_common.mp4" controls width="560"></video>
 
@@ -191,11 +204,17 @@ class RateCurveCommonDemo(Scene):
 Эта группа выходит за пределы 0-1, поэтому диапазон оси y расширен до −1.1-1.4.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, RED, \
-    YELLOW, TEAL, PURPLE, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create, rate_functions
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
 from real_time_manim import rate_functions
-from real_time_manim import lingering, smooth, squish_rate_func, \
-    wiggle
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveFactoryDemo(Scene):
@@ -205,7 +224,7 @@ class RateCurveFactoryDemo(Scene):
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #заголовок страницы
         win.play(Write(title), run_time=1.0)   #вывести заголовок
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #область графика
+        x0, x1, y0, y1 = -4.85, 1.85, -2.95, 0.45   #область графика
         lo, hi = -1.1, 1.4   #эта группа выходит за пределы 0-1 (wiggle колеблется, ease тянет назад), поэтому диапазон расширен
 
         def ypos(v):   #преобразовать значение f в y-координату сцены (для подписей отметок)
@@ -237,7 +256,8 @@ class RateCurveFactoryDemo(Scene):
         cols = [PURPLE, RED, YELLOW, TEAL]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #i-я кривая
-            lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #легенда того же цвета справа
+            lab = Text(nm, font_size=16, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #нарисовать каждую кривую по очереди
             win.play(FadeIn(lab), run_time=0.7)   #затем добавить её название
         win.play(Wait(1.6))   #подождать 1.6 с
@@ -251,7 +271,7 @@ class RateCurveFactoryDemo(Scene):
 - жёлтая `lingering` проходит 80% и затем остаётся на месте;
 - бирюзовая `ease_out_bounce` — это отскок при приземлении среди стандартных easing-функций: она перелетает за 1 и отскакивает назад.
 
-Вместе четыре кривые показывают, что rate function не обязана быть предопределённым именем: её можно собрать на месте с помощью фабрики, и она может даже выходить за пределы 0-1.
+Вместе четыре кривые показывают, что rate function не обязана быть предопределённым именем: её можно собрать на месте с помощью фабрики, и она может даже выходить за пределы 0-1. Компоновка аналогично перецентрирована под более длинные правые имена (`(-4.85..1.85) × (-2.95..0.45)`), имена выровнены по левому краю и отделены зазором от концов кривых, так что ничто не перекрывает кривую и не уходит за экран.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/02-Rate-Functions-curves_factory.mp4" controls width="560"></video>
 
