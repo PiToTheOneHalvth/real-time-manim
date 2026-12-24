@@ -60,7 +60,7 @@ Outros subcomandos (todos sem suporte): **`manim cfg`** gerencia `manim.cfg` (`w
 
 > Nota: no RTM esta tabela não está "preenchida mas ineficaz" — em vez disso, **esses pontos de entrada simplesmente não existem** — o comando `manim` **está disponível apenas em um ambiente onde o ManimCE está instalado separadamente** (o próprio RTM não o fornece: `real_time_manim/manim/` tem `cli/` e `__main__.py` removidos, e `pyproject.toml` também não tem console script).
 >
-> Com apenas o RTM instalado você não consegue produzir o comando `manim`; após instalar o ManimCE separadamente ele ainda funcionará, exceto que o que é renderizado é a imagem do CE. Para renderizar com o RTM, escreva um script Python que chame `fast_record_scene` / `record_scene`. Para uma comparação de imagens dos dois lados veja `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
+> Com apenas o RTM instalado você não consegue produzir o comando `manim`; após instalar o ManimCE separadamente ele ainda funcionará, exceto que o que é renderizado é a imagem do CE. Para renderizar com o RTM, escreva um script Python que chame `fast_record_scene` / `record_scene`; para comparar os dois lados, adapte uma amostra de `assets/RTM code/` ao ManimCE e renderize-a você mesmo.
 
 ### Comando manim <-> chamada RTM
 
@@ -105,7 +105,7 @@ class QualityTiersDemo(Scene):
         self.add(rows)   # coloca os cinco níveis de qualidade na cena
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   # faz aparecer os cinco níveis de qualidade
         win.play(Write(note), run_time=0.7)   ##escrever a saída padrão do RTM
-        win.play(Wait(0.5))   # espera 0,0.5 s
+        win.play(Wait(0.5))   # espera 0.5 s
         win.close()   # fecha a janela do RTM
 ```
 
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):
@@ -142,7 +143,7 @@ class CliEquivDemo(Scene):
         win.play(FadeIn(cli, shift=UP * 0.2), run_time=0.6)   # primeiro a linha de comando
         win.play(FadeIn(same), run_time=0.4)   # depois a nota no meio
         win.play(FadeIn(call, shift=DOWN * 0.2), run_time=0.6)   # por fim a chamada RTM
-        win.play(Wait(0.5))   # espera 0,0.5 s
+        win.play(Wait(0.5))   # espera 0.5 s
         win.close()   # fecha a janela do RTM
 ```
 

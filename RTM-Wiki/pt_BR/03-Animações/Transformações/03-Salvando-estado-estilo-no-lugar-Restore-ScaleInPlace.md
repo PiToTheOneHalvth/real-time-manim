@@ -42,7 +42,6 @@ Um invólucro de animação para escalonamento no lugar (equivalente a `ApplyMet
 Exemplo específico da página (`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`): primeiro `sq.save_state()`, depois use `.animate` para tornar o quadrado roxo e ampliá-lo, e `Restore` com `run_time` / `rate_func` o coloca de volta; `ScaleInPlace` usa os dois fatores não padrão 1.8 / 0.6 para mostrar a ampliação e a redução no lugar.
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace não estão na lista de exportação do RTM; importe-os de real_time_manim com o ManimCE incluído; testado e funcionando
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # parâmetro win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 O que este código faz: primeiro ele cria um quadrado azul e chama `save_state()` enquanto ele ainda está "normal"; depois usa `.animate` para torná-lo roxo e ampliá-lo 1.8x (a fase de bagunçar); em seguida, um único `Restore(sq)` traz o quadrado de volta ao seu tamanho, cor e posição arquivados. O terceiro segmento usa `ScaleInPlace` no texto verde, primeiro ampliando-o 1.8x e depois reduzindo-o para 0.6x — o fator é escrito diretamente no argumento, então você nunca calcula o tamanho alvo sozinho.

@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 A mesma cena executada duas vezes apenas trocando o parâmetro de construtor `basis_vector_stroke_width`: primeiro o `Create` da grade, depois muda para o desenho dos eixos e, por fim, coloca os vetores de base na tela para ver a diferença de largura de contorno.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
@@ -71,12 +72,12 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # desenha o plano de grade com Create
         self.plane = plane   # get_vector / add_vector leem self.plane, então atribua-o manualmente
-        win.play(Wait(1.2))   # pausa de 2.0s
+        win.play(Wait(1.2))   # pausa de 1.2s
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # remove a grade
         self.add_axes(animate=True, color=WHITE)   # desenha os eixos com Create
-        win.play(Wait(0.9))   # pausa de 1.6s
+        win.play(Wait(0.9))   # pausa de 0.9s
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # coloca i_hat / j_hat na tela, com a largura de contorno do construtor
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 Em uma grade: `add_vector` adiciona um vetor amarelo que entra automaticamente, enquanto `get_vector` constrói outro que você adiciona com `self.add` manualmente.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
@@ -141,7 +143,7 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # constrói o vetor a partir das coordenadas, entrando com GrowArrow
-        win.play(Wait(1.5))   # pausa de 2.4s
+        win.play(Wait(1.5))   # pausa de 1.5s
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # apenas constrói o Arrow: não é adicionado à cena nem registrado
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 Um vetor faz três coisas em sequência: escreve a matriz coluna `[2, 1]`, coloca um rótulo com `label_vector` (um único caractere composto como uma letra com seta) e constrói outro rótulo na ponta com `get_vector_label` e o adiciona manualmente.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
@@ -209,11 +212,11 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # escreve a matriz coluna [2, 1] e a registra na camada de primeiro plano
-        win.play(Wait(1.5))   # pausa de 2.4s
+        win.play(Wait(1.5))   # pausa de 1.5s
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # faz o Write de um rótulo ao lado do vetor; um único caractere é composto como a letra com seta v
-        win.play(Wait(1.5))   # pausa de 2.4s
+        win.play(Wait(1.5))   # pausa de 1.5s
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # apenas constrói o rótulo, não reproduz animação; todos os parâmetros estão aqui
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 Em uma tela, primeiro os vetores de base + rótulos nas cores padrão (`X_COLOR` / `Y_COLOR`), depois trocados por `GREEN` / `RED` para comparação.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
@@ -284,7 +288,7 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # padrão: i_hat verde (X_COLOR), j_hat vermelho (Y_COLOR)
         labels = self.get_basis_vector_labels()   # os rótulos MathTex para i_hat / j_hat
         self.add(basis, labels)   # adiciona-os à cena juntos
-        win.play(Wait(1.6))   # pausa de 2.5s
+        win.play(Wait(1.6))   # pausa de 1.6s
 
         self.remove(basis, labels)   # remove os vetores de base de cor padrão
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 Uma cena decompondo duas vezes seguidas: o vetor inteiro `[-1, 2]` (`integer_labels=True`) e o vetor decimal `[1.5, -1]` (`integer_labels=False`).
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
@@ -348,7 +353,7 @@ class CoordsDemo(VectorScene):
         arrow = Vector([-1, 2], stroke_width=3,
                        max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
         self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
-        win.play(Wait(1.0))   #hold 1.7s
+        win.play(Wait(1.0))   #hold 1.0s
 
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
@@ -365,7 +370,7 @@ Na segunda vez ele troca pelo vetor decimal `[1.5, -1]` e desliga `integer_label
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> Nota: `vector_to_coords` reproduz duas animações em sequência e **não tem parâmetro `run_time`** (a assinatura é fixa), cerca de 6 segundos por chamada, que é de onde vem o vídeo inteiro de 13 segundos.
+> Nota: `vector_to_coords` reproduz várias animações em sequência (o vetor cresce, as linhas e os rótulos dos componentes são desenhados e, em seguida, a matriz coluna é escrita) e **não tem parâmetro `run_time`** (a assinatura é fixa) — cada chamada leva cerca de 5–6 segundos, então um clipe que a chama duas vezes roda por pouco mais de 10 segundos, mais a pausa final.
 >
 > `clean_up=True` retira as linhas de decomposição e a matriz ao final; passe `False` para manter o processo na tela.
 >

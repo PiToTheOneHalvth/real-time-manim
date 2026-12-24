@@ -30,9 +30,13 @@ Ambos os exemplos — construção de direções e divisão de círculo — fora
 Um ponto marca a origem; as quatro setas cardeais são desenhadas na ordem direita → cima → esquerda → baixo, e então as quatro setas diagonais aparecem todas de uma vez; a nota na parte inferior explica como as diagonais são construídas e o significado no eixo Z de `IN` / `OUT`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Arrow, BLUE, GREEN, RED, \
-    ORANGE, PURPLE, YELLOW, GREY_B, WHITE, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    UL, UR, DL, DR, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DirectionDemo(Scene):
@@ -90,9 +94,13 @@ O que este código faz: coloca um ponto branco na origem com o rótulo "ORIGIN",
 A metade esquerda usa `compass_directions(8, start_vect=RIGHT)` para posicionar 8 pontos de direção igualmente espaçados em um círculo auxiliar (o 0º é marcado como a direção inicial); a metade direita sobrepõe três arcos no mesmo centro — `TAU` (volta completa), `PI` (meia volta) e `45 * DEGREES` (um arco de 45°) — e lista os três valores abaixo.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Circle, Arc, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES, \
-    compass_directions, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CompassMathDemo(Scene):

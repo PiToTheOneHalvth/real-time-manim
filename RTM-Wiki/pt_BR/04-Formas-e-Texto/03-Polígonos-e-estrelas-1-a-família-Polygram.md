@@ -37,9 +37,12 @@ def __init__(self, **kwargs: Any) -> None:  # Triangle
 A linha superior tem três formas: `Polygram` intercala deliberadamente seus quatro vértices como "superior-esquerdo → inferior-direito → superior-direito → inferior-esquerdo" e suas arestas **se auto-intersectam** formando uma gravata-borboleta (a ordem decide a forma); `Polygon` recebe quatro vértices na ordem usual para um quadrilátero preenchido; `Triangle()` gera um triângulo equilátero. A linha inferior altera apenas `n` em `RegularPolygon`, desenhando um conjunto com n=4 / 6 / 8.
 
 ```python
-from real_time_manim import Scene, Polygram, Polygon, RegularPolygon, Triangle, Text, \
-    TEAL, GREEN, PURPLE, ORANGE, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
@@ -75,7 +78,7 @@ class PolygonsDemo(Scene):
         win.play(Create(r4), run_time=1.0)   # desenha n=4
         win.play(Create(r6), run_time=1.0)   # desenha n=6
         win.play(Create(r8), FadeIn(cap4), run_time=1.0)   # desenha n=8 + legenda
-        win.play(Wait(1.6))   # pausa 0,1.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -129,9 +132,12 @@ def round_corners(self, radius: float = 0.5,
 A linha superior tem três estrelas: um pentagrama dourado com raio interno dado à mão, o **wireframe** do pentagrama vindo de `RegularPolygram(density=2)` (com suas próprias linhas cruzadas já embutidas) e uma estrela de sete pontas com `inner_radius=None` deixado para `density=3` derivar. A linha inferior tem um par de trapézios idênticos que alteram apenas o raio de `round_corners` (0,15 vs 0,55), e o hexágono na extremidade direita posiciona um ponto amarelo em cada vértice usando `get_vertices()`.
 
 ```python
-from real_time_manim import Scene, Polygon, RegularPolygon, Star, RegularPolygram, \
-    Dot, VGroup, Text, GOLD, TEAL, ORANGE, PURPLE, BLUE, YELLOW, GREY_B, \
-    UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):
@@ -175,7 +181,7 @@ class StarsRoundDemo(Scene):
         cap6 = Text("get_vertices() -> dots", font_size=19, color=GREY_B).move_to([4.6, -2.85, 0])
         win.play(Create(hexa), run_time=1.0)   # desenha o hexágono primeiro
         win.play(FadeIn(dots), FadeIn(cap6), run_time=1.0)   # os pontos amarelos dos vértices + legenda
-        win.play(Wait(1.6))   # pausa 0,1.6s
+        win.play(Wait(1.6))   # pausa 1.6s
         win.close()   # fecha a janela RTM
 ```
 

@@ -114,7 +114,6 @@ from real_time_manim.vulkan_bind import (
     Indicate,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  usado por __main__ no fim do ficheiro
 
 
 class Page_01_Indicate_and_Flash(Scene):
@@ -187,11 +186,6 @@ class Page_01_Indicate_and_Flash(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01_Indicate_and_Flash,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Indicate-and-Flash.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 O que este código faz: abre uma janela RTM, liga a cena a ela, escreve primeiro o título e depois demonstra três segmentos.

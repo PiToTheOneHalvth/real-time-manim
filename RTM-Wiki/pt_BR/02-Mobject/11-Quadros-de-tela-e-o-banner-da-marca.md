@@ -1,6 +1,6 @@
-# Quadros de tela e o banner da marca
+# Quadros de tela
 
-Retângulos de mock-up de layout e o banner oficial do logo Manim — os objetos visuais de baixa frequência em `frame.py` / `logo.py`.
+Retângulos de mock-up de layout — os objetos visuais de baixa frequência em `frame.py`.
 
 ## Parâmetros
 
@@ -24,8 +24,10 @@ def ScreenRectangle(aspect_ratio: float = 16.0 / 9.0, height: float = 4,
 Dois retângulos de tela 16:9 lado a lado; definir o `aspect_ratio` do direito para 1.0 mantém a altura e encolhe a largura até igualar a altura.
 
 ```python
-from real_time_manim import Scene, ScreenRectangle, \
-    BLUE, GREEN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Square, Text, ScreenRectangle, FullScreenRectangle,
+    BLUE, GREEN, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScreenRectDemo(Scene):
@@ -71,8 +73,10 @@ def FullScreenRectangle(**kwargs: Any) -> None
 Uma máscara preta semitransparente é sobreposta a uma cena com texto branco e um quadrado, escurecendo tudo; `remove` retira a máscara e restaura a cena.
 
 ```python
-from real_time_manim import Scene, Square, Text, FullScreenRectangle, \
-    BLUE, WHITE, BLACK, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Square, Text, ScreenRectangle, FullScreenRectangle,
+    BLUE, GREEN, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FullScreenDemo(Scene):
@@ -94,73 +98,13 @@ class FullScreenDemo(Scene):
 
 O que este código faz: o texto branco e o quadrado azul entram com fade in primeiro, depois um `FullScreenRectangle(fill_opacity=0.7, color=BLACK)` entra com fade in — ele cobre a tela inteira automaticamente (sem necessidade de calcular o tamanho), escurecendo tudo para 30% do brilho.
 
-Após pausar 0.4 segundos para ver o efeito, `self.remove(mask)` retira a máscara e restaura o original. Esta é a forma padrão de fazer um "escurecimento para transição".
+Depois de pausar 0.9 segundos para ver o efeito, `self.remove(mask)` retira a máscara e restaura o original (em seguida, pausa 1.6 segundos para mostrar a imagem restaurada). Esta é a forma padrão de fazer um "escurecimento para transição".
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/11-Screen-Frame-and-Banners-fullscreen.mp4" controls width="560"></video>
 
 > Nota: a máscara é construída com o **tamanho do quadro** (`frame_height`/`frame_width`), diferentemente de `ScreenRectangle`; `remove` a retira instantaneamente, então para fazer um fade out anime seu `fill_opacity`.
 >
 > Se você fizer `add` de várias máscaras umas sobre as outras, a última adicionada é desenhada por cima.
-
-### ManimBanner
-
-```python
-def ManimBanner(dark_theme: bool = True)
-def create(run_time: float = 2) -> AnimationGroup
-def expand(run_time: float = 1.5, direction: str = "center") -> Succession
-def scale(scale_factor: float, **kwargs: Any) -> Self
-```
-
-| Parâmetro | Tipo | Padrão | Descrição |
-| --- | --- | --- | --- |
-| `dark_theme` | `bool` | `True` | `True` tema escuro (texto claro), `False` tema claro (texto escuro) |
-| `run_time` | `float` | `2` / `1.5` | duração da animação de `create` / `expand` |
-| `direction` | `str` | `"center"` | a direção para a qual o ícone do `expand` cede. **Apenas** `"left"` / `"right"` / `"center"` são aceitos; qualquer outro valor levanta `ValueError` |
-| `scale_factor` | `float` | — | multiplicador de escala |
-
-> **Retorna**: `create` retorna um `AnimationGroup` (a forma do logo girando e entrando mais a letra `M` surgindo com fade in; é uma sobrescrita de `Create`, então tanto `banner.create()` quanto `Create(banner)` funcionam); `expand` retorna um `Succession` (ele expande o logo apenas-ícone no banner "manim" completo, e só depois de expandir o grupo de letras `anim` é `add`ed); `scale` é uma versão sobrescrita: ela adicionalmente registra `self.scale_factor` e escala em conjunto o grupo de letras `anim` ainda não montado, mantendo o espaçamento correto quando `expand()` é executado — **você deve usar esta versão, não a contorne**. Atributos comuns: `M`, `circle`, `square`, `triangle`, `shapes`, `anim` (aparece apenas após expandir), `font_color`, `scale_factor`.
-
-#### Exemplo: create → expand → uma direção ilegal
-
-Um banner de tema escuro escalado em 0.8 na parte inferior: `create` reproduz a entrada do logo e `expand` o expande para a marca nominativa completa; em seguida um `try` demonstra uma `direction` ilegal levantando `ValueError`, e por fim o atributo `anim` é impresso para confirmar que ele está montado após expandir.
-
-```python
-from real_time_manim import Scene, ManimBanner, \
-    DOWN, FadeIn
-from real_time_manim.vulkan_bind import MLWindow, Wait
-
-class BannerDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # cria uma janela RTM
-        win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
-        banner = ManimBanner(dark_theme=True)   # banner de tema escuro
-        banner.scale(0.8)   # deve usar o scale sobrescrito: ele escala em conjunto o grupo de letras ainda não montado
-        banner.to_edge(DOWN, buff=0.8)   # coloca na parte inferior
-        print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # atributos comuns
-        self.add(banner)   # adiciona à cena
-        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
-                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
-        self.add(cap)
-        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
-        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
-        try:
-            banner.expand(direction="up")   # uma direção ilegal levanta ValueError
-        except ValueError as exc:
-            print("expand illegal direction ->", str(exc)[:50])
-        print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim só é montado após expandir
-        win.play(Wait(1.6))   # pausa de 1.6s
-        win.close()   # fecha a janela RTM
-```
-
-O que este código faz: o `ManimBanner` de tema escuro primeiro recebe `scale(0.8)` (a versão sobrescrita é obrigatória, caso contrário o espaçamento de `expand` fica errado) e é posicionado na parte inferior; `banner.create(run_time=1.2)` reproduz a entrada — a forma do logo gira e entra e a letra `M` surge com fade in; então `expand(run_time=1.0, direction="center")` faz o ícone ceder e o expande para a marca nominativa "manim" completa.
-
-Por fim, um `try` executa um `expand(direction="up")` ilegal e o console imprime a mensagem do `ValueError` (apenas `left/right/center` são aceitos); o atributo `anim` imprime `True` — o grupo de letras só é montado após expandir.
-
-<video src="../../en_US/02-Mobjects/assets/RTM output/11-Screen-Frame-and-Banners-banner.mp4" controls width="560"></video>
-
-> Nota: `create` e depois `expand` é a ordem oficialmente recomendada (`expand` assume que o logo já está na tela); fazer expand primeiro mostra o ícone cedendo antes mesmo de ele ter entrado.
->
-> `banner.scale(...)` deve usar a versão sobrescrita do próprio banner (ela escala em conjunto o grupo `anim` ainda não montado); chamar `Mobject.scale(banner, ...)` diretamente desalinhará o espaçamento das letras durante a expansão.
 
 ---
 

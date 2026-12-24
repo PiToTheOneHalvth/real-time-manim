@@ -73,7 +73,7 @@ class BasicDemo(Scene):
         labels = chart.get_bar_labels(color=WHITE, font_size=24)   #"get_bar_labels": rótulos de valor no topo das barras (apenas retorna; adicione você mesmo)
         win.play(FadeIn(chart), run_time=1.5)   #todo o sistema de coordenadas e as barras aparecem com fade in
         win.play(FadeIn(labels), run_time=0.9)   #os rótulos de valor aparecem com fade in
-        win.play(Wait(1.6))   #espera 0,1.6s
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -119,7 +119,7 @@ class ChangeValuesDemo(Scene):
                  run_time=1.7)   #transição suave através de .animate
         win.play(chart.animate.change_bar_values([1, 2, 9]),
                  run_time=1.7)   #altera novamente
-        win.play(Wait(1.6))   #espera 0,1.6s
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 

@@ -29,8 +29,12 @@ Um quadrado vermelho faz um deslocamento simples, encadeia "escala + rotação" 
 Um retângulo laranja demonstra `set` com `animate`.
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -45,7 +49,7 @@ class AnimateBasicDemo(Scene):
         rect = Rectangle(width=2.0, height=1.0, color=ORANGE, fill_opacity=0.6).shift(RIGHT * 3.5)   #retângulo laranja
         self.add(rect)   #adiciona à cena
         win.play(rect.animate.set(width=5.0), run_time=1.0)   #set com animate: dimensiona para as dimensões alvo
-        win.play(Wait(1.6))   #espera 0,1.6 s
+        win.play(Wait(1.6))   #espera 1.6 s
         win.close()   #fecha a janela RTM
 ```
 
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 O bloco da esquerda é chamado diretamente e cresce instantaneamente; o bloco da direita é chamado por meio de `.animate` e cresce suavemente.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   #uma subclasse personalizada: associa um método simples a uma animação dedicada
     def pulse(self, scale_factor):   #chamada simples: escala diretamente (instantaneamente)
@@ -134,9 +141,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 Registre "`FadeIn` se torna `FadeOut`" para `FlashSquare`: imprima a consulta ao registro, e reproduzir `FadeIn(sq)` na verdade executa um fade-out — o quadrado visível some na hora.
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   #apenas uma classe transportadora para o registro
     pass

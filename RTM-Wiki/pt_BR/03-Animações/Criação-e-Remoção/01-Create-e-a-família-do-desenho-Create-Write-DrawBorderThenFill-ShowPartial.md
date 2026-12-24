@@ -42,8 +42,13 @@ Herda de `Create(Animation)` (implementação própria do RTM, `real_time_manim/
 Um único Text recebe o conjunto completo de parâmetros comuns de `Animation`: `lag_ratio=0.3` faz as letras se defasarem e aparecerem uma após a outra, e os demais são nomeados um a um.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
@@ -112,8 +117,13 @@ A taxa padrão é `linear`. `run_time` e `lag_ratio` têm ambos padrão `None` e
 "Hello Manim" é escrito com `Write`, com `run_time=1.5` / `lag_ratio=0.2` substituindo o padrão baseado no comprimento.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
@@ -176,8 +186,13 @@ Herda de `DrawBorderThenFill(Animation)` (implementação própria do RTM). É u
 Um quadrado laranja sólido passa pelos dois estágios: primeiro um contorno espesso é traçado com `stroke_width=6`, `stroke_color=BLUE`, depois ele pausa antes de preencher de laranja.
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, ORANGE, YELLOW, GREY_B, \
-    UP, DOWN, double_smooth, DrawBorderThenFill, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
@@ -241,8 +256,13 @@ O `Create` / `ShowPassingFlash` **próprios** do RTM **não** são subclasses de
 `ShowPartial(obj4, run_time=1.3, introducer=True)` é construída e executada uma vez para ver o efeito de "desenhar uma parte" que ela compartilha com `Create` (executável no RTM graças ao patch de compatibilidade).
 
 ```python
-from real_time_manim import Scene, Text, Circle, YELLOW, GREY_B, UP, DOWN, \
-    FadeIn, ShowPartial, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):

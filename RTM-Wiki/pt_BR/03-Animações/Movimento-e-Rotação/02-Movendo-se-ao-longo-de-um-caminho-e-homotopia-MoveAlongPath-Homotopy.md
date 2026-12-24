@@ -30,9 +30,12 @@ Nota: ela move apenas a posição, não altera a orientação.
 Um caminho circular cinza é desenhado primeiro (para que a trajetória fique visível), e um ponto laranja percorre uma volta completa ao longo dele a taxa constante.
 
 ```python
-from real_time_manim import Scene, Text, Circle, Dot, GREY_B, ORANGE, YELLOW, UP, DOWN, \
-    Create, FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
 class MoveAlongPathDemo(Scene):
     def construct(self):
@@ -87,10 +90,13 @@ Um retângulo amarelo é remapeado quadro a quadro por `wave(x, y, z, t)` ao lon
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
-from real_time_manim import Scene, Text, Rectangle, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, Homotopy, Wait
 
 class HomotopyDemo(Scene):
     def construct(self):

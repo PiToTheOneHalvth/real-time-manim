@@ -79,7 +79,6 @@ win.play(UntypeWithCursor(text, cursor))
 O clipe da página demonstra TypeWithCursor (incluindo o cursor piscando duas vezes após terminar) → UntypeWithCursor nessa ordem, um segmento cada, com cada parâmetro rotulado na tela.
 
 ```python
-import os
 
 from real_time_manim import (
     GREEN,
@@ -103,7 +102,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  usado por __main__ no final do arquivo
 
 
 class Page_01b_Typing_with_a_Cursor(Scene):
@@ -139,7 +137,7 @@ class Page_01b_Typing_with_a_Cursor(Scene):
                 reverse_rate_function=False,          # parâmetro reverse_rate_function=False ✓
                 introducer=True,                      # parâmetro introducer=True ✓ (adicionado à cena antes da reprodução)
             ),
-            Wait(2.5),                                # um pouco mais longo que o run_time automático (=0.14*9=1.26s) para que o último quadro atinja alpha 1
+            Wait(2.5),                                # um pouco mais longo que o run_time automático (=0.14*9=2.5s) para que o último quadro atinja alpha 1
         )
         win.play(                                     # exemplo da página: pisca o cursor duas vezes após a digitação
             Blink(
@@ -185,11 +183,6 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Typing_with_a_Cursor,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Typing-with-a-Cursor.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 O que este código faz: dois segmentos, um digitando para frente e outro apagando em reverso.

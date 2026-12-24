@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 Um quadrado amarelo pequeno (um submobject) aninhado dentro de um quadrado azul grande: `set_color(ORANGE)` por padrão altera o grupo inteiro, incluindo os submobjects; `set_color(GREEN, family=False)` altera apenas os atributos do próprio grupo — o submobject continua laranja (o grupo em si não é desenhado, então a imagem não muda).
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -39,7 +42,7 @@ class SetColorDemo(Scene):
         win.play(g.animate.set_color(ORANGE), run_time=1.2)   #family=True padrão: altera o grupo inteiro incluindo os submobjects
         win.play(g.animate.set_color(GREEN, family=False), run_time=1.2)   #family=False: altera apenas os atributos do próprio grupo
         print("sq =", sq.get_color(), "| kid =", kid.get_color())   #o submobject continua laranja: family=False não se propaga para baixo
-        win.play(Wait(1.6))   #espera 0,1.6s
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 Quatro fileiras de formas pequenas, um método cada: gradiente linear (azul→vermelho, verde→roxo) e gradiente radial (branco por dentro / azul por fora, amarelo por dentro / vermelho por fora) — cada fileira obtém suas cores a partir da ordem ou da distância dos submobjects ao centro.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -99,7 +105,7 @@ class GradientDemo(Scene):
         r4.arrange(RIGHT, buff=0.35).shift(DOWN * 2.4)
         self.add(r4)   #adiciona à cena
         win.play(r4.animate.set_submobject_colors_by_radial_gradient(radius=1.6, inner_color=YELLOW, outer_color=RED), run_time=1.0)   #o mesmo que acima
-        win.play(Wait(1.6))   #espera 0,1.6s
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 Dois quadrados azuis: o `fade_to(RED, 0.7)` do da esquerda o mistura em direção ao vermelho; o `fade(darkness=0.6)` do da direita o desvanece (`get_color` continua azul).
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -144,7 +153,7 @@ class FadeDemo(Scene):
         win.play(f1.animate.fade_to(RED, 0.7), run_time=1.2)   #mistura 70% em direção ao vermelho
         win.play(f2.animate.fade(darkness=0.6), run_time=1.2)   #desvanece o objeto vetorial em 60%
         print("f1 =", f1.get_color(), "| f2 =", f2.get_color())   #verifica lendo as cores
-        win.play(Wait(1.6))   #espera 0,1.6s
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 Um quadrado vermelho faz `match_color` com a cor do quadrado verde; um texto branco tem apenas as duas primeiras letras coloridas de vermelho, e `to_original_color()` limpa as cores individuais dos glifos de uma só vez.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 Dois quadrados vermelho e azul sobrepostos: por padrão o azul, adicionado depois, fica por cima; após `zA.set_z_index(2)` o vermelho o ultrapassa; em seguida, `set_z(3.0)` no azul seguido de `set_z_index_by_z_Point3D()` define seu nível como 3 a partir da sua coordenada z, e ele cobre o vermelho de novo.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 Texto branco sobre um fundo listrado: um bloco atrás da palavra inteira via `add_background_rectangle`; as letras `A B` recebem cada uma o seu via a variante dois; os dois círculos recebem cada um o seu via a variante três — tudo no fundo carregado fica legível.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #cria uma janela RTM
         win.scene = self   #vincula a janela manim chamada "self" à janela RTM chamada "win"
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #três barras verticais coloridas
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   #fundo carregado
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #texto branco
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   #coloca um bloco preto semitransparente atrás dele
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #faz o fundo e o texto aparecerem juntos com fade
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #dá a cada letra o seu próprio bloco
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #dá a cada membro com vértices o seu próprio bloco
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #faz os dois grupos aparecerem com fade
-        win.play(Wait(1.6))   #espera 0,1.6s
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   #fecha a janela RTM
 ```
 
-O que este código faz: três barras verticais vermelha, azul e verde são colocadas como um "fundo carregado", e então o texto branco `READABLE` vai por cima — ele tem um bloco preto semitransparente atrás (`add_background_rectangle`), de modo que as partes que cruzam as faixas claras continuam claramente legíveis; o `A B` no meio usa a variante dois, com um bloco atrás de **cada letra**; os dois círculos na parte de baixo usam a variante três, colocando fundo em cada membro da família que tem vértices. As três formas são mostradas de uma vez, e cada uma tem o efeito de "um fundo escuro fazendo o primeiro plano se destacar".
+O que este código faz: um título no topo diz primeiro que esta seção trata das três variantes de `add_background_rectangle`; depois três barras verticais vermelha, azul e verde são colocadas como um "fundo carregado", e o texto branco `READABLE` vai por cima — ele tem um bloco preto atrás (`add_background_rectangle(color=BLACK, opacity=0.95)`), de modo que as partes que cruzam as faixas claras continuam claramente legíveis; o `A B` no meio usa a variante dois `add_background_rectangle_to_submobjects`, com um bloco atrás de **cada letra**; os dois círculos na parte de baixo usam a variante três `add_background_rectangle_to_family_members_with_points`, colocando fundo em cada membro da família que tem vértices. Três linhas de legenda na parte inferior (`1.` / `2.` / `3.`) mapeiam cada chamada para seus objetos, e o papel do fundo é fazer o primeiro plano se destacar sobre um fundo carregado.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

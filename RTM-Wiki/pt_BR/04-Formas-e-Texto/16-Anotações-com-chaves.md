@@ -29,9 +29,6 @@ Métodos: `get_text(*text, **kwargs)` (coloca um `Tex` na ponta e o retorna), `g
 #### Exemplo: as quatro direções / `buff` + `sharpness` / contorno e preenchimento / cinco métodos
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -40,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceDemo(Scene):
     def construct(self):
@@ -52,19 +48,19 @@ class BraceDemo(Scene):
         # —— direção: de que lado do objeto a chave fica ——
         group = VGroup()
         for i, (d, name) in enumerate([(DOWN, "DOWN"), (UP, "UP"), (LEFT, "LEFT"), (RIGHT, "RIGHT")]):   # o parâmetro "direction"
-            sq = Square(side_length=1.2, color=BLUE).move_to([-4.8 + i * 3.2, 1.1, 0])
+            sq = Square(side_length=1.2, color=BLUE).move_to([-4.7 + i * 3.0, 0.8, 0])
             br = Brace(sq, direction=d, color=GREEN)   # os parâmetros "mobject / direction"
-            lbl = br.get_text(name, buff=0.06)   # o método "get_text": os kwargs vão apenas para put_at_tip (ou seja, o buff de next_to)
-            lbl.scale(0.55).set_color(GREY_B)   # o tamanho da fonte/cor de um Tex deve ser definido depois (get_text não aceita esses kwargs)
+            lbl = br.get_text(name, buff=0.08)   # o método "get_text": os kwargs vão apenas para put_at_tip (ou seja, o buff de next_to)
+            lbl.scale(0.65).set_color(GREY_B)   # o tamanho da fonte/cor de um Tex deve ser definido depois (get_text não aceita esses kwargs)
             group.add(sq, br, lbl)
             win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   # as quatro direções aparecem uma após a outra
         win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness: espaçamento em relação ao objeto, afiação do canto ——
-        sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
+        sq2 = Square(side_length=1.4, color=BLUE).move_to([0, 0.4, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   # os parâmetros "buff / sharpness"
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   # o método "get_text"
-        lbl2.scale(0.6).set_color(GREY_B)
+        lbl2.scale(0.75).set_color(GREY_B)
         win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
         win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
@@ -73,24 +69,23 @@ class BraceDemo(Scene):
         br3 = Brace(ln, direction=DOWN, stroke_width=2, fill_opacity=0.5,
                     background_stroke_width=10, background_stroke_color=RED)   # os parâmetros "stroke_width / fill_opacity / background_*"
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   # o método "get_text" (Tex está em modo matemático: não coloque sublinhados na string)
-        lbl3.scale(0.5).set_color(GREY_B)
+        lbl3.scale(0.65).set_color(GREY_B)
         win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
         win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— métodos: get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   # o método "get_tex": troca para um rótulo MathTex
-        lbl4.scale(0.7).set_color(TEAL)
+        lbl4.scale(0.8).set_color(TEAL)
         win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   # o método "get_tip()": obtém as coordenadas da ponta
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   # o método "get_direction()": obtém o vetor de orientação
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
-                   font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
+                   font_size=24, color=GREY_B).next_to(lbl4, DOWN, buff=0.3)
         win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
-        win.play(FadeOut(lbl4), run_time=0.7)   # o rótulo da ponta e o rótulo de get_tex compartilham uma posição; remova o antigo primeiro
-        tag = Text("put_at_tip", font_size=22, color=PURPLE)
+        tag = Text("put_at_tip", font_size=28, color=PURPLE)
         br3.put_at_tip(tag)   # o método "put_at_tip(mob)": coloca o objeto na ponta
-        win.play(FadeIn(tag), run_time=0.9)
+        win.play(FadeOut(lbl4), FadeIn(tag), run_time=0.8)
         win.play(Wait(1.6))   # aguarde para ver o resultado
         win.close()   # fecha a janela RTM
 
@@ -121,8 +116,8 @@ def __init__(self, obj: Mobject, text: str, label_constructor: type[SingleString
 | `text` | `str \| Mobject` | obrigatório | o texto da anotação |
 | `label_constructor` | `class` | `Text` | a classe de renderização de texto; o exemplo a troca para `MathTex` para comparação (`MathTex` passa por LaTeX, então as fórmulas ficam mais elegantes) |
 | `brace_direction` | `array-like` | `DOWN` | a orientação da chave; o exemplo usa `RIGHT` / `UP` |
-| `font_size` | `float` | `DEFAULT_FONT_SIZE` | tamanho da fonte do rótulo; o exemplo usa `24` / `60` |
-| `buff` | `float` | `0.2` | espaçamento entre a chave e o objeto; o exemplo usa `0.7` |
+| `font_size` | `float` | `DEFAULT_FONT_SIZE` | tamanho da fonte do rótulo; o exemplo usa `24` / `32` |
+| `buff` | `float` | `0.2` | espaçamento entre a chave e o objeto; o exemplo usa `0.7` (voltada para a direita) / `0.38` (voltada para cima com a fonte maior) |
 | `brace_config` | `dict \| None` | `None` | o estilo passado para o `Brace` interno; o exemplo usa `{"color": ORANGE}` |
 
 É a versão `Text` de `BraceLabel`: constrói "chave + texto comum" de uma só vez, com o texto automaticamente posicionado logo fora da ponta.
@@ -130,9 +125,6 @@ def __init__(self, obj: Mobject, text: str, label_constructor: type[SingleString
 #### Exemplo: padrão / troca para `MathTex` / direção + espaçamento + estilo / uma fonte grande
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -141,7 +133,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceTextDemo(Scene):
     def construct(self):
@@ -151,24 +142,24 @@ class BraceTextDemo(Scene):
         win.play(Write(title), run_time=1.0)   # escreve o título
 
         # —— padrão: label_constructor=Text, a chave abaixo ——
-        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
+        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 1.05, 0])
         bt = BraceText(sq, "square", font_size=28)   # os parâmetros "obj / text"
         win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   # o texto é automaticamente posicionado logo fora da ponta
 
         # —— label_constructor: troca o rótulo para MathTex ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.05, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   # o parâmetro "label_constructor"
         win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config: direção, espaçamento, estilo da chave ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -2.25, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   # os parâmetros "brace_direction / buff / brace_config"
         win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— a chave acima, com uma fonte maior ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
-        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   # o parâmetro "font_size"
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.7, -2.35, 0])
+        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32, buff=0.38)   # the "font_size / buff" parameters
         win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
         win.play(Wait(1.6))   # aguarde para ver o resultado
         win.close()   # fecha a janela RTM
@@ -182,7 +173,7 @@ O que este código faz: quatro quadrados, cada um com um `BraceText`.
 - O primeiro é o padrão: um rótulo `Text`, chave abaixo.
 - O segundo troca `label_constructor` para `MathTex` e lhe dá `a^2`.
 - O terceiro troca para `brace_direction=RIGHT`, `buff=0.7`, `brace_config={"color": ORANGE}`.
-- O quarto eleva `font_size` para 60 e aponta a chave para cima.
+- O quarto eleva `font_size` para 32 e aponta a chave para cima; `buff=0.38` mantém o rótulo afastado do topo do quadrado roxo.
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracetext.mp4" controls width="560"></video>
 
@@ -209,9 +200,6 @@ Métodos: `creation_anim(label_anim=FadeIn, brace_anim=GrowFromCenter)` (um grup
 #### Exemplo: padrão / `creation_anim` / `change_label` / `shift_brace` / `change_brace_label`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -220,7 +208,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceLabelDemo(Scene):
     def construct(self):
@@ -246,7 +233,7 @@ class BraceLabelDemo(Scene):
         win.play(GrowFromCenter(bl2), run_time=1.2)   # mais uma à esquerda para comparação
 
         # —— change_brace_label: altera o objeto + o rótulo ——
-        sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
+        sq2 = Square(side_length=1.4, color=GREEN).move_to([-2.2, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   # o método "change_brace_label(obj, *text)"
         win.play(Create(sq2), run_time=1.0)
         win.play(Wait(1.6))   # aguarde para ver o resultado
@@ -283,9 +270,6 @@ Ele não depende de um Mobject e desenha uma chave diretamente entre dois pontos
 #### Exemplo: `DOWN`/`UP` horizontais + um rótulo de fórmula + `LEFT` vertical
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -294,7 +278,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceBetweenDemo(Scene):
     def construct(self):
@@ -322,7 +305,7 @@ class BraceBetweenDemo(Scene):
         win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— dois pontos verticais + uma direção LEFT ——
-        c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
+        c, d = RIGHT * 3.4 + DOWN * 2.4, RIGHT * 3.4 + UP * 0.4
         bb3 = BraceBetweenPoints(c, d, direction=LEFT, color=PURPLE)
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)
@@ -339,7 +322,7 @@ O que este código faz: ele desenha chaves entre dois pontos azuis à esquerda e
 
 - Primeiro abaixo (`direction=DOWN`), rotulada com `get_text("distance")`.
 - Depois uma acima do mesmo par de pontos (`direction=UP`), trocando para `get_tex(r"\Delta x")`.
-- Por fim, uma à esquerda de dois pontos dispostos verticalmente com `direction=LEFT`, rotulada `dy`.
+- Por fim, uma à esquerda de dois pontos dispostos verticalmente no lado direito do quadro com `direction=LEFT`, rotulada `dy` (deslocada da chave `distance` à esquerda).
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracebetween.mp4" controls width="560"></video>
 
@@ -361,9 +344,6 @@ Uma chave curva desenhada ao longo de um arco, usada para anotar um ângulo/segm
 #### Exemplo: as duas direções `RIGHT`/`LEFT` + um arco personalizado + `arc=None`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -372,7 +352,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ArcBraceDemo(Scene):
     def construct(self):

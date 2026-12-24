@@ -182,9 +182,9 @@ No vídeo dá para ver claramente essas quatro âncoras tocando exatamente os ce
 > Nota:
 >
 > - `top` / `bottom` / `left_side` / `right_side` são propriedades calculadas somente leitura; não tente atribuir a elas. Para pôr algo na borda, tanto `move_to(config.top)` quanto `to_edge(UP, buff=...)` funcionam.
-> - `aspect_ratio` / `frame_size` também são somente leitura — "mudar o quadro" significa mudar `MLWindow(w, h)`: a proporção de aspecto em pixels decide `frame_width = frame_height * w / h` (demonstração no exemplo de `MLWindow` em [05-Opções-de-Gravação-e-Janela-do-RTM](05-Opções-de-Gravação-e-Janela-do-RTM.md)).
+> - `aspect_ratio` / `frame_size` também são somente leitura — altere o quadro por meio de `MLWindow(w, h)`: a proporção de aspecto em pixels define `frame_width = frame_height * w / h` (veja o exemplo de `MLWindow` em [05-Opções-de-Gravação-e-Janela-do-RTM](05-Opções-de-Gravação-e-Janela-do-RTM.md)).
 
-Dos três exemplos, `frame_layout` e `edge_points` são idênticos pixel a pixel (114 quadros / 1.90s, 156 quadros / 2.60s); `frame_override` tem a mesma contagem de quadros (114 quadros), e os dois lados acabam consistentes (o bug de inconsistência de conversão curvas/retas foi corrigido em 2026-10-16, clipe re-renderizado em 2026-10-17); para a comparação veja `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
+Das três amostras, `frame_layout` e `edge_points` são idênticas pixel por pixel (114 quadros/1,90 s, 156 quadros/2,60 s); `frame_override` tem a mesma contagem de quadros (114 quadros), e os dois lados acabam sendo consistentes (o bug de inconsistência de conversão de curva/linha reta foi corrigido em 2026-10-16, clipe renderizado novamente em 2026-10-17).
 
 ---
 

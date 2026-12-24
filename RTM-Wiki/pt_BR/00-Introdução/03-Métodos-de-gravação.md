@@ -22,7 +22,7 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena à janela
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.7 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.0 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # move o círculo para a direita
         win.play(Wait(0.5))   # espera 0.5 segundos
         win.close()   # fecha a janela
@@ -57,7 +57,7 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM
         win.scene = self   # vincula a cena à janela
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.7 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.0 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # move o círculo para a direita
         win.play(Wait(0.5))   # espera 0.5 segundos
         win.close()   # fecha a janela
@@ -67,11 +67,11 @@ record_scene(Demo, "demo_live.mp4")# abre a janela e reproduz ao vivo, gravando 
 
 **O que você vai ver**: uma janela real aparece e reproduz a animação até o fim (`[Record] Recording to ... at 60 fps` no início, `[Record] Captured N frames in X.Xs ... encoding ...` ao terminar). A duração do mp4 gravado corresponde à reprodução real.
 
-> Nota: `record_scene` captura **quadro a quadro** — a thread de renderização lê o framebuffer uma vez por quadro desenhado e o envia direto ao codificador, então a contagem coincide com a renderização offline (medido nesta máquina: 114 quadros / 1,90 s). Precisa de uma janela visível; para saída exata e reproduzível sem janela, use `fast_record_scene`.
+> Nota: `record_scene` captura **quadro a quadro** — a thread de renderização lê o framebuffer uma vez por quadro desenhado e o envia direto ao codificador, então a contagem coincide com a renderização offline (medido nesta máquina: 150 quadros / 2,50 s, o mesmo comprimento do clipe offline acima). Precisa de uma janela visível e reproduz em tempo real; para saída exata por quadro e sem cabeça, use `fast_record_scene`.
 
 ## 3. `FramePreview` — pré-visualização de quadros (navegação, sem vídeo)
 
-Abre uma **janela estática + uma barra de controle** que não reproduz nada por padrão. Digite qualquer número de quadro ou tempo na barra de controle e aquele quadro **aparece imediatamente** na janela — sem reproduzir do quadro 0, sem pré-renderizar o vídeo inteiro.
+Abre uma **janela estática + uma barra de controle** que não reproduz nada por padrão. Arraste o slider (ou mude para o modo de entrada, digite um número de quadro/tempo, ou digite no terminal) e aquele quadro **aparece imediatamente** na janela — sem reproduzir do quadro 0, sem pré-renderizar o vídeo inteiro.
 
 Pegue o arquivo da seção 1, substitua a última linha `fast_record_scene(Demo, "demo.mp4")` pelo trecho abaixo (deixe a cena `Demo` como está) e adicione um import no topo do arquivo:
 
@@ -81,7 +81,7 @@ from real_time_manim import FramePreview   # adicione no topo do arquivo
 FramePreview(Demo).run()   # abre a janela de pré-visualização de quadros (padrão: slider)
 ```
 
-**O que você vai ver**: uma janela de vídeo com uma barra de controle logo abaixo dela (um slider arrastável + dois botões, Save PNG / Quit), e a barra de título mostra `frame 0/150   t=0.000s` ao vivo. Arraste o slider para amostrar qualquer quadro; se você trocar para o modo de caixa de entrada (`controls="input"`, uma caixa de texto + Jump / Save PNG / Quit), dá para digitar:
+**O que você vai ver**: uma janela de vídeo com uma barra de controle monocromática de 64 px com bordas retas encaixada logo abaixo dela (marca RTM branco-transparente, marcador quadrado, SAVE PNG branco, QUIT escuro), e sua linha inferior mostra `Frame 0 / 150  ·  t = 0.000 s` ao vivo, além do destino do PNG `SAVE → <out_dir>` à direita. Arraste o marcador para amostrar qualquer quadro; o modo slider também aceita o teclado (`←/→` passo, `Space` reproduzir, `S` salvar PNG, `Q` sair). No modo de caixa de texto (`controls="input"`, uma caixa de texto + Jump / Save PNG / Quit) dá para digitar:
 
 | Entrada | Significado |
 | --- | --- |
@@ -112,7 +112,7 @@ Para capturar e salvar um quadro específico diretamente de um script (sem barra
 from real_time_manim import FrameServer   # adicione no topo do arquivo
 
 fs = FrameServer(Demo)            # executa construct() uma vez, sem desenhar nada
-fs.save_frame(1.5, "frame_1.5.png")# salva o quadro em 1,7.0 segundos como PNG (~10 ms, qualquer quadro é igualmente rápido)
+fs.save_frame(1.5, "frame_1.5.png")# salva o quadro em 1.5 segundos como PNG (~10 ms, qualquer quadro é igualmente rápido)
 fs.close()
 ```
 

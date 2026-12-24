@@ -38,9 +38,11 @@ O mesmo campo renderizado duas vezes. O primeiro trecho usa a coloração padrã
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, \
-    RED, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowVectorFieldDemo(Scene):
@@ -71,12 +73,13 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # parâmetro "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # grade de amostragem
             )
+        vf.shift(DOWN * 0.75)   # shift the field down, so the top arrows clear the parameter caption
         win.play(FadeIn(vf), run_time=1.5)   # o campo de setas inteiro surge com fade
         win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
-O que este código faz: ele monta uma função de campo posição→vetor com `sin/cos` e amostra uma seta a cada 1 unidade em uma grade sobre `x∈[-4,4]`, `y∈[-2.5,2.5]`.
+O que este código faz: ele monta uma função de campo posição→vetor com `sin/cos` e amostra uma seta a cada 1 unidade em uma grade sobre `x∈[-4,4]`, `y∈[-2.5,2.5]`; `vf.shift(DOWN * 0.75)` move todo o campo para baixo, de modo que a linha superior de setas deixe um espaço abaixo da legenda do cabeçalho.
 
 O primeiro trecho usa o comportamento padrão do construtor: as setas fazem gradiente azul-verde-amarelo-vermelho conforme a magnitude, com comprimentos comprimidos pela sigmoide.
 
@@ -128,9 +131,11 @@ Um campo semitransparente como fundo; o ponto vermelho é primeiro empurrado par
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Line, ArrowVectorField, \
-    RED, ORANGE, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
@@ -144,13 +149,13 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
+            Text("red dot flows along the arrows; orange line = one step", font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # rótulo de assinatura em duas linhas
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # função do campo
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-3.3, 0.7, 0.8],
                               opacity=0.4)   # um campo semitransparente como fundo
-        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
-        dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # ponto de partida
+        dot = Dot(radius=0.12, color=RED).move_to([1.5, -2.2, 0])   # starting point where the arrows point up-left
         win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # o campo e o ponto vermelho surgem com fade
         start = dot.get_center().copy()   # lembra o ponto inicial
         vf.nudge(dot, dt=1, substeps=20)   # parâmetros "dt" / "substeps": um grande passo de RK4 (instantâneo, sem animação)
@@ -158,17 +163,17 @@ class NudgeDemo(Scene):
         win.play(Create(step), run_time=0.9)   # o segmento laranja marca o deslocamento de um passo
         win.play(Wait(0.8))   # espera 0.8 s
         dot.add_updater(vf.get_nudge_updater(speed=1))   # parâmetro "speed": muda para fluxo contínuo ao longo do campo
-        win.play(Wait(3.2))   # o ponto vermelho flui ao longo do campo por 3.2 segundos
+        win.play(Wait(2.0))   # o ponto vermelho flui ao longo do campo por 2.0 segundos
         dot.clear_updaters()   # desanexa o updater; o ponto para
         win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
-O que este código faz: uma grade de setas com `opacity=0.4` como pano de fundo, com um ponto vermelho no canto inferior esquerdo.
+O que este código faz: uma grade de setas com `opacity=0.4` como pano de fundo, deslocada para baixo com `y_range=[-3.3, 0.7, 0.8]` para deixar espaço para as três linhas do cabeçalho; o ponto vermelho fica em `[1.5, -2.2]`, onde as setas apontam sempre para cima e para a esquerda, de modo que o fluxo é fácil de seguir.
 
-`vf.nudge(dot, dt=1, substeps=20)` é **disparo único**: o ponto salta direto para a nova posição, então o código desenha manualmente um segmento laranja a partir do início para marcar o deslocamento desse passo.
+`vf.nudge(dot, dt=1, substeps=20)` é **disparo único**: o ponto salta ao longo das setas direto para a nova posição acima e à esquerda, então um segmento laranja é desenhado manualmente a partir do início para marcar o deslocamento desse passo.
 
-Em seguida, `add_updater(vf.get_nudge_updater(speed=1))` muda para o modo contínuo; o ponto vermelho serpenteia ao longo das linhas de campo por 2 segundos, e uma única chamada a `clear_updaters()` o congela.
+Em seguida, `add_updater(vf.get_nudge_updater(speed=1))` muda para o modo contínuo; o ponto vermelho continua fluindo para cima e para a esquerda ao longo das mesmas linhas de campo (acompanhando a direção das setas e nunca saindo do quadro), e uma única chamada a `clear_updaters()` o congela.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-nudge.mp4" controls width="560"></video>
 
@@ -180,17 +185,19 @@ Em seguida, `add_updater(vf.get_nudge_updater(speed=1))` muda para o modo contí
 
 ### start_submobject_movement / stop_submobject_movement — deriva de grupo
 
-Chame `start_submobject_movement(speed=1.5)` em um `ArrowVectorField` inteiro (`StreamLines` se comporta da mesma forma) e cada uma de suas setas deriva ao longo do campo individualmente; `stop_submobject_movement()` as congela nas posições atuais.
+Chame `start_submobject_movement(speed=...)` em um `ArrowVectorField` inteiro (`StreamLines` se comporta da mesma forma) e cada uma de suas setas deriva ao longo do campo individualmente; `stop_submobject_movement()` as congela nas posições atuais. O exemplo desloca o campo para baixo e usa `speed=0.6`, mantendo a deriva abaixo das legendas e dentro do quadro.
 
 #### Exemplo: deriva de grupo de submobjects
 
-Uma grade de setas verdes um pouco mais esparsa: após `start_submobject_movement(speed=1.5)` todas as setas derivam juntas ao longo do campo por 2 segundos, então `stop_submobject_movement()` as congela.
+Uma grade de setas verdes um pouco mais esparsa (`y_range=[-2.6, 0.4, 1.0]`, deslocada para baixo como um todo): após `start_submobject_movement(speed=0.6)` todas as setas derivam juntas ao longo do campo por 2 segundos, então `stop_submobject_movement()` as congela.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, ArrowVectorField, \
-    GREEN, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
@@ -199,21 +206,21 @@ class SubmobjectMoveDemo(Scene):
         win.scene = self   # vincula a cena manim chamada "self" à janela RTM chamada "win"
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # título da página
         win.play(Write(title), run_time=1.0)   # escreve o título
-        lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
+        lab = Text("vf.start_submobject_movement(speed=0.6) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # rótulo de assinatura
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # função do campo
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.6, 0.4, 1.0],
                               color=GREEN)   # uma grade de setas verdes um pouco mais esparsa
         win.play(FadeIn(vf), run_time=1.0)   # o campo de setas inteiro surge com fade
-        vf.start_submobject_movement(speed=1.5)   # parâmetro "speed": todas as setas derivam juntas ao longo do campo
-        win.play(Wait(3.2))   # deriva por 3.2 segundos
+        vf.start_submobject_movement(speed=0.6)   # parâmetro "speed": todas as setas derivam juntas ao longo do campo
+        win.play(Wait(2.0))   # deriva por 2.0 segundos
         vf.stop_submobject_movement()   # para na posição atual
-        win.play(Wait(1.6))   # espera 1.6 s
+        win.play(Wait(2.8))   # espera 2.8 s
         win.close()   # fecha a janela RTM
 ```
 
-O que este código faz: ele amplia o passo da grade para 1.5 e colore o campo inteiro de verde, obtendo um arranjo esparso de setas. `start_submobject_movement(speed=1.5)` anexa um updater ao longo do campo a **cada seta**, então em 2 segundos o campo inteiro deriva em uníssono como se fosse soprado pelo vento, e uma única chamada a `stop_submobject_movement()` congela todas.
+O que este código faz: ele amplia o passo da grade para 1.5 e colore o campo inteiro de verde, obtendo um arranjo esparso de setas. `start_submobject_movement(speed=0.6)` anexa um updater ao longo do campo a **cada seta**, então em 2 segundos o campo inteiro deriva em uníssono como se fosse soprado pelo vento, e uma única chamada a `stop_submobject_movement()` congela todas.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-submobject.mp4" controls width="560"></video>
 

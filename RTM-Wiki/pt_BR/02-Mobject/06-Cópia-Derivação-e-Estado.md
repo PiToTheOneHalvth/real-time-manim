@@ -23,8 +23,11 @@ def copy() -> Self
 Um quadrado azul é copiado em um gêmeo vermelho e o original então fica verde — o gêmeo permanece vermelho, provando que os dois são completamente independentes.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, GREEN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CopyDemo(Scene):
@@ -38,7 +41,7 @@ class CopyDemo(Scene):
         self.add(twin)   #adiciona a cópia à cena
         win.play(FadeIn(twin), run_time=1.0)   #faz a cópia aparecer com fade
         win.play(sq.animate.set_color(GREEN), run_time=1.0)   #recolore o original: a cópia não se mexe
-        win.play(Wait(1.6))   #aguarda 0,1.6s
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -74,8 +77,11 @@ def become(mobject: Mobject, match_height: bool = False, match_width: bool = Fal
 Um círculo primeiro faz `become` do retângulo à direita diretamente (forma e posição mudam juntas); depois faz `become` do pequeno círculo à esquerda com `match_center=True, stretch=True` — o pequeno círculo é esticado em uma elipse de 3,0×1,4 enquanto a posição permanece no lugar.
 
 ```python
-from real_time_manim import Scene, Circle, Rectangle, \
-    ORANGE, PURPLE, TEAL, RIGHT, LEFT, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BecomeDemo(Scene):
@@ -91,7 +97,7 @@ class BecomeDemo(Scene):
         win.play(circ.animate.become(dot, match_center=True, stretch=True),
                  run_time=1.0)   #stretch puxa o alvo para as suas próprias 3,0×1,4 (pequeno círculo → elipse), match_center mantém a posição no lugar
         print("after stretch+center:", round(circ.width, 2), round(circ.height, 2), circ.get_center().round(2))   #3.0 1.4, posição inalterada
-        win.play(Wait(1.6))   #aguarda 0,1.6s
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -123,8 +129,11 @@ def restore() -> Self
 O quadrado no canto superior esquerdo primeiro faz `save_state`, depois é ampliado, fica verde e é movido para a direita, e `animate.restore()` o traz de volta ao estado salvo.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, GREEN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SaveRestoreDemo(Scene):
@@ -136,7 +145,7 @@ class SaveRestoreDemo(Scene):
         sq.save_state()   #salva posição/tamanho/cor/estrutura em saved_state
         win.play(sq.animate.scale(1.8).set_color(GREEN).shift(RIGHT * 3.0), run_time=1.3)   #amplia, fica verde, move para a direita
         win.play(sq.animate.restore(), run_time=1.2)   #restaura o estado no momento do save
-        win.play(Wait(1.6))   #aguarda 0,1.6s
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -163,8 +172,11 @@ def generate_target(use_deepcopy: bool = False) -> Self
 Um quadrado amarelo gera um snapshot alvo; o snapshot é movido para a direita, ampliado e recolorido, e `MoveToTarget` executa a animação do objeto se transformando nele.
 
 ```python
-from real_time_manim import Scene, Square, \
-    YELLOW, TEAL, LEFT, RIGHT, MoveToTarget
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TargetDemo(Scene):
@@ -176,7 +188,7 @@ class TargetDemo(Scene):
         sq.generate_target(use_deepcopy=False)   #gera o snapshot self.target (o próprio objeto não desaparece)
         sq.target.shift(RIGHT * 3.0).scale(1.6).set_color(TEAL)   #organiza a forma alvo no snapshot
         win.play(MoveToTarget(sq), run_time=1.3)   #anima o objeto até a forma alvo
-        win.play(Wait(1.6))   #aguarda 0,1.6s
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -206,8 +218,11 @@ def interpolate(self, starting_mobject: Mobject, target_mobject: Mobject,
 Um quadrado verde mantém uma cópia de cada um dos seus estados inicial e final; `interpolate(s1, s2, 0.5)` obtém o estado intermediário instantaneamente, depois `become(s2)` compara com o final.
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, RIGHT, PI, straight_path
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -222,11 +237,11 @@ class InterpolateDemo(Scene):
         sq.interpolate(s1, s2, 0.5, path_func=straight_path())   #obtém o estado interpolado em alpha=0,5 diretamente (instantaneamente)
         win.play(Wait(1.0))   #vê o estado intermediário
         win.play(sq.animate.become(s2), run_time=0.9)   #depois anima até o estado final para comparação
-        win.play(Wait(1.6))   #aguarda 0,1.6s
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 
-O que este código faz: o quadrado verde no centro da tela primeiro pausa por 0,4 s (o início), depois dois `copy` definem os estados inicial e final (movido 2,5 para a direita, escalado 1,5×, rotacionado 45°); `interpolate(s1, s2, 0.5, straight_path())` o posiciona **instantaneamente** exatamente no meio do caminho — posição/tamanho/ângulo todos no ponto médio; por fim `animate.become(s2)` o anima até o final, tornando a diferença de posição entre o "estado intermediário" e o "estado final" fácil de comparar.
+O que este código faz: o quadrado verde no meio da tela primeiro pausa por 0.9 s (o início), depois dois `copy` definem os estados inicial e final (movido 2.5 para a direita, escalado 1.5×, rotacionado 45°); `interpolate(s1, s2, 0.5, straight_path())` o posiciona **instantaneamente** exatamente no meio do caminho — posição/tamanho/ângulo todos no ponto médio, e então pausa por 1.0 s; por fim `animate.become(s2)` o anima até o final, tornando a diferença de posição entre o "estado intermediário" e o "estado final" fácil de comparar.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/06-Copying-Deriving-and-State-interpolate.mp4" controls width="560"></video>
 
@@ -258,8 +273,11 @@ def match_depth(mobject: Mobject, **kwargs: Any) -> Self
 Um retângulo cinza atua como régua: o `match_width` do quadrado azul escala proporcionalmente até a mesma largura (a altura acompanha para 2,6); o `match_dim_size(ref, 1, stretch=True)` do quadrado vermelho achata apenas a altura para corresponder.
 
 ```python
-from real_time_manim import Scene, Rectangle, Square, \
-    BLUE, RED, GREY, UP, LEFT
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MatchSizeDemo(Scene):
@@ -276,7 +294,7 @@ class MatchSizeDemo(Scene):
         print("after match_dim_size:", round(m2.width, 2), round(m2.height, 2))   #1.8 1.0
         m2.match_depth(ref)   #match_depth: um no-op seguro para objetos planos (todos os comprimentos de dimensão são 0)
         print("after match_depth:", round(m2.width, 2), round(m2.height, 2))   #inalterado
-        win.play(Wait(1.6))   #aguarda 0,1.6s
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -315,8 +333,11 @@ def align_points(mobject: Mobject) -> Self
 Um círculo cinza atua como referência: o `match_x` do quadrado azul (alinha x), o `match_coord(ref, 1, direction=DOWN)` do quadrado vermelho (alinha pela borda inferior); o `match_points(ref)` do círculo pequeno o transforma no mesmo círculo que a referência, depois `align_points` imprime as contagens de pontos de ambos.
 
 ```python
-from real_time_manim import Scene, Circle, Square, \
-    BLUE, RED, TEAL, GREY, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, PURPLE, TEAL, GREY,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, FadeIn, MoveToTarget, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MatchPosDemo(Scene):
@@ -335,7 +356,7 @@ class MatchPosDemo(Scene):
         print("after match_points width =", round(mp.width, 2))   #1.6, correspondendo à referência
         mp.align_points(ref)   #align_points: alinha as contagens de vértices (um pré-requisito da interpolação)
         print("points after align_points =", mp.get_num_points(), ref.get_num_points())   #ambos iguais
-        win.play(Wait(1.6))   #aguarda 0,1.6s
+        win.play(Wait(1.6))   #aguarda 1.6s
         win.close()   #fecha a janela RTM
 ```
 

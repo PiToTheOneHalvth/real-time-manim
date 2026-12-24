@@ -22,9 +22,14 @@ Para `Transform(m1, m2, path_func=...)`: faz cada ponto percorrer um arco, giran
 Três faixas têm pontos inicial e final idênticos (a mesma corda) e partem juntas: a faixa superior `path_along_arc(-TAU / 2)` projeta-se acima da corda, a faixa do meio é o caminho reto padrão, e a faixa inferior `path_along_arc(TAU / 2)` projeta-se abaixo — o arco de meia volta é exatamente um semicírculo com a corda como diâmetro.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, Circle, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, TAU, path_along_arc, Transform, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
@@ -58,7 +63,7 @@ class PathArcDemo(Scene):
         note = Text("Transform(..., path_func=path_along_arc(arc))",
                     font_size=18, color=YELLOW).to_edge(DOWN)   # nota inferior
         win.play(FadeIn(note), run_time=0.8)   # a nota surge
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -110,12 +115,17 @@ O que este código faz: a corda cinza translúcida em cada faixa é a referênci
 
 #### Exemplo: arestas fechadas de `adjacent_pairs` e três pequenas funções matemáticas
 
-À esquerda, quatro pontos têm suas arestas desenhadas uma a uma com `adjacent_pairs` — note que a quarta aresta vai automaticamente do último ponto **de volta ao primeiro**, fechando o quadrilátero; à direita, três linhas mostram os valores reais de `choose(5, 2)`, `clip(3.7, 0, 1)` e `sigmoid(0)`, e a linha inferior é o resultado da deduplicação de `remove_list_redundancies`.
+À esquerda, quatro pontos têm suas arestas desenhadas uma a uma com `adjacent_pairs` — note que a quarta aresta vai automaticamente do último ponto **de volta ao primeiro**, fechando o quadrilátero; à direita, três linhas mostram os valores reais de `choose(5, 2)` (compostos como `\binom{5}{2} = 10`), `clip(3.7, 0, 1)` e `sigmoid(0)`. O cabeçalho, as três linhas matemáticas e a nota inferior são todos compostos com `MathTex` (rota Typst) usando setas `\to` em vez de ASCII simples `->`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, RED, \
-    YELLOW, GREY_B, TEAL, WHITE, UP, DOWN, LEFT, adjacent_pairs, choose, \
-    clip, sigmoid, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
@@ -127,7 +137,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   # quatro pontos à esquerda (um quadrilátero irregular)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   # título da figura da esquerda
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   # quatro vértices
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   # título e vértices posicionados primeiro
@@ -137,16 +148,16 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   # desenha as quatro arestas uma a uma (a quarta retorna ao início)
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # três linhas de valores à direita
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   # as três linhas de valores surgem
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   # deduplicação mantendo a última ocorrência
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
         win.play(FadeIn(note), run_time=0.8)   # a nota inferior surge
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

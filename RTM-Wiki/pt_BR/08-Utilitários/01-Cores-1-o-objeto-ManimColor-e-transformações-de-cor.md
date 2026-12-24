@@ -51,8 +51,12 @@ Internamente, são quatro floats de 0 a 1: `[r, g, b, a]`.
 Cinco blocos em uma linha, cada um construído com uma forma diferente de `value`; acima de cada bloco está a forma de origem e, abaixo, a saída de `to_hex()`. O último bloco também demonstra o efeito translúcido do parâmetro `alpha`.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, WHITE, \
-    GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
@@ -75,7 +79,7 @@ class ColorParseDemo(Scene):
         self.add(sw, src, hx, hint)   #adiciona os blocos, as duas linhas de rótulos e a dica à cena
         win.play(FadeIn(sw), run_time=1.2)   #a linha inteira de blocos aparece com fade
         win.play(FadeIn(src), FadeIn(hx), run_time=1.2)   #as linhas de forma de origem e de resultado hex aparecem com fade
-        win.play(Wait(1.6))   #espera 0,1.6 s
+        win.play(Wait(1.6))   #espera 1.6 s
         win.close()   #fecha a janela RTM
 ```
 
@@ -124,8 +128,12 @@ ManimColor.lighter(blend: float = 0.2) -> Self
 Partindo de `RED`, dois passos em direção ao claro e dois em direção ao escuro, com o original mantido no meio — o gradiente em direção ao branco / ao preto é evidente à primeira vista.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, GREY_B, \
-    UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
@@ -147,7 +155,7 @@ class ColorDepthDemo(Scene):
         self.add(sw, src, note)   #adiciona os blocos, os rótulos e a nota à cena
         win.play(FadeIn(sw), run_time=1.2)   #a linha inteira de blocos aparece com fade
         win.play(FadeIn(src), FadeIn(note), run_time=1.2)   #os rótulos e a nota aparecem com fade
-        win.play(Wait(1.6))   #espera 0,1.6 s
+        win.play(Wait(1.6))   #espera 1.6 s
         win.close()   #fecha a janela RTM
 ```
 
@@ -178,8 +186,12 @@ Expande uniformemente uma lista de cores de referência em `length_of_output` co
 Três cores de referência `RED → YELLOW → BLUE` se expandem em duas rampas de 6 e 14 cores; apenas a quantidade difere.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, color_gradient, RED, YELLOW, \
-    BLUE, GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):

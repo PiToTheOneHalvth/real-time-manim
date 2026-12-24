@@ -35,9 +35,12 @@ Uma fileira de quatro formas é adicionada à cena com `self.add` primeiro; depo
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, \
-    ShowIncreasingSubsets, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IncreasingSubsetsDemo(Scene):
@@ -101,9 +104,12 @@ O mesmo conjunto de formas é trocado para `ShowSubmobjectsOneByOne(g2, int_func
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    RED, YELLOW, GREEN, GREY_B, UP, DOWN, RIGHT, FadeIn, \
-    ShowSubmobjectsOneByOne, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OneByOneDemo(Scene):
@@ -165,9 +171,12 @@ Herda `SpiralIn(Animation)`. **Cada submobject** de `shapes` voa até a posiçã
 Em `samples`, `scale_factor=6` não é o padrão (padrão 8), e `fade_in_fraction=0.3` faz aparecer gradualmente durante os primeiros 30%; este trecho **não** faz `self.add` antecipadamente.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, SpiralIn, \
-    Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpiralInDemo(Scene):

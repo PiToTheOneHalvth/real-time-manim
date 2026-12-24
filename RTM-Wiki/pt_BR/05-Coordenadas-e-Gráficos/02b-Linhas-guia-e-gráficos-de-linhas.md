@@ -47,8 +47,11 @@ A versão geral por trás dos dois métodos acima: desenha uma linha do eixo de 
 Três tipos de linha-guia desenhados um após o outro no mesmo sistema de coordenadas: uma linha tracejada vertical azul do eixo x até um ponto, um par cinza de linhas horizontal e vertical, e uma linha **sólida** verde do eixo y até um ponto (a versão geral com `line_func=Line`).
 
 ```python
-from real_time_manim import Scene, Axes, Dot, Line, Text, \
-    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GuideLinesDemo(Scene):
@@ -74,7 +77,7 @@ class GuideLinesDemo(Scene):
         win.play(Create(vline), run_time=1.2)   # a linha tracejada vertical azul cresce do eixo x até o ponto
         win.play(Create(both), run_time=1.2)   # as linhas-guia horizontais e verticais cinzas
         win.play(Create(solid), run_time=1.2)   # a linha sólida verde conecta o eixo y ao ponto
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -116,8 +119,11 @@ Desenha um gráfico de linhas a partir de **pontos de dados discretos** (não de
 Quatro pontos de dados discretos unidos em uma polilinha dourada (largura do contorno 4), depois os pontos de vértice aparecem com fade in — o "canto" entre os dois segmentos é o próprio ponto de dados.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, GOLD_E, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LineGraphDemo(Scene):
@@ -138,7 +144,7 @@ class LineGraphDemo(Scene):
         win.play(FadeIn(lab), run_time=0.8)   # o rótulo de descrição aparece com fade in
         win.play(Create(lg["line_graph"]), run_time=1.7)   # a própria polilinha (a chave "line_graph" do VDict retornado)
         win.play(FadeIn(lg["vertex_dots"]), run_time=1.0)   # os pontos de vértice (a chave "vertex_dots")
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

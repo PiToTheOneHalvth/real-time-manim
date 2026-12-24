@@ -40,8 +40,11 @@ Um cubo formado por 6 faces `Square` (uma subclasse de `VGroup`), azul translúc
 Um cubo azul translúcido padrão, contrastado com um pequeno cubo verde sólido de contorno mais espesso; `move_camera` orbita 90° para mostrar o outro lado.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Text, \
-    BLUE, GREEN, GREY_B, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
@@ -61,7 +64,7 @@ class CubeDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(1.5))   # pausa de 2.4s para ver o efeito 3D
+        win.play(Wait(1.5))   # pausa de 1.5s para ver o efeito 3D
         self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # anima uma órbita de 90° para ver o outro lado
         win.play(Wait(1.6))   # pausa de 1.6s e encerra
         win.close()   # fecha a janela RTM
@@ -71,7 +74,7 @@ O que este código faz: primeiro abre uma janela RTM, vincula a cena a ela e fix
 
 Em seguida, posiciona dois cubos: à esquerda os padrões (comprimento da aresta 2, azul translúcido, sem contorno), à direita o ajustado (comprimento da aresta 1.2, verde sólido, contorno 6), cada um com um rótulo no chão.
 
-`set_camera_orientation` salta para a visão oblíqua em um único quadro e pausa por 0.8s; depois `move_camera` anima uma órbita de 90°, e você pode ver as faces laterais do cubo mudarem de brilho conforme ele gira — é o sombreamento por iluminação 3D em ação.
+`set_camera_orientation` salta para a visão oblíqua em um único quadro e pausa por 1.5s; depois `move_camera` anima uma órbita de 90°, e você pode ver as faces laterais do cubo mudarem de brilho conforme ele gira — é o sombreamento por iluminação 3D em ação.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
@@ -99,8 +102,11 @@ A generalização de `Cube`: um paralelepípedo esticado para os três comprimen
 O paralelepípedo achatado padrão `[3, 2, 1]`, contrastado com um prisma vermelho alto e fino `[1, 1, 3]`, orbitando 90° para mostrar as três proporções laterais.
 
 ```python
-from real_time_manim import ThreeDScene, Prism, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
@@ -120,13 +126,13 @@ class PrismDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(1.5))   # pausa de 2.4s para ver a diferença de comprimento dos lados
+        win.play(Wait(1.5))   # pausa de 1.5s para ver a diferença de comprimento dos lados
         self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # anima uma órbita de 90°
         win.play(Wait(1.6))   # pausa de 1.6s e encerra
         win.close()   # fecha a janela RTM
 ```
 
-O que este código faz: posiciona dois prismas — o padrão `[3, 2, 1]` à esquerda (largo e achatado) e `[1, 1, 3]` recolorido em vermelho translúcido à direita (fino e alto) — cada um com um rótulo no chão listando seus comprimentos de lado. Após a visão oblíqua pausar por 0.8s, ele orbita 90°, e quando chega ao lado você consegue ver claramente o "pilar alto" `[1, 1, 3]` em pé.
+O que este código faz: posiciona dois prismas — o padrão `[3, 2, 1]` à esquerda (largo e achatado) e `[1, 1, 3]` recolorido em vermelho translúcido à direita (fino e alto) — cada um com um rótulo no chão listando seus comprimentos de lado. Após a visão oblíqua pausar por 1.5s, ele orbita 90°, e quando chega ao lado você consegue ver claramente o "pilar alto" `[1, 1, 3]` em pé.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
@@ -153,8 +159,11 @@ Uma especialização de `Sphere`: uma pequena esfera de baixa resolução usada 
 Três esferas ampliadas: uma grande vermelha marca um ponto, e duas verdes comparam a suavidade da resolução muito baixa `(4, 2)` com a padrão `(8, 8)`.
 
 ```python
-from real_time_manim import ThreeDScene, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):
@@ -174,7 +183,7 @@ class Dot3DDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(1.5))   #hold 2.4s to compare resolutions
+        win.play(Wait(1.5))   #hold 1.5s to compare resolutions
         win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
                  smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
                  run_time=2.0)

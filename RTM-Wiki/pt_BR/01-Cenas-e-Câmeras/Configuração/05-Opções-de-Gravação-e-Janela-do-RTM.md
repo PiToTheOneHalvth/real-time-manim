@@ -1,6 +1,6 @@
 # Opções de Gravação e Janela do RTM
 
-O RTM não tem linha de comando `manim` e não lê o `config` do manim: a **gravação** é feita pelas duas funções em `real_time_manim.record` (`fast_record_scene` offline em velocidade máxima / `record_scene` ao vivo e visível) e a **janela, o quadro e a taxa de quadros** são determinados por `MLWindow(w, h, fps=...)`: padrão 1920×1080@60, e qualquer lado par de 320–7680 px (área ≤ 33,2 Mpx) e qualquer inteiro de 1 a 240 fps são aceitos. Esta página cobre os parâmetros centrais do próprio RTM, com um clipe para cada um.
+O RTM não tem linha de comando `manim` e não lê o `config` do manim: a **gravação** é feita pelas duas funções em `real_time_manim.record` (`fast_record_scene` offline em velocidade máxima / `record_scene` ao vivo e visível), e **janela, quadro e taxa de quadros** são definidos juntos por `MLWindow(w, h, hidden, fps=)` — padrão 1920×1080@60, qualquer lado par de 320–7680 px e inteiro de 1 a 240 fps. Os gravadores aceitam os mesmos `width=` / `height=` / `fps=` apenas para sobrescrever os da cena. Esta página cobre os parâmetros centrais do próprio RTM, com um clipe para cada.
 
 ## Parâmetros
 
@@ -18,7 +18,8 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | --- | --- | --- | --- |
 | `scene` | classe `Scene` / instância / callable sem argumentos | — (obrigatório) | a cena a executar. **Pode preencher**: uma classe de cena (mais comum), uma instância de cena, qualquer função que não receba argumentos (ver exemplo) |
 | `out_path` | `str \| None` | `None` → `~/Downloads/output.mp4` | o **caminho do arquivo** do `.mp4` de saída (não um template de diretório); subdiretórios são criados automaticamente; quando uma cena abre várias janelas, as janelas posteriores recebem `_partN` anexado |
-| `fps` | `int \| None` | `None` → 60 | taxa de quadros de saída, qualquer inteiro de 1 a 240. Ela também define o `-framerate` do codificador e a grade de quadros do play; um valor fora da matriz imprime uma linha de aviso, e valor não inteiro / <1 / >240 gera `OutputFormatError` (ver exemplo) |
+| `fps` | `int \| None` | `None` → a taxa da janela da cena (60, a menos que ela peça outra) | taxa de quadros de saída, qualquer inteiro de 1 a 240. Ela define tanto o `-framerate` do codificador quanto a grade de quadros de cada play; uma taxa fora do conjunto testado imprime um aviso, e valor não inteiro / <1 / >240 levanta `OutputFormatError` (ver exemplo) |
+| `width` / `height` | `int \| None` | `None` → os da cena | tamanho de saída; só é necessário para sobrescrever o `MLWindow(w, h)` da cena (qualquer lado par de 320–7680 px) |
 | `hidden` | `bool` | `True` | **Pode preencher** `True` (a janela nunca aparece, offline em velocidade máxima) / `False` (abre uma janela durante a renderização) |
 | `count_only` | `bool` | `False` | modo de sondagem: apenas conta quadros, sem captura, sem renderização na GPU, sem arquivos gravados |
 | `segment` | `tuple \| None` | `None` | `(start_frame, end_frame)` exporta um **diretório BMP** por intervalo de quadros (`out_path` se torna um diretório), em vez de um único MP4 |
@@ -28,7 +29,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS` muda o padrão) | processos worker, ver "Gravações paralelas" |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | ver "Parâmetros do codificador" | codificador e qualidade/taxa; padrão x264 `-crf 18 -preset fast` |
 
-**Retorna**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files` é a saída que realmente existe no disco (vazio quando `count_only`).
+**Retorna**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`; `files` é a saída que realmente existe no disco (vazio quando `count_only`), `elapsed` é o tempo de parede desta execução em segundos e `frames` a contagem de quadros de saída (`record_scene` retorna apenas as quatro primeiras chaves).
 
 **Gravações paralelas** (`jobs=N`) executam a cena em vários processos. Cada worker ainda precisa reconstruir os mobjects (cenas manim não são picklable), mas dados puros caros podem ser preparados uma vez: coloque-os em um `@classmethod prepare()` e leia com `prepared()`. O processo pai calcula uma vez e cada worker carrega o pickle.
 
@@ -36,7 +37,7 @@ Para não passar `jobs=` em cada chamada, defina a variável de ambiente: `expor
 
 Uma passada usa um núcleo de Python mais o codificador (~3 núcleos numa máquina de 16), então **dividir é o único interruptor que usa mais núcleos**. Medido numa cena de 1080 quadros: 14,0 s / 3,4 núcleos numa passada, 8,9 s / 8,5 núcleos com `RTM_JOBS=auto`.
 
-**Mas não ligue `jobs` em clipes curtos (medido)**: cada worker precisa reimportar e reconstruir a cena (uns 2–4 s), e o `jobs="auto"` já paga o custo da sondagem mesmo quando no fim decide "não dividir" (monta um `FrameServer` e roda alguns quadros para cronometrar). Por isso um clipe de 4 s / 240 quadros fica mais lento:
+**Mas não ligue `jobs` em clipes curtos (medido)**: cada worker precisa reimportar e reconstruir a cena (uns 2–4 s), e o `jobs="auto"` só divide a partir de 480 quadros (8 s a 60 fps), mas ainda assim paga o custo da sondagem (monta um `FrameServer` e roda alguns quadros para cronometrar) mesmo quando no fim decide *não* dividir. Por isso um clipe de 4 s / 240 quadros fica mais lento:
 
 | Configuração | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -72,11 +73,9 @@ class Film(Scene):
 A mesma cena gravada três vezes com três estilos de passagem diferentes: passe a classe (o RTM constrói uma instância por conta própria e executa `setup()`+`construct()`), passe uma instância, passe uma função que não recebe argumentos.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   # estilo de passagem: classe / instância / callable sem argumentos
@@ -89,7 +88,7 @@ class SceneFormDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,0.5s
+        win.play(Wait(0.5))   # espera 0.5s
         win.close()   # fecha a janela RTM
 
 
@@ -114,11 +113,9 @@ Quando você passa uma classe, o RTM constrói uma instância para você e execu
 `out_path` é simplesmente "onde o arquivo cai": dê o caminho do arquivo diretamente, subdiretórios inexistentes são criados automaticamente, e ele não passa pelo conjunto de templates de diretório `media_dir`.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -130,12 +127,10 @@ class OutPathDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,0.5s
+        win.play(Wait(0.5))   # espera 0.5s
         win.close()   # fecha a janela RTM
 
 
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   # out_path fornece o caminho do arquivo diretamente, subdiretórios são criados automaticamente
 ```
 
 O que este código faz: o conteúdo da cena é o mesmo do exemplo anterior, exceto que a chamada tem `out_path="clips/demo.mp4"` — a saída cai diretamente em `demo.mp4` sob o subdiretório `clips/`, e `clips/` é criado automaticamente se não existir.
@@ -154,11 +149,9 @@ O vídeo incorporado na página é este próprio arquivo (finalmente publicado, 
 A mesma cena pede `fps=30` e `fps=60` e grava um clipe para cada: **os dois saem na taxa pedida** — 30 fps dá 57 quadros, 60 fps dá 114 quadros, e a duração dos dois é 1,90 s. A grade de quadros (`ce_frame_count`) também é montada nessa taxa, então o avanço de `scene.time` e o ritmo da animação acompanham a taxa de quadros — não é o clipe de 60 fps acelerado ou desacelerado.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   #taxa pedida: com 30 sai mesmo 30 fps (a contagem de quadros é metade da de 60 fps)
@@ -171,7 +164,7 @@ class FpsDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,0.5s
+        win.play(Wait(0.5))   # espera 0.5s
         win.close()   # fecha a janela RTM
 
 
@@ -249,7 +242,6 @@ A única diferença em relação a `fast_record_scene` é uma coisa: **a janela 
 A mesma animação passa pela gravação ao vivo: uma janela visível aparece, ela toca até o fim pelo relógio de parede, e uma thread em segundo plano captura a tela e compõe um mp4.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -265,22 +257,10 @@ class RecordSceneDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,0.5s
+        win.play(Wait(0.5))   # espera 0.5s
         win.close()   # fecha a janela RTM
 
 
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # gravação ao vivo com janela visível: abre uma janela, executa em tempo real
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
-    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
-    except FileExistsError as exc:
-        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 O que este código faz: o conteúdo da cena é o mesmo de antes (o rótulo é trocado para `record_scene = live window`), mas a gravação passa por `record_scene` — você verá a janela realmente aparecer e tocar a animação até o fim, o console imprime `[Record] Recording to ... at 60 fps`, e ao final ele reporta `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -289,7 +269,7 @@ A temporização do vídeo de saída corresponde à reprodução real.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Configuration/assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
-> Nota: `record_scene` captura **quadro a quadro** — a thread de renderização lê o framebuffer uma vez por quadro desenhado e o envia direto ao codificador, então a contagem coincide com a renderização offline (medido nesta máquina: 114 quadros / 1,90 s). Precisa de uma janela visível; para saída exata e reproduzível sem janela, use `fast_record_scene`.
+> Nota: `record_scene` captura **quadro a quadro** — a thread de renderização lê o framebuffer uma vez por quadro desenhado e o envia direto ao codificador, então a contagem coincide com a renderização offline (medido nesta máquina: 114 quadros / 1,90 s). Precisa de uma janela visível e reproduz em tempo real; para saída exata por quadro e sem cabeça, use `fast_record_scene`.
 
 ### Parâmetros do codificador (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
 
@@ -323,13 +303,13 @@ No macOS, a gravação offline **já não passa pelo pipeline do ffmpeg por padr
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`** volta ao pipeline x264; os "parâmetros do codificador" acima só valem para o pipeline, não para o VT.
-- **`RTM_VT_BITRATE`** (padrão `12000000`) define a taxa de bits alvo do media engine.
+- **`RTM_VT_BITRATE`** (inteiro em bits/s, padrão `12000000`, ou seja, 12 Mbit/s) define a taxa de bits alvo do media engine.
 - Se a build não tiver `Vulkan_VTStart` (dylib antiga) ou a máquina não tiver codificador de hardware, **cai automaticamente** para o pipeline, sem erro.
 - Verificação de regressão: `python scripts/bench/mac_vt_verify.py` (hold congelado de 240 quadros, framemd5 igual com e sem present, pipe byte a byte igual).
 
 ### Chaves de execução (diagnóstico / camada estática / aviso de compilação)
 
-Estas chaves não entram na assinatura das funções: são variáveis de ambiente, e qualquer valor não vazio as ativa:
+Estas chaves não entram na assinatura das funções: são variáveis de ambiente; use os valores da tabela abaixo:
 
 | Variável de ambiente | Padrão | Efeito |
 | --- | --- | --- |
@@ -344,12 +324,14 @@ Estas chaves não entram na assinatura das funções: são variáveis de ambient
 #### `RTM_DIAGNOSTICS=1`: uma linha por `play`
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | Campo | Significado |
 | --- | --- |
-| `240f` / `1.79s` | quadros e tempo de parede deste `play` |
+| `240f` / `4.04s` | quadros e tempo de parede deste `play` |
+| `render=15.3ms` | tempo médio de renderização por quadro (`tl.render_at`: avaliação da cena + desenho) |
+| `write=1.5ms` | tempo médio de escrita por quadro (readback / alimentação do codificador / escrita de BMP) |
 | `static=on` / `off` | se a camada estática valeu neste trecho |
 | `mesh=0v` | vértices do maior lote de malha 3D deste trecho |
 | `tex_uploads` | quantas texturas foram enviadas neste trecho |
@@ -370,14 +352,13 @@ Benchmark de static nesta máquina (1200 quadrados + 8 rótulos + um quadrado gi
 ### `MLWindow(w, h, hidden, device)` (janela e quadro)
 
 ```python
-def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | Parâmetro | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
 | `w` | `int \| None` | `None` → 1920 | largura de saída (pixels). Qualquer par de 320–7680 é aceito; ímpar, <320, >7680 ou área >33,2 Mpx gera `OutputFormatError` |
-| `h` | `int \| None` | `None` → 1080 | altura de saída, idem; `w*h` define `config.frame_width = frame_height * w / h` |
-| `fps` | `int \| None` | `None` → 60 | taxa de quadros de saída, inteiro 1–240 (argumento nomeado) |
+| `h` | `int` | `1080` | altura da janela/framebuffer, igual à anterior |
 | `hidden` | `bool \| None` | `None` → segue o atributo de classe `_hidden_default` | **Pode preencher** `True` (constrói como janela oculta) / `False` / `None` (segue o padrão). Normalmente não é passado diretamente: `fast_record_scene(hidden=...)` já o definiu para você |
 | `device` | `int \| str \| None` | `None` → automático | qual placa usar, ver "Escolher a placa" abaixo |
 
@@ -413,14 +394,12 @@ Depois que a janela é criada, `win.scene = self` vincula a cena manim a ela, `w
 Os dois clipes pedem um tamanho cada (960×540 / 1080×1080), e a saída é exatamente esses dois tamanhos — a janela deixa de participar da decisão do tamanho de saída, e mostrar ou ocultar só influi em a janela aparecer ou não na área de trabalho. O trecho 1:1 também demonstra a nova regra de proporção: `frame_width` vira 8, e a centralização e o ponto de `to_edge(UP)` batem com o ManimCE.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   #parâmetros da janela: tamanho + se está oculta
+    SIZE = "MLWindow(960, 540)"   # o tamanho da janela é o tamanho da saída (lados pares, 320–7680)
     W, H = 960, 540   #tamanho da janela: pede quanto, sai quanto (lados pares, 320–7680)
 
     def construct(self):
@@ -431,7 +410,7 @@ class MLWindowDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=0.8)   # desenha o quadrado
         win.play(sq.animate.scale(1.2), run_time=0.6)   # aumenta o quadrado
-        win.play(Wait(0.5))   # espera 0,0.5s
+        win.play(Wait(0.5))   # espera 0.5s
         win.close()   # fecha a janela RTM
 
 

@@ -106,7 +106,7 @@ class ConfigToRtmDemo(Scene):
         win.play(Write(title), run_time=1.3)   # escreve o título
         for row in rows:   # traz as linhas de correspondência para a tela uma a uma
             win.play(FadeIn(row, shift=UP * 0.15), run_time=0.9)   # faz o fade in de uma linha
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

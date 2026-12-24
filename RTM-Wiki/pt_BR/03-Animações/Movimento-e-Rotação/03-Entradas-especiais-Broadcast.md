@@ -35,8 +35,11 @@ Herda de `Broadcast(LaggedStart) ← AnimationGroup`, de `animation/specialized.
 Um anel verde-azulado é copiado 6 vezes; as cópias crescem de forma escalonada a partir de um pequeno círculo e desaparecem, dando anel após anel de onda espalhando-se para fora.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, UP, \
-    DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
@@ -73,8 +76,11 @@ O que este código faz: coloca um anel grande sobre um ponto focal verde-azulado
 O segundo conjunto de parâmetros: 4 anéis, um início mais largo, terminando com 40% de opacidade, um escalonamento mais largo e `rate_func=smooth`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, LEFT, \
-    UP, DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):

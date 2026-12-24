@@ -24,8 +24,12 @@ Um cilindro com espessura, usado como uma "linha" no espaço 3D; `Arrow3D` é su
 Um segmento principal amarelo mais espesso, desenhado peça por peça com `Create`, com dois segmentos de referência construídos pelos métodos de classe `parallel_to` / `perpendicular_to`, orbitando 90° para mostrar a relação espacial.
 
 ```python
-from real_time_manim import ThreeDScene, Line3D, Text, \
-    GREY_B, YELLOW, UP, DOWN, DEGREES, Create
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Line3DDemo(ThreeDScene):
@@ -41,9 +45,9 @@ class Line3DDemo(ThreeDScene):
         self.add(para, perp)   # primeiro adiciona os dois segmentos de referência à cena
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma visão oblíqua
         win.play(Create(line), run_time=1.5)   # desenha o segmento principal peça por peça
-        win.play(Wait(1.0))   # pausa de 0,7.0 s para ver a relação paralelo/perpendicular
+        win.play(Wait(1.0))   # pausa de 1.0 s para ver a relação paralelo/perpendicular
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
-        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
+        win.play(Wait(1.6))   # pausa de 1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -52,7 +56,7 @@ O que este código faz: primeiro posiciona os dois segmentos de referência.
 - Um é construído com `Line3D.parallel_to(segmento principal, point=..., length=4)`, passando pelo ponto dado e paralelo ao segmento principal.
 - O outro é construído com `perpendicular_to` e é perpendicular ao segmento principal.
 
-Em seguida, `Create` desenha o segmento principal amarelo peça por peça do início ao fim; após uma pausa de 0,5 s, ele orbita 90°, confirmando de lado que a relação paralelo/perpendicular dos três segmentos vale no espaço 3D.
+Em seguida, `Create` desenha o segmento principal amarelo peça por peça do início ao fim; após uma pausa de 1.0 s, ele orbita 90°, confirmando de lado que a relação paralelo/perpendicular dos três segmentos vale no espaço 3D.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01b-Basic-3D-Objects-Advanced-line3d.mp4" controls width="560"></video>
 
@@ -86,8 +90,12 @@ Uma seta 3D composta por uma haste cilíndrica + uma ponta cônica (uma subclass
 A seta branca padrão contrastada com uma seta vermelha de "cone grande" (`height=0.6`, `base_radius=0.18`), com um rótulo que acompanha a ponta, feito a partir das coordenadas da ponta lidas por `get_end()`.
 
 ```python
-from real_time_manim import ThreeDScene, Arrow3D, Text, \
-    GREY_B, RED, YELLOW, UP, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Arrow3DDemo(ThreeDScene):
@@ -109,9 +117,9 @@ class Arrow3DDemo(ThreeDScene):
         tip.move_to([0, -3.1, 0])   #bottom centre
         print("arrow tip:", a.get_end())   # também imprime uma cópia no console
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(1.5))   # pausa de 0,8 s para ver as duas setas
+        win.play(Wait(1.5))   # pausa de 1.5 s para ver as duas setas
         self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
-        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
+        win.play(Wait(1.6))   # pausa de 1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -150,8 +158,12 @@ Um cone definido por um raio da base e uma altura (uma subclasse de `Surface`), 
 À esquerda, um cone padrão com o disco da base (`show_base=True`); à direita, um cone em forma de leque cortado por `u_min=0.5` (topo truncado) + `v_range=(0, PI)` (apenas meia volta).
 
 ```python
-from real_time_manim import ThreeDScene, Cone, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConeDemo(ThreeDScene):
@@ -173,9 +185,9 @@ class ConeDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(1.5))   # pausa de 0,8 s para ver a diferença de forma
+        win.play(Wait(1.5))   # pausa de 1.5 s para ver a diferença de forma
         self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
-        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
+        win.play(Wait(1.6))   # pausa de 1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 
@@ -219,8 +231,12 @@ Um cilindro com `direction` como seu eixo central (uma subclasse de `Surface`), 
 À esquerda, o cilindro padrão (com tampas superior e inferior); à direita, `show_ends=False` + `v_range=(0, PI)` meia volta da lateral + `direction=RIGHT` deitado na horizontal.
 
 ```python
-from real_time_manim import ThreeDScene, Cylinder, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CylinderDemo(ThreeDScene):
@@ -243,9 +259,9 @@ class CylinderDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma visão oblíqua
-        win.play(Wait(1.5))   # pausa de 0,8 s para ver a diferença de forma
+        win.play(Wait(1.5))   # pausa de 1.5 s para ver a diferença de forma
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
-        win.play(Wait(1.6))   # pausa de 0,1.6 s e termina
+        win.play(Wait(1.6))   # pausa de 1.6 s e termina
         win.close()   # fecha a janela RTM
 ```
 

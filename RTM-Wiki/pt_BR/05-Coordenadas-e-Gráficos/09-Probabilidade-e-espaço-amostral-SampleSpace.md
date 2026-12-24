@@ -60,7 +60,8 @@ Um bloco retangular 2D de "espaço amostral" (a caixa usada em vídeos de probab
 import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -78,7 +79,7 @@ class VerticalDemo(Scene):
             vect=RIGHT)   #parâmetro "vect": direção da divisão
         poly.add_title("Sample space")   #"add_title": título acima da caixa
         win.play(Create(poly), run_time=1.5)   #desenha a caixa e os blocos divididos
-        win.play(Wait(1.0))   #aguarda 1.7s
+        win.play(Wait(1.0))   #aguarda 1.0s
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #anexa uma chave à esquerda do bloco 0
         t0 = b0.get_text("0.37")   #"get_text": o rótulo ao lado da chave
@@ -108,10 +109,10 @@ O que este código faz:
 `divide_horizontally` é a versão horizontal da mesma lógica; o resultado é armazenado em `grid.horizontal_parts`. O exemplo fornece apenas `[0.4, 0.25]`; os 0.35 restantes são preenchidos automaticamente como um terceiro bloco.
 
 ```python
-import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -129,7 +130,7 @@ class HorizontalDemo(Scene):
             vect=DOWN)   #parâmetro "vect": direção da divisão
         grid.add_title("horizontal division")   #o título indica o método de divisão (não coloque `_` no Tex)
         win.play(Create(grid), run_time=1.5)   #desenha os três blocos
-        win.play(Wait(1.0))   #aguarda 1.7s
+        win.play(Wait(1.0))   #aguarda 1.0s
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #uma chave à esquerda de cada linha

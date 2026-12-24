@@ -23,9 +23,6 @@ Adiciona um **destaque de fundo** à tabela no lugar e retorna a própria tabela
 #### Exemplo: duas células, duas cores, adicionando `fill_opacity`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -33,7 +30,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class HighlightDemo(Scene):
     def construct(self):
@@ -89,9 +87,6 @@ Retorna o **polígono** da célula (`Polygon`), que pode ser colorido ou animado
 #### Exemplo: extraindo uma célula e colorindo-a por conta própria
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -99,7 +94,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class GetCellDemo(Scene):
     def construct(self):
@@ -156,9 +152,6 @@ Retorna um objeto **retângulo de fundo** (ele não se adiciona à tabela; faça
 #### Exemplo: obtendo o bloco de fundo e fazendo fade in
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -166,7 +159,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class GetCellDemo(Scene):
     def construct(self):
@@ -226,9 +220,6 @@ Retorna um **`AnimationGroup`** para entregar diretamente a `win.play(...)` — 
 #### Exemplo: o `create()` padrão e `create(lag_ratio=0.15, line_animation=Write)`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -236,7 +227,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class CreateDemo(Scene):
     def construct(self):
@@ -249,7 +241,7 @@ class CreateDemo(Scene):
         t1 = Table([["a", "b"], ["c", "d"]], include_outer_lines=True,
                    element_to_mobject=Text, element_to_mobject_config={"font_size": 32})
         t1.scale(0.8).move_to([0, 0.8, 0])
-        win.play(t1.create(), FadeIn(cap("create() (default animation)", t1)), run_time=1.2)
+        win.play(t1.create(), FadeIn(cap("create() (default animation)", t1)), run_time=2.0)
 
         # —— lag_ratio / line_animation / label_animation podem ser substituídos ——
         t2 = Table([["1", "2"], ["3", "4"]], include_outer_lines=True,

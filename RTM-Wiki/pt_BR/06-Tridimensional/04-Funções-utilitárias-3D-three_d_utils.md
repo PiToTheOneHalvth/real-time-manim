@@ -26,12 +26,16 @@ Quatro funções de consulta de canto/ponto final: as coordenadas do canto inici
 Pega uma face de um cubo translúcido, marca seu canto inicial (esfera vermelha) e canto final (esfera amarela), e imprime no console os pontos finais do gradiente e as normais inicial/final.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Dot3D, Arrow3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_start_corner, get_3d_vmob_end_corner, \
-    get_3d_vmob_end_corner_index, \
-    get_3d_vmob_gradient_start_and_end_points, \
-    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
@@ -60,7 +64,7 @@ class CornersDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(1.5))   # pausa de 2.4s para ver os marcadores
+        win.play(Wait(1.5))   # pausa de 1.5s para ver os marcadores
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
         win.play(Wait(1.6))   # pausa de 1.6s e termina
         win.close()   # fecha a janela RTM
@@ -99,9 +103,16 @@ Consulta a normal unitária em qualquer posição por índice de âncora; os doi
 Pega as âncoras inicial / central / final de uma face lateral de um cubo e desenha uma seta de normal verde perpendicular à face em cada uma.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, VGroup, Arrow3D, Text, \
-    GREEN, GREY_B, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_end_corner_index, get_3d_vmob_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):
@@ -125,7 +136,7 @@ class FaceNormalsDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(1.5))   # pausa de 2.4s para ver as três setas de normal
+        win.play(Wait(1.5))   # pausa de 1.5s para ver as três setas de normal
         self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
         win.play(Wait(1.6))   # pausa de 1.6s e termina
         win.close()   # fecha a janela RTM

@@ -42,7 +42,6 @@ Cresce **a partir do centro enquanto gira**: a implementação do RTM escreve `_
 `GrowArrow` (`point_color=RED`, a seta cresce do seu início em direção à ponta) e `SpinInFromNothing` (`angle=2*PI` uma volta extra completa + `point_color=BLUE`, contrastado com a pequena rotação no `angle=PI/2` padrão).
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     GOLD,
@@ -72,7 +71,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_01b_Arrows_and_Spin_In(Scene):
     def construct(self):
@@ -127,12 +125,6 @@ class Page_01b_Arrows_and_Spin_In(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01b_Arrows_and_Spin_In,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Arrows-and-Spin-In.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 O que este código faz: três segmentos em sequência.

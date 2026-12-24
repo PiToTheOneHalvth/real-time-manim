@@ -61,7 +61,7 @@ class ImplicitDemo(Scene):
         ).arrange(RIGHT, buff=0.06).to_edge(DOWN)   # rótulo resumindo os parâmetros
         win.play(Create(ax), FadeIn(lab), run_time=1.2)   # o sistema de coordenadas e o rótulo entram juntos
         win.play(Create(circle), run_time=2.0)   # desenha a circunferência implícita
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -145,7 +145,7 @@ class LabelsDemo(Scene):
         t_label = ax.get_T_label(x_val=2.2, graph=curve,   # "get_T_label": o grupo de marcadores em x=4
                                  label="x-value")   # triângulo + linha vertical + rótulo de texto
         win.play(FadeIn(t_label), run_time=1.0)   # o grupo de marcadores T aparece em fade
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -261,7 +261,7 @@ class SecantDemo(Scene):
                                           dx_label="dx", dy_label="dy",   # parâmetros "dx_label"/"dy_label": rótulos ao lado das linhas
                                           secant_line_color=GREEN, secant_line_length=4)   # parâmetros "secant_line_color"/"secant_line_length": estilo da linha secante
         win.play(FadeIn(group), run_time=1.5)   # o grupo da secante aparece em fade
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

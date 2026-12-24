@@ -44,10 +44,10 @@ class AddSoundDemo(Scene):
         self.add_sound(beep, time_offset=0.5, gain=self.GAIN)   #um bipe 0,7.0s após o início (mais alto)
         dot = Circle(radius=0.9, color=ORANGE)   #um círculo
         self.add(dot)   #coloca o círculo na tela
-        win.play(Create(dot), run_time=1.0)   #desenha este círculo ao longo de 1,0.0s
+        win.play(Create(dot), run_time=1.0)   #desenha este círculo ao longo de 1.0s
         self.add_sound(beep, time_offset=0, gain=0)   #mais um bipe agora mesmo (em 1,0.0s), sem ganho, como controle
         win.play(Indicate(dot), run_time=0.6)   #Indicate no círculo para enfatizá-lo, marcando o tempo com o segundo som
-        win.play(Wait(0.6))   #espera 0,0.6s, deixando espaço para o final do som
+        win.play(Wait(0.6))   #espera 0.6s, deixando espaço para o final do som
         win.close()   #fecha a janela RTM
 ```
 

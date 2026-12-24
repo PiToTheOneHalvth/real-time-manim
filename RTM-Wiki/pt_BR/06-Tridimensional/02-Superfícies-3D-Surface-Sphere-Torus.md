@@ -34,9 +34,12 @@ Uma superfície paramétrica de rampa em espiral, tabuleiro de xadrez azul por p
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -51,17 +54,17 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # baixa resolução: mantém o tempo de renderização baixo enquanto as faces permanecem legíveis
         self.add(surf)   # adiciona a superfície à cena
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(1.5))   # pausa de 0,8s para ver o tabuleiro de xadrez azul padrão
+        win.play(Wait(1.5))   # pausa de 1.5s para ver o tabuleiro de xadrez azul padrão
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # método: recolore o tabuleiro de xadrez no lugar
-        win.play(Wait(1.2))   # pausa de 0,6s para ver as novas cores
+        win.play(Wait(1.2))   # pausa de 1.2s para ver as novas cores
         self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
-        win.play(Wait(1.6))   # pausa de 0,1.6s e finaliza
+        win.play(Wait(1.6))   # pausa de 1.6s e finaliza
         win.close()   # fecha a janela RTM
 ```
 
 O que este código faz: ele define uma rampa em espiral com `lambda u, v` — `u` dá uma volta completa definindo o azimute enquanto a altura sobe como `u * 0.5`, e `v` define o comprimento do "raio" do raio interno 0.3 ao externo 1.8. Com `resolution=(16, 8)` ela é cortada em células de baixa resolução, então as células ficam nítidas e a renderização permanece rápida.
 
-Ele pausa 0,8s para mostrar o tabuleiro de xadrez azul padrão, depois `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` a recolore para um esquema alternado verde/amarelo no lugar e, por fim, orbita 90° para mostrar a forma 3D da rampa.
+Ele pausa 1.5s para mostrar o tabuleiro de xadrez azul padrão, depois `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` a recolore para um esquema alternado verde/amarelo no lugar (mantendo por 1.2s), e por fim orbita 90° para mostrar a forma 3D da rampa.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Uma esfera padrão; altere `u_range` (azimute) / `v_range` (ângulo polar) para 
 Uma esfera completa vs o hemisfério superior (calota esférica) recortado por `v_range=(0, PI/2)`, orbitando 90° para mostrar a borda do corte.
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -126,9 +132,9 @@ class SphereDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(1.5))   # pausa de 0,8s para ver o formato da calota esférica
+        win.play(Wait(1.5))   # pausa de 1.5s para ver o formato da calota esférica
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
-        win.play(Wait(1.6))   # pausa de 0,1.6s e finaliza
+        win.play(Wait(1.6))   # pausa de 1.6s e finaliza
         win.close()   # fecha a janela RTM
 ```
 
@@ -160,8 +166,11 @@ Um anel/toro em forma de boia salva-vidas; `major_radius` é o raio do anel e `m
 Um anel completo vs o meio tubo recortado por `v_range=(0, PI)` (fatiado ao meio na seção transversal do tubo), orbitando 90° para mostrar a seção transversal.
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -183,9 +192,9 @@ class TorusDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # define uma vista oblíqua
-        win.play(Wait(1.5))   # pausa de 0,8s para ver a seção transversal do meio tubo
+        win.play(Wait(1.5))   # pausa de 1.5s para ver a seção transversal do meio tubo
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # anima uma órbita de 90°
-        win.play(Wait(1.6))   # pausa de 0,1.6s e finaliza
+        win.play(Wait(1.6))   # pausa de 1.6s e finaliza
         win.close()   # fecha a janela RTM
 ```
 
@@ -265,23 +274,8 @@ win.set_mesh(mesh)
 | `len(mesh)` / `mesh.quad_count` | número de quads |
 
 `from_surface` aceita faces opacas com preenchimento plano e 3–4 cantos. Uma face sombreada (`shade_in_3d=True`), um preenchimento translúcido ou um contorno visível levantam `ValueError` com o índice da face problemática; passe `ignore_strokes=True` para descartar contornos deliberadamente (um aviso). O pré-processamento é um snapshot: ele não acompanha transformações ou mudanças de cor posteriores da `Surface` — reconstrua-o, ou edite os arrays e chame `mark_geometry_dirty()`.
-Anexe-a à janela:
 
-| Método | Significado |
-| --- | --- |
-| `win.set_mesh(mesh)` | envia a malha deste quadro (um `MeshBatch`, um `MeshGroup` ou uma lista de lotes); `None` é o mesmo que `clear_mesh()` |
-| `win.clear_mesh()` | desanexa a malha e retorna ao pintor |
-| `MeshGroup(*batches)` | vários lotes desenhados como uma única malha, na ordem da lista |
-
-Um `MeshGroup` permite que partes independentes tenham sua própria geometria sem acrescentar nos arrays umas das outras:
-
-```python
-terrain, markers = MeshBatch(), MeshBatch()
-win.set_mesh(MeshGroup(terrain, markers))       # ou win.set_mesh([terrain, markers])
-```
-
-A ordem da lista é a ordem de desenho, o que importa para quads translúcidos; quads opacos são resolvidos por pixel pelo buffer de profundidade.
-
+A malha substitui o pintor para essa superfície, então não faça `self.add(surf)` também. Para mover ou animar a geometria, use o `MeshMobject` abaixo: ele é um mobject de cena, então `shift`/`rotate`/`.animate` editam a malha. Uma `Surface` sombreada padrão usa `MeshMobject.from_surface(surf, shade=True)`.
 
 ### Animando a malha: `MeshMobject`
 
@@ -311,6 +305,24 @@ self.play(mesh.animate.shift(RIGHT * 2))
 - A malha é gravada antes das primitivas do pintor, então sobreposições 2D permanecem por cima; outros mobjects 3D são pintados depois da malha independentemente da profundidade (veja Limitações).
 - Um `Transform` entre dois `MeshMobject`s que altera as cores por canto as interpola; uma transformação apenas de geometria mantém o cache de projeção.
 - `shade=True` aceita as faces padrão com `shade_in_3d=True` e pré-processa a iluminação de face em dois estágios do manim: a luz do mundo é lida no primeiro quadro com uma câmera 3D, os dois tons sombreados são distribuídos pelos quatro cantos do quad, e a grade então os interpola como o gradiente por face do pintor. Transformações aplicadas antes desse quadro (`shift`/`rotate`/`scale`) são incluídas — as tangentes de sombreamento são reconstruídas a partir dos cantos atuais, então isso corresponde a pré-processar a superfície transformada. A iluminação é atualizada quando os vértices da malha ou a luz do mundo mudam, então transformações e movimentos de luz posteriores também são acompanhados; uma transformação apenas de cor mantém suas cores interpoladas, e um movimento de câmera sozinho não refaz o sombreamento (o sombreamento é independente da câmera). Sem uma câmera 3D, a face mantém sua cor de preenchimento plana.
+
+Anexe-a à janela:
+
+| Método | Significado |
+| --- | --- |
+| `win.set_mesh(mesh)` | envia a malha deste quadro (um `MeshBatch`, um `MeshGroup` ou uma lista de lotes); `None` é o mesmo que `clear_mesh()` |
+| `win.clear_mesh()` | desanexa a malha e retorna ao pintor |
+| `MeshGroup(*batches)` | vários lotes desenhados como uma única malha, na ordem da lista |
+
+Um `MeshGroup` permite que partes independentes tenham sua própria geometria sem acrescentar nos arrays umas das outras:
+
+```python
+terrain, markers = MeshBatch(), MeshBatch()
+win.set_mesh(MeshGroup(terrain, markers))       # ou win.set_mesh([terrain, markers])
+```
+
+A ordem da lista é a ordem de desenho, o que importa para quads translúcidos; quads opacos são resolvidos por pixel pelo buffer de profundidade.
+
 
 ### Malhas iluminadas (`lit=True`)
 
@@ -357,6 +369,10 @@ Sua profundidade de unidade de pintura (a mesma chave no espaço da câmera que 
 ### Profundidade automática (experimental)
 
 Desde o RTM 2.0.3, uma `Surface` elegível pode usar o buffer de profundidade sem escrever `MeshBatch` à mão:
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"
