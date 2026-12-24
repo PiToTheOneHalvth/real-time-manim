@@ -92,7 +92,6 @@ AddTextWordByWord(text_mobject, run_time=None, time_per_char=0.06, **kwargs)
 पेज क्लिप AddTextLetterByLetter → RemoveTextLetterByLetter को उसी क्रम में दर्शाता है, प्रत्येक का एक सेगमेंट, और स्क्रीन पर हर पैरामीटर लेबल किया गया है।
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -116,7 +115,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  फ़ाइल के अंत में __main__ द्वारा उपयोग किया जाता है
 
 
 class Page_01_Writing_and_Unwriting(Scene):
@@ -183,11 +181,6 @@ class Page_01_Writing_and_Unwriting(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01_Writing_and_Unwriting,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Writing-and-Unwriting.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: यह पहले शीर्षक लिखता है, फिर टाइपिंग के दो सेगमेंट प्रदर्शित करता है।

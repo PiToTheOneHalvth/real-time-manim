@@ -41,8 +41,10 @@ def increment_value(d_value: float) -> Self
 शीर्ष पर एक readout tracker का मान वास्तविक समय में दिखाता है: 0→5 एनिमेट करें, -2 एनिमेट करें, तुरंत बदलने के लिए `+= 2`; फिर विभिन्न अंकगणितीय परिणाम प्रिंट किए जाते हैं (उनमें से सभी **नई ऑब्जेक्ट** हैं)।
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
@@ -92,8 +94,10 @@ def interpolate(mobject1: Mobject, mobject2: Mobject, alpha: float,
 4 तक एनिमेट करने के बाद, `interpolate(ValueTracker(0), ValueTracker(2), 0.5)` मान को तुरंत 1.0 पर सेट कर देता है (0 और 2 का मध्यबिंदु) — readout एक ही फ़्रेम में कूद जाता है।
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP, straight_path
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -142,8 +146,10 @@ def ComplexValueTracker(value: float = 0, **kwargs: Any) -> None
 `ComplexValueTracker(-2 + 1j)` से शुरू करके, एक नीला बिंदु updater के साथ सीधे `ct.points` का अनुसरण करता है; `animate.set_value(3 + 2j)` बिंदु को (-2, 1) से (3, 2) तक सहजता से ले जाता है।
 
 ```python
-from real_time_manim import Scene, Dot, ComplexValueTracker, \
-    BLUE
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
@@ -169,7 +175,7 @@ class ComplexDemo(Scene):
 
 यह कोड क्या करता है: `ComplexValueTracker(-2 + 1j)` अपना मान point निर्देशांकों में `[real, imaginary, 0]` के रूप में संग्रहीत करता है, और नीले बिंदु का updater सीधे `move_to(ct.points)` कॉल करता है — complex संख्या वस्तुतः स्क्रीन निर्देशांक ही है।
 
-`ct.animate.set_value(3 + 2j)` एक सेकंड में वास्तविक भाग को -2 से 3 तक और काल्पनिक भाग को 1 से 2 तक खींच ले जाता है, और नीला बिंदु एक सीधी रेखा के अनुदिश सहजता से ऊपर-दाईं ओर उड़ जाता है; मान परिवर्तन पूरा होने पर अनुसरण रोक दिया जाता है और `ct.get_value()` (`3+2j`) प्रिंट होता है।
+`ct.animate.set_value(3 + 2j)` 1.7 सेकंड में वास्तविक भाग को -2 से 3 तक और काल्पनिक भाग को 1 से 2 तक खींच ले जाता है, और नीला बिंदु एक सीधी रेखा के अनुदिश सहजता से ऊपर-दाईं ओर उड़ जाता है; मान परिवर्तन पूरा होने पर अनुसरण रोक दिया जाता है और `ct.get_value()` (`3+2j`) प्रिंट होता है।
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/10-ValueTracker-complex.mp4" controls width="560"></video>
 

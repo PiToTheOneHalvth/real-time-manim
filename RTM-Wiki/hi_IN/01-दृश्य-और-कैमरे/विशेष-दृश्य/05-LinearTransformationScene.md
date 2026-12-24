@@ -33,8 +33,15 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 चार क्लिप, प्रत्येक कंस्ट्रक्टर पैरामीटर का एक चरण बदलती है: डिफ़ॉल्ट स्टेजिंग, `show_coordinates=True`, दोनों तल बंद (केवल आधार सदिश शेष), और `leave_ghost_vectors=True` (घोस्ट देखने के लिए एक शियर के साथ)।
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorBase(LinearTransformationScene):
@@ -115,8 +122,15 @@ def apply_inverse_transpose(self, t_matrix: np.ndarray | list | tuple, **kwargs:
 एक शियर मैट्रिक्स चार चरणों से गुजरता है: apply (क्षैतिज शियर) → पूर्ववत करने के लिए invert → transpose (ऊर्ध्वाधर शियर बनते हुए) → पूर्ववत करने के लिए inverse transpose। लगातार चार play, और ग्रिड जिस दिशा में बदलती है वह आँख से दिखती है।
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट तुरंत बदलें
@@ -138,15 +152,15 @@ class ApplyDemo(LinearTransformationScene):
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
         self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # क्षैतिज शियर: पूरी ग्रिड ऊपर और दाएँ झुकती है
-        win.play(Wait(1.0))   # 1.7s रोकें
+        win.play(Wait(1.0))   # 1.0s रोकें
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
         self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # M का व्युत्क्रम लागू करें, पिछला चरण पूर्ववत होता है
-        win.play(Wait(1.0))   # 1.7s रोकें
+        win.play(Wait(1.0))   # 1.0s रोकें
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
         self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # M पास करें, इसका परिवर्त लागू होता है (ऊर्ध्वाधर शियर)
-        win.play(Wait(1.0))   # 1.7s रोकें
+        win.play(Wait(1.0))   # 1.0s रोकें
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
         self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # inverse transpose लागू करें, मूल ग्रिड पर वापस
@@ -191,9 +205,16 @@ def apply_function(self, function: MappingFunction, added_anims: list[Animation]
 ```python
 import math
 import numpy as np
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट तुरंत बदलें
@@ -225,7 +246,7 @@ class NonlinearDemo(LinearTransformationScene):
 
         say(cap, "apply_nonlinear_transformation(swirl)")
         self.apply_nonlinear_transformation(swirl, run_time=2.5)   # पहले तल को उपविभाजित करें, फिर फ़ंक्शन लागू करें
-        win.play(Wait(1.2))   # 2.0s रोकें
+        win.play(Wait(1.2))   # 1.2s रोकें
 
         say(cap, "apply_function(squash)")
         self.apply_function(squash, run_time=2.5)   # फ़ंक्शन को सीधे हर बिंदु पर लागू करें
@@ -287,17 +308,17 @@ def add_transformable_label(self, vector: Vector, label: MathTex | str, transfor
 ऊपर की पद्धतियाँ एक पूरी "रैखिक बीजगणित कक्षा" में शृंखलाबद्ध हैं: शीर्षक → इकाई वर्ग → सदिश → निर्देशांक मैट्रिक्स → पुनर्लेखनी-योग्य लेबल → 90° घुमाएँ, सब एक-दूसरे से जुड़े हुए।
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, DOWN, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # एनिमेशन समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट तुरंत बदलें
-    old_bg = getattr(cap, "background_rectangle", None)
-    if old_bg is not None:
-        cap.remove(old_bg)
-    cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # केवल ComposeDemo के लिए: add_title के लिए ऊपर जगह बनाने हेतु कैप्शन नीचे रखें
     old_bg = getattr(cap, "background_rectangle", None)
@@ -320,25 +341,25 @@ class ComposeDemo(LinearTransformationScene):
         self.add_title("Linear Transformation",   # बड़ा शीर्ष शीर्षक (स्वतः बैकग्राउंड बार पाता है और फ़ोरग्राउंड लेयर में शामिल होता है)
                        scale_factor=0.9, animate=True)   # animate=True के साथ यह आंतरिक रूप से Write चलाता है
         self.title.background_rectangle.set_fill(opacity=1.0)
-        win.play(Wait(1.3))   # 2.1s रोकें
+        win.play(Wait(1.3))   # 1.3s रोकें
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # इकाई वर्ग बनाएँ (DrawBorderThenFill)
-        win.play(Wait(1.0))   # 1.7s रोकें
+        win.play(Wait(1.0))   # 1.0s रोकें
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # एक सदिश जोड़ें और इसे moving_vectors में पंजीकृत करें
-        win.play(Wait(1.2))   # 2.0s रोकें
+        win.play(Wait(1.2))   # 1.2s रोकें
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # कॉलम-मैट्रिक्स निर्देशांक लिखें
-        win.play(Wait(1.2))   # 2.0s रोकें
+        win.play(Wait(1.2))   # 1.2s रोकें
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # रूपांतरण पर स्वतः पुनर्लिखित होने वाला लेबल
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(1.2))   # 2.0s रोकें
+        win.play(Wait(1.2))   # 1.2s रोकें
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
         self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # 90° घुमाएँ: वर्ग ऊर्ध्वाधर हो जाता है, लेबल मैट्रिक्स के साथ पुनर्लिखित होता है

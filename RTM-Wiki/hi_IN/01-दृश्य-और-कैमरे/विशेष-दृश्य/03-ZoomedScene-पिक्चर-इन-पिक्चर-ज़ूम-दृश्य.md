@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 वही दृश्य और वही एनिमेशन-समूह, केवल चार कंस्ट्रक्टर पैरामीटर बदले हुए: डिफ़ॉल्ट चरण (`0.15`, `3×3`, ऊपर-दाएँ) और एक अधिक कठोर चरण (`0.08`, `4×2.5`, नीचे-बाएँ)।
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming
@@ -64,7 +66,7 @@ class ZoomBase(ZoomedScene):
         self.add(cap)   # add it to the scene (in a 2D scene text is pinned to the screen by default)
         self.activate_zooming(animate=False)   # switch zooming on: the small window appears instantly, no animation
         self.zoomed_camera.frame.move_to(target)   # put the magnifier's view frame over the target
-        win.play(Wait(1.5))   # pause 2.4s to see the zoomed result
+        win.play(Wait(1.5))   # pause 1.5s to see the zoomed result
         win.play(target.animate.shift(RIGHT * 1.2), run_time=2.0)   # move the target right, out of the view frame
         win.play(self.zoomed_camera.frame.animate.move_to(target), run_time=1.5)   # the view frame follows it
         win.play(Wait(1.6))   # pause 1.6s and finish
@@ -106,8 +108,10 @@ def activate_zooming(self, animate: bool = False) -> None:
 वही दृश्य, केवल `animate` पैरामीटर बदला हुआ, दो क्लिप के रूप में चलाया गया: तत्काल प्रकट होना बनाम प्रवेश एनिमेशन के साथ।
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming
@@ -178,8 +182,10 @@ def get_zoom_factor(self) -> float:
 `activate_zooming(animate=True)` के अंदर के तीन चरण हाथ से करें, गति-नियंत्रण पूरी तरह अपने हाथ में रखें, और अंत में `get_zoom_factor()` प्रिंट करें।
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming

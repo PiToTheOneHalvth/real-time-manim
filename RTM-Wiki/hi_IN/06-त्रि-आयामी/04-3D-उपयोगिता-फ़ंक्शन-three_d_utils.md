@@ -26,12 +26,16 @@ get_3d_vmob_end_corner_index(vmob: VMobject) -> int
 एक पारभासी क्यूब का एक फलक लेता है, उसके प्रारंभ कोने (लाल गोला) और अंत कोने (पीला गोला) को चिह्नित करता है, और ग्रेडिएंट अंतिम-बिंदु तथा प्रारंभ/अंत अभिलंब कंसोल पर प्रिंट करता है।
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Dot3D, Arrow3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_start_corner, get_3d_vmob_end_corner, \
-    get_3d_vmob_end_corner_index, \
-    get_3d_vmob_gradient_start_and_end_points, \
-    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
@@ -60,7 +64,7 @@ class CornersDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # मार्कर देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # मार्कर देखने के लिए 1.5s रोकें
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° की परिक्रमा एनिमेट करें
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
@@ -99,9 +103,16 @@ get_3d_vmob_end_corner_unit_normal(vmob: VMobject) -> Vector3D
 क्यूब के पार्श्व फलक के प्रारंभ/मध्य/अंत एंकर लेता है और प्रत्येक पर फलक के लंबवत एक हरा अभिलंब तीर खींचता है।
 
 ```python
-from real_time_manim import ThreeDScene, Cube, VGroup, Arrow3D, Text, \
-    GREEN, GREY_B, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_end_corner_index, get_3d_vmob_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):
@@ -125,7 +136,7 @@ class FaceNormalsDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # तीन अभिलंब तीर देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # तीन अभिलंब तीर देखने के लिए 1.5s रोकें
         self.move_camera(theta=-120 * DEGREES, run_time=2.0)   # 90° की परिक्रमा एनिमेट करें
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें

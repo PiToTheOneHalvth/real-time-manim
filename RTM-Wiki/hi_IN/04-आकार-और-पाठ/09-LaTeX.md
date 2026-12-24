@@ -24,9 +24,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### उदाहरण: फ़ॉन्ट आकार / रंग / वातावरण बदलना
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -34,7 +31,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class TexDemo(Scene):
     def construct(self):
@@ -87,9 +85,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### उदाहरण: एक संपूर्ण सूत्र स्ट्रिंग / स्पष्ट भागों को रंगना / समग्र शैली
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -97,7 +92,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class MathTexDemo(Scene):
     def construct(self):
@@ -115,7 +111,7 @@ class MathTexDemo(Scene):
         m2[0].set_color(RED)
         m2[2].set_color(GREEN)
         m2[4].set_color(BLUE)
-        win.play(Write(m2), FadeIn(cap("each part coloured separately", m2)), run_time=0.8)
+        win.play(Write(m2), FadeIn(cap("each part coloured separately", m2)), run_time=1.5)
 
         # —— color / font_size: समग्र शैली ——
         m3 = MathTex(r"\int_0^1 x^2\,dx = \frac{1}{3}", font_size=44,
@@ -149,9 +145,6 @@ def __init__(self, tex_string: str, font_size: float = 48, color: ParsableManimC
 #### उदाहरण: एक योग / पूरी स्ट्रिंग को रंगना / फ़ॉन्ट आकार बड़ा करना
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -159,7 +152,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class SingleStringDemo(Scene):
     def construct(self):
@@ -171,12 +165,12 @@ class SingleStringDemo(Scene):
         # —— केवल एकल स्ट्रिंग लेता है: कोई भाग विभाजन नहीं, सबसे हल्का सूत्र ऑब्जेक्ट ——
         s1 = SingleStringMathTex(r"\sum_{i=1}^{n} i = \frac{n(n+1)}{2}",
                                  font_size=44).move_to([0, 1.2, 0])   # "tex_string" पैरामीटर
-        win.play(Write(s1), FadeIn(cap("SingleStringMathTex(sum)", s1)), run_time=0.8)
+        win.play(Write(s1), FadeIn(cap("SingleStringMathTex(sum)", s1)), run_time=1.5)
 
         # —— MathTex से अंतर: इसमें एक ही भाग होता है, इसलिए भाग द्वारा प्राप्त नहीं किया जा सकता ——
         s2 = SingleStringMathTex(r"[a, b] = [c, d]", font_size=44,
                                  color=TEAL).move_to([0, -0.4, 0])
-        win.play(Write(s2), FadeIn(cap("one object for the whole string (color=TEAL)", s2)), run_time=0.8)
+        win.play(Write(s2), FadeIn(cap("one object for the whole string (color=TEAL)", s2)), run_time=1.5)
 
         # —— स्केलिंग देखने के लिए font_size को एक बार और बदलें ——
         s3 = SingleStringMathTex(r"f(x) = e^{-x^2}", font_size=64).move_to([0, -2.2, 0])

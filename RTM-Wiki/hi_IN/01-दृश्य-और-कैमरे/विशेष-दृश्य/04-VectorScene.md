@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 वही दृश्य दो बार चलाया गया है, बस कंस्ट्रक्टर पैरामीटर `basis_vector_stroke_width` बदला गया है: पहले ग्रिड को `Create` किया जाता है, फिर अक्ष खींचने पर जाया जाता है, और अंत में आधार सदिशों को स्क्रीन पर रखकर स्ट्रोक-चौड़ाई का अंतर देखा जाता है।
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन का समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट को तुरंत बदल देता है
@@ -71,12 +72,12 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   # Create के साथ ग्रिड तल खींचता है
         self.plane = plane   # get_vector / add_vector दोनों self.plane पढ़ते हैं, इसलिए इसे हाथ से टाँगें
-        win.play(Wait(1.2))   # 2.0s के लिए रोकें
+        win.play(Wait(1.2))   # 1.2s के लिए रोकें
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   # ग्रिड को हटा देता है
         self.add_axes(animate=True, color=WHITE)   # Create के साथ अक्ष खींचता है
-        win.play(Wait(0.9))   # 1.6s के लिए रोकें
+        win.play(Wait(0.9))   # 0.9s के लिए रोकें
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   # i_hat / j_hat को स्क्रीन पर रखता है, कंस्ट्रक्टर की स्ट्रोक चौड़ाई पर
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 एक ही ग्रिड पर: `add_vector` एक पीला सदिश जोड़ता है जो स्वतः प्रवेश करता है, जबकि `get_vector` एक और सदिश बनाता है जिसे आप हाथ से `self.add` करते हैं।
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन का समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट को तुरंत बदल देता है
@@ -141,7 +143,7 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   # निर्देशांकों से सदिश बनाता है, जो GrowArrow के साथ प्रवेश करता है
-        win.play(Wait(1.5))   # 2.4s के लिए रोकें
+        win.play(Wait(1.5))   # 1.5s के लिए रोकें
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   # केवल Arrow बनाता है: दृश्य में नहीं जोड़ा जाता, पंजीकृत नहीं होता
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 एक सदिश बारी-बारी से तीन काम करता है: स्तंभ मैट्रिक्स `[2, 1]` लिखना, `label_vector` से एक लेबल लगाना (एक अक्षर तीर वाले अक्षर के रूप में टाइपसेट होता है), और `get_vector_label` से नोक पर एक और लेबल बनाकर उसे हाथ से जोड़ना।
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन का समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट को तुरंत बदल देता है
@@ -209,11 +212,11 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # स्तंभ मैट्रिक्स [2, 1] लिखता है और उसे foreground layer में पंजीकृत करता है
-        win.play(Wait(1.5))   # 2.4s के लिए रोकें
+        win.play(Wait(1.5))   # 1.5s के लिए रोकें
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   # सदिश के पास एक लेबल Write करता है; एक अक्षर तीर वाले अक्षर v के रूप में टाइपसेट होता है
-        win.play(Wait(1.5))   # 2.4s के लिए रोकें
+        win.play(Wait(1.5))   # 1.5s के लिए रोकें
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   # केवल लेबल बनाता है, कोई एनिमेशन नहीं play करता; सारे पैरामीटर यहीं हैं
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 एक ही स्क्रीन पर, पहले डिफ़ॉल्ट रंगों (`X_COLOR` / `Y_COLOR`) में आधार सदिश + लेबल, फिर तुलना के लिए `GREEN` / `RED` पर बदले गए।
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन का समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट को तुरंत बदल देता है
@@ -284,7 +288,7 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   # डिफ़ॉल्ट: i_hat हरा (X_COLOR), j_hat लाल (Y_COLOR)
         labels = self.get_basis_vector_labels()   # i_hat / j_hat के लिए MathTex लेबल
         self.add(basis, labels)   # इन्हें एक साथ दृश्य में जोड़ता है
-        win.play(Wait(1.6))   # 2.5s के लिए रोकें
+        win.play(Wait(1.6))   # 1.6s के लिए रोकें
 
         self.remove(basis, labels)   # डिफ़ॉल्ट रंग वाले आधार सदिशों को हटा देता है
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 एक ही दृश्य में लगातार दो बार विघटन: पूर्णांक सदिश `[-1, 2]` (`integer_labels=True`) और दशमलव सदिश `[1.5, -1]` (`integer_labels=False`)।
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # एनिमेशन का समय खर्च किए बिना शीर्ष कैप्शन टेक्स्ट को तुरंत बदल देता है
@@ -348,7 +353,7 @@ class CoordsDemo(VectorScene):
         arrow = Vector([-1, 2], stroke_width=3,
                        max_tip_length_to_length_ratio=0.15)   #build a thin arrow: the default head is too wide at an angle
         self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #vector -> coords decomposition; restores state when done
-        win.play(Wait(1.0))   #hold 1.7s
+        win.play(Wait(1.0))   #hold 1.0s
 
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
@@ -365,7 +370,7 @@ class CoordsDemo(VectorScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> नोट: `vector_to_coords` लगातार दो एनिमेशन play करता है और **इसमें `run_time` पैरामीटर नहीं है** (सिग्नेचर स्थिर है), प्रति कॉल लगभग 6 सेकंड, जिससे पूरा 13-सेकंड का वीडियो बनता है।
+> नोट: `vector_to_coords` क्रम से कई एनिमेशन play करता है (सदिश बाहर बढ़ता है, घटक रेखाएँ और लेबल बनते हैं, फिर कॉलम मैट्रिक्स लिखा जाता है) और **इसमें `run_time` पैरामीटर नहीं है** (सिग्नेचर स्थिर है) — प्रति कॉल लगभग 5–6 सेकंड लगते हैं, इसलिए दो बार कॉल करने वाली क्लिप अंतिम होल्ड के अलावा 10 सेकंड से कुछ ज़्यादा चलती है।
 >
 > `clean_up=True` अंत में विघटन रेखाओं और मैट्रिक्स को हटा देता है; प्रक्रिया को स्क्रीन पर बनाए रखने के लिए `False` भेजें।
 >

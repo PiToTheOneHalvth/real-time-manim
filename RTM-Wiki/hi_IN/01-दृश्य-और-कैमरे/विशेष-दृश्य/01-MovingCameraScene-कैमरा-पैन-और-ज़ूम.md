@@ -31,8 +31,13 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 व्यू फ़्रेम `self.camera.frame` केवल तब मौजूद होता है जब `camera_class` `MovingCamera` (डिफ़ॉल्ट) हो; सादे `Camera` पर स्विच करें तो `frame` गायब हो जाता है, इसलिए पूरा पैन और ज़ूम काम करना बंद कर देता है।
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -66,7 +71,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> **नोट**: `MLWindow(w, h)` जितना माँगें उतना ही आउटपुट देता है (सम पक्ष 320–7680); वैध पर अपरीक्षित संयोजन एक पंक्ति का संकेत प्रिंट करता है, सीमा से बाहर के आकार पर `OutputFormatError` उठता है।
+> **नोट**: `MLWindow(w, h)` ठीक उतने ही आकार में रेंडर करता है जितना माँगा गया हो; वैध पर अपरीक्षित संयोजन एक पंक्ति का संकेत प्रिंट करता है, सीमा से बाहर के आकार पर `OutputFormatError` उठता है।
 >
 > दोनों लेबल वर्ग के **अंदर** (विश्व निर्देशांक) बैठे हैं, इसलिए कैमरा ज़ूम इन होने पर वे उसके साथ बड़े होते हैं — यही इस बात का प्रमाण है कि "कैमरा वाकई गति कर रहा है"।
 >
@@ -78,9 +83,14 @@ class CameraClassDemo(MovingCameraScene):
 
 ```python
 import random
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -142,8 +152,13 @@ class RandomSeedDemo(MovingCameraScene):
 `set(width=...)` केवल ज़ूम बदलता है और `move_to(...)` केवल केंद्र बदलता है — दोनों काम स्पष्ट रूप से अलग हैं; `save_state()` + `Restore(...)` कैमरे को प्रारंभिक पूर्ण व्यू पर वापस लाता है।
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):

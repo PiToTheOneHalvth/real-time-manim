@@ -105,7 +105,6 @@ win.play(Wait(2))
 इस पृष्ठ की तैयार क्लिप क्रम में always_redraw → always/f_always → always_shift/always_rotate → turn_animation_into_updater/cycle_animation → TracedPath → AnimatedBoundary के अनुसार एक-एक खंड प्रदर्शित करती है, जिसमें स्क्रीन पर प्रत्येक पैरामीटर लेबल है।
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -148,7 +147,6 @@ from real_time_manim.vulkan_bind import (
     FadeOut,
     Wait,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  फ़ाइल के अंत में __main__ द्वारा उपयोग किया जाता है
 
 
 class Page_01b_Updater_Tools(Scene):
@@ -277,11 +275,6 @@ class Page_01b_Updater_Tools(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Updater_Tools,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Updater-Tools.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: "यह play के बिना भी चलता है" के छह खंड।

@@ -37,9 +37,12 @@ def __init__(self, **kwargs: Any) -> None:  # Triangle
 ऊपरी पंक्ति में तीन आकार हैं: `Polygram` अपने चार शीर्षों को जानबूझकर "ऊपर-बाएँ → नीचे-दाएँ → ऊपर-दाएँ → नीचे-बाएँ" के रूप में इंटरलीव करता है और इसके किनारे **स्वयं को काटते हुए** बो टाई बनाते हैं (क्रम ही आकार तय करता है); `Polygon` भरे हुए चतुर्भुज के लिए चार शीर्षों को सामान्य क्रम में लेता है; `Triangle()` एक समबाहु त्रिभुज देता है। निचली पंक्ति `RegularPolygon` पर केवल `n` बदलती है, जिससे n=4 / 6 / 8 का समूह बनता है।
 
 ```python
-from real_time_manim import Scene, Polygram, Polygon, RegularPolygon, Triangle, Text, \
-    TEAL, GREEN, PURPLE, ORANGE, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
@@ -129,9 +132,12 @@ def round_corners(self, radius: float = 0.5,
 ऊपरी पंक्ति में तीन तारे हैं: हाथ से दी गई भीतरी त्रिज्या वाला सुनहरा पेंटाग्राम, `RegularPolygram(density=2)` से **वायरफ़्रेम** पेंटाग्राम (जिसकी अपनी क्रॉसिंग रेखाएँ अंतर्निहित हैं), और सात-नोकीय तारा जिसका `inner_radius=None` व्युत्पन्न करने के लिए `density=3` पर छोड़ा गया है। निचली पंक्ति में समान समलंबों का एक जोड़ा है जो केवल `round_corners` त्रिज्या बदलता है (0.15 बनाम 0.55), और सुदूर दाएँ षट्भुज `get_vertices()` का उपयोग करके प्रत्येक शीर्ष पर एक पीला बिंदु रखता है।
 
 ```python
-from real_time_manim import Scene, Polygon, RegularPolygon, Star, RegularPolygram, \
-    Dot, VGroup, Text, GOLD, TEAL, ORANGE, PURPLE, BLUE, YELLOW, GREY_B, \
-    UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):

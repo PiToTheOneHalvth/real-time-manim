@@ -51,8 +51,12 @@ ManimColor(value: ParsableManimColor | None, alpha: float = 1.0)
 एक पंक्ति में पाँच ब्लॉक, प्रत्येक अलग `value` रूप से बना; प्रत्येक ब्लॉक के ऊपर स्रोत रूप है और नीचे `to_hex()` आउटपुट। अंतिम ब्लॉक `alpha` पैरामीटर का पारदर्शी प्रभाव भी दर्शाता है।
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, WHITE, \
-    GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
@@ -124,8 +128,12 @@ ManimColor.lighter(blend: float = 0.2) -> Self
 `RED` से शुरू करके दो कदम चमकीले और दो कदम गहरे, बीच में मूल रखा हुआ — सफ़ेद / काले की ओर ग्रेडिएंट एक नज़र में स्पष्ट है।
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, GREY_B, \
-    UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
@@ -178,8 +186,12 @@ color_gradient(reference_colors: Iterable[ParsableManimColor], length_of_output:
 तीन संदर्भ रंग `RED → YELLOW → BLUE` 6 और 14 रंगों के दो रैंप में विस्तारित होते हैं; केवल संख्या भिन्न है।
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, color_gradient, RED, YELLOW, \
-    BLUE, GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):

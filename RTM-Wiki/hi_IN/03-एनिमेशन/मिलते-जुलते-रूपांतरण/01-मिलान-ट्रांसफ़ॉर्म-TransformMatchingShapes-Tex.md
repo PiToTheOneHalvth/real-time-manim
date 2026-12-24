@@ -33,8 +33,27 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 `abcdef` को `uvwxyz` में पुनर्व्यवस्थित किया गया है। डिफ़ॉल्ट पैरामीटर के साथ, समान आकार वाले अक्षर चाप के साथ अदला-बदली करते हैं, जबकि अलग आकार वाले भाग फ़ेड आउट और नए अक्षर फ़ेड इन होते हैं।
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesDefaultDemo(Scene):
     def construct(self):
@@ -76,8 +95,27 @@ class ShapesDefaultDemo(Scene):
 वही वाक्य केवल एक अंतर के साथ फिर चलाया जाता है: `transform_mismatches=True`, इसलिए जो भाग मेल नहीं खाते वे अब फ़ेड आउट और इन नहीं होते बल्कि `Transform` के साथ जबरदस्ती एक-दूसरे में विरूपित किए जाते हैं।
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesMismatchDemo(Scene):
     def construct(self):
@@ -116,8 +154,27 @@ class ShapesMismatchDemo(Scene):
 `cat` → `hat`: `key_map` अलग आकार वाले स्रोत `"c"` को लक्ष्य `"h"` के साथ मैन्युअल रूप से जोड़ता है, इसलिए केवल पहला अक्षर बदलता और ट्रांसफ़ॉर्म होता है।
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, LEFT, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesKeyMapDemo(Scene):
     def construct(self):
@@ -183,9 +240,27 @@ TransformMatchingTex(mobject, target_mobject, transform_mismatches=False,
 MathTex `tex_string` द्वारा मिलान करता है; वही सूत्र दो बार चलाया जाता है, `x²+y²=z²` → `x²=z²−y²`, पहले `fade_transform_mismatches=True` के साथ, फिर तुलना के लिए डिफ़ॉल्ट व्यवहार पर वापस।
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, MathTex, Scene, Text, VGroup, \
-    FadeIn, FadeOut, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingTex, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class MatchingTexDemo(Scene):
     def construct(self):

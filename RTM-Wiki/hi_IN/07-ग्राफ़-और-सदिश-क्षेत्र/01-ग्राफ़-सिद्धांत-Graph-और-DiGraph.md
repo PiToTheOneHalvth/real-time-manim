@@ -36,9 +36,11 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 `vertex_config` / `edge_config` दोनों "सामान्य पैरामीटर + प्रति-आइटम ओवरराइड" के दोहरे-उपयोग dict हैं: सामान्य कुंजियाँ प्रत्येक शीर्ष/किनारे पर लागू होती हैं, जबकि शीर्ष नाम या `(u, v)` किनारा ट्यूपल द्वारा कुंजीबद्ध प्रविष्टियाँ केवल उसी को ओवरराइड करती हैं।
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # दो-पंक्ति पैरामीटर सारांश
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # पाँच शीर्ष
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # छह किनारे
             layout="circular", layout_scale=2.4,               # वृत्ताकार लेआउट, थोड़ा बढ़ाया गया
-            labels=True,                                       # पैरामीटर "labels"
-            label_fill_color=BLACK,                            # पैरामीटर "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # सामान्य शीर्ष शैली
                            3: {"color": RED, "radius": 0.26}}, # शीर्ष 3 व्यक्तिगत रूप से ओवरराइड
             edge_config={"stroke_width": 5, "color": BLUE,     # सामान्य किनारा शैली
                          (1, 3): {"stroke_width": 10,          # यह किनारा व्यक्तिगत रूप से ओवरराइड
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह पाँच-शीर्ष, छह-किनारे वाला रिंग ग्राफ़ बनाता है — प्रत्येक शीर्ष 0.16 त्रिज्या का पीला बिंदु है (शीर्ष 3 एक बड़े लाल बिंदु में ओवरराइड है), प्रत्येक किनारा चौड़ाई 5 की नीली रेखा है (`(1, 3)` किनारा चौड़ाई 10 की नारंगी रेखा में ओवरराइड है), और `labels=True` प्रत्येक शीर्ष पर एक काला संख्यात्मक लेबल लगाता है। `Create` पूरे ग्राफ़ को स्ट्रोक-दर-स्ट्रोक बनाता है।
+यह कोड क्या करता है: यह पाँच-शीर्ष, छह-किनारे वाला रिंग ग्राफ़ बनाता है — प्रत्येक शीर्ष 0.16 त्रिज्या का पीला बिंदु है (शीर्ष 3 एक बड़े लाल बिंदु में ओवरराइड है), प्रत्येक किनारा चौड़ाई 5 की नीली रेखा है (`(1, 3)` किनारा चौड़ाई 10 की नारंगी रेखा में ओवरराइड है)। `labels` को छोटे कस्टम काले संख्यात्मक लेबल के लिए `{vertex: MathTex(..., font_size=20)}` दिया जाता है, ताकि अंक शीर्षों के किनारों को धुँधला किए बिना उनके अंदर साफ़ बैठें; `g.move_to(DOWN * 0.75)` पूरे ग्राफ़ को नीचे खिसकाकर दो हेडर पंक्तियों से अलग करता है। `Create` पूरे ग्राफ़ को स्ट्रोक-दर-स्ट्रोक बनाता है।
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > नोट:
 >
 > - `vertex_config`/`edge_config` की "प्रति-आइटम ओवरराइड" प्रविष्टियाँ **पूर्ण प्रतिस्थापन हैं, विलय नहीं** — किसी शीर्ष के लिए `{color: RED}` लिखने का अर्थ है कि सामान्य `radius` अब इस पर लागू नहीं होता।
-> - `labels=True` लेबल `MathTex` के माध्यम से जाते हैं; सफ़ेद बिंदुओं पर काला पाठ जो पठनीय रहता है, इसलिए `label_fill_color` को शीर्षों के समान रंग पर सेट न करें।
+> - `labels=True` का डिफ़ॉल्ट बड़े `MathTex` अंक हैं, जो छोटे शीर्षों पर किनारों को ढक सकते हैं या कैप्शन से टकरा सकते हैं; छोटे लेबल के लिए उदाहरण की तरह `labels={vertex: MathTex(..., font_size=20)}` पास करें, हल्के बिंदुओं पर काला पाठ रखें, और लेबल का रंग शीर्ष के रंग के बराबर न सेट करें।
 
 ### layout — लेआउट (12 मानों की चीट शीट)
 
@@ -105,9 +108,11 @@ class GraphConfigDemo(Scene):
 समान ग्राफ़ केवल `layout` बदलकर: `"circular"` एक रिंग, `"spring"` बल-निर्देशित (`layout_config={"seed": 7}` के साथ यादृच्छिक परिणाम पिन करके ताकि दोनों इंजन फ़्रेम-दर-फ़्रेम मेल खाएँ), `"partite"` `partitions` के अनुसार दो स्तंभों में विभाजित।
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ DiGraph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]]
 समान दिश ग्राफ़ दो बार रेंडर किया गया: डिफ़ॉल्ट सिरा बनाम `tip_config={"tip_length": 0.3, "tip_width": 0.26}` के साथ एक स्तर बड़ा किया गया सिरा।
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,12 @@ GenericGraph.from_networkx(nxgraph: nx.Graph | nx.DiGraph, **kwargs)  # classmet
 
 ```python
 import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +264,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # पैरामीटर सारांश
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         nxg = nx.wheel_graph(7)   # networkx व्हील ग्राफ़: केंद्र 0 सहित बाहरी रिंग 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # मौजूदा networkx ग्राफ़
             layout="spring", layout_config={"seed": 5},          # लेआउट नाम और यादृच्छिक बीज
-            labels=True, label_fill_color=BLACK,                # पैरामीटर "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # सामान्य शीर्ष शैली
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: पहले networkx के साथ 7-शीर्ष, 12-किनारे वाला व्हील ग्राफ़ बनाता है (एक केंद्र बिंदु सहित छह बिंदुओं की बाहरी रिंग), फिर `Graph.from_networkx(...)` के साथ एक ही चरण में इसे manim ग्राफ़ में परिवर्तित करता है: स्प्रिंग लेआउट (बीज 5 के साथ परिणाम पिन किया गया), छोटे हरे शीर्ष, काले संख्यात्मक लेबल। `Create` इसे स्ट्रोक-दर-स्ट्रोक बनाता है।
+यह कोड क्या करता है: पहले networkx के साथ 7-शीर्ष, 12-किनारे वाला व्हील ग्राफ़ बनाता है (एक केंद्र बिंदु सहित छह बिंदुओं की बाहरी रिंग), फिर `Graph.from_networkx(...)` के साथ एक ही चरण में इसे manim ग्राफ़ में परिवर्तित करता है: स्प्रिंग लेआउट (बीज 5 के साथ परिणाम पिन किया गया), छोटे हरे शीर्ष, 0–6 के छोटे काले संख्यात्मक लेबल; `g.move_to(DOWN * 0.65)` पूरे ग्राफ़ को नीचे खिसकाता है ताकि अंक न पड़ोसी शीर्षों में भीड़ें न हेडर को छुएँ। `Create` इसे स्ट्रोक-दर-स्ट्रोक बनाता है।
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

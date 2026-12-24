@@ -29,8 +29,12 @@ Succession(*animations, lag_ratio=1, **kwargs)
 तीन वर्ग एक पंक्ति में होते हैं, और एक ही `play` चारों खंडों "move → move → `Wait` खाली जगह → रंग बदलें" को सीरियल टाइमलाइन में निर्धारित करता है।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREEN, GREY_B, RED, YELLOW, \
-    UP, DOWN, LEFT, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
@@ -71,8 +75,12 @@ class SuccessionDemo(Scene):
 दो वृत्त एक के बाद एक ऊपर जाते हैं; समूह-स्तरीय `rate_func=smooth` पूरे सीरियल टाइमलाइन पर लागू होता है।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, RED, BLUE, GREY_B, YELLOW, UP, \
-    DOWN, LEFT, RIGHT, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):

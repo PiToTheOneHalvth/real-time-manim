@@ -28,7 +28,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS` डिफ़ॉल्ट बदल सकता है) | समानांतर worker प्रोसेस की संख्या, नीचे "समानांतर रिकॉर्ड" देखें |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | "एनकोडर पैरामीटर" देखें | एनकोडर और क्वालिटी/बिटरेट; डिफ़ॉल्ट x264 `-crf 18 -preset fast` |
 
-**रिटर्न**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files` वह आउटपुट है जो वास्तव में डिस्क पर मौजूद है (`count_only` होने पर खाली)।
+**रिटर्न**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`; `files` वह आउटपुट है जो वास्तव में डिस्क पर मौजूद है (`count_only` होने पर खाली), `elapsed` इस रन का वॉल-क्लॉक समय (सेकंड) और `frames` आउटपुट फ़्रेम संख्या है (`record_scene` केवल पहले चार कीज़ लौटाता है)।
 
 **समानांतर रिकॉर्डिंग** (`jobs=N`) दृश्य को कई प्रोसेस में बाँटती है। हर वर्कर को अभी भी mobject फिर से बनाने पड़ते हैं (manim दृश्य पिकल नहीं किए जा सकते), लेकिन महँगा शुद्ध डेटा एक बार ही तैयार किया जा सकता है: इसे `@classmethod prepare()` में रखें और `prepared()` से पढ़ें। पैरेंट प्रोसेस एक बार गणना करता है और हर वर्कर सीधे पिकल लोड करता है।
 
@@ -36,7 +36,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 
 सिंगल-प्रोसेस रिकॉर्डिंग एक Python कोर और एनकोडर (16-कोर मशीन पर लगभग 3 कोर) ही उपयोग करती है, इसलिए **कई कोर इस्तेमाल करने का एकमात्र स्विच समानांतर रिकॉर्डिंग है**। 1080-फ़्रेम दृश्य पर मापा गया: सिंगल प्रोसेस 14.0 s / 3.4 कोर, `RTM_JOBS=auto` 8.9 s / 8.5 कोर।
 
-**लेकिन छोटी क्लिप पर `jobs` न चालू करें (मापा गया)**: हर वर्कर को फिर से import करना और दृश्य बनाना पड़ता है (लगभग 2–4 s), और `jobs="auto"` अंत में "विभाजित न करें" तय होने पर भी जाँच की लागत दे चुका होता है (एक बार `FrameServer` बनाना, कुछ फ़्रेम चलाकर समय मापना)। इसलिए 4 s / 240 फ़्रेम की क्लिप उलटे और धीमी हो जाती है:
+**लेकिन छोटी क्लिप पर `jobs` न चालू करें (मापा गया)**: हर वर्कर को फिर से import करना और दृश्य बनाना पड़ता है (लगभग 2–4 s), और `jobs="auto"` केवल 480 फ़्रेम या उससे ज़्यादा (60 fps पर 8 सेकंड) पर विभाजित करता है, फिर भी अंत में "विभाजित न करें" तय होने पर भी जाँच की लागत दे चुका होता है (एक बार `FrameServer` बनाना, कुछ फ़्रेम चलाकर समय मापना)। इसलिए 4 s / 240 फ़्रेम की क्लिप उलटे और धीमी हो जाती है:
 
 | कॉन्फ़िगरेशन | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -72,11 +72,9 @@ class Film(Scene):
 वही दृश्य तीन अलग-अलग पासिंग शैलियों से तीन बार रिकॉर्ड किया गया: क्लास पास करें (RTM स्वयं इंस्टेंस बनाता है और `setup()`+`construct()` चलाता है), इंस्टेंस पास करें, ऐसा फ़ंक्शन पास करें जो कोई आर्ग्युमेंट न ले।
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   # पास करने की शैली: क्लास / इंस्टेंस / बिना-आर्ग्युमेंट कॉलेबल
@@ -114,11 +112,9 @@ class SceneFormDemo(Scene):
 `out_path` सीधे "फ़ाइल कहाँ जाती है" है: फ़ाइल पाथ सीधे दें, मौजूद न होने वाली सबडायरेक्टरियाँ स्वचालित रूप से बन जाती हैं, और यह `media_dir` डायरेक्टरी-टेम्पलेट सेट से नहीं गुज़रता।
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -134,8 +130,6 @@ class OutPathDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 
 
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   # out_path सीधे फ़ाइल पाथ देता है, सबडायरेक्टरियाँ स्वचालित रूप से बनती हैं
 ```
 
 यह कोड क्या करता है: दृश्य की सामग्री पिछले उदाहरण जैसी ही है, बस कॉल में `out_path="clips/demo.mp4"` है — आउटपुट सीधे `clips/` सबडायरेक्टरी के अंदर `demo.mp4` में जाता है, और `clips/` मौजूद न हो तो स्वचालित रूप से बन जाती है।
@@ -154,11 +148,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 वही दृश्य `fps=30` और `fps=60` का अलग-अलग अनुरोध करके एक-एक क्लिप रिकॉर्ड करता है: **दोनों क्लिप अनुरोध के अनुसार बनती हैं** — 30 fps पर 57 फ़्रेम, 60 fps पर 114 फ़्रेम, दोनों की अवधि 1.90 s है। फ़्रेम ग्रिड (`ce_frame_count`) भी उसी फ़्रेम दर पर बनता है, इसलिए `scene.time` की प्रगति और एनिमेशन की लय फ़्रेम दर के साथ चलती है; यह 60 fps की क्लिप को तेज़/धीमा करना नहीं है।
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   # अनुरोधित फ़्रेम दर: 30 का मतलब सचमुच 30 fps (फ़्रेम संख्या 60 fps की आधी)
@@ -249,7 +241,6 @@ def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
 वही एनिमेशन लाइव रिकॉर्डिंग से गुज़रता है: एक दृश्यमान विंडो खुलती है, यह वॉल क्लॉक से पूरा चलता है, और एक बैकग्राउंड थ्रेड स्क्रीन कैप्चर करके mp4 संयोजित करता है।
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -269,18 +260,6 @@ class RecordSceneDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 
 
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # लाइव दृश्यमान-विंडो रिकॉर्डिंग: विंडो खोलें, वास्तविक समय से चलाएँ
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
-    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
-    except FileExistsError as exc:
-        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 यह कोड क्या करता है: दृश्य की सामग्री पहले जैसी ही है (लेबल `record_scene = live window` में बदला गया), लेकिन रिकॉर्डिंग `record_scene` से होती है — आप देखेंगे कि विंडो वास्तव में खुलती है और एनिमेशन अंत तक चलता है, कंसोल `[Record] Recording to ... at 60 fps` प्रिंट करता है, और अंत में `Captured N frames in X.Xs (... fps), encoding ...` रिपोर्ट करता है।
@@ -323,13 +302,13 @@ macOS पर ऑफ़लाइन रिकॉर्डिंग **अब ड�
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`** x264 पाइपलाइन पर लौटाता है; ऊपर के "एनकोडर पैरामीटर" केवल पाइपलाइन पर लागू होते हैं, VT पर नहीं।
-- **`RTM_VT_BITRATE`** (डिफ़ॉल्ट `12000000`) मीडिया इंजन का लक्ष्य बिटरेट सेट करता है।
+- **`RTM_VT_BITRATE`** (पूर्णांक bits/s, डिफ़ॉल्ट `12000000`, यानी 12 Mbit/s) मीडिया इंजन का लक्ष्य बिटरेट सेट करता है।
 - जब बिल्ड में `Vulkan_VTStart` न हो (पुरानी dylib) या मशीन में हार्डवेयर एनकोडर न हो, तो **अपने आप** पाइपलाइन पर लौट आता है, त्रुटि नहीं देता।
 - रिग्रेशन जाँच: `python scripts/bench/mac_vt_verify.py` (frozen hold 240 फ़्रेम, present/no-present का framemd5 एक जैसा, pipe बाइट-दर-बाइट एक जैसा)।
 
 ### रन स्विच (डायग्नोस्टिक्स / स्टेटिक लेयर / कंपाइल संकेत)
 
-ये स्विच फ़ंक्शन सिग्नेचर में नहीं हैं; सीधे एनवायरनमेंट वेरिएबल सेट करें, और खाली न होने पर वे लागू होते हैं:
+ये स्विच फ़ंक्शन सिग्नेचर में नहीं हैं; सीधे एनवायरनमेंट वेरिएबल सेट करें, और नीचे की तालिका के मान इस्तेमाल करें:
 
 | एनवायरनमेंट वेरिएबल | डिफ़ॉल्ट | काम |
 | --- | --- | --- |
@@ -344,12 +323,14 @@ macOS पर ऑफ़लाइन रिकॉर्डिंग **अब ड�
 #### `RTM_DIAGNOSTICS=1`: हर `play` पर एक पंक्ति
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | फ़ील्ड | अर्थ |
 | --- | --- |
-| `240f` / `1.79s` | इस `play` के फ़्रेम और वॉल-क्लॉक समय |
+| `240f` / `4.04s` | इस `play` के फ़्रेम और वॉल-क्लॉक समय |
+| `render=15.3ms` | प्रति फ़्रेम औसत रेंडर समय (`tl.render_at`: दृश्य मूल्यांकन + ड्राइंग) |
+| `write=1.5ms` | प्रति फ़्रेम औसत लिखने का समय (रीडबैक / एन्कोडर फ़ीड / BMP लिखना) |
 | `static=on` / `off` | इस हिस्से में स्टेटिक लेयर लागू हुई या नहीं |
 | `mesh=0v` | इस हिस्से में सबसे बड़े 3D मेश बैच के वर्टिस |
 | `tex_uploads` | इस हिस्से में नई अपलोड हुई टेक्सचर संख्या |
@@ -370,14 +351,13 @@ macOS पर ऑफ़लाइन रिकॉर्डिंग **अब ड�
 ### `MLWindow(w, h, hidden, device)` (विंडो और फ़्रेम)
 
 ```python
-def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 | --- | --- | --- | --- |
-| `w` | `int \| None` | `None` → 1920 | आउटपुट चौड़ाई (पिक्सेल)। कोई भी सम 320–7680 स्वीकार है; विषम, <320, >7680, क्षेत्रफल >33.2 Mpx पर `OutputFormatError` उठता है |
-| `h` | `int \| None` | `None` → 1080 | आउटपुट ऊँचाई, ऊपर जैसा ही; `w*h` से `config.frame_width = frame_height * w / h` तय होता है |
-| `fps` | `int \| None` | `None` → 60 | आउटपुट फ़्रेम दर, पूर्णांक 1–240 (कीवर्ड आर्ग्युमेंट) |
+| `w` | `int \| None` | `None` → 1920 | आउटपुट चौड़ाई (पिक्सेल)। कोई भी सम 320–7680 स्वीकार है (विषम, <320, >7680, क्षेत्रफल >33.2 Mpx पर `OutputFormatError` उठता है) |
+| `h` | `int` | `1080` | विंडो/फ़्रेमबफ़र ऊँचाई, ऊपर जैसा ही |
 | `hidden` | `bool \| None` | `None` → क्लास विशेषता `_hidden_default` का पालन करता है | **भर सकते हैं** `True` (छिपी विंडो के रूप में बनाएँ) / `False` / `None` (डिफ़ॉल्ट का पालन करें)। सामान्यतः सीधे पास नहीं किया जाता: `fast_record_scene(hidden=...)` इसे आपके लिए पहले ही सेट कर चुका होता है |
 | `device` | `int \| str \| None` | `None` → अपने आप | कौन-सा GPU, नीचे "GPU चुनना" देखें |
 
@@ -413,14 +393,12 @@ record_scene(MyScene, "live.mp4", device="discrete")    # प्रकार स
 दोनों क्लिप एक-एक आकार माँगती हैं (960×540 / 1080×1080), और आउटपुट वही दो आकार होते हैं — विंडो अब आउटपुट का आकार तय नहीं करती, दृश्यता केवल यह प्रभावित करती है कि डेस्कटॉप पर विंडो खुलती है या नहीं। 1:1 वाला हिस्सा नया पक्षानुपात नियम भी दिखाता है: `frame_width` 8 हो जाता है, और केंद्र तथा `to_edge(UP)` की स्थिति ManimCE से मेल खाती है।
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   # विंडो पैरामीटर: आकार + छिपी है या नहीं
+    SIZE = "MLWindow(960, 540)"   # विंडो आकार ही आउटपुट आकार होता है (सम पक्ष, 320–7680)
     W, H = 960, 540   # विंडो आकार: जितना माँगें उतना ही आउटपुट (सम पक्ष, 320–7680)
 
     def construct(self):

@@ -35,8 +35,11 @@ Broadcast(mobject, focal_point=ORIGIN, n_mobs=5, initial_opacity=1, final_opacit
 एक टील छल्ले की 6 बार कॉपी की जाती है; प्रतियाँ एक छोटे वृत्त से क्रमबद्ध रूप से बड़ी होती हैं और फीकी पड़ती जाती हैं, जिससे एक के बाद एक तरंग बाहर की ओर फैलती है।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, UP, \
-    DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
@@ -73,8 +76,11 @@ class BroadcastDemo(Scene):
 दूसरा पैरामीटर सेट: 4 छल्ले, अधिक चौड़ी शुरुआत, 40% अपारदर्शिता पर समाप्ति, अधिक चौड़ा अंतराल, और `rate_func=smooth`।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, LEFT, \
-    UP, DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):

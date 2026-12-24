@@ -60,7 +60,7 @@ RTM में **कोई कमांड लाइन नहीं है**: �
 
 > नोट: RTM में यह तालिका "भरी हुई पर अप्रभावी" नहीं है — बल्कि, **ये प्रवेश बिंदु बस मौजूद ही नहीं हैं** — `manim` कमांड **केवल उस वातावरण में उपलब्ध है जहाँ ManimCE अलग से इंस्टॉल हो** (RTM स्वयं इसे प्रदान नहीं करता: `real_time_manim/manim/` से `cli/` और `__main__.py` हटा दिए गए हैं, और `pyproject.toml` में भी कोई console script नहीं है)।
 >
-> केवल RTM इंस्टॉल होने पर आप `manim` कमांड नहीं बना सकते; ManimCE अलग से इंस्टॉल करने के बाद यह फिर भी चलेगा, सिवाय इसके कि जो रेंडर होगा वह CE का चित्र होगा। RTM से रेंडर करने के लिए, एक Python स्क्रिप्ट लिखें जो `fast_record_scene` / `record_scene` को कॉल करे। दोनों पक्षों की चित्र तुलना के लिए `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md` देखें।
+> केवल RTM इंस्टॉल होने पर आप `manim` कमांड नहीं बना सकते; ManimCE अलग से इंस्टॉल करने के बाद यह फिर भी चलेगा, सिवाय इसके कि जो रेंडर होगा वह CE का चित्र होगा। RTM से रेंडर करने के लिए, एक Python स्क्रिप्ट लिखें जो `fast_record_scene` / `record_scene` को कॉल करे; दोनों पक्षों की तुलना के लिए `assets/RTM code/` का कोई उदाहरण ManimCE के लिए ढालकर स्वयं रेंडर करें।
 
 ### manim कमांड <-> RTM कॉल
 
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):

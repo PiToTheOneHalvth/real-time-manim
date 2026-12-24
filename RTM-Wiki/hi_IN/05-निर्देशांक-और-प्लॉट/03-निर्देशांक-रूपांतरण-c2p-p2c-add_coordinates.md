@@ -63,11 +63,12 @@ NumberLine() @ 3        # संख्या-रेखा संस्करण:
 - तीन नीले बिंदु "एक साथ बैच बदलने के लिए दो ऐरे पास करें" प्रदर्शित करते हैं।
 
 ```python
-import numpy as np
+from real_time_manim import (
+    Scene, Axes, Dot, Text, VGroup, np,
+    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL,
+    Create, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Axes, Dot, Text, VGroup, \
-    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL, \
-    Create, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class C2PDemo(Scene):
@@ -91,7 +92,7 @@ class C2PDemo(Scene):
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # पढ़ा गया परिणाम स्क्रीन पर दिखाएँ
                        font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
         win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # हरा बिंदु और पढ़ा गया टेक्स्ट फ़ेड इन होते हैं
-        win.play(Wait(1.2))   # पढ़ा गया परिणाम देखने के लिए 2.0s रुकें
+        win.play(Wait(1.2))   # पढ़ा गया परिणाम देखने के लिए 1.2s रुकें
 
         q = ax @ (1, -2)   # "@" रूप: ax.c2p(1, -2) के बराबर
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # राउंड-ट्रिप स्व-जाँच: p2c(c2p(x)) == x

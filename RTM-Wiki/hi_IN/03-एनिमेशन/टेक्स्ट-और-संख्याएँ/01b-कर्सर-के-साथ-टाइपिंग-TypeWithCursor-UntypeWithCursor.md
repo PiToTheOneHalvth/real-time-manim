@@ -79,7 +79,6 @@ win.play(UntypeWithCursor(text, cursor))
 पेज क्लिप TypeWithCursor (इसके पूरा होने के बाद कर्सर के दो बार ब्लिंक करने सहित) → UntypeWithCursor को उसी क्रम में प्रदर्शित करती है, प्रत्येक के लिए एक खंड, और स्क्रीन पर हर पैरामीटर लेबल किया गया है।
 
 ```python
-import os
 
 from real_time_manim import (
     GREEN,
@@ -103,7 +102,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  फ़ाइल के अंत में __main__ द्वारा उपयोग किया गया
 
 
 class Page_01b_Typing_with_a_Cursor(Scene):
@@ -185,11 +183,6 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Typing_with_a_Cursor,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Typing-with-a-Cursor.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: दो खंड, एक आगे टाइप करता है और एक उल्टे क्रम में हटाता है।

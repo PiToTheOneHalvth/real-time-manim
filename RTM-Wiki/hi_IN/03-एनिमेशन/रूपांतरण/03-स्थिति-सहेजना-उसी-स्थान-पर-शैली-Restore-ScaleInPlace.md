@@ -42,7 +42,6 @@ ScaleInPlace(mobject, scale_factor, **kwargs)
 पेज-विशिष्ट उदाहरण (`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`): पहले `sq.save_state()`, फिर वर्ग को बैंगनी बनाने और बड़ा करने के लिए `.animate` का उपयोग करें, और `run_time` / `rate_func` के साथ `Restore` उसे वापस रखता है; `ScaleInPlace` उसी स्थान पर बड़ा करने और छोटा करने को दिखाने के लिए दो गैर-डिफ़ॉल्ट फैक्टर 1.8 / 0.6 का उपयोग करता है।
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace RTM की एक्सपोर्ट सूची में नहीं हैं; उन्हें बंडल किए गए ManimCE के साथ real_time_manim से आयात करें; परीक्षण किया गया और काम कर रहा है
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # पैरामीटर win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 यह कोड क्या करता है: यह पहले एक नीला वर्ग बनाता है और उसके अभी भी "सामान्य" रहते हुए `save_state()` कॉल करता है; फिर उसे बैंगनी बनाने और 1.8 गुना बड़ा करने के लिए `.animate` का उपयोग करता है (बिगाड़ने का चरण); फिर एक बार `Restore(sq)` वर्ग को उसके संग्रहीत आकार, रंग और स्थिति में वापस लाता है। तीसरा खंड हरे टेक्स्ट पर `ScaleInPlace` का उपयोग करता है, पहले उसे 1.8 गुना बड़ा करता है और फिर उसे 0.6 गुना छोटा करता है — फैक्टर सीधे आर्ग्युमेंट में लिखा जाता है, इसलिए आपको लक्ष्य आकार की गणना स्वयं कभी नहीं करनी पड़ती।

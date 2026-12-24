@@ -34,9 +34,12 @@ Surface(func: Callable[[float, float], np.ndarray], u_range: tuple[float, float]
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -51,9 +54,9 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # कम रिज़ॉल्यूशन: फ़ेस पठनीय रहते हुए रेंडरिंग समय कम रखता है
         self.add(surf)   # सतह को दृश्य में जोड़ें
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # डिफ़ॉल्ट नीला चेकरबोर्ड देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # डिफ़ॉल्ट नीला चेकरबोर्ड देखने के लिए 1.5s रोकें
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # विधि: चेकरबोर्ड का रंग उसी स्थान पर बदलें
-        win.play(Wait(1.2))   # नए रंग देखने के लिए 2.0s रोकें
+        win.play(Wait(1.2))   # नए रंग देखने के लिए 1.2s रोकें
         self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # 90° परिक्रमा एनिमेट करें
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
@@ -61,7 +64,7 @@ class SurfaceDemo(ThreeDScene):
 
 यह कोड क्या करता है: यह `lambda u, v` के साथ एक सर्पिल रैंप परिभाषित करता है — `u` अज़ीमुथ सेट करते हुए एक पूरा चक्कर लगाता है जबकि ऊँचाई `u * 0.5` के रूप में बढ़ती है, और `v` भीतरी त्रिज्या 0.3 से बाहरी त्रिज्या 1.8 तक "स्पोक" की लंबाई सेट करता है। `resolution=(16, 8)` के साथ इसे कम-रिज़ॉल्यूशन सेलों में काटा जाता है, इसलिए सेल स्पष्ट दिखते हैं और रेंडर तेज़ रहता है।
 
-यह डिफ़ॉल्ट नीला चेकरबोर्ड दिखाने के लिए 0.8s रोकता है, फिर `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` इसे उसी स्थान पर हरा/पीला वैकल्पिक योजना में रंग बदलता है, और अंत में रैंप का 3D आकार दिखाने के लिए 90° परिक्रमा करता है।
+यह डिफ़ॉल्ट नीला चेकरबोर्ड दिखाने के लिए 1.5s रोकता है, फिर `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` इसे उसी स्थान पर हरा/पीला वैकल्पिक योजना में रंग बदलता है (1.2s तक बनाए रखता है), और अंत में रैंप का 3D आकार दिखाने के लिए 90° परिक्रमा करता है।
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Sphere(center: Point3DLike = ORIGIN, radius: float = 1, resolution: int | Sequen
 एक पूरा गोला बनाम `v_range=(0, PI/2)` द्वारा काटा गया ऊपरी अर्धगोला (गोलाकार टोपी), कट सीमा दिखाने के लिए 90° परिक्रमा।
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -126,7 +132,7 @@ class SphereDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # गोलाकार-टोपी आकार देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # गोलाकार-टोपी आकार देखने के लिए 1.5s रोकें
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° परिक्रमा एनिमेट करें
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
@@ -160,8 +166,11 @@ Torus(major_radius: float = 3, minor_radius: float = 1, u_range: tuple[float, fl
 एक पूरी रिंग बनाम `v_range=(0, PI)` द्वारा काटी गई अर्ध-ट्यूब (ट्यूब क्रॉस-सेक्शन के आर-पार आधी कटी हुई), क्रॉस-सेक्शन दिखाने के लिए 90° परिक्रमा।
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -183,7 +192,7 @@ class TorusDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # अर्ध-ट्यूब क्रॉस-सेक्शन देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # अर्ध-ट्यूब क्रॉस-सेक्शन देखने के लिए 1.5s रोकें
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90° परिक्रमा एनिमेट करें
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
@@ -360,6 +369,10 @@ img.set_shade_in_3d(True)
 ### स्वचालित डेप्थ (प्रयोगात्मक)
 
 RTM 2.0.3 से एक योग्य `Surface` हाथ से `MeshBatch` लिखे बिना डेप्थ बफ़र का उपयोग कर सकता है:
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

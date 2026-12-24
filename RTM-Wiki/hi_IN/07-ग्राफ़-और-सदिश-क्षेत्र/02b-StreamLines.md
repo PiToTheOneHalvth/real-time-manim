@@ -38,13 +38,15 @@ StreamLines(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimColor 
 
 #### उदाहरण: create पंक्तियों को यादृच्छिक क्रम में एक-एक करके खींचता है
 
-एक `sx*sin + sy*cos` क्षेत्र, स्पॉन ग्रिड `x∈[-4,4]`, `y∈[-2.5,2.5]`, चरण 1। नीला, रेखा चौड़ाई 3, एंकर 15 तक डेसिमेट, और निर्माण सस्ता रखने के लिए `virtual_time=1`; `sl.create(run_time=1.4)` पंक्तियों को यादृच्छिक क्रम में एक-एक करके खींचता है।
+एक `sx*sin + sy*cos` क्षेत्र, स्पॉन ग्रिड `x∈[-5.4,5.4]`, `y∈[-2.7,0.9]`, चरण 0.9, हेडर से साफ़ दूर रहने के लिए पूरा नीचे खिसकाया गया। एक समान टील रंग, रेखा चौड़ाई 4, `padding=0.45`, एंकर सीमा 50 और `virtual_time=3.0` लंबी, चिकनी सतत धारारेखाएँ देते हैं; `sl.create(run_time=2.3)` पंक्तियों को यादृच्छिक क्रम में एक-एक करके खींचता है।
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesCreateDemo(Scene):
@@ -59,20 +61,21 @@ class StreamLinesCreateDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # क्षेत्र फ़ंक्शन
         sl = StreamLines(
             func,                                   # पैरामीटर "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # स्पॉन ग्रिड
-            color=BLUE,                             # पैरामीटर "color": पूरा क्षेत्र नीला
-            stroke_width=3,                         # पैरामीटर "stroke_width"
-            max_anchors_per_line=15,                # एंकर डेसिमेट करें: तेज़ निर्माण, चिकनी रेखाएँ
-            virtual_time=1,                         # पैरामीटर "virtual_time": सिम्युलेटेड ट्रेस अवधि
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width": thicker lines
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time": longer continuous streamlines
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=2.3), run_time=2.3)   # पंक्तियों को यादृच्छिक क्रम में एक-एक करके खींचें
         win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: निर्माण के समय प्रत्येक स्ट्रीम लाइन का पूरा प्रक्षेपवक्र पहले ही समाकलित हो चुका होता है। `virtual_time=1` केवल 1 वर्चुअल सेकंड सिम्युलेट करता है, और `max_anchors_per_line=15` डेसिमेशन के साथ मिलकर निर्माण तेज़ रहता है।
+यह कोड क्या करता है: निर्माण के समय प्रत्येक स्ट्रीम लाइन का पूरा प्रक्षेपवक्र पहले ही समाकलित हो चुका होता है। `virtual_time=3.0` लंबे प्रक्षेपवक्र के लिए 3 वर्चुअल सेकंड सिम्युलेट करता है, और `max_anchors_per_line=50` चापों को चिकना रखता है (ज़्यादा एंकर निर्माण को धीमा करते हैं); `padding=0.45` पंक्तियों को स्पॉन बॉक्स के किनारे पर कटने के बजाय थोड़ा बाहर बढ़ने देता है।
 
-फिर `sl.create(run_time=1.4)` इन वक्रों को **यादृच्छिक क्रम** में एक-एक करके खींचता है — डिफ़ॉल्ट `lag_ratio` उन्हें स्वतः `run_time/2/line count` के रूप में फैला देता है, जिससे पूरे खंड को एक स्तरित वृद्धि लय मिलती है।
+फिर `sl.create(run_time=2.3)` इन वक्रों को **यादृच्छिक क्रम** में एक-एक करके खींचता है — डिफ़ॉल्ट `lag_ratio` उन्हें स्वतः `run_time/2/line count` के रूप में फैला देता है, जिससे पूरे खंड को एक स्तरित वृद्धि लय मिलती है।
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02b-StreamLines-create.mp4" controls width="560"></video>
 
@@ -83,13 +86,15 @@ class StreamLinesCreateDemo(Scene):
 
 #### उदाहरण: start_animation / end_animation सतत प्रवाह
 
-वही स्ट्रीम लाइनें पहले `create` से खींची जाती हैं, फिर `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` सतत प्रवाह जोड़ता है, और 2 सेकंड बाद `win.play(sl.end_animation(), ...)` इसे सहजता से विंड डाउन करता है।
+वही स्ट्रीम लाइनें पहले `create` से खींची जाती हैं, फिर `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` सतत प्रवाह जोड़ता है, और 3.2 सेकंड बाद `win.play(sl.end_animation(), ...)` इसे सहजता से विंड डाउन करता है।
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesFlowDemo(Scene):
@@ -104,11 +109,12 @@ class StreamLinesFlowDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # क्षेत्र फ़ंक्शन
         sl = StreamLines(
             func,                                   # पैरामीटर "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # स्पॉन ग्रिड
-            color=BLUE,                             # पैरामीटर "color": पूरा क्षेत्र नीला
-            stroke_width=3,                         # पैरामीटर "stroke_width"
-            max_anchors_per_line=15,                # एंकर डेसिमेट करें
-            virtual_time=1,                         # पैरामीटर "virtual_time"
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width"
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time"
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=1.5), run_time=1.5)   # पहले स्ट्रीम लाइनें खींचें
         self.add(sl)   # "sl" को स्वयं दृश्य में डालें: updater इसी पर रहता है, और add के बिना पूरा क्षेत्र काला रहता है
@@ -118,7 +124,7 @@ class StreamLinesFlowDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: `start_animation` **सीधे एक updater जोड़ता है** (इसका कोई रिटर्न मान नहीं है और इसे अपने आप `play` नहीं किया जा सकता), इसलिए इसे `win.play(Wait(2.0))` से पहले बस कॉल कर दें।
+यह कोड क्या करता है: `start_animation` **सीधे एक updater जोड़ता है** (इसका कोई रिटर्न मान नहीं है और इसे अपने आप `play` नहीं किया जा सकता), इसलिए इसे `win.play(Wait(3.2))` से पहले बस कॉल कर दें।
 
 तीनों पैरामीटर में से प्रत्येक एक काम संभालता है:
 

@@ -23,9 +23,6 @@ def add_highlighted_cell(self, pos: Sequence[int] = (1, 1), color: ParsableManim
 #### उदाहरण: दो सेल, दो रंग, `fill_opacity` जोड़ना
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -33,7 +30,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class HighlightDemo(Scene):
     def construct(self):
@@ -89,9 +87,6 @@ def get_cell(self, pos: Sequence[int] = (1, 1), **kwargs) -> Polygon:
 #### उदाहरण: सेल निकालकर उसे अलग रंगना
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -99,7 +94,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class GetCellDemo(Scene):
     def construct(self):
@@ -156,9 +152,6 @@ def get_highlighted_cell(self, pos: Sequence[int] = (1, 1), color: ParsableManim
 #### उदाहरण: बैकग्राउंड ब्लॉक लेकर उसे फ़ेड-इन करना
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -166,7 +159,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class GetCellDemo(Scene):
     def construct(self):
@@ -226,9 +220,6 @@ def create(self, lag_ratio: float = 1, line_animation: Callable[[VMobject | VGro
 #### उदाहरण: डिफ़ॉल्ट `create()` और `create(lag_ratio=0.15, line_animation=Write)`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, Text, Rectangle, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GREY_B, WHITE,
@@ -236,7 +227,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.4, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class CreateDemo(Scene):
     def construct(self):
@@ -249,7 +241,7 @@ class CreateDemo(Scene):
         t1 = Table([["a", "b"], ["c", "d"]], include_outer_lines=True,
                    element_to_mobject=Text, element_to_mobject_config={"font_size": 32})
         t1.scale(0.8).move_to([0, 0.8, 0])
-        win.play(t1.create(), FadeIn(cap("create() (default animation)", t1)), run_time=1.2)
+        win.play(t1.create(), FadeIn(cap("create() (default animation)", t1)), run_time=2.0)
 
         # —— lag_ratio / line_animation / label_animation बदले जा सकते हैं ——
         t2 = Table([["1", "2"], ["3", "4"]], include_outer_lines=True,
