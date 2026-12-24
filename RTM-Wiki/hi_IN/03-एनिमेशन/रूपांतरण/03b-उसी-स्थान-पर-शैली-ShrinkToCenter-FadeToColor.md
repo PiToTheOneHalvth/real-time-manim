@@ -42,7 +42,6 @@ FadeToColor(mobject, color, **kwargs)
 पृष्ठ-विशिष्ट उदाहरण (`../../../en_US/03-Animations/Transforms/assets/RTM code/03b-Shrink-and-Recolor.py`): `ShrinkToCenter` द्वारा ऑब्जेक्ट को केंद्र में समेटने के बाद तुरंत एक `self.remove(word)` पंक्ति आती है (यह दिखाते हुए कि यह रिमूवर नहीं है); `FadeToColor` उसी टेक्स्ट को दो अलग लक्ष्य रंगों में फेड करता है (सफ़ेद → लाल → पीला)।
 
 ```python
-import os
 
 from real_time_manim import (
     GREY_B,
@@ -57,7 +56,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    FadeToColor, ShrinkToCenter,
 )
 # ShrinkToCenter / FadeToColor RTM की एक्सपोर्ट सूची में नहीं हैं; इन्हें बंडल किए गए ManimCE के साथ real_time_manim से इम्पोर्ट करें; परीक्षणित और कार्यशील
 from real_time_manim import FadeToColor, ShrinkToCenter
@@ -68,7 +66,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03b_Shrink_and_Recolor(Scene):
@@ -103,13 +100,6 @@ class Page_03b_Shrink_and_Recolor(Scene):
         win.play(Wait(0.9))
         win.play(FadeOut(VGroup(title, lab2, msg)), run_time=1.2)
         win.close()                                 # पैरामीटर win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03b_Shrink_and_Recolor,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03b-Shrink-and-Recolor.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 यह कोड क्या करता है: पहला खंड `Bye` लिखता है, फिर `ShrinkToCenter` चलाता है — टेक्स्ट अपने ही केंद्र पर 0 तक सिकुड़कर गायब हो जाता है; अनुसरण करने वाली `self.remove(word)` पंक्ति दर्शाती है कि "यह रिमूवर नहीं है": उस पंक्ति के बिना ऑब्जेक्ट अभी भी दृश्य में जगह घेरता रहेगा।

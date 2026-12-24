@@ -38,9 +38,11 @@ ArrowVectorField(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimC
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, \
-    RED, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowVectorFieldDemo(Scene):
@@ -71,12 +73,13 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # पैरामीटर "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # नमूनाकरण ग्रिड
             )
+        vf.shift(DOWN * 0.75)   # shift the field down, so the top arrows clear the parameter caption
         win.play(FadeIn(vf), run_time=1.5)   # पूरा तीर क्षेत्र फ़ेड इन होता है
         win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह `sin/cos` से एक स्थिति→सदिश क्षेत्र फ़ंक्शन बनाता है और `x∈[-4,4]`, `y∈[-2.5,2.5]` पर ग्रिड में प्रत्येक 1 इकाई पर एक तीर का नमूनाकरण करता है।
+यह कोड क्या करता है: यह `sin/cos` से एक स्थिति→सदिश क्षेत्र फ़ंक्शन बनाता है और `x∈[-4,4]`, `y∈[-2.5,2.5]` पर ग्रिड में प्रत्येक 1 इकाई पर एक तीर का नमूनाकरण करता है; `vf.shift(DOWN * 0.75)` पूरे क्षेत्र को नीचे खिसकाता है ताकि ऊपरी तीर पंक्ति हेडर कैप्शन के नीचे जगह छोड़ दे।
 
 पहला खंड कंस्ट्रक्टर के डिफ़ॉल्ट व्यवहार का उपयोग करता है: तीर परिमाण के अनुसार नीला-हरा-पीला-लाल ग्रेडिएंट होते हैं, लंबाई sigmoid से संपीड़ित होती है।
 
@@ -128,9 +131,11 @@ VectorField(func: Callable[[Point3D], Vector3D], color: ParsableManimColor | Non
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Line, ArrowVectorField, \
-    RED, ORANGE, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
@@ -144,13 +149,13 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
+            Text("red dot flows along the arrows; orange line = one step", font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # दो-पंक्ति सिग्नेचर लेबल
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # क्षेत्र फ़ंक्शन
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-3.3, 0.7, 0.8],
                               opacity=0.4)   # पृष्ठभूमि के रूप में एक अर्ध-पारदर्शी क्षेत्र
-        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
-        dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # प्रारंभिक बिंदु
+        dot = Dot(radius=0.12, color=RED).move_to([1.5, -2.2, 0])   # starting point where the arrows point up-left
         win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # क्षेत्र और लाल बिंदु फ़ेड इन होते हैं
         start = dot.get_center().copy()   # प्रारंभिक बिंदु याद रखें
         vf.nudge(dot, dt=1, substeps=20)   # पैरामीटर "dt" / "substeps": एक बड़ा RK4 चरण (तत्काल, कोई एनिमेशन नहीं)
@@ -158,17 +163,17 @@ class NudgeDemo(Scene):
         win.play(Create(step), run_time=0.9)   # नारंगी खंड एक-चरण विस्थापन को चिह्नित करता है
         win.play(Wait(0.8))   # 0.8 सेकंड प्रतीक्षा करें
         dot.add_updater(vf.get_nudge_updater(speed=1))   # पैरामीटर "speed": क्षेत्र के साथ सतत प्रवाह पर स्विच करें
-        win.play(Wait(3.2))   # लाल बिंदु 3.2 सेकंड तक क्षेत्र के साथ बहता है
+        win.play(Wait(2.0))   # लाल बिंदु 2.0 सेकंड तक क्षेत्र के साथ बहता है
         dot.clear_updaters()   # updater हटाएँ; बिंदु रुक जाता है
         win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: पृष्ठभूमि के रूप में `opacity=0.4` वाला तीर ग्रिड, निचले-बाएँ कोने में एक लाल बिंदु।
+यह कोड क्या करता है: पृष्ठभूमि के रूप में `opacity=0.4` वाला तीर ग्रिड, `y_range=[-3.3, 0.7, 0.8]` के साथ नीचे खिसकाया गया ताकि तीन हेडर पंक्तियों के लिए जगह हो; लाल बिंदु `[1.5, -2.2]` पर है, जहाँ तीर लगातार ऊपर-बाएँ की ओर इशारा करते हैं इसलिए प्रवाह को समझना आसान है।
 
-`vf.nudge(dot, dt=1, substeps=20)` **एकबारगी** है: बिंदु सीधे नई स्थिति पर कूद जाता है, इसलिए यह इस चरण के विस्थापन को चिह्नित करने के लिए प्रारंभ से एक नारंगी खंड मैन्युअल रूप से खींचता है।
+`vf.nudge(dot, dt=1, substeps=20)` **एकबारगी** है: बिंदु तीरों के साथ सीधे नई ऊपर-बाएँ स्थिति पर कूद जाता है, इसलिए इस चरण के विस्थापन को चिह्नित करने के लिए प्रारंभ से एक नारंगी खंड हाथ से खींचा जाता है।
 
-फिर `add_updater(vf.get_nudge_updater(speed=1))` सतत मोड पर स्विच करता है; लाल बिंदु 2 सेकंड में क्षेत्र रेखाओं के साथ घूमता है, और एक ही `clear_updaters()` कॉल इसे जमा देता है।
+फिर `add_updater(vf.get_nudge_updater(speed=1))` सतत मोड पर स्विच करता है; लाल बिंदु उन्हीं क्षेत्र रेखाओं के साथ ऊपर-बाएँ बहता रहता है (तीरों की दिशा से मेल खाते हुए और फ़्रेम से बाहर न जाते हुए), और एक ही `clear_updaters()` कॉल इसे जमा देता है।
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-nudge.mp4" controls width="560"></video>
 
@@ -180,17 +185,19 @@ class NudgeDemo(Scene):
 
 ### start_submobject_movement / stop_submobject_movement — समूह बहाव
 
-किसी `ArrowVectorField` पर पूरे के रूप में `start_submobject_movement(speed=1.5)` कॉल करें (`StreamLines` भी वैसा ही व्यवहार करता है) और इसके प्रत्येक तीर स्वतंत्र रूप से क्षेत्र के साथ बहते हैं; `stop_submobject_movement()` उन्हें उनकी वर्तमान स्थितियों पर जमा देता है।
+किसी `ArrowVectorField` पर पूरे के रूप में `start_submobject_movement(speed=...)` कॉल करें (`StreamLines` भी वैसा ही व्यवहार करता है) और इसके प्रत्येक तीर स्वतंत्र रूप से क्षेत्र के साथ बहते हैं; `stop_submobject_movement()` उन्हें उनकी वर्तमान स्थितियों पर जमा देता है। उदाहरण क्षेत्र को नीचे खिसकाता है और `speed=0.6` इस्तेमाल करता है, जिससे बहाव कैप्शन के नीचे और फ़्रेम के अंदर रहता है।
 
 #### उदाहरण: उप-ऑब्जेक्ट समूह बहाव
 
-थोड़ा विरल हरा तीर ग्रिड: `start_submobject_movement(speed=1.5)` के बाद सभी तीर 2 सेकंड तक एक साथ क्षेत्र के साथ बहते हैं, फिर `stop_submobject_movement()` उन्हें जमा देता है।
+थोड़ा विरल हरा तीर ग्रिड (`y_range=[-2.6, 0.4, 1.0]`, पूरा नीचे खिसकाया गया): `start_submobject_movement(speed=0.6)` के बाद सभी तीर 2 सेकंड तक एक साथ क्षेत्र के साथ बहते हैं, फिर `stop_submobject_movement()` उन्हें जमा देता है।
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, ArrowVectorField, \
-    GREEN, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
@@ -199,21 +206,21 @@ class SubmobjectMoveDemo(Scene):
         win.scene = self   # "self" नामक manim दृश्य को "win" नामक RTM विंडो से बाँधें
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # पृष्ठ शीर्षक
         win.play(Write(title), run_time=1.0)   # शीर्षक लिखकर दिखाएँ
-        lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
+        lab = Text("vf.start_submobject_movement(speed=0.6) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # सिग्नेचर लेबल
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # लेबल नीचे से फ़ेड इन होता है
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # क्षेत्र फ़ंक्शन
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.6, 0.4, 1.0],
                               color=GREEN)   # थोड़ा विरल हरा तीर ग्रिड
         win.play(FadeIn(vf), run_time=1.0)   # पूरा तीर क्षेत्र फ़ेड इन होता है
-        vf.start_submobject_movement(speed=1.5)   # पैरामीटर "speed": सभी तीर एक साथ क्षेत्र के साथ बहते हैं
-        win.play(Wait(3.2))   # 3.2 सेकंड तक बहाव
+        vf.start_submobject_movement(speed=0.6)   # पैरामीटर "speed": सभी तीर एक साथ क्षेत्र के साथ बहते हैं
+        win.play(Wait(2.0))   # 2.0 सेकंड तक बहाव
         vf.stop_submobject_movement()   # वर्तमान स्थिति पर रोकें
-        win.play(Wait(1.6))   # 1.6 सेकंड प्रतीक्षा करें
+        win.play(Wait(2.8))   # 2.8 सेकंड प्रतीक्षा करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह ग्रिड चरण को 1.5 तक चौड़ा करता है और पूरे क्षेत्र को हरा रंग देता है, जिससे तीरों की एक विरल सरणी बनती है। `start_submobject_movement(speed=1.5)` **प्रत्येक तीर** पर क्षेत्र-के-साथ updater जोड़ता है, इसलिए 2 सेकंड में पूरा क्षेत्र एक साथ बहता है जैसे हवा से उड़ रहा हो, और एक ही `stop_submobject_movement()` कॉल उन सभी को जमा देता है।
+यह कोड क्या करता है: यह ग्रिड चरण को 1.5 तक चौड़ा करता है और पूरे क्षेत्र को हरा रंग देता है, जिससे तीरों की एक विरल सरणी बनती है। `start_submobject_movement(speed=0.6)` **प्रत्येक तीर** पर क्षेत्र-के-साथ updater जोड़ता है, इसलिए 2 सेकंड में पूरा क्षेत्र एक साथ बहता है जैसे हवा से उड़ रहा हो, और एक ही `stop_submobject_movement()` कॉल उन सभी को जमा देता है।
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-submobject.mp4" controls width="560"></video>
 

@@ -56,14 +56,13 @@ win.play(ChangeDecimalToValue(number, 10, run_time=3))
 
 > सुझाव: **दीर्घकालिक रूप से** कोई मान प्रदर्शित करने वाले `ValueTracker` **का अनुसरण** करने के लिए updater अधिक उपयुक्त है: `number.add_updater(lambda n: n.set_value(tracker.get_value()))` — यही इस पृष्ठ की क्लिप का तीसरा खंड है।
 >
-> मैनुअल का यह अनुभाग केवल ऊपर दी गई दो क्लास को कवर करता है। RTM `TextDecimalNumber` भी निर्यात करता है (पहले से समर्थित, `real_time_manim.animations.text`), लेकिन मैनुअल इसके सिग्नेचर का दस्तावेज़ीकरण नहीं करता, इसलिए यह पृष्ठ इसका विवरण नहीं देता।
+> मैनुअल का यह अनुभाग केवल ऊपर दी गई दो क्लास को कवर करता है। RTM `TextDecimalNumber` भी निर्यात करता है (पहले से समर्थित, `real_time_manim.animations.text`); इसके सिग्नेचर और उदाहरण के लिए [संख्याएँ और चर](../../04-आकार-और-पाठ/12-संख्याएँ-और-वेरिएबल.md) देखें।
 
 #### उदाहरण: ChangingDecimal / ChangeDecimalToValue / ValueTracker अनुसरण
 
 पृष्ठ का क्लिप ChangingDecimal → ChangeDecimalToValue → ValueTracker+updater को उसी क्रम में प्रदर्शित करता है, प्रत्येक खंड एक-एक करके, और हर पैरामीटर स्क्रीन पर लेबल किया गया है।
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -88,7 +87,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  फ़ाइल के अंत में __main__ द्वारा उपयोग किया जाता है
 
 
 class Page_02_Number_Animations(Scene):
@@ -160,11 +158,6 @@ class Page_02_Number_Animations(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_Number_Animations,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Number-Animations.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: तीनों खंड "संख्या बदलना" हैं।

@@ -27,8 +27,12 @@ def __init__(self, color: ParsableManimColor | list[ParsableManimColor] = WHITE,
 समान आकार के दो वर्ग ओवरलैप के लिए ऑफ़सेट किए गए हैं: दृश्य में बाद में जोड़ा गया नीला है, लेकिन लाल का `z_index=2` बड़ा है, इसलिए ओवरलैप पर लाल हमेशा नीले के ऊपर रहता है — `z_index` यही करता है। `name` फ़्रेम नहीं बदलता, केवल कंसोल आउटपुट में ऑब्जेक्ट का नाम बदलता है। `dim` / `target` आंतरिक पैरामीटर हैं; उदाहरण बस देखने के लिए उनके वर्तमान मान प्रिंट करता है।
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
@@ -76,8 +80,12 @@ def Group(*mobjects: Mobject, **kwargs: Any) -> None:
 एक वर्ग, एक टेक्स्ट और एक डॉट — अलग-अलग प्रकार की तीन ऑब्जेक्ट — एक `Group` में रखे जाते हैं, फिर एक ही ऑब्जेक्ट की तरह रखे और फ़ेड इन किए जाते हैं; उदाहरण यह भी दिखाता है कि डुप्लिकेट add अनदेखा किया जाता है और `VGroup` गैर-वेक्टर ऑब्जेक्ट अस्वीकार करता है।
 
 ```python
-from real_time_manim import Scene, Mobject, Group, VGroup, Square, Circle, Text, Dot, \
-    BLUE, YELLOW, GREEN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
@@ -136,8 +144,12 @@ def insert(index: int, mobject: Mobject) -> Self
 एक लाल वर्ग और एक नीली डिस्क बार-बार अपनी लेयरिंग समायोजित करते हैं: पूँछ में जोड़ने पर यह वर्ग को ढकती है, `remove` इसे हटा देता है और केवल वर्ग बचता है, `add_to_back` इसे सिरे पर जोड़ता है और यह वर्ग के नीचे चला जाता है, और `insert(1, ...)` इसे वापस पूँछ में रख देता है।
 
 ```python
-from real_time_manim import Scene, Group, Square, Circle, \
-    RED, BLUE, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
@@ -167,7 +179,7 @@ class AddRemoveDemo(Scene):
 - `add_to_back` इसे सिरे पर जोड़ता है, इसलिए यह वर्ग के नीचे चली जाती है (इसका केंद्र लाल वर्ग से ढका होता है)।
 - अंत में पहले `remove` और फिर `insert(1, disc)` इसे इंडेक्स से पूँछ में सम्मिलित करता है, और डिस्क फिर वर्ग के ऊपर आ जाती है।
 
-तीनों `Wait` प्रत्येक 0.4 सेकंड रोकते हैं, बस आपको हर चरण का परिणाम देखने देने के लिए।
+पहले दो `Wait` प्रत्येक 0.9 सेकंड रोकते हैं और अंतिम 1.6 सेकंड, बस आपको हर चरण का परिणाम देखने देने के लिए।
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/01-Construction-and-Containers-add_remove.mp4" controls width="560"></video>
 
@@ -196,8 +208,12 @@ def __len__() -> int
 पाँच वर्ग एक पंक्ति में लगते हैं: एक इंडेक्स तीसरे को निकालकर ऊपर ले जाता है, एक स्लाइस बीच के दो को लेकर उनका रंग बदलता है, और अंत में पूरे समूह पर इटरेशन करके प्रकार प्रिंट किए जाते हैं।
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, ORANGE, RIGHT, UP
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):

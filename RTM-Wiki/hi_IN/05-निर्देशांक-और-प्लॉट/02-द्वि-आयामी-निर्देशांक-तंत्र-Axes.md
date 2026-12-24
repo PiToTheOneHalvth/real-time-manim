@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 परास `[-4,4]×[-3,3]`, स्क्रीन `8×5`, अक्ष-सिरे पर तीर नहीं, अक्ष पर छोटा फ़ॉन्ट आकार, फिर टिक संख्याएँ, अक्ष नाम और एक परवलय।
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ def add_coordinates(self, *axes_numbers: Iterable[float] | None | dict, **kwargs
 x अक्ष मानों 1/2 को "Mon"/"Tue" पर मैप करने के लिए एक dict उपयोग करता है; y अक्ष केवल तीन संख्याएँ -2/0/2 दिखाने के लिए एक list उपयोग करता है; बिना तर्क वाला अक्ष अपनी डिफ़ॉल्ट संख्याएँ बनाए रखता है।
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

@@ -25,10 +25,13 @@ def UpdateFromFunc(mobject: Mobject, update_function: Callable[[Mobject], Any],
 एक पीला डॉट स्क्रीन को पार करता है। दूसरे play में डॉट वापस चलता है और `UpdateFromFunc(lab, follow)` लेबल को **डॉट के ठीक ऊपर** रखता है, जिससे उसका x निर्देशांक वास्तविक समय में दिखता है — एनिमेशन समाप्त होते ही कॉलबैक रुक जाता है।
 
 ```python
-from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromFunc
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
@@ -49,7 +52,7 @@ class UpdateFromFuncDemo(Scene):
         cap.become(Text("with UpdateFromFunc: readout refreshes every frame", font_size=24,
                         color=GREY_B).to_edge(DOWN))
         win.play(UpdateFromFunc(lab, follow), dot.animate.shift(LEFT * 8.0), run_time=2.0)   #driven every frame for the whole animation
-        win.play(Wait(1.6))   #wait 2.5s
+        win.play(Wait(1.6))   #wait 1.6s
 
         win.close()   # RTM विंडो बंद करें
 ```
@@ -87,10 +90,13 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 एक नीला वर्ग 1 सेकंड में केंद्र से दाएँ चलता है, जबकि उसका रंग `alpha` द्वारा नीले से लाल में इंटरपोलेट होता है — प्रगति स्वयं `alpha` आर्ग्युमेंट से आती है और हर फ़्रेम पर एक निश्चित मान होती है।
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, UpdateFromAlphaFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromAlphaFunc, interpolate_color
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
@@ -141,10 +147,13 @@ def MaintainPositionRelativeTo(mobject: Mobject, tracked_mobject: Mobject,
 एक छोटा बैंगनी वृत्त पहले हरे वर्ग के ऊपर बैठता है; `MaintainPositionRelativeTo(sat, ref)` को वर्ग के दाएँ विस्थापन के साथ चलाने पर ऑफ़सेट बना रहता है, इसलिए वृत्त सैटेलाइट की तरह साथ चलता है।
 
 ```python
-from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import MaintainPositionRelativeTo
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):

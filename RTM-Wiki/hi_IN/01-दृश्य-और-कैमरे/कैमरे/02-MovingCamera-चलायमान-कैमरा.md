@@ -49,7 +49,7 @@ def frame_center(self, frame_center: Point3DLike | Mobject) -> None:
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -67,7 +67,7 @@ class FrameScaleDemo(MovingCameraScene):
                        font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #दोनों वर्ग और रीडिंग दृश्य में जोड़ें
         win.play(FadeIn(a, b), run_time=1.0)   #दोनों वर्ग फ़ेड इन होते हैं: इस समय अभी भी डिफ़ॉल्ट फ़्रेम
-        win.play(Wait(0.9))   #1.6s रोकें
+        win.play(Wait(0.9))   #0.9s रोकें
         cam.frame_height = self.HEIGHT   #ऊँचाई बदलें
         cam.frame_width = self.HEIGHT * 16 / 9   #चौड़ाई को 16:9 पर मिलाने के लिए बदलें: केवल जोड़ी में असाइन करने से आनुपातिक ज़ूम मिलता है
         info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
@@ -114,7 +114,7 @@ def auto_zoom(self, mobjects: Iterable[Mobject], margin: float = 0, only_mobject
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

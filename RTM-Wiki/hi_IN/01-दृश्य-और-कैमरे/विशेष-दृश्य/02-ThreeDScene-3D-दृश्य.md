@@ -34,21 +34,24 @@ def set_to_default_angled_camera_orientation(self, **kwargs: Any) -> None:
 कुछ भी पास न करने पर, प्रारंभिक दृश्य वास्तव में **सीधा सामने** होता है (`phi=0°`, `theta=0°`; पारंपरिक तिरछा कोण अपने आप नहीं आता)। दोनों view कंस्ट्रक्टर पैरामीटर संग्रहीत होते हैं पर अप्रयुक्त — `default_angled_camera_orientation_kwargs` लागू होने से पहले `set_to_default_angled_camera_orientation()` की प्रतीक्षा करता है, और upstream में `ambient_camera_rotation` को कोई पढ़ता ही नहीं।
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट को बिना एनिमेशन समय खर्च किए तुरंत बदल दें
-    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -119,21 +122,24 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 `set_camera_orientation` एक ही कदम में पहुँच जाता है और `move_camera` सरककर जाता है; एक उदाहरण पाँच प्रवेश बिंदुओं से गुज़रता है — `phi`/`theta` → `gamma` → `zoom` → `frame_center` — और अंत में सब कुछ रीसेट कर देता है।
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट को बिना एनिमेशन समय खर्च किए तुरंत बदल दें
-    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -149,23 +155,23 @@ class OrientationDemo(ThreeDScene):
 
         say(cap, "set_camera_orientation phi=30° theta=-60°")
         self.set_camera_orientation(phi=30 * DEGREES, theta=-60 * DEGREES)   # तुरंत नए दृश्य पर जाएँ, कोई एनिमेशन नहीं
-        win.play(Wait(1.5))   #hold 2.4s to see the result
+        win.play(Wait(1.5))   #hold 1.5s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
         self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
-        win.play(Wait(0.8))   # परिणाम देखने के लिए 1.5s रुकें
+        win.play(Wait(0.8))   # परिणाम देखने के लिए 0.8s रुकें
 
 
         say(cap, "move_camera gamma=25°")
         self.move_camera(gamma=25 * DEGREES, run_time=1.5)   # फ़्रेम को दृश्य अक्ष के चारों ओर 25° रोल करें
-        win.play(Wait(0.8))   # 1.5s रुकें
+        win.play(Wait(0.8))   # 0.8s रुकें
 
         say(cap, "move_camera zoom=1.8")
         self.move_camera(zoom=1.8, run_time=1.5)   # 1.8x तक ज़ूम इन करें
-        win.play(Wait(0.8))   # 1.5s रुकें
+        win.play(Wait(0.8))   # 0.8s रुकें
 
         say(cap, "move_camera frame_center=cube")
         self.move_camera(frame_center=cube, run_time=1.5)   # फ़्रेम केंद्र को घन पर ले जाएँ
-        win.play(Wait(1.2))   # 2.0s रुकें
+        win.play(Wait(1.2))   # 1.2s रुकें
 
         say(cap, "set_camera_orientation reset all")
         self.set_camera_orientation(phi=70 * DEGREES, theta=-135 * DEGREES,   # एक ही कदम में phi/theta/gamma/zoom रीसेट करें
@@ -211,21 +217,24 @@ def stop_3dillusion_camera_rotation(self) -> None:
 परिवेशीय घूर्णन किसी अक्ष के चारों ओर लगातार घूमता है, और जब तक यह घूमता है फ़्रेम को "प्लेबैक में" होना चाहिए (RTM के अंतर्गत इसका अर्थ `win.play(Wait(...))` के दौरान); 3D भ्रम वर्तमान दृश्य के चारों ओर हल्का-सा डगमगाता है।
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # शीर्ष कैप्शन टेक्स्ट को बिना एनिमेशन समय खर्च किए तुरंत बदल दें
-    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -291,8 +300,11 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 एक ही दृश्य में दो वस्तुएँ: शीर्षक `fixed_in_frame` का उपयोग करता है (स्थिति और अभिविन्यास दोनों लॉक) और लेबल `fixed_orientation` का (केवल अभिविन्यास); एक बार परिक्रमा के बाद उन्हें छोड़ दिया जाता है और दोनों तुरंत साधारण 3D वस्तुओं में बदल जाती हैं।
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
@@ -319,24 +331,16 @@ class FixedDemo(ThreeDScene):
         self.add_fixed_orientation_mobjects(tag)   # लेबल: केवल अभिविन्यास लॉक, स्थिति अब भी 3D आकाश में
         self.add(axes, cube, tag)   # अक्ष, घन और लेबल को दृश्य में जोड़ें (शीर्षक पहले से पिन है)
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   # एक तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # दोनों वस्तुओं की स्थिति देखने के लिए 2.4s रुकें
+        win.play(Wait(1.5))   # दोनों वस्तुओं की स्थिति देखने के लिए 1.5s रुकें
 
         self.move_camera(theta=-140 * DEGREES, run_time=2.5)   # 90° परिक्रमा: शीर्षक नहीं हिलता, लेबल फ़्रेम में घन के साथ चलता है
-        win.play(Wait(0.9))   # 1.6s रुकें
+        win.play(Wait(0.9))   # 0.9s रुकें
 
         self.remove_fixed_in_frame_mobjects(title)   # स्क्रीन पिन छोड़ें
         self.remove_fixed_orientation_mobjects(tag)   # अभिविन्यास लॉक छोड़ें
         self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # एक बार और परिक्रमा: दोनों वस्तुएँ साधारण 3D वस्तुएँ बन जाती हैं और दृश्य के साथ झुकती हैं
         win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
 ```
 
 यह कोड क्या करता है: यह पहले एक तिरछा दृश्य सेट करता है ताकि दोनों वस्तुओं की प्रारंभिक स्थिति दिखे — पीला शीर्षक स्क्रीन के शीर्ष पर चिपका हुआ, हरा लेबल 3D आकाश में घन के ऊपर लटका हुआ।
@@ -385,21 +389,18 @@ def set_camera_to_default_position(self) -> None:
 
 ```python
 from types import SimpleNamespace
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 
-from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 # upstream manim 0.21 बग 2: डिफ़ॉल्ट three_d_axes_config में tick_frequency
 # 0.21 के NumberLine में अब मौजूद नहीं है, इसलिए इसे जैसा है पास करने पर TypeError आता है; वह प्रविष्टि हटा दें
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
 
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
@@ -407,8 +408,6 @@ def with_backdrop(mob, opacity=0.95, buff=0.15):
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -450,7 +449,7 @@ class SpecialDemo(SpecialThreeDScene):
         self.add(axes, sphere, cap)   # अक्ष, गोला और शीर्षक को दृश्य में जोड़ें
         self.set_camera_to_default_position()   # वापस default_angled_camera_position पर (phi=70° theta=-110°)
         print("default view:", self.get_default_camera_position())   # डिफ़ॉल्ट दृश्य कंसोल पर प्रिंट करें
-        win.play(Wait(1.5))   # डिफ़ॉल्ट तिरछा दृश्य देखने के लिए 2.4s रुकें
+        win.play(Wait(1.5))   # डिफ़ॉल्ट तिरछा दृश्य देखने के लिए 1.5s रुकें
         self.move_camera(phi=50 * DEGREES, theta=-150 * DEGREES, run_time=2.3)   # गहराई का आभास दिखाने के लिए परिक्रमा करें
         win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
@@ -458,7 +457,7 @@ class SpecialDemo(SpecialThreeDScene):
 
 यह कोड क्या करता है: यह पहले तीन वर्कअराउंड (एक `renderer` स्टैंड-इन, `tick_frequency` हटाना, `get_axes` ओवरराइड करना) से upstream बगों को पाटता है, फिर कॉन्फ़िग से "गोले की त्रिज्या पर कटे" अक्ष और पारभासी गोला बनाता है, और शीर्षक पिन करता है।
 
-`set_camera_to_default_position()` इस उपवर्ग के अपने डिफ़ॉल्ट तिरछे दृश्य पर लौट आता है (कंसोल `get_default_camera_position()` की सामग्री भी प्रिंट करता है), और 0.8 सेकंड के विराम के बाद `move_camera` गहराई का आभास दिखाने के लिए एक बार परिक्रमा करता है।
+`set_camera_to_default_position()` इस उपवर्ग के अपने डिफ़ॉल्ट तिरछे दृश्य पर लौट आता है (कंसोल `get_default_camera_position()` की सामग्री भी प्रिंट करता है), और 1.5 सेकंड के विराम के बाद `move_camera` गहराई का आभास दिखाने के लिए एक बार परिक्रमा करता है।
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/02-ThreeDScene-special.mp4" controls width="560"></video>
 

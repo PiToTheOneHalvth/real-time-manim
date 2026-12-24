@@ -40,8 +40,11 @@ Cube(side_length: float = 2, fill_opacity: float = 0.75, fill_color: ParsableMan
 एक डिफ़ॉल्ट पारदर्शी नीला क्यूब, जिसकी तुलना एक छोटे ठोस हरे क्यूब से की गई है जिसका स्ट्रोक मोटा है; `move_camera` दूसरा पक्ष दिखाने के लिए 90° परिक्रमा करता है।
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Text, \
-    BLUE, GREEN, GREY_B, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
@@ -61,7 +64,7 @@ class CubeDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिर्यक दृश्य सेट करें
-        win.play(Wait(1.5))   # 3D प्रभाव देखने के लिए 2.4s रुकें
+        win.play(Wait(1.5))   # 3D प्रभाव देखने के लिए 1.5s रुकें
         self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # दूसरा पक्ष देखने के लिए 90° परिक्रमा का एनिमेशन
         win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
@@ -71,7 +74,7 @@ class CubeDemo(ThreeDScene):
 
 फिर यह दो क्यूब रखता है: बाईं ओर डिफ़ॉल्ट (भुजा लंबाई 2, पारदर्शी नीला, कोई स्ट्रोक नहीं), दाईं ओर बदला हुआ (भुजा लंबाई 1.2, ठोस हरा, स्ट्रोक 6), हर एक के नीचे एक लेबल।
 
-`set_camera_orientation` एक ही फ़्रेम में तिर्यक दृश्य पर स्नैप करता है और 0.8s रुकता है; फिर `move_camera` 90° परिक्रमा का एनिमेशन करता है, और आप देख सकते हैं कि मुड़ते समय क्यूब के किनारे के फलकों की चमक बदलती है — यही 3D लाइटिंग शेडिंग है।
+`set_camera_orientation` एक ही फ़्रेम में तिर्यक दृश्य पर स्नैप करता है और 1.5s रुकता है; फिर `move_camera` 90° परिक्रमा का एनिमेशन करता है, और आप देख सकते हैं कि मुड़ते समय क्यूब के किनारे के फलकों की चमक बदलती है — यही 3D लाइटिंग शेडिंग है।
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
@@ -99,8 +102,11 @@ Prism(dimensions: Vector3DLike = [3, 2, 1], **kwargs)
 डिफ़ॉल्ट चपटा `[3, 2, 1]` घनाभ, जिसकी तुलना एक लंबे पतले लाल `[1, 1, 3]` प्रिज़्म से की गई है, तीनों भुजा अनुपात दिखाने के लिए 90° परिक्रमा।
 
 ```python
-from real_time_manim import ThreeDScene, Prism, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
@@ -120,13 +126,13 @@ class PrismDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-60 * DEGREES)   # तिर्यक दृश्य सेट करें
-        win.play(Wait(1.5))   # भुजा लंबाई का अंतर देखने के लिए 2.4s रुकें
+        win.play(Wait(1.5))   # भुजा लंबाई का अंतर देखने के लिए 1.5s रुकें
         self.move_camera(theta=-150 * DEGREES, run_time=2.3)   # 90° परिक्रमा का एनिमेशन
         win.play(Wait(1.6))   # 1.6s रुकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह दो प्रिज़्म रखता है — बाईं ओर डिफ़ॉल्ट `[3, 2, 1]` (चौड़ा और चपटा), और दाईं ओर `[1, 1, 3]` जिसे पारदर्शी लाल रंग दिया गया है (पतला और लंबा) — हर एक के नीचे उसकी भुजा लंबाइयाँ दर्शाने वाला लेबल। तिर्यक दृश्य 0.8s रुकने के बाद यह 90° परिक्रमा करता है, और जब यह किनारे पर पहुँचता है तो आप स्पष्ट रूप से देख सकते हैं कि `[1, 1, 3]` "लंबा स्तंभ" सीधा खड़ा है।
+यह कोड क्या करता है: यह दो प्रिज़्म रखता है — बाईं ओर डिफ़ॉल्ट `[3, 2, 1]` (चौड़ा और चपटा), और दाईं ओर `[1, 1, 3]` जिसे पारदर्शी लाल रंग दिया गया है (पतला और लंबा) — हर एक के नीचे उसकी भुजा लंबाइयाँ दर्शाने वाला लेबल। तिर्यक दृश्य 1.5s रुकने के बाद यह 90° परिक्रमा करता है, और जब यह किनारे पर पहुँचता है तो आप स्पष्ट रूप से देख सकते हैं कि `[1, 1, 3]` "लंबा स्तंभ" सीधा खड़ा है।
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
@@ -153,8 +159,11 @@ Dot3D(point: Point3D = ORIGIN, radius: float = DEFAULT_DOT_RADIUS, color: Parsab
 तीन बड़े किए गए गोले: एक बड़ा लाल गोला एक बिंदु चिह्नित करता है, और दो हरे गोले अत्यंत कम रेज़ोल्यूशन `(4, 2)` की चिकनाई की तुलना डिफ़ॉल्ट `(8, 8)` से करते हैं।
 
 ```python
-from real_time_manim import ThreeDScene, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):
@@ -174,7 +183,7 @@ class Dot3DDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # तिर्यक दृश्य सेट करें
-        win.play(Wait(1.5))   #hold 2.4s to compare resolutions
+        win.play(Wait(1.5))   #hold 1.5s to compare resolutions
         win.play(rough.animate.scale(2.2).shift(UP * 0.35),   #zoom (4,2): the facets show clearly
                  smooth.animate.scale(2.2).shift(UP * 0.35),   #same zoom for (8,8): smooth edges
                  run_time=2.0)

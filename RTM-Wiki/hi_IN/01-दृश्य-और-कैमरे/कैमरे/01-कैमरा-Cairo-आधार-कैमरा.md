@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo लाइन-चौड़ाई गुणक; **वायर नहीं है**: RTM स्ट्रोक स्वयं रास्टराइज़ करता है और यह गुणक उपयोग नहीं करता |
 | `use_z_index` | `bool` | `True` | क्या `z_index` के अनुसार क्रमबद्ध करके आरेखित करना है; `True`/`False` **स्वीकार करता है**, दोनों इंजनों में प्रभावी (रनटाइम पर विशेषता बदलना भी काम करता है, उदाहरण 3 देखें) |
 | `background` | `PixelArray \| None` | `None` | प्रारंभिक बैकग्राउंड पिक्सेल ऐरे; **वायर नहीं है**, केवल पिक्सेल-ऐरे |
-| `pixel_height` | `int \| None` | `None` → `config` से लेता है | आउटपुट पिक्सेल ऊँचाई; **बदलना अनुशंसित नहीं**: RTM केवल 1920×1080 आउटपुट करता है, इसलिए आप जो भी पास करें, चित्र नहीं बदलता |
-| `pixel_width` | `int \| None` | `None` → `config` से लेता है | आउटपुट पिक्सेल चौड़ाई; ऊपर के अनुसार |
-| `frame_height` | `float \| None` | `None` → `config` से लेता है | तार्किक फ़्रेम ऊँचाई (डिफ़ॉल्ट 8.0); **बदलना अनुशंसित नहीं**: निर्देशांक रूपांतरण सदैव `config` फ़्रेम का पालन करता है, इसलिए इसे बदलने का कोई प्रभाव नहीं |
-| `frame_width` | `float \| None` | `None` → `config` से लेता है | तार्किक फ़्रेम चौड़ाई (डिफ़ॉल्ट 14.222); ऊपर के अनुसार |
-| `frame_rate` | `float \| None` | `None` → `config` से लेता है | फ़्रेम दर; **बदलना अनुशंसित नहीं**: RTM 60fps पर स्थिर है |
+| `pixel_height` | `int \| None` | `None` → `config` से लेता है | Cairo कैमरा जिस पिक्सेल ऊँचाई को दर्ज करता है; **RTM का आउटपुट तय नहीं करती**: आउटपुट ऊँचाई `MLWindow(w, h)` / रिकॉर्डर के `width=`/`height=` (डिफ़ॉल्ट 1080) से आती है, इसलिए इसे बदलने से चित्र नहीं बदलता |
+| `pixel_width` | `int \| None` | `None` → `config` से लेता है | Cairo कैमरा द्वारा दर्ज पिक्सेल चौड़ाई; इसी तरह आउटपुट चौड़ाई `MLWindow(w, h)` (डिफ़ॉल्ट 1920) से आती है |
+| `frame_height` | `float \| None` | `None` → `config` से लेता है | तार्किक फ़्रेम ऊँचाई (डिफ़ॉल्ट 8.0); **बदलना अनुशंसित नहीं**: निर्देशांक `config` फ़्रेम का पालन करते हैं, और कंस्ट्रक्टर पैरामीटर वैसे भी कैमरे तक नहीं पहुँचते |
+| `frame_width` | `float \| None` | `None` → `config` से लेता है | तार्किक फ़्रेम चौड़ाई (डिफ़ॉल्ट 14.222, `MLWindow` के पिक्सेल पक्षानुपात से अपडेट होती है); ऊपर के अनुसार |
+| `frame_rate` | `float \| None` | `None` → `config` से लेता है | Cairo कैमरा द्वारा दर्ज फ़्रेम दर; **RTM का आउटपुट तय नहीं करती**: फ़्रेम दर `MLWindow(..., fps=)` / रिकॉर्डर के `fps=` (डिफ़ॉल्ट 60) से आती है |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | बैकग्राउंड रंग; कोई भी रंग स्वीकार्य है, लेकिन कंस्ट्रक्टर पैरामीटर काम नहीं कर पाता (नीचे देखें), इसलिए प्रॉपर्टी अधिक सीधी है (उदाहरण 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | बैकग्राउंड अपारदर्शिता 0–1; पढ़ा और लिखा जा सकता है, पर आउटपुट नहीं बदलता (उदाहरण 1) |
 | `**kwargs` | `Any` | — | अतिरिक्त कीवर्ड पैरामीटर (सिग्नेचर में सूचीबद्ध) |
@@ -75,10 +75,10 @@ class BackgroundDemo(Scene):
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #caption at the top
         self.add(sq, cap)   #add the square and the caption to the scene
         win.play(FadeIn(sq), run_time=1.0)   #the square fades in: at this point still the default black background
-        win.play(Wait(0.9))   #hold 1.6s
+        win.play(Wait(0.9))   #hold 0.9s
         self.camera.background_color = "#1E3A5F"   #change the background color: the assignment takes effect immediately
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #swap the caption text for the background color
-        win.play(Wait(1.5))   #hold 2.4s to see the navy background
+        win.play(Wait(1.5))   #hold 1.5s to see the navy background
         self.camera.background_opacity = 0.6   #change the background opacity: readable and writable
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #read the opacity back: the output is an opaque MP4
         self.add(info)   #add the reading to the scene
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - बैकग्राउंड रंग किसी भी समय बदला जा सकता है और तुरंत प्रभावी होता है, इसलिए "रंग-अदला-बदली संक्रमण" के लिए किसी अतिरिक्त एनीमेशन की आवश्यकता नहीं।
 > - `background_opacity` केवल कैमरे पर दर्ज एक संख्या है और वीडियो निर्यात करते समय छोड़ दी जाती है — पारदर्शी प्रभाव के लिए mobject पर ही `fill_opacity` सेट करें, और बैकग्राउंड के फीके पड़ने की अपेक्षा न रखें।
-> - `MLWindow(w, h)` जितना माँगें उतना ही आउटपुट देता है; वैध पर अपरीक्षित संयोजन केवल एक पंक्ति का संकेत प्रिंट करता है, सीमा से बाहर के आकार पर `OutputFormatError` उठता है।
+> - `MLWindow(w, h)` ठीक उतने ही आकार में रेंडर करता है जितना माँगा गया हो; वैध पर अपरीक्षित संयोजन एक पंक्ति का संकेत प्रिंट करता है, सीमा से बाहर के आकार पर `OutputFormatError` उठता है।
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | परीक्षण की जाने वाली वस्तु; कोई भी mobject **स्वीकार करता है** (इसके चिल्ड्रन अलग से नहीं गिने जाते) |
 
-**लौटाता है**: `bool`। व्यूफ़ाइंडर सीमाओं के विरुद्ध एक विशुद्ध गणितीय परीक्षण: यदि पूरी वस्तु स्क्रीन से बाहर है तो `False` लौटाता है, और **थोड़ा-सा दिखना भी `True` माना जाता है** (RTM के अंतर्गत व्यूफ़ाइंडर डिफ़ॉल्ट 14.222×8 फ़्रेम, केंद्र `ORIGIN` पर स्थिर है; `MovingCamera` के अंतर्गत इसे इसके `frame` से परिकलित किया जाता है)।
+**लौटाता है**: `bool`। व्यूफ़ाइंडर सीमाओं के विरुद्ध एक विशुद्ध गणितीय परीक्षण: यदि पूरी वस्तु स्क्रीन से बाहर है तो `False` लौटाता है, और **थोड़ा-सा दिखना भी `True` माना जाता है** (RTM में व्यूफ़ाइंडर वर्तमान फ़्रेम का पालन करता है: डिफ़ॉल्ट 1920×1080, 14.222×8 के बराबर है, `config.frame_width` `MLWindow(w, h)` के पक्षानुपात के साथ बदलती है, केंद्र `ORIGIN` है; `MovingCamera` के अंतर्गत इसे इसके `frame` से परिकलित किया जाता है)।
 
 #### उदाहरण: is_in_frame
 
@@ -133,7 +133,7 @@ class IsInFrameDemo(Scene):
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #first set of readings: square True, circle False
         self.add(near, far, cap, info)   #add the four objects to the scene
         win.play(FadeIn(near), run_time=1.0)   #the square fades in
-        win.play(Wait(1.0))   #hold 1.7s
+        win.play(Wait(1.0))   #hold 1.0s
         win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #push the square out of the viewfinder
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #second set of readings: the square becomes False
@@ -150,7 +150,7 @@ class IsInFrameDemo(Scene):
 > नोट:
 >
 > - मानदंड यह है कि "क्या यह व्यूफ़ाइंडर को प्रतिच्छेद करता है", और आधा स्क्रीन से बाहर वाली वस्तु भी `True` लौटाती है; `RIGHT * 10` पर रखा और दृश्य में जोड़ा गया वृत्त पूरी तरह अदृश्य है, जो ठीक `False` का प्रभाव है — आपको अनुमान लगाने की आवश्यकता नहीं कि कोई चीज़ स्क्रीन पर है या नहीं, बस उससे पूछें।
-> - साधारण `Camera` का व्यूफ़ाइंडर सदैव डिफ़ॉल्ट फ़्रेम होता है; यदि `frame_center` बदलता है तो वह भी बदलता है (पर चित्र नहीं हिलता, ऊपर तालिका देखें), इसलिए यदि अनिश्चित हों तो `frame_center` को अकेला छोड़ दें।
+> - साधारण `Camera` का व्यूफ़ाइंडर वर्तमान फ़्रेम का पालन करता है (डिफ़ॉल्ट 14.222×8, `MLWindow` के पक्षानुपात के साथ अपडेट होता है); `frame_center` परीक्षण केंद्र को भी खिसकाता है (पर चित्र नहीं हिलता, ऊपर तालिका देखें), इसलिए यदि अनिश्चित हों तो `frame_center` को अकेला छोड़ दें।
 
 ### Camera.use_z_index
 
@@ -182,7 +182,7 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #low z-order: drawn on top only when drawing purely in add order
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #caption at the top
         self.add(a, b, cap)   #add a then b to the scene
-        win.play(Wait(1.7))   #hold 2.6s: blue on top (drawn sorted by z_index)
+        win.play(Wait(1.7))   #hold 1.7s: blue on top (drawn sorted by z_index)
         self.camera.use_z_index = False   #turn z-order off: switch to drawing in add order
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #swap the caption text accordingly
         win.play(Wait(1.7))   #hold 1.7s: red on top (later additions drawn on top)

@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 एक बड़े नीले वर्ग के अंदर नेस्टेड एक छोटा पीला वर्ग (एक सबमब्जेक्ट): `set_color(ORANGE)` डिफ़ॉल्ट रूप से सबमब्जेक्ट्स सहित पूरे समूह को बदलता है; `set_color(GREEN, family=False)` केवल समूह के स्वयं के गुण बदलता है — सबमब्जेक्ट नारंगी रहता है (समूह स्वयं नहीं बनाया जाता, इसलिए चित्र नहीं बदलता)।
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 छोटी आकृतियों की चार पंक्तियाँ, प्रत्येक में एक विधि: रैखिक ग्रेडिएंट (नीला→लाल, हरा→बैंगनी) और रेडियल ग्रेडिएंट (अंदर सफ़ेद / बाहर नीला, अंदर पीला / बाहर लाल) — प्रत्येक पंक्ति अपने रंग सबमब्जेक्ट्स के क्रम या केंद्र से दूरी से लेती है।
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 दो नीले वर्ग: बाएँ वाले का `fade_to(RED, 0.7)` इसे लाल की ओर मिलाता है; दाएँ वाले का `fade(darkness=0.6)` इसे फीका करता है (`get_color` अभी भी नीला है)।
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 एक लाल वर्ग हरे वर्ग के रंग को `match_color` करता है; एक सफ़ेद टेक्स्ट के केवल पहले दो अक्षर लाल रंगे हैं, और `to_original_color()` ग्लिफ़्स के व्यक्तिगत रंगों को एक बार में साफ़ कर देता है।
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 दो अतिव्यापी लाल और नीले वर्ग: डिफ़ॉल्ट रूप से बाद में जोड़ा गया नीला ऊपर होता है; `zA.set_z_index(2)` के बाद लाल उसे पीछे छोड़ देता है; फिर नीले पर `set_z(3.0)` और उसके बाद `set_z_index_by_z_Point3D()` उसके z निर्देशांक से उसका स्तर 3 पर सेट करता है, और यह फिर से लाल को ढक देता है।
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 धारीदार पृष्ठभूमि पर सफ़ेद टेक्स्ट: `add_background_rectangle` के माध्यम से पूरे शब्द के पीछे एक ब्लॉक; अक्षर `A B` को संस्करण दो के माध्यम से अपना-अपना मिलता है; दोनों वृत्तों को संस्करण तीन के माध्यम से अपना-अपना मिलता है — व्यस्त पृष्ठभूमि पर सब कुछ पठनीय है।
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #एक RTM विंडो बनाएँ
         win.scene = self   #मैनिम विंडो जिसका नाम "self" है को RTM विंडो जिसका नाम "win" है से बाँधें
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #तीन रंगीन ऊर्ध्वाधर पट्टियाँ
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   #व्यस्त पृष्ठभूमि
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #सफ़ेद टेक्स्ट
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   #इसके पीछे अर्ध-पारदर्शी काला ब्लॉक रखें
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #पृष्ठभूमि और टेक्स्ट को साथ में फ़ेड इन करें
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #प्रत्येक अक्षर को उसका अपना ब्लॉक दें
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #वर्टिसेस वाले प्रत्येक सदस्य को उसका अपना ब्लॉक दें
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #दोनों समूहों को फ़ेड इन करें
-        win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: तीन लाल, नीले और हरे ऊर्ध्वाधर पट्टियाँ "व्यस्त पृष्ठभूमि" के रूप में बिछाई जाती हैं, फिर सफ़ेद टेक्स्ट `READABLE` ऊपर आता है — इसके पीछे अर्ध-पारदर्शी काला ब्लॉक है (`add_background_rectangle`), इसलिए चमकीली धारियों को पार करने वाले हिस्से अभी भी स्पष्ट रूप से पठनीय हैं; बीच में `A B` संस्करण दो का उपयोग करता है, **प्रत्येक अक्षर** के पीछे एक ब्लॉक के साथ; नीचे के दोनों वृत्त संस्करण तीन का उपयोग करते हैं, परिवार के प्रत्येक सदस्य जिसमें वर्टिसेस हैं, को बैक करते हुए। तीनों तरीके एक साथ दिखाए गए हैं, और प्रत्येक का प्रभाव है "अग्रभूमि को उभारने वाला गहरा बैकड्रॉप"।
+यह कोड क्या करता है: सबसे ऊपर का शीर्षक पहले बताता है कि यह अनुभाग तीन `add_background_rectangle` रूपों के बारे में है; फिर तीन लाल, नीले और हरे ऊर्ध्वाधर पट्टियाँ "व्यस्त पृष्ठभूमि" के रूप में बिछाई जाती हैं, और उनके ऊपर सफ़ेद टेक्स्ट `READABLE` आता है — इसके पीछे काला ब्लॉक है (`add_background_rectangle(color=BLACK, opacity=0.95)`), इसलिए चमकीली धारियों को पार करने वाले हिस्से स्पष्ट रूप से पठनीय रहते हैं; बीच में `A B` दूसरा रूप `add_background_rectangle_to_submobjects` इस्तेमाल करता है, **प्रत्येक अक्षर** के पीछे ब्लॉक के साथ; नीचे के दोनों वृत्त तीसरा रूप `add_background_rectangle_to_family_members_with_points` इस्तेमाल करते हैं, परिवार के प्रत्येक सदस्य जिसमें वर्टिसेस हैं, को बैक करते हुए। नीचे की तीन कैप्शन पंक्तियाँ (`1.` / `2.` / `3.`) हर कॉल को उसके ऑब्जेक्ट से जोड़ती हैं, और बैकड्रॉप की भूमिका व्यस्त पृष्ठभूमि पर अग्रभूमि को उभारना है।
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

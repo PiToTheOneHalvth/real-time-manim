@@ -84,7 +84,7 @@ class CtorAngleDemo(ThreeDScene):
 > - फ़्रेम-निष्कर्षण से सत्यापित निष्कर्ष: `ThreeDCamera` के अपने `phi`/`theta`/`gamma`/`zoom` कंस्ट्रक्टर पैरामीटर RTM और ManimCE दोनों में **प्रभावी होते हैं** (खंड 1); वास्तव में "संग्रहीत पर उपयोग नहीं" `ThreeDScene` पक्ष पर `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` है।
 > - फिर भी, रोज़मर्रा के उपयोग में `construct` में स्पष्ट रूप से `self.set_camera_orientation(...)` कॉल करना सबसे अच्छा है — यह कंस्ट्रक्टर चेन पर निर्भर नहीं करता और सबसे सीधा तथा बदलने में सबसे आसान है।
 > - `shading_factor`/`default_distance` 0.21 में डेड पैरामीटर हैं, इसलिए उन्हें ट्यून करने की जहमत न उठाएँ।
-> - `MLWindow(w, h)` जितना माँगें उतना ही आउटपुट देता है; वैध पर अपरीक्षित संयोजन एक पंक्ति का संकेत प्रिंट करता है।
+> - `MLWindow(w, h)` उतने ही आकार में रेंडर करता है जितना आप माँगते हैं; वैध पर अपरीक्षित संयोजन एक पंक्ति का संकेत प्रिंट करता है, सीमा से बाहर के आकार पर `OutputFormatError` उठता है।
 
 ### ThreeDCamera व्यू पैरामीटर (get_* / set_* / get_value_trackers)
 
@@ -111,7 +111,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### उदाहरण: get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -185,7 +184,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### उदाहरण: add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -210,9 +208,9 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #लेबल: केवल ओरिएंटेशन लॉक है, स्थिति 3D स्पेस में रहती है
         self.add(axes, cube, tag, title)   #चारों ऑब्जेक्ट्स को दृश्य में जोड़ें: कैमरे का add_fixed_* केवल ड्रॉ मोड रजिस्टर करता है, आपके लिए जोड़ता नहीं
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #व्यू को स्पष्ट रूप से सेट करें
-        win.play(Wait(1.5))   #दोनों ऑब्जेक्ट्स की स्थिति देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   #दोनों ऑब्जेक्ट्स की स्थिति देखने के लिए 1.5s रोकें
         self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #90° चक्कर: शीर्षक टस से मस नहीं होता, लेबल क्यूब के साथ चित्र में आगे बढ़ता है
-        win.play(Wait(0.9))   #1.6s रोकें
+        win.play(Wait(0.9))   #0.9s रोकें
         cam.remove_fixed_in_frame_mobjects(title)   #स्क्रीन पिनिंग पूर्ववत करें
         cam.remove_fixed_orientation_mobjects(tag)   #ओरिएंटेशन लॉक पूर्ववत करें
         self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #एक बार और परिक्रमा: दोनों ऑब्जेक्ट्स साधारण 3D ऑब्जेक्ट्स बन जाते हैं
@@ -247,7 +245,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### उदाहरण: project_point / project_points, exponential_projection
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,

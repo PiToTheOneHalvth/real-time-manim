@@ -29,9 +29,6 @@ def __init__(self, mobject: Mobject, direction: Vector3DLike = DOWN, buff: float
 #### उदाहरण: चारों दिशाएँ / `buff` + `sharpness` / स्ट्रोक और फ़िल / पाँच मेथड्स
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -40,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceDemo(Scene):
     def construct(self):
@@ -52,19 +48,19 @@ class BraceDemo(Scene):
         # —— दिशा: ब्रेस ऑब्जेक्ट की किस ओर है ——
         group = VGroup()
         for i, (d, name) in enumerate([(DOWN, "DOWN"), (UP, "UP"), (LEFT, "LEFT"), (RIGHT, "RIGHT")]):   # "direction" पैरामीटर
-            sq = Square(side_length=1.2, color=BLUE).move_to([-4.8 + i * 3.2, 1.1, 0])
+            sq = Square(side_length=1.2, color=BLUE).move_to([-4.7 + i * 3.0, 0.8, 0])
             br = Brace(sq, direction=d, color=GREEN)   # "mobject / direction" पैरामीटर
-            lbl = br.get_text(name, buff=0.06)   # "get_text" मेथड: kwargs केवल put_at_tip को जाते हैं (यानी next_to का buff)
-            lbl.scale(0.55).set_color(GREY_B)   # Tex का फ़ॉन्ट आकार/रंग बाद में सेट करना होगा (get_text वे kwargs नहीं लेता)
+            lbl = br.get_text(name, buff=0.08)   # "get_text" मेथड: kwargs केवल put_at_tip को जाते हैं (यानी next_to का buff)
+            lbl.scale(0.65).set_color(GREY_B)   # Tex का फ़ॉन्ट आकार/रंग बाद में सेट करना होगा (get_text वे kwargs नहीं लेता)
             group.add(sq, br, lbl)
             win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   # चारों दिशाएँ एक के बाद एक दिखाई देती हैं
         win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness: ऑब्जेक्ट से दूरी, कोने की तीक्ष्णता ——
-        sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
+        sq2 = Square(side_length=1.4, color=BLUE).move_to([0, 0.4, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   # "buff / sharpness" पैरामीटर
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   # "get_text" मेथड
-        lbl2.scale(0.6).set_color(GREY_B)
+        lbl2.scale(0.75).set_color(GREY_B)
         win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
         win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
@@ -73,24 +69,23 @@ class BraceDemo(Scene):
         br3 = Brace(ln, direction=DOWN, stroke_width=2, fill_opacity=0.5,
                     background_stroke_width=10, background_stroke_color=RED)   # "stroke_width / fill_opacity / background_*" पैरामीटर
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   # "get_text" मेथड (Tex मैथ मोड है: स्ट्रिंग में अंडरस्कोर न डालें)
-        lbl3.scale(0.5).set_color(GREY_B)
+        lbl3.scale(0.65).set_color(GREY_B)
         win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
         win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— मेथड्स: get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   # "get_tex" मेथड: MathTex लेबल पर स्विच करें
-        lbl4.scale(0.7).set_color(TEAL)
+        lbl4.scale(0.8).set_color(TEAL)
         win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   # "get_tip()" मेथड: टिप निर्देशांक प्राप्त करें
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   # "get_direction()" मेथड: दिशा वेक्टर प्राप्त करें
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
-                   font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
+                   font_size=24, color=GREY_B).next_to(lbl4, DOWN, buff=0.3)
         win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
-        win.play(FadeOut(lbl4), run_time=0.7)   # टिप लेबल और get_tex लेबल एक ही स्थान साझा करते हैं; पहले पुराने को हटाएँ
-        tag = Text("put_at_tip", font_size=22, color=PURPLE)
+        tag = Text("put_at_tip", font_size=28, color=PURPLE)
         br3.put_at_tip(tag)   # "put_at_tip(mob)" मेथड: ऑब्जेक्ट को टिप पर रखें
-        win.play(FadeIn(tag), run_time=0.9)
+        win.play(FadeOut(lbl4), FadeIn(tag), run_time=0.8)
         win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
 
@@ -121,8 +116,8 @@ def __init__(self, obj: Mobject, text: str, label_constructor: type[SingleString
 | `text` | `str \| Mobject` | required | एनोटेशन टेक्स्ट |
 | `label_constructor` | `class` | `Text` | टेक्स्ट रेंडरिंग क्लास; उदाहरण तुलना के लिए इसे `MathTex` में बदलता है (`MathTex` LaTeX से गुज़रता है, इसलिए सूत्र अधिक साफ़ दिखते हैं) |
 | `brace_direction` | `array-like` | `DOWN` | ब्रेस की दिशा; उदाहरण `RIGHT` / `UP` इस्तेमाल करता है |
-| `font_size` | `float` | `DEFAULT_FONT_SIZE` | लेबल फ़ॉन्ट आकार; उदाहरण `24` / `60` इस्तेमाल करता है |
-| `buff` | `float` | `0.2` | ब्रेस और ऑब्जेक्ट के बीच दूरी; उदाहरण `0.7` इस्तेमाल करता है |
+| `font_size` | `float` | `DEFAULT_FONT_SIZE` | लेबल फ़ॉन्ट आकार; उदाहरण `24` / `32` इस्तेमाल करता है |
+| `buff` | `float` | `0.2` | ब्रेस और ऑब्जेक्ट के बीच दूरी; उदाहरण `0.7` (दाईं ओर) / `0.38` (बड़े फ़ॉन्ट के साथ ऊपर की ओर) इस्तेमाल करता है |
 | `brace_config` | `dict \| None` | `None` | आंतरिक `Brace` को पास किया गया स्टाइल; उदाहरण `{"color": ORANGE}` इस्तेमाल करता है |
 
 यह `BraceLabel` का `Text` संस्करण है: यह "ब्रेस + सामान्य टेक्स्ट" को एक ही बार में बनाता है, और टेक्स्ट अपने आप टिप के ठीक बाहर रखा जाता है।
@@ -130,9 +125,6 @@ def __init__(self, obj: Mobject, text: str, label_constructor: type[SingleString
 #### उदाहरण: डिफ़ॉल्ट / `MathTex` पर स्विच / दिशा + दूरी + स्टाइल / बड़ा फ़ॉन्ट
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -141,7 +133,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceTextDemo(Scene):
     def construct(self):
@@ -151,24 +142,24 @@ class BraceTextDemo(Scene):
         win.play(Write(title), run_time=1.0)   # शीर्षक लिखें
 
         # —— डिफ़ॉल्ट: label_constructor=Text, ब्रेस नीचे ——
-        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
+        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 1.05, 0])
         bt = BraceText(sq, "square", font_size=28)   # "obj / text" पैरामीटर
         win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   # टेक्स्ट अपने आप टिप के ठीक बाहर रखा जाता है
 
         # —— label_constructor: लेबल को MathTex में बदलें ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.05, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   # "label_constructor" पैरामीटर
         win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config: दिशा, दूरी, ब्रेस स्टाइल ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -2.25, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   # "brace_direction / buff / brace_config" पैरामीटर
         win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— ब्रेस ऊपर, बड़े फ़ॉन्ट के साथ ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
-        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   # "font_size" पैरामीटर
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.7, -2.35, 0])
+        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32, buff=0.38)   # the "font_size / buff" parameters
         win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
         win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
         win.close()   # RTM विंडो बंद करें
@@ -182,7 +173,7 @@ class BraceTextDemo(Scene):
 - पहला डिफ़ॉल्ट है: एक `Text` लेबल, ब्रेस नीचे।
 - दूसरा `label_constructor` को `MathTex` में बदलता है और उसे `a^2` देता है।
 - तीसरा `brace_direction=RIGHT`, `buff=0.7`, `brace_config={"color": ORANGE}` पर स्विच करता है।
-- चौथा `font_size` को 60 तक बढ़ाता है और ब्रेस को ऊपर की ओर करता है।
+- चौथा `font_size` को 32 तक बढ़ाता है और ब्रेस को ऊपर की ओर करता है; `buff=0.38` लेबल को बैंगनी वर्ग के ऊपरी किनारे से अलग रखता है।
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracetext.mp4" controls width="560"></video>
 
@@ -209,9 +200,6 @@ def __init__(self, obj: Mobject, text: str, brace_direction: Vector3DLike = DOWN
 #### उदाहरण: डिफ़ॉल्ट / `creation_anim` / `change_label` / `shift_brace` / `change_brace_label`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -220,7 +208,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceLabelDemo(Scene):
     def construct(self):
@@ -246,7 +233,7 @@ class BraceLabelDemo(Scene):
         win.play(GrowFromCenter(bl2), run_time=1.2)   # तुलना के लिए बाईं ओर एक और
 
         # —— change_brace_label: ऑब्जेक्ट + लेबल बदलें ——
-        sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
+        sq2 = Square(side_length=1.4, color=GREEN).move_to([-2.2, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   # "change_brace_label(obj, *text)" मेथड
         win.play(Create(sq2), run_time=1.0)
         win.play(Wait(1.6))   # परिणाम देखने के लिए रोकें
@@ -283,9 +270,6 @@ def __init__(self, point_1: Point3DLike, point_2: Point3DLike, direction: Vector
 #### उदाहरण: क्षैतिज `DOWN`/`UP` + सूत्र लेबल + ऊर्ध्वाधर `LEFT`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -294,7 +278,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceBetweenDemo(Scene):
     def construct(self):
@@ -322,7 +305,7 @@ class BraceBetweenDemo(Scene):
         win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— दो ऊर्ध्वाधर बिंदु + LEFT दिशा ——
-        c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
+        c, d = RIGHT * 3.4 + DOWN * 2.4, RIGHT * 3.4 + UP * 0.4
         bb3 = BraceBetweenPoints(c, d, direction=LEFT, color=PURPLE)
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)
@@ -339,7 +322,7 @@ class BraceBetweenDemo(Scene):
 
 - पहले नीचे (`direction=DOWN`), `get_text("distance")` से लेबल किया गया।
 - फिर उन्हीं बिंदुओं के ऊपर एक (`direction=UP`), `get_tex(r"\Delta x")` पर स्विच करते हुए।
-- अंत में ऊर्ध्वाधर रूप से व्यवस्थित दो बिंदुओं के बाईं ओर एक, `direction=LEFT` के साथ, `dy` लेबल के साथ।
+- अंत में फ़्रेम के दाईं ओर ऊर्ध्वाधर रूप से व्यवस्थित दो बिंदुओं के बाईं ओर एक, `direction=LEFT` के साथ, `dy` लेबल के साथ (बाईं ओर के `distance` ब्रेस से अलग हटकर)।
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracebetween.mp4" controls width="560"></video>
 
@@ -361,9 +344,6 @@ def __init__(self, arc: Arc | None = None, direction: Vector3DLike = RIGHT, **kw
 #### उदाहरण: दोनों दिशाएँ `RIGHT`/`LEFT` + कस्टम आर्क + `arc=None`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -372,7 +352,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ArcBraceDemo(Scene):
     def construct(self):

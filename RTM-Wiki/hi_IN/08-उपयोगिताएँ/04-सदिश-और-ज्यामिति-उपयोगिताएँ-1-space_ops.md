@@ -36,8 +36,14 @@ rotate_vector(vector: Vector3DLike, angle: float, axis: Vector3DLike = OUT) -> V
 `RIGHT` से शुरू करके एक धूसर तीर बनाया जाता है; `rotate_vector(RIGHT, PI / 4)` पीला 45° तीर और `rotate_vector(RIGHT, PI / 2)` हरा 90° तीर (ठीक `UP` पर पहुँचता है) देता है, तथा दो चाप घुमाए गए कोणों को चिह्नित करते हैं।
 
 ```python
-from real_time_manim import Scene, Text, Vector, Arc, Dot, GREY_B, YELLOW, GREEN, \
-    WHITE, UP, DOWN, RIGHT, ORIGIN, PI, rotate_vector, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -95,10 +101,14 @@ class RotateDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Vector, Arc, Polygon, RED, \
-    BLUE, YELLOW, GREEN, GREY_B, GOLD, UP, DOWN, RIGHT, ORIGIN, \
-    angle_between_vectors, angle_of_vector, center_of_mass, midpoint, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
@@ -116,7 +126,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #उनके ध्रुवीय कोण, चाप रखने के लिए उपयोग किए गए
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #दो तीरों के बीच चाप
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #कोण मान
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #कोण मान
         win.play(Create(a), FadeIn(la), run_time=1.0)   #पहले v1 बनाएँ
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #फिर v2 बनाएँ
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #कोण मापें
@@ -127,10 +137,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #चार शीर्ष
         com = center_of_mass(pts)   #केन्द्रक = बिंदुओं का अंकगणितीय माध्य
         star = Dot(com, radius=0.12, color=GOLD)   #केन्द्रक बिंदु
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #निचले किनारे का मध्यबिंदु
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #अनियमित चतुर्भुज
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #केन्द्रक चिह्न
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #मध्यबिंदु चिह्न
@@ -140,7 +150,7 @@ class AngleCentroidDemo(Scene):
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: दाईं ओर दोनों सदिश बनने के बाद, `angle_between_vectors` एक रेडियन मान देता है (स्क्रीन पर `0.643 rad`), और चाप के प्रारंभ और अंत कोण `angle_of_vector` से प्रत्येक सदिश का ध्रुवीय कोण मापकर रखे जाते हैं — कोण अधिकतम `[0, π]` तक हो सकता है, इसलिए क्रम मायने नहीं रखता। निचले बाईं ओर के चार लाल बिंदु एक अनियमित चतुर्भुज में जुड़ते हैं; सुनहरा `center_of_mass` "गुरुत्व-केंद्र" (चार बिंदुओं का अंकगणितीय माध्य) पर पड़ता है और हरा `midpoint` ठीक निचले किनारे के मध्य में बैठता है — केन्द्रक अनियमित आकृतियों के लिए भी काम करता है।
+यह कोड क्या करता है: दाईं ओर दोनों सदिश बनने के बाद, `angle_between_vectors` एक रेडियन मान देता है (स्क्रीन पर `0.808 rad`, लेबल सदिशों के बीच के अंतर में खिसका दिया गया है ताकि वह अब चाप, `v1` सदिश या लेबल को न ढके), और चाप के प्रारंभ और अंत कोण `angle_of_vector` से प्रत्येक सदिश का ध्रुवीय कोण मापकर रखे जाते हैं — कोण अधिकतम `[0, π]` तक हो सकता है, इसलिए क्रम मायने नहीं रखता। निचले बाईं ओर के चार लाल बिंदु एक अनियमित चतुर्भुज में जुड़ते हैं; सुनहरा `center_of_mass` "गुरुत्व-केंद्र" (चार बिंदुओं का अंकगणितीय माध्य, लेबल चतुर्भुज के बाईं ओर अंतर में) पर पड़ता है और हरा `midpoint` ठीक निचले किनारे के मध्य (लेबल आकृति से बाहर, नीचे खिसका हुआ) में बैठता है — केन्द्रक अनियमित आकृतियों के लिए भी काम करता है।
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-angle_centroid.mp4" controls width="560"></video>
 
@@ -163,9 +173,14 @@ class AngleCentroidDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Polygon, PURPLE, GREEN, \
-    TEAL, YELLOW, GREY_B, GOLD, UP, DOWN, PI, regular_vertices, shoelace, \
-    shoelace_direction, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
@@ -183,8 +198,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #बाएँ चित्र का शीर्षक
         area = shoelace(np.array(list(verts) + [verts[0]]))   #शूलेस सूत्र: चिह्नित क्षेत्रफल (np.array दें, बंद करने के लिए पहला बिंदु जोड़ें)
         dire = shoelace_direction(np.array(verts))   #घुमाव दिशा: "CW" या "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #क्षेत्रफल मान
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #दिशा
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #क्षेत्रफल मान
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #दिशा
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #पूरा पंचभुज दिखाई देता है
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #क्षेत्रफल और दिशा पंक्तियाँ
 
@@ -195,17 +210,17 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #दाएँ चित्र का शीर्षक
         sarea = shoelace(np.array(sq + [sq[0]]))   #दक्षिणावर्त क्रम + पहला बिंदु बंद → चिह्नित क्षेत्रफल धनात्मक है
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #दक्षिणावर्त वर्ग
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #इसका क्षेत्रफल और दिशा
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #नीचे नोट: बंद होना चाहिए, np.array होना चाहिए
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #नीचे नोट: बंद होना चाहिए, np.array होना चाहिए
         win.play(Wait(1.6))   #1.6 सेकंड प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: बाईं ओर `regular_vertices` पंचभुज के पाँच शीर्ष निकालता है; उन्हें जोड़ने के बाद पहला बिंदु फिर से जोड़ने पर `shoelace` पूरा क्षेत्रफल निकालता है (`-4.660`, ठीक `½·n·r²·sin(2π/n)` का ऋणात्मक)। दाईं ओर वर्ग के शीर्ष जानबूझकर दक्षिणावर्त क्रम में लिए गए हैं, इसलिए क्षेत्रफल धनात्मक `4.0` हो जाता है और `shoelace_direction` `CW` दिखाता है। दोनों उदाहरण मिलकर निष्कर्ष देते हैं: क्षेत्रफल का **निरपेक्ष मान** बहुभुज का आकार है और **चिह्न** घुमाव दिशा से तय होता है।
+यह कोड क्या करता है: बाईं ओर `regular_vertices` पंचभुज के पाँच शीर्ष निकालता है; उन्हें जोड़ने के बाद पहला बिंदु फिर से जोड़ने पर `shoelace` पूरा क्षेत्रफल निकालता है (`-4.660`, ठीक `½·n·r²·sin(2π/n)` का ऋणात्मक)। दाईं ओर वर्ग के शीर्ष जानबूझकर दक्षिणावर्त क्रम में लिए गए हैं, इसलिए क्षेत्रफल धनात्मक `4.0` हो जाता है और `shoelace_direction` `CW` दिखाता है। दोनों उदाहरण मिलकर निष्कर्ष देते हैं: क्षेत्रफल का **निरपेक्ष मान** बहुभुज का आकार है और **चिह्न** घुमाव दिशा से तय होता है। दोनों कॉलमों की क्षेत्रफल/दिशा पंक्तियाँ नीचे के एक साझा आधार-रेखा पर संरेखित हैं और नीचे का नोट सुरक्षित हाशिये में बैठता है, इसलिए दोनों `shoelace_direction` पंक्तियाँ और नोट अब एक-दूसरे को ओवरलैप नहीं करते।
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-polygon.mp4" controls width="560"></video>
 

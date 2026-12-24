@@ -92,7 +92,6 @@ win.play(a.animate.shift(UP * 2), MaintainPositionRelativeTo(b, a, run_time=2))
 इस पेज के लिए तैयार क्लिप क्रम UpdateFromFunc → UpdateFromAlphaFunc → MaintainPositionRelativeTo में प्रत्येक के लिए एक खंड दिखाती है, और हर पैरामीटर स्क्रीन पर लेबल किया गया है।
 
 ```python
-import os
 
 from real_time_manim import (
     GREEN,
@@ -119,7 +118,6 @@ from real_time_manim.vulkan_bind import (
     FadeOut,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  फ़ाइल के अंत में __main__ द्वारा उपयोग किया जाता है
 
 
 class Page_01_Updater_Animations(Scene):
@@ -193,11 +191,6 @@ class Page_01_Updater_Animations(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01_Updater_Animations,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Updater-Animations.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: तीनों खंड "प्रति-फ़्रेम कॉलबैक" हैं।

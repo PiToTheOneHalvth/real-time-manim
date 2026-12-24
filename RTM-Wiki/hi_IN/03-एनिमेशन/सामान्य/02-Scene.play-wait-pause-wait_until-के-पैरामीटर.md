@@ -57,7 +57,6 @@ def wait_until(stop_condition, max_time=60) -> None:
 एक `play` कई एनीमेशन चलाता है; play-स्तरीय `run_time=1.6` / `rate_func=linear` बारी-बारी से प्रत्येक एनीमेशन पर setattr किए जाते हैं; फिर एक सूची `win.play(*[FadeIn(m) for m in dots])` से अनपैक की जाती है। अंत में `win.play(Wait(1.2))` 1.2 सेकंड तक स्थिर रखता है।
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -87,7 +86,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_02_play_and_wait_Parameters(Scene):
     def construct(self):
@@ -107,7 +105,7 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.play(
             Create(sq),                          # param *anims: Create
             FadeIn(ci, scale=0.5),               # param *anims: FadeIn(scale)
-            run_time=2.5,                        # param **kwargs: run_time (दोनों एनीमेशन 3.9s तक खींचे गए)
+            run_time=2.5,                        # param **kwargs: run_time (दोनों एनीमेशन 2.5s तक खींचे गए)
             rate_func=linear,                    # param **kwargs: rate_func
         )
         win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.9)
@@ -136,11 +134,6 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_play_and_wait_Parameters,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-play-and-wait-Parameters.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 यह कोड क्या करता है: तीन चरण —

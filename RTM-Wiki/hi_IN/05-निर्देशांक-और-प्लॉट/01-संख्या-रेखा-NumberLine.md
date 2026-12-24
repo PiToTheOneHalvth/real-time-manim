@@ -57,8 +57,11 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 एक साथ चार सबसे अधिक उपयोग किए जाने वाले पैरामीटर: डेटा रेंज `[-4,4]`, कुल लंबाई `8`, तीर के साथ और संख्याओं के साथ; लाल बिंदु `n2p` के साथ अक्ष के अनुदिश चलता है।
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
@@ -116,8 +119,11 @@ def __init__(self, unit_size: float = 10, numbers_with_elongated_ticks: list[flo
 डिफ़ॉल्ट तुरंत काम करते हैं: 0~1 जो 10 इकाइयाँ भरता है, 0.1 का टिक step, एक-दशमलव लेबल, और दोनों सिरों पर लंबे टिक्स।
 
 ```python
-from real_time_manim import Scene, UnitInterval, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):

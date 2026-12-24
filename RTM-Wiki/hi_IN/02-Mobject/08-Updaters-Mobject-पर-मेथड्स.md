@@ -21,11 +21,14 @@ def add_updater(update_function: _Updater, index: int | None = None,
 
 #### उदाहरण: समय-आधारित बनाम गैर-समय-आधारित
 
-एक घूमता हुआ वर्ग एक समय-आधारित updater रखता है (`f(mob, dt)`); एक लेबल दो गैर-समय-आधारित updaters रखता है — एक हर फ़्रेम चौड़ाई पढ़कर संख्या लिखता है, दूसरा `index=0, call_updater=True` का उपयोग करके तुरंत वर्ग के निचले हिस्से से चिपक जाता है और अंत तक उसका अनुसरण करता है।
+एक घूमता हुआ वर्ग एक समय-आधारित updater रखता है (`f(mob, dt)`); एक लेबल दो गैर-समय-आधारित updaters रखता है — एक हर फ़्रेम स्थिर भुजा-लंबाई `1.00` लिखता है (वह घूर्णन के साथ बदलती बाउंडिंग-बॉक्स चौड़ाई नहीं पढ़ता, इसलिए संख्या हिलती नहीं बल्कि स्थिर रहती है), दूसरा `index=0, call_updater=True` का उपयोग करके तुरंत वर्ग के निचले हिस्से से चिपक जाता है और अंत तक उसका अनुसरण करता है।
 
 ```python
-from real_time_manim import Scene, Square, DecimalNumber, \
-    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
@@ -36,8 +39,8 @@ class AddUpdaterDemo(Scene):
         self.add(sq)   #दृश्य में जोड़ें (updater वाली वस्तु को चलाने के लिए उसे दृश्य में होना ज़रूरी है)
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #समय-आधारित f(mob, dt): प्रति सेकंड 90° घुमाएँ
         sq.add_updater(spin)   #updater अटैच करें
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #रीडआउट लेबल
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #गैर-समय-आधारित f(mob): हर फ़्रेम वर्ग की बाउंडिंग-बॉक्स चौड़ाई पढ़ें
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #रीडआउट लेबल
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #गैर-समय-आधारित: लेबल वर्ग का अनुसरण करता है
         lbl.add_updater(val)   #डिफ़ॉल्ट रूप से सूची के अंत में जोड़ा जाता है
         lbl.add_updater(pos, index=0, call_updater=True)   #शुरुआत में इंसर्ट करें और अटैच होते ही तुरंत एक बार चलाएँ
@@ -48,11 +51,11 @@ class AddUpdaterDemo(Scene):
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: नीला वर्ग एक **समय-आधारित** updater रखता है — `f(mob, dt)` हर फ़्रेम `dt × 90°` से घुमाता है (एक सेकंड में ठीक 90°) — और 1-सेकंड के `Wait` के दौरान दिखाई देने वाली स्थिर गति से घूमता है।
+यह कोड क्या करता है: नीला वर्ग एक **समय-आधारित** updater रखता है — `f(mob, dt)` हर फ़्रेम `dt × 90°` से घुमाता है (एक सेकंड में ठीक 90°) — और 1.7-सेकंड के `Wait` के दौरान दिखाई देने वाली स्थिर गति से घूमता है।
 
-जैसे-जैसे यह घूमता है, इसकी बाउंडिंग-बॉक्स चौड़ाई बदलती रहती है; नीचे का पीला संख्यात्मक लेबल (दो **गैर-समय-आधारित** updaters) उस चौड़ाई को वास्तविक समय में दिखाता है और वर्ग के निचले हिस्से से जुड़ा हुआ साथ चलता है। `index=0` स्थिति updater को निष्पादन सूची के शुरू में इंसर्ट करता है, और `call_updater=True` उसे अटैच होते ही उसी स्थान पर ले आता है।
+वर्ग घूमते समय उसकी बाउंडिंग-बॉक्स चौड़ाई बदलती रहनी चाहिए, लेकिन पीले संख्यात्मक लेबल का updater हर फ़्रेम स्थिर `sq.side_length` (`1.00`) लिखता है, इसलिए संख्या अपनी जगह रहती है और अब इधर-उधर नहीं उछलती; दूसरा गैर-समय-आधारित updater लेबल को वर्ग के नीचे चिपका रखता है। `index=0` स्थिति updater को निष्पादन सूची के शुरू में इंसर्ट करता है, और `call_updater=True` उसे अटैच होते ही उसी स्थान पर ले आता है।
 
-अंतिम `animate.shift` एनिमेशन के दौरान रोटेशन और रीडआउट सामान्य रूप से चलते रहते हैं।
+अंतिम `animate.shift` एनिमेशन के दौरान रोटेशन चलता रहता है, लेबल वर्ग के साथ खिसकता है, और संख्या स्थिर `1.00` बनी रहती है।
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-add_updater.mp4" controls width="560"></video>
 
@@ -79,8 +82,11 @@ def clear_updaters(recursive: bool = True) -> Self
 एक नामित `spin` अटैच किया जाता है और घूमता है; `remove_updater(spin)` उसी फंक्शन ऑब्जेक्ट से उसे हटा देता है; गिराने के लिए एक अनाम फंक्शन बदलकर लगाया जाता है, और अंत में `clear_updaters()` सब कुछ एक ही बार में मिटा देता है — हर चरण को गिनती प्रिंट करके सत्यापित किया जाता है।
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
@@ -103,7 +109,7 @@ class RemoveClearDemo(Scene):
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: हरा वर्ग पहले नामित `spin` अटैच करता है और 0.6 s तक घूमता है (कंसोल `updaters after attach = 1`); `remove_updater(spin)` **वही फंक्शन ऑब्जेक्ट** पास करके उसे हटा देता है और वर्ग तुरंत रुक जाता है (`0`); फिर 0.5 s तक लगातार गिराने के लिए एक अनाम फंक्शन अटैच किया जाता है; अंत में `clear_updaters()` सब कुछ खाली कर देता है और गिरना भी रुक जाता है (`0`)।
+यह कोड क्या करता है: हरा वर्ग पहले नामित `spin` अटैच करता है और 1.2 s तक घूमता है (कंसोल `updaters after attach = 1`); `remove_updater(spin)` **वही फंक्शन ऑब्जेक्ट** पास करके उसे हटा देता है और वर्ग तुरंत रुक जाता है (`0`); फिर 1.0 s तक लगातार गिराने के लिए एक अनाम फंक्शन अटैच किया जाता है; अंत में `clear_updaters()` सब कुछ खाली कर देता है और गिरना भी रुक जाता है (`0`)।
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-remove_clear.mp4" controls width="560"></video>
 
@@ -128,11 +134,14 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 
 #### उदाहरण: घुमाएँ → रोकें → फिर घुमाएँ → हाथ से ट्रिगर करें
 
-एक घूमता हुआ वर्ग 0.5 s तक चलता है और फिर रुक जाता है (0.5 s तक रुका रहता है), फिर शुरू होने के बाद दोबारा घूमता है, और अंत में `update(dt=0)` के साथ हाथ से एक बार ट्रिगर किया जाता है।
+एक घूमता हुआ वर्ग 1.0 s तक चलता है और फिर रुक जाता है (1.0 s तक रुका रहता है), फिर शुरू होने के बाद 0.8 s तक दोबारा घूमता है, और अंत में `update(dt=0)` के साथ हाथ से एक बार ट्रिगर किया जाता है।
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, UP, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
@@ -184,8 +193,11 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 एक पंक्ति, `tag.always.next_to(sq, UP, buff=0.3)`, अनुसरण सेट करती है — जैसे-जैसे वर्ग चलता है, लेबल पूरे समय उसके ऊपर चिपका रहता है।
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    BLUE, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
@@ -202,7 +214,7 @@ class AlwaysDemo(Scene):
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: एक पंक्ति, `tag.always.next_to(sq, UP, buff=0.3)`, "लेबल हमेशा वर्ग के ठीक 0.3 ऊपर" को updater के रूप में अटैच करती है (यह अटैच के समय एक बार चलती है, इसलिए शुरुआत से ही सही जगह पर है); 0.8 s के दौरान वर्ग दाईं ओर चलता है, पीला `tag` पूरे रास्ते उससे चिपका रहता है। यह `add_updater(lambda m: m.next_to(...), call_updater=True)` के लिए sugar है।
+यह कोड क्या करता है: एक पंक्ति, `tag.always.next_to(sq, UP, buff=0.3)`, "लेबल हमेशा वर्ग के ठीक 0.3 ऊपर" को updater के रूप में अटैच करती है (यह अटैच के समय एक बार चलती है, इसलिए शुरुआत से ही सही जगह पर है); 1.5 s के दौरान वर्ग दाईं ओर चलता है, पीला `tag` पूरे रास्ते उससे चिपका रहता है। यह `add_updater(lambda m: m.next_to(...), call_updater=True)` के लिए sugar है।
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -230,8 +242,11 @@ def match_updaters(mobject: Mobject) -> Self
 वर्ग के रोटेशन अटैच करने के बाद, तीन क्वेरी परिणाम प्रिंट होते हैं; लाल बिंदु का `match_updaters(square)` उनकी प्रतिलिपि बनाने के बाद, वह भी घूमता है।
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    GREEN, RED, RIGHT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):

@@ -18,5 +18,5 @@
 | [08b-Updater-उपयोगिताएँ](08b-Updater-उपयोगिताएँ-मॉड्यूल-स्तर.md) | always_redraw · always / f_always · always_shift / always_rotate · turn_animation_into_updater / cycle_animation |
 | [09-Updater-एनिमेशन](09-अपडेटर-एनिमेशन-क्लासेस-Scene.play-द्वारा-सीधे-चलाए-जाने-वाले.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
 | [10-ValueTracker-एनिमेट-किए-जा-सकने-वाली-संख्याएँ](10-ValueTracker-एनिमेट-किए-जा-सकने-वाली-संख्याएँ.md) | ValueTracker निर्माण · get_value / set_value / increment_value · interpolate · ComplexValueTracker |
-| [11-स्क्रीन-फ़्रेम-और-बैनर](11-स्क्रीन-फ़्रेम-और-ब्रांडेड-बैनर.md) | ScreenRectangle · FullScreenRectangle · ManimBanner |
+| [11-स्क्रीन-फ़्रेम-और-बैनर](11-स्क्रीन-फ़्रेम-और-ब्रांडेड-बैनर.md) | ScreenRectangle · FullScreenRectangle |
 | [11b-विविध-API](11b-शेष-API-कम-प्रयोग-होने-वाली-लेकिन-सार्वजनिक.md) | get_image / show / save_image · sort / shuffle / invert · apply_to_family · get_start / get_end / get_start_and_end / get_pieces / point_from_proportion / proportion_from_point · mobject/utils.py रेंडरर बेस-क्लास फ़ैक्टरियाँ |

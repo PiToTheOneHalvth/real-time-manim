@@ -32,13 +32,17 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 
 > **रिटर्न**: एक `Animation` (इसे `play` को दें, या इसे `Succession`/`AnimationGroup` टाइमलाइन पर रखें)।
 
-#### उदाहरण: `run_time` शुद्ध 1 सेकंड की प्रतीक्षा
+#### उदाहरण: `run_time` शुद्ध 1.7 सेकंड की प्रतीक्षा
 
-`Wait(run_time=1.0)` के साथ एक नीला वर्ग बस 1 सेकंड के लिए रुकता है, और इसके चारों ओर `FadeIn`/`FadeOut` के साथ दृश्य में प्रवेश और निर्गम करता है।
+`Wait(1.7)` के साथ एक नीला वर्ग बस 1.7 सेकंड के लिए रुकता है, और इसके चारों ओर `FadeIn`/`FadeOut` के साथ दृश्य में प्रवेश और निर्गम करता है।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
@@ -59,9 +63,9 @@ class WaitDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: लेबल फ़ेड इन होने के बाद, `win.play(Wait(1.0))` 1 सेकंड के लिए रुकता है — `run_time` उन सेकंडों की संख्या है जितनी देर वह रुकता है, चित्र फ़्रीज़ हो जाता है और कुछ नहीं होता, फिर समाप्त करने के लिए पूरा समूह फ़ेड आउट होता है।
+यह कोड क्या करता है: लेबल फ़ेड इन होने के बाद, `win.play(Wait(1.7))` 1.7 सेकंड के लिए रुकता है — `run_time` उन सेकंडों की संख्या है जितनी देर वह रुकता है, चित्र फ़्रीज़ हो जाता है और कुछ नहीं होता, फिर समाप्त करने के लिए पूरा समूह फ़ेड आउट होता है।
 
-प्रतीक्षा से पहले और बाद में 0.6 सेकंड छोड़े गए हैं ताकि परिणाम स्थिर हो सके।
+प्रतीक्षा के इर्द-गिर्द 0.9 सेकंड का फ़ेड-इन और फ़ेड-आउट परिणाम को स्थिर होने देता है।
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-wait.mp4" controls width="560"></video>
 
@@ -94,8 +98,16 @@ ChangeSpeed(anim, speedinfo, rate_func=None, affects_speed_updaters=True, **kwar
 दो टकराते बिंदु प्रत्येक 1-सेकंड का स्थानांतरण चलाते हैं (`AnimationGroup` उन्हें एक साथ शुरू करता है), और प्रगति प्रतिशत के अनुसार गति तय करने के लिए `ChangeSpeed` में लिपटे होते हैं: पहले 30% के लिए सामान्य गति, बीच में 0.25× स्लो मोशन, अंत में 2× फ़ास्ट-फ़ॉरवर्ड।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, RED, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, AnimationGroup, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
@@ -133,11 +145,15 @@ class ChangeSpeedDemo(Scene):
 
 #### उदाहरण: `add_updater` से जोड़ा गया updater गति परिवर्तन का पालन करता है
 
-पीले बिंदु का विस्थापन एनिमेशन के रूप में नहीं चलाया जाता, बल्कि `ChangeSpeed.add_updater` से जोड़े गए updater द्वारा `dt` के अनुसार संचित किया जाता है; `ChangeSpeed(Wait(1.6), ...)` में लिपटा होने पर, **यहाँ तक कि updater भी गति परिवर्तन का पालन करता है** — 0.15× वाले मध्य खंड के दौरान पीला बिंदु लगभग रुक जाता है।
+पीले बिंदु का विस्थापन एनिमेशन के रूप में नहीं चलाया जाता, बल्कि `ChangeSpeed.add_updater` से जोड़े गए updater द्वारा `dt` के अनुसार संचित किया जाता है; `ChangeSpeed(Wait(2.5), ...)` में लिपटा होने पर, **यहाँ तक कि updater भी गति परिवर्तन का पालन करता है** — 0.15× वाले मध्य खंड के दौरान पीला बिंदु लगभग रुक जाता है।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, YELLOW, GREY_B, UP, DOWN, \
-    LEFT, RIGHT, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
@@ -164,7 +180,7 @@ class ChangeSpeedUpdaterDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: पीले बिंदु का विस्थापन `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` से जोड़े गए updater द्वारा `dt` के अनुसार संचित किया जाता है, जो `ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` में लिपटा है — पहले 30% के लिए सामान्य-गति ग्लाइड, बीच में 0.15× पर लगभग रुकना, फिर समाप्त करने के लिए सामान्य गति पर वापस।
+यह कोड क्या करता है: पीले बिंदु का विस्थापन `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` से जोड़े गए updater द्वारा `dt` के अनुसार संचित किया जाता है, जो `ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` में लिपटा है — पहले 30% के लिए सामान्य-गति ग्लाइड, बीच में 0.15× पर लगभग रुकना, फिर समाप्त करने के लिए सामान्य गति पर वापस।
 
 चलाने के बाद, `clear_updaters` इसे अलग कर देता है।
 
@@ -202,13 +218,21 @@ Animation(mobject, lag_ratio=0.0, run_time=1.0, rate_func=smooth, reverse_rate_f
 
 > **रिटर्न**: एक `Animation`। एक नंगा `Animation` चित्र नहीं बदलता; `name` / `lag_ratio` / `suspend_mobject_updating` / `introducer` / `use_override` / `reverse_rate_function` का कोई दृश्यमान प्रभाव नहीं होता (देखें "प्रदर्शन योग्य नहीं")।
 
-#### उदाहरण: 1.2 सेकंड के लिए आधार-क्लास प्लेसहोल्डर
+#### उदाहरण: 2.0 सेकंड के लिए आधार-क्लास प्लेसहोल्डर
 
-एक नंगा `Animation` 1.2 सेकंड लेता है बिना कुछ बदले — हरा वर्ग बिल्कुल नहीं हिलता, और टाइमलाइन पर प्लेसहोल्डर के रूप में इसका उपयोग ठीक इसी तरह होता है।
+एक नंगा `Animation` 2.0 सेकंड लेता है बिना कुछ बदले — हरा वर्ग बिल्कुल नहीं हिलता, और टाइमलाइन पर प्लेसहोल्डर के रूप में इसका उपयोग ठीक इसी तरह होता है।
 
 ```python
-from real_time_manim import Scene, Text, Square, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    Animation, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
@@ -227,7 +251,7 @@ class AnimationDemo(Scene):
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: `Animation(sq, run_time=1.2, rate_func=linear)` हर फ़्रेम पर हरे वर्ग को उसी में वापस इंटरपोलेट करता है — स्क्रीन पर कुछ नहीं होता, और टाइमलाइन वास्तव में 1.2 सेकंड बीत जाती है।
+यह कोड क्या करता है: `Animation(sq, run_time=2.0, rate_func=linear)` हर फ़्रेम पर हरे वर्ग को उसी में वापस इंटरपोलेट करता है — स्क्रीन पर कुछ नहीं होता, और टाइमलाइन वास्तव में 2.0 सेकंड बीत जाती है।
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-animation.mp4" controls width="560"></video>
 
@@ -242,10 +266,16 @@ class AnimationDemo(Scene):
 चार रंगीन बिंदु वही `dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)` चलाते हैं, केवल `rate_func` बदलते हुए: पहला बैच `linear` / `smooth` / `rush_into` / `rush_from`, और रीसेट के बाद दूसरा बैच `there_and_back` / `exponential_decay` / `squish(.35,.65)` / `wiggle`।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, GREY_B, ORANGE, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, FadeOut, Write
-from real_time_manim import exponential_decay, linear, rush_from, \
-    rush_into, smooth, squish_rate_func, there_and_back, wiggle
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):

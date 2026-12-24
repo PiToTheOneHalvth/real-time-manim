@@ -42,8 +42,13 @@ Create(mobject, run_time=1.0, lag_ratio=1.0, **kwargs)
 एक ही Text `Animation` के पूरे सामान्य पैरामीटर लेता है: `lag_ratio=0.3` अक्षरों में क्रमिक अंतराल लाता है और उन्हें एक के बाद एक प्रकट करता है, और बाकी को एक-एक करके नाम दिया गया है।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
@@ -112,8 +117,13 @@ Write(mobject, rate_func=linear, reverse=False, run_time=None, lag_ratio=None, *
 "Hello Manim" को `Write` से लिखा जाता है, जिसमें `run_time=1.5` / `lag_ratio=0.2` लंबाई-आधारित डिफ़ॉल्ट को override करते हैं।
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
@@ -176,8 +186,13 @@ DrawBorderThenFill(mobject, run_time=2.0, stroke_width=2, stroke_color=None,
 एक नारंगी ठोस वर्ग दोनों चरणों से गुजरता है: पहले `stroke_width=6`, `stroke_color=BLUE` से मोटा outline खींचा जाता है, फिर नारंगी fill से पहले वह रुकता है।
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, ORANGE, YELLOW, GREY_B, \
-    UP, DOWN, double_smooth, DrawBorderThenFill, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
@@ -241,8 +256,13 @@ RTM के **अपने** `Create` / `ShowPassingFlash` इसके subclasse
 `ShowPartial(obj4, run_time=1.3, introducer=True)` का निर्माण करके एक बार चलाया जाता है ताकि वह "draw a part" प्रभाव देखा जा सके जो वह `Create` के साथ साझा करता है (RTM के अंतर्गत compat patch के कारण चलाया जा सकता है)।
 
 ```python
-from real_time_manim import Scene, Text, Circle, YELLOW, GREY_B, UP, DOWN, \
-    FadeIn, ShowPartial, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):

@@ -60,7 +60,8 @@ RTM सामान्य सदिश fallback रेंडरर का उप
 import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -78,7 +79,7 @@ class VerticalDemo(Scene):
             vect=RIGHT)   #पैरामीटर "vect": विभाजन दिशा
         poly.add_title("Sample space")   #"add_title": बॉक्स के ऊपर शीर्षक
         win.play(Create(poly), run_time=1.5)   #बॉक्स और विभाजित ब्लॉक बनाएँ
-        win.play(Wait(1.0))   #1.7s प्रतीक्षा करें
+        win.play(Wait(1.0))   #1.0s प्रतीक्षा करें
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #ब्लॉक 0 के बाईं ओर एक ब्रेस लगाएँ
         t0 = b0.get_text("0.37")   #"get_text": ब्रेस के बगल का लेबल
@@ -108,10 +109,10 @@ class VerticalDemo(Scene):
 `divide_horizontally` उसी तर्क का क्षैतिज संस्करण है; परिणाम `grid.horizontal_parts` में संग्रहीत होता है। यह उदाहरण केवल `[0.4, 0.25]` देता है; शेष 0.35 स्वतः तीसरे ब्लॉक के रूप में भर दिया जाता है।
 
 ```python
-import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -129,7 +130,7 @@ class HorizontalDemo(Scene):
             vect=DOWN)   #पैरामीटर "vect": विभाजन दिशा
         grid.add_title("horizontal division")   #शीर्षक विभाजन विधि बताता है (Tex में `_` न रखें)
         win.play(Create(grid), run_time=1.5)   #तीनों ब्लॉक बनाएँ
-        win.play(Wait(1.0))   #1.7s प्रतीक्षा करें
+        win.play(Wait(1.0))   #1.0s प्रतीक्षा करें
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #प्रत्येक पंक्ति के बाईं ओर एक ब्रेस

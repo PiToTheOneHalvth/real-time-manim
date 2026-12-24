@@ -28,7 +28,7 @@ def play(self, *args: Animation | Mobject | _AnimationBuilder, subcaption: str |
 from real_time_manim import (
     Scene,
     Square, Circle, Text,
-    YELLOW,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Write, linear,
 )
@@ -65,11 +65,15 @@ class PlayDemo(Scene):
 # RTM का Wait (real_time_manim.vulkan_bind से आयातित), manim के Wait के समान पैरामीटर
 class Wait(Animation):
     def __init__(self, run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs):
+        ...
 
 # manim प्रतीक्षा रूप (आंतरिक रूप से सभी एक प्लेबैक बन जाते हैं, इसलिए पहले self.play = win.play जोड़ें)
 def wait(self, duration: float = DEFAULT_WAIT_TIME, stop_condition: Callable[[], bool] | None = None, frozen_frame: bool | None = None) -> None:
+    ...
 def pause(self, duration: float = DEFAULT_WAIT_TIME) -> None:
+    ...
 def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -> None:
+    ...
 ```
 
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
@@ -86,10 +90,10 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, YELLOW,
-    UP, DOWN,
-    FadeIn,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -103,13 +107,13 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #स्क्रीन के शीर्ष पर वर्तमान रूप दिखाएँ
         sq = Square(color=BLUE).shift(DOWN)   #एक स्थिर वर्ग, ताकि स्पष्ट हो कि प्रतीक्षा के दौरान चित्र वास्तव में नहीं हिलता
         self.add(tag, sq)   #लेबल और वर्ग को scene में जोड़ें
-        win.play(FadeIn(sq), run_time=0.3)   #पहले 0.8 सेकंड के लिए फ़ेड इन
+        win.play(FadeIn(sq), run_time=0.3)   #पहले 0.3 सेकंड के लिए फ़ेड इन
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #RTM रूप: win.play(Wait(seconds))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #manim रूप: self.play के माध्यम से अग्रेषित, 1.0 सेकंड प्रतीक्षा
+            self.wait(0.5)   #manim रूप: self.play के माध्यम से अग्रेषित, 0.5 सेकंड प्रतीक्षा
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #चित्र को स्थिर करने वाला pause, 0.8 सेकंड प्रतीक्षा
+            self.pause(0.3)   #चित्र को स्थिर करने वाला pause, 0.3 सेकंड प्रतीक्षा
         else:
             self.wait_until(lambda: True, max_time=0.3)   #सशर्त प्रतीक्षा; पहले फ़्रेम के बाद कंडीशन सत्य है, इसलिए प्रतीक्षा तुरंत समाप्त हो जाती है
         win.close()   #RTM विंडो बंद करें
@@ -160,9 +164,10 @@ mobject-स्तरीय updater (`mobject.add_updater`) भी प्रत�
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, RED,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

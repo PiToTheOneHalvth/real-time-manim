@@ -26,8 +26,12 @@ Polyhedron(vertex_coords: Point3DLike_Array, faces_list: list[list[int]], faces_
 हाथ से लिखा गया 5-शीर्ष वाला वर्ग पिरामिड (4 पार्श्व फलक + 1 आधार); तीसरा पार्श्व फलक पीला और शिखर लाल रंगा जाता है, फिर `graph[4].animate` शिखर को खींचता है — updater पूरे ठोस का विरूपण उठाता है।
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,14 +50,18 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # तीसरे फलक (एक पार्श्व फलक) को पुनः रंगें
         pyramid.graph[4].set_color(RED)   # शिखर शीर्ष को रंगें
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # कंसोल पर संरचना की पुष्टि करें
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # रंगे हुए फलक और शीर्ष को देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # रंगे हुए फलक और शीर्ष को देखने के लिए 1.5s रोकें
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # शिखर को खींचें: updater पूरे ठोस को विकृत करता है
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह पहले शीर्ष और फलक तालिकाओं से एक पारदर्शी नीला वर्ग पिरामिड बनाता है और विरूपण के लिए जगह छोड़ने हेतु उसे बाएँ शिफ्ट करता है; यह `faces[2]` को पीला और `graph[4]` (शिखर) को लाल रंगता है और संरचना की पुष्टि के लिए फलक/शीर्ष गणनाएँ प्रिंट करता है। तिरछा दृश्य 0.8s रुकने के बाद, `graph[4].animate.shift(...)` शिखर को 1s तक नीचे-दाएँ खींचता है — क्योंकि फलक updater के माध्यम से शीर्षों का अनुसरण करते हैं, पूरा पिरामिड वास्तविक समय में एक तिरछे शंकु में धँस जाता है।
+यह कोड क्या करता है: यह पहले शीर्ष और फलक तालिकाओं से एक पारदर्शी नीला वर्ग पिरामिड बनाता है और विरूपण के लिए जगह छोड़ने हेतु उसे बाएँ शिफ्ट करता है; यह `faces[2]` को पीला और `graph[4]` (शिखर) को लाल रंगता है और संरचना की पुष्टि के लिए फलक/शीर्ष गणनाएँ प्रिंट करता है। तिरछा दृश्य 1.5s रुकने के बाद, `graph[4].animate.shift(...)` शिखर को 1.7s तक नीचे-दाएँ खींचता है — क्योंकि फलक updater के माध्यम से शीर्षों का अनुसरण करते हैं, पूरा पिरामिड वास्तविक समय में एक तिरछे शंकु में धँस जाता है।
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ Dodecahedron(edge_length: float = 1, **kwargs)
 Tetrahedron / Octahedron / Icosahedron / Dodecahedron एक पंक्ति में, ऑक्टाहेड्रोन का एक शीर्ष लाल और एक फलक पीला रंगा हुआ, चारों आकृतियाँ दिखाने के लिए 90° परिक्रमा।
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -111,13 +122,13 @@ class PlatonicDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # चारों ठोस देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # चारों ठोस देखने के लिए 1.5s रोकें
         self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # 90° परिक्रमा एनिमेट करें
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह चारों प्लेटोनिक ठोसों को घटती किनारे-लंबाई के साथ फ़्रेम के निचले भाग में एक पंक्ति में बिछाता है और एक ज़मीनी लेबल जोड़ता है; फिर संरचना एक्सेस दिखाने के लिए दूसरे (ऑक्टाहेड्रोन) को लेता है — `graph[0]` लाल और `faces[2]` पीला रंगा जाता है। तिरछा दृश्य 0.8s रुकने के बाद यह 90° परिक्रमा करता है, जिससे आइकोसाहेड्रोन का लगभग-गोलाकार रूप और मुड़ते समय डोडेकाहेड्रोन के बड़े पंचकोणीय फलकों का शेडिंग बदलाव दिखता है।
+यह कोड क्या करता है: यह चारों प्लेटोनिक ठोसों को घटती किनारे-लंबाई के साथ फ़्रेम के निचले भाग में एक पंक्ति में बिछाता है और एक ज़मीनी लेबल जोड़ता है; फिर संरचना एक्सेस दिखाने के लिए दूसरे (ऑक्टाहेड्रोन) को लेता है — `graph[0]` लाल और `faces[2]` पीला रंगा जाता है। तिरछा दृश्य 1.5s रुकने के बाद यह 90° परिक्रमा करता है, जिससे आइकोसाहेड्रोन का लगभग-गोलाकार रूप और मुड़ते समय डोडेकाहेड्रोन के बड़े पंचकोणीय फलकों का शेडिंग बदलाव दिखता है।
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ ConvexHull3D(*points: Point3D, tolerance: float = 1e-5, **kwargs)
 6 बिखरे बिंदु (छोटे लाल गोलों से चिह्नित), स्वचालित रूप से पारदर्शी हरे उत्तल हल में घिरे हुए, लिफ़ाफ़े को दिखाने के लिए 90° परिक्रमा।
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -162,13 +177,13 @@ class HullDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # तिरछा दृश्य सेट करें
-        win.play(Wait(1.5))   # हल लिफ़ाफ़ा देखने के लिए 2.4s रोकें
+        win.play(Wait(1.5))   # हल लिफ़ाफ़ा देखने के लिए 1.5s रोकें
         self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # 90° परिक्रमा एनिमेट करें
         win.play(Wait(1.6))   # 1.6s रोकें और समाप्त करें
         win.close()   # RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह अंतरिक्ष में 6 बिंदु बिखेरता है और उन्हें छोटे लाल गोलों से चिह्नित करता है; `ConvexHull3D(*pts)` एक ही चरण में उन सभी को घेरने वाले हल की गणना करता है (पारदर्शी हरा, भीतरी लाल बिंदु दिखाई देते हैं), साथ में एक ज़मीनी लेबल। तिरछा दृश्य 0.8s रुकने के बाद यह 90° परिक्रमा करता है, और किनारे से आप देख सकते हैं कि हल सबसे बाहरी बिंदुओं को "कसकर पकड़ता" है और बाहर उभरता है, जबकि भीतर के बिंदु पारदर्शी फलकों के पीछे लिपटे रहते हैं।
+यह कोड क्या करता है: यह अंतरिक्ष में 6 बिंदु बिखेरता है और उन्हें छोटे लाल गोलों से चिह्नित करता है; `ConvexHull3D(*pts)` एक ही चरण में उन सभी को घेरने वाले हल की गणना करता है (पारदर्शी हरा, भीतरी लाल बिंदु दिखाई देते हैं), साथ में एक ज़मीनी लेबल। तिरछा दृश्य 1.5s रुकने के बाद यह 90° परिक्रमा करता है, और किनारे से आप देख सकते हैं कि हल सबसे बाहरी बिंदुओं को "कसकर पकड़ता" है और बाहर उभरता है, जबकि भीतर के बिंदु पारदर्शी फलकों के पीछे लिपटे रहते हैं।
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 

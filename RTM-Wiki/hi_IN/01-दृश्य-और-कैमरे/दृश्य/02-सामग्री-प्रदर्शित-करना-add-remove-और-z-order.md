@@ -21,9 +21,9 @@ def add(self, *mobjects: Mobject | OpenGLMobject) -> Self:
 ```python
 from real_time_manim import (
     Scene,
-    Square, Circle, Triangle, Text,
-    BLUE, RED, GREEN, YELLOW, WHITE,
-    UP, RIGHT,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
     FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -38,7 +38,7 @@ class AddDemo(Scene):
         self.add(back)   #पहले जोड़े गए नीचे बनाए जाते हैं
         self.add(mid, top)   #बाद वाले उन्हें ढक देते हैं; आप एक साथ कई पास कर सकते हैं
         self.add(Text("add order = paint order", font_size=36, color=WHITE).to_edge(UP))   #सबसे अंत में जोड़ा गया टेक्स्ट सबसे ऊपर है
-        win.play(Wait(1.0))   #कौन किसे ढकता है यह देखने के लिए 1.7s रुकें
+        win.play(Wait(1.0))   #कौन किसे ढकता है यह देखने के लिए 1.0s रुकें
         win.play(FadeIn(Square(color=GREEN, side_length=1.2)), run_time=1.0)   #animation द्वारा नया जोड़ा गया ऑब्जेक्ट सीधे सबसे ऊपर चला जाता है
         win.play(Wait(1.6))   #एक और 1.6s प्रतीक्षा करें
         win.close()   #RTM विंडो बंद करें
@@ -67,7 +67,13 @@ def remove(self, *mobjects: Mobject) -> Self:
 वृत्त वर्ग को ढकता है; वृत्त को `remove` करें तो नीचे का वर्ग दिखाई देने लगता है।
 
 ```python
-from real_time_manim import Scene, Square, Circle, BLUE, RED
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveDemo(Scene):
@@ -83,7 +89,7 @@ class RemoveDemo(Scene):
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह पहले वर्ग और वृत्त को दृश्य में रखता है (वृत्त बाद में जोड़ा गया, वर्ग को ढकता हुआ) और 0.5 सेकंड प्रतीक्षा करता है ताकि आप occlusion देख सकें; फिर `remove` वृत्त को स्क्रीन से हटा देता है — ढका हुआ नीला वर्ग तुरंत पूरी तरह दिखाई देने लगता है — और 0.5 सेकंड और प्रतीक्षा करके समाप्त होता है।
+यह कोड क्या करता है: यह पहले वर्ग और वृत्त को दृश्य में रखता है (वृत्त बाद में जोड़ा गया, वर्ग को ढकता हुआ) और 1.0 सेकंड प्रतीक्षा करता है ताकि आप occlusion देख सकें; फिर `remove` वृत्त को स्क्रीन से हटा देता है — ढका हुआ नीला वर्ग तुरंत पूरी तरह दिखाई देने लगता है — और 1.6 सेकंड और प्रतीक्षा करके समाप्त होता है।
 
 `remove` तुरंत प्रभावी होता है और इसे किसी animation की आवश्यकता नहीं होती।
 
@@ -106,7 +112,13 @@ def clear(self) -> Self:
 स्क्रीन साफ़ करने के बाद एक नया शीर्षक लगाया जाता है, जैसे पन्ना पलटना।
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, YELLOW, GREEN, LEFT, RIGHT, UP
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ClearDemo(Scene):
@@ -123,7 +135,7 @@ class ClearDemo(Scene):
         win.close()   #RTM विंडो बंद करें
 ```
 
-यह कोड क्या करता है: यह पहले एक वर्ग, एक वृत्त और एक पीला शीर्षक लगाता है और सामग्री देखने के लिए 0.5 सेकंड प्रतीक्षा करता है; फिर `clear()` सब कुछ एक साथ स्क्रीन से हटा देता है (foreground सूची भी खाली कर देता है), एक नया हरा शीर्षक लगाता है और 0.5 सेकंड प्रतीक्षा करता है — स्क्रीन "तीन ऑब्जेक्ट्स" से "एक शीर्षक" हो जाती है, यह एक पेज टर्न है।
+यह कोड क्या करता है: यह पहले एक वर्ग, एक वृत्त और एक पीला शीर्षक लगाता है और सामग्री देखने के लिए 1.0 सेकंड प्रतीक्षा करता है; फिर `clear()` सब कुछ एक साथ स्क्रीन से हटा देता है (foreground सूची भी खाली कर देता है), एक नया हरा शीर्षक लगाता है और 1.6 सेकंड प्रतीक्षा करता है — स्क्रीन "तीन ऑब्जेक्ट्स" से "एक शीर्षक" हो जाती है, यह एक पेज टर्न है।
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Scenes/assets/RTM output/02-Displaying-Content-clear.mp4" controls width="560"></video>
 
@@ -150,7 +162,13 @@ def remove_foreground_mobject(self, mobject: Mobject) -> Scene:
 एक वर्ग परत बदलता है और एक बड़ा वृत्त शीर्षक के नीचे डेमो लेबल `front` के ऊपर से गुज़रता है: पहले `bring_to_front` / `bring_to_back` से देखें कि "कौन ऊपर है" कैसे बदलता है, फिर देखें कि लेबल, foreground के रूप में पंजीकृत होने पर, बड़े वृत्त को कैसे ढकता है और अपंजीकृत होने पर फिर से उससे कैसे ढक जाता है; पृष्ठ शीर्षक `z-order` ऊपर ही रहता है और वृत्त कभी उसे नहीं ढकता।
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, GREEN, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZorderDemo(Scene):
@@ -216,7 +234,13 @@ def get_mobject_family_members(self) -> list[Mobject]:
 त्रिभुज को उसी स्थान पर वर्ग से बदल दिया जाता है जबकि उसके पास का लाल बिंदु जस का तस रहता है — वही draw क्रम, एक स्लॉट बदला गया।
 
 ```python
-from real_time_manim import Scene, Square, Triangle, Dot, GREEN, ORANGE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ReplaceDemo(Scene):

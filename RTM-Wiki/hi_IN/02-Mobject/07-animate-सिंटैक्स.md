@@ -29,8 +29,12 @@ def animate(**play_kwargs) -> _AnimationBuilder
 एक नारंगी आयत `animate` के साथ `set` प्रदर्शित करता है।
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 बायाँ ब्लॉक सीधे कॉल होता है और तुरंत बड़ा होता है; दायाँ ब्लॉक `.animate` के माध्यम से कॉल होता है और सहज रूप से बड़ा होता है।
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   #एक कस्टम सबक्लास: सादे मेथड को समर्पित एनिमेशन के साथ जोड़ें
     def pulse(self, scale_factor):   #सादा कॉल: सीधे स्केल करें (तुरंत)
@@ -134,9 +141,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 `FlashSquare` के लिए "`FadeIn` बन जाए `FadeOut`" रजिस्टर करें: रजिस्ट्री लुकअप प्रिंट करें, और `FadeIn(sq)` चलाने पर वास्तव में फ़ेड-आउट होता है — दिखने वाला वर्ग उसी स्थान पर गायब हो जाता है।
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   #रजिस्ट्री के लिए बस एक कैरियर क्लास
     pass
