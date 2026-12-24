@@ -1,7 +1,9 @@
 """ManimCE side of the benchmark: the same act-1 stills + a Surface cost test."""
 import os
+import time
 
 from manim import *
+from manim import tempconfig
 
 BG = "#070b14"
 
@@ -53,3 +55,27 @@ class CESurf(ThreeDScene):
         surf.set_fill_by_checkerboard("#2aa0a8", "#1d6a8c")
         self.add(surf)
         self.play(Rotate(surf, angle=0.35, axis=UP), run_time=1.0)
+
+
+if __name__ == "__main__":
+    media = os.environ.get("CE_SURF_MEDIA") or os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "out", "bench", "ce_surface")
+    os.makedirs(media, exist_ok=True)
+    t0 = time.time()
+    with tempconfig({
+        "pixel_width": 1920,
+        "pixel_height": 1080,
+        "frame_rate": 60,
+        "media_dir": media,
+        "output_file": "CESurf",
+        "format": "mp4",
+        "write_to_movie": True,
+        "disable_caching": True,
+        "preview": False,
+        "progress_bar": "none",
+        "verbosity": "ERROR",
+    }):
+        CESurf().render()
+    dt = time.time() - t0
+    print("[ce] surf     %.2f s  (%.1f ms/frame, 60 frames)" % (dt, dt / 60 * 1000))

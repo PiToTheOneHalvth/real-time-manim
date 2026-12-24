@@ -78,12 +78,25 @@ class MeshSurf(ThreeDScene):
 
 
 if __name__ == "__main__":
-    fs = FrameServer(MeshSurf)
-    ts = np.linspace(0.05, 0.95, 10)
-    fs.render_frame(float(ts[0]), readback=False)
-    t0 = time.perf_counter()
-    for t in ts[1:]:
-        fs.render_frame(float(t), readback=False)
-    ms = (time.perf_counter() - t0) / (len(ts) - 1) * 1000
-    print("RTM MeshBatch %d quads: %.1f ms/frame" % (NU * NV, ms))
-    fs.close()
+    if "--record" in sys.argv:
+        from real_time_manim.record import fast_record_scene
+
+        out = os.path.join(_ROOT, "out", "bench", "surface", "rtm_mesh.mp4")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        t0 = time.time()
+        result = fast_record_scene(MeshSurf, out, overwrite=True, jobs=1,
+                                   verbose=False)
+        dt = time.time() - t0
+        frames = int(result.get("frames") or 0)
+        print("[rtm] surf   %.2f s  (%.1f ms/frame, %d frames, %d quads)"
+              % (dt, dt / max(1, frames) * 1000, frames, NU * NV))
+    else:
+        fs = FrameServer(MeshSurf)
+        ts = np.linspace(0.05, 0.95, 10)
+        fs.render_frame(float(ts[0]), readback=False)
+        t0 = time.perf_counter()
+        for t in ts[1:]:
+            fs.render_frame(float(t), readback=False)
+        ms = (time.perf_counter() - t0) / (len(ts) - 1) * 1000
+        print("RTM MeshBatch %d quads: %.1f ms/frame" % (NU * NV, ms))
+        fs.close()

@@ -60,10 +60,12 @@ if __name__ == "__main__":
         out = os.path.join(ROOT, "out", "bench", "surface", "rtm_surf.mp4")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         t0 = time.time()
-        fast_record_scene(RTMSurf, out, overwrite=True, jobs=1, verbose=False)
+        result = fast_record_scene(RTMSurf, out, overwrite=True, jobs=1,
+                                   verbose=False)
         dt = time.time() - t0
-        print("RTM Surface %d faces: %.2f s (%.1f ms/frame)"
-              % (NU * NV, dt, dt / 60 * 1000))
+        frames = int(result.get("frames") or 0)
+        print("[rtm] surf   %.2f s  (%.1f ms/frame, %d frames, %d faces)"
+              % (dt, dt / max(1, frames) * 1000, frames, NU * NV))
     else:
         fs = FrameServer(RTMSurf)
         ts = np.linspace(0.05, 0.95, 10)

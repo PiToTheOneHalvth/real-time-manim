@@ -11,6 +11,7 @@ from manim import ImageMobject, Scene, Text, WHITE, tempconfig
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "out", "bench", "images")
 os.makedirs(OUT, exist_ok=True)
+SECONDS = float(os.environ.get("BENCH_SECONDS", "4.0"))
 W, H = 1920, 1080
 
 
@@ -25,7 +26,10 @@ def scrim(w=480, h=270):
     return out
 
 
-def make(scrim_on):
+def make(scrim_on, seconds=None):
+    if seconds is None:
+        seconds = SECONDS
+
     class Img(Scene):
         def construct(self):
             self.always_update_mobjects = True
@@ -37,18 +41,32 @@ def make(scrim_on):
                 s.width = 14.222
                 s.height = 8.0
                 self.add(s)
-            cap = Text("texture workload", font="Cambria", font_size=24, color=WHITE)
+            cap = Text("texture workload", font=os.environ.get("BENCH_FONT", "Cambria"), font_size=24, color=WHITE)
             cap.to_corner([-1, -1, 0], buff=0.5)
             self.add(cap)
 
             def grow(m, dt):
                 m.height = m.height * (1.0 + 0.03 * dt)
             img.add_updater(grow)
-            self.wait(4.0)
+            self.wait(seconds)
     return Img
 
 
 if __name__ == "__main__":
+    # Same untimed in-process warm-up as images_rtm.py, so the first timed
+    # case does not pay ManimCE/Cairo/font/ffmpeg first-call setup alone.
+    media0 = os.path.join(OUT, "ce_img_warmup")
+    os.makedirs(media0, exist_ok=True)
+    t0 = time.time()
+    with tempconfig({
+        "pixel_width": W, "pixel_height": H, "frame_rate": 60,
+        "media_dir": media0, "output_file": "warmup", "format": "mp4",
+        "write_to_movie": True, "disable_caching": True,
+        "preview": False, "progress_bar": "none", "verbosity": "ERROR",
+    }):
+        make(False, min(0.25, SECONDS))().render()
+    print("[ce-warmup] %.2f s" % (time.time() - t0))
+    n_frames = max(1, int(round(SECONDS * 60)))
     for name, flag in (("img", False), ("img_scrim", True)):
         media = os.path.join(OUT, "ce_img_" + name)
         os.makedirs(media, exist_ok=True)
@@ -61,4 +79,4 @@ if __name__ == "__main__":
         }):
             make(flag)().render()
         dt = time.time() - t0
-        print("[ce] %-9s %.2f s  (%.0f ms/frame)" % (name, dt, dt / 240 * 1000))
+        print("[ce] %-9s %.2f s  (%.0f ms/frame)" % (name, dt, dt / n_frames * 1000))
