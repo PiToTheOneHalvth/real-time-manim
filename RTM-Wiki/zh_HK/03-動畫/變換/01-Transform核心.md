@@ -22,7 +22,7 @@ Transform(mobject, target_mobject, path_func=None, path_arc=0, path_arc_axis=Non
 | 參數 | 類型 | 默認值 | 説明 |
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | —（必填） | 被變形的源對象（會被原地改變） |
-| `target_mobject` | `Mobject` | —（**必填，無默認**） | 變形目標。RTM 自有 `Transform` **必須顯式傳**（沒有 `=None` 默認）
+| `target_mobject` | `Mobject` | —（**必填，無默認**） | 變形目標。RTM 自有 `Transform` **必須顯式傳**（沒有 `=None` 默認） |
 | `path_func` | `Callable \| None` | `None` | 自定義路徑函數 `(start_pts, end_pts, alpha) -> pts`，見 `manim.utils.paths` |
 | `path_arc` | `float` | `0` | 圓弧角度（弧度），`>0` 逆時針 |
 | `path_arc_axis` | `np.ndarray \| None` | `None`（→ `OUT`） | 圓弧旋轉軸（3D 時用）；`None` 時內部按 `[0,0,1]` 處理 |
@@ -77,9 +77,6 @@ MoveToTarget(mobject, **kwargs)
 本頁專屬樣例（`../../../zh_CN/03-动画/变换/assets/RTM code/01-Transform核心.py`）：`Transform` 的 `path_arc` 圓弧路徑與自定義 `path_func`、`ReplacementTransform` 的「源消失目標接管」、`MoveToTarget` 的 `generate_target()` 流程各佔一段。源與目標在形狀 / 位置 / 顏色上都不一樣，方便看清每一步變了什麼。
 
 ```python
-import os
-
-import numpy as np
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -112,14 +109,6 @@ from real_time_manim.vulkan_bind import (
     Wait,  # noqa: F401
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
-
-def arc_up(start_pts, end_pts, alpha):
-    """自定義 path_func：(start_pts, end_pts, alpha) -> pts，插值時向上拱一段。"""
-    pts = start_pts + (end_pts - start_pts) * alpha
-    return pts + np.array([0.0, 1.1 * np.sin(np.pi * alpha), 0.0])
-
 
 class Page_01_Transform核心(Scene):
     def construct(self):
@@ -193,13 +182,6 @@ class Page_01_Transform核心(Scene):
 
         win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=1.2)
         win.close()                                 # 參數 win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01_Transform核心,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Transform核心.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 這段代碼在做什麼：四段演示。

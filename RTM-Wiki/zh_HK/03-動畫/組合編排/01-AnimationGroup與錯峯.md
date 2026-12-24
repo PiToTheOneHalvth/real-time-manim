@@ -39,8 +39,13 @@ AnimationGroup(*animations, group=None, run_time=None, rate_func=linear, lag_rat
 紅方塊、藍圓、綠三角各配一個 `.animate.shift` 塞進 `AnimationGroup`，`lag_ratio=0.5` 讓三個動作依次啓動；`ag.run_time = 1.8` 屬性賦值把整條時間軸拉伸到 1.8 秒。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, Circle, Triangle, RED, BLUE, GREEN, \
-    GREY_B, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, Write, linear
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
 from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class AnimationGroupDemo(Scene):
@@ -54,10 +59,10 @@ class AnimationGroupDemo(Scene):
         l2 = Text("              ci.animate.shift(DOWN), tr.animate.shift(UP),", font_size=28, color=GREY_B)
         l3 = Text("              lag_ratio=0.5, rate_func=linear);  ag.run_time = 1.8", font_size=28, color=GREY_B)
         sig = VGroup(l1, l2, l3).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.4)   #簽名標籤
-        sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 1.6)   #紅色方塊
-        ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 1.6)   #藍色圓
+        sq = Square(side_length=1.2, color=RED).set_fill(RED, 0.5).shift(LEFT * 3.4 + DOWN * 1.6)   #紅色方塊（起始高度上移，全程留在畫幅內）
+        ci = Circle(radius=0.65, color=BLUE).set_fill(BLUE, 0.5).shift(DOWN * 1.6)   #藍色圓（向下 1.4 後底邊 -3.65 > -4）
         tr = Triangle(color=GREEN).scale(0.8).set_fill(GREEN, 0.5).shift(RIGHT * 3.4 + DOWN * 1.6)   #綠色三角
-        win.play(FadeIn(sig), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #標籤與圖形淡入
+        win.play(FadeIn(sig), FadeIn(VGroup(sq, ci, tr)), run_time=0.9)   #標籤原地淡入（不壓標題），圖形同步淡入
         ag = AnimationGroup(                                      #參數 “*animations”（3 個 .animate 構建器）
             sq.animate.shift(UP * 1.4),
             ci.animate.shift(DOWN * 1.4),
@@ -84,6 +89,8 @@ class AnimationGroupDemo(Scene):
 > - `0` = 全部同時
 >
 > `run_time` 構造器傳入與屬性賦值 `ag.run_time = 1.8` 均可。
+>
+> 樣例裏三個圖形起始高度為 `DOWN * 1.6`，藍圓下移 `1.4` 後中心在 `-3.0`、底邊 `-3.65`（畫幅下界 `-4`），全程留在畫面內；説明標籤也原地淡入，不壓標題。
 
 ### LaggedStart
 
@@ -108,9 +115,14 @@ LaggedStart(*animations, lag_ratio=0.05, **kwargs)
 5 個不同顏色的 `FadeIn` 交給 `LaggedStart`，錯峯比例放大到 0.3，彩點像流水一樣逐個淡入。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, RED, YELLOW, GREEN, BLUE, PURPLE, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, FadeIn, LaggedStart, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
+from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class LaggedStartDemo(Scene):
     def construct(self):
@@ -144,7 +156,7 @@ class LaggedStartDemo(Scene):
 ### LaggedStartMap
 
 ```python
-LaggedStartMap(animation_class, mobject, arg_creator=None, run_time=2, lag_ratio=0.05, **kwargs)
+LaggedStartMap(animation_class, mobject, arg_creator=None, run_time=3.2, lag_ratio=0.05, **kwargs)
 ```
 
 繼承 `LaggedStartMap(LaggedStart)`，來源 `animation/composition.py`。對 `mobject` 的**每個子對象**生成一個 `animation_class` 並錯峯播放——"按類批量套動畫"的最短寫法。`arg_creator(submob)` 把子對象轉成該動畫的參數列表；不給時默認傳子對象本身。
@@ -167,9 +179,14 @@ LaggedStartMap(animation_class, mobject, arg_creator=None, run_time=2, lag_ratio
 `arg_creator` 把 "manim" 的每個字母轉成 `ApplyMethod(set_color)`，逐字染黃、再由 `there_and_back` 各自回色。
 
 ```python
-from real_time_manim import Scene, Text, GREY_B, YELLOW, UP, DOWN, FadeIn, LaggedStartMap, \
-    ApplyMethod, Write, there_and_back
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
+from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class LaggedStartMapDemo(Scene):
     def construct(self):

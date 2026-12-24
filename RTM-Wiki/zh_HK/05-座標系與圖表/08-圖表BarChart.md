@@ -52,11 +52,11 @@ RTM 走通用矢量回退出圖（2026-10-11 實渲染驗證，回退能正確�
 構造時自動鋪柱子、給 y 軸加數字、給 x 軸加 `bar_names` 標籤；`get_bar_labels` 另外**返回**柱頂數值標籤。樣例用帶負值的 `values` 讓負柱自動朝下，`y_range` 只給兩元組，步長自動補。
 
 ```python
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BarChart, DOWN, FadeIn, GREY_B, Scene, Text, UP, WHITE, YELLOW,
     Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class BasicDemo(Scene):
     def construct(self):
@@ -94,11 +94,11 @@ class BasicDemo(Scene):
 `change_bar_values(values)` **就地**換柱高、不重建圖表；沿 `.animate` 播就是平滑長高 / 縮矮。樣例從 `[3, 4, 2]` 依次變到 `[7, 5, 3]`、`[1, 2, 9]`。
 
 ```python
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BarChart, DOWN, FadeIn, GREY_B, Scene, Text, UP, WHITE, YELLOW,
     Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class ChangeValuesDemo(Scene):
     def construct(self):

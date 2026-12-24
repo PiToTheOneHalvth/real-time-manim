@@ -28,9 +28,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### 樣例：字體 / 字號 / 粗細 / 斜體 / 行距 / 子串分色
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -38,47 +35,45 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TextDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口
         win.scene = self   #將名為 “self” 的 manim 窗口，綁定給名為 “win” 的 RTM 窗口
         title = Text("08-Text", font_size=30, color=YELLOW).to_edge(UP)   #頁面標題
-        win.play(Write(title), run_time=0.9)   #写出标题
-        cap_line = Text("", font_size=24, color=GREY_B).to_edge(DOWN)   #底部说明（每段换内容）
+        win.play(Write(title), run_time=0.9)   #寫出標題
+
+        # 四行示例 + 底部一行説明：説明始終只有一行，不會和示例擠在一起
+        cap_line = Text("", font_size=24, color=GREY_B).to_edge(DOWN)   #底部説明（每段換內容）
         self.add(cap_line)
-        t1 = Text("Hello RTM").move_to([0, 1.5, 0])   #参数 “text”
+
+        # —— 默認：單行文本 ——
+        t1 = Text("Hello RTM").move_to([0, 1.5, 0])   #參數 “text”
         cap_line.become(Text('Text("Hello RTM")', font_size=24, color=GREY_B).to_edge(DOWN))
         win.play(Write(t1), run_time=1.2)
 
-        # —— 默認：單行文本 ——
-
         # —— font / font_size / weight / slant ——
         t2 = Text("Arial 40 bold italic", font="Arial", font_size=40,
-                  weight="BOLD", slant="ITALIC").move_to([0, 0.45, 0])   #参数 “font / font_size / weight / slant”
+                  weight="BOLD", slant="ITALIC").move_to([0, 0.45, 0])   #參數 “font / font_size / weight / slant”
         cap_line.become(Text('font="Arial"  weight=BOLD  slant=ITALIC',
                              font_size=24, color=GREY_B).to_edge(DOWN))
         win.play(Write(t2), run_time=1.3)
 
         # —— color / line_spacing：兩行文本的整體顏色與行距 ——
         t3 = Text("first line\nsecond line", font_size=34, color=TEAL,
-                  line_spacing=1.2).move_to([0, -0.75, 0])   #参数 “color / line_spacing”
+                  line_spacing=1.2).move_to([0, -0.75, 0])   #參數 “color / line_spacing”
         cap_line.become(Text("color=TEAL,  line_spacing=1.2", font_size=24,
                              color=GREY_B).to_edge(DOWN))
         win.play(Write(t3), run_time=1.3)
 
         # —— t2c：把指定子串單獨上色 ——
         t4 = Text("red green blue", font_size=34,
-                  t2c={"red": RED, "green": GREEN, "blue": BLUE}).move_to([0, -1.95, 0])   #参数 “t2c”
+                  t2c={"red": RED, "green": GREEN, "blue": BLUE}).move_to([0, -1.95, 0])   #參數 “t2c”
         cap_line.become(Text('t2c={"red": RED, "green": GREEN, "blue": BLUE}',
                              font_size=24, color=GREY_B).to_edge(DOWN))
         win.play(Write(t4), run_time=1.3)
-        win.play(Wait(1.6))   #停留看结果
+        win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 2：MarkupText —— Pango 標記文本 ===============================
 ```
 
 這段代碼在做什麼：四行文本各演示一組參數。
@@ -114,9 +109,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### 樣例：`<b>`/`<i>` / 整體顏色 / 行距
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -124,7 +116,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class MarkupDemo(Scene):
     def construct(self):
@@ -149,9 +144,6 @@ class MarkupDemo(Scene):
         win.play(Write(m3), FadeIn(cap("line_spacing=1.4", m3)), run_time=1.5)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 3：Paragraph —— 多段文本，逐行對齊 ============================
 ```
 
 這段代碼在做什麼：第一行用 `<b>` 與 `<i>` 標記出粗體、斜體；第二行整串染成 `TEAL`；第三行是兩行文本，`line_spacing=1.4` 拉開行距。
@@ -176,9 +168,6 @@ def __init__(self, *text: str, line_spacing: float = -1, alignment: str | None =
 #### 樣例：三段左對齊 / 段距 0.6 / 顏色與字體透傳
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -186,7 +175,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class ParagraphDemo(Scene):
     def construct(self):
@@ -198,7 +190,7 @@ class ParagraphDemo(Scene):
         # —— 每個位置參數是一段；alignment 控制整塊對齊 ——
         p1 = Paragraph("first paragraph", "second paragraph", "third",
                        alignment="left", font_size=32,
-                       line_spacing=1.0).move_to([-0.6, 0.9, 0])   #參數 “*text / alignment”；顯式行距避免預設值把第三行壓到第二行
+                       line_spacing=1.0).move_to([-0.6, 0.9, 0])   #參數 “*text / alignment”；顯式行距避免默認值把第三行壓到第二行
         win.play(Write(p1), FadeIn(cap('alignment="left"', p1)), run_time=1.5)
 
         # —— line_spacing：段間距 ——
@@ -212,12 +204,9 @@ class ParagraphDemo(Scene):
         win.play(Write(p3), FadeIn(cap("color=ORANGE, font=Arial", p3)), run_time=1.5)
         win.play(Wait(1.6))   #停留看結果
         win.close()   #關閉 RTM 窗口
-
-
-# ===== 樣例 4：register_font —— 臨時註冊字體文件 ==========================
 ```
 
-這段代碼在做什麼：左邊上面是三段文本、`alignment="left"`；下面兩段把 `line_spacing` 收到 0.6、改成居中；右邊第二塊用 `**kwargs` 把 `color=ORANGE` 與 `font="Arial"` 透傳給整段文本。
+這段代碼在做什麼：左邊上面是三段文本、`alignment="left"`（顯式 `line_spacing=1.0` 拉開行距）；下面兩段把 `line_spacing` 設為 0.6、改成居中；右邊第二塊用 `**kwargs` 把 `color=ORANGE` 與 `font="Arial"` 透傳給整段文本。
 
 <video src="../../zh_CN/04-图形与文本/assets/RTM output/08-文本Text-paragraph.mp4" controls width="560"></video>
 
@@ -239,9 +228,6 @@ def register_font(font_file: str | Path) -> Iterator[None]:
 #### 樣例：`with` 塊內註冊 + 塊外沿用 + 未註冊回退
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -249,7 +235,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class RegisterFontDemo(Scene):
     def construct(self):
@@ -280,7 +269,7 @@ class RegisterFontDemo(Scene):
 
 <video src="../../zh_CN/04-图形与文本/assets/RTM output/08-文本Text-registerfont.mp4" controls width="560"></video>
 
-> 提醒：註冊是按**字體文件裏的族名**生效的（不是文件名）；`with` 塊隻影響註冊時機、不影響之後使用（同一進程內緩存），換進程要重新註冊。
+> 提醒：註冊是按**字體文件裏的族名**生效的（不是文件名）；`with` 塊隻影響註冊時機、不影響之後使用（同一進程內緩存），換進程要重新註冊。樣例裏的 `C:\Windows\Fonts\arial.ttf` 是 Windows 路徑，Linux / macOS 上換成系統字體文件的實際路徑（如 `/usr/share/fonts/...` 或 `/System/Library/Fonts/...`）。
 
 ---
 

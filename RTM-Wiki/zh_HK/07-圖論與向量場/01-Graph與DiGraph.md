@@ -36,9 +36,11 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 `vertex_config` / `edge_config` 都是"公共參數 + 逐個覆蓋"兩用 dict：公共鍵作用於所有頂點/邊，鍵寫成頂點名或 `(u, v)` 邊元組的項只覆蓋那一個。
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   #兩行參數摘要
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #標籤從下方淡入
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}                   #小號黑字標籤：數字不糊在邊上
         g = Graph(
             [1, 2, 3, 4, 5],                                   #五個頂點
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  #六條邊
             layout="circular", layout_scale=2.4,               #環形佈局並放大一點
-            labels=True,                                       #參數 “labels”
-            label_fill_color=BLACK,                            #參數 “label_fill_color”
+            labels=labels,                                     #參數 “labels”：自定義小號標籤
             vertex_config={"radius": 0.16, "color": YELLOW,    #公共頂點樣式
                            3: {"color": RED, "radius": 0.26}}, #頂點 3 單獨覆蓋
             edge_config={"stroke_width": 5, "color": BLUE,     #公共邊樣式
                          (1, 3): {"stroke_width": 10,          #該邊單獨覆蓋
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
-        win.play(Create(g), run_time=1.7)   #逐笔画出整张图
-        win.play(Wait(1.6))   #进行 1.6s 的等待
+        g.move_to(DOWN * 0.75)   #整體下移：頂部留給標題和參數摘要
+        win.play(Create(g), run_time=1.7)   #逐筆畫出整張圖
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
-這段代碼在做什麼：造一個五頂點六邊的環形圖，所有頂點是半徑 0.16 的黃色圓點（頂點 3 單獨覆蓋成更大的紅點），所有邊是 5 號粗的藍線（`(1, 3)` 這條單獨覆蓋成 10 號粗的橙線），`labels=True` 給每個頂點打上黑色數字標籤。`Create` 逐筆畫出整張圖。
+這段代碼在做什麼：造一個五頂點六邊的環形圖，所有頂點是半徑 0.16 的黃色圓點（頂點 3 單獨覆蓋成更大的紅點），所有邊是 5 號粗的藍線（`(1, 3)` 這條單獨覆蓋成 10 號粗的橙線）。`labels` 傳入 `{頂點: MathTex(..., font_size=20)}` 自定義小號黑色數字標籤，數字清楚落在圓點裏而不糊到邊上；`g.move_to(DOWN * 0.75)` 把整圖下移，避開頂部兩行參數説明。`Create` 逐筆畫出整張圖。
 
 <video src="../../zh_CN/07-图论与向量场/assets/RTM output/01-Graph与DiGraph-config.mp4" controls width="560"></video>
 
 > 提醒：
 >
 > - `vertex_config`/`edge_config` 的"逐個覆蓋"項是**整體替換**而非合併——給某頂點寫了 `{color: RED}`，公共的 `radius` 就不再作用於它。
-> - `labels=True` 的標籤走 `MathTex`，黑字白點才看得清，別把 `label_fill_color` 改成和頂點同色。
+> - `labels=True` 默認用大號 `MathTex` 數字，頂點小的時候數字會蓋住邊或壓到説明；可以像樣例這樣傳 `labels={頂點: MathTex(..., font_size=20)}` 自定義小號標籤，黑字淺色點才看得清，別把標籤色改成和頂點同色。
 
 ### layout —— 佈局（12 種取值速查）
 
@@ -105,9 +108,11 @@ class GraphConfigDemo(Scene):
 同一張圖只換 `layout`：`"circular"` 環形、`"spring"` 力導向（配 `layout_config={"seed": 7}` 固定隨機結果，兩引擎才能逐幀對上）、`"partite"` 按 `partitions` 分成兩欄。
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -132,9 +137,9 @@ class GraphLayoutDemo(Scene):
             labels=True,                                               #參數 “labels”
             label_fill_color=BLACK,                                    #參數 “label_fill_color”
         )
-        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
-        win.play(Create(g), run_time=2.0)   #逐笔画出整张图
-        win.play(Wait(1.6))   #进行 1.6s 的等待
+        g.move_to(DOWN * 0.55)   #整體下移：頂部留給標題和參數摘要
+        win.play(Create(g), run_time=2.0)   #逐筆畫出整張圖
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -173,9 +178,11 @@ DiGraph 獨有的只有 `edge_config` 裏的 `tip_config`：
 同一張有向圖渲兩遍：默認箭頭尖 vs `tip_config={"tip_length": 0.3, "tip_width": 0.26}` 放大一號的箭頭尖。
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -201,9 +208,9 @@ class DiGraphTipDemo(Scene):
             edge_config={"color": BLUE_E, "stroke_width": 5,   #公共邊樣式
                          "tip_config": self.TIP or {}},        #參數 “tip_config”
         )
-        d.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
-        win.play(Create(d), run_time=1.7)   #逐笔画出整张图（箭头随 updater 重定位）
-        win.play(Wait(1.6))   #进行 1.6s 的等待
+        d.move_to(DOWN * 0.55)   #整體下移：頂部留給標題和參數摘要
+        win.play(Create(d), run_time=1.7)   #逐筆畫出整張圖（箭頭隨 updater 重定位）
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
@@ -239,10 +246,11 @@ GenericGraph.from_networkx(nxgraph: nx.Graph | nx.DiGraph, **kwargs)  # classmet
 
 ```python
 import networkx as nx
-
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +263,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   #參數摘要
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   #標籤從下方淡入
         nxg = nx.wheel_graph(7)   #networkx 的輪狀圖：中心 0 號 + 外圈 1~6 號
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}                             #0~6 小號黑色數字標籤
         g = Graph.from_networkx(
             nxg,                                                 #現成的 networkx 圖
             layout="spring", layout_config={"seed": 5},          #佈局名與隨機種子
-            labels=True, label_fill_color=BLACK,                #參數 “labels”
+            labels=labels,                                       #參數 “labels”：自定義小號標籤
             vertex_config={"color": GREEN, "radius": 0.15},      #公共頂點樣式
         )
-        g.move_to(DOWN * 0.55)   #整体下移：顶部留给标题和参数摘要
-        win.play(Create(g), run_time=2.0)   #逐笔画出整张图
-        win.play(Wait(1.6))   #进行 1.6s 的等待
+        g.move_to(DOWN * 0.65)   #整體下移：頂部留給標題和參數摘要
+        win.play(Create(g), run_time=2.0)   #逐筆畫出整張圖
+        win.play(Wait(1.6))   #進行 1.6s 的等待
         win.close()   #關閉 RTM 窗口
 ```
 
-這段代碼在做什麼：先用 networkx 造一個 7 頂點 12 邊的輪狀圖（中心一個點、外圈六個點成環），然後 `Graph.from_networkx(...)` 一步轉成 manim 圖：spring 佈局（種子 5 固定結果）、綠色小頂點、黑色數字標籤。`Create` 逐筆畫出。
+這段代碼在做什麼：先用 networkx 造一個 7 頂點 12 邊的輪狀圖（中心一個點、外圈六個點成環），然後 `Graph.from_networkx(...)` 一步轉成 manim 圖：spring 佈局（種子 5 固定結果）、綠色小頂點、0～6 的小號黑色數字標籤；`g.move_to(DOWN * 0.65)` 把整圖下移，數字不擠壓相鄰頂點也不貼頂部參數説明。`Create` 逐筆畫出。
 
 <video src="../../zh_CN/07-图论与向量场/assets/RTM output/01-Graph与DiGraph-from_networkx.mp4" controls width="560"></video>
 

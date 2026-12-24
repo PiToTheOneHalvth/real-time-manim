@@ -30,7 +30,7 @@
 | `Tex(...)` | 同名 | 恆需要 LaTeX |
 | `--enable_gui` / `-p --preview` | `FramePreview(S).run()` / `hidden=False` | 交互預覽換成了幀預覽窗口 |
 | `self.add_sound(...)` | 同名 | 可用；`gain` 單位是 **dB** 不是倍數 |
-| `%%manim` Jupyter magic | 無 | 在腳本裏跑，不用 magic |
+| `%%manim` Jupyter magic | 無 | 在腳本里跑，不用 magic |
 
 全部旗標的逐條速查見 [ManimCE命令行速查](../01-場景與相機/配置/04-ManimCE命令行速查.md)。
 
@@ -45,9 +45,9 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   #創建一個 RTM 窗口（默認 1920×1080@60；w、h、fps= 選別的）
         win.scene = self   #把場景綁定給窗口（必須）
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.7)   #畫出方塊，時長1秒
-        win.play(sq.animate.scale(1.5), run_time=1.7)   #方塊放大
-        win.play(Wait(1.6))   #等待0.5秒
+        win.play(Create(sq), run_time=1.7)   #畫出方塊，時長1.7秒
+        win.play(sq.animate.scale(1.5), run_time=1.7)   #方塊放大，時長1.7秒
+        win.play(Wait(1.6))   #等待1.6秒
         win.close()   #關閉窗口（必須，否則視頻不落盤）
 
 fast_record_scene(MyScene, "my_scene.mp4")#導出到項目目錄下的 my_scene.mp4

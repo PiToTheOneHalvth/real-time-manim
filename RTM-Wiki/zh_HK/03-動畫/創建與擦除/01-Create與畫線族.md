@@ -12,7 +12,7 @@
 ### `Create` 
 
 ```python
-Create(mobject, run_time=1.0, lag_ratio=1.0, **kwargs)
+Create(mobject, run_time=1.7, lag_ratio=1.0, **kwargs)
 ```
 
 繼承 `Create(Animation)`（RTM 自有實現，`real_time_manim/animations/create.py`；**不是** `ShowPartial` 子類）。它沿矢量筆畫**從頭到尾逐漸畫出**，是最標準的"畫圖"動畫。RTM 版**不做類型校驗**；默認 `lag_ratio=1.0`，讓多個子筆畫**依次**畫完。
@@ -42,8 +42,13 @@ Create(mobject, run_time=1.0, lag_ratio=1.0, **kwargs)
 一個 Text 吃滿 `Animation` 全套公共參數：`lag_ratio=0.3` 讓字母錯峯依次畫出，其餘逐個點名。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
@@ -112,8 +117,13 @@ Write(mobject, rate_func=linear, reverse=False, run_time=None, lag_ratio=None, *
 "Hello Manim" 用 `Write` 寫出，`run_time=1.5` / `lag_ratio=0.2` 壓過按長度自動取的默認值。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
@@ -153,7 +163,7 @@ class WriteDemo(Scene):
 ### `DrawBorderThenFill` 
 
 ```python
-DrawBorderThenFill(mobject, run_time=2.0, stroke_width=2, stroke_color=None,
+DrawBorderThenFill(mobject, run_time=3.2, stroke_width=2, stroke_color=None,
                    rate_func=double_smooth, introducer=True, **kwargs)
 ```
 
@@ -176,8 +186,13 @@ DrawBorderThenFill(mobject, run_time=2.0, stroke_width=2, stroke_color=None,
 橙色實心方塊走一遍兩段式：先用 `stroke_width=6` 的 `stroke_color=BLUE` 描出粗輪廓，頓一下再填橙色。
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, ORANGE, YELLOW, GREY_B, \
-    UP, DOWN, double_smooth, DrawBorderThenFill, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
@@ -241,8 +256,13 @@ RTM **自有**的 `Create` / `ShowPassingFlash` 都**不是**它的子類（各�
 `ShowPartial(obj4, run_time=1.3, introducer=True)` 直接構造播一發，看它和 `Create` 同族的"畫一部分"效果（RTM 下靠 compat 補丁可播）。
 
 ```python
-from real_time_manim import Scene, Text, Circle, YELLOW, GREY_B, UP, DOWN, \
-    FadeIn, ShowPartial, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):

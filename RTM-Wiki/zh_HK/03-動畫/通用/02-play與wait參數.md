@@ -24,7 +24,7 @@ Scene.play(*anims, subcaption=None, subcaption_duration=None, subcaption_offset=
 
 ```python
 # RTM 的等待動畫（從 real_time_manim.vulkan_bind 導入），與 manim 的 Wait 同參
-Wait(run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs)
+Wait(run_time=1.7, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs)
 
 def wait(self, duration=DEFAULT_WAIT_TIME, stop_condition=None, frozen_frame=None) -> None:
 ```
@@ -57,7 +57,6 @@ def wait_until(stop_condition, max_time=60) -> None:
 一次 `play` 播多個動畫，play 級 `run_time=1.6` / `rate_func=linear` 會逐個 setattr 到每個動畫；再用列表展開 `win.play(*[FadeIn(m) for m in dots])`。最後 `win.play(Wait(1.2))` 靜止 1.2 秒。
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -87,7 +86,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_02_play與wait參數(Scene):
     def construct(self):
@@ -95,22 +93,22 @@ class Page_02_play與wait參數(Scene):
         win.scene = self                          # 參數 win.scene
 
         title = Text("02-Scene.play / wait 參數（win.play 等價）", font_size=42, color=YELLOW).to_edge(UP)
-        win.play(Write(title), run_time=0.8)
+        win.play(Write(title), run_time=1.5)
 
         # —— 步驟 1：一次 play 多個動畫 + play 級 run_time / rate_func ——
         l1 = Text("win.play(Create(sq), FadeIn(ci, scale=0.5),", font_size=30, color=GREY_B)
-        l2 = Text("         run_time=1.6, rate_func=linear)   # 逐個 setattr", font_size=30, color=GREY_B)
+        l2 = Text("         run_time=2.5, rate_func=linear)   # 逐個 setattr", font_size=30, color=GREY_B)
         sig1 = VGroup(l1, l2).arrange(DOWN, buff=0.06).to_edge(UP).shift(DOWN * 1.05)
         sq = Square(side_length=1.3, color=BLUE).set_fill(BLUE, 0.5).shift(LEFT * 2.4 + DOWN * 2.0)
         ci = Circle(radius=0.68, color=GREEN).set_fill(GREEN, 0.5).shift(RIGHT * 2.4 + DOWN * 2.0)
-        win.play(FadeIn(sig1, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(sig1, shift=DOWN), run_time=0.9)
         win.play(
             Create(sq),                          # 參數 *anims 之 Create
             FadeIn(ci, scale=0.5),               # 參數 *anims 之 FadeIn(scale)
-            run_time=1.6,                        # 參數 **kwargs: run_time（兩個動畫都被拉到 2.5s）
+            run_time=2.5,                        # 參數 **kwargs: run_time（兩個動畫都被拉到 2.5s）
             rate_func=linear,                    # 參數 **kwargs: rate_func
         )
-        win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.4)
+        win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.9)
 
         # —— 步驟 2：列表展開：win.play(*[FadeIn(m) for m in dots]) ——
         l3 = Text("win.play(*[FadeIn(m, shift=DOWN) for m in dots])",
@@ -118,29 +116,22 @@ class Page_02_play與wait參數(Scene):
         cols = [RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE]
         dots = VGroup(*[Dot(radius=0.16, color=c).shift(LEFT * 5 + RIGHT * 2 * i + DOWN * 1.9)
                         for i, c in enumerate(cols)])
-        win.play(FadeIn(l3, shift=DOWN), run_time=0.4)
+        win.play(FadeIn(l3, shift=DOWN), run_time=0.9)
         win.play(*[FadeIn(m, shift=DOWN) for m in dots])          # 參數 *anims（列表/生成器展開）
-        win.play(Wait(0.4))
-        win.play(FadeOut(VGroup(l3, dots)), run_time=0.4)
+        win.play(Wait(0.9))
+        win.play(FadeOut(VGroup(l3, dots)), run_time=0.9)
 
         # —— 步驟 3：Wait(duration)：≈ Scene.wait(duration) ——
-        l4 = Text("win.play(Wait(1.2))   #  ≡  self.wait(1.2)", font_size=30, color=GREY_B)
+        l4 = Text("win.play(Wait(2.0))   #  ≡  self.wait(2.0)", font_size=30, color=GREY_B)
         l4.to_edge(UP).shift(DOWN * 1.05)
         tr = Triangle(color=ORANGE).scale(0.8).set_fill(ORANGE, 0.5).shift(DOWN * 1.9)
         txt = Text("靜止 1.2 秒", font_size=30, color=GREY_B).next_to(tr, DOWN, buff=0.45)
-        win.play(FadeIn(l4, shift=DOWN), FadeIn(tr), FadeIn(txt), run_time=0.4)
-        win.play(Wait(1.2))                                        # 參數 duration=1.2
-        win.play(Wait(0.4))
+        win.play(FadeIn(l4, shift=DOWN), FadeIn(tr), FadeIn(txt), run_time=0.9)
+        win.play(Wait(2.0))                                        # 參數 duration=1.2
+        win.play(Wait(0.9))
 
-        win.play(FadeOut(VGroup(title, l4, tr, txt)), run_time=0.6)
+        win.play(FadeOut(VGroup(title, l4, tr, txt)), run_time=1.2)
         win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_play與wait參數,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-play與wait參數.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 這段代碼在做什麼：三步走——

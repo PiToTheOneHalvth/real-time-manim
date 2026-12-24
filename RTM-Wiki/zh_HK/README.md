@@ -1,8 +1,6 @@
 # RTM-Wiki（繁體中文手冊）
 
-> **此譯本落後一個修訂。** 輸出格式（預設 1920×1080@60，可設 320–7680 px / 1–240 fps）等新內容以簡體 [zh_CN](../zh_CN/README.md) 與原始碼為準。
-
-Real-Time-Manim（RTM）的繁體中文使用手冊快照：**123 頁**、9 個章節、**354 條**樣例成片。
+Real-Time-Manim（RTM）的繁體中文使用手冊快照：**123 頁**、9 個章節、**352 條**不重複的樣例成片（頁面內共 353 處視頻嵌入）。
 
 每個 API 一節，每節配一條樣例視頻；參數表裏寫清"能填什麼 / 不建議填什麼 / 不生效的原因"。
 
@@ -41,17 +39,17 @@ RTM-Wiki/
 
 ## 怎麼跑出樣例
 
-樣例腳本只依賴 RTM 本身（`fast_record_scene` 離線渲染，無需窗口）：
+樣例腳本只依賴 RTM 本身（`fast_record_scene` 離線渲染，不彈可見窗口）：
 
-```powershell
+```bash
 # 單頁：渲染該頁全部樣例並拼成頁面裏的視頻（輸出到 ../zh_CN/<章>/assets/RTM output）
-python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py"
+python "RTM-Wiki/zh_CN/04-图形与文本/assets/RTM code/12-数字与变量.py"
 
 # 只渲染其中一條
-python "...\RTM-Wiki\zh_CN\04-图形与文本\assets\RTM code\12-数字与变量.py" decimal
+python "RTM-Wiki/zh_CN/04-图形与文本/assets/RTM code/12-数字与变量.py" decimal
 ```
 
-- 輸出固定 **1920×1080@60**（腳本裏寫 `MLWindow(1920, 1080)` 會被糾正並打印一行提示，屬正常）；
+- 輸出默認 **1920×1080@60**（`MLWindow(w, h, fps=)` 可另選：偶數邊長 320–7680 px、整數 1–240 fps；合法但未測試的組合打印一行提示，越界值拋 `OutputFormatError`）；
 - 跑腳本需要 `PYTHONPATH` 指向 real-time-manim 倉庫根目錄（或直接在該倉庫裏運行）；
 - 每頁的 `<video>` 都在 `../zh_CN/<章>/assets/RTM output` 下，文件名形如 `<頁名>-<樣例名>.mp4`。
 

@@ -22,7 +22,7 @@ RTM **沒有命令行**：不裝 `manim` CLI 那套旗標，畫幅由 `MLWindow(
 | `--media_dir 路徑` | 路徑 | `./media` | 視頻/LaTeX 等所有產物的根目錄。RTM 等價：`out_path` 直接給文件路徑 |
 | `-s, --save_last_frame` | 標誌 | 關 | 只渲染並保存最後一幀 PNG（不產視頻）。RTM 等價：`segment=(n, n+1)` 導 BMP |
 | `-n, --from_animation_number start[;end]` | `int` | `0` | 從第 `start` 個 `play` 開始渲染；分隔符 `;` `,` `-` 都行（shell 裏 `;` 要加引號，寫 `3;7` 或 `3-7`）。RTM：自己註釋/刪掉前面的 `win.play(...)` |
-| `-a, --write_all` | 標誌 | 關 | 渲染腳本裏的全部場景。RTM：自己在腳本裏逐個調用 |
+| `-a, --write_all` | 標誌 | 關 | 渲染腳本里的全部場景。RTM：自己在腳本里逐個調用 |
 | `--save_sections` | 標誌 | 關 | 按 `next_section` 另存每段視頻。RTM：拆成多個場景分別錄 |
 | `--renderer [cairo\|opengl]` | 枚舉 | `cairo` | 選擇渲染器。RTM：自己的 Vulkan 渲染器，沒得選 |
 | `--disable_caching` | 標誌 | 關 | 關閉片段緩存。RTM：本來就沒有緩存 |
@@ -60,7 +60,7 @@ RTM **沒有命令行**：不裝 `manim` CLI 那套旗標，畫幅由 `MLWindow(
 
 > 提醒：這張表在 RTM 裏不是「填了不生效」，而是**根本沒有這些入口**——`manim` 命令**只有另外安裝了 ManimCE 的環境**才有（RTM 本身不提供：`real_time_manim/manim/` 刪掉了 `cli/` 與 `__main__.py`，`pyproject.toml` 也沒有 console script）。
 >
-> 只裝 RTM 時裝不出 `manim` 命令；另裝 ManimCE 後它照樣能跑，只是渲出來的是 CE 畫面。想用 RTM 渲，就寫 Python 腳本調 `fast_record_scene` / `record_scene`。兩邊的畫面對比可以看 `../../../zh_CN/01-场景与相机/配置/assets/README.md`。
+> 只裝 RTM 時裝不出 `manim` 命令；另裝 ManimCE 後它照樣能跑，只是渲出來的是 CE 畫面。想用 RTM 渲，就寫 Python 腳本調 `fast_record_scene` / `record_scene`；兩邊的畫面對比可以把 `../../../zh_CN/01-场景与相机/配置/assets/RTM code/` 裏的樣例改成 ManimCE 寫法自行渲染對照。
 
 ### manim 命令 ↔ RTM 調用
 
@@ -79,7 +79,7 @@ fast_record_scene(Hello, out_path="my_video.mp4", fps=60)
 
 #### 樣例：畫質檔位 `-q`
 
-五個檔位和 RTM 的預設輸出並排對照：ManimCE 可在 854×480@15 到 4K@60 之間挑；RTM 沒有檔位，尺寸和幀率由 `MLWindow(w, h, fps=)` 直接給（預設 1920×1080@60）。
+五個檔位和 RTM 的默認輸出並排對照：ManimCE 可以在 854×480@15 到 4K@60 之間挑；RTM 沒有檔位，尺寸和幀率由 `MLWindow(w, h, fps=)` 直接給（默認 1920×1080@60）。
 
 ```python
 from manim import (
@@ -104,7 +104,7 @@ class QualityTiersDemo(Scene):
                     color=ORANGE).to_edge(DOWN, buff=0.7)   ##RTM 沒有檔位：尺寸和幀率直接給
         self.add(rows)   #把五檔畫質放進場景
         win.play(FadeIn(rows, shift=UP * 0.2), run_time=0.8)   #五檔畫質淡入
-        win.play(Write(note), run_time=0.7)   ##寫出 RTM 的預設輸出
+        win.play(Write(note), run_time=0.7)   ##寫出 RTM 的默認輸出
         win.play(Wait(0.5))   #進行 0.5s 的等待
         win.close()   #關閉 RTM 窗口
 ```
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):

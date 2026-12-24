@@ -36,7 +36,6 @@ def __init__(self, focal_distance: float = 20.0, shading_factor: float = 0.2, de
 
 ```python
 from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -63,12 +62,6 @@ class CtorAngleDemo(ThreeDScene):
         win.play(FadeIn(cube), run_time=1.0)   #立方體淡入：視角直接就是斜的
         win.play(Wait(2.0))   #停 2.0s：構造參數裏的初始視角直接生效
         win.close()   #關閉 RTM 窗口
-
-
-        #把 “light_source_start_point” 也用 partial 送進構造：光源翻到右上前方
-
-
-
 ```
 
 這段代碼在做什麼：三段對比。
@@ -111,8 +104,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### 樣例：get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -145,10 +136,6 @@ class ViewZoomDemo(ThreeDScene):
             font_size=24, color=WHITE).next_to(cap, DOWN))   #讀數刷新
         win.play(Wait(2.0))   #停 2.0s 看清推近後的畫面
         win.close()   #關閉 RTM 窗口
-
-
-
-
 ```
 
 這段代碼在做什麼：三段各演示一類玩法。
@@ -185,8 +172,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### 樣例：add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -210,9 +195,9 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #標籤：只鎖朝向，位置仍在 3D 空間
         self.add(axes, cube, tag, title)   #把四個對象放進場景：相機的 add_fixed_* 只登記繪製方式，不替你 add
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #視角顯式設好
-        win.play(Wait(1.5))   #停 2.4s 看清兩個對象的位置
+        win.play(Wait(1.5))   #停 1.5s 看清兩個對象的位置
         self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #環繞 90°：標題紋絲不動，標籤跟着立方體在畫面裏移動
-        win.play(Wait(0.9))   #停 1.6s
+        win.play(Wait(0.9))   #停 0.9s
         cam.remove_fixed_in_frame_mobjects(title)   #解除屏幕釘扎
         cam.remove_fixed_orientation_mobjects(tag)   #解除朝向鎖定
         self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #再環繞一次：兩個對象都變成普通 3D 對象
@@ -242,13 +227,11 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 | --- | --- | --- | --- |
 | `point` / `points` | `Point3D` / `Point3D_Array` | — | 要投影的 3D 點（單個座標或座標數組） |
 
-**返回**：按**當前視角**投影後的屏幕座標（`[x, y, z]` 數組；`project_points` 返回逐行一組）。常用於把 3D 位置換算成屏幕座標做標註。
+**返回**：按**當前視角**投影后的屏幕座標（`[x, y, z]` 數組；`project_points` 返回逐行一組）。常用於把 3D 位置換算成屏幕座標做標註。
 
 #### 樣例：project_point / project_points、exponential_projection
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -277,8 +260,6 @@ class ProjectDemo(ThreeDScene):
         self.add(info)   #把讀數放進場景
         win.play(Wait(2.0))   #停 2.0s 看清投影數值
         win.close()   #關閉 RTM 窗口
-
-
 ```
 
 這段代碼在做什麼：第 1 段把原點和 `RIGHT`、`UP` 兩個單位向量投影成屏幕座標打到屏幕上——注意投影是按**當前視角**算的，所以在擺好斜視角之後再問才有意義。

@@ -58,11 +58,12 @@ RTM 走通用矢量回退出圖（2026-10-11 實渲染驗證，回退能正確�
 
 ```python
 import numpy as np
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class VerticalDemo(Scene):
     def construct(self):
@@ -78,7 +79,7 @@ class VerticalDemo(Scene):
             vect=RIGHT)   #參數 “vect”：切分方向
         poly.add_title("Sample space")   #“add_title”：方框上方的標題
         win.play(Create(poly), run_time=1.5)   #畫出方框與切塊
-        win.play(Wait(1.0))   #進行 1.7s 的等待
+        win.play(Wait(1.0))   #進行 1.0s 的等待
 
         b0 = Brace(poly.vertical_parts[0], LEFT)   #給第 0 塊在左側掛花括號
         t0 = b0.get_text("0.37")   #“get_text”：花括號旁的標籤
@@ -108,12 +109,12 @@ class VerticalDemo(Scene):
 `divide_horizontally` 是同一套邏輯的橫向版本，結果存 `grid.horizontal_parts`。樣例只給 `[0.4, 0.25]`，剩下的 0.35 自動補成第三塊。
 
 ```python
-import numpy as np
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class HorizontalDemo(Scene):
     def construct(self):
@@ -129,7 +130,7 @@ class HorizontalDemo(Scene):
             vect=DOWN)   #參數 “vect”：切分方向
         grid.add_title("horizontal division")   #標題寫明切分方式（Tex 裏別寫 `_`）
         win.play(Create(grid), run_time=1.5)   #畫出三塊
-        win.play(Wait(1.0))   #進行 1.7s 的等待
+        win.play(Wait(1.0))   #進行 1.0s 的等待
 
         labels = ["0.40", "0.25", "0.35"]
         braces = [Brace(grid.horizontal_parts[i], LEFT) for i in range(3)]   #每行左側一個花括號

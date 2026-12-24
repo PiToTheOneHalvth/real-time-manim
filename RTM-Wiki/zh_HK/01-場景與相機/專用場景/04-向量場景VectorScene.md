@@ -41,17 +41,19 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 同一個場景跑兩遍，只換構造參數 `basis_vector_stroke_width`：先 `Create` 畫網格，再換成畫座標軸，最後放上基向量看線寬差別。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    old_bg = getattr(cap, "background_rectangle", None)
+def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間；黑底置頂，網格/座標軸不擋字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重複疊加
     if old_bg is not None:
         cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底蓋住背後的網格線
+    cap.set_z_index(10, family=True)   #説明文字固定在網格/座標軸之上
+
 
 class PlaneAxesBase(VectorScene):
     STROKE = 6.0   #子類改小，看基向量變細
@@ -71,24 +73,20 @@ class PlaneAxesBase(VectorScene):
         say(cap, "add_plane(animate=True)")
         plane = self.add_plane(animate=True)   #用 Create 畫出網格平面
         self.plane = plane   #get_vector / add_vector 都要讀 self.plane，手動掛上
-        win.play(Wait(1.2))   #停 2.0s
+        win.play(Wait(1.2))   #停 1.2s
 
         say(cap, "add_axes(animate=True, color=WHITE)")
         self.remove(plane)   #把網格收走
         self.add_axes(animate=True, color=WHITE)   #用 Create 畫出座標軸
-        win.play(Wait(0.9))   #停 1.6s
+        win.play(Wait(0.9))   #停 0.9s
 
         say(cap, "get_basis_vectors() stroke=%.1f" % self.STROKE)
         self.add(self.get_basis_vectors())   #放上 i_hat / j_hat，線寬就是構造參數
         win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
-
-
-
-
 ```
 
-這段代碼在做什麼：第一段（線寬 6.0）先用 `add_plane(animate=True)` 把網格 `Create` 出來並手動掛上 `self.plane`，收走網格後用 `add_axes(animate=True, color=WHITE)` 畫座標軸，最後放上默認的 `i_hat`/`j_hat` —— 基向量的粗細就是構造參數。第二段除了把線寬改成 `2.0` 之外一字不差，兩段拼在同一條視頻裏對比。
+這段代碼在做什麼：第一段（線寬 6.0）先用 `add_plane(animate=True)` 把網格 `Create` 出來並手動掛上 `self.plane`，收走網格後用 `add_axes(animate=True, color=WHITE)` 畫座標軸，最後放上默認的 `i_hat`/`j_hat` —— 基向量的粗細就是構造參數。第二段除了把線寬改成 `2.0` 之外一字不差，兩段拼在同一條視頻裏對比。 頂部説明文字統一由 `say()` 墊一層不透明黑底並設 `z_index=10`，後放的網格/座標軸不會擋字。
 
 <video src="../../../zh_CN/01-场景与相机/专用场景/assets/RTM output/04-向量场景VectorScene-plane.mp4" controls width="560"></video>
 
@@ -116,17 +114,19 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 同一張網格上：`add_vector` 加一個自動出場的黃色向量，`get_vector` 生成另一個後手動 `self.add`。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    old_bg = getattr(cap, "background_rectangle", None)
+def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間；黑底置頂，網格/座標軸不擋字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重複疊加
     if old_bg is not None:
         cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底蓋住背後的網格線
+    cap.set_z_index(10, family=True)   #説明文字固定在網格/座標軸之上
+
 
 class VectorAddDemo(VectorScene):
     def construct(self):
@@ -141,7 +141,7 @@ class VectorAddDemo(VectorScene):
 
         say(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         self.add_vector([2, 1], color=YELLOW, animate=True)   #座標生成向量，GrowArrow 出場
-        win.play(Wait(1.5))   #停 2.4s
+        win.play(Wait(1.5))   #停 1.5s
 
         say(cap, "get_vector([-2, 1]) -> self.add(arrow)")
         arrow = self.get_vector([-2, 1])   #只生成 Arrow：不加入場景、不登記
@@ -183,17 +183,19 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 一個向量依次做三件事：寫出列矩陣 `[2, 1]`、`label_vector` 寫上標籤（單字符排成箭頭字母）、`get_vector_label` 在尖端生成另一個標籤手動加上。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    old_bg = getattr(cap, "background_rectangle", None)
+def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間；黑底置頂，網格/座標軸不擋字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重複疊加
     if old_bg is not None:
         cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底蓋住背後的網格線
+    cap.set_z_index(10, family=True)   #説明文字固定在網格/座標軸之上
+
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
@@ -209,11 +211,11 @@ class VectorLabelDemo(VectorScene):
 
         say(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   #寫出列矩陣 [2, 1]，並登記進前景層
-        win.play(Wait(1.5))   #停 2.4s
+        win.play(Wait(1.5))   #停 1.5s
 
         say(cap, "label_vector(v, 'v')")
         self.label_vector(v, "v")   #在向量旁 Write 一個標籤；單字符會排成箭頭字母 v
-        win.play(Wait(1.5))   #停 2.4s
+        win.play(Wait(1.5))   #停 1.5s
 
         say(cap, "get_vector_label(v, 'w', at_tip=True, ...)")
         lab = self.get_vector_label(   #只生成標籤、不播動畫，參數都在這裏
@@ -258,17 +260,19 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 同屏先放默認配色（`X_COLOR` / `Y_COLOR`）的基向量 + 標籤，再換成 `GREEN` / `RED` 對比。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    old_bg = getattr(cap, "background_rectangle", None)
+def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間；黑底置頂，網格/座標軸不擋字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重複疊加
     if old_bg is not None:
         cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底蓋住背後的網格線
+    cap.set_z_index(10, family=True)   #説明文字固定在網格/座標軸之上
+
 
 class BasisDemo(VectorScene):
     def construct(self):
@@ -284,7 +288,7 @@ class BasisDemo(VectorScene):
         basis = self.get_basis_vectors()   #默認：i_hat 綠（X_COLOR）、j_hat 紅（Y_COLOR）
         labels = self.get_basis_vector_labels()   #i_hat / j_hat 的 MathTex 標籤
         self.add(basis, labels)   #一起放進場景
-        win.play(Wait(1.6))   #停 2.5s
+        win.play(Wait(1.6))   #停 1.6s
 
         self.remove(basis, labels)   #收走默認色的基向量
         say(cap, "get_basis_vectors(i_hat_color=GREEN, j_hat_color=RED)")
@@ -315,24 +319,26 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 | `integer_labels` | `bool` | `True` | 標籤取整顯示（`-1` 而不是 `-1.0`）；**能填** `False` 看小數標籤 |
 | `clean_up` | `bool` | `True` | 動畫結束後恢復場景原狀（分解線、矩陣自動退場） |
 
-> **返回**：`(矩陣, x 線, y 線)` 三元組（方法內部自己播動畫，RTM 裏要先 `self.play = win.play`；這段方法沒有 `run_time` 可傳，節奏固定，單次約 6 秒）。
+> **返回**：`(矩陣, x 線, y 線)` 三元組（方法內部自己播動畫，RTM 裏要先 `self.play = win.play`；這段方法沒有 `run_time` 可傳，節奏固定，單次約 5–6 秒）。
 
 #### 樣例：`vector_to_coords`改動
 
 同一場景連做兩次分解：整數向量 `[-1, 2]`（`integer_labels=True`）和小數向量 `[1.5, -1]`（`integer_labels=False`）。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間
-    old_bg = getattr(cap, "background_rectangle", None)
+def say(cap, text):   #瞬間換掉頂部説明文字，不佔動畫時間；黑底置頂，網格/座標軸不擋字
+    old_bg = getattr(cap, "background_rectangle", None)   #去掉上一句的黑底，避免重複疊加
     if old_bg is not None:
         cap.remove(old_bg)
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
+    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   #不透明黑底蓋住背後的網格線
+    cap.set_z_index(10, family=True)   #説明文字固定在網格/座標軸之上
+
 
 class CoordsDemo(VectorScene):
     def construct(self):
@@ -344,17 +350,17 @@ class CoordsDemo(VectorScene):
         self.add(cap)   #放進場景
         plane = self.add_plane(animate=False)   #直接放上網格
         self.plane = plane   #與向量無關，只是擺個背景
+
         say(cap, "vector_to_coords(Vector([-1, 2]), integer_labels=True)")
         arrow = Vector([-1, 2], stroke_width=3,
-                       max_tip_length_to_length_ratio=0.15)   #自己造一支细箭头：默认头部太宽，斜着看像一坨
-        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #向量->坐标的分解动画，结束恢复原状
-        win.play(Wait(1.0))   #停 1.7s
-
+                       max_tip_length_to_length_ratio=0.15)   #自己造一支細箭頭：默認頭部太寬，斜着看像一坨
+        self.vector_to_coords(arrow, integer_labels=True, clean_up=True)   #向量->座標的分解動畫，結束恢復原狀
+        win.play(Wait(1.0))   #停 1.0s
 
         say(cap, "vector_to_coords([1.5, -1], integer_labels=False)")
         arrow2 = Vector([1.5, -1], stroke_width=3,
                         max_tip_length_to_length_ratio=0.15)
-        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #小数就显示小数标签
+        self.vector_to_coords(arrow2, integer_labels=False, clean_up=True)   #小數就顯示小數標籤
         win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #關閉 RTM 窗口
 ```
@@ -365,7 +371,7 @@ class CoordsDemo(VectorScene):
 
 <video src="../../../zh_CN/01-场景与相机/专用场景/assets/RTM output/04-向量场景VectorScene-coords.mp4" controls width="560"></video>
 
-> 提醒：`vector_to_coords` 內部連播兩個動畫、**沒有 `run_time` 參數**（簽名固定），單次約 6 秒，整條視頻 13 秒就是這麼來的。
+> 提醒：`vector_to_coords` 內部連續播多段動畫（兩個座標變換同屏，再單獨寫括號）、**沒有 `run_time` 參數**（簽名固定），單次約 5–6 秒，整條視頻約 13 秒就是這麼來的。
 >
 > `clean_up=True` 會在結束時把分解線和矩陣收掉，想留住過程就傳 `False`。
 >
