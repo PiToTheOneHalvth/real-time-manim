@@ -112,7 +112,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  wird von __main__ am Ende der Datei verwendet
 
 
 class Page_01b_Sweeps_and_Waves(Scene):
@@ -185,11 +184,6 @@ class Page_01b_Sweeps_and_Waves(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Sweeps_and_Waves,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Sweeps-and-Waves.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Was dieser Code tut: Zuerst wird der Titel geschrieben, dann werden drei Segmente demonstriert.

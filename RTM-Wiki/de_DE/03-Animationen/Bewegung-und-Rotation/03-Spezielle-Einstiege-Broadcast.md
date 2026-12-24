@@ -35,8 +35,11 @@ Erbt von `Broadcast(LaggedStart) ← AnimationGroup` aus `animation/specialized.
 Ein türkisfarbener Ring wird 6-mal kopiert; die Kopien vergrößern sich gestaffelt von einem kleinen Kreis und blenden aus, sodass sich Welle um Welle nach außen ausbreitet.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, UP, \
-    DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
@@ -73,8 +76,11 @@ Was dieser Code tut: Er setzt einen großen Ring auf einen türkisfarbenen Fokus
 Der zweite Parametersatz: 4 Ringe, ein breiterer Start, ein Abschluss bei 40 % Deckkraft, eine breitere Staffelung und `rate_func=smooth`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, LEFT, \
-    UP, DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):

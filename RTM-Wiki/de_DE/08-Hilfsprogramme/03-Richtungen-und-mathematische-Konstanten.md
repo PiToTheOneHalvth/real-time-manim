@@ -30,9 +30,13 @@ Beide Beispiele — Richtungskonstruktion und Kreisteilung — wurden in RTM ger
 Ein Punkt markiert den Ursprung; die vier Hauptpfeile werden der Reihe nach rechts → oben → links → unten gezeichnet, dann blenden die vier Diagonale alle auf einmal ein; die Notiz am unteren Rand erklärt, wie Diagonalen gebildet werden und die Z-Achsen-Bedeutung von `IN` / `OUT`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Arrow, BLUE, GREEN, RED, \
-    ORANGE, PURPLE, YELLOW, GREY_B, WHITE, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    UL, UR, DL, DR, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DirectionDemo(Scene):
@@ -90,9 +94,13 @@ Was dieser Code tut: Er setzt einen weißen Punkt in den Ursprung mit der Beschr
 Die linke Hälfte verwendet `compass_directions(8, start_vect=RIGHT)`, um 8 gleichmäßig verteilte Richtungspunkte auf einem Hilfskreis zu platzieren (der 0. ist als Startrichtung markiert); die rechte Hälfte überlagert drei Bögen am selben Mittelpunkt — `TAU` (volle Umdrehung), `PI` (halbe Umdrehung) und `45 * DEGREES` (ein 45°-Bogen) — und listet die drei Werte darunter auf.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Circle, Arc, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES, \
-    compass_directions, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CompassMathDemo(Scene):

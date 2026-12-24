@@ -1,6 +1,6 @@
 # ManimGL-Benutzerhandbuch
 
-Wenn Sie zuvor Animationen mit **ManimGL** (3b1bs interaktive `manimgl`-Version) geschrieben haben, ordnet diese Seite dessen Funktionen ihren Gegenstücken in Real-Time-Manim zu. RTM ist eine **Echtzeit-Rendering-Engine** wie manimGL (manimGL verwendet OpenGL; RTM verwendet Vulkan und ist 1,8–2,8× schneller), doch das Interaktionsmodell ist völlig anders: RTM hat **keine `manimgl`-Kommandozeile, kein `embed` mitten in der Animation und kein Live-Code-Reload** — die Interaktion wird durch das „Frame-Vorschaufenster“ ersetzt.
+Wenn Sie zuvor Animationen mit **ManimGL** (3b1bs interaktive `manimgl`-Version) geschrieben haben, ordnet diese Seite dessen Funktionen ihren Gegenstücken in Real-Time-Manim zu. RTM ist eine **Echtzeit-Rendering-Engine** wie manimGL (manimGL verwendet OpenGL; RTM verwendet Vulkan und ist etwa 1,9–2,8× schneller), doch das Interaktionsmodell ist völlig anders: RTM hat **keine `manimgl`-Kommandozeile, kein `embed` mitten in der Animation und kein Live-Code-Reload** — die Interaktion wird durch das „Frame-Vorschaufenster“ ersetzt.
 
 ## Funktionszuordnungstabelle
 
@@ -9,7 +9,7 @@ Wenn Sie zuvor Animationen mit **ManimGL** (3b1bs interaktive `manimgl`-Version)
 | `manimgl scene.py` (öffnet ein Fenster und spielt die Animation ab) | `construct` des Skripts direkt ausführen oder `FramePreview(S).run()` | In RTM wird das Fenster von `MLWindow` innerhalb von `construct` erstellt |
 | `manimgl scene.py -w` (Video schreiben) | `fast_record_scene(S, out_path="out.mp4")` | Offline-Schnellrender, frame-genau |
 | `manimgl scene.py -w -o` (automatisches Öffnen nach dem Schreiben) | die MP4-Datei selbst öffnen | Kein automatisches Öffnen |
-| `-l / -m / -h`-Qualitätsflags | keine | Die einzige Qualität ist 1920×1080@60 |
+| `-l / -m / -h`-Qualitätsstufen | keine | RTM kennt keine Stufen: Standard 1920×1080@60; eine andere Größe/Bildrate wählen Sie mit `MLWindow(w, h, fps=)` oder `fast_record_scene(..., width=, height=, fps=)` |
 | `self.embed()` (springt mitten in der Animation in eine Python-REPL) | keine | Um „an einem Frame anzuhalten“, verwendet man das Scrubben in `FramePreview` |
 | Popup-Eingabefeld von `self.wait()` | `p` (Abspielen) / `s` (PNG speichern) / `q` (Beenden) in `FramePreview` | Kein Eingabefeld innerhalb der Szene |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | Beibehalten; wirkt aber nur bei Vorwärtswiedergabe (unsicher beim Scrubben) |

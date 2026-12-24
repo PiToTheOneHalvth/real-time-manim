@@ -22,9 +22,11 @@ GenericGraph.__getitem__(k: Hashable | tuple[Hashable, Hashable]) -> Mobject
 Vier Knoten auf einem Ring: zuerst verschiebt `g[2].animate.shift(...)` den Knoten 2 (seine Kanten folgen automatisch), dann verdickt `g[(1, 2)].animate.set_stroke(...)` die Kante (1,2) und färbt sie orange.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetItemDemo(Scene):
@@ -36,20 +38,22 @@ class GetItemDemo(Scene):
         lab = Text("g[2].animate.shift(...)   g[(1,2)].animate.set_stroke(...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # Signatur-Label
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # das Label von unten einblenden
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4]}
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1)],   # vier Knoten auf einem Ring
-            layout="circular", layout_scale=2.2,             # kreisförmiges Layout
-            labels=True, label_fill_color=BLACK,             # numerische Knoten-Labels
+            layout="circular", layout_scale=1.9,             # kreisförmiges Layout
+            labels=labels,                                   # numeric vertex labels
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.5)   #draw the whole graph
-        win.play(g[2].animate.shift(UP + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
+        win.play(g[2].animate.shift(UP * 0.6 + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
         win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=1.0)   #param "k": thicken and recolour edge (1,2)
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Er zeichnet zunächst den Ringgraphen mit vier Knoten Strich für Strich und verschiebt dann Knoten 2 einen Schritt nach oben-links — die vier Kanten, die jeweils einen Updater tragen, folgen automatisch ihren Endpunkten.
+Was dieser Code tut: Er zeichnet zunächst den Ringgraphen mit vier Knoten Strich für Strich (kleine schwarze Zahlenlabels, der gesamte Graph um 0.65 nach unten verschoben, um Platz nach oben zu lassen) und verschiebt dann Knoten 2 ein kurzes Stück nach oben-links (`UP * 0.6 + LEFT`) — die vier Kanten, die jeweils einen Updater tragen, folgen automatisch ihren Endpunkten, während Knoten 2 unter der Kopfzeile bleibt.
 
 Anschließend wird die Kante `(1, 2)` auf Breite 8 verdickt und orange gefärbt, was zeigt, dass Kanten präzise indiziert und einzeln animiert werden können.
 
@@ -89,9 +93,11 @@ GenericGraph.add_edges(*edges: tuple[Hashable, Hashable], edge_type: type[Mobjec
 Der Ringgraph mit drei Knoten und zwei Kanten lässt zuerst eine Kante wachsen, die mit dem neuen Knoten 4 verbunden ist, fügt dann einen isolierten Knoten 5 hinzu und verbindet schließlich 4 und 5.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphAddDemo(Scene):
@@ -153,9 +159,11 @@ Das Entfernen eines Knotens entfernt auch jede mit ihm verbundene Kante; das Ent
 Vier Knoten auf einem Ring plus eine Sehne `(1, 3)`: zuerst entfernt `remove_edges((1, 3))` nur die Sehne (sie blendet vollständig aus), dann entfernt `remove_vertices(4)` den Knoten 4 (seine beiden Kanten verschwinden mit ihm).
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphRemoveDemo(Scene):
@@ -209,12 +217,14 @@ GenericGraph.change_layout(layout: LayoutName | dict[Hashable, Point3DLike] | La
 
 #### Beispiel: change_layout transformiert das Layout wiederholt
 
-Ein Ringgraph mit fünf Knoten durchläuft zwei Layout-Transformationen nacheinander: die kraftgerichtete `"spring"`-Verteilung (Seed 7 festgelegt), dann ein handgeschriebenes Koordinaten-Dict `{1: [-3.2, 0, 0], ...}`, das sie horizontal ausrichtet.
+Ein Ringgraph mit fünf Knoten durchläuft zwei Layout-Transformationen nacheinander: die kraftgerichtete `"spring"`-Verteilung (Seed 7 festgelegt, zentriert bei `[0, -0.85]`), dann ein handgeschriebenes Koordinaten-Dict `{1: [-3.2, -0.85, 0], ...}`, das sie horizontal ausrichtet. Kleine schwarze Labels und der vertikale Versatz von `-0.85` im Anfangs-, Spring- und manuellen Layout halten alles frei von den beiden Kopfzeilen.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphChangeLayoutDemo(Scene):
@@ -231,17 +241,20 @@ class GraphChangeLayoutDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # zweizeiliges Signatur-Label
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # das Label von unten einblenden
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5], [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)],   # fünf Knoten auf einem Ring
             layout="circular", layout_scale=2.2,   # anfängliches kreisförmiges Layout
-            labels=True, label_fill_color=BLACK,   # numerische Knoten-Labels
+            layout_config={"center": [0, -0.85]},   # move the layout centre down, clear of the two header lines
+            labels=labels,                         # numeric vertex labels
         )
         win.play(Create(g), run_time=1.2)   # den gesamten Graphen Strich für Strich zeichnen
-        win.play(g.animate.change_layout("spring", layout_config={"seed": 7}),   # Parameter "layout"
+        win.play(g.animate.change_layout("spring", layout_config={"seed": 7, "center": [0, -0.85]}),   # parameter "layout"
                  run_time=1.7)   # jeder Knoten bewegt sich zum neuen Layout, Kanten folgen
         win.play(g.animate.change_layout(
-            {1: [-3.2, 0, 0], 2: [-1.6, 0, 0], 3: [0, 0, 0],   # ein handgeschriebenes Koordinaten-Dict ist ebenfalls ein gültiges Layout
-             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.7)   # diesmal die fünf Knoten horizontal ausrichten
+            {1: [-3.2, -0.85, 0], 2: [-1.6, -0.85, 0], 3: [0, -0.85, 0],   # a hand-written coordinate dict is a valid layout too
+             4: [1.6, -0.85, 0], 5: [3.2, -0.85, 0]}), run_time=1.7)   # this time line up the five vertices horizontally
         win.play(Wait(1.6))   # 0,1.6 s warten
         win.close()   # das RTM-Fenster schließen
 ```

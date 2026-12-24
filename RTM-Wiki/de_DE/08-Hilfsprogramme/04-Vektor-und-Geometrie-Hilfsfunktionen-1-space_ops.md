@@ -36,8 +36,14 @@ Dreht einen Vektor um `angle` Bogenmaß um `axis` und gibt einen neuen Vektor zu
 Ausgehend von `RIGHT` wird ein grauer Pfeil gezeichnet; `rotate_vector(RIGHT, PI / 4)` ergibt einen gelben 45°-Pfeil und `rotate_vector(RIGHT, PI / 2)` einen grünen 90°-Pfeil (der genau auf `UP` landet), wobei zwei Bögen die gedrehten Winkel markieren.
 
 ```python
-from real_time_manim import Scene, Text, Vector, Arc, Dot, GREY_B, YELLOW, GREEN, \
-    WHITE, UP, DOWN, RIGHT, ORIGIN, PI, rotate_vector, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -95,10 +101,14 @@ Rechts werden zwei rote und blaue Vektoren gezeichnet, `angle_between_vectors` m
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Vector, Arc, Polygon, RED, \
-    BLUE, YELLOW, GREEN, GREY_B, GOLD, UP, DOWN, RIGHT, ORIGIN, \
-    angle_between_vectors, angle_of_vector, center_of_mass, midpoint, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
@@ -116,7 +126,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #ihre Polarwinkel, verwendet zur Platzierung des Bogens
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #Bogen zwischen den beiden Pfeilen
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #Winkelwert
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #Winkelwert
         win.play(Create(a), FadeIn(la), run_time=1.0)   #zuerst v1 zeichnen
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #dann v2 zeichnen
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #den Winkel messen
@@ -127,10 +137,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #vier Eckpunkte
         com = center_of_mass(pts)   #Schwerpunkt = arithmetisches Mittel der Punkte
         star = Dot(com, radius=0.12, color=GOLD)   #Schwerpunkt-Punkt
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #Mittelpunkt der Unterkante
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #das unregelmäßige Viereck
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #Schwerpunkt-Markierung
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #Mittelpunkt-Markierung
@@ -140,7 +150,7 @@ class AngleCentroidDemo(Scene):
         win.close()   #RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Nachdem die beiden Vektoren rechts gezeichnet wurden, liefert `angle_between_vectors` einen Bogenmaß-Wert (`0.643 rad` auf dem Bildschirm), und Start- und Endwinkel des Bogens werden mithilfe von `angle_of_vector` platziert, um den Polarwinkel jedes Vektors zu messen — der Winkel liegt maximal in `[0, π]`, daher ist die Reihenfolge egal. Die vier roten Punkte unten links verbinden sich zu einem unregelmäßigen Viereck; der goldene `center_of_mass` landet im „Schwerpunkt“ (dem arithmetischen Mittel der vier Punkte), und der grüne `midpoint` sitzt genau in der Mitte der Unterkante — der Schwerpunkt funktioniert auch bei unregelmäßigen Formen.
+Was dieser Code tut: Nachdem die beiden Vektoren rechts gezeichnet wurden, liefert `angle_between_vectors` einen Bogenmaß-Wert (`0.808 rad` auf dem Bildschirm, wobei die Beschriftung in die Lücke zwischen den Vektoren verschoben wurde, sodass sie weder den Bogen noch den Vektor `v1` noch die Beschriftungen überdeckt), und Start- und Endwinkel des Bogens werden mithilfe von `angle_of_vector` platziert, um den Polarwinkel jedes Vektors zu messen — der Winkel liegt maximal in `[0, π]`, daher ist die Reihenfolge egal. Die vier roten Punkte unten links verbinden sich zu einem unregelmäßigen Viereck; der goldene `center_of_mass` landet im „Schwerpunkt“ (dem arithmetischen Mittel der vier Punkte, die Beschriftung in der Lücke links des Vierecks), und der grüne `midpoint` sitzt genau in der Mitte der Unterkante (die Beschriftung nach außen unter die Form verschoben) — der Schwerpunkt funktioniert auch bei unregelmäßigen Formen.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-angle_centroid.mp4" controls width="560"></video>
 
@@ -163,9 +173,14 @@ Links werden mit `regular_vertices(5, radius=1.4, start_angle=PI / 2)` die Eckpu
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Polygon, PURPLE, GREEN, \
-    TEAL, YELLOW, GREY_B, GOLD, UP, DOWN, PI, regular_vertices, shoelace, \
-    shoelace_direction, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
@@ -183,8 +198,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #Titel der linken Abbildung
         area = shoelace(np.array(list(verts) + [verts[0]]))   #Shoelace-Formel: vorzeichenbehaftete Fläche (np.array übergeben, ersten Punkt zum Schließen anhängen)
         dire = shoelace_direction(np.array(verts))   #Umlaufsinn: "CW" oder "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #Flächenwert
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #Richtung
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #Flächenwert
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #Richtung
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #das gesamte Fünfeck erscheint
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #die Zeilen für Fläche und Richtung
 
@@ -195,17 +210,17 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #Titel der rechten Abbildung
         sarea = shoelace(np.array(sq + [sq[0]]))   #Uhrzeigersinn-Reihenfolge + geschlossener erster Punkt → vorzeichenbehaftete Fläche ist positiv
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #das Quadrat im Uhrzeigersinn
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #seine Fläche und Richtung
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #Hinweis unten: muss geschlossen sein, muss np.array sein
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #Hinweis unten: muss geschlossen sein, muss np.array sein
         win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Links gibt `regular_vertices` die fünf Eckpunkte des Fünfecks aus; nach dem Verbinden und erneutem Anhängen des ersten Punkts kann `shoelace` die vollständige Fläche berechnen (`-4.660`, genau das Negative von `½·n·r²·sin(2π/n)`). Rechts erhält das Quadrat seine Eckpunkte absichtlich in Uhrzeigersinn-Reihenfolge, sodass die Fläche positiv `4.0` wird und `shoelace_direction` als `CW` markiert wird. Zusammen liefern die beiden Beispiele die Schlussfolgerung: Der **Betrag** der Fläche ist die Größe des Polygons, und das **Vorzeichen** wird durch den Umlaufsinn bestimmt.
+Was dieser Code tut: Links gibt `regular_vertices` die fünf Eckpunkte des Fünfecks aus; nach dem Verbinden und erneutem Anhängen des ersten Punkts kann `shoelace` die vollständige Fläche berechnen (`-4.660`, genau das Negative von `½·n·r²·sin(2π/n)`). Rechts erhält das Quadrat seine Eckpunkte absichtlich in Uhrzeigersinn-Reihenfolge, sodass die Fläche positiv `4.0` wird und `shoelace_direction` als `CW` markiert wird. Zusammen liefern die beiden Beispiele die Schlussfolgerung: Der **Betrag** der Fläche ist die Größe des Polygons, und das **Vorzeichen** wird durch den Umlaufsinn bestimmt. Die Flächen-/Richtungszeilen beider Spalten sind auf eine gemeinsame Grundlinie weiter unten ausgerichtet, und der Hinweis unten liegt innerhalb eines sicheren Randes, sodass sich die beiden `shoelace_direction`-Zeilen und der Hinweis nicht mehr überlappen.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-polygon.mp4" controls width="560"></video>
 

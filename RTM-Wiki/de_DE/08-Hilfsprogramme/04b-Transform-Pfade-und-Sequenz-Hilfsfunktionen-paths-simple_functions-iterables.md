@@ -22,9 +22,14 @@ Für `Transform(m1, m2, path_func=...)`: lässt jeden Punkt auf einem Bogen wand
 Drei Spuren haben identische Start- und Endpunkte (dieselbe Sehne) und starten gemeinsam: Die obere Spur `path_along_arc(-TAU / 2)` wölbt sich über die Sehne, die mittlere Spur ist standardmäßig gerade, und die untere Spur `path_along_arc(TAU / 2)` wölbt sich darunter — der Halbkreisbogen ist exakt ein Halbkreis mit der Sehne als Durchmesser.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, Circle, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, TAU, path_along_arc, Transform, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
@@ -110,12 +115,17 @@ Was dieser Code tut: Die graue halbtransparente Sehne in jeder Spur ist die Refe
 
 #### Beispiel: geschlossene Kanten mit `adjacent_pairs` und drei kleine Mathematikfunktionen
 
-Links werden bei vier Punkten die Kanten nacheinander mit `adjacent_pairs` gezeichnet — die vierte Kante führt automatisch vom letzten Punkt **zurück zum ersten** und schließt so das Viereck; rechts geben drei Zeilen die tatsächlichen Werte von `choose(5, 2)`, `clip(3.7, 0, 1)` und `sigmoid(0)` an, und die untere Zeile ist das Deduplizierungsergebnis von `remove_list_redundancies`.
+Links werden bei vier Punkten die Kanten nacheinander mit `adjacent_pairs` gezeichnet — die vierte Kante führt automatisch vom letzten Punkt **zurück zum ersten** und schließt so das Viereck; rechts geben drei Zeilen die tatsächlichen Werte von `choose(5, 2)` (gesetzt als `\binom{5}{2} = 10`), `clip(3.7, 0, 1)` und `sigmoid(0)` an. Die Kopfzeile, die drei Mathe-Zeilen und der Hinweis unten sind alle mit `MathTex` (Typst-Route) mit `\to`-Pfeilen statt schlichtem ASCII `->` gesetzt.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, RED, \
-    YELLOW, GREY_B, TEAL, WHITE, UP, DOWN, LEFT, adjacent_pairs, choose, \
-    clip, sigmoid, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
@@ -127,7 +137,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #vier Punkte links (ein unregelmäßiges Viereck)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #Titel der linken Abbildung
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #vier Eckpunkte
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #zuerst Titel und Eckpunkte positionieren
@@ -137,14 +148,14 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   #die vier Kanten nacheinander zeichnen (die vierte kehrt zum Start zurück)
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #drei Wertzeilen rechts
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   #die drei Wertzeilen blenden ein
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   #Deduplizierung, die das letzte Vorkommen behält
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
         win.play(FadeIn(note), run_time=0.8)   #Notiz unten blendet ein
         win.play(Wait(1.6))   #0,1.6 s warten
         win.close()   #RTM-Fenster schließen

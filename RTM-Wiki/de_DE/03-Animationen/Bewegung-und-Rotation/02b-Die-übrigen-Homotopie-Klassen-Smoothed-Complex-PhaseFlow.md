@@ -29,8 +29,11 @@ Erbt von `SmoothedVectorizedHomotopy(Homotopy)` (**kein eigenes `__init__`**, di
 Ein blauer Kreis wird durch `squash(x, y, z, t)` Punkt für Punkt abgebildet: Er streckt sich entlang x und staucht sich entlang y, während `t` fortschreitet, und seine Kontur bleibt durchgehend glatt.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, SmoothedVectorizedHomotopy, Write, linear
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SmoothedHomotopyDemo(Scene):
@@ -87,9 +90,12 @@ Jeder Punkt des roten Quadrats wird als komplexe Zahl behandelt; nach der Multip
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Square, RED, GREY_B, YELLOW, UP, DOWN, \
-    ComplexHomotopy, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexHomotopyDemo(Scene):
@@ -142,9 +148,12 @@ Ein grauer Punkt wird von einem rotierenden Vektorfeld geschoben und beschreibt 
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Dot, GREY_B, YELLOW, LEFT, UP, DOWN, \
-    FadeIn, PhaseFlow, Write, linear
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PhaseFlowDemo(Scene):

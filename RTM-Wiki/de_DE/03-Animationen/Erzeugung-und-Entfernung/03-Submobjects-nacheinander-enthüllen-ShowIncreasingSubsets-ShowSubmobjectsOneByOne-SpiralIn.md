@@ -35,9 +35,12 @@ Eine Reihe aus vier Formen wird zuerst mit `self.add` zur Szene hinzugefügt, da
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, \
-    ShowIncreasingSubsets, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IncreasingSubsetsDemo(Scene):
@@ -101,9 +104,12 @@ Dieselbe Gruppe von Formen wird auf `ShowSubmobjectsOneByOne(g2, int_func=np.cei
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    RED, YELLOW, GREEN, GREY_B, UP, DOWN, RIGHT, FadeIn, \
-    ShowSubmobjectsOneByOne, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OneByOneDemo(Scene):
@@ -165,9 +171,12 @@ Erbt von `SpiralIn(Animation)`. **Jedes Submobject** von `shapes` fliegt entlang
 In `samples` ist `scale_factor=6` nicht der Standardwert (Standard 8), und `fade_in_fraction=0.3` blendet während der ersten 30 % ein; dieses Segment ruft **nicht** vorab `self.add` auf.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, SpiralIn, \
-    Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpiralInDemo(Scene):

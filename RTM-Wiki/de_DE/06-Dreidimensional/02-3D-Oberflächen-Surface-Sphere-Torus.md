@@ -34,9 +34,12 @@ Eine parametrische Spiralrampen-Oberfläche, standardmäßig mit blauem Schachbr
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -61,7 +64,7 @@ class SurfaceDemo(ThreeDScene):
 
 Was dieser Code tut: Er definiert mit `lambda u, v` eine Spiralrampe — `u` macht eine volle Umdrehung und legt den Azimut fest, während die Höhe mit `u * 0.5` ansteigt, und `v` bestimmt die „Speichen“-Länge vom Innenradius 0.3 bis zum Außenradius 1.8. Mit `resolution=(16, 8)` wird sie in Zellen niedriger Auflösung zerschnitten, sodass die Zellen klar erkennbar bleiben und das Rendern schnell geht.
 
-Er pausiert 0,8 s, um das blaue Standard-Schachbrettmuster zu zeigen, dann färbt `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` sie an Ort und Stelle auf ein abwechselnd grün/gelbes Schema um, und schließlich vollführt sie einen 90°-Umlauf, um die 3D-Form der Rampe zu zeigen.
+Er pausiert 1,5 s, um das blaue Standard-Schachbrettmuster zu zeigen, dann färbt `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` sie an Ort und Stelle auf ein abwechselnd grün/gelbes Schema um (hält 1,2 s), und schließlich vollführt sie einen 90°-Umlauf, um die 3D-Form der Rampe zu zeigen.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Eine Standardkugel; ändere `u_range` (Azimut) / `v_range` (Polarwinkel), um ein
 Eine volle Kugel gegenüber der oberen Halbkugel (Kugelkappe), herausgeschnitten durch `v_range=(0, PI/2)`, mit einem 90°-Umlauf, um die Schnittgrenze zu zeigen.
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -160,8 +166,11 @@ Ein ring-/torusförmiger Körper wie ein Rettungsring; `major_radius` ist der Ri
 Ein voller Ring gegenüber der halben Röhre, herausgeschnitten durch `v_range=(0, PI)` (quer zum Röhrenquerschnitt halbiert), mit einem 90°-Umlauf, um den Querschnitt zu zeigen.
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -360,6 +369,10 @@ Seine Paint-Unit-Tiefe (derselbe Schlüssel im Kameraraum, den manim zum Sortier
 ### Automatische Tiefe (experimentell)
 
 Seit RTM 2.0.3 kann eine geeignete `Surface` den Tiefenpuffer nutzen, ohne `MeshBatch` von Hand zu schreiben:
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

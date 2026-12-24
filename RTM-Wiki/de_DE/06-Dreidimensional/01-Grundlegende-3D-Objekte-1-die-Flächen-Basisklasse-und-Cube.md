@@ -40,8 +40,11 @@ Ein Würfel aus 6 `Square`-Flächen (eine Unterklasse von `VGroup`), standardmä
 Ein standardmäßiger durchscheinend blauer Würfel, gegenübergestellt einem kleinen massiven grünen mit dickerer Kontur; `move_camera` rotiert um 90°, um die andere Seite zu zeigen.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Text, \
-    BLUE, GREEN, GREY_B, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
@@ -71,7 +74,7 @@ Was dieser Code tut: Er öffnet zunächst ein RTM-Fenster, bindet die Szene dara
 
 Dann platziert er zwei Würfel: links die Standardwerte (Kantenlänge 2, durchscheinend blau, keine Kontur), rechts den angepassten (Kantenlänge 1.2, massiv grün, Kontur 6), jeweils mit einer Beschriftung am Boden.
 
-`set_camera_orientation` springt in einem Frame zur Schrägansicht und pausiert 0.8s; dann animiert `move_camera` eine 90°-Rotation, und man kann sehen, wie sich die Helligkeit der Seitenflächen des Würfels beim Drehen ändert — das ist die 3D-Beleuchtungsschattierung in Aktion.
+`set_camera_orientation` springt in einem Frame zur Schrägansicht und pausiert 1.5s; dann animiert `move_camera` eine 90°-Rotation, und man kann sehen, wie sich die Helligkeit der Seitenflächen des Würfels beim Drehen ändert — das ist die 3D-Beleuchtungsschattierung in Aktion.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
@@ -99,8 +102,11 @@ Die Verallgemeinerung von `Cube`: ein Quader, der auf die drei Seitenlängen `[x
 Der standardmäßige flache Quader `[3, 2, 1]`, gegenübergestellt einem hohen schmalen roten Prisma `[1, 1, 3]`, mit einer 90°-Rotation, um die drei Seitenverhältnisse zu zeigen.
 
 ```python
-from real_time_manim import ThreeDScene, Prism, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
@@ -126,7 +132,7 @@ class PrismDemo(ThreeDScene):
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Er platziert zwei Prismen — links das Standardprisma `[3, 2, 1]` (breit und flach) und rechts `[1, 1, 3]` in durchscheinendem Rot umgefärbt (schmal und hoch) —, jeweils mit einer Bodenbeschriftung, die seine Seitenlängen auflistet. Nachdem die Schrägansicht 0.8s pausiert, rotiert er um 90°, und wenn er die Seite erreicht, sieht man deutlich, dass die „hohe Säule" `[1, 1, 3]` aufrecht steht.
+Was dieser Code tut: Er platziert zwei Prismen — links das Standardprisma `[3, 2, 1]` (breit und flach) und rechts `[1, 1, 3]` in durchscheinendem Rot umgefärbt (schmal und hoch) —, jeweils mit einer Bodenbeschriftung, die seine Seitenlängen auflistet. Nachdem die Schrägansicht 1.5s pausiert, rotiert er um 90°, und wenn er die Seite erreicht, sieht man deutlich, dass die „hohe Säule" `[1, 1, 3]` aufrecht steht.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
@@ -153,8 +159,11 @@ Eine Spezialisierung von `Sphere`: eine kleine Kugel mit niedriger Auflösung, d
 Drei vergrößerte Kugeln: eine große rote markiert einen Punkt, und zwei grüne vergleichen die Glattheit der sehr niedrigen Auflösung `(4, 2)` mit der Standardauflösung `(8, 8)`.
 
 ```python
-from real_time_manim import ThreeDScene, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):

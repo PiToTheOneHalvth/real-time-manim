@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 Bereich `[-4,4]×[-3,3]`, Bildschirm `8×5`, keine Pfeile an den Achsenenden, eine kleinere Schriftgröße auf den Achsen, dann Tick-Zahlen, Achsennamen und eine Parabel.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ Die Beschriftungen erhält man über `ax.coordinate_labels` (eine `VGroup`).
 Die x-Achse verwendet ein Dict, um die Werte 1/2 auf „Mon“/„Tue“ abzubilden; die y-Achse verwendet eine Liste, um nur die drei Zahlen -2/0/2 anzuzeigen; eine Achse ohne Argument behält ihre Standardzahlen.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

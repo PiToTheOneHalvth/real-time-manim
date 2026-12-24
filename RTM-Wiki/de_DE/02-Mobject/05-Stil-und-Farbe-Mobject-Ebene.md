@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 Ein kleines gelbes Quadrat (ein Submobject), eingebettet in ein großes blaues Quadrat: `set_color(ORANGE)` ändert standardmäßig die ganze Gruppe inklusive Submobjects; `set_color(GREEN, family=False)` ändert nur die eigenen Attribute der Gruppe — das Submobject bleibt orange (die Gruppe selbst wird nicht gezeichnet, daher ändert sich das Bild nicht).
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 Vier Reihen kleiner Formen, jeweils eine Methode: linearer Gradient (Blau→Rot, Grün→Violett) und radialer Gradient (innen Weiß / außen Blau, innen Gelb / außen Rot) — jede Reihe bezieht ihre Farben aus der Reihenfolge der Submobjects oder aus deren Entfernung vom Zentrum.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 Zwei blaue Quadrate: Das linke wird durch `fade_to(RED, 0.7)` in Richtung Rot gemischt; das rechte wird durch `fade(darkness=0.6)` ausgeblendet (`get_color` ist weiterhin blau).
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 Ein rotes Quadrat übernimmt mit `match_color` die Farbe des grünen Quadrats; bei einem weißen Text sind nur die ersten beiden Buchstaben rot eingefärbt, und `to_original_color()` löscht die individuellen Farben der Glyphen auf einen Schlag.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 Zwei überlappende rote und blaue Quadrate: Standardmäßig liegt das später hinzugefügte blaue oben; nach `zA.set_z_index(2)` überholt das rote; dann setzt `set_z(3.0)` am blauen gefolgt von `set_z_index_by_z_Point3D()` seine Stufe aus seiner z-Koordinate auf 3, und es überdeckt das rote wieder.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 Weißer Text auf gestreiftem Hintergrund: ein Block hinter dem ganzen Wort über `add_background_rectangle`; die Buchstaben `A` `B` bekommen jeweils einen eigenen über Variante zwei; die beiden Kreise bekommen jeweils einen eigenen über Variante drei — alles auf dem unruhigen Hintergrund ist lesbar.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # erstellt ein RTM-Fenster
         win.scene = self   # bindet das Manim-Fenster namens "self" an das RTM-Fenster namens "win"
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   # drei farbige vertikale Balken
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   # unruhiger Hintergrund
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   # weißer Text
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   # einen halbtransparenten schwarzen Block dahinter legen
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   # Hintergrund und Text zusammen einblenden
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   # jedem Buchstaben einen eigenen Block geben
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   # jedem Mitglied mit Scheitelpunkten einen eigenen Block geben
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   # die beiden Gruppen einblenden
-        win.play(Wait(1.6))   # 0,1.6 s warten
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   # RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Drei rote, blaue und grüne vertikale Balken werden als „unruhiger Hintergrund“ angelegt, dann kommt der weiße Text `READABLE` darüber — er hat einen halbtransparenten schwarzen Block hinter sich (`add_background_rectangle`), sodass die Teile, die die hellen Streifen kreuzen, noch klar lesbar sind; das `A B` in der Mitte nutzt Variante zwei, mit einem Block hinter **jedem Buchstaben**; die beiden Kreise unten nutzen Variante drei und hinterlegen jedem Mitglied der Familie, das Scheitelpunkte hat, einen eigenen Block. Alle drei Wege werden gleichzeitig gezeigt, und jeder hat den Effekt, dass „ein dunkler Hintergrund den Vordergrund hervorhebt“.
+Was dieser Code tut: Zuerst sagt ein Titel oben, dass es in diesem Abschnitt um die drei Varianten von `add_background_rectangle` geht; dann werden drei rote, blaue und grüne vertikale Balken als „unruhiger Hintergrund“ angelegt, darüber der weiße Text `READABLE` — er hat einen schwarzen Block hinter sich (`add_background_rectangle(color=BLACK, opacity=0.95)`), sodass die Teile, die die hellen Streifen kreuzen, klar lesbar bleiben; das `A B` in der Mitte nutzt Variante zwei `add_background_rectangle_to_submobjects`, mit einem Block hinter **jedem Buchstaben**; die beiden Kreise unten nutzen Variante drei `add_background_rectangle_to_family_members_with_points` und hinterlegen jedem Mitglied der Familie, das Scheitelpunkte hat, einen eigenen Block. Drei Beschriftungszeilen unten (`1.` / `2.` / `3.`) ordnen jeden Aufruf seinen Objekten zu, und die Aufgabe des Hintergrundblocks ist, den Vordergrund vor einem unruhigen Hintergrund hervorzuheben.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

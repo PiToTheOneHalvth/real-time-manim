@@ -39,8 +39,13 @@ Kompositionstipps (gleicher Handbuchabschnitt):
 Ein rotes Quadrat, ein blauer Kreis und ein grünes Dreieck erhalten jeweils ein `.animate.shift`, gepackt in eine `AnimationGroup`; `lag_ratio=0.5` lässt die drei Aktionen nacheinander starten; die Attributzuweisung `ag.run_time = 1.8` streckt die gesamte Timeline auf 1,8 Sekunden.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, Circle, Triangle, RED, BLUE, GREEN, \
-    GREY_B, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, Write, linear
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
 from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class AnimationGroupDemo(Scene):
@@ -108,9 +113,14 @@ Das Beispiel verwendet manims eigenes `LaggedStart`, das über RTMs Timeline ger
 Fünf `FadeIn`s in verschiedenen Farben gehen an `LaggedStart`, wobei die Lag-Ratio auf 0,3 erhöht wird; die Punkte werden wie in einem Strom nacheinander eingeblendet.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, RED, YELLOW, GREEN, BLUE, PURPLE, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, FadeIn, LaggedStart, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
+from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class LaggedStartDemo(Scene):
     def construct(self):
@@ -167,9 +177,14 @@ Das Beispiel verwendet ebenfalls manims eigene Klasse und wurde tatsächlich ger
 `arg_creator` wandelt jeden Buchstaben von „manim“ in `ApplyMethod(set_color)` um; jeder Buchstabe wird gelb eingefärbt und kehrt dann über `there_and_back` zu seiner eigenen Farbe zurück.
 
 ```python
-from real_time_manim import Scene, Text, GREY_B, YELLOW, UP, DOWN, FadeIn, LaggedStartMap, \
-    ApplyMethod, Write, there_and_back
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
+from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class LaggedStartMapDemo(Scene):
     def construct(self):

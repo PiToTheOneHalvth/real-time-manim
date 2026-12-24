@@ -30,9 +30,12 @@ Hinweis: Sie ändert nur die Position, nicht die Ausrichtung.
 Zuerst wird ein grauer kreisförmiger Pfad gezeichnet (damit die Trajektorie sichtbar ist), danach läuft ein oranger Punkt mit konstanter Geschwindigkeit eine volle Runde auf ihm entlang.
 
 ```python
-from real_time_manim import Scene, Text, Circle, Dot, GREY_B, ORANGE, YELLOW, UP, DOWN, \
-    Create, FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
 class MoveAlongPathDemo(Scene):
     def construct(self):
@@ -87,10 +90,13 @@ Ein gelbes Rechteck wird über 2 Sekunden Frame für Frame durch `wave(x, y, z, 
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
-from real_time_manim import Scene, Text, Rectangle, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, Homotopy, Wait
 
 class HomotopyDemo(Scene):
     def construct(self):

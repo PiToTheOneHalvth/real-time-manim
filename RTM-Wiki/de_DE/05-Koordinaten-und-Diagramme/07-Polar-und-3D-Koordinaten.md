@@ -53,16 +53,12 @@ Polar-Ebene: konzentrische Kreise = Radius-Ticks, radiale Linien = Winkel-Ticks;
 `PolarPlane(size=6)` beschriftet Winkel in π-Brüchen, `add_coordinates()` fügt Tick-Zahlen hinzu; `plot_polar_graph(lambda th: 2*sin(5θ))` zeichnet eine fünfblättrige Rose.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PolarDemo(Scene):
     def construct(self):
@@ -138,16 +134,12 @@ def __init__(
 Nach dem Einrichten der Ticks auf `ThreeDAxes` werden zwei Raumpunkte `c2p(1,1,2)` / `c2p(-2,2,-3)` platziert; `move_camera(theta=-0.6, phi=1.1)` dreht in eine 3D-Ansicht, und der Tiefenunterschied zwischen den beiden Punkten wird sofort sichtbar.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ThreeDAxesDemo(ThreeDScene):
     def construct(self):
@@ -204,16 +196,12 @@ Was dieser Code tut:
 `sin(u)*cos(v)` wird auf denselben `ThreeDAxes` gezeichnet; `resolution=(12, 12)` hält die Flächen deutlich sichtbar; abschließend dreht `move_camera` in eine 3D-Ansicht, um die Welligkeit zu zeigen.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):

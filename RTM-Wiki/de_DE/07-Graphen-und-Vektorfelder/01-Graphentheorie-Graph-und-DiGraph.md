@@ -36,9 +36,11 @@ Knoten sind beliebige hashbare Objekte und Kanten sind `(u, v)`-Tupel (die Reihe
 `vertex_config` / `edge_config` sind beides Doppelnutzungs-Dicts aus „gemeinsamen Parametern + Overrides pro Element": Gemeinsame Schlüssel gelten für jeden Knoten/jede Kante, während Einträge mit einem Knotennamen oder einem `(u, v)`-Kantentupel als Schlüssel nur dieses eine Element überschreiben.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # zweizeilige Parameter-Zusammenfassung
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # Label blendet von unten ein
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # fünf Knoten
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # sechs Kanten
             layout="circular", layout_scale=2.4,               # kreisförmiges Layout, etwas größer skaliert
-            labels=True,                                       # Parameter "labels"
-            label_fill_color=BLACK,                            # Parameter "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # gemeinsamer Knoten-Stil
                            3: {"color": RED, "radius": 0.26}}, # Knoten 3 einzeln überschrieben
             edge_config={"stroke_width": 5, "color": BLUE,     # gemeinsamer Kanten-Stil
                          (1, 3): {"stroke_width": 10,          # diese Kante einzeln überschrieben
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Er baut einen Ringgraphen mit fünf Knoten und sechs Kanten — jeder Knoten ist ein gelber Punkt mit Radius 0,16 (Knoten 3 wird zu einem größeren roten Punkt überschrieben), jede Kante ist eine blaue Linie der Breite 5 (die Kante `(1, 3)` wird zu einer orangefarbenen Linie der Breite 10 überschrieben), und `labels=True` versieht jeden Knoten mit einem schwarzen Zahlenlabel. `Create` zeichnet den gesamten Graphen Strich für Strich.
+Was dieser Code tut: Er baut einen Ringgraphen mit fünf Knoten und sechs Kanten — jeder Knoten ist ein gelber Punkt mit Radius 0,16 (Knoten 3 wird zu einem größeren roten Punkt überschrieben), jede Kante ist eine blaue Linie der Breite 5 (die Kante `(1, 3)` wird zu einer orangefarbenen Linie der Breite 10 überschrieben). Für `labels` wird `{vertex: MathTex(..., font_size=20)}` als kleine eigene schwarze Zahlenlabels übergeben, sodass die Ziffern deutlich in den Knoten sitzen, statt deren Ränder zu verschmieren; `g.move_to(DOWN * 0.75)` verschiebt den gesamten Graphen nach unten, frei von den beiden Kopfzeilen. `Create` zeichnet den gesamten Graphen Strich für Strich.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > Hinweis:
 >
 > - Die Einträge für „Overrides pro Element" in `vertex_config`/`edge_config` sind **vollständige Ersetzungen, keine Zusammenführungen** — schreibst du für einen Knoten `{color: RED}`, gilt der gemeinsame `radius` nicht mehr für ihn.
-> - Labels bei `labels=True` laufen über `MathTex`; schwarzer Text auf weißen Punkten bleibt gut lesbar, daher darfst du `label_fill_color` nicht auf dieselbe Farbe wie die Knoten setzen.
+> - `labels=True` verwendet standardmäßig große `MathTex`-Ziffern, die bei kleinen Knoten Kanten verdecken oder mit Beschriftungen kollidieren können; übergeben Sie für kleine Labels `labels={vertex: MathTex(..., font_size=20)}` wie im Beispiel, lassen Sie schwarzen Text auf hellen Punkten, und setzen Sie die Label-Farbe nicht gleich der Knotenfarbe.
 
 ### layout — Layouts (Übersicht der 12 Werte)
 
@@ -105,9 +108,11 @@ Was dieser Code tut: Er baut einen Ringgraphen mit fünf Knoten und sechs Kanten
 Derselbe Graph mit nur geändertem `layout`: `"circular"` ein Ring, `"spring"` kräftebasiert (mit `layout_config={"seed": 7}`, das das Zufallsergebnis festnagelt, sodass beide Engines Frame für Frame übereinstimmen), `"partite"` in zwei Spalten pro `partitions` aufgeteilt.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ Das Einzige, was `DiGraph` eigen ist, ist `tip_config` innerhalb von `edge_confi
 Derselbe gerichtete Graph zweimal gerendert: die Standardspitze gegenüber einer um eine Stufe vergrößerten Spitze mit `tip_config={"tip_length": 0.3, "tip_width": 0.26}`.
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,12 @@ Verwandelt einen vorhandenen networkx-Graphen direkt in einen `Graph`/`DiGraph` 
 
 ```python
 import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +264,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # Parameter-Zusammenfassung
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # Label blendet von unten ein
         nxg = nx.wheel_graph(7)   # networkx-Radgraph: Zentrum 0 plus Außenring 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # der vorhandene networkx-Graph
             layout="spring", layout_config={"seed": 5},          # Layoutname und Zufalls-Seed
-            labels=True, label_fill_color=BLACK,                # Parameter "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # gemeinsamer Knoten-Stil
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Er baut zunächst mit networkx einen Radgraphen mit 7 Knoten und 12 Kanten (ein Zentrum plus ein Außenring aus sechs Punkten) und wandelt ihn dann mit `Graph.from_networkx(...)` in einem Schritt in einen manim-Graphen um: Spring-Layout (Seed 5 nagelt das Ergebnis fest), kleine grüne Knoten, schwarze Zahlenlabels. `Create` zeichnet ihn Strich für Strich.
+Was dieser Code tut: Er baut zunächst mit networkx einen Radgraphen mit 7 Knoten und 12 Kanten (ein Zentrum plus ein Außenring aus sechs Punkten) und wandelt ihn dann mit `Graph.from_networkx(...)` in einem Schritt in einen manim-Graphen um: Spring-Layout (Seed 5 nagelt das Ergebnis fest), kleine grüne Knoten, kleine schwarze Zahlenlabels für 0–6; `g.move_to(DOWN * 0.65)` verschiebt den gesamten Graphen nach unten, sodass die Ziffern weder benachbarte Knoten bedrängen noch die Kopfzeile berühren. `Create` zeichnet ihn Strich für Strich.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

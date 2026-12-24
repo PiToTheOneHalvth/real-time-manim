@@ -32,13 +32,17 @@ Verwandte API: `Scene.wait(duration=1.0, stop_condition=None, frozen_frame=None)
 
 > **Rückgabe**: eine `Animation` (an `play` übergeben oder auf eine `Succession`/`AnimationGroup`-Zeitleiste setzen).
 
-#### Beispiel: reines Warten von 1 Sekunde mit run_time
+#### Beispiel: reines Warten von 1,7 Sekunden mit run_time
 
-Ein blaues Quadrat mit `Wait(run_time=1.0)` hält einfach 1 Sekunde an und betritt bzw. verlässt die Szene mit `FadeIn`/`FadeOut` davor und danach.
+Ein blaues Quadrat mit `Wait(1.7)` hält einfach 1,7 Sekunden an und betritt bzw. verlässt die Szene mit `FadeIn`/`FadeOut` davor und danach.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
@@ -59,9 +63,9 @@ class WaitDemo(Scene):
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Nachdem das Label eingeblendet wurde, hält `win.play(Wait(1.0))` 1 Sekunde lang an – `run_time` ist die Anzahl der Sekunden, die angehalten wird, das Bild friert ein und es passiert nichts, anschließend wird die gesamte Gruppe zum Abschluss ausgeblendet.
+Was dieser Code tut: Nachdem das Label eingeblendet wurde, hält `win.play(Wait(1.7))` 1,7 Sekunden lang an – `run_time` ist die Anzahl der Sekunden, die angehalten wird, das Bild friert ein und es passiert nichts, anschließend wird die gesamte Gruppe zum Abschluss ausgeblendet.
 
-Vor und nach dem Warten bleiben 0,6 Sekunden, damit sich das Ergebnis setzen kann.
+Die 0,9-sekündige Ein- und Ausblendung um das Warten herum lässt das Ergebnis davor und danach zur Ruhe kommen.
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-wait.mp4" controls width="560"></video>
 
@@ -94,8 +98,16 @@ Statische Methode `ChangeSpeed.add_updater(mobject, update_function, index=None,
 Zwei kollidierende Punkte führen jeweils eine 1-sekündige Verschiebung aus (`AnimationGroup` startet sie gemeinsam), umschlossen von `ChangeSpeed`, um sie nach Fortschrittsprozentsatz zu takten: normale Geschwindigkeit für die ersten 30 %, 0,25× Zeitlupe in der Mitte, 2× Schnellvorlauf am Ende.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, RED, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, AnimationGroup, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
@@ -133,11 +145,15 @@ Was dieser Code tut: Die roten und blauen Punkte verschieben sich aufeinander zu
 
 #### Beispiel: Ein mit add_updater angehängter Updater folgt der Geschwindigkeitsänderung
 
-Die Verschiebung des gelben Punkts wird nicht als Animation abgespielt, sondern von einem mit `ChangeSpeed.add_updater` angehängten Updater gemäß `dt` akkumuliert; umschlossen von `ChangeSpeed(Wait(1.6), ...)`, **folgt sogar der Updater der Geschwindigkeitsänderung** – während des mittleren Segments mit 0,15× hält der gelbe Punkt fast an.
+Die Verschiebung des gelben Punkts wird nicht als Animation abgespielt, sondern von einem mit `ChangeSpeed.add_updater` angehängten Updater gemäß `dt` akkumuliert; umschlossen von `ChangeSpeed(Wait(2.5), ...)`, **folgt sogar der Updater der Geschwindigkeitsänderung** – während des mittleren Segments mit 0,15× hält der gelbe Punkt fast an.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, YELLOW, GREY_B, UP, DOWN, \
-    LEFT, RIGHT, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
@@ -164,7 +180,7 @@ class ChangeSpeedUpdaterDemo(Scene):
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Die Verschiebung des gelben Punkts wird von dem mit `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` angehängten Updater gemäß `dt` akkumuliert, umschlossen von `ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` – normales Gleiten für die ersten 30 %, fast anhaltend bei 0,15× in der Mitte, dann zurück zur normalen Geschwindigkeit bis zum Ende.
+Was dieser Code tut: Die Verschiebung des gelben Punkts wird von dem mit `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` angehängten Updater gemäß `dt` akkumuliert, umschlossen von `ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` – normales Gleiten für die ersten 30 %, fast anhaltend bei 0,15× in der Mitte, dann zurück zur normalen Geschwindigkeit bis zum Ende.
 
 Nach dem Abspielen löst `clear_updaters` ihn.
 
@@ -202,13 +218,21 @@ Sie ist außerdem der Ausgangspunkt für benutzerdefinierte Animationen: leiten 
 
 > **Rückgabe**: eine `Animation`. Eine nackte `Animation` ändert das Bild nicht; `name` / `lag_ratio` / `suspend_mobject_updating` / `introducer` / `use_override` / `reverse_rate_function` haben keine sichtbare Wirkung (siehe „Nicht demonstrierbar“).
 
-#### Beispiel: Platzhalter der Basisklasse für 1,2 Sekunden
+#### Beispiel: Platzhalter der Basisklasse für 2,0 Sekunden
 
-Eine nackte `Animation` nimmt 1,2 Sekunden in Anspruch, ohne etwas zu ändern – das grüne Quadrat bewegt sich überhaupt nicht, und genau so wird sie als Platzhalter auf einer Zeitleiste verwendet.
+Eine nackte `Animation` nimmt 2,0 Sekunden in Anspruch, ohne etwas zu ändern – das grüne Quadrat bewegt sich überhaupt nicht, und genau so wird sie als Platzhalter auf einer Zeitleiste verwendet.
 
 ```python
-from real_time_manim import Scene, Text, Square, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    Animation, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
@@ -227,7 +251,7 @@ class AnimationDemo(Scene):
         win.close()   # das RTM-Fenster schließen
 ```
 
-Was dieser Code tut: `Animation(sq, run_time=1.2, rate_func=linear)` interpoliert das grüne Quadrat in jedem Frame auf sich selbst zurück – auf dem Bildschirm passiert nichts, und die Zeitleiste verstreicht tatsächlich um 1,2 Sekunden.
+Was dieser Code tut: `Animation(sq, run_time=2.0, rate_func=linear)` interpoliert das grüne Quadrat in jedem Frame auf sich selbst zurück – auf dem Bildschirm passiert nichts, und die Zeitleiste verstreicht tatsächlich um 2,0 Sekunden.
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-animation.mp4" controls width="560"></video>
 
@@ -242,10 +266,16 @@ Dieselbe Verschiebungsanimation wird gleichzeitig mit den 8 am häufigsten verwe
 Vier farbige Punkte führen dieselbe `dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)` aus und ändern nur `rate_func`: der erste Durchgang `linear` / `smooth` / `rush_into` / `rush_from`, und nach dem Zurücksetzen der zweite Durchgang `there_and_back` / `exponential_decay` / `squish(.35,.65)` / `wiggle`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, GREY_B, ORANGE, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, FadeOut, Write
-from real_time_manim import exponential_decay, linear, rush_from, \
-    rush_into, smooth, squish_rate_func, there_and_back, wiggle
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):

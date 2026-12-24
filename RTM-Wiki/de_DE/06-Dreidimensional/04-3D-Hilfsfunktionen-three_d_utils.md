@@ -26,12 +26,16 @@ Vier Abfragefunktionen für Ecken/Endpunkte: die Koordinaten der Start-Ecke (`po
 Nimmt eine Fläche eines halbtransparenten Würfels, markiert ihre Start-Ecke (rote Kugel) und End-Ecke (gelbe Kugel) und gibt die Gradient-Endpunkte sowie die Start-/End-Normalen auf der Konsole aus.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Dot3D, Arrow3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_start_corner, get_3d_vmob_end_corner, \
-    get_3d_vmob_end_corner_index, \
-    get_3d_vmob_gradient_start_and_end_points, \
-    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
@@ -99,9 +103,16 @@ Schlägt die Einheitsnormale an einer beliebigen Position über den Ankerindex n
 Nimmt die Start-/Mittel-/End-Anker einer Seitenfläche des Würfels und zeichnet an jedem einen grünen Normalenpfeil senkrecht zur Fläche.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, VGroup, Arrow3D, Text, \
-    GREEN, GREY_B, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_end_corner_index, get_3d_vmob_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):

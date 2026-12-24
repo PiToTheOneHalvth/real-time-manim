@@ -21,8 +21,11 @@ def shift(*vectors: Vector3DLike) -> Self
 Das Quadrat bewegt sich zunächst entlang eines Vektors nach rechts, erhält dann zwei Vektoren auf einmal (intern summiert zu einer Bewegung um 4 nach links und 1,2 nach oben) und wird schließlich ohne `animate` in einem Schritt sofort verschoben.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShiftDemo(Scene):
@@ -66,9 +69,12 @@ Das Quadrat visiert einen Zielpunkt oben links an: zuerst die Standardausrichtun
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Square, Dot, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MoveToDemo(Scene):
@@ -120,9 +126,11 @@ def next_to(mobject_or_point: Mobject | Point3DLike,
 Ein blaues Quadrat sitzt in der Mitte, und jede Seite demonstriert eine Art der Ausrichtung: Der rechte Nachbar erhält `buff=0.3` (vertikal zentriert), der obere Nachbar `direction=UP` (horizontal zentriert), und ein weiterer rechter Nachbar verwendet `aligned_edge=DOWN`, um die Ausrichtung an der unteren Kante zu zeigen. Die Gruppe links verwendet `submobject_to_align`, um an ihrem zweiten Kind anzusetzen; unten wird `index_of_submobject_to_align` demonstriert, wobei auf beiden Seiten ein Kind mit demselben Index genommen wird.
 
 ```python
-from real_time_manim import Scene, Square, VGroup, \
-    BLUE, RED, GREEN, PURPLE, ORANGE, TEAL, YELLOW, WHITE, \
-    UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NextToDemo(Scene):
@@ -190,14 +198,20 @@ def to_corner(corner: Vector3DLike = DL, buff: float = 0.5) -> Self
 Vier kleine Quadrate docken an der oberen, der unteren und der linken Kante sowie an der oberen rechten Ecke an; das links andockende wird zuvor um 1,2 angehoben, um zu prüfen, dass seine y-Koordinate nicht verändert wird.
 
 ```python
-from real_time_manim import Scene, Square, ScreenRectangle, \
-    RED, BLUE, GREEN, YELLOW, GREY, UP, LEFT, DOWN, UR, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgeCornerDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # ein RTM-Fenster erstellen
         win.scene = self   # die manim-Szene namens "self" an das RTM-Fenster namens "win" binden
+        title = Text("to_edge / to_corner", font_size=26, color=YELLOW)
+        title.to_corner(UL, buff=0.15)   # top-left title, clear of the top square and frame
+        win.play(Write(title), run_time=1.0)
         frame = ScreenRectangle(height=6.8, color=GREY)   # ein Hinweis auf den Frame-Rand
         self.add(frame)   # zur Szene hinzufügen
         top = Square(color=RED, side_length=0.9)   # das Quadrat an der oberen Kante
@@ -209,13 +223,18 @@ class EdgeCornerDemo(Scene):
         side.shift(UP * 1.2)   # zunächst etwas anheben
         side.to_edge(LEFT, buff=0.3)   # an der linken Kante andocken: die y-Koordinate bleibt unberührt
         corner.to_corner(UR, buff=0.5)   # an der oberen rechten Ecke andocken, Randabstand 0,5
+        l_top = Text("top: to_edge(UP, buff=0.3)", font_size=20, color=RED).next_to(top, DOWN, buff=0.2)
+        l_bottom = Text("bottom: to_edge(DOWN, buff=0.3)", font_size=20, color=BLUE).next_to(bottom, UP, buff=0.2)
+        l_side = Text("left: to_edge(LEFT, buff=0.3)", font_size=20, color=GREEN).next_to(side, RIGHT, buff=0.25)
+        l_corner = Text("top-right: to_corner(UR, buff=0.5)", font_size=20, color=YELLOW).next_to(corner, LEFT, buff=0.25)
         self.add(top, bottom, side, corner)   # alle zur Szene hinzufügen
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   # die vier Quadrate einblenden
-        win.play(Wait(1.6))   # 0,1.6 s pausieren
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner),
+                 FadeIn(l_top), FadeIn(l_bottom), FadeIn(l_side), FadeIn(l_corner), run_time=1.2)   # fade in the four squares with their labels
+        win.play(Wait(2.2))
         win.close()   # RTM-Fenster schließen
 ```
 
-Was dieser Code tut: Ein graues `ScreenRectangle` wird gezeichnet, um den Frame-Rand anzudeuten (woran die Quadrate tatsächlich andocken, ist der Rand des gesamten Frames, nicht dieses Kästchen), dann nehmen die vier kleinen Quadrate ihre Plätze ein — rot an der oberen Kante, blau an der unteren Kante, gelb an der oberen rechten Ecke, jeweils um den Randabstand versetzt; das grüne wird **zuerst um 1,2 angehoben** und dann mit `to_edge(LEFT)` behandelt, und Sie sehen, dass es seine angehobene Höhe nach dem Andocken links behält, was beweist, dass `to_edge` nur die Achse der Kante bewegt.
+Was dieser Code tut: Zuerst wird oben links ein Titel mit `to_edge / to_corner` geschrieben (Schriftgröße 26, oberhalb des Frames, damit er nie den Rand kreuzt); dann deutet ein graues `ScreenRectangle` den Frame-Rand an (woran die Quadrate tatsächlich andocken, ist der Rand des gesamten Frames, nicht dieses Kästchen), und die vier kleinen Quadrate nehmen ihre Plätze ein — rot an der oberen Kante, blau an der unteren Kante, grün an der linken Kante, gelb an der oberen rechten Ecke, jeweils mit dem Aufruf direkt daneben (`to_edge(UP/DOWN/LEFT, buff=0.3)`, `to_corner(UR, buff=0.5)`), damit Sie nicht raten müssen, was die vier farbigen Blöcke zeigen; das grüne wird **zuerst um 1,2 angehoben** und dann mit `to_edge(LEFT)` behandelt, und Sie sehen, dass es seine angehobene Höhe nach dem Andocken links behält, was beweist, dass `to_edge` nur die Achse der Kante bewegt.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/02-Positioning-edge_corner.mp4" controls width="560"></video>
 
@@ -242,8 +261,11 @@ def align_to(mobject_or_point: Mobject | Point3DLike,
 Das blaue Quadrat kehrt von oben links zum Ursprung zurück; das gelbe Quadrat wird über `align_to(big, UP)` bündig mit der oberen Kante des großen roten Quadrats, wobei seine x-Koordinate unverändert bleibt.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CenterAlignDemo(Scene):

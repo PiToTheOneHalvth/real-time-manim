@@ -182,9 +182,9 @@ Im Video sieht man deutlich, dass diese vier Anker genau die Mitten der vier Bil
 > Hinweis:
 >
 > - `top` / `bottom` / `left_side` / `right_side` sind berechnete schreibgeschützte Eigenschaften; versuchen Sie nicht, ihnen Werte zuzuweisen. Um etwas an die Kante zu setzen, funktioniert entweder `move_to(config.top)` oder `to_edge(UP, buff=...)`.
-> - `aspect_ratio` / `frame_size` sind ebenfalls schreibgeschützt — um „den Frame zu ändern“, ändern Sie `MLWindow(w, h)`: Das Pixel-Seitenverhältnis bestimmt `frame_width = frame_height * w / h` (Demonstration im `MLWindow`-Beispiel in [05-RTMs-Aufzeichnungs-und-Fensteroptionen](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md)).
+> - `aspect_ratio` / `frame_size` sind ebenfalls schreibgeschützt — „den Frame ändern“ geht über `MLWindow(w, h)`: Das Pixel-Seitenverhältnis legt `frame_width = frame_height * w / h` fest (siehe das `MLWindow`-Beispiel in [05-RTMs-Aufzeichnungs-und-Fensteroptionen](05-RTMs-Aufzeichnungs-und-Fensteroptionen.md)).
 
-Von den drei Beispielen sind `frame_layout` und `edge_points` pixelgenau identisch (114 Frames / 1,90 s, 156 Frames / 2,60 s); `frame_override` hat dieselbe Frame-Anzahl (114 Frames), und beide Seiten stimmen am Ende überein (der Fehler bei der Inkonsistenz der Konvertierung von Kurven/Geraden wurde am 2026-10-16 behoben, Clip am 2026-10-17 neu gerendert); den Vergleich finden Sie in `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
+Von den drei Beispielen sind `frame_layout` und `edge_points` pixelgenau identisch (114 Frames / 1,90 s, 156 Frames / 2,60 s); `frame_override` hat dieselbe Frame-Anzahl (114 Frames), und beide Seiten stimmen am Ende überein (der Fehler bei der Inkonsistenz der Konvertierung von Kurven/Geraden wurde am 2026-10-16 behoben, Clip am 2026-10-17 neu gerendert).
 
 ---
 

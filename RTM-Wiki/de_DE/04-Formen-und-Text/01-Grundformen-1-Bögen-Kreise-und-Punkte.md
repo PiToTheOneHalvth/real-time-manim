@@ -46,9 +46,13 @@ Drei Bogenklassen in einem Video zeichnen:
 - `TangentialArc` zeichnet zuerst zwei sich schneidende gestrichelte Linien und konstruiert dann einen Eckbogen am Schnittpunkt.
 
 ```python
-from real_time_manim import Scene, Arc, ArcBetweenPoints, TangentialArc, DashedLine, \
-    Dot, Text, BLUE, GREEN, ORANGE, TEAL, YELLOW, GREY_B, UP, DOWN, PI, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArcDemo(Scene):
@@ -124,8 +128,13 @@ def __init__(self, start_point: Point3DLike, end_point: Point3DLike,
 Drei gekrümmte Pfeile nebeneinander: die Standardkrümmung (positiver `angle`, senkt sich zu einem Tal ab), ein negativer `angle`, der in die andere Richtung krümmt (wölbt sich zu einem Hügel auf), und ein `CurvedDoubleArrow` mit einer Spitze an beiden Enden.
 
 ```python
-from real_time_manim import Scene, CurvedArrow, CurvedDoubleArrow, Text, \
-    BLUE, RED, GREEN, YELLOW, GREY_B, UP, TAU, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CurvedArrowDemo(Scene):
@@ -190,12 +199,16 @@ def __init__(self, point: Point3DLike = ORIGIN, radius: float = 0.08,
 
 #### Beispiel: `surround` und Punktauswahl auf einem Kreis, der standardmäßige rote Kreis und drei Punkte
 
-Links umschließt ein kleiner Kreis per `animate.surround()` ein Quadrat, und ein gelber Punkt wird bei 45° auf dem Kreis fixiert; in der Mitte zeigt ein bloßes `Circle()` „Standardradius 1, rote Kontur“; rechts demonstrieren drei `Dot`s den Standardstil, einen skalierten und umgefärbten sowie einen halbtransparenten.
+Links umschließt ein kleiner Kreis per `animate.surround(sq, buffer_factor=1.4)` ein Quadrat locker (der Standard 1.2 schmiegt sich enger an; 1.4 lässt einen deutlichen Abstand) und ein gelber Punkt wird bei 45° auf dem Kreis fixiert; in der Mitte zeigt ein bloßes `Circle()` „Standardradius 1, rote Kontur“; rechts demonstrieren drei `Dot`s den Standardstil, einen skalierten und umgefärbten sowie einen halbtransparenten.
 
 ```python
-from real_time_manim import Scene, Circle, Dot, Square, Text, GREEN, BLUE, \
-    YELLOW, ORANGE, TEAL, GREY_B, UP, DOWN, LEFT, RIGHT, DEGREES, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CircleDotDemo(Scene):
@@ -208,11 +221,13 @@ class CircleDotDemo(Scene):
         # —— Circle.surround(): einen Kreis skalieren, bis er ein beliebiges Objekt umschließt ——
         sq = Square(side_length=1.3, color=GREEN, fill_opacity=0.4).shift(LEFT * 4.2)   # das Quadrat, das umschlossen werden soll
         cir = Circle(radius=0.55, color=BLUE, stroke_width=7).shift(LEFT * 4.2 + UP * 1.7)   # der Kreis umschließt es anfangs nicht
-        l1 = Text("Circle.surround()", font_size=24, color=GREY_B)
-        l1.next_to(sq, DOWN, buff=0.5)   # die Beschriftung unter dem Quadrat platzieren
+        l1 = VGroup(
+            Text("Circle.surround(sq,", font_size=22, color=GREY_B),
+            Text("buffer_factor=1.4)", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(sq, DOWN, buff=1.0)   # two label lines below the circle, clear of the ring and left edge
         self.add(sq)   # das Quadrat zuerst statisch zur Szene hinzufügen
         win.play(FadeIn(cir), run_time=1.0)   # zuerst den kleinen Kreis sehen, der nichts umschließt
-        win.play(cir.animate.surround(sq), run_time=1.5)   # der Kreis bewegt und skaliert sich, bis er das Quadrat gerade eben umschließt (1,2-facher Rand)
+        win.play(cir.animate.surround(sq, buffer_factor=1.4), run_time=1.5)   # the circle moves and scales until it just encloses the square (1.2x margin)
         win.play(FadeIn(l1), run_time=0.8)   # die Beschriftung einblenden
         pdot = Dot(cir.point_at_angle(45 * DEGREES), radius=0.07, color=YELLOW)   # einen Punkt bei 45° auf dem Kreis entnehmen
         win.play(FadeIn(pdot), run_time=0.8)   # diesen Punkt auf dem Kreis markieren
@@ -237,7 +252,7 @@ class CircleDotDemo(Scene):
 
 Was dieser Code tut: Der Frame ist von links nach rechts in drei Blöcke aufgeteilt.
 
-- Links erscheint zuerst das Quadrat, ein kleiner Kreis, der „nichts umschließt“, kommt von oben hinzu, dann verschiebt und skaliert `surround()` den Kreis, bis er das Quadrat gerade eben umschließt (mit dem standardmäßigen 1,2-fachen Rand); anschließend markiert `point_at_angle(45°)` den Umfang gelb.
+- Links erscheint zuerst das Quadrat, ein kleiner Kreis, der „nichts umschließt“, kommt von oben hinzu, dann verschiebt und skaliert `surround(sq, buffer_factor=1.4)` den Kreis, bis er das Quadrat locker umschließt (der Standard `buffer_factor=1.2` schmiegt sich enger an, während 1.4 einen deutlichen Abstand zwischen den Ecken des Quadrats und dem Kreis lässt); anschließend markiert `point_at_angle(45°)` den Umfang gelb.
 - Der mittlere `Circle()` übergibt überhaupt keine Argumente und zeigt das Standardaussehen „Radius 1, rote Kontur, keine Füllung“.
 - Rechts folgen drei Punkte von links nach rechts: der standardmäßige weiße Punkt, ein größerer umgefärbter orangefarbener Punkt und ein halbtransparenter türkisfarbener Punkt.
 
@@ -245,6 +260,7 @@ Was dieser Code tut: Der Frame ist von links nach rechts in drei Blöcke aufgete
 
 > Hinweis:
 >
+> - `Circle.surround` nimmt `buffer_factor` (Standard `1.2`; größer lässt mehr Platz, wie `1.4` im Beispiel), nicht `buff`; es umschließt das Objekt selbst, nicht seine Beschriftung.
 > - `Circle` hat standardmäßig **keine Füllung**, nur eine Kontur; für einen gefüllten Kreis rufen Sie selbst `.set_fill(colour, opacity)` auf.
 > - Die Standardfarbe von `Circle` ist **rot**; verwechseln Sie sie nicht mit „standardmäßig weiß“.
 > - Der Standardradius von `Dot` beträgt nur 0.08 und ist auf einem 1080p-Frame winzig; für Endpunkte und Knotenannotationen beginnen Sie mit `radius=0.12`.

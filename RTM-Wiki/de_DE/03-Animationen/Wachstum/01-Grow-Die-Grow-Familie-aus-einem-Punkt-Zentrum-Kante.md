@@ -59,7 +59,6 @@ Wächst aus **einer Kante** der Bounding-Box des Objekts heraus (dem kritischen 
 `GrowFromPoint` (zwei Ursprünge: die Koordinate `point=ORIGIN` und `point=ein anderes mobject` / `point_color=RED` und `BLUE`), `GrowFromCenter` (`point_color=GREEN`) und `GrowFromEdge` (`edge=RIGHT` / `point_color=ORANGE`).
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -91,7 +90,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_01_The_Grow_Family(Scene):
     def construct(self):
@@ -164,12 +162,6 @@ class Page_01_The_Grow_Family(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01_The_Grow_Family,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-The-Grow-Family.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Was dieser Code tut: drei Segmente nacheinander.

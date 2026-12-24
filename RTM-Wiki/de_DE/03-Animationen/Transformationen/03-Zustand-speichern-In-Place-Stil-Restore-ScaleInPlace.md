@@ -42,7 +42,6 @@ Ein Animations-Wrapper für die Skalierung an Ort und Stelle (entspricht `ApplyM
 Seitenspezifisches Beispiel (`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`): zuerst `sq.save_state()`, dann mit `.animate` das Quadrat lila färben und vergrößern, und `Restore` mit `run_time` / `rate_func` setzt es zurück; `ScaleInPlace` verwendet die beiden vom Standard abweichenden Faktoren 1.8 / 0.6, um Vergrößerung und Verkleinerung an Ort und Stelle zu zeigen.
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace stehen nicht in der Exportliste von RTM; Import aus real_time_manim mit dem mitgelieferten ManimCE; getestet und funktionsfähig
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # Parameter win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Was dieser Code tut: Zuerst wird ein blaues Quadrat erzeugt und `save_state()` aufgerufen, solange es noch „normal“ ist; dann wird es mit `.animate` lila gefärbt und auf das 1,8-Fache vergrößert (die Phase des Durcheinanderbringens); anschließend bringt ein einziges `Restore(sq)` das Quadrat auf seine archivierte Größe, Farbe und Position zurück. Das dritte Segment verwendet `ScaleInPlace` auf grünem Text, vergrößert ihn zuerst auf das 1,8-Fache und verkleinert ihn dann auf das 0,6-Fache — der Faktor steht direkt im Argument, sodass die Zielgröße nie selbst berechnet werden muss.

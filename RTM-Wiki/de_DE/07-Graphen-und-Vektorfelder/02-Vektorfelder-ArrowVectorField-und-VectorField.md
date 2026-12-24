@@ -38,9 +38,11 @@ Dasselbe Feld zweimal gerendert. Das erste Segment verwendet die Standardfärbun
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, \
-    RED, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowVectorFieldDemo(Scene):
@@ -71,12 +73,13 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # Parameter "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # Sampling-Gitter
             )
+        vf.shift(DOWN * 0.75)   # shift the field down, so the top arrows clear the parameter caption
         win.play(FadeIn(vf), run_time=1.5)   # das gesamte Pfeilfeld blendet ein
         win.play(Wait(1.6))   # 1.6 s warten
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Er baut mit `sin/cos` eine Feldfunktion Position→Vektor und sampelt auf einem Gitter über `x∈[-4,4]`, `y∈[-2.5,2.5]` alle 1 Einheit einen Pfeil.
+Was dieser Code tut: Er baut mit `sin/cos` eine Feldfunktion Position→Vektor und sampelt auf einem Gitter über `x∈[-4,4]`, `y∈[-2.5,2.5]` alle 1 Einheit einen Pfeil; `vf.shift(DOWN * 0.75)` verschiebt das gesamte Feld nach unten, sodass die obere Pfeilreihe einen Abstand unter der Kopfzeilen-Beschriftung lässt.
 
 Das erste Segment nutzt das Standardverhalten des Konstruktors: Die Pfeile verlaufen nach dem Betrag von Blau-Grün-Gelb-Rot, und die Längen werden durch Sigmoid komprimiert.
 
@@ -128,9 +131,11 @@ Ein halbtransparentes Feld als Hintergrund; der rote Punkt wird zunächst mit ei
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Line, ArrowVectorField, \
-    RED, ORANGE, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
@@ -144,13 +149,13 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
+            Text("red dot flows along the arrows; orange line = one step", font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # zweizeiliges Signatur-Label
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # Label blendet von unten ein
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # Feldfunktion
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-3.3, 0.7, 0.8],
                               opacity=0.4)   # ein halbtransparentes Feld als Hintergrund
-        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
-        dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # Startpunkt
+        dot = Dot(radius=0.12, color=RED).move_to([1.5, -2.2, 0])   # starting point where the arrows point up-left
         win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # Feld und roter Punkt blenden ein
         start = dot.get_center().copy()   # merkt sich den Startpunkt
         vf.nudge(dot, dt=1, substeps=20)   # Parameter "dt" / "substeps": ein großer RK4-Schritt (sofort, ohne Animation)
@@ -158,17 +163,17 @@ class NudgeDemo(Scene):
         win.play(Create(step), run_time=0.9)   # die orange Strecke markiert die Ein-Schritt-Verschiebung
         win.play(Wait(0.8))   # 0.8 s warten
         dot.add_updater(vf.get_nudge_updater(speed=1))   # Parameter "speed": Wechsel zu kontinuierlichem Fluss entlang des Feldes
-        win.play(Wait(3.2))   # der rote Punkt fließt 2 Sekunden lang entlang des Feldes
+        win.play(Wait(2.0))   # der rote Punkt fließt 2 Sekunden lang entlang des Feldes
         dot.clear_updaters()   # löst den Updater; der Punkt bleibt stehen
         win.play(Wait(1.6))   # 1.6 s warten
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Ein Pfeilgitter mit `opacity=0.4` als Hintergrund, mit einem roten Punkt in der linken unteren Ecke.
+Was dieser Code tut: Ein Pfeilgitter mit `opacity=0.4` als Hintergrund, mit `y_range=[-3.3, 0.7, 0.8]` nach unten verschoben, um Platz für die drei Kopfzeilen zu lassen; der rote Punkt sitzt bei `[1.5, -2.2]`, wo die Pfeile beständig nach oben-links zeigen, sodass der Fluss leicht zu verfolgen ist.
 
-`vf.nudge(dot, dt=1, substeps=20)` ist **einmalig**: Der Punkt springt direkt an die neue Position, daher wird manuell eine orange Strecke vom Startpunkt aus gezeichnet, um die Verschiebung dieses Schritts zu markieren.
+`vf.nudge(dot, dt=1, substeps=20)` ist **einmalig**: Der Punkt springt entlang der Pfeile direkt an die neue Position oben-links, daher wird manuell eine orange Strecke vom Startpunkt aus gezeichnet, um die Verschiebung dieses Schritts zu markieren.
 
-Anschließend schaltet `add_updater(vf.get_nudge_updater(speed=1))` in den kontinuierlichen Modus; der rote Punkt windet sich über 2 Sekunden entlang der Feldlinien, und ein einziger `clear_updaters()`-Aufruf friert ihn ein.
+Anschließend schaltet `add_updater(vf.get_nudge_updater(speed=1))` in den kontinuierlichen Modus; der rote Punkt strömt weiter nach oben-links entlang derselben Feldlinien (passend zur Pfeilrichtung und nie aus dem Frame laufend), und ein einziger `clear_updaters()`-Aufruf friert ihn ein.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-nudge.mp4" controls width="560"></video>
 
@@ -180,17 +185,19 @@ Anschließend schaltet `add_updater(vf.get_nudge_updater(speed=1))` in den konti
 
 ### start_submobject_movement / stop_submobject_movement — Drift der Gruppe
 
-Ruft man `start_submobject_movement(speed=1.5)` auf einem `ArrowVectorField` als Ganzes auf (`StreamLines` verhält sich identisch), driftet jeder seiner Pfeile individuell entlang des Feldes; `stop_submobject_movement()` friert sie an ihren aktuellen Positionen ein.
+Ruft man `start_submobject_movement(speed=...)` auf einem `ArrowVectorField` als Ganzes auf (`StreamLines` verhält sich identisch), driftet jeder seiner Pfeile individuell entlang des Feldes; `stop_submobject_movement()` friert sie an ihren aktuellen Positionen ein. Das Beispiel verschiebt das Feld nach unten und verwendet `speed=0.6`, sodass die Drift unter den Beschriftungen und innerhalb des Frames bleibt.
 
 #### Beispiel: Drift einer Submobject-Gruppe
 
-Ein etwas dünner besetztes grünes Pfeilgitter: Nach `start_submobject_movement(speed=1.5)` driften alle Pfeile 2 Sekunden lang gemeinsam entlang des Feldes, dann friert `stop_submobject_movement()` sie ein.
+Ein etwas dünner besetztes grünes Pfeilgitter (`y_range=[-2.6, 0.4, 1.0]`, als Ganzes nach unten verschoben): Nach `start_submobject_movement(speed=0.6)` driften alle Pfeile 2 Sekunden lang gemeinsam entlang des Feldes, dann friert `stop_submobject_movement()` sie ein.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, ArrowVectorField, \
-    GREEN, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
@@ -199,21 +206,21 @@ class SubmobjectMoveDemo(Scene):
         win.scene = self   # bindet die Manim-Szene namens "self" an das RTM-Fenster namens "win"
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # Seitentitel
         win.play(Write(title), run_time=1.0)   # schreibt den Titel
-        lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
+        lab = Text("vf.start_submobject_movement(speed=0.6) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # Signatur-Label
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # Label blendet von unten ein
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # Feldfunktion
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.6, 0.4, 1.0],
                               color=GREEN)   # ein etwas dünner besetztes grünes Pfeilgitter
         win.play(FadeIn(vf), run_time=1.0)   # das gesamte Pfeilfeld blendet ein
-        vf.start_submobject_movement(speed=1.5)   # Parameter "speed": alle Pfeile driften gemeinsam entlang des Feldes
-        win.play(Wait(3.2))   # 2 Sekunden driften
+        vf.start_submobject_movement(speed=0.6)   # Parameter "speed": alle Pfeile driften gemeinsam entlang des Feldes
+        win.play(Wait(2.0))   # 2 Sekunden driften
         vf.stop_submobject_movement()   # an der aktuellen Position stoppen
-        win.play(Wait(1.6))   # 1.6 s warten
+        win.play(Wait(2.8))   # 1.6 s warten
         win.close()   # schließt das RTM-Fenster
 ```
 
-Was dieser Code tut: Er vergrößert den Gitterschritt auf 1.5 und färbt das gesamte Feld grün, was ein dünn besetztes Pfeilfeld ergibt. `start_submobject_movement(speed=1.5)` hängt einen feldfolgenden Updater an **jeden Pfeil**, sodass das gesamte Feld über 2 Sekunden wie vom Wind bewegt gemeinsam driftet, und ein einziger Aufruf von `stop_submobject_movement()` friert alle ein.
+Was dieser Code tut: Er vergrößert den Gitterschritt auf 1.5 und färbt das gesamte Feld grün, was ein dünn besetztes Pfeilfeld ergibt. `start_submobject_movement(speed=0.6)` hängt einen feldfolgenden Updater an **jeden Pfeil**, sodass das gesamte Feld über 2 Sekunden wie vom Wind bewegt gemeinsam driftet, und ein einziger Aufruf von `stop_submobject_movement()` friert alle ein.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-submobject.mp4" controls width="560"></video>
 

@@ -29,8 +29,12 @@ Ein rotes Quadrat führt eine einfache Verschiebung aus, verkettet „Skalieren 
 Ein oranges Rechteck demonstriert `set` mit `animate`.
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 Der linke Block wird direkt aufgerufen und wächst sofort; der rechte Block wird über `.animate` aufgerufen und wächst fließend.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   #eine eigene Unterklasse: eine einfache Methode mit einer eigenen Animation kombinieren
     def pulse(self, scale_factor):   #direkter Aufruf: direkt skalieren (sofort)
@@ -134,9 +141,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 Registrieren Sie für `FlashSquare` die Regel „`FadeIn` wird zu `FadeOut`": Lassen Sie die Registry-Abfrage ausgeben, und das Abspielen von `FadeIn(sq)` führt tatsächlich ein Ausblenden aus — das sichtbare Quadrat verschwindet auf der Stelle.
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   #nur eine Trägerklasse für die Registry
     pass
