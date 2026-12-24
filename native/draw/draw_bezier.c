@@ -331,6 +331,11 @@ static float bezier_flatness(const CubicSeg *s) {
    `BEZIER_FLATNESS_PX` of the curve (see the note at BEZIER_SAMPLE_MIN). */
 static int bezier_samples(const CubicSeg *s) {
     float d = bezier_flatness(s);
+    /* Glyph-sized segments are almost all flatter than the minimum sample
+       floor, so avoid sqrtf/ceilf for the 8-sample case (3*d <= 63.9 implies
+       ceil(sqrt(3*d)) <= 8; anything near the boundary takes the exact
+       formula below). */
+    if (BEZIER_SAMPLE_MIN == 8 && 3.0f * d <= 63.9f) return 8;
     int n = (int)ceilf(sqrtf(3.0f * d / (4.0f * BEZIER_FLATNESS_PX)));
     if (n < BEZIER_SAMPLE_MIN) n = BEZIER_SAMPLE_MIN;
     if (n > BEZIER_SAMPLE_MAX) n = BEZIER_SAMPLE_MAX;
@@ -342,6 +347,29 @@ static void sample_cubic(const CubicSeg *s, float t, float *ox, float *oy) {    
     float t2 = t * t, t3 = t2 * t;
     *ox = u3 * s->px[0] + 3.0f * u2 * t * s->px[1] + 3.0f * u * t2 * s->px[2] + t3 * s->px[3];
     *oy = u3 * s->py[0] + 3.0f * u2 * t * s->py[1] + 3.0f * u * t2 * s->py[2] + t3 * s->py[3];
+}
+
+/* t = i/8 gives exact dyadic Bernstein weights in binary float, so the
+   products and sums below are bit-identical to sample_cubic() while skipping
+   the per-sample divisions and power chain (the common 8-sample glyph case). */
+static const float k_cubic8_w[9][4] = {
+    {1.0, 0.0, 0.0, 0.0},
+    {0.669921875, 0.287109375, 0.041015625, 0.001953125},
+    {0.421875, 0.421875, 0.140625, 0.015625},
+    {0.244140625, 0.439453125, 0.263671875, 0.052734375},
+    {0.125, 0.375, 0.375, 0.125},
+    {0.052734375, 0.263671875, 0.439453125, 0.244140625},
+    {0.015625, 0.140625, 0.421875, 0.421875},
+    {0.001953125, 0.041015625, 0.287109375, 0.669921875},
+    {0.0, 0.0, 0.0, 1.0},
+};
+
+static void sample_cubic8(const CubicSeg *s, int i, float *ox, float *oy) {
+    const float *w = k_cubic8_w[i];
+    *ox = w[0] * s->px[0] + w[1] * s->px[1] + w[2] * s->px[2]
+          + w[3] * s->px[3];
+    *oy = w[0] * s->py[0] + w[1] * s->py[1] + w[2] * s->py[2]
+          + w[3] * s->py[3];
 }
 
 static void tangent_cubic(const CubicSeg *s, float t, float *tx, float *ty) {
@@ -570,6 +598,56 @@ static int push_fill_quad2(float x0, float x1, float y0, float y1,
 static int push_fill_quad(float x0, float x1, float y0, float y1,
                           float r, float g, float b, float a) {
     return push_fill_quad2(x0, x1, y0, y1, r, g, b, r, g, b, a);
+}
+
+/* The 4x-AA glyph fill always emits integer-x, one-row quads at
+ * ((float)y + 0.5f, (float)y + 1.5f).  Bypass the generic float validation
+ * and conversions of push_fill_quad while keeping the exact same NDC table
+ * values and vertex bytes. */
+static int push_fill_quad_aa(int ix0, int ix1, int y,
+                             float r, float g, float b, float a) {
+    int iw = (int)g_swapchain_ext.width;
+    int ih = (int)g_swapchain_ext.height;
+    if (!(iw > 0 && ih > 0 && iw <= FILL_NDC_MAX && ih <= FILL_NDC_MAX
+          && (float)iw == g_swapchain_ext.width
+          && (float)ih == g_swapchain_ext.height
+          && ix0 >= 0 && ix1 >= ix0 && ix1 <= iw
+          && y >= 0 && y + 1 <= ih)) {
+        return push_fill_quad((float)ix0, (float)ix1,
+                              (float)y + 0.5f, (float)y + 1.5f,
+                              r, g, b, a);
+    }
+    if (g_vertex_count + 6 > g_rtm_budgets.max_vertices) return 0;
+    float w = (float)iw, h = (float)ih;
+    if (iw != g_fill_ndc_w) {
+        for (int i = 0; i <= iw; i++)
+            g_fill_ndc_x[i] = ((float)i / w) * 2.0f - 1.0f;
+        g_fill_ndc_w = iw;
+    }
+    if (ih != g_fill_ndc_h) {
+        for (int i = 0; i <= ih + 1; i++)
+            g_fill_ndc_y[i] = (((float)i + 0.5f) / h) * 2.0f - 1.0f;
+        g_fill_ndc_h = ih;
+    }
+    float nx0 = g_fill_ndc_x[ix0];
+    float nx1 = g_fill_ndc_x[ix1];
+    float ny0 = g_fill_ndc_y[y];
+    float ny1 = g_fill_ndc_y[y + 1];
+    float z = g_paint_z;
+    float *v = g_vertex_target + (size_t)g_vertex_count * 7;
+#define WRITE_VAA(nx, ny) do { \
+        v[0] = (nx); v[1] = (ny); v[2] = z; \
+        v[3] = r; v[4] = g; v[5] = b; v[6] = a; v += 7; \
+    } while (0)
+    WRITE_VAA(nx0, ny0);
+    WRITE_VAA(nx1, ny0);
+    WRITE_VAA(nx1, ny1);
+    WRITE_VAA(nx0, ny0);
+    WRITE_VAA(nx1, ny1);
+    WRITE_VAA(nx0, ny1);
+#undef WRITE_VAA
+    g_vertex_count += 6;
+    return 1;
 }
 
 /* Everything one scanline span needs to shade itself; keeps the helpers
@@ -832,9 +910,23 @@ static int g_aa_ej[FILL_AA_EDGE_MAX];
 static int g_aa_ed[FILL_AA_EDGE_MAX];
 static float g_aa_ex[FILL_AA_EDGE_MAX];
 static float g_aa_ey[FILL_AA_EDGE_MAX];
+static float g_aa_ymin[FILL_AA_EDGE_MAX];
+static float g_aa_ymax[FILL_AA_EDGE_MAX];
 static float g_aa_dxdy[FILL_AA_EDGE_MAX];
 static float g_aa_cross[4096];
 static int g_aa_cross_dir[4096];
+
+/* Per-glyph row bucket lists for the 4x vertical AA scan.  The old loop
+ * walked every edge on every sub-scanline (208 glyphs x ~33 rows x 4 x ~160
+ * edges on the 10-Text scene).  Each edge only crosses a handful of rows, so
+ * bucket the edge indices by row once; indexes stay in ascending edge order,
+ * which keeps crossing order (and therefore every emitted vertex) identical
+ * to the full scan. */
+#define FILL_AA_ROW_MAX 257
+#define FILL_AA_ROW_POOL_MAX 65536
+static int g_aa_row_off[FILL_AA_ROW_MAX + 1];
+static int g_aa_row_cur[FILL_AA_ROW_MAX];
+static int g_aa_row_pool[FILL_AA_ROW_POOL_MAX];
 
 static void tessellate_fill_aa(BezierPathObj *bp, int total_pts,
                                const int *sub_first, int y_start, int y_end,
@@ -860,10 +952,62 @@ static void tessellate_fill_aa(BezierPathObj *bp, int total_pts,
         g_aa_ed[edge_n] = (dy > 0.0f) ? 1 : -1;
         g_aa_ex[edge_n] = g_fill_pts[i][0];
         g_aa_ey[edge_n] = yi;
+        g_aa_ymin[edge_n] = yi < yj ? yi : yj;
+        g_aa_ymax[edge_n] = yi > yj ? yi : yj;
         g_aa_dxdy[edge_n] = (g_fill_pts[j][0] - g_fill_pts[i][0]) / dy;
         edge_n++;
     }
     if (edge_n == 0) return;
+
+    int n_rows = y_end - y_start + 1;
+    int use_buckets = (n_rows > 0 && n_rows <= FILL_AA_ROW_MAX);
+    if (use_buckets) {
+        for (int r = 0; r < n_rows; r++) g_aa_row_off[r] = 0;
+        int total_refs = 0;
+        for (int e = 0; e < edge_n; e++) {
+            /* Conservative row range covering all sub-scanlines in
+               (ymin, ymax]: only a prefilter, the exact test below decides. */
+            int r0 = (int)floorf(g_aa_ymin[e] - 0.875f) - 1;
+            int r1 = (int)ceilf(g_aa_ymax[e] - 0.125f) + 1;
+            if (r0 < y_start) r0 = y_start;
+            if (r1 > y_end) r1 = y_end;
+            if (r0 > r1) continue;
+            for (int y = r0; y <= r1; y++) {
+                int ri = y - y_start;
+                g_aa_row_off[ri]++;
+                total_refs++;
+            }
+        }
+        if (total_refs > FILL_AA_ROW_POOL_MAX) {
+            use_buckets = 0;
+        } else {
+            int acc = 0;
+            for (int r = 0; r < n_rows; r++) {
+                g_aa_row_cur[r] = acc;
+                acc += g_aa_row_off[r];
+                g_aa_row_off[r] = g_aa_row_cur[r];
+            }
+            g_aa_row_off[n_rows] = acc;
+            for (int e = 0; e < edge_n; e++) {
+                int r0 = (int)floorf(g_aa_ymin[e] - 0.875f) - 1;
+                int r1 = (int)ceilf(g_aa_ymax[e] - 0.125f) + 1;
+                if (r0 < y_start) r0 = y_start;
+                if (r1 > y_end) r1 = y_end;
+                if (r0 > r1) continue;
+                for (int y = r0; y <= r1; y++) {
+                    int ri = y - y_start;
+                    g_aa_row_pool[g_aa_row_cur[ri]++] = e;
+                }
+            }
+            /* g_aa_row_off[0..n_rows-1] is the start; restore it (cur moved). */
+            int prev = 0;
+            for (int r = 0; r < n_rows; r++) {
+                g_aa_row_off[r] = prev;
+                prev = g_aa_row_cur[r];
+            }
+            g_aa_row_off[n_rows] = acc;
+        }
+    }
 
     for (int y = y_start; y <= y_end; y++) {
         int x0 = x_base < 0 ? 0 : x_base;
@@ -871,15 +1015,19 @@ static void tessellate_fill_aa(BezierPathObj *bp, int total_pts,
         int wid = x1 - x0;
         if (wid <= 0 || wid > FILL_AA_MAX) continue;
         for (int i = 0; i < wid; i++) g_aa_cov[i] = 0.0f;
+        int row_q0 = 0, row_q1 = edge_n;
+        if (use_buckets) {
+            int ri = y - y_start;
+            row_q0 = g_aa_row_off[ri];
+            row_q1 = g_aa_row_off[ri + 1];
+        }
         for (int k = 0; k < 4; k++) {
             float sy = (float)y + ((float)k + 0.5f) * 0.25f;
             int n = 0;
-            for (int e = 0; e < edge_n && n < 4096; e++) {
-                int j = g_aa_ej[e];
+            for (int qi = row_q0; qi < row_q1 && n < 4096; qi++) {
+                int e = use_buckets ? g_aa_row_pool[qi] : qi;
                 float yi = g_aa_ey[e];
-                float yj = g_fill_pts[j][1];
-                float ey0 = yi, ey1 = yj;
-                if (ey0 > ey1) { float t = ey0; ey0 = ey1; ey1 = t; }
+                float ey0 = g_aa_ymin[e], ey1 = g_aa_ymax[e];
                 if (!(sy > ey0 && sy <= ey1)) continue;
                 g_aa_cross[n] = g_aa_ex[e] + (sy - yi) * g_aa_dxdy[e];
                 g_aa_cross_dir[n] = g_aa_ed[e];
@@ -928,15 +1076,13 @@ static void tessellate_fill_aa(BezierPathObj *bp, int total_pts,
             if (c >= 0.996f) {
                 int j = idx + 1;
                 while (j < wid && g_aa_cov[j] >= 0.996f) j++;
-                if (!push_fill_quad((float)(x0 + idx), (float)(x0 + j),
-                                    (float)y + 0.5f, (float)y + 1.5f,
-                                    cr, cg, cb, fill_alpha)) return;
+                if (!push_fill_quad_aa(x0 + idx, x0 + j, y,
+                                       cr, cg, cb, fill_alpha)) return;
                 idx = j;
                 continue;
             }
-            if (!push_fill_quad((float)(x0 + idx), (float)(x0 + idx + 1),
-                                (float)y + 0.5f, (float)y + 1.5f,
-                                cr, cg, cb, fill_alpha * c)) return;
+            if (!push_fill_quad_aa(x0 + idx, x0 + idx + 1, y,
+                                   cr, cg, cb, fill_alpha * c)) return;
             idx++;
         }
     }
@@ -987,15 +1133,32 @@ static void tessellate_fill(BezierPathObj *bp) {
                segment's anchor.  On glyph joins (e.g. Typst/LaTeX letter 'b'
                bowl-to-stem) that chord cut a visible notch, and rounded edges
                came out faceted ("字母 b 缺一块" / grey letter border).  Cairo
-               samples the complete cubic.  Duplicate junction points between
-               adjacent segments create zero-length edges, which the scanline
-               skips (dy == 0). */
-            for (int i = 0; i <= sn; i++) {
-                float t = (float)i / (float)sn;
-                sample_cubic(seg, t, &g_fill_pts[total_pts][0], &g_fill_pts[total_pts][1]);
-                g_pt_sub[total_pts] = s;
-                total_pts++;
-                if (total_pts >= MAX_BEZIER_FILL_PTS) goto done_sample_all;
+               samples the complete cubic.  Consecutive cubics share their
+               anchor point exactly; sampling t=0 again only adds a duplicate
+               point whose zero-length edge the scanline skips, so skip it. */
+            int i0 = 0;
+            if (si > start) {
+                const CubicSeg *prev = &BP_SEG(bp, si - 1);
+                if (seg->px[0] == prev->px[3] && seg->py[0] == prev->py[3]) {
+                    i0 = 1;
+                }
+            }
+            if (sn == 8) {
+                for (int i = i0; i <= 8; i++) {
+                    sample_cubic8(seg, i, &g_fill_pts[total_pts][0],
+                                  &g_fill_pts[total_pts][1]);
+                    g_pt_sub[total_pts] = s;
+                    total_pts++;
+                    if (total_pts >= MAX_BEZIER_FILL_PTS) goto done_sample_all;
+                }
+            } else {
+                for (int i = i0; i <= sn; i++) {
+                    float t = (float)i / (float)sn;
+                    sample_cubic(seg, t, &g_fill_pts[total_pts][0], &g_fill_pts[total_pts][1]);
+                    g_pt_sub[total_pts] = s;
+                    total_pts++;
+                    if (total_pts >= MAX_BEZIER_FILL_PTS) goto done_sample_all;
+                }
             }
         }
     }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import os
 from pathlib import Path
 from typing import Any, Self
@@ -230,12 +231,14 @@ class SVGMobject(VMobject, metaclass=ConvertToOpenGL):
         file_path = self.get_file_path()
         element_tree = ET.parse(file_path)
         new_tree = self.modify_xml_tree(element_tree)  # type: ignore[arg-type]
-        # Create a temporary svg file to dump modified svg to be parsed
-        modified_file_path = file_path.with_name(f"{file_path.stem}_{file_path.suffix}")
-        new_tree.write(modified_file_path)
+        # Parse the modified tree straight from memory: writing a second temp
+        # SVG beside the source (and unlinking it) cost a disk round trip per
+        # Text/MathTex on every cold build.
+        buf = io.BytesIO()
+        new_tree.write(buf)
+        buf.seek(0)
 
-        svg = se.SVG.parse(modified_file_path)
-        modified_file_path.unlink()
+        svg = se.SVG.parse(buf)
 
         mobjects, mobject_dict = self.get_mobjects_from(svg)
         self.add(*mobjects)

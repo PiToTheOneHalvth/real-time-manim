@@ -66,7 +66,7 @@ def main() -> int:
     os.makedirs(OUT, exist_ok=True)
     rgb = (colourise(escape_time()) * 255).astype(np.uint8)
     path = os.path.join(OUT, "fractal_key.png")
-    Image.fromarray(rgb, "RGB").save(path)
+    Image.fromarray(rgb).save(path)
     print("wrote", path, rgb.shape)
     return 0
 

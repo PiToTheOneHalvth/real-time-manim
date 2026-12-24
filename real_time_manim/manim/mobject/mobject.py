@@ -21,6 +21,8 @@ from real_time_manim.utils.rotate import rotate_points_z
 
 import numpy as np
 
+_F64 = np.dtype(np.float64)
+
 from manim.data_structures import MethodWithArgs
 from manim.mobject.opengl.opengl_compatibility import ConvertToOpenGL
 
@@ -1308,7 +1310,10 @@ class Mobject:
         --------
         :meth:`move_to`
         """
-        total_vector = reduce(op.add, vectors)
+        if len(vectors) == 1:
+            total_vector = vectors[0]
+        else:
+            total_vector = reduce(op.add, vectors)
         if not isinstance(total_vector, np.ndarray):
             total_vector = np.asarray(total_vector)
         stack = [self]
@@ -1316,7 +1321,7 @@ class Mobject:
             mob = stack.pop()
             pts = mob.points
             if len(pts):
-                if pts.dtype == np.float64:
+                if pts.dtype is _F64:
                     mob.points = pts + total_vector
                 else:
                     mob.points = pts.astype("float") + total_vector

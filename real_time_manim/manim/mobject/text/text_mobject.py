@@ -56,7 +56,11 @@ __all__ = ["Text", "Paragraph", "MarkupText", "register_font"]
 
 import copy
 import hashlib
+import json
+import os
 import re
+import sys
+import time
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from itertools import chain
@@ -83,6 +87,76 @@ if TYPE_CHECKING:
 TEXT_MOB_SCALE_FACTOR = 0.05
 DEFAULT_LINE_SPACING_SCALE = 0.3
 TEXT2SVG_ADJUSTMENT_FACTOR = 4.8
+
+#: ``(mtime_ns, size)`` of SVG files already normalised in this process.
+#: PangoUtils.remove_last_M reads and rewrites the whole file on every Text
+#: construction; the file is keyed by text hash and shared across identical
+#: labels, so cache that it is already clean.
+_LAST_M_CLEAN = {}
+_FONT_LIST_TTL = 7 * 24 * 3600
+
+
+def _cached_font_list():
+    """``manimpango.list_fonts()`` with a small on-disk cache.
+
+    Enumerating system fonts takes ~0.25 s on Windows (154 fonts) on every new
+    process; every fresh fast-record/Text process paid it before constructing
+    its first label.  The list changes only when fonts are installed, so cache
+    it for a week in the Manim text cache directory and fall back to a live
+    query on any error.
+    """
+    cache_path = None
+    try:
+        d = config.get_dir("text_dir")
+        d.mkdir(parents=True, exist_ok=True)
+        cache_path = Path(d) / "_rtm_font_list.json"
+        st = cache_path.stat()
+        if time.time() - st.st_mtime < _FONT_LIST_TTL:
+            with open(cache_path, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            fonts = data.get("fonts") if isinstance(data, dict) else None
+            if (isinstance(fonts, list) and fonts
+                    and data.get("platform") == sys.platform):
+                return fonts
+    except Exception:
+        pass
+    value = manimpango.list_fonts()
+    if cache_path is not None:
+        try:
+            tmp = cache_path.with_name(cache_path.name + ".%d.tmp" % os.getpid())
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump({"platform": sys.platform, "fonts": value}, fh)
+            os.replace(tmp, cache_path)
+        except Exception:
+            try:
+                os.unlink(tmp)
+            except Exception:
+                pass
+    return value
+
+
+def _remove_last_M(file_name):
+    try:
+        st = os.stat(file_name)
+    except OSError:
+        PangoUtils.remove_last_M(file_name)
+        return
+    stamp = (st.st_mtime_ns, st.st_size)
+    if _LAST_M_CLEAN.get(str(file_name)) == stamp:
+        return
+    with open(file_name, "r") as fpr:
+        content = fpr.read()
+    cleaned = re.sub(r'Z M [^A-Za-z]*? "\/>', 'Z "/>', content)
+    if cleaned != content:
+        with open(file_name, "w") as fpw:
+            fpw.write(cleaned)
+    try:
+        st = os.stat(file_name)
+        stamp = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        pass
+    _LAST_M_CLEAN[str(file_name)] = stamp
+
 
 __all__ = ["Text", "Paragraph", "MarkupText", "register_font"]
 
@@ -442,7 +516,7 @@ class Text(SVGMobject):
     @staticmethod
     @functools.cache
     def font_list() -> list[str]:
-        value: list[str] = manimpango.list_fonts()
+        value: list[str] = _cached_font_list()
         return value
 
     def __init__(
@@ -538,7 +612,7 @@ class Text(SVGMobject):
 
         parsed_color: ManimColor = ManimColor(color) if color else VMobject().color
         file_name = self._text2svg(parsed_color.to_hex())
-        PangoUtils.remove_last_M(file_name)
+        _remove_last_M(file_name)
         super().__init__(
             file_name,
             fill_opacity=fill_opacity,
@@ -1174,7 +1248,7 @@ class MarkupText(SVGMobject):
     @staticmethod
     @functools.cache
     def font_list() -> list[str]:
-        value: list[str] = manimpango.list_fonts()
+        value: list[str] = _cached_font_list()
         return value
 
     def __init__(
@@ -1249,7 +1323,7 @@ class MarkupText(SVGMobject):
         parsed_color: ManimColor = ManimColor(color) if color else VMobject().color
         file_name = self._text2svg(parsed_color)
 
-        PangoUtils.remove_last_M(file_name)
+        _remove_last_M(file_name)
         super().__init__(
             file_name,
             fill_opacity=fill_opacity,

@@ -17,6 +17,7 @@ from real_time_manim.vulkan_bind import MLWindow  # noqa: E402
 
 OUT = os.path.join(ROOT, "out", "bench", "images")
 os.makedirs(OUT, exist_ok=True)
+SECONDS = float(os.environ.get("BENCH_SECONDS", "4.0"))
 
 
 def scrim(w=480, h=270):
@@ -30,7 +31,10 @@ def scrim(w=480, h=270):
     return out
 
 
-def make(scrim_on):
+def make(scrim_on, seconds=None):
+    if seconds is None:
+        seconds = SECONDS
+
     class Img(Scene):
         def construct(self):
             win = MLWindow(1920, 1080)
@@ -44,14 +48,14 @@ def make(scrim_on):
                 s.width = 14.222
                 s.height = 8.0
                 self.add(s)
-            cap = Text("texture workload", font="Cambria", font_size=24, color=WHITE)
+            cap = Text("texture workload", font=os.environ.get("BENCH_FONT", "Cambria"), font_size=24, color=WHITE)
             cap.to_corner([-1, -1, 0], buff=0.5)
             self.add(cap)
 
             def grow(m, dt):
                 m.height = m.height * (1.0 + 0.03 * dt)
             img.add_updater(grow)
-            win.play(Wait(4.0))
+            win.play(Wait(seconds))
             win.close()
     return Img
 
@@ -63,10 +67,21 @@ if __name__ == "__main__":
         jobs = jobs_env if jobs_env == "auto" else int(jobs_env)
     crf = os.environ.get("RTM_CRF")
     crf = int(crf) if crf else None
+    # Untimed warm-up: the first fast_record_scene in a fresh process pays the
+    # hidden-window/Vulkan/shader/texture/font/encoder start-up (~0.3-1 s).
+    # Without this it landed on `img` (measured first) while `img_scrim` ran
+    # second and looked faster even though it draws an extra layer.
+    t0 = time.time()
+    fast_record_scene(make(False, min(0.25, SECONDS)),
+                      os.path.join(OUT, "rtm_warmup.mp4"),
+                      overwrite=True, cleanup=False, verbose=False,
+                      jobs=jobs, crf=crf)
+    print("[rtm-warmup] %.2f s" % (time.time() - t0))
+    n_frames = max(1, int(round(SECONDS * 60)))
     for name, flag in (("img", False), ("img_scrim", True)):
         t0 = time.time()
         fast_record_scene(make(flag), os.path.join(OUT, "rtm_" + name + ".mp4"),
                           overwrite=True, cleanup=False, verbose=False,
                           jobs=jobs, crf=crf)
         dt = time.time() - t0
-        print("[rtm] %-9s %.2f s  (%.0f ms/frame)" % (name, dt, dt / 240 * 1000))
+        print("[rtm] %-9s %.2f s  (%.0f ms/frame)" % (name, dt, dt / n_frames * 1000))

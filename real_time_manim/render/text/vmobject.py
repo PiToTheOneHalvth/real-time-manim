@@ -828,13 +828,15 @@ class VMobjectMixin:
         add_stroke = stroke_list.append
         add_alpha = alpha_list.append
         f64 = _F64
-        get_opacity = get_anim_opacity
         try:
             for sub in subs:
-                sub_a = a * float(get_opacity(sub))
+                gd = sub.__dict__
+                # `set_anim_opacity` mirrors its value onto the instance dict;
+                # a missing key means the default 1.0, so read it directly
+                # instead of a per-glyph function call + weak-registry miss.
+                sub_a = a * float(gd.get("_rtm_anim_opacity", 1.0))
                 if sub_a <= 0.0:
                     continue
-                gd = sub.__dict__
                 if (gd.get("_grow_scale", 1.0) != 1.0
                         or gd.get("_grow_point") is not None
                         or gd.get("_write_active", False)

@@ -26,9 +26,9 @@ def make_vector():
                 sq.move_to([-6.2 + (i % 20) * 0.66, 2.4 - (i // 20) * 1.05, 0])
                 sq.add_updater(lambda m, dt: m.rotate(dt * 0.9))
                 self.add(sq)
-            title = Text("vector workload", font="Cambria", font_size=34, color=WHITE)
+            title = Text("vector workload", font=os.environ.get("BENCH_FONT", "Cambria"), font_size=34, color=WHITE)
             title.to_corner([-1, 1, 0], buff=0.5)
-            cap = Text("120 squares, 20 labels", font="Cambria", font_size=22, color=GREY)
+            cap = Text("120 squares, 20 labels", font=os.environ.get("BENCH_FONT", "Cambria"), font_size=22, color=GREY)
             cap.to_corner([-1, -1, 0], buff=0.5)
             self.add(title, cap)
             self.wait(SECONDS)
@@ -46,7 +46,7 @@ def make_heavy():
                 c.move_to([r * np.cos(a), r * np.sin(a), 0])
                 c.add_updater(lambda m, dt: m.rotate(dt * 0.7))
                 self.add(c)
-            cap = Text("800 circles", font="Cambria", font_size=22, color=GREY)
+            cap = Text("800 circles", font=os.environ.get("BENCH_FONT", "Cambria"), font_size=22, color=GREY)
             cap.to_corner([-1, -1, 0], buff=0.5)
             self.add(cap)
             self.wait(SECONDS)
@@ -62,7 +62,7 @@ def make_text():
                      "magnification  x 128",
                      "c = -1.75250 -0.02400 i"]
             for i in range(10):
-                t = Text(words[i % len(words)], font="Cambria", font_size=24,
+                t = Text(words[i % len(words)], font=os.environ.get("BENCH_FONT", "Cambria"), font_size=24,
                          color=WHITE if i % 2 else GREY)
                 t.move_to([-5.2 + (i % 2) * 5.2, 3.2 - (i // 2) * 1.4, 0])
                 t.add_updater(lambda m, dt: m.shift([0, 0.004 * dt * 60, 0]))
@@ -114,7 +114,7 @@ def make_static():
                 sq.move_to([-6.6 + (i % 40) * 0.335, 3.5 - (i // 40) * 0.31, 0])
                 self.add(sq)
             for i in range(8):
-                t = Text("label %d" % i, font="Cambria", font_size=22,
+                t = Text("label %d" % i, font=os.environ.get("BENCH_FONT", "Cambria"), font_size=22,
                          color=GREY if i % 2 else WHITE)
                 t.move_to([-5.6 + (i % 2) * 6.0, 3.1 - (i // 2) * 1.9, 0])
                 self.add(t)
