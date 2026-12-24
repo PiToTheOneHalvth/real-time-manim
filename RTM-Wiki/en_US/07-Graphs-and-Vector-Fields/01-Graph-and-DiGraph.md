@@ -36,9 +36,11 @@ Vertices are any hashable object and edges are `(u, v)` tuples (order does not m
 `vertex_config` / `edge_config` are both dual-use dicts of "common parameters + per-item overrides": common keys apply to every vertex/edge, while entries keyed by a vertex name or an `(u, v)` edge tuple override just that one.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # two-line parameter summary
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # five vertices
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # six edges
             layout="circular", layout_scale=2.4,               # circular layout, scaled up a bit
-            labels=True,                                       # parameter "labels"
-            label_fill_color=BLACK,                            # parameter "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # common vertex style
                            3: {"color": RED, "radius": 0.26}}, # vertex 3 overridden individually
             edge_config={"stroke_width": 5, "color": BLUE,     # common edge style
                          (1, 3): {"stroke_width": 10,          # this edge overridden individually
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 ```
 
-What this code does: it builds a five-vertex, six-edge ring graph — every vertex is a yellow dot of radius 0.16 (vertex 3 is overridden into a larger red dot), every edge is a blue line of width 5 (the `(1, 3)` edge is overridden into an orange line of width 10), and `labels=True` stamps a black numeric label on each vertex. `Create` draws the whole graph stroke by stroke.
+What this code does: it builds a five-vertex, six-edge ring graph — every vertex is a yellow dot of radius 0.16 (vertex 3 is overridden into a larger red dot), every edge is a blue line of width 5 (the `(1, 3)` edge is overridden into an orange line of width 10). `labels` is given `{vertex: MathTex(..., font_size=20)}` for small custom black numeric labels, so the digits sit clearly inside the vertices instead of smudging their edges; `g.move_to(DOWN * 0.75)` shifts the whole graph down, clear of the two header lines. `Create` draws the whole graph stroke by stroke.
 
 <video src="assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > Note:
 >
 > - The "per-item override" entries of `vertex_config`/`edge_config` are **whole replacements, not merges** — writing `{color: RED}` for a vertex means the common `radius` no longer applies to it.
-> - `labels=True` labels go through `MathTex`; black text on white dots is what stays legible, so do not set `label_fill_color` to the same color as the vertices.
+> - `labels=True` defaults to large `MathTex` digits, which can cover edges or collide with captions when vertices are small; pass `labels={vertex: MathTex(..., font_size=20)}` as in the sample for small labels, keep black text on light dots, and do not set the label color equal to the vertex color.
 
 ### layout — layouts (cheat sheet of the 12 values)
 
@@ -105,9 +108,11 @@ What this code does: it builds a five-vertex, six-edge ring graph — every vert
 The same graph with only `layout` changed: `"circular"` a ring, `"spring"` force-directed (with `layout_config={"seed": 7}` pinning the random result so both engines match frame by frame), `"partite"` split into two columns per `partitions`.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ The only thing unique to `DiGraph` is `tip_config` inside `edge_config`:
 The same directed graph rendered twice: the default tip versus a tip enlarged one notch with `tip_config={"tip_length": 0.3, "tip_width": 0.26}`.
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,11 @@ Turns an existing networkx graph directly into a `Graph`/`DiGraph` (`Graph.from_
 
 ```python
 import networkx as nx
-
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +263,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # parameter summary
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         nxg = nx.wheel_graph(7)   # networkx wheel graph: center 0 plus outer ring 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # the existing networkx graph
             layout="spring", layout_config={"seed": 5},          # layout name and random seed
-            labels=True, label_fill_color=BLACK,                # parameter "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # common vertex style
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 ```
 
-What this code does: it first builds a 7-vertex, 12-edge wheel graph with networkx (one center point plus an outer ring of six points), then converts it into a manim graph in one step with `Graph.from_networkx(...)`: spring layout (seed 5 pinning the result), small green vertices, black numeric labels. `Create` draws it stroke by stroke.
+What this code does: it first builds a 7-vertex, 12-edge wheel graph with networkx (one center point plus an outer ring of six points), then converts it into a manim graph in one step with `Graph.from_networkx(...)`: spring layout (seed 5 pinning the result), small green vertices, small black numeric labels for 0–6; `g.move_to(DOWN * 0.65)` shifts the whole graph down so digits neither crowd neighboring vertices nor touch the header. `Create` draws it stroke by stroke.
 
 <video src="assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

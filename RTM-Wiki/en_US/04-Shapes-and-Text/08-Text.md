@@ -28,9 +28,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### Sample: font / font size / weight / slant / line spacing / per-substring colour
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -38,7 +35,6 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TextDemo(Scene):
     def construct(self):
@@ -111,9 +107,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### Sample: `<b>`/`<i>` / overall colour / line spacing
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -121,7 +114,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class MarkupDemo(Scene):
     def construct(self):
@@ -170,9 +166,6 @@ def __init__(self, *text: str, line_spacing: float = -1, alignment: str | None =
 #### Sample: three blocks left-aligned / block spacing 0.6 / colour and font passed through
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -180,7 +173,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class ParagraphDemo(Scene):
     def construct(self):
@@ -230,9 +226,6 @@ def register_font(font_file: str | Path) -> Iterator[None]:
 #### Sample: registering inside a `with` block + reusing it outside + fallback when unregistered
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -240,7 +233,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class RegisterFontDemo(Scene):
     def construct(self):
@@ -258,11 +254,11 @@ class RegisterFontDemo(Scene):
         # —— same family name outside the block: already in the font cache, so it still lays out ——
         t2 = Text("outside the with-block", font="Arial", font_size=36,
                   color=TEAL).move_to([0, -0.8, 0])
-        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=0.8)
+        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=1.5)
 
         # —— control case without registering: a family name the system lacks warns and falls back ——
         t3 = Text("fallback family", font_size=36, color=GREY_B).move_to([0, -2.2, 0])
-        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=0.8)
+        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=1.5)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 ```
@@ -271,7 +267,7 @@ What this code does: inside `with register_font(r"C:\Windows\Fonts\arial.ttf"):`
 
 <video src="assets/RTM output/08-Text-registerfont.mp4" controls width="560"></video>
 
-> Note: registration takes effect by the **family name inside the font file** (not the file name); the `with` block only affects when registration happens, not later use (it is cached within the same process), so a different process must register again.
+> Note: registration takes effect by the **family name inside the font file** (not the file name); the `with` block only affects when registration happens, not later use (it is cached within the same process), so a different process must register again. The sample uses the Windows font path `C:\Windows\Fonts\arial.ttf`; on macOS use e.g. `/System/Library/Fonts/Supplemental/Arial.ttf` and on Linux point at your installed Arial or Liberation Sans file (such as `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf`).
 
 ---
 

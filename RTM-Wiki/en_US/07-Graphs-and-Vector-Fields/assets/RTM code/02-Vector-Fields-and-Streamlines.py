@@ -54,6 +54,7 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # parameter "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # sampling grid
             )
+        vf.shift(DOWN * 0.75)   # shift the field down, so the top arrows clear the parameter caption
         win.play(FadeIn(vf), run_time=1.5)   # the whole arrow field fades in
         win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
@@ -75,13 +76,13 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
-        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # two-line signature label
+            Text("red dot flows along the arrows; orange line = one step", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # two-line signature label + caption
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # field function
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
-                              opacity=0.4)   # a semi-transparent field as the background
-        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
-        dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # starting point
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-3.3, 0.7, 0.8],
+                              opacity=0.4)   # a semi-transparent field as the background, moved down clear of the header
+        dot = Dot(radius=0.12, color=RED).move_to([1.5, -2.2, 0])   # starting point where the arrows point up-left
         win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # the field and the red dot fade in
         start = dot.get_center().copy()   # remember the start point
         vf.nudge(dot, dt=1, substeps=20)   # parameters "dt" / "substeps": one big RK4 step (instant, no animation)
@@ -89,7 +90,7 @@ class NudgeDemo(Scene):
         win.play(Create(step), run_time=0.9)   # the orange segment marks the one-step displacement
         win.play(Wait(0.8))   # wait for 0.3 s
         dot.add_updater(vf.get_nudge_updater(speed=1))   # parameter "speed": switch to continuous flow along the field
-        win.play(Wait(3.2))   # the red dot flows along the field for 2 seconds
+        win.play(Wait(2.0))   # the red dot flows along the field for 2 seconds, staying below the header
         dot.clear_updaters()   # detach the updater; the dot stops
         win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
@@ -102,17 +103,17 @@ class SubmobjectMoveDemo(Scene):
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # page title
         win.play(Write(title), run_time=1.0)   # write out the title
-        lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
+        lab = Text("vf.start_submobject_movement(speed=0.6) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # signature label
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # field function
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
-                              color=GREEN)   # a slightly sparser green arrow grid
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.6, 0.4, 1.0],
+                              color=GREEN)   # a sparser green arrow grid, moved down clear of header and drift
         win.play(FadeIn(vf), run_time=1.0)   # the whole arrow field fades in
-        vf.start_submobject_movement(speed=1.5)   # parameter "speed": all arrows drift along the field together
-        win.play(Wait(3.2))   # drift for 2 seconds
+        vf.start_submobject_movement(speed=0.6)   # parameter "speed": all arrows drift along the field together
+        win.play(Wait(2.0))   # drift for 2 seconds
         vf.stop_submobject_movement()   # stop at the current position
-        win.play(Wait(1.6))   # wait for 0.6 s
+        win.play(Wait(2.8))   # hold 2.8s (same total duration as before)
         win.close()   # close the RTM window
 
 

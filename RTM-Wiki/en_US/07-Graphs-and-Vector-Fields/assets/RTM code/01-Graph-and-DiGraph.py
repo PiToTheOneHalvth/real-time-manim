@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 
 import networkx as nx
 from real_time_manim import (
-    Scene, Graph, DiGraph, Text, VGroup,
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
     BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
     UP, DOWN, Write, FadeIn, Create,
 )
@@ -78,19 +78,20 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # two-line parameter summary
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # five vertices
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # six edges
             layout="circular", layout_scale=2.4,               # circular layout, scaled up a bit
-            labels=True,                                       # parameter "labels"
-            label_fill_color=BLACK,                            # parameter "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # common vertex style
                            3: {"color": RED, "radius": 0.26}}, # vertex 3 overridden individually
             edge_config={"stroke_width": 5, "color": BLUE,     # common edge style
                          (1, 3): {"stroke_width": 10,          # this edge overridden individually
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
@@ -141,13 +142,15 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # parameter summary
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         nxg = nx.wheel_graph(7)   # networkx wheel graph: center 0 plus outer ring 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # the existing networkx graph
             layout="spring", layout_config={"seed": 5},          # layout name and random seed
-            labels=True, label_fill_color=BLACK,                # parameter "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # common vertex style
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window

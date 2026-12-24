@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 Range `[-4,4]×[-3,3]`, screen `8×5`, no axis-end arrows, a smaller on-axis font size, then tick numbers, axis names, and a parabola.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ Retrieve the labels with `ax.coordinate_labels` (a `VGroup`).
 The x axis uses a dict to map the values 1/2 to "Mon"/"Tue"; the y axis uses a list to show only the three numbers -2/0/2; an axis given no argument keeps its default numbers.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

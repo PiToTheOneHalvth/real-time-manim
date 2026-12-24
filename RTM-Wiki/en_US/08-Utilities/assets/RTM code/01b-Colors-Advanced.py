@@ -17,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Rectangle, Text, VGroup,
+    Scene, Square, Rectangle, Text, MathTex, VGroup,
     ManimColor, average_color, interpolate_color, random_bright_color, random_color,
     RED, BLUE, YELLOW, WHITE, GREY_B,
     UP, DOWN, LEFT, RIGHT, FadeIn, Write,
@@ -38,11 +38,11 @@ class ColorInterpolateDemo(Scene):
         sq = VGroup(*[Square(side_length=0.85, stroke_width=1).set_fill(c, 1) for c in cols])   #9 color blocks
         sq.arrange(RIGHT, buff=0.12).move_to(UP * 0.55)   #arrange into an interpolation band, left to right
         sq[4].set_fill(interpolate_color(RED, BLUE, 0.5), 1)   #the middle block switches to the function form; the color is bit-identical to interpolate
-        lab = Text("RED.interpolate(BLUE, i / 8)", font_size=18, color=GREY_B)
+        lab = MathTex(r"\text{RED.interpolate}(\text{BLUE},\, i/8)", font_size=28, color=GREY_B)
         lab.next_to(sq, UP, buff=0.3)   #label the call above the band
-        l0 = Text("alpha=0  RED", font_size=16, color=GREY_B).next_to(sq[0], DOWN, buff=0.22)   #left end = self
-        l1 = Text("alpha=1  BLUE", font_size=16, color=GREY_B).next_to(sq[-1], DOWN, buff=0.22)   #right end = target color
-        lm = Text("interpolate_color(RED, BLUE, 0.5)", font_size=16, color=WHITE)
+        l0 = MathTex(r"\alpha = 0\;\; \text{RED}", font_size=28, color=GREY_B).next_to(sq[0], DOWN, buff=0.22)   #left end = self
+        l1 = MathTex(r"\alpha = 1\;\; \text{BLUE}", font_size=28, color=GREY_B).next_to(sq[-1], DOWN, buff=0.22)   #right end = target color
+        lm = MathTex(r"\text{interpolate_color}(\text{RED}, \text{BLUE}, 0.5)", font_size=24, color=WHITE)
         lm.next_to(sq[4], DOWN, buff=0.55)   #the middle block = the same result as the function form
         self.add(lab, l0, l1, lm)   #add the labels to the scene first (the blocks fade in one by one later)
         for m in sq:   #fade in block by block in increasing alpha so the color change is visible
@@ -81,12 +81,12 @@ class ColorHelpersDemo(Scene):
         # —— row 3: contrasting picks a readable text color ——
         dark = Rectangle(width=3.6, height=1.0, stroke_width=2).set_fill("#333333", 1)
         dark.set_stroke(GREY_B, 1).move_to(LEFT * 2.1 + DOWN * 2.5)   #dark backing panel
-        dtx = Text("dark bg -> white text", font_size=20,
-                   color=ManimColor("#333333").contrasting()).move_to(dark)   #picks white text on the dark panel
+        dtx = MathTex(r"\text{dark bg} \to \text{white text}", font_size=30,
+                      color=ManimColor("#333333").contrasting()).move_to(dark)   #picks white text on the dark panel
         lite = Rectangle(width=3.6, height=1.0, stroke_width=2).set_fill("#DDDDDD", 1)
         lite.set_stroke(GREY_B, 1).move_to(RIGHT * 2.1 + DOWN * 2.5)   #light backing panel
-        ltx = Text("light bg -> black text", font_size=20,
-                   color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #picks black text on the light panel
+        ltx = MathTex(r"\text{light bg} \to \text{black text}", font_size=30,
+                      color=ManimColor("#DDDDDD").contrasting()).move_to(lite)   #picks black text on the light panel
         self.add(gt, gh, mt)   #labels go in first
         win.play(FadeIn(gsw), FadeIn(gt), FadeIn(gh), run_time=1.2)   #row 1 blocks and labels
         win.play(FadeIn(msw), FadeIn(mt), run_time=1.2)   #row 2 blocks and labels

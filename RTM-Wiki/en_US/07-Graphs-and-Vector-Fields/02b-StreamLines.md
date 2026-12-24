@@ -38,13 +38,15 @@ StreamLines(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimColor 
 
 #### Sample: create draws the lines one by one in random order
 
-An `sx*sin + sy*cos` field with a spawn grid `x∈[-4,4]`, `y∈[-2.5,2.5]`, step 1. Blue, line width 3, anchors decimated to 15, and `virtual_time=1` to keep construction cheap; `sl.create(run_time=1.4)` draws the lines one by one in random order.
+An `sx*sin + sy*cos` field with a spawn grid `x∈[-5.4,5.4]`, `y∈[-2.7,0.9]`, step 0.9, shifted down as a whole so it stays clear of the header. Uniform teal, line width 4, `padding=0.45`, anchor cap 50 and `virtual_time=3.0` give longer, smoother continuous streamlines; `sl.create(run_time=2.3)` draws the lines one by one in random order.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesCreateDemo(Scene):
@@ -59,20 +61,21 @@ class StreamLinesCreateDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # field function
         sl = StreamLines(
             func,                                   # parameter "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # spawn grid
-            color=BLUE,                             # parameter "color": whole field blue
-            stroke_width=3,                         # parameter "stroke_width"
-            max_anchors_per_line=15,                # decimate anchors: faster construction, smoother lines
-            virtual_time=1,                         # parameter "virtual_time": simulated trace duration
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width": thicker lines
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time": longer continuous streamlines
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=2.3), run_time=2.3)   # draw the lines one by one in random order
         win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 ```
 
-What this code does: at construction time every stream line's full trajectory is already integrated. `virtual_time=1` simulates only 1 virtual second, and together with the `max_anchors_per_line=15` decimation, construction is fast.
+What this code does: at construction time every stream line's full trajectory is already integrated. `virtual_time=3.0` simulates 3 virtual seconds for longer trajectories, and `max_anchors_per_line=50` keeps the arcs smooth (more anchors make construction slower); `padding=0.45` lets lines extend a little outside the spawn box instead of being clipped at the edge.
 
-Then `sl.create(run_time=1.4)` draws these curves one by one in **random order** — the default `lag_ratio` spreads them out automatically as `run_time/2/line count`, giving the whole segment a staggered growth rhythm.
+Then `sl.create(run_time=2.3)` draws these curves one by one in **random order** — the default `lag_ratio` spreads them out automatically as `run_time/2/line count`, giving the whole segment a staggered growth rhythm.
 
 <video src="assets/RTM output/02b-StreamLines-create.mp4" controls width="560"></video>
 
@@ -83,13 +86,15 @@ Then `sl.create(run_time=1.4)` draws these curves one by one in **random order**
 
 #### Sample: start_animation / end_animation continuous flow
 
-The same stream lines are first drawn with `create`, then `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` attaches the continuous flow, and after 2 seconds `win.play(sl.end_animation(), ...)` winds it down smoothly.
+The same stream lines are first drawn with `create`, then `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` attaches the continuous flow, and after 3.2 seconds `win.play(sl.end_animation(), ...)` winds it down smoothly.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesFlowDemo(Scene):
@@ -104,11 +109,12 @@ class StreamLinesFlowDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # field function
         sl = StreamLines(
             func,                                   # parameter "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # spawn grid
-            color=BLUE,                             # parameter "color": whole field blue
-            stroke_width=3,                         # parameter "stroke_width"
-            max_anchors_per_line=15,                # decimate anchors
-            virtual_time=1,                         # parameter "virtual_time"
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width"
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time"
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=1.5), run_time=1.5)   # draw the stream lines first
         self.add(sl)   # put "sl" itself into the scene: the updater lives on it, and without add the whole field is black
@@ -118,7 +124,7 @@ class StreamLinesFlowDemo(Scene):
         win.close()   # close the RTM window
 ```
 
-What this code does: `start_animation` **attaches an updater directly** (it has no return value and cannot be `play`ed on its own), so just call it before `win.play(Wait(2.0))`.
+What this code does: `start_animation` **attaches an updater directly** (it has no return value and cannot be `play`ed on its own), so just call it before `win.play(Wait(3.2))`.
 
 Each of the three parameters handles one thing:
 

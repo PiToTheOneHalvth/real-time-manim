@@ -22,8 +22,11 @@ def align_on_border(direction: Vector3DLike, buff: float = 0.5) -> Self
 The red square snaps to the top edge and the blue square to the bottom-right corner, both with a margin of 0.4.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, UP, DR, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderDemo(Scene):
@@ -68,8 +71,11 @@ def set_z(z: float, direction: Vector3DLike = ORIGIN) -> Self
 In three steps the square sets x to -3, y to 1.5, then uses `set_coord` to set x to 2.5; finally `direction=LEFT` honours only the left edge, and the z change is printed to the console.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, LEFT, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsDemo(Scene):
@@ -115,8 +121,11 @@ def arrange(direction: Vector3DLike = RIGHT, buff: float = 0.25,
 Three squares first line up in a centered row, then animate into a column (spacing 0.6), and finally `center=False` arranges them back into a row in place.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, RIGHT, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrangeDemo(Scene):
@@ -170,8 +179,11 @@ def arrange_in_grid(rows: int | None = None, cols: int | None = None,
 Six differently colored squares first arrange into 2×3 (row spacing 0.4, column spacing 0.8), then animate into 3×2 filled by column — where each color goes is the effect of `flow_order`.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GridDemo(Scene):
@@ -220,8 +232,11 @@ def replace(mobject: Mobject, dim_to_match: int = 0, stretch: bool = False) -> S
 A piece of text is first enclosed by a red frame with `surround`, then a blue square is stretched by `replace` into a same-sized translucent backing.
 
 ```python
-from real_time_manim import Scene, Rectangle, Text, \
-    RED, BLUE, YELLOW
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurroundReplaceDemo(Scene):
@@ -269,8 +284,11 @@ def put_start_and_end_on(start: Point3DLike, end: Point3DLike) -> Self
 The two ends of a horizontal line are pinned exactly onto two red dots (scale + rotate + translate in one call).
 
 ```python
-from real_time_manim import Scene, Line, Dot, \
-    BLUE, RED, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PutEndsDemo(Scene):
@@ -310,8 +328,11 @@ def is_off_screen() -> bool
 The square is first moved far off-frame (`is_off_screen=True`), `shift_onto_screen` pulls it back inside the left edge, and the check result is printed again.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, LEFT, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OffScreenDemo(Scene):
@@ -356,8 +377,11 @@ def space_out_submobjects(factor: float = 1.5, **kwargs: Any) -> Self
 Three squares almost touching are first spread 1.8× (size unchanged), then tightened back by 0.5×.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    BLUE, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle, Text, Line, Dot, VGroup,
+    RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, TEAL,
+    UP, DOWN, LEFT, RIGHT, UL, DR, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpaceOutDemo(Scene):

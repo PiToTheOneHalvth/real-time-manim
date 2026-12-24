@@ -71,8 +71,6 @@ Page-specific sample (`assets/RTM code/04-Swapping-and-Copy-Transforms.py`):
 - `CyclicReplace` rotates three numbers through each other's slots.
 
 ```python
-import os
-
 import numpy as np
 from real_time_manim import (
     BLUE,
@@ -94,7 +92,6 @@ from real_time_manim import (
     VGroup,
     smooth,
 )
-# The five classes below are not in RTM's export list; import them from real_time_manim with the bundled ManimCE; tested and working
 from real_time_manim import (
     ClockwiseTransform,
     CounterclockwiseTransform,
@@ -109,8 +106,6 @@ from real_time_manim.vulkan_bind import (
     Wait,  # noqa: F401
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
 
 class Page_04_Swapping_and_Copy_Transforms(Scene):
     def construct(self):
@@ -181,15 +176,6 @@ class Page_04_Swapping_and_Copy_Transforms(Scene):
         win.play(FadeOut(title), FadeOut(lab5),
                  FadeOut(c1), FadeOut(c2), FadeOut(c3), run_time=1.2)
         win.close()                                 # param win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_04_Swapping_and_Copy_Transforms,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "04-Swapping-and-Copy-Transforms.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 What this code does: five segments showing five kinds of "swap / copy".

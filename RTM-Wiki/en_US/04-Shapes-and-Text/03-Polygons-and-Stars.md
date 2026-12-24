@@ -37,9 +37,12 @@ def __init__(self, **kwargs: Any) -> None:  # Triangle
 The top row has three shapes: `Polygram` interleaves its four vertices deliberately as "top-left → bottom-right → top-right → bottom-left" and its edges **self-intersect** into a bow tie (the order decides the shape); `Polygon` takes four vertices in the usual order for a filled quadrilateral; `Triangle()` gives an equilateral triangle. The bottom row changes only `n` on `RegularPolygon`, drawing a set of n=4 / 6 / 8.
 
 ```python
-from real_time_manim import Scene, Polygram, Polygon, RegularPolygon, Triangle, Text, \
-    TEAL, GREEN, PURPLE, ORANGE, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
@@ -129,9 +132,12 @@ def round_corners(self, radius: float = 0.5,
 The top row has three stars: a gold pentagram with a hand-given inner radius, the pentagram **wireframe** from `RegularPolygram(density=2)` (with its own crossing lines built in), and a seven-pointed star with `inner_radius=None` left to `density=3` to derive. The bottom row has one pair of identical trapezoids changing only the `round_corners` radius (0.15 vs 0.55), and the hexagon on the far right places a yellow dot at each vertex using `get_vertices()`.
 
 ```python
-from real_time_manim import Scene, Polygon, RegularPolygon, Star, RegularPolygram, \
-    Dot, VGroup, Text, GOLD, TEAL, ORANGE, PURPLE, BLUE, YELLOW, GREY_B, \
-    UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):

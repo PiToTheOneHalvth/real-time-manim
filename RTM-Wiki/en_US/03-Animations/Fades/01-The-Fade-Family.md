@@ -38,9 +38,13 @@ The square `FadeIn(sq, shift=DOWN, scale=0.5, ...)` grows back into place from b
 The same row also names the `Animation` common parameters `run_time` / `lag_ratio` / `name` etc. one by one, and puts the two `FadeIn`s into one `win.play` to finish together.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    smooth, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeInDemo(Scene):
@@ -121,9 +125,13 @@ This segment places the two objects to fade out statically into the scene togeth
 The caption shows only the two `FadeOut` calls; it is held for 0.9 s before the fades begin.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    linear, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeOutDemo(Scene):
@@ -135,11 +143,11 @@ class FadeOutDemo(Scene):
 
         l1 = Text("FadeOut(sq, shift=UP, run_time=1.7)", font_size=30, color=GREY_B)
         l2 = Text("FadeOut(ci, scale=0.3, target_position=ORIGIN, ...)", font_size=30, color=GREY_B)
-        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)
-        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)
-        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)
-        self.add(lab, sq, ci)
-        win.play(Wait(0.9))
+        lab = VGroup(l1, l2).arrange(DOWN, buff=0.12).next_to(title, DOWN, buff=0.4)   # only this segment's FadeOut signature label
+        sq = Square(side_length=1.3, color=BLUE).next_to(lab, DOWN, buff=0.8).shift(LEFT * 2.2)   # the object "sq" to fade out
+        ci = Circle(radius=0.6, color=GREEN).next_to(lab, DOWN, buff=0.8).shift(RIGHT * 2.2)   # the object "ci" to fade out
+        self.add(lab, sq, ci)   # put the demo objects into the scene statically first (the star of this sample is "FadeOut")
+        win.play(Wait(0.9))   # hold 0.9s to read the label and the two objects before fading them out
         win.play(
             FadeOut(sq,                              # one of "*mobjects"
                     shift=UP,                        # parameter "shift": drifts out upward
@@ -176,9 +184,13 @@ The manual's classic page-swap idiom: one `AnimationGroup(FadeOut(old, shift=UP)
 A red square is drawn with `Create` first, then one `AnimationGroup(FadeOut(x, shift=UP), FadeIn(ya, yb, shift=UP), lag_ratio=0.0)` swaps it for a "yellow circle + green triangle".
 
 ```python
-from real_time_manim import Scene, Square, Circle, Triangle, Text, \
-    RED, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, \
-    AnimationGroup, Create, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SwapGroupDemo(Scene):

@@ -1,6 +1,6 @@
 # ManimGL users' guide
 
-If you've written animations with **ManimGL** (3b1b's interactive `manimgl` version) before, this page maps its functions onto their real-time-manim counterparts. RTM is a **real-time rendering engine** like manimGL (manimGL uses OpenGL; RTM uses Vulkan and is 1.8–2.8× faster), but the interaction model is completely different: RTM has **no `manimgl` command line, no mid-animation `embed`, and no live code reload** — interaction is replaced by the "frame preview window".
+If you've written animations with **ManimGL** (3b1b's interactive `manimgl` version) before, this page maps its functions onto their real-time-manim counterparts. RTM is a **real-time rendering engine** like manimGL (manimGL uses OpenGL; RTM uses Vulkan and is about 1.9–2.8× faster), but the interaction model is completely different: RTM has **no `manimgl` command line, no mid-animation `embed`, and no live code reload** — interaction is replaced by the "frame preview window".
 
 ## Function mapping table
 
@@ -9,7 +9,7 @@ If you've written animations with **ManimGL** (3b1b's interactive `manimgl` vers
 | `manimgl scene.py` (pops a window and plays the animation) | run the script's `construct` directly, or `FramePreview(S).run()` | In RTM the window is created by `MLWindow` inside `construct` |
 | `manimgl scene.py -w` (write video) | `fast_record_scene(S, out_path="out.mp4")` | Offline fast render, frame-exact |
 | `manimgl scene.py -w -o` (auto-open after writing) | open the mp4 yourself | No auto-open |
-| `-l / -m / -h` quality flags | none | The only quality is 1920×1080@60 |
+| `-l / -m / -h` quality flags | none | RTM has no tiers: default 1920×1080@60; choose another size/rate with `MLWindow(w, h, fps=)` or `fast_record_scene(..., width=, height=, fps=)` |
 | `self.embed()` (drop into a Python REPL mid-animation) | none | To "stop at a frame", use `FramePreview` scrubbing |
 | `self.wait()` popup input box | `FramePreview`'s `p` (play) / `s` (save PNG) / `q` (quit) | No in-scene input box |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | Kept; but only takes effect during forward playback (unsafe when scrubbing) |

@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 import numpy as np
 from real_time_manim import (
     Scene, Text, StreamLines,
-    YELLOW, GREY_B, BLUE, UP, DOWN, LEFT,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -38,11 +38,12 @@ class StreamLinesCreateDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # field function
         sl = StreamLines(
             func,                                   # parameter "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # spawn grid
-            color=BLUE,                             # parameter "color": whole field blue
-            stroke_width=3,                         # parameter "stroke_width"
-            max_anchors_per_line=15,                # decimate anchors: faster construction, smoother lines
-            virtual_time=1,                         # parameter "virtual_time": simulated trace duration
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width": thicker lines
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time": longer continuous streamlines
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=2.3), run_time=2.3)   # draw the lines one by one in random order
         win.play(Wait(1.6))   # wait for 0.6 s
@@ -62,11 +63,12 @@ class StreamLinesFlowDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # field function
         sl = StreamLines(
             func,                                   # parameter "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # spawn grid
-            color=BLUE,                             # parameter "color": whole field blue
-            stroke_width=3,                         # parameter "stroke_width"
-            max_anchors_per_line=15,                # decimate anchors
-            virtual_time=1,                         # parameter "virtual_time"
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width"
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time"
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=1.5), run_time=1.5)   # draw the stream lines first
         self.add(sl)   # put "sl" itself into the scene: the updater lives on it, and without add the whole field is black

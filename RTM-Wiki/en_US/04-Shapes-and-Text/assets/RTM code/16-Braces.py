@@ -37,19 +37,19 @@ class BraceDemo(Scene):
         # —— direction: which side of the object the brace is on ——
         group = VGroup()
         for i, (d, name) in enumerate([(DOWN, "DOWN"), (UP, "UP"), (LEFT, "LEFT"), (RIGHT, "RIGHT")]):   # the "direction" parameter
-            sq = Square(side_length=1.2, color=BLUE).move_to([-4.8 + i * 3.2, 1.1, 0])
+            sq = Square(side_length=1.2, color=BLUE).move_to([-4.7 + i * 3.0, 0.8, 0])
             br = Brace(sq, direction=d, color=GREEN)   # the "mobject / direction" parameters
-            lbl = br.get_text(name, buff=0.06)   # the "get_text" method: the kwargs only go to put_at_tip (i.e. next_to's buff)
-            lbl.scale(0.55).set_color(GREY_B)   # a Tex's font size/colour must be set afterwards (get_text does not take those kwargs)
+            lbl = br.get_text(name, buff=0.08)   # the "get_text" method: the kwargs only go to put_at_tip (i.e. next_to's buff)
+            lbl.scale(0.65).set_color(GREY_B)   # a Tex's font size/colour must be set afterwards (get_text does not take those kwargs)
             group.add(sq, br, lbl)
             win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   # the four directions appear one after another
         win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness: spacing from the object, corner sharpness ——
-        sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
+        sq2 = Square(side_length=1.4, color=BLUE).move_to([0, 0.4, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   # the "buff / sharpness" parameters
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   # the "get_text" method
-        lbl2.scale(0.6).set_color(GREY_B)
+        lbl2.scale(0.75).set_color(GREY_B)
         win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
         win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
@@ -58,24 +58,23 @@ class BraceDemo(Scene):
         br3 = Brace(ln, direction=DOWN, stroke_width=2, fill_opacity=0.5,
                     background_stroke_width=10, background_stroke_color=RED)   # the "stroke_width / fill_opacity / background_*" parameters
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   # the "get_text" method (Tex is math mode: do not put underscores in the string)
-        lbl3.scale(0.5).set_color(GREY_B)
+        lbl3.scale(0.65).set_color(GREY_B)
         win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
         win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— methods: get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   # the "get_tex" method: switch to a MathTex label
-        lbl4.scale(0.7).set_color(TEAL)
+        lbl4.scale(0.8).set_color(TEAL)
         win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   # the "get_tip()" method: get the tip coordinates
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   # the "get_direction()" method: get the orientation vector
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
-                   font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
+                   font_size=24, color=GREY_B).next_to(lbl4, DOWN, buff=0.3)
         win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
-        win.play(FadeOut(lbl4), run_time=0.7)   # the tip label and the get_tex label share a position; take the old one away first
-        tag = Text("put_at_tip", font_size=22, color=PURPLE)
+        tag = Text("put_at_tip", font_size=28, color=PURPLE)
         br3.put_at_tip(tag)   # the "put_at_tip(mob)" method: put the object at the tip
-        win.play(FadeIn(tag), run_time=0.9)
+        win.play(FadeOut(lbl4), FadeIn(tag), run_time=0.8)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
@@ -89,24 +88,24 @@ class BraceTextDemo(Scene):
         win.play(Write(title), run_time=1.0)   # write the title
 
         # —— default: label_constructor=Text, the brace below ——
-        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
+        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 1.05, 0])
         bt = BraceText(sq, "square", font_size=28)   # the "obj / text" parameters
         win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   # the text is automatically placed just outside the tip
 
         # —— label_constructor: switch the label to MathTex ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.05, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   # the "label_constructor" parameter
         win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config: direction, spacing, brace style ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -2.25, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   # the "brace_direction / buff / brace_config" parameters
         win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— the brace above, with a larger font ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
-        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   # the "font_size" parameter
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.7, -2.35, 0])
+        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32, buff=0.38)   # the "font_size / buff" parameters
         win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
@@ -137,7 +136,7 @@ class BraceLabelDemo(Scene):
         win.play(GrowFromCenter(bl2), run_time=1.2)   # one more on the left for comparison
 
         # —— change_brace_label: change the object + the label ——
-        sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
+        sq2 = Square(side_length=1.4, color=GREEN).move_to([-2.2, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   # the "change_brace_label(obj, *text)" method
         win.play(Create(sq2), run_time=1.0)
         win.play(Wait(1.6))   # hold to see the result
@@ -171,7 +170,7 @@ class BraceBetweenDemo(Scene):
         win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— two vertical points + a LEFT direction ——
-        c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
+        c, d = RIGHT * 3.4 + DOWN * 2.4, RIGHT * 3.4 + UP * 0.4
         bb3 = BraceBetweenPoints(c, d, direction=LEFT, color=PURPLE)
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)

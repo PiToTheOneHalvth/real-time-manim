@@ -138,11 +138,11 @@ class RegisterFontDemo(Scene):
         # —— same family name outside the block: already in the font cache, so it still lays out ——
         t2 = Text("outside the with-block", font="Arial", font_size=36,
                   color=TEAL).move_to([0, -0.8, 0])
-        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=0.8)
+        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=1.5)
 
         # —— control case without registering: a family name the system lacks warns and falls back ——
         t3 = Text("fallback family", font_size=36, color=GREY_B).move_to([0, -2.2, 0])
-        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=0.8)
+        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=1.5)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 

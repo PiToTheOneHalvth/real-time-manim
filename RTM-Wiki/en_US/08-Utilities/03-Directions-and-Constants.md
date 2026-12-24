@@ -30,9 +30,13 @@ Both samples — direction construction and circle division — have been render
 A dot marks the origin; the four cardinal arrows are drawn right → up → left → down in turn, then the four diagonal arrows fade in all at once; the bottom note explains how diagonals are built and the Z-axis meaning of `IN` / `OUT`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Arrow, BLUE, GREEN, RED, \
-    ORANGE, PURPLE, YELLOW, GREY_B, WHITE, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    UL, UR, DL, DR, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DirectionDemo(Scene):
@@ -90,9 +94,13 @@ What this code does: it puts a white dot at the origin labeled "ORIGIN", then dr
 The left half uses `compass_directions(8, start_vect=RIGHT)` to place 8 evenly spaced direction dots on a helper circle (the 0th is marked as the starting direction); the right half overlays three arcs at the same center — `TAU` (full turn), `PI` (half turn) and `45 * DEGREES` (a 45° arc) — and lists the three values below.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Circle, Arc, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES, \
-    compass_directions, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CompassMathDemo(Scene):

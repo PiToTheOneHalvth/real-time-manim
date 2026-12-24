@@ -56,15 +56,13 @@ win.play(ChangeDecimalToValue(number, 10, run_time=3))
 
 > Tip: to **follow a `ValueTracker`** displaying a value over the **long term**, an updater is more appropriate: `number.add_updater(lambda n: n.set_value(tracker.get_value()))` — that is exactly the third segment of this page's clip.
 >
-> This section of the manual covers only the two classes above. RTM also exports `TextDecimalNumber` (already supported, `real_time_manim.animations.text`), but the manual does not document its signature, so this page does not go into it.
+> This section of the manual covers only the two classes above. RTM also exports `TextDecimalNumber` (already supported, `real_time_manim.animations.text`); see [Numbers and Variables](../../04-Shapes-and-Text/12-Numbers-and-Variables.md) for its signature and sample.
 
 #### Sample: ChangingDecimal / ChangeDecimalToValue / ValueTracker follow
 
 The page clip demonstrates ChangingDecimal → ChangeDecimalToValue → ValueTracker+updater in that order, one segment each, with every parameter labelled on screen.
 
 ```python
-import os
-
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -88,8 +86,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  used by __main__ at the end of the file
-
 
 class Page_02_Number_Animations(Scene):
     def construct(self):
@@ -160,13 +156,6 @@ class Page_02_Number_Animations(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_Number_Animations,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Number-Animations.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 What this code does: all three segments are "a number changing".

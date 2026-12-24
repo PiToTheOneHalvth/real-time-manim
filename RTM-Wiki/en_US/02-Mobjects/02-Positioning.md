@@ -21,8 +21,11 @@ def shift(*vectors: Vector3DLike) -> Self
 The square first moves right along one vector, then is given two vectors at once (summed internally to move left 4 and up 1.2), and finally is translated one step instantly without `animate`.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShiftDemo(Scene):
@@ -66,9 +69,11 @@ The square aims at a target point in the upper left: first the default center-to
 
 ```python
 import numpy as np
-
-from real_time_manim import Scene, Square, Dot, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MoveToDemo(Scene):
@@ -120,9 +125,11 @@ def next_to(mobject_or_point: Mobject | Point3DLike,
 A blue square sits in the middle, and each side demonstrates one kind of alignment: the right neighbor gets `buff=0.3` (vertically centered), the top neighbor `direction=UP` (horizontally centered), and another right neighbor uses `aligned_edge=DOWN` to show bottom-edge alignment. The group on the left uses `submobject_to_align` to attach by its second child; the bottom demonstrates `index_of_submobject_to_align`, taking a child on both sides at the same index.
 
 ```python
-from real_time_manim import Scene, Square, VGroup, \
-    BLUE, RED, GREEN, PURPLE, ORANGE, TEAL, YELLOW, WHITE, \
-    UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NextToDemo(Scene):
@@ -190,14 +197,20 @@ def to_corner(corner: Vector3DLike = DL, buff: float = 0.5) -> Self
 Four small squares snap to the top, bottom and left edges and to the top-right corner; the one snapping left is raised 1.2 first, to verify that its y coordinate is not changed.
 
 ```python
-from real_time_manim import Scene, Square, ScreenRectangle, \
-    RED, BLUE, GREEN, YELLOW, GREY, UP, LEFT, DOWN, UR, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgeCornerDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
+        title = Text("to_edge / to_corner", font_size=26, color=YELLOW)
+        title.to_corner(UL, buff=0.15)   # top-left title, clear of the top square and frame
+        win.play(Write(title), run_time=1.0)
         frame = ScreenRectangle(height=6.8, color=GREY)   # a hint at the frame border
         self.add(frame)   # add it to the scene
         top = Square(color=RED, side_length=0.9)   # the square on the top edge
@@ -209,13 +222,18 @@ class EdgeCornerDemo(Scene):
         side.shift(UP * 1.2)   # raise it a little first
         side.to_edge(LEFT, buff=0.3)   # snap to the left edge: the y coordinate is unaffected
         corner.to_corner(UR, buff=0.5)   # snap to the top-right corner, margin 0.5
+        l_top = Text("top: to_edge(UP, buff=0.3)", font_size=20, color=RED).next_to(top, DOWN, buff=0.2)
+        l_bottom = Text("bottom: to_edge(DOWN, buff=0.3)", font_size=20, color=BLUE).next_to(bottom, UP, buff=0.2)
+        l_side = Text("left: to_edge(LEFT, buff=0.3)", font_size=20, color=GREEN).next_to(side, RIGHT, buff=0.25)
+        l_corner = Text("top-right: to_corner(UR, buff=0.5)", font_size=20, color=YELLOW).next_to(corner, LEFT, buff=0.25)
         self.add(top, bottom, side, corner)   # add them all to the scene
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   # fade in the four squares
-        win.play(Wait(1.6))   # pause 1.0s
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner),
+                 FadeIn(l_top), FadeIn(l_bottom), FadeIn(l_side), FadeIn(l_corner), run_time=1.2)   # fade in the four squares with their labels
+        win.play(Wait(2.2))
         win.close()   # close the RTM window
 ```
 
-What this code does: a grey `ScreenRectangle` is drawn to hint at the frame border (what the squares actually snap to is the whole frame's edge, not this box), then the four small squares take their places — red on the top edge, blue on the bottom edge, yellow at the top-right corner, each offset by the margin; the green one is **raised 1.2 first** and then `to_edge(LEFT)`, and you can see it keeps its raised height after snapping to the left, proving that `to_edge` moves only the edge's axis.
+What this code does: a top-left title `to_edge / to_corner` (font size 26, above the frame so it never crosses the border) is written first, then a grey `ScreenRectangle` hints at the frame border (what the squares actually snap to is the whole frame's edge, not this box), and the four small squares take their places — red on the top edge, blue on the bottom edge, green on the left edge, yellow at the top-right corner, each with its call written right beside it (`to_edge(UP/DOWN/LEFT, buff=0.3)`, `to_corner(UR, buff=0.5)`) so you do not have to guess what the four colored blocks demonstrate; the green one is **raised 1.2 first** and then `to_edge(LEFT)`, and you can see it keeps its raised height after snapping to the left, proving that `to_edge` moves only the edge's axis.
 
 <video src="assets/RTM output/02-Positioning-edge_corner.mp4" controls width="560"></video>
 
@@ -242,8 +260,11 @@ def align_to(mobject_or_point: Mobject | Point3DLike,
 The blue square returns from the upper left to the origin; the yellow square becomes flush with the big red square's top edge via `align_to(big, UP)`, keeping its x coordinate unchanged.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CenterAlignDemo(Scene):

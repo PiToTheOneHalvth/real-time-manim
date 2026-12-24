@@ -22,9 +22,11 @@ GenericGraph.__getitem__(k: Hashable | tuple[Hashable, Hashable]) -> Mobject
 Four vertices on a ring: first `g[2].animate.shift(...)` moves vertex 2 (its edges follow automatically), then `g[(1, 2)].animate.set_stroke(...)` thickens the (1,2) edge and turns it orange.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetItemDemo(Scene):
@@ -36,20 +38,22 @@ class GetItemDemo(Scene):
         lab = Text("g[2].animate.shift(...)   g[(1,2)].animate.set_stroke(...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # signature label
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4]}
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1)],   # four vertices on a ring
-            layout="circular", layout_scale=2.2,             # circular layout
-            labels=True, label_fill_color=BLACK,             # numeric vertex labels
+            layout="circular", layout_scale=1.9,             # circular layout
+            labels=labels,                                   # numeric vertex labels
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.5)   #draw the whole graph
-        win.play(g[2].animate.shift(UP + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
+        win.play(g[2].animate.shift(UP * 0.6 + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
         win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=1.0)   #param "k": thicken and recolour edge (1,2)
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 ```
 
-What this code does: it first draws the four-vertex ring graph stroke by stroke, then moves vertex 2 one step up-left — the four edges, each carrying an updater, follow their endpoints automatically.
+What this code does: it first draws the four-vertex ring graph stroke by stroke (small black numeric labels, the whole graph shifted down 0.65 to leave headroom), then moves vertex 2 a short way up-left (`UP * 0.6 + LEFT`) — the four edges, each carrying an updater, follow their endpoints automatically while vertex 2 stays below the header.
 
 Then it thickens the `(1, 2)` edge to width 8 and turns it orange, showing that edges can be indexed precisely and animated individually.
 
@@ -89,9 +93,11 @@ GenericGraph.add_edges(*edges: tuple[Hashable, Hashable], edge_type: type[Mobjec
 The three-vertex, two-edge ring graph first grows an edge connected to the new vertex 4, then adds an isolated vertex 5, and finally connects 4 and 5.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphAddDemo(Scene):
@@ -153,9 +159,11 @@ Removing a vertex also removes every edge connected to it; removing an edge keep
 Four vertices on a ring plus one chord `(1, 3)`: first `remove_edges((1, 3))` removes just the chord (it fades out whole), then `remove_vertices(4)` removes vertex 4 (its two edges vanish along with it).
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphRemoveDemo(Scene):
@@ -209,12 +217,14 @@ GenericGraph.change_layout(layout: LayoutName | dict[Hashable, Point3DLike] | La
 
 #### Sample: change_layout transforming layout repeatedly
 
-A five-vertex ring graph goes through two layout transforms in a row: `"spring"` force-directed spread (seed 7 pinned), then a hand-written coordinate dict `{1: [-3.2, 0, 0], ...}` lining them up horizontally.
+A five-vertex ring graph goes through two layout transforms in a row: `"spring"` force-directed spread (seed 7 pinned, centred at `[0, -0.85]`), then a hand-written coordinate dict `{1: [-3.2, -0.85, 0], ...}` lining them up horizontally. Small black labels and the `-0.85` vertical offset in the initial, spring and manual layouts keep everything clear of the two header lines.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphChangeLayoutDemo(Scene):
@@ -231,17 +241,20 @@ class GraphChangeLayoutDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # two-line signature label
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5], [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)],   # five vertices on a ring
             layout="circular", layout_scale=2.2,   # initial circular layout
-            labels=True, label_fill_color=BLACK,   # numeric vertex labels
+            layout_config={"center": [0, -0.85]},   # move the layout centre down, clear of the two header lines
+            labels=labels,                         # numeric vertex labels
         )
         win.play(Create(g), run_time=1.2)   # draw the whole graph stroke by stroke
-        win.play(g.animate.change_layout("spring", layout_config={"seed": 7}),   # parameter "layout"
+        win.play(g.animate.change_layout("spring", layout_config={"seed": 7, "center": [0, -0.85]}),   # parameter "layout"
                  run_time=1.7)   # every vertex moves to the new layout, edges follow
         win.play(g.animate.change_layout(
-            {1: [-3.2, 0, 0], 2: [-1.6, 0, 0], 3: [0, 0, 0],   # a hand-written coordinate dict is a valid layout too
-             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.7)   # this time line up the five vertices horizontally
+            {1: [-3.2, -0.85, 0], 2: [-1.6, -0.85, 0], 3: [0, -0.85, 0],   # a hand-written coordinate dict is a valid layout too
+             4: [1.6, -0.85, 0], 5: [3.2, -0.85, 0]}), run_time=1.7)   # this time line up the five vertices horizontally
         win.play(Wait(1.6))   # wait for 0.6 s
         win.close()   # close the RTM window
 ```

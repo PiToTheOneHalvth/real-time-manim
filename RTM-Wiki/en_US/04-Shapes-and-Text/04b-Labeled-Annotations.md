@@ -24,9 +24,6 @@ Returns a `VGroup` (frame + background box + text, three layers), which you can 
 #### Sample: the default / each of the three dictionaries changed once / passing a ready-made object
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -35,7 +32,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabelDemo(Scene):
     def construct(self):
@@ -72,7 +68,7 @@ class LabelDemo(Scene):
         l5 = Label(Text("hi", color=YELLOW, font_size=40),
                    label_config={"color": RED})   # the "label" parameter given a Mobject: config is ignored
         l5.move_to([-0.6, -1.0, 0])
-        cap5 = Text("Label(Text(...))  config ignored", font_size=18, color=GREY_B).next_to(l5, DOWN, buff=0.3)
+        cap5 = Text("Label(Text(...))  config ignored", font_size=20, color=GREY_B).next_to(l5, DOWN, buff=0.3)
         win.play(FadeIn(l5), FadeIn(cap5), run_time=1.0)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
@@ -108,9 +104,6 @@ def __init__(self, label: str | ManimTextLabel, label_position: float = 0.5, lab
 #### Sample: three `label_position` values + the config trio + a ready-made object as the label
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -119,7 +112,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabeledLineDemo(Scene):
     def construct(self):
@@ -177,9 +169,6 @@ def __init__(self, *args, **kwargs) -> None:   # forwards to LabeledLine / Arrow
 #### Sample: two `label_position` values + the config trio
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -188,7 +177,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabeledArrowDemo(Scene):
     def construct(self):
@@ -241,9 +229,6 @@ It places only **one** label: when several vertex groups are passed together, Po
 #### Sample: a single ring / `precision` / two rings / the config trio
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Label, LabeledLine, LabeledArrow, LabeledPolygram,
     Line, Arrow, Polygon, Triangle, Square, Text,
@@ -252,7 +237,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class LabeledPolygramDemo(Scene):
     def construct(self):

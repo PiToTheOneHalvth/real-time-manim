@@ -24,8 +24,12 @@ A cylinder with thickness, used as a "line" in 3D space; `Arrow3D` is its subcla
 A thicker yellow main segment drawn piece by piece with `Create`, with two reference segments built by the `parallel_to` / `perpendicular_to` classmethods, orbiting 90° to show the spatial relation.
 
 ```python
-from real_time_manim import ThreeDScene, Line3D, Text, \
-    GREY_B, YELLOW, UP, DOWN, DEGREES, Create
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Line3DDemo(ThreeDScene):
@@ -52,7 +56,7 @@ What this code does: it first places the two reference segments.
 - One is built with `Line3D.parallel_to(main segment, point=..., length=4)`, passing through the given point and parallel to the main segment.
 - The other is built with `perpendicular_to` and is perpendicular to the main segment.
 
-Then `Create` draws the yellow main segment piece by piece from start to end; after a 0.5s pause it orbits 90°, confirming from the side that the parallel/perpendicular relation of the three segments holds in 3D space.
+Then `Create` draws the yellow main segment piece by piece from start to end; after a 1.0s pause it orbits 90°, confirming from the side that the parallel/perpendicular relation of the three segments holds in 3D space.
 
 <video src="assets/RTM output/01b-Basic-3D-Objects-Advanced-line3d.mp4" controls width="560"></video>
 
@@ -86,8 +90,12 @@ A 3D arrow made of a cylindrical shaft + a conical tip (a `Line3D` subclass), us
 The default white arrow contrasted against a red "big-cone" arrow (`height=0.6`, `base_radius=0.18`), with a follow label made from the tip coordinates read out by `get_end()`.
 
 ```python
-from real_time_manim import ThreeDScene, Arrow3D, Text, \
-    GREY_B, RED, YELLOW, UP, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Arrow3DDemo(ThreeDScene):
@@ -150,8 +158,12 @@ A cone defined by a base radius and a height (a `Surface` subclass), with the ap
 On the left a standard cone with the base disk (`show_base=True`); on the right a fan-shaped cone cut by `u_min=0.5` (truncated top) + `v_range=(0, PI)` (only half a turn).
 
 ```python
-from real_time_manim import ThreeDScene, Cone, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConeDemo(ThreeDScene):
@@ -219,8 +231,12 @@ A cylinder with `direction` as its central axis (a `Surface` subclass), with top
 On the left the default cylinder (with top and bottom caps); on the right `show_ends=False` + `v_range=(0, PI)` half a turn of wall + `direction=RIGHT` laid horizontal.
 
 ```python
-from real_time_manim import ThreeDScene, Cylinder, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CylinderDemo(ThreeDScene):

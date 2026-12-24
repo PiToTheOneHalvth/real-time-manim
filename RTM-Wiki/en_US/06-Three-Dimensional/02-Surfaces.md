@@ -34,9 +34,11 @@ A spiral-ramp parametric surface, blue checkerboard by default; midway `set_fill
 
 ```python
 import numpy as np
-
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -61,7 +63,7 @@ class SurfaceDemo(ThreeDScene):
 
 What this code does: it defines a spiral ramp with `lambda u, v` — `u` makes a full turn setting the azimuth while the height rises as `u * 0.5`, and `v` sets the "spoke" length from inner radius 0.3 to outer radius 1.8. With `resolution=(16, 8)` it is cut into low-resolution cells, so the cells read clearly and the render stays fast.
 
-It pauses 0.8s to show the default blue checkerboard, then `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` recolors it to a green/yellow alternating scheme in place, and finally orbits 90° to show the ramp's 3D shape.
+It pauses 1.5s to show the default blue checkerboard, then `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` recolors it to a green/yellow alternating scheme in place (holding 1.2s), and finally orbits 90° to show the ramp's 3D shape.
 
 <video src="assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +105,11 @@ A standard sphere; change `u_range` (azimuth) / `v_range` (polar angle) to cut o
 A full sphere vs the upper hemisphere (spherical cap) cut by `v_range=(0, PI/2)`, orbiting 90° to show the cut boundary.
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -160,8 +165,11 @@ A ring/torus shaped like a lifebuoy; `major_radius` is the ring radius and `mino
 A full ring vs the half-tube cut by `v_range=(0, PI)` (sliced in half across the tube cross-section), orbiting 90° to show the cross-section.
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -360,6 +368,10 @@ Its paint-unit depth (the same camera-space key manim uses to sort 3D content) i
 ### Automatic depth (experimental)
 
 Since RTM 2.0.3 an eligible `Surface` can use the depth buffer without writing `MeshBatch` by hand:
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

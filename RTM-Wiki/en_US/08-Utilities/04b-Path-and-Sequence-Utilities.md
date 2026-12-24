@@ -22,9 +22,14 @@ For `Transform(m1, m2, path_func=...)`: makes each point travel along an arc, ro
 Three lanes have identical start and end points (the same chord) and depart together: the top lane `path_along_arc(-TAU / 2)` bulges above the chord, the middle lane is a straight default, and the bottom lane `path_along_arc(TAU / 2)` bulges below — the half-turn arc is exactly a semicircle with the chord as diameter.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, Circle, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, TAU, path_along_arc, Transform, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
@@ -110,12 +115,17 @@ What this code does: the grey translucent chord in each lane is the "straight-li
 
 #### Sample: `adjacent_pairs` closed edges and three small math functions
 
-On the left, four points have their edges drawn one by one with `adjacent_pairs` — note the fourth edge automatically goes from the last point **back to the first**, closing the quadrilateral; on the right, three lines give the actual values of `choose(5, 2)`, `clip(3.7, 0, 1)` and `sigmoid(0)`, and the bottom line is the dedup result of `remove_list_redundancies`.
+On the left, four points have their edges drawn one by one with `adjacent_pairs` — note the fourth edge automatically goes from the last point **back to the first**, closing the quadrilateral; on the right, three lines give the actual values of `choose(5, 2)` (typeset as `\binom{5}{2} = 10`), `clip(3.7, 0, 1)` and `sigmoid(0)`. The header, the three math lines and the bottom note are all typeset with `MathTex` (Typst route) using `\to` arrows instead of plain ASCII `->`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, RED, \
-    YELLOW, GREY_B, TEAL, WHITE, UP, DOWN, LEFT, adjacent_pairs, choose, \
-    clip, sigmoid, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
@@ -127,7 +137,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #four points on the left (an irregular quadrilateral)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #left figure title
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #four vertices
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #title and vertices position first
@@ -137,14 +148,14 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   #draw the four edges one by one (the fourth returns to the start)
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #three value lines on the right
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   #the three value lines fade in
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
         win.play(FadeIn(note), run_time=0.8)   #bottom note fades in
         win.play(Wait(1.6))   #wait 1.2s
         win.close()   #close the RTM window

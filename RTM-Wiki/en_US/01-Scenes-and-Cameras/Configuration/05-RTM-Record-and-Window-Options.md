@@ -29,7 +29,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS` changes the default) | worker processes, see "Parallel recording" below |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | see "Encoder options" | codec and quality/rate; default x264 `-crf 18 -preset fast` |
 
-**Returns**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files` is the output that really exists on disk (empty when `count_only`).
+**Returns**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`; `files` is the output that really exists on disk (empty when `count_only`), `elapsed` is this run's wall time in seconds and `frames` the output frame count (`record_scene` returns only the first four keys).
 
 **Parallel records** (`jobs=N`) run the scene in several processes. Every worker still has to rebuild the mobjects (manim scenes are not picklable), but expensive pure data can be prepared once: put it in a `@classmethod prepare()` and read it with `prepared()`. The parent computes it once and each worker loads the pickle.
 
@@ -37,7 +37,7 @@ To avoid passing `jobs=` on every call, set the environment variable: `export RT
 
 A single pass uses one Python core plus the encoder (~3 cores on a 16-core machine), so **the split is the only switch that uses more cores**. Measured on a 1080-frame scene: 14.0 s / 3.4 cores in one pass, 8.9 s / 8.5 cores with `RTM_JOBS=auto`.
 
-**But do not split short clips (measured).** Every worker re-imports and re-builds the scene (~2-4 s), and `jobs="auto"` pays for its probe (one `FrameServer` build plus a few timed frames) even when it then decides *not* to split. A 4 s / 240-frame clip therefore gets slower:
+**But do not split short clips (measured).** Every worker re-imports and re-builds the scene (~2-4 s), and `jobs="auto"` only splits at 480 frames or more (8 s at 60 fps), yet still pays for its probe (one `FrameServer` build plus a few timed frames) even when it then decides *not* to split. A 4 s / 240-frame clip therefore gets slower:
 
 | setting | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -73,11 +73,8 @@ class Film(Scene):
 The same scene recorded three times with three different passing styles: pass the class (RTM builds an instance itself and runs `setup()`+`construct()`), pass an instance, pass a function that takes no arguments.
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   # passing style: class / instance / no-arg callable
@@ -107,11 +104,8 @@ When you pass a class RTM builds an instance for you and runs `setup()`+`constru
 `out_path` is simply "where the file lands": give the file path directly, non-existent subdirectories are created automatically, and it does not go through the `media_dir` directory-template set.
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -125,10 +119,6 @@ class OutPathDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
         win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
-
-
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   # out_path gives the file path directly, subdirectories are created automatically
 ```
 
 What this code does: the scene content is the same as the previous sample, except the call has `out_path="clips/demo.mp4"` — the output lands directly in `demo.mp4` under the `clips/` subdirectory, and `clips/` is created automatically if it does not exist.
@@ -147,11 +137,8 @@ The video embedded in the page is this file itself (finally published per the na
 The same scene requests `fps=30` and `fps=60` and records one clip each. **Both are honoured**: 30 fps is 57 frames, 60 fps is 114 frames, and both last 1.90 s. The frame grid (`ce_frame_count`) follows the rate too, so `scene.time` and the animation pacing follow it -- this is not a 60 fps clip played fast or slow.
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   # requested frame rate: 30 really renders 30 fps (half the frames of 60)
@@ -237,8 +224,6 @@ The only difference from `fast_record_scene` is one thing: **the window must be 
 The same animation goes through live recording: a visible window pops up, it plays to completion by wall clock, and a background thread captures the screen and composites an mp4.
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene, record_scene
@@ -255,23 +240,6 @@ class RecordSceneDemo(Scene):
         win.play(sq.animate.scale(1.2), run_time=0.6)   # scale the square up
         win.play(Wait(0.5))   # wait for 1.0s
         win.close()   # close the RTM window
-
-
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # live visible-window recording: pop up a window, run by real time
-
-
-# ===== Parameters that produce no video: count_only / segment / overwrite / cleanup / verbose ==
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
-    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
-    except FileExistsError as exc:
-        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 What this code does: the scene content is the same as before (the label is swapped to `record_scene = live window`), but the recording goes through `record_scene` — you will see the window really pop up and play the animation to the end, the console prints `[Record] Recording to ... at 60 fps`, and at the end it reports `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -281,8 +249,6 @@ The output video's timing matches real playback.
 <video src="assets/RTM output/05-RTM-Record-and-Window-Options-record_scene.mp4" controls width="560"></video>
 
 > Note: `record_scene` captures **frame by frame** — the render thread reads the framebuffer once per drawn frame and pipes it straight to the encoder, so the frame count matches offline rendering (measured on this machine: 114 frames / 1.90s, the same length as the offline clip above). It needs a visible window and plays in real time; for frame-exact, headless output use `fast_record_scene`.
->
-> For frame-level reproducible output, use `fast_record_scene`.
 
 ### Encoder options (`encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device`)
 
@@ -328,7 +294,7 @@ records also skip the window present (`RTM_NO_PRESENT`, on by default on macOS).
 
 - **`RTM_MAC_VT=0`** returns to the x264 pipe; the encoder options above configure the pipe and do
   not apply to VideoToolbox.
-- **`RTM_VT_BITRATE`** (default `12000000`) sets the media engine's target bitrate.
+- **`RTM_VT_BITRATE`** (integer bits/s, default `12000000`, i.e. 12 Mbit/s) sets the media engine's target bitrate.
 - A build without `Vulkan_VTStart` (an old dylib) or a machine without a hardware encoder
   **falls back** to the pipe automatically.
 - Regression check: `python scripts/bench/mac_vt_verify.py` (frozen hold 240 frames, present vs
@@ -336,7 +302,7 @@ records also skip the window present (`RTM_NO_PRESENT`, on by default on macOS).
 
 ### Runtime switches (diagnostics / static layer / compile popup)
 
-These are environment variables, not arguments; any non-empty value turns them on.
+These are environment variables, not arguments; use the values in the table below.
 
 | Variable | Default | Effect |
 | --- | --- | --- |
@@ -351,12 +317,14 @@ These are environment variables, not arguments; any non-empty value turns them o
 #### `RTM_DIAGNOSTICS=1`: one line per `play`
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `240f` / `1.79s` | frames and wall time of this `play` |
+| `240f` / `4.04s` | frames and wall time of this `play` |
+| `render=15.3ms` | average per-frame render time (`tl.render_at`: scene evaluation + drawing) |
+| `write=1.5ms` | average per-frame write time (readback / encoder feed / BMP write) |
 | `static=on` / `off` | whether the static layer was active |
 | `mesh=0v` | vertex count of the largest 3D mesh batch in this `play` |
 | `tex_uploads` | textures uploaded during this `play` |
@@ -437,11 +405,8 @@ After the window is created, `win.scene = self` binds the manim scene to it, `wi
 The two clips request one size each (960×540 / 1080×1080) and the output is exactly those sizes -- the window no longer decides the output size, and visibility only decides whether a window pops up. The 1:1 clip also demonstrates the new aspect rule: `frame_width` becomes 8, and centring / `to_edge(UP)` still land where ManimCE puts them.
 
 ```python
-import sys
-
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
     SIZE = "MLWindow(960, 540)"   # the window size IS the output size (even side, 320-7680)

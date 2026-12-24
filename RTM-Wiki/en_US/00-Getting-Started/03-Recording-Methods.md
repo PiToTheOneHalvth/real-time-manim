@@ -67,11 +67,11 @@ record_scene(Demo, "demo_live.mp4")# pop the window and play live, recording to 
 
 **What you'll see**: a real window pops up and plays the animation to the end (`[Record] Recording to ... at 60 fps` to start, `[Record] Captured N frames in X.Xs ... encoding ...` to finish). The recorded mp4's duration matches the real playback.
 
-> Note: `record_scene` captures **frame by frame** — the render thread reads the framebuffer once per drawn frame and pipes it straight to the encoder, so the frame count matches offline rendering (measured on this machine: 114 frames / 1.90s, the same length as the offline clip above). It needs a visible window and plays in real time; for frame-exact, headless output use `fast_record_scene`.
+> Note: `record_scene` captures **frame by frame** — the render thread reads the framebuffer once per drawn frame and pipes it straight to the encoder, so the frame count matches offline rendering (measured on this machine: 150 frames / 2.50s, the same length as the offline clip above). It needs a visible window and plays in real time; for frame-exact, headless output use `fast_record_scene`.
 
 ## 3. `FramePreview` — frame preview (scrub, no video)
 
-Pops up a **static window + a control bar** that plays nothing by default. Type any frame number or time into the control bar and that frame **immediately** appears in the window — no replaying from frame 0, no pre-rendering the whole video.
+Pops up a **static window + a control bar** that plays nothing by default. Drag the slider (or switch to input mode, type a frame number/time, or type in the terminal) and that frame **immediately** appears in the window — no replaying from frame 0, no pre-rendering the whole video.
 
 Take the file from section 1, replace the last line `fast_record_scene(Demo, "demo.mp4")` with the snippet below (leave the `Demo` scene as is), and add an import at the top of the file:
 
@@ -81,7 +81,7 @@ from real_time_manim import FramePreview   # add at the top of the file
 FramePreview(Demo).run()   # open the frame preview window (default: slider)
 ```
 
-**What you'll see**: a video window with a 64 px hard-edged monochrome control bar tucked right beneath it (transparent-white RTM mark, square scrubber, white SAVE PNG, dark QUIT), and its bottom row shows `Frame 0 / 150  ·  t = 0.000 s` live plus the PNG destination `SAVE → <out_dir>` on the right. Drag the bar to sample any frame; in text-box mode (`controls="input"`, a text box plus Jump / Save PNG / Quit) you can type:
+**What you'll see**: a video window with a 64 px hard-edged monochrome control bar tucked right beneath it (transparent-white RTM mark, square scrubber, white SAVE PNG, dark QUIT), and its bottom row shows `Frame 0 / 150  ·  t = 0.000 s` live plus the PNG destination `SAVE → <out_dir>` on the right. Drag the scrubber to sample any frame; slider mode also supports the keyboard (`←/→` step, `Space` play, `S` save PNG, `Q` quit). In text-box mode (`controls="input"`, a text box plus Jump / Save PNG / Quit) you can type:
 
 | Input | Meaning |
 | --- | --- |

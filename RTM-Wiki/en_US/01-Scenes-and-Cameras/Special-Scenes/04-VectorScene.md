@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 The same scene run twice with only the `basis_vector_stroke_width` constructor parameter swapped: `Create` the grid first, then switch to drawing axes, and finally put the basis vectors on screen to see the stroke-width difference.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
@@ -52,6 +53,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class PlaneAxesBase(VectorScene):
     STROKE = 6.0   # subclasses lower it to see the basis vectors get thinner
@@ -112,8 +114,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 On one grid: `add_vector` adds a yellow vector that enters automatically, while `get_vector` builds another one that you `self.add` by hand.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
@@ -123,6 +126,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class VectorAddDemo(VectorScene):
     def construct(self):
@@ -179,8 +183,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 One vector does three things in turn: write the column matrix `[2, 1]`, put on a label with `label_vector` (a single character typeset as a letter with an arrow), and build another label at the tip with `get_vector_label` and add it by hand.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
@@ -190,6 +195,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class VectorLabelDemo(VectorScene):
     def construct(self):
@@ -254,8 +260,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 On one screen, first the basis vectors + labels in the default colors (`X_COLOR` / `Y_COLOR`), then swapped to `GREEN` / `RED` for comparison.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
@@ -265,6 +272,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class BasisDemo(VectorScene):
     def construct(self):
@@ -318,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 One scene decomposing twice in a row: the integer vector `[-1, 2]` (`integer_labels=True`) and the decimal vector `[1.5, -1]` (`integer_labels=False`).
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # instantly swap the top caption text without spending animation time; opaque black backing + top z-order so grids/axes never cross the letters
@@ -329,6 +338,7 @@ def say(cap, text):   # instantly swap the top caption text without spending ani
     cap.become(Text(text, font_size=28, color=YELLOW).to_edge(UP))
     cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)   # opaque black backing covers grid lines drawn behind the caption
     cap.set_z_index(10, family=True)   # keep the caption above the grid and axes
+
 
 class CoordsDemo(VectorScene):
     def construct(self):
@@ -361,7 +371,7 @@ The second time it swaps in the decimal vector `[1.5, -1]` and turns `integer_la
 
 <video src="assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> Note: `vector_to_coords` plays two animations in a row and **has no `run_time` parameter** (the signature is fixed), roughly 6 seconds per call, which is where the whole 13-second video comes from.
+> Note: `vector_to_coords` plays several animations in sequence (the vector grows out, the component lines and labels are drawn, then the column matrix is written) and **has no `run_time` parameter** (the signature is fixed) — each call takes roughly 5–6 seconds, so a clip that calls it twice runs for a bit over 10 seconds plus the final hold.
 >
 > `clean_up=True` takes the decomposition lines and the matrix away at the end; pass `False` to keep the process on screen.
 >

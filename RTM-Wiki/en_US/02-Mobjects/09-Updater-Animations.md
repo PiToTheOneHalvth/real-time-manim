@@ -25,10 +25,13 @@ def UpdateFromFunc(mobject: Mobject, update_function: Callable[[Mobject], Any],
 A yellow dot crosses the screen. In the second play the dot moves back and `UpdateFromFunc(lab, follow)` keeps the label **right above the dot**, showing its x coordinate in real time — the callback stops as soon as the animation ends.
 
 ```python
-from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromFunc
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
@@ -87,10 +90,13 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 A blue square moves from the centre to the right over 1 second while its colour interpolates from blue to red by `alpha` — the progress itself comes from the `alpha` argument and is a definite value on every frame.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, UpdateFromAlphaFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromAlphaFunc, interpolate_color
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
@@ -141,10 +147,13 @@ def MaintainPositionRelativeTo(mobject: Mobject, tracked_mobject: Mobject,
 A small purple circle first sits above a green square; playing `MaintainPositionRelativeTo(sat, ref)` together with a rightward shift of the square keeps the offset, so the circle travels along like a satellite.
 
 ```python
-from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import MaintainPositionRelativeTo
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):

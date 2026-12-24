@@ -53,16 +53,12 @@ Polar plane: concentric circles = radius ticks, radial lines = angle ticks; supp
 `PolarPlane(size=6)` labels angles in π fractions, `add_coordinates()` adds tick numbers; `plot_polar_graph(lambda th: 2*sin(5θ))` draws a five-petal rose.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PolarDemo(Scene):
     def construct(self):
@@ -135,16 +131,12 @@ def __init__(
 After setting up the ticks on `ThreeDAxes`, place two space points `c2p(1,1,2)` / `c2p(-2,2,-3)`; `move_camera(theta=-0.6, phi=1.1)` rotates to a 3D view and the depth difference between the two points becomes immediately visible.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ThreeDAxesDemo(ThreeDScene):
     def construct(self):
@@ -199,16 +191,12 @@ What this code does:
 Draw `sin(u)*cos(v)` on the same `ThreeDAxes`; `resolution=(12, 12)` keeps the faces clearly visible; finally `move_camera` rotates to a 3D view to show the undulation.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):

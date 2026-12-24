@@ -33,13 +33,13 @@ class AddUpdaterDemo(Scene):
         self.add(sq)   #add to the scene (an object with an updater must be in the scene to be driven)
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #time-based f(mob, dt): rotate 90° per second
         sq.add_updater(spin)   #attach the updater
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #readout label
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #readout label
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #non-time-based: the label follows the square
         lbl.add_updater(val)   #appended to the end of the list by default
         lbl.add_updater(pos, index=0, call_updater=True)   #insert at the head and run once immediately on attach
         self.add(lbl)   #add the label to the scene
-        win.play(Wait(1.7))   #hold for 1 second: the square keeps rotating and the number keeps refreshing
+        win.play(Wait(1.7))   #hold for 1.7s: the square keeps rotating and the number keeps refreshing
         win.play(sq.animate.shift(RIGHT * 2.0), run_time=1.0)   #updaters keep driving during the animation
         win.play(Wait(1.6))   #wait 0.9s
         win.close()   #close the RTM window
@@ -59,7 +59,7 @@ class RemoveClearDemo(Scene):
         sq.remove_updater(spin)   #remove by the same function object
         print("updaters after remove =", len(sq.get_updaters()))   #0
         sq.add_updater(lambda m, dt: m.shift(DOWN * dt))   #attach another anonymous function: fall 1 per second
-        win.play(Wait(1.0))   #it falls
+        win.play(Wait(1.0))   #it falls for 1.0s
         sq.clear_updaters()   #clear every updater (recursive)
         print("updaters after clear =", len(sq.get_updaters()))   #0
         win.play(Wait(1.6))   #wait 0.9s

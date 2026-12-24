@@ -50,7 +50,6 @@ class CodeDemo(Scene):
         c2.scale(0.75).move_to([-3.6, -1.9, 0])
         cap2 = Text("tab_width=8, numbering from 10", font_size=18, color=GREY_B).next_to(c2, UP, buff=0.3)
         win.play(Write(c2), FadeIn(cap2), run_time=1.3)
-        win.play(Write(c2), FadeIn(cap("tab_width=8, line numbers from 10", c2)), run_time=0.7)
 
         # —— background="window" + formatter_style: a window-style background and colour scheme ——
         c3 = Code(code_string="x = [1, 2, 3]\nprint(sum(x))",

@@ -1,6 +1,6 @@
 # Installation
 
-This page walks you through installing every dependency of real-time-manim. RTM runs on **Windows 10/11**, **macOS** and **Linux** (X11, or a Wayland desktop through XWayland). The wheel is platform-specific and ships the native library on Windows and on Linux x86-64; on macOS — and on any platform without a wheel — you build it once, as shown below. Python 3.11 or later is required.
+This page walks you through installing every dependency of real-time-manim. RTM runs on **Windows 10/11**, **macOS** and **Linux** (X11, or a Wayland desktop through XWayland). Packages are platform-specific: the Windows and macOS (Apple Silicon) wheels bundle the native library; on Linux, PyPI installs from the sdist, which already contains a prebuilt x86-64 `vulkan_core.so` (a Linux x86-64 wheel is also attached to each GitHub Release); other platforms or architectures build it once as shown below. Python 3.11 or later is required.
 
 Once everything here is installed, read [Quickstart](02-Quickstart.md) to render your first animation.
 
@@ -68,7 +68,7 @@ macOS has no native Vulkan; RTM runs through **MoltenVK** (a Vulkan → Metal tr
 brew install molten-vk   # install MoltenVK with Homebrew
 ```
 
-PyPI publishes a prebuilt macOS arm64 wheel, which `pip install` uses directly. If pip falls back to the sdist (Intel Mac, or an unmatched platform tag), the sdist ships the native sources plus a prebuilt `vulkan_core.dylib` and builds the wheel locally. On Apple Silicon, if that build fails, retry with this environment variable:
+PyPI publishes a prebuilt macOS arm64 (Apple Silicon) wheel, which `pip install` uses directly. On an Intel Mac or with an unmatched platform tag, pip may fall back to the sdist: the sdist ships the native sources plus a prebuilt arm64 `vulkan_core.dylib`, so Apple Silicon can build the wheel locally; on an Intel Mac rebuild the x86_64 `vulkan_core.dylib` with `bash native/build_mac.sh` before installing. On Apple Silicon, if that build fails, retry with this environment variable:
 
 ```bash
 MACOSX_DEPLOYMENT_TARGET=12 python3 -m pip install real-time-manim
@@ -92,8 +92,7 @@ sudo dnf install vulkan-loader libxcb
 sudo pacman -S vulkan-icd-loader libxcb
 ```
 
-The Linux x86-64 wheel already carries `vulkan_core.so` — there is no build step. Build the shared
-object only on another architecture, or when working on the renderer itself:
+There is no Linux wheel on PyPI yet: `pip install` uses the sdist, which already carries a prebuilt x86-64 `vulkan_core.so`, so installing the runtime libraries above is enough — no build step. Each GitHub Release also attaches a Linux x86-64 wheel. Build the shared object only on another architecture, or when working on the renderer itself:
 
 ```bash
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # compiler + headers
@@ -187,7 +186,7 @@ If it works, `hello.mp4` appears in the project directory and the console prints
 
 | Error | Cause | Fix |
 | --- | --- | --- |
-| `FileNotFoundError: vulkan_core.dll not found...` | Missing native library | Windows: reinstall the wheel; macOS: run `bash native/build_mac.sh`, then reinstall |
+| `FileNotFoundError: vulkan_core.dll / .so / .dylib not found...` | Missing native library | Windows / Linux: reinstall the package (on Linux you can also run `bash native/build_linux.sh --install`); macOS: run `bash native/build_mac.sh`, then reinstall |
 | `RuntimeError: Vulkan_Init failed` | Vulkan device/driver initialization failed | Update the GPU driver (macOS: confirm `brew install molten-vk` succeeded) |
 | `[Record] ffmpeg not found` | ffmpeg is not on the PATH | Install ffmpeg as in section 4 |
 | `latex error converting to dvi` | Used `Tex`/`MathTex` without LaTeX | Install LaTeX, or install typst for `MathTex` (section 3) |

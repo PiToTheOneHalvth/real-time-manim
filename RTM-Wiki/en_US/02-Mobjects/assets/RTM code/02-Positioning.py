@@ -18,9 +18,9 @@ os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5)))
 
 from real_time_manim import (
-    Scene, Square, Dot, VGroup, ScreenRectangle,
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
     BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
-    UP, DOWN, LEFT, RIGHT, UR, DL, FadeIn,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 from real_time_manim.record import fast_record_scene
@@ -89,6 +89,9 @@ class EdgeCornerDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # create an RTM window
         win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
+        title = Text("to_edge / to_corner", font_size=26, color=YELLOW)
+        title.to_corner(UL, buff=0.15)   # top-left title, clear of the top square and frame
+        win.play(Write(title), run_time=1.0)
         frame = ScreenRectangle(height=6.8, color=GREY)   # a hint at the frame border
         self.add(frame)   # add it to the scene
         top = Square(color=RED, side_length=0.9)   # the square on the top edge
@@ -100,9 +103,14 @@ class EdgeCornerDemo(Scene):
         side.shift(UP * 1.2)   # raise it a little first
         side.to_edge(LEFT, buff=0.3)   # snap to the left edge: the y coordinate is unaffected
         corner.to_corner(UR, buff=0.5)   # snap to the top-right corner, margin 0.5
+        l_top = Text("top: to_edge(UP, buff=0.3)", font_size=20, color=RED).next_to(top, DOWN, buff=0.2)
+        l_bottom = Text("bottom: to_edge(DOWN, buff=0.3)", font_size=20, color=BLUE).next_to(bottom, UP, buff=0.2)
+        l_side = Text("left: to_edge(LEFT, buff=0.3)", font_size=20, color=GREEN).next_to(side, RIGHT, buff=0.25)
+        l_corner = Text("top-right: to_corner(UR, buff=0.5)", font_size=20, color=YELLOW).next_to(corner, LEFT, buff=0.25)
         self.add(top, bottom, side, corner)   # add them all to the scene
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   # fade in the four squares
-        win.play(Wait(1.6))   # pause 1.0s
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner),
+                 FadeIn(l_top), FadeIn(l_bottom), FadeIn(l_side), FadeIn(l_corner), run_time=1.2)   # fade in the four squares with their labels
+        win.play(Wait(2.2))
         win.close()   # close the RTM window
 
 

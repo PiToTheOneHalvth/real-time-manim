@@ -57,8 +57,11 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 The four most-used parameters in one go: data range `[-4,4]`, total length `8`, with an arrow and with numbers; the red dot moves along the axis with `n2p`.
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
@@ -116,8 +119,11 @@ A number line specialised for the `[0, 1]` interval; it is a `NumberLine` subcla
 The defaults work straight away: 0~1 filling 10 units, a 0.1 tick step, one-decimal labels, and elongated ticks at both ends.
 
 ```python
-from real_time_manim import Scene, UnitInterval, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):

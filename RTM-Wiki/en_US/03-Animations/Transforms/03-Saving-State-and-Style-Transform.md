@@ -42,8 +42,6 @@ An animation wrapper for in-place scaling (equivalent to `ApplyMethod(m.scale, f
 Page-specific sample (`assets/RTM code/03-Saving-State-and-Style-Transform.py`): first `sq.save_state()`, then use `.animate` to turn the square purple and enlarge it, and `Restore` with `run_time` / `rate_func` puts it back; `ScaleInPlace` uses the two non-default factors 1.8 / 0.6 to show in-place enlargement and shrinking.
 
 ```python
-import os
-
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -58,9 +56,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
-# Restore / ScaleInPlace are not in RTM's export list; import them from real_time_manim with the bundled ManimCE; tested and working
 from real_time_manim import Restore, ScaleInPlace
 from real_time_manim.vulkan_bind import (
     MLWindow,
@@ -70,8 +66,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
     def construct(self):
@@ -114,15 +108,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # param win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 What this code does: it first builds a blue square and calls `save_state()` while it is still "normal"; then uses `.animate` to turn it purple and enlarge it 1.8x (the messing-up phase); then a single `Restore(sq)` brings the square back to its archived size, colour and position. The third segment uses `ScaleInPlace` on green text, first enlarging it 1.8x and then shrinking it to 0.6x — the factor is written straight into the argument, so you never compute the target size yourself.

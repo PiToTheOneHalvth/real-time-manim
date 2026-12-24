@@ -28,13 +28,12 @@ Of the five parameters only `random_seed` is directly visible: change just that 
 
 ```python
 import random
-
 from real_time_manim import (
     Scene,
-    Square, Text, VGroup,
+    Square, Text, MathTex, VGroup,
     BLUE, RED, GREEN, YELLOW, WHITE,
     UP, DOWN, LEFT, RIGHT,
-    FadeIn,
+    FadeIn, Create, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -93,7 +92,13 @@ def tear_down(self) -> None:
 The square prepared in `setup` is drawn in `construct`, which proves `setup` really runs first; the print in `tear_down` shows up when the scene wraps up.
 
 ```python
-from real_time_manim import Scene, Square, Text, MathTex, Create
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -113,13 +118,13 @@ class LifeDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-What this code does: `setup()` creates a blue square and keeps it on `self.square`; `construct()` opens an RTM window, puts a title line up, then draws that square with `Create` and finally waits 0.5 seconds to finish.
+What this code does: `setup()` creates a blue square and keeps it on `self.square`; `construct()` opens an RTM window, puts a title line up, then draws that square with `Create` and finally waits 1.6 seconds to finish.
 
 That the square can be drawn proves `setup()` runs before `construct()`. `tear_down()` runs when the scene wraps up and prints `tear_down ran` to the console — run it once to verify. The arrow in the title is rendered with `MathTex(r"\text{setup} \to \text{construct}")`: RTM auto-routes it to its built-in Typst typesetter (no LaTeX install needed).
 
 <video src="assets/RTM output/01-Scene-Basics-life.mp4" controls width="560"></video>
 
-> Note: `MLWindow(1920, 1080)` is forcibly corrected to 1920×1080 and prints a hint line; this is not an error, and you don't need to change the size.
+> Note: `MLWindow(w, h)` uses the size you pass; a legal but untested combination prints one notice line, and an out-of-range size raises `OutputFormatError`.
 >
 > Put any preparation shared by several scenes in `setup()` — RTM added a dedicated lifecycle call for it, and `MovingCameraScene`'s viewfinder `self.camera.frame` is created in `setup()`.
 
@@ -156,7 +161,13 @@ def time(self) -> float: ...
 The square moves and time passes while the label refreshes every frame — direct evidence that `self.time` accumulates with emitted frames.
 
 ```python
-from real_time_manim import Scene, Square, Text, UP, DOWN, RIGHT, linear
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TimeDemo(Scene):

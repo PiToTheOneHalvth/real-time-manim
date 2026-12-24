@@ -62,7 +62,7 @@ class LabelDemo(Scene):
         l5 = Label(Text("hi", color=YELLOW, font_size=40),
                    label_config={"color": RED})   # the "label" parameter given a Mobject: config is ignored
         l5.move_to([-0.6, -1.0, 0])
-        cap5 = Text("Label(Text(...))  config ignored", font_size=18, color=GREY_B).next_to(l5, DOWN, buff=0.3)
+        cap5 = Text("Label(Text(...))  config ignored", font_size=20, color=GREY_B).next_to(l5, DOWN, buff=0.3)
         win.play(FadeIn(l5), FadeIn(cap5), run_time=1.0)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window

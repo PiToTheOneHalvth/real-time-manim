@@ -42,8 +42,6 @@ FadeToColor(mobject, color, **kwargs)
 Page-specific sample (`assets/RTM code/03b-Shrink-and-Recolor.py`): after `ShrinkToCenter` collapses the object into the centre, a `self.remove(word)` line follows immediately (showing it is not a remover); `FadeToColor` fades the same piece of text to two different target colours (white → red → yellow).
 
 ```python
-import os
-
 from real_time_manim import (
     GREY_B,
     ORANGE,
@@ -57,9 +55,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    FadeToColor, ShrinkToCenter,
 )
-# ShrinkToCenter / FadeToColor are not in RTM's export list; import them from real_time_manim with the bundled ManimCE; tested and working
 from real_time_manim import FadeToColor, ShrinkToCenter
 from real_time_manim.vulkan_bind import (
     MLWindow,
@@ -68,8 +64,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
 
 class Page_03b_Shrink_and_Recolor(Scene):
     def construct(self):
@@ -103,15 +97,6 @@ class Page_03b_Shrink_and_Recolor(Scene):
         win.play(Wait(0.9))
         win.play(FadeOut(VGroup(title, lab2, msg)), run_time=1.2)
         win.close()                                 # param win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03b_Shrink_and_Recolor,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03b-Shrink-and-Recolor.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 What this code does: the first segment writes `Bye`, then plays `ShrinkToCenter` — the text shrinks to 0 about its own centre and vanishes; the following `self.remove(word)` line demonstrates "it is not a remover": without that line the object would still sit in the scene taking up room.

@@ -1,6 +1,6 @@
-# Screen frames and the branded banner
+# Screen frames
 
-Layout mock-up rectangles and the official Manim logo banner — the low-frequency visual objects in `frame.py` / `logo.py`.
+Layout mock-up rectangles — the low-frequency visual objects in `frame.py`.
 
 ## Parameters
 
@@ -24,8 +24,10 @@ def ScreenRectangle(aspect_ratio: float = 16.0 / 9.0, height: float = 4,
 Two 16:9 screen rectangles side by side; setting the right one's `aspect_ratio` to 1.0 keeps the height and shrinks the width to equal the height.
 
 ```python
-from real_time_manim import Scene, ScreenRectangle, \
-    BLUE, GREEN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Square, Text, ScreenRectangle, FullScreenRectangle,
+    BLUE, GREEN, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScreenRectDemo(Scene):
@@ -71,8 +73,10 @@ def FullScreenRectangle(**kwargs: Any) -> None
 A semi-transparent black mask is laid over a scene of white text and a square, dimming everything; `remove` takes the mask off and restores it.
 
 ```python
-from real_time_manim import Scene, Square, Text, FullScreenRectangle, \
-    BLUE, WHITE, BLACK, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Square, Text, ScreenRectangle, FullScreenRectangle,
+    BLUE, GREEN, WHITE, BLACK, UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FullScreenDemo(Scene):
@@ -94,73 +98,13 @@ class FullScreenDemo(Scene):
 
 What this code does: the white text and blue square fade in first, then a `FullScreenRectangle(fill_opacity=0.7, color=BLACK)` fades in — it covers the whole screen automatically (no size calculation needed), dimming everything to 30% brightness.
 
-After pausing 0.4 seconds to see the effect, `self.remove(mask)` takes the mask off and restores the original. This is the standard way to do a "dim for a transition".
+After pausing 0.9 seconds to see the effect, `self.remove(mask)` takes the mask off and restores the original (then it holds 1.6 seconds to show the restored picture). This is the standard way to do a "dim for a transition".
 
 <video src="assets/RTM output/11-Screen-Frame-and-Banners-fullscreen.mp4" controls width="560"></video>
 
 > Note: the mask is built to the **frame size** (`frame_height`/`frame_width`), unlike `ScreenRectangle`; `remove` takes it off instantly, so to fade it out animate its `fill_opacity`.
 >
 > If you `add` several masks on top of each other, the last one added draws on top.
-
-### ManimBanner
-
-```python
-def ManimBanner(dark_theme: bool = True)
-def create(run_time: float = 2) -> AnimationGroup
-def expand(run_time: float = 1.5, direction: str = "center") -> Succession
-def scale(scale_factor: float, **kwargs: Any) -> Self
-```
-
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `dark_theme` | `bool` | `True` | `True` dark theme (light text), `False` light theme (dark text) |
-| `run_time` | `float` | `2` / `1.5` | animation duration of `create` / `expand` |
-| `direction` | `str` | `"center"` | the direction the `expand` icon yields to. **Only** `"left"` / `"right"` / `"center"` are accepted; any other value raises `ValueError` |
-| `scale_factor` | `float` | — | scale multiplier |
-
-> **Returns**: `create` returns an `AnimationGroup` (the logo shape spinning in plus the letter `M` fading in; it is an override of `Create`, so both `banner.create()` and `Create(banner)` work); `expand` returns a `Succession` (it expands the icon-only logo into the full "manim" banner, and only after expanding is the `anim` letter group `add`ed); `scale` is an overridden version: it additionally records `self.scale_factor` and scales the not-yet-mounted `anim` letter group in step, keeping the spacing correct when `expand()` runs — **you must use this version, don't go around it**. Common attributes: `M`, `circle`, `square`, `triangle`, `shapes`, `anim` (appears only after expanding), `font_color`, `scale_factor`.
-
-#### Sample: create → expand → an illegal direction
-
-A dark-theme banner scaled 0.8 at the bottom: `create` plays the logo entrance and `expand` expands it into the full wordmark; then a `try` demonstrates an illegal `direction` raising `ValueError`, and finally the `anim` attribute is printed to confirm it is mounted after expanding.
-
-```python
-from real_time_manim import Scene, ManimBanner, \
-    DOWN, FadeIn
-from real_time_manim.vulkan_bind import MLWindow, Wait
-
-class BannerDemo(Scene):
-    def construct(self):
-        win = MLWindow(1920, 1080)   # create an RTM window
-        win.scene = self   # bind the manim scene named "self" to the RTM window named "win"
-        banner = ManimBanner(dark_theme=True)   # dark-theme banner
-        banner.scale(0.8)   # must use the overridden scale: it scales the not-yet-mounted letter group in step
-        banner.to_edge(DOWN, buff=0.8)   # put it at the bottom
-        print("font_color =", banner.font_color, "| scale_factor =", banner.scale_factor)   # common attributes
-        self.add(banner)   # add to the scene
-        cap = Text("ManimBanner: ManimCE's own banner; the letters spell Manim", font_size=22,
-                   color=GREY_B).to_edge(UP)   #say what this banner is -- not a plug
-        self.add(cap)
-        win.play(banner.create(run_time=2.0))   #the logo spins in; the letter M fades in
-        win.play(banner.expand(run_time=1.7, direction="center"))   #expand to the full "manim" banner
-        try:
-            banner.expand(direction="up")   # an illegal direction raises ValueError
-        except ValueError as exc:
-            print("expand illegal direction ->", str(exc)[:50])
-        print("anim attribute =", getattr(banner, "anim", None) is not None)   # anim is mounted only after expanding
-        win.play(Wait(1.6))   # pause 0.9s
-        win.close()   # close the RTM window
-```
-
-What this code does: the dark-theme `ManimBanner` is first `scale(0.8)`d (the overridden version is required, otherwise `expand`'s spacing is wrong) and placed at the bottom; `banner.create(run_time=1.2)` plays the entrance — the logo shape spins in and the letter `M` fades in; then `expand(run_time=1.0, direction="center")` makes the icon yield and expands it into the full "manim" wordmark.
-
-Finally a `try` runs an illegal `expand(direction="up")` and the console prints the `ValueError` message (only `left/right/center` are accepted); the `anim` attribute prints `True` — the letter group is mounted only after expanding.
-
-<video src="assets/RTM output/11-Screen-Frame-and-Banners-banner.mp4" controls width="560"></video>
-
-> Note: `create` then `expand` is the officially recommended order (`expand` assumes the logo is already on screen); doing expand first shows the icon yielding before it has even entered.
->
-> `banner.scale(...)` must use the banner's own overridden version (it scales the not-yet-mounted `anim` group in step); calling `Mobject.scale(banner, ...)` directly will misalign the letter spacing during expansion.
 
 ---
 

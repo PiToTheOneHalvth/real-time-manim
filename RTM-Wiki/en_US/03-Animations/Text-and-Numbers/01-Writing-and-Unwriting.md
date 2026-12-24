@@ -92,8 +92,6 @@ It is meant to appear "one word at a time", but the upstream source is annotated
 The page clip demonstrates AddTextLetterByLetter → RemoveTextLetterByLetter in that order, one segment each, with every parameter labelled on screen.
 
 ```python
-import os
-
 import numpy as np
 from real_time_manim import (
     BLUE,
@@ -116,8 +114,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  used by __main__ at the end of the file
-
 
 class Page_01_Writing_and_Unwriting(Scene):
     def construct(self):
@@ -183,13 +179,6 @@ class Page_01_Writing_and_Unwriting(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01_Writing_and_Unwriting,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Writing-and-Unwriting.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 What this code does: it writes the title first, then demonstrates two typing segments.

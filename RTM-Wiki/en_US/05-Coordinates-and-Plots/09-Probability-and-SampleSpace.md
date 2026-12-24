@@ -58,11 +58,12 @@ A 2D rectangular "sample space" block (the box used in probability videos); it c
 
 ```python
 import numpy as np
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class VerticalDemo(Scene):
     def construct(self):
@@ -108,12 +109,12 @@ What this code does:
 `divide_horizontally` is the horizontal version of the same logic; the result is stored in `grid.horizontal_parts`. The sample gives only `[0.4, 0.25]`; the remaining 0.35 is filled in as a third block automatically.
 
 ```python
-import numpy as np
-from real_time_manim import (
+from real_time_manim import (  # noqa: E402
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class HorizontalDemo(Scene):
     def construct(self):

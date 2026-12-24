@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 A small yellow square (a submobject) nested inside a big blue square: `set_color(ORANGE)` by default changes the whole group including submobjects; `set_color(GREEN, family=False)` changes only the group's own attributes — the submobject stays orange (the group itself is not drawn, so the picture does not change).
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 Four rows of small shapes, one method each: linear gradient (blue→red, green→purple) and radial gradient (white inside / blue outside, yellow inside / red outside) — each row takes its colors from the submobjects' order or distance from the centre.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 Two blue squares: the left one's `fade_to(RED, 0.7)` blends it toward red; the right one's `fade(darkness=0.6)` fades it (`get_color` is still blue).
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 A red square `match_color`s the green square's color; a white text has only its first two letters colored red, and `to_original_color()` clears the glyphs' individual colors in one go.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 Two overlapping red and blue squares: by default the blue one added later is on top; after `zA.set_z_index(2)` the red one overtakes it; then `set_z(3.0)` on the blue one followed by `set_z_index_by_z_Point3D()` sets its level to 3 from its z coordinate, and it covers the red one again.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 White text on a striped background: one block behind the whole word via `add_background_rectangle`; the letters `A B` each get their own via variant two; the two circles each get their own via variant three — everything on the busy background is readable.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #create an RTM window
         win.scene = self   #bind the manim window named "self" to the RTM window named "win"
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #three colored vertical bars
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   #busy background
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #white text
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   #put a semi-transparent black block behind it
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #fade in the background and the text together
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #give each letter its own block
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #give each member with vertices its own block
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #fade in the two groups
-        win.play(Wait(1.6))   #wait 0.9s
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   #close the RTM window
 ```
 
-What this code does: three red, blue and green vertical bars are laid down as a "busy background", then the white text `READABLE` goes on top — it has a semi-transparent black block behind it (`add_background_rectangle`), so the parts crossing the bright stripes are still clearly readable; the `A B` in the middle uses variant two, with a block behind **each letter**; the two circles at the bottom use variant three, backing every member of the family that has vertices. All three ways are shown at once, and each has the effect of "a dark backdrop making the foreground pop out".
+What this code does: a top title first says this section is about the three `add_background_rectangle` variants; then three red, blue and green vertical bars are laid down as a "busy background", with the white text `READABLE` on top — it has a black block behind it (`add_background_rectangle(color=BLACK, opacity=0.95)`), so the parts crossing the bright stripes stay clearly readable; the `A B` in the middle uses variant two `add_background_rectangle_to_submobjects`, with a block behind **each letter**; the two circles at the bottom use variant three `add_background_rectangle_to_family_members_with_points`, backing every member of the family that has vertices. Three lines of caption at the bottom (`1.` / `2.` / `3.`) map each call to its objects, and the backdrop's role is to make the foreground pop out over a busy background.
 
 <video src="assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

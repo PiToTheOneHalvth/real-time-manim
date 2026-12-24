@@ -21,9 +21,9 @@ Three shapes added one by one, so who covers whom is obvious at a glance; an obj
 ```python
 from real_time_manim import (
     Scene,
-    Square, Circle, Triangle, Text,
-    BLUE, RED, GREEN, YELLOW, WHITE,
-    UP, RIGHT,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
     FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -67,7 +67,13 @@ def remove(self, *mobjects: Mobject) -> Self:
 The circle covers the square; `remove` the circle and the square underneath shows through.
 
 ```python
-from real_time_manim import Scene, Square, Circle, BLUE, RED
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveDemo(Scene):
@@ -83,7 +89,7 @@ class RemoveDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-What this code does: it first puts the square and the circle into the scene (circle added later, covering the square) and waits 0.5 seconds so you can see the occlusion; then `remove` takes the circle off screen — the covered blue square is immediately fully revealed — and it waits another 0.5 seconds to finish.
+What this code does: it first puts the square and the circle into the scene (circle added later, covering the square) and waits 1.0 seconds so you can see the occlusion; then `remove` takes the circle off screen — the covered blue square is immediately fully revealed — and it waits another 1.6 seconds to finish.
 
 `remove` takes effect immediately and needs no animation.
 
@@ -106,7 +112,13 @@ def clear(self) -> Self:
 After clearing the screen, a new title is put up, just like turning a page.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, YELLOW, GREEN, LEFT, RIGHT, UP
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ClearDemo(Scene):
@@ -123,7 +135,7 @@ class ClearDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-What this code does: it first puts up a square, a circle and a yellow title and waits 0.5 seconds to see the content; then `clear()` takes everything off screen at once (clearing the foreground list too), puts up a new green title and waits 0.5 seconds — the screen goes from "three objects" to "one title", which is one page turn.
+What this code does: it first puts up a square, a circle and a yellow title and waits 1.0 seconds to see the content; then `clear()` takes everything off screen at once (clearing the foreground list too), puts up a new green title and waits 1.6 seconds — the screen goes from "three objects" to "one title", which is one page turn.
 
 <video src="assets/RTM output/02-Displaying-Content-clear.mp4" controls width="560"></video>
 
@@ -150,7 +162,13 @@ def remove_foreground_mobject(self, mobject: Mobject) -> Scene:
 A square changes layer and a big circle sweeps across the demo label `front` below the title: first see "who is on top" change with `bring_to_front` / `bring_to_back`, then see how the label, once registered as foreground, covers the big circle and, once unregistered, is covered by it again; the page title `z-order` stays at the top and is never covered by the circle.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, BLUE, RED, GREEN, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZorderDemo(Scene):
@@ -216,7 +234,13 @@ def get_mobject_family_members(self) -> list[Mobject]:
 The triangle is swapped for a square in place while the red dot next to it stays put — same draw order, one slot swapped.
 
 ```python
-from real_time_manim import Scene, Square, Triangle, Dot, GREEN, ORANGE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene,
+    Square, Circle, Triangle, Dot, Text,
+    BLUE, RED, GREEN, YELLOW, ORANGE, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ReplaceDemo(Scene):

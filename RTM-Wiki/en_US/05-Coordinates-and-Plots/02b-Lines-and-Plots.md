@@ -47,8 +47,11 @@ The general version behind the two methods above: draw a line from axis number `
 Three kinds of guide line drawn one after another on the same coordinate system: a blue vertical dashed line from the x axis to a point, a grey pair of horizontal and vertical lines, and a green **solid** line from the y axis to a point (the general version with `line_func=Line`).
 
 ```python
-from real_time_manim import Scene, Axes, Dot, Line, Text, \
-    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GuideLinesDemo(Scene):
@@ -116,8 +119,11 @@ Draws a line graph from **discrete data points** (not function sampling): each p
 Four discrete data points joined into a golden polyline (stroke width 4), then the vertex dots fade in — the "corner" between the two segments is the data point itself.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, GOLD_E, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LineGraphDemo(Scene):

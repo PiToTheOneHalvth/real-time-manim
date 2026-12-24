@@ -1,6 +1,6 @@
 # RTM-Wiki (English manual)
 
-An English manual snapshot for Real-Time-Manim (RTM): **123 pages**, 9 chapters, **354** distinct sample clips.
+An English manual snapshot for Real-Time-Manim (RTM): **123 pages**, 9 chapters, **352** distinct sample clips (**353** video embeds across the pages).
 
 Every API gets its own section, each with a sample video; the parameter tables spell out "what you may pass / what you should not / why it has no effect".
 
@@ -39,14 +39,14 @@ Inside a chapter:
 
 ## How to produce the samples
 
-The sample scripts depend only on RTM itself (`fast_record_scene` renders offline, no window needed):
+The sample scripts depend only on RTM itself (`fast_record_scene` renders offline, showing no visible window):
 
-```powershell
+```bash
 # one page: render every sample on the page and concatenate them into the page's video (written to assets/RTM output/)
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py"
 
 # render a single sample
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py" decimal
 ```
 
 - Output defaults to **1920×1080@60** (`MLWindow(w, h, fps=)` chooses another: any even 320–7680 px side, integer 1–240 fps; a legal but untested pair prints one notice, an absurd value raises `OutputFormatError`);

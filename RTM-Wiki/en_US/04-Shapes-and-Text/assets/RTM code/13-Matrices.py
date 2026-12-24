@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 from real_time_manim import (
     Scene, Matrix, DecimalMatrix, IntegerMatrix, MobjectMatrix, Integer,
     get_det_text, matrix_to_tex_string, matrix_to_mobject, DecimalNumber,
-    Text, Circle, Square, Triangle, Dot, VGroup,
+    Text, MathTex, Circle, Square, Triangle, Dot, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN, DR, UL, MED_SMALL_BUFF,
     Create, FadeIn, FadeOut, Write,
@@ -129,7 +129,7 @@ class DecimalMatrixDemo(Scene):
 
         # —— element_to_mobject_config: 0 decimal places = rounded display ——
         d3 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]],
-                           element_to_mobject_config={"num_decimal_places": 0, "font_size": 40}).move_to(DOWN * 1.8)
+                           element_to_mobject_config={"num_decimal_places": 0, "font_size": 40}).move_to(LEFT * 2.6 + DOWN * 1.8)
         cap3 = Text("num_decimal_places=0", font_size=18, color=GREY_B).next_to(d3, DOWN, buff=0.35)
         win.play(Write(d3), FadeIn(cap3), run_time=1.2)   # 0 places = rounded display
 
@@ -137,8 +137,7 @@ class DecimalMatrixDemo(Scene):
         # do not swap in Text/MathTex: they want strings, while DecimalMatrix's elements are floats,
         # so Text(1.2) raises AttributeError straight away (measured).
         d4 = DecimalMatrix([[1.2, 3.4], [5.6, 7.8]], element_to_mobject=Integer,
-                           element_to_mobject_config={"font_size": 40}).move_to(DOWN * 1.8)
-        win.play(FadeOut(d3), FadeOut(cap3), run_time=0.7)
+                           element_to_mobject_config={"font_size": 40}).move_to(RIGHT * 2.6 + DOWN * 1.8)
         cap4 = Text("element_to_mobject=Integer", font_size=18, color=GREY_B).next_to(d4, DOWN, buff=0.35)
         win.play(Write(d4), FadeIn(cap4), run_time=1.2)   # switch to Integer rendering (wipes out the decimals)
         win.play(Wait(1.6))   # hold to see the result
@@ -217,16 +216,21 @@ class DetTextDemo(Scene):
 
         # —— determinant=None: only writes det(...) ——
         d0 = get_det_text(m, initial_scale_factor=1.0)   # the "matrix / initial_scale_factor" parameters
-        win.play(Write(d0), run_time=1.4)   #the matrix sits inside the parens: det( [1 2; 3 4] )
+        cap0 = Text("get_det_text(m, determinant=None): brackets only", font_size=22, color=GREY_B).to_edge(DOWN, buff=0.75)
+        win.play(Write(d0), FadeIn(cap0), run_time=1.4)   #the matrix sits inside the parens: det( [1 2; 3 4] )
 
         # —— determinant given a value: writes det(A) = value ——
         d1 = get_det_text(m, determinant=-2, initial_scale_factor=1.0)   # the "determinant" parameter
-        win.play(FadeOut(d0), Write(d1), run_time=1.4)
+        cap1 = Text("determinant=-2: appends = -2 on the right", font_size=22, color=GREY_B).to_edge(DOWN, buff=0.75)
+        win.play(FadeOut(d0), FadeOut(cap0), run_time=0.4)
+        win.play(Write(d1), FadeIn(cap1), run_time=1.2)
 
         # —— background_rect=True: pads this text with a black background ——
         d2 = get_det_text(m, determinant=-2, background_rect=True,
                           initial_scale_factor=1.4)   # the "background_rect / initial_scale_factor" parameters
-        win.play(FadeOut(d1), Write(d2), run_time=1.4)   # larger text with a background
+        cap2 = Text("background_rect=True, initial_scale_factor=1.4: shaded det, larger", font_size=22, color=GREY_B).to_edge(DOWN, buff=0.75)
+        win.play(FadeOut(d1), FadeOut(cap1), run_time=0.4)
+        win.play(Write(d2), FadeIn(cap2), run_time=1.2)   # larger text with a background
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
@@ -243,10 +247,10 @@ class TexStringDemo(Scene):
         for i, data in enumerate([np.array([[1, 2], [3, 4]]),
                                   np.array([[1, 2, 3], [4, 5, 6]])]):
             s = matrix_to_tex_string(data)   # the "matrix" parameter
-            lbl = Text(s.replace(" ", ""), font_size=20, color=TEAL).move_to([0, 0.9 - i * 1.8, 0])
-            cap = Text("matrix_to_tex_string(%d x %d)" % data.shape,
-                       font_size=18, color=GREY_B).next_to(lbl, DOWN, buff=0.25)
-            win.play(FadeIn(lbl), FadeIn(cap), run_time=1.0)   # print the string straight onto the screen
+            rendered = MathTex(s, font_size=56).move_to([0, 1.0 - i * 2.1, 0])
+            cap = Text("MathTex(matrix_to_tex_string(%d x %d))" % data.shape,
+                       font_size=22, color=GREY_B).next_to(rendered, DOWN, buff=0.35)
+            win.play(Write(rendered), FadeIn(cap), run_time=1.2)   # render the returned LaTeX with MathTex
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 

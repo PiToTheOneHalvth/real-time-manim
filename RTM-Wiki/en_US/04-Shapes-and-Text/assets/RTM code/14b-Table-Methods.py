@@ -101,7 +101,7 @@ class CreateDemo(Scene):
         t1 = Table([["a", "b"], ["c", "d"]], include_outer_lines=True,
                    element_to_mobject=Text, element_to_mobject_config={"font_size": 32})
         t1.scale(0.8).move_to([0, 0.8, 0])
-        win.play(t1.create(), FadeIn(cap("create() (default animation)", t1)), run_time=1.2)
+        win.play(t1.create(), FadeIn(cap("create() (default animation)", t1)), run_time=2.0)
 
         # —— lag_ratio / line_animation / label_animation can be replaced ——
         t2 = Table([["1", "2"], ["3", "4"]], include_outer_lines=True,

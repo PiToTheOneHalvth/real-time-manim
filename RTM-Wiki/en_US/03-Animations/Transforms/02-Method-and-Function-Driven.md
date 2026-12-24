@@ -64,8 +64,6 @@ Page-specific sample (`assets/RTM code/02-Method-and-Function-Driven.py`) covers
 - `ApplyFunction`, one segment: a pure function, copy -> new object.
 
 ```python
-import os
-
 import numpy as np
 from real_time_manim import (
     BLUE,
@@ -82,10 +80,7 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    ApplyFunction, ApplyMethod, ApplyPointwiseFunction,
 )
-# ApplyMethod / ApplyFunction / ApplyPointwiseFunction are not in RTM's export list;
-# import them from real_time_manim (= the bundled native ManimCE version); tested and win.play plays them fine
 from real_time_manim import ApplyFunction, ApplyMethod, ApplyPointwiseFunction
 from real_time_manim.vulkan_bind import (
     MLWindow,
@@ -95,8 +90,6 @@ from real_time_manim.vulkan_bind import (
     Wait,  # noqa: F401
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
 
 class Page_02_Method_and_Function_Driven(Scene):
     def construct(self):
@@ -161,15 +154,6 @@ class Page_02_Method_and_Function_Driven(Scene):
 
         win.play(FadeOut(VGroup(title, lab4, m)), run_time=1.2)
         win.close()                                 # param win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_02_Method_and_Function_Driven,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Method-and-Function-Driven.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 What this code does: the same blue square is "turned into another shape" four different ways.

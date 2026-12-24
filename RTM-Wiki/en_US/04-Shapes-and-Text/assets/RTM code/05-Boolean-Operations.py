@@ -63,8 +63,8 @@ class UnionDemo(Scene):
         win.play(FadeIn(styled), FadeIn(Text("color=GOLD stroke_width=6 fill=0.85", font_size=18, color=GREY_B).next_to(styled, DOWN, buff=0.25)), run_time=1.2)
 
         # —— the originals are unaffected: lay a / b back out as they were, for comparison ——
-        originals = VGroup(a.copy(), b.copy()).move_to([2.7, -1.7, 0])
-        win.play(FadeIn(originals), FadeIn(Text("originals a / b unchanged", font_size=18, color=GREY_B).next_to(originals, DOWN, buff=0.25)), run_time=0.6)
+        originals = VGroup(a.copy(), b.copy()).move_to([3.35, -1.7, 0])
+        win.play(FadeIn(originals), FadeIn(Text("originals a / b unchanged", font_size=18, color=GREY_B).next_to(originals, DOWN, buff=0.25)), run_time=1.2)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
@@ -82,14 +82,14 @@ class DifferenceDemo(Scene):
         clip = Square(side_length=1.4, color=RED).move_to([-3.8, 0.9, 0])
         diff = Difference(subj, clip, color=GREEN).set_fill(GREEN, 0.5).move_to([-1.0, 1.3, 0])   # the "subject / clip" parameters
         win.play(FadeIn(inputs(subj, clip)), FadeIn(diff),
-                 FadeIn(Text("Difference(circle, square)", font_size=18, color=GREY_B).next_to(diff, DOWN, buff=0.25)), run_time=0.7)
+                 FadeIn(Text("Difference(circle, square)", font_size=18, color=GREY_B).next_to(diff, DOWN, buff=0.25)), run_time=1.3)
 
         # —— swapped: square minus circle (the subtraction has a direction) ——
         subj2 = Square(side_length=1.6, color=ORANGE).move_to([2.2, 1.3, 0])
         clip2 = Circle(radius=0.85, color=TEAL).move_to([2.9, 1.3, 0])
         diff2 = Difference(subj2, clip2, color=ORANGE).set_fill(ORANGE, 0.5).move_to([4.7, 1.3, 0])
         win.play(FadeIn(inputs(subj2, clip2)), FadeIn(diff2),
-                 FadeIn(Text("Difference(square, circle)", font_size=18, color=GREY_B).next_to(diff2, DOWN, buff=0.25)), run_time=0.7)
+                 FadeIn(Text("Difference(square, circle)", font_size=18, color=GREY_B).next_to(diff2, DOWN, buff=0.25)), run_time=1.3)
 
         # —— style kwargs ——
         subj3 = Circle(radius=0.95, color=PURPLE).move_to([-4.4, -1.7, 0])
@@ -99,10 +99,10 @@ class DifferenceDemo(Scene):
                  FadeIn(Text("color=PURPLE stroke_width=6 fill=0.8", font_size=18, color=GREY_B).next_to(diff3, DOWN, buff=0.25)), run_time=1.3)
 
         # —— cut-out: when clip is entirely inside subject the result is a "hole" ——
-        ring = Difference(Circle(radius=0.95, color=RED).move_to([2.7, -1.7, 0]),
-                          Circle(radius=0.5, color=RED).move_to([2.7, -1.7, 0]),
+        ring = Difference(Circle(radius=0.95, color=RED).move_to([3.45, -1.7, 0]),
+                          Circle(radius=0.5, color=RED).move_to([3.45, -1.7, 0]),
                           color=RED).set_fill(RED, 0.7)   # the inner circle stays empty = a ring
-        win.play(FadeIn(ring), FadeIn(Text("cut out inside (ring)", font_size=18, color=GREY_B).next_to(ring, DOWN, buff=0.25)), run_time=0.7)
+        win.play(FadeIn(ring), FadeIn(Text("cut out inside (ring)", font_size=18, color=GREY_B).next_to(ring, DOWN, buff=0.25)), run_time=1.3)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
 
@@ -123,12 +123,13 @@ class IntersectionDemo(Scene):
                  FadeIn(Text("Intersection(a, b)", font_size=18, color=GREY_B).next_to(inter, DOWN, buff=0.25)), run_time=1.3)
 
         # —— three shapes: the common region is smaller ——
-        c = Circle(radius=0.85, color=TEAL).move_to([2.1, 1.4, 0])
-        d = Circle(radius=0.85, color=GREEN).move_to([3.3, 1.4, 0])
-        e = Circle(radius=0.85, color=PURPLE).move_to([2.7, 0.4, 0])
-        three = Intersection(c, d, e, color=WHITE).set_fill(WHITE, 0.8).move_to([2.7, 1.3, 0])
+        c = Circle(radius=0.95, color=TEAL).move_to([1.30, 1.45, 0])
+        d = Circle(radius=0.95, color=GREEN).move_to([2.20, 1.45, 0])
+        e = Circle(radius=0.95, color=PURPLE).move_to([1.75, 0.66, 0])
+        three = Intersection(c, d, e, color=WHITE).set_fill(WHITE, 0.8)
+        three.scale(1.8).move_to([4.85, 1.25, 0])
         win.play(FadeIn(inputs(c, d, e)), FadeIn(three),   #draw the three input circles too, or only the intersection shows
-                 FadeIn(Text("Intersection(c, d, e)", font_size=18, color=GREY_B).next_to(three, DOWN, buff=0.25)), run_time=1.3)
+                 FadeIn(Text("Intersection(c, d, e)", font_size=18, color=GREY_B).next_to(three, DOWN, buff=0.35)), run_time=1.3)
 
         # —— style kwargs ——
         a2 = Square(side_length=1.5, color=BLUE).move_to([-4.6, -1.8, 0])
@@ -140,7 +141,7 @@ class IntersectionDemo(Scene):
         # —— when there is no overlap the intersection is empty: give a small hint (an empty result draws nothing) ——
         far = Intersection(Circle(radius=0.6, color=GOLD).move_to([2.0, -1.8, 0]),
                            Circle(radius=0.6, color=GOLD).move_to([4.4, -1.8, 0]), color=GOLD)
-        win.play(FadeIn(Text("fully separated -> empty result", font_size=18, color=GREY_B).move_to([3.2, -2.6, 0])), run_time=0.5)
+        win.play(FadeIn(Text("fully separated -> empty result", font_size=18, color=GREY_B).move_to([3.2, -2.6, 0])), run_time=1.0)
         win.play(FadeIn(far.set_fill(GOLD, 0.8)), run_time=1.0)
         win.play(Wait(1.6))   # hold to see the result
         win.close()   # close the RTM window
@@ -159,14 +160,17 @@ class ExclusionDemo(Scene):
         b = Square(side_length=1.5, color=RED).move_to([-3.7, 1.2, 0])
         ex = Exclusion(a, b, color=GREEN).set_fill(GREEN, 0.5).move_to([-1.3, 1.2, 0])   # the "subject / clip" parameters
         win.play(FadeIn(inputs(a, b)), FadeIn(ex),
-                 FadeIn(Text("Exclusion(circle, square)", font_size=18, color=GREY_B).next_to(ex, DOWN, buff=0.25)), run_time=0.7)
+                 FadeIn(Text("Exclusion(circle, square)", font_size=18, color=GREY_B).next_to(ex, DOWN, buff=0.25)), run_time=1.3)
 
         # —— two circles: you get two crescents (XOR) ——
-        c = Circle(radius=0.85, color=ORANGE).move_to([2.2, 1.2, 0])
-        d = Circle(radius=0.85, color=TEAL).move_to([3.2, 1.2, 0])
-        ex2 = Exclusion(c, d, color=YELLOW).set_fill(YELLOW, 0.7).move_to([4.6, 1.2, 0])
-        win.play(FadeIn(inputs(c, d)), FadeIn(ex2),
-                 FadeIn(Text("Exclusion(circle, circle) = two crescents", font_size=18, color=GREY_B).next_to(ex2, DOWN, buff=0.25)), run_time=0.7)
+        c = Circle(radius=0.85, color=ORANGE).move_to([1.20, 1.2, 0])
+        d = Circle(radius=0.85, color=TEAL).move_to([1.80, 1.2, 0])
+        ex2 = Exclusion(c, d, color=YELLOW).set_fill(YELLOW, 0.7).move_to([4.9, 1.2, 0])
+        cap2 = VGroup(
+            Text("Exclusion(circle, circle)", font_size=18, color=GREY_B),
+            Text("= two crescents", font_size=18, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(ex2, DOWN, buff=0.25)
+        win.play(FadeIn(inputs(c, d)), FadeIn(ex2), FadeIn(cap2), run_time=1.3)
 
         # —— style kwargs ——
         a2 = Circle(radius=0.9, color=PURPLE).move_to([-4.5, -1.7, 0])

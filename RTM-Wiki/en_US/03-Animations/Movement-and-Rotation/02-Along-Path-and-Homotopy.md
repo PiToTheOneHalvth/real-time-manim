@@ -30,9 +30,12 @@ Note: it only moves the position, it does not change the orientation.
 A grey circular path is drawn first (so the trajectory is visible), and an orange dot walks a full lap along it at constant rate.
 
 ```python
-from real_time_manim import Scene, Text, Circle, Dot, GREY_B, ORANGE, YELLOW, UP, DOWN, \
-    Create, FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
 class MoveAlongPathDemo(Scene):
     def construct(self):
@@ -87,10 +90,12 @@ A yellow rectangle is remapped frame by frame by `wave(x, y, z, t)` over 2 secon
 
 ```python
 import numpy as np
-
-from real_time_manim import Scene, Text, Rectangle, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, Homotopy, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot, Rectangle,
+    GREY_B, ORANGE, YELLOW, UP, DOWN,
+    Create, FadeIn, Write, linear,
+)
+from real_time_manim.vulkan_bind import MLWindow, MoveAlongPath, Homotopy, Wait
 
 class HomotopyDemo(Scene):
     def construct(self):

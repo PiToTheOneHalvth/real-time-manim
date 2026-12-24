@@ -24,9 +24,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### Sample: font size / colour / switching environment
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -34,7 +31,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TexDemo(Scene):
     def construct(self):
@@ -84,9 +84,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### Sample: a whole formula string / colouring explicit parts / overall style
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -94,7 +91,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class MathTexDemo(Scene):
     def construct(self):
@@ -112,7 +112,7 @@ class MathTexDemo(Scene):
         m2[0].set_color(RED)
         m2[2].set_color(GREEN)
         m2[4].set_color(BLUE)
-        win.play(Write(m2), FadeIn(cap("each part coloured separately", m2)), run_time=0.8)
+        win.play(Write(m2), FadeIn(cap("each part coloured separately", m2)), run_time=1.5)
 
         # —— color / font_size: the overall style ——
         m3 = MathTex(r"\int_0^1 x^2\,dx = \frac{1}{3}", font_size=44,
@@ -143,9 +143,6 @@ def __init__(self, tex_string: str, font_size: float = 48, color: ParsableManimC
 #### Sample: a sum / colouring the whole string / enlarging the font size
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -153,7 +150,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class SingleStringDemo(Scene):
     def construct(self):
@@ -165,12 +165,12 @@ class SingleStringDemo(Scene):
         # —— takes a single string only: no part splitting, the lightest formula object ——
         s1 = SingleStringMathTex(r"\sum_{i=1}^{n} i = \frac{n(n+1)}{2}",
                                  font_size=44).move_to([0, 1.2, 0])   # the "tex_string" parameter
-        win.play(Write(s1), FadeIn(cap("SingleStringMathTex(sum)", s1)), run_time=0.8)
+        win.play(Write(s1), FadeIn(cap("SingleStringMathTex(sum)", s1)), run_time=1.5)
 
         # —— difference from MathTex: it has a single part, so you cannot fetch by part ——
         s2 = SingleStringMathTex(r"[a, b] = [c, d]", font_size=44,
                                  color=TEAL).move_to([0, -0.4, 0])
-        win.play(Write(s2), FadeIn(cap("one object for the whole string (color=TEAL)", s2)), run_time=0.8)
+        win.play(Write(s2), FadeIn(cap("one object for the whole string (color=TEAL)", s2)), run_time=1.5)
 
         # —— change font_size once more to see the scaling ——
         s3 = SingleStringMathTex(r"f(x) = e^{-x^2}", font_size=64).move_to([0, -2.2, 0])

@@ -36,7 +36,6 @@ Also note the distinction: the "default angled camera orientation" parameter in 
 
 ```python
 from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -78,7 +77,7 @@ What this code does: three contrasted segments.
 > - a frame-extraction-verified conclusion: `ThreeDCamera`'s own `phi`/`theta`/`gamma`/`zoom` constructor parameters **both take effect** under RTM and ManimCE (segment 1); what is really "stored but unused" is `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` on the `ThreeDScene` side.
 > - even so, in everyday use it is still best to explicitly call `self.set_camera_orientation(...)` in `construct` — it does not depend on the constructor chain and is the most direct and easiest to change.
 > - `shading_factor`/`default_distance` are dead parameters in 0.21, so don't bother tuning them.
-> - `MLWindow(1920, 1080)` being forcibly corrected to 1920×1080 is a normal hint.
+> - `MLWindow(w, h)` renders the size you ask for; a legal but untested combination prints one notice line, and an out-of-range size raises `OutputFormatError`.
 
 ### ThreeDCamera view parameters (get_* / set_* / get_value_trackers)
 
@@ -105,8 +104,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### Sample: get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -175,8 +172,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### Sample: add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,
@@ -237,8 +232,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### Sample: project_point / project_points, exponential_projection
 
 ```python
-from functools import partial
-
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
     DEGREES, DOWN, LEFT, ORIGIN, OUT, RIGHT, UP,

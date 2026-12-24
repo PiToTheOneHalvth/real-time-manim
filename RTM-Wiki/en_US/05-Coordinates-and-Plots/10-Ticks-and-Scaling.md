@@ -52,11 +52,12 @@ Despite the leading underscore, it is a **public extension point**: any `scaling
 This is the actually-rendered version of the page's `Example`: `Axes` changes **only the y axis** to a log scale and `plot`s a `y=x²`. The same curve shoots up quickly on a linear y axis, while on a log y axis it is squashed into a gently rising curve.
 
 ```python
-from real_time_manim import (
-    Axes, Create, DOWN, FadeIn, GREY_B, LEFT, LinearBase, LogBase,
-    NumberLine, Scene, Text, UP, YELLOW, Write,
+from real_time_manim import (  # noqa: E402
+    Axes, BLUE, Create, DecimalNumber, DOWN, FadeIn, GREY_B, LEFT, LinearBase,
+    LogBase, NumberLine, Scene, Text, UP, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class LogBaseDemo(Scene):
     def construct(self):
@@ -98,11 +99,12 @@ What this code does:
 `LinearBase(scale_factor)` is just `function(v) = scale_factor * v`; with no argument it is `1.0`, i.e. the default scale for all axes. The sample stacks two `NumberLine`s, passes `1.5` to the second, and the tick spacing changes as a whole.
 
 ```python
-from real_time_manim import (
-    Axes, Create, DOWN, FadeIn, GREY_B, LEFT, LinearBase, LogBase,
-    NumberLine, Scene, Text, UP, YELLOW, Write,
+from real_time_manim import (  # noqa: E402
+    Axes, BLUE, Create, DecimalNumber, DOWN, FadeIn, GREY_B, LEFT, LinearBase,
+    LogBase, NumberLine, Scene, Text, UP, YELLOW,
+    Write,
 )
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.vulkan_bind import MLWindow, Wait  # noqa: E402
 
 class LinearBaseDemo(Scene):
     def construct(self):

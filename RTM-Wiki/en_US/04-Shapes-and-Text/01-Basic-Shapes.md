@@ -46,9 +46,13 @@ Draw three arc classes in one video:
 - `TangentialArc` first draws two intersecting dashed lines, then builds a corner arc at the intersection.
 
 ```python
-from real_time_manim import Scene, Arc, ArcBetweenPoints, TangentialArc, DashedLine, \
-    Dot, Text, BLUE, GREEN, ORANGE, TEAL, YELLOW, GREY_B, UP, DOWN, PI, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArcDemo(Scene):
@@ -124,8 +128,13 @@ def __init__(self, start_point: Point3DLike, end_point: Point3DLike,
 Three curved arrows side by side: the default bend (positive `angle`, dipping down into a valley), a negative `angle` bending the other way (arching up into a hill), and a `CurvedDoubleArrow` with a tip at both ends.
 
 ```python
-from real_time_manim import Scene, CurvedArrow, CurvedDoubleArrow, Text, \
-    BLUE, RED, GREEN, YELLOW, GREY_B, UP, TAU, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CurvedArrowDemo(Scene):
@@ -190,12 +199,16 @@ def __init__(self, point: Point3DLike = ORIGIN, radius: float = 0.08,
 
 #### Sample: `surround` and point-picking on a circle, the default red circle, and three dots
 
-On the left a small circle `animate.surround()`s a square and a yellow dot is pinned at 45° on the circle; in the middle a bare `Circle()` shows "default radius 1, red stroke"; on the right three `Dot`s demonstrate the default style, a scaled and recoloured one, and a semi-transparent one.
+On the left a small circle `animate.surround(sq, buffer_factor=1.4)` loosely wraps around the square (the default 1.2 hugs it more closely; 1.4 leaves a clear gap) and a yellow dot is pinned at 45° on the circle; in the middle a bare `Circle()` shows "default radius 1, red stroke"; on the right three `Dot`s demonstrate the default style, a scaled and recoloured one, and a semi-transparent one.
 
 ```python
-from real_time_manim import Scene, Circle, Dot, Square, Text, GREEN, BLUE, \
-    YELLOW, ORANGE, TEAL, GREY_B, UP, DOWN, LEFT, RIGHT, DEGREES, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CircleDotDemo(Scene):
@@ -208,11 +221,13 @@ class CircleDotDemo(Scene):
         # —— Circle.surround(): scale a circle until it encloses any object ——
         sq = Square(side_length=1.3, color=GREEN, fill_opacity=0.4).shift(LEFT * 4.2)   # the square to be enclosed
         cir = Circle(radius=0.55, color=BLUE, stroke_width=7).shift(LEFT * 4.2 + UP * 1.7)   # the circle starts out not enclosing it
-        l1 = Text("Circle.surround()", font_size=24, color=GREY_B)
-        l1.next_to(sq, DOWN, buff=0.5)   # put the label below the square
+        l1 = VGroup(
+            Text("Circle.surround(sq,", font_size=22, color=GREY_B),
+            Text("buffer_factor=1.4)", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(sq, DOWN, buff=1.0)   # two label lines below the circle, clear of the ring and left edge
         self.add(sq)   # add the square to the scene statically first
         win.play(FadeIn(cir), run_time=1.0)   # first see the small circle that encloses nothing
-        win.play(cir.animate.surround(sq), run_time=1.5)   # the circle moves and scales until it just encloses the square (1.2x margin)
+        win.play(cir.animate.surround(sq, buffer_factor=1.4), run_time=1.5)   # the circle moves and scales until it just encloses the square (1.2x margin)
         win.play(FadeIn(l1), run_time=0.8)   # fade in the label
         pdot = Dot(cir.point_at_angle(45 * DEGREES), radius=0.07, color=YELLOW)   # take a point at 45° on the circle
         win.play(FadeIn(pdot), run_time=0.8)   # dot that point on the circle
@@ -237,7 +252,7 @@ class CircleDotDemo(Scene):
 
 What this code does: the frame is split into three blocks from left to right.
 
-- On the left the square enters first, a small circle that "encloses nothing" appears from above, then `surround()` moves and scales the circle until it just encloses the square (leaving the default 1.2x margin); `point_at_angle(45°)` then dots the circumference in yellow.
+- On the left the square enters first, a small circle that "encloses nothing" appears from above, then `surround(sq, buffer_factor=1.4)` moves and scales the circle until it loosely encloses the square (the default `buffer_factor=1.2` hugs it more closely, while 1.4 leaves a clear gap between the square's corners and the circle); `point_at_angle(45°)` then dots the circumference in yellow.
 - The middle `Circle()` passes no arguments at all, showing the default look of "radius 1, red stroke, no fill".
 - On the right, three dots go from left to right: the default white dot, a bigger recoloured orange dot, and a semi-transparent teal dot.
 
@@ -245,6 +260,7 @@ What this code does: the frame is split into three blocks from left to right.
 
 > Note:
 >
+> - `Circle.surround` takes `buffer_factor` (default `1.2`; larger leaves more space, as `1.4` does in the sample), not `buff`; it surrounds the object itself, not its caption label.
 > - `Circle` has **no fill** by default, only a stroke; for a filled circle, call `.set_fill(colour, opacity)` yourself.
 > - `Circle`'s default colour is **red**, so do not mistake it for "white by default".
 > - `Dot`'s default radius is only 0.08, tiny on a 1080p frame; for endpoints and node annotations start from `radius=0.12`.

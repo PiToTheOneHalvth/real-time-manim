@@ -69,8 +69,6 @@ Page-specific sample (`assets/RTM code/05-Fade-Through-Transforms.py`):
 - `TransformAnimations` interpolates the two native sub-animations `MCreate` / `MFadeOut` into each other (`rate_func=squish_rate_func(smooth)`, `run_time=1.5`).
 
 ```python
-import os
-
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -91,7 +89,6 @@ from real_time_manim import (
     VGroup,
     smooth,
     squish_rate_func,
-    Create as MCreate, FadeOut as MFadeOut, TransformAnimations,
 )
 from real_time_manim.vulkan_bind import (
     MLWindow,
@@ -103,11 +100,7 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-# TransformAnimations is a native ManimCE animation (RTM has not rewritten it; it is exported along with RTM);
-# and it needs native sub-animations (it calls set_run_time / starting_mobject), so the sub-animations are imported under native aliases too
 from real_time_manim import Create as MCreate, FadeOut as MFadeOut, TransformAnimations
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
 
 class Page_05_Fade_Through_Transforms(Scene):
     def construct(self):
@@ -186,15 +179,6 @@ class Page_05_Fade_Through_Transforms(Scene):
         win.play(Wait(0.9))
         win.play(FadeOut(VGroup(title, lab4)), run_time=1.2)
         win.close()                                 # param win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_05_Fade_Through_Transforms,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "05-Fade-Through-Transforms.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 What this code does: four segments.

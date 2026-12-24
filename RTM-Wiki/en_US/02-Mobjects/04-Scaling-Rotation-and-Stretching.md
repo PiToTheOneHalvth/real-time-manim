@@ -24,8 +24,12 @@ def scale(scale_factor: float, *, about_point: Point3DLike | None = None,
 The blue square is first scaled up 1.6× about its own center, then scaled down about a red dot (the dot stays put), and finally scaled up about the bottom edge (the bottom edge stays fixed).
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    BLUE, RED, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScaleDemo(Scene):
@@ -79,8 +83,12 @@ def rotate_about_origin(angle: float, axis: Vector3DLike = OUT) -> Self
 The rectangle first turns 90° with `animate.rotate` (note this is interpolation, not a continuous turn), then turns 60° about a given point, then turns 180° continuously with the `Rotate` animation, and finally turns 90° about the origin with `rotate_about_origin`.
 
 ```python
-from real_time_manim import Scene, Rectangle, \
-    GREEN, UP, LEFT, DEGREES, FadeIn, Rotate
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -128,8 +136,12 @@ def flip(axis: Vector3DLike = UP, *, about_point: Point3DLike | None = None,
 A line high on the right and low on the left: `axis=UP` flips it to high-left/low-right (a left-right mirror), then `axis=RIGHT, about_point=RIGHT * 2` flips it back to high-right/low-left (an up-down mirror about a pivot on the right).
 
 ```python
-from real_time_manim import Scene, Line, \
-    YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FlipDemo(Scene):
@@ -173,8 +185,12 @@ def stretch_about_point(factor: float, dim: int, point: Point3DLike) -> Self
 The purple square is first stretched 2.2× horizontally, then squashed to half vertically about the origin, and finally stretched to the right with `stretch_about_point`, keeping the left end fixed.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, UP, DOWN, ORIGIN
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StretchDemo(Scene):

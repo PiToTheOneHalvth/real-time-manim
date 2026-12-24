@@ -64,8 +64,6 @@ Page-specific sample (`assets/RTM code/02b-More-Function-Driven.py`): one segmen
 - a 2x2 shear matrix: `[[1, 1], [0, 2 / 3]]` plus the non-default anchor `about_point=DOWN * 2.6`.
 
 ```python
-import os
-
 import numpy as np
 from real_time_manim import (
     BLUE,
@@ -83,10 +81,7 @@ from real_time_manim import (
     Text,
     VGroup,
     Write,
-    ApplyComplexFunction, ApplyMatrix, ApplyPointwiseFunctionToCenter,
 )
-# The three classes below are not in RTM's export list; import them from real_time_manim with the bundled ManimCE; tested and working
-# (ApplyPointwiseFunctionToCenter's __init__ is fixed up by real_time_manim.compat at import time)
 from real_time_manim import ApplyComplexFunction, ApplyMatrix, ApplyPointwiseFunctionToCenter
 from real_time_manim.vulkan_bind import (
     MLWindow,
@@ -95,8 +90,6 @@ from real_time_manim.vulkan_bind import (
     FadeOut,
     Wait,  # noqa: F401
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
-
 
 class Page_02b_More_Function_Driven(Scene):
     def construct(self):
@@ -150,15 +143,6 @@ class Page_02b_More_Function_Driven(Scene):
 
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # param win.close()
-
-
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_02b_More_Function_Driven,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "02b-More-Function-Driven.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 What this code does: three segments, one kind of "function-driven" transform each.

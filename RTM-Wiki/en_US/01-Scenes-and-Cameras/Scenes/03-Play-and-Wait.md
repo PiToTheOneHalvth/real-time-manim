@@ -28,7 +28,7 @@ Putting two animations in one `play` is parallel; `rate_func=linear` is constant
 from real_time_manim import (
     Scene,
     Square, Circle, Text,
-    YELLOW,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Write, linear,
 )
@@ -47,7 +47,7 @@ class PlayDemo(Scene):
         win.play(a.animate.shift(RIGHT * 1.2), run_time=self.RUN_TIME, rate_func=linear)   #".animate" builder + linear rate
         win.play(a.animate.shift(LEFT * 1.2), run_time=self.RUN_TIME)   #default smooth rate: slow at both ends, fast in the middle
         win.play(Write(Text("win.play", font_size=42, color=YELLOW).to_edge(DOWN)), run_time=self.RUN_TIME)   #Write writing animation
-        win.play(Wait(0.4))   #wait 0.9s
+        win.play(Wait(0.4))   #wait 0.4s
         win.close()   #close the RTM window
 ```
 
@@ -65,11 +65,15 @@ Increase `RUN_TIME` and all four animation segments slow down together.
 # RTM's Wait (imported from real_time_manim.vulkan_bind), same params as manim's Wait
 class Wait(Animation):
     def __init__(self, run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs):
+        ...
 
 # the manim wait forms (all become one playback internally, so wire self.play = win.play first)
 def wait(self, duration: float = DEFAULT_WAIT_TIME, stop_condition: Callable[[], bool] | None = None, frozen_frame: bool | None = None) -> None:
+    ...
 def pause(self, duration: float = DEFAULT_WAIT_TIME) -> None:
+    ...
 def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -> None:
+    ...
 ```
 
 | Parameter | Type | Default | Description |
@@ -86,10 +90,10 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, YELLOW,
-    UP, DOWN,
-    FadeIn,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -154,9 +158,10 @@ In the same `wait`, the blue square (mobject-level updater) and the red square (
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, RED,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

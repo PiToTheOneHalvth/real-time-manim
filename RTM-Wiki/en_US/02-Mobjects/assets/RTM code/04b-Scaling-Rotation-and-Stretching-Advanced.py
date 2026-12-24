@@ -60,8 +60,17 @@ class FitDemo(Scene):
                         color=GREY_B).to_edge(DOWN))
         a.scale_to_fit_height(1.0)   #proportional: set height to 1, width comes back to 1 as well
         print("after scale_to_fit:", round(a.width, 2), round(a.height, 2))   #1.0 1.0
+        win.play(Wait(1.0))   #instant methods also need a pause or they look like a jump
+        cap.become(Text("stretch_to_fit_width(3.0) -> width only, height unchanged", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
+        win.play(b.animate.stretch_to_fit_width(3.0), run_time=1.2)   #width only, height unchanged
+        win.play(Wait(0.6))
+        cap.become(Text("stretch_to_fit_height(1.0) -> height only, width stays 3", font_size=24,
+                        color=GREY_B).to_edge(DOWN))
         b.stretch_to_fit_height(1.0)   #squash the height only
         print("after stretch_to_fit:", round(b.width, 2), round(b.height, 2))   #3.0 1.0
+        win.play(Wait(1.0))
+        win.play(Wait(1.6))
         win.close()   #close the RTM window
 
 
