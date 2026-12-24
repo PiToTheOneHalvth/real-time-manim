@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 範囲 `[-4,4]×[-3,3]`、画面 `8×5`、軸端の矢印なし、軸上のフォントサイズを小さくし、その後目盛り数値、軸名、放物線を表示します。
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ def add_coordinates(self, *axes_numbers: Iterable[float] | None | dict, **kwargs
 x軸は dict を使って値 1/2 を "Mon"/"Tue" に対応付け、y軸は list を使って -2/0/2 の3つの数値だけを表示します。引数を与えない軸は既定の数値を維持します。
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

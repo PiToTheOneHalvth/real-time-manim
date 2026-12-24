@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 大きな青い四角の中に小さな黄色い四角（サブモブジェクト）が入っています。`set_color(ORANGE)` はデフォルトでサブモブジェクトを含むグループ全体を変更します。`set_color(GREEN, family=False)` はグループ自身の属性のみを変更します — サブモブジェクトはオレンジのままです（グループ自体は描画されないため、画面は変わりません）。
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 小さな図形の4つの行、各メソッド1つずつ: 線形グラデーション（青→赤、緑→紫）と放射状グラデーション（内側白/外側青、内側黄/外側赤）— 各行はサブモブジェクトの順序または中心からの距離に基づいて色を決定します。
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 2つの青い四角: 左の `fade_to(RED, 0.7)` は赤へブレンドします。右の `fade(darkness=0.6)` はフェードします（`get_color` はまだ青です）。
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 赤い四角が緑の四角の色を `match_color` します。白いテキストの最初の2文字だけが赤く着色されており、`to_original_color()` がグリフの個別色を一括でクリアします。
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 2つの重なる赤と青の四角: デフォルトでは後から追加した青が上にあります。`zA.set_z_index(2)` の後、赤が上になります。その後、青に `set_z(3.0)` を適用し、`set_z_index_by_z_Point3D()` でその z 座標からレベルを3に設定すると、再び青が赤を覆います。
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 縞模様の背景上の白いテキスト: `add_background_rectangle` で単語全体の後ろに1つのブロック、バリアント2で文字 `A B` がそれぞれ独自のブロック、バリアント3で2つの円がそれぞれ独自のブロック — 忙しい背景上のすべてが読みやすくなります。
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # RTM ウィンドウを作成
         win.scene = self   # "self" という名前の manim ウィンドウを "win" という名前の RTM ウィンドウにバインド
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   # 3本の色付き縦棒
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   # 忙しい背景
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   # 白いテキスト
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   # 後ろに半透明の黒いブロックを配置
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   # 背景とテキストを一緒にフェードイン
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   # 各文字に独自のブロックを付与
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   # 頂点を持つ各メンバーに独自のブロックを付与
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   # 2つのグループをフェードイン
-        win.play(Wait(1.6))   # 1.6秒待機
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   # RTM ウィンドウを閉じる
 ```
 
-このコードの動作: 赤、青、緑の3本の縦棒が「忙しい背景」として敷かれ、その上に白いテキスト `READABLE` が乗ります — 後ろに半透明の黒いブロック（`add_background_rectangle`）があるため、明るい縞を横切る部分もはっきり読めます。中央の `A B` はバリアント2を使用し、**各文字**の後ろにブロックがあります。下部の2つの円はバリアント3を使用し、頂点を持つファミリーの各メンバーに背景を付けます。3つの方法が同時に示され、それぞれ「暗い背景が前景を際立たせる」効果があります。
+このコードの動作: まず上部に、このセクションが `add_background_rectangle` の3つのバリアントを扱うことを示すタイトルが書かれます。次に赤、青、緑の3本の縦棒が「忙しい背景」として敷かれ、その上に白いテキスト `READABLE` が乗ります — 後ろに黒いブロック（`add_background_rectangle(color=BLACK, opacity=0.95)`）があるため、明るい縞を横切る部分もはっきり読めます。中央の `A B` はバリアント2 `add_background_rectangle_to_submobjects` を使用し、**各文字**の後ろにブロックがあります。下部の2つの円はバリアント3 `add_background_rectangle_to_family_members_with_points` を使用し、頂点を持つファミリーの各メンバーに背景を付けます。下部の3行のキャプション（`1.` / `2.` / `3.`）が各呼び出しとオブジェクトの対応を示し、背景の役割は忙しい背景の上で前景を際立たせることです。
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

@@ -42,7 +42,6 @@ ScaleInPlace(mobject, scale_factor, **kwargs)
 ページ固有のサンプル（`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`）: まず `sq.save_state()` を呼び出し、次に `.animate` を使って正方形を紫色にして拡大し、`Restore` に `run_time` / `rate_func` を指定して元に戻します。`ScaleInPlace` は2つの非デフォルトの係数 1.8 / 0.6 を使って、その場での拡大と縮小を示します。
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace は RTM のエクスポートリストに含まれていません。同梱の ManimCE と共に real_time_manim からインポートしてください。テスト済みで動作します。
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # 引数 win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 このコードの動作: まず青い正方形を作成し、まだ「通常」の状態のうちに `save_state()` を呼び出します。次に `.animate` を使って紫色にして 1.8 倍に拡大します（いじり倒す段階）。その後、`Restore(sq)` ひとつで正方形がアーカイブされたサイズ・色・位置に戻ります。3 番目のセグメントでは緑色のテキストに `ScaleInPlace` を使い、まず 1.8 倍に拡大してから 0.6 倍に縮小します。係数が引数に直接書かれているので、目標サイズを自分で計算する必要はありません。

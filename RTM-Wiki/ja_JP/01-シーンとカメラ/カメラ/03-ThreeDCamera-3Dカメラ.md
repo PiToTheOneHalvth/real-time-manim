@@ -84,7 +84,7 @@ class CtorAngleDemo(ThreeDScene):
 > - フレーム抽出で確認済みの結論: `ThreeDCamera` 自身の `phi`/`theta`/`gamma`/`zoom` コンストラクタ引数はRTMとManimCEの**両方で有効**です(セグメント1)。実際に「保存されるが未使用」なのは `ThreeDScene` 側の `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` です。
 > - それでも日常的には、`construct` 内で明示的に `self.set_camera_orientation(...)` を呼ぶのが最善です。コンストラクタチェーンに依存せず、最も直接的で変更も容易です。
 > - `shading_factor`/`default_distance` は0.21ではデッドパラメータなので、調整に手間をかける必要はありません。
-> - `MLWindow(w, h)` は要求したサイズのまま出力されます。合法でも未テストの組み合わせでは1行のヒントが表示されます。
+> - `MLWindow(w, h)` は要求したサイズのまま出力されます。合法でも未テストの組み合わせでは1行の通知が表示され、範囲外のサイズは `OutputFormatError` を送出します。
 
 ### ThreeDCamera ビューパラメータ (get_* / set_* / get_value_trackers)
 
@@ -111,7 +111,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### サンプル: get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -185,7 +184,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### サンプル: add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -247,7 +245,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### サンプル: project_point / project_points, exponential_projection
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,

@@ -92,7 +92,6 @@ AddTextWordByWord(text_mobject, run_time=None, time_per_char=0.06, **kwargs)
 ページのクリップでは、AddTextLetterByLetter → RemoveTextLetterByLetter の順に、それぞれ1セグメントずつ、すべての引数を画面上にラベル付けして実演します。
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -116,7 +115,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  ファイル末尾の __main__ で使用
 
 
 class Page_01_Writing_and_Unwriting(Scene):
@@ -183,11 +181,6 @@ class Page_01_Writing_and_Unwriting(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01_Writing_and_Unwriting,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Writing-and-Unwriting.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 このコードの動作: 最初にタイトルを書き、その後2つのタイピングセグメントを実演します。

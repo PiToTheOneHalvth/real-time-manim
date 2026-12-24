@@ -29,9 +29,6 @@ def __init__(self, mobject: Mobject, direction: Vector3DLike = DOWN, buff: float
 #### サンプル: 4方向 / `buff` + `sharpness` / ストロークと塗り / 5つのメソッド
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -40,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceDemo(Scene):
     def construct(self):
@@ -52,19 +48,19 @@ class BraceDemo(Scene):
         # —— direction: ブレースがオブジェクトのどの側にあるか ——
         group = VGroup()
         for i, (d, name) in enumerate([(DOWN, "DOWN"), (UP, "UP"), (LEFT, "LEFT"), (RIGHT, "RIGHT")]):   # "direction" パラメータ
-            sq = Square(side_length=1.2, color=BLUE).move_to([-4.8 + i * 3.2, 1.1, 0])
+            sq = Square(side_length=1.2, color=BLUE).move_to([-4.7 + i * 3.0, 0.8, 0])
             br = Brace(sq, direction=d, color=GREEN)   # "mobject / direction" パラメータ
-            lbl = br.get_text(name, buff=0.06)   # "get_text" メソッド: kwargs は put_at_tip (つまり next_to の buff) にのみ渡される
-            lbl.scale(0.55).set_color(GREY_B)   # Tex のフォントサイズ/色は後で設定する必要がある (get_text はそれらの kwargs を受け取らない)
+            lbl = br.get_text(name, buff=0.08)   # "get_text" メソッド: kwargs は put_at_tip (つまり next_to の buff) にのみ渡される
+            lbl.scale(0.65).set_color(GREY_B)   # Tex のフォントサイズ/色は後で設定する必要がある (get_text はそれらの kwargs を受け取らない)
             group.add(sq, br, lbl)
             win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   # 4方向が次々に現れる
         win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness: オブジェクトからの間隔、角の鋭さ ——
-        sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
+        sq2 = Square(side_length=1.4, color=BLUE).move_to([0, 0.4, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   # "buff / sharpness" パラメータ
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   # "get_text" メソッド
-        lbl2.scale(0.6).set_color(GREY_B)
+        lbl2.scale(0.75).set_color(GREY_B)
         win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
         win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
@@ -73,24 +69,23 @@ class BraceDemo(Scene):
         br3 = Brace(ln, direction=DOWN, stroke_width=2, fill_opacity=0.5,
                     background_stroke_width=10, background_stroke_color=RED)   # "stroke_width / fill_opacity / background_*" パラメータ
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   # "get_text" メソッド (Tex は数学モード: 文字列にアンダースコアを入れない)
-        lbl3.scale(0.5).set_color(GREY_B)
+        lbl3.scale(0.65).set_color(GREY_B)
         win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
         win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— methods: get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   # "get_tex" メソッド: MathTex ラベルに切り替える
-        lbl4.scale(0.7).set_color(TEAL)
+        lbl4.scale(0.8).set_color(TEAL)
         win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   # "get_tip()" メソッド: 先端の座標を取得
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   # "get_direction()" メソッド: 向きベクトルを取得
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
-                   font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
+                   font_size=24, color=GREY_B).next_to(lbl4, DOWN, buff=0.3)
         win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
-        win.play(FadeOut(lbl4), run_time=0.7)   # 先端のラベルと get_tex のラベルは位置が重なる; 先に古い方を取り除く
-        tag = Text("put_at_tip", font_size=22, color=PURPLE)
+        tag = Text("put_at_tip", font_size=28, color=PURPLE)
         br3.put_at_tip(tag)   # "put_at_tip(mob)" メソッド: オブジェクトを先端に配置
-        win.play(FadeIn(tag), run_time=0.9)
+        win.play(FadeOut(lbl4), FadeIn(tag), run_time=0.8)
         win.play(Wait(1.6))   # 結果を見るために少し止める
         win.close()   # RTM ウィンドウを閉じる
 
@@ -121,8 +116,8 @@ def __init__(self, obj: Mobject, text: str, label_constructor: type[SingleString
 | `text` | `str \| Mobject` | 必須 | アノテーションテキスト |
 | `label_constructor` | `class` | `Text` | テキスト描画クラス; サンプルでは比較のために `MathTex` に切り替えます (`MathTex` は LaTeX を経由するため数式がよりきれいです) |
 | `brace_direction` | `array-like` | `DOWN` | ブレースの向き; サンプルでは `RIGHT` / `UP` を使用します |
-| `font_size` | `float` | `DEFAULT_FONT_SIZE` | ラベルのフォントサイズ; サンプルでは `24` / `60` を使用します |
-| `buff` | `float` | `0.2` | ブレースとオブジェクトの間隔; サンプルでは `0.7` を使用します |
+| `font_size` | `float` | `DEFAULT_FONT_SIZE` | ラベルのフォントサイズ; サンプルでは `24` / `32` を使用します |
+| `buff` | `float` | `0.2` | ブレースとオブジェクトの間隔; サンプルでは `0.7`（右向き）/ `0.38`（大きいフォントの上向き）を使用します |
 | `brace_config` | `dict \| None` | `None` | 内部の `Brace` に渡すスタイル; サンプルでは `{"color": ORANGE}` を使用します |
 
 これは `BraceLabel` の `Text` バージョンです: 「ブレース + 通常のテキスト」を一度に構築し、テキストは自動的に先端のすぐ外側に配置されます。
@@ -130,9 +125,6 @@ def __init__(self, obj: Mobject, text: str, label_constructor: type[SingleString
 #### サンプル: 既定 / `MathTex` への切り替え / 方向 + 間隔 + スタイル / 大きいフォント
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -141,7 +133,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceTextDemo(Scene):
     def construct(self):
@@ -151,24 +142,24 @@ class BraceTextDemo(Scene):
         win.play(Write(title), run_time=1.0)   # タイトルを書く
 
         # —— 既定: label_constructor=Text、ブレースは下側 ——
-        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
+        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 1.05, 0])
         bt = BraceText(sq, "square", font_size=28)   # "obj / text" パラメータ
         win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   # テキストは自動的に先端のすぐ外側に配置される
 
         # —— label_constructor: ラベルを MathTex に切り替える ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.05, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   # "label_constructor" パラメータ
         win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config: 方向、間隔、ブレースのスタイル ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -2.25, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   # "brace_direction / buff / brace_config" パラメータ
         win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— ブレースを上に、より大きなフォントで ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
-        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   # "font_size" パラメータ
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.7, -2.35, 0])
+        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32, buff=0.38)   # the "font_size / buff" parameters
         win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
         win.play(Wait(1.6))   # 結果を見るために少し止める
         win.close()   # RTM ウィンドウを閉じる
@@ -182,7 +173,7 @@ class BraceTextDemo(Scene):
 - 1つ目は既定: `Text` ラベル、ブレースは下。
 - 2つ目は `label_constructor` を `MathTex` に切り替え、`a^2` を指定。
 - 3つ目は `brace_direction=RIGHT`、`buff=0.7`、`brace_config={"color": ORANGE}` に切り替え。
-- 4つ目は `font_size` を60に上げ、ブレースを上向きに。
+- 4つ目は `font_size` を32に上げ、ブレースを上向きにします。`buff=0.38` でラベルが紫の正方形の上端に重ならないようにしています。
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracetext.mp4" controls width="560"></video>
 
@@ -209,9 +200,6 @@ def __init__(self, obj: Mobject, text: str, brace_direction: Vector3DLike = DOWN
 #### サンプル: 既定 / `creation_anim` / `change_label` / `shift_brace` / `change_brace_label`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -220,7 +208,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceLabelDemo(Scene):
     def construct(self):
@@ -246,7 +233,7 @@ class BraceLabelDemo(Scene):
         win.play(GrowFromCenter(bl2), run_time=1.2)   # 比較用に左側にもう1つ
 
         # —— change_brace_label: オブジェクトとラベルを変更 ——
-        sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
+        sq2 = Square(side_length=1.4, color=GREEN).move_to([-2.2, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   # "change_brace_label(obj, *text)" メソッド
         win.play(Create(sq2), run_time=1.0)
         win.play(Wait(1.6))   # 結果を見るために少し止める
@@ -283,9 +270,6 @@ Mobject に依存せず、2点間に直接ブレースを描きます。「2点�
 #### サンプル: 水平 `DOWN`/`UP` + 数式ラベル + 垂直 `LEFT`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -294,7 +278,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceBetweenDemo(Scene):
     def construct(self):
@@ -322,7 +305,7 @@ class BraceBetweenDemo(Scene):
         win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— 2つの垂直な点 + LEFT 方向 ——
-        c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
+        c, d = RIGHT * 3.4 + DOWN * 2.4, RIGHT * 3.4 + UP * 0.4
         bb3 = BraceBetweenPoints(c, d, direction=LEFT, color=PURPLE)
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)
@@ -339,7 +322,7 @@ class BraceBetweenDemo(Scene):
 
 - まず下側 (`direction=DOWN`)、`get_text("distance")` でラベル付け。
 - 次に同じ2点の上に (`direction=UP`)、`get_tex(r"\Delta x")` に切り替え。
-- 最後に、垂直に配置された2点の左側に `direction=LEFT` で、`dy` とラベル付け。
+- 最後に、画面の右側にある垂直に配置された2点の左側に `direction=LEFT` で `dy` とラベル付けします（左側の `distance` ブレースとずらして配置）。
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracebetween.mp4" controls width="560"></video>
 
@@ -361,9 +344,6 @@ def __init__(self, arc: Arc | None = None, direction: Vector3DLike = RIGHT, **kw
 #### サンプル: `RIGHT`/`LEFT` の2方向 + カスタム弧 + `arc=None`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -372,7 +352,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ArcBraceDemo(Scene):
     def construct(self):

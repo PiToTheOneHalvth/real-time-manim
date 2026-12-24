@@ -38,9 +38,13 @@ RTM 側では `introducer` は**固定されていません**（デフォルト 
 同じ行には `Animation` 共通引数 `run_time` / `lag_ratio` / `name` なども列挙し、2つの `FadeIn` を1つの `win.play` に入れて同時に終了させます。
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    smooth, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeInDemo(Scene):
@@ -121,9 +125,13 @@ FadeOut(*mobjects, shift=None, target_position=None, scale=1, **kwargs)
 ラベルには `FadeOut` 呼び出しだけが表示され、フェード開始前に 0.9 秒そのまま残ります。
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    linear, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeOutDemo(Scene):
@@ -176,9 +184,13 @@ class FadeOutDemo(Scene):
 赤い正方形をまず `Create` で描き、1つの `AnimationGroup(FadeOut(x, shift=UP), FadeIn(ya, yb, shift=UP), lag_ratio=0.0)` で「黄色い円 + 緑の三角形」と交換します。
 
 ```python
-from real_time_manim import Scene, Square, Circle, Triangle, Text, \
-    RED, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, \
-    AnimationGroup, Create, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SwapGroupDemo(Scene):

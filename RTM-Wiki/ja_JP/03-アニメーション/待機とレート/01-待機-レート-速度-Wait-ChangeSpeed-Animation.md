@@ -32,13 +32,17 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 
 > **戻り値**: `Animation`（`play` に渡すか、`Succession`/`AnimationGroup` のタイムラインに載せます）。
 
-#### サンプル: 1秒間の `run_time` 純粋待機
+#### サンプル: 1.7秒間の `run_time` 純粋待機
 
-青い四角形が `Wait(run_time=1.0)` で1秒間停止し、周囲の `FadeIn`/`FadeOut` でシーンに出入りします。
+青い四角形が `Wait(1.7)` で1.7秒間停止し、周囲の `FadeIn`/`FadeOut` でシーンに出入りします。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
@@ -53,15 +57,15 @@ class WaitDemo(Scene):
         sq = Square(side_length=1.1, color=BLUE).set_fill(BLUE, 0.5).next_to(lab, DOWN, buff=0.6)   # 待機中の青い四角形
         txt = Text("waiting...", font_size=30, color=GREY_B).next_to(sq, DOWN, buff=0.4)   # 待機中のヒントテキスト
         win.play(FadeIn(lab, shift=DOWN), FadeIn(sq), FadeIn(txt), run_time=0.9)   # ラベルと四角形がフェードイン
-        win.play(Wait(1.7))   # 引数 "run_time": 何もせず1秒待機
+        win.play(Wait(1.7))   # 引数 "run_time": 何もせず1.7秒待機
         win.play(FadeOut(VGroup(lab, sq, txt)), run_time=0.9)   # グループ全体がフェードアウトして終了
         win.play(Wait(1.6))   # 1.6秒ポーズ
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: ラベルがフェードインした後、`win.play(Wait(1.0))` が1秒間停止します — `run_time` は停止する秒数で、画像はフリーズして何も起こらず、その後グループ全体がフェードアウトして終了します。
+このコードの動作: ラベルがフェードインした後、`win.play(Wait(1.7))` が1.7秒間停止します — `run_time` は停止する秒数で、画像はフリーズして何も起こらず、その後グループ全体がフェードアウトして終了します。
 
-待機の前後に0.6秒を置いて、結果が落ち着くようにしています。
+待機前後の0.9秒のフェードインとフェードアウトで、結果が落ち着くようにしています。
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-wait.mp4" controls width="560"></video>
 
@@ -94,8 +98,16 @@ ChangeSpeed(anim, speedinfo, rate_func=None, affects_speed_updaters=True, **kwar
 2つのドットがそれぞれ1秒の平行移動を実行し（`AnimationGroup` が同時に開始）、`ChangeSpeed` でラップして進行割合ごとにペースを変えます: 最初の30%は通常速度、中間は0.25倍のスローモーション、最後は2倍の早送り。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, RED, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, AnimationGroup, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
@@ -133,11 +145,15 @@ class ChangeSpeedDemo(Scene):
 
 #### サンプル: add_updater で取り付けたアップデータが速度変更に追従する
 
-黄色いドットの変位はアニメーションとして再生されるのではなく、`ChangeSpeed.add_updater` で取り付けられたアップデータによって `dt` に応じて累積されます。`ChangeSpeed(Wait(1.6), ...)` でラップすることで、**アップデータまでもが速度変更に追従します** — 中間の0.15倍セグメント中は黄色いドットがほぼ停止します。
+黄色いドットの変位はアニメーションとして再生されるのではなく、`ChangeSpeed.add_updater` で取り付けられたアップデータによって `dt` に応じて累積されます。`ChangeSpeed(Wait(2.5), ...)` でラップすることで、**アップデータまでもが速度変更に追従します** — 中間の0.15倍セグメント中は黄色いドットがほぼ停止します。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, YELLOW, GREY_B, UP, DOWN, \
-    LEFT, RIGHT, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
@@ -164,7 +180,7 @@ class ChangeSpeedUpdaterDemo(Scene):
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 黄色いドットの変位は `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` で取り付けられたアップデータによって `dt` に応じて累積され、`ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` でラップされます — 最初の30%は通常速度で滑走し、中間で0.15倍にほぼ停止し、その後再び通常速度に戻って終了します。
+このコードの動作: 黄色いドットの変位は `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))` で取り付けられたアップデータによって `dt` に応じて累積され、`ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})` でラップされます — 最初の30%は通常速度で滑走し、中間で0.15倍にほぼ停止し、その後再び通常速度に戻って終了します。
 
 再生後、`clear_updaters` で取り外します。
 
@@ -202,13 +218,21 @@ Animation(mobject, lag_ratio=0.0, run_time=1.0, rate_func=smooth, reverse_rate_f
 
 > **戻り値**: `Animation`。裸の `Animation` は画面を変更しません。`name` / `lag_ratio` / `suspend_mobject_updating` / `introducer` / `use_override` / `reverse_rate_function` は目に見える効果がありません（「実証不可能」を参照）。
 
-#### サンプル: 基底クラスのプレースホルダーとして1.2秒
+#### サンプル: 基底クラスのプレースホルダーとして2.0秒
 
-裸の `Animation` は何も変更せずに1.2秒を占有します — 緑の四角形は全く動かず、まさにタイムライン上のプレースホルダーとして使われる方法です。
+裸の `Animation` は何も変更せずに2.0秒を占有します — 緑の四角形は全く動かず、まさにタイムライン上のプレースホルダーとして使われる方法です。
 
 ```python
-from real_time_manim import Scene, Text, Square, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    Animation, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
@@ -227,7 +251,7 @@ class AnimationDemo(Scene):
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: `Animation(sq, run_time=1.2, rate_func=linear)` は毎フレーム緑の四角形を自分自身に補間します — 画面には何も起こらず、タイムラインは実際に1.2秒経過します。
+このコードの動作: `Animation(sq, run_time=2.0, rate_func=linear)` は毎フレーム緑の四角形を自分自身に補間します — 画面には何も起こらず、タイムラインは実際に2.0秒経過します。
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-animation.mp4" controls width="560"></video>
 
@@ -242,10 +266,16 @@ class AnimationDemo(Scene):
 4つの色付きドットが同じ `dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)` を実行し、`rate_func` のみを変更します: 最初のバッチは `linear` / `smooth` / `rush_into` / `rush_from`、リセット後の2番目のバッチは `there_and_back` / `exponential_decay` / `squish(.35,.65)` / `wiggle` です。
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, GREY_B, ORANGE, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, FadeOut, Write
-from real_time_manim import exponential_decay, linear, rush_from, \
-    rush_into, smooth, squish_rate_func, there_and_back, wiggle
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):

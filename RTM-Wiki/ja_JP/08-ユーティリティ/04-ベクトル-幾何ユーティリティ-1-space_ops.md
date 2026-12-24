@@ -36,8 +36,14 @@ rotate_vector(vector: Vector3DLike, angle: float, axis: Vector3DLike = OUT) -> V
 `RIGHT` から始めて灰色の矢印を描きます。`rotate_vector(RIGHT, PI / 4)` は黄色の45°矢印を、`rotate_vector(RIGHT, PI / 2)` は緑の90°矢印を返します（ちょうど `UP` に一致）。2つの弧が回転角を示します。
 
 ```python
-from real_time_manim import Scene, Text, Vector, Arc, Dot, GREY_B, YELLOW, GREEN, \
-    WHITE, UP, DOWN, RIGHT, ORIGIN, PI, rotate_vector, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -95,10 +101,14 @@ class RotateDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Vector, Arc, Polygon, RED, \
-    BLUE, YELLOW, GREEN, GREY_B, GOLD, UP, DOWN, RIGHT, ORIGIN, \
-    angle_between_vectors, angle_of_vector, center_of_mass, midpoint, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
@@ -116,7 +126,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #それぞれの極角。弧の配置に使用
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #2つの矢印の間の弧
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #角度の値
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #角度の値
         win.play(Create(a), FadeIn(la), run_time=1.0)   #まず v1 を描画
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #次に v2 を描画
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #角度を測定
@@ -127,10 +137,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #4つの頂点
         com = center_of_mass(pts)   #重心 = 点の算術平均
         star = Dot(com, radius=0.12, color=GOLD)   #重心ドット
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #底辺の中点
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #不規則四角形を表示
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #重心マーカー
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #中点マーカー
@@ -140,7 +150,7 @@ class AngleCentroidDemo(Scene):
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作: 右側の2つのベクトルを描いた後、`angle_between_vectors` がラジアン値を返します（画面上では `0.643 rad`）。弧の開始角と終了角は `angle_of_vector` で各ベクトルの極角を測定して配置しています。角度は最大 `[0, π]` なので順序は関係ありません。左下の4つの赤い点が不規則四角形に結ばれ、金色の `center_of_mass` は「重心」（4点の算術平均）に、緑の `midpoint` は底辺のちょうど中央に位置します。重心は不規則な形状でも機能します。
+このコードの動作: 右側の2つのベクトルを描いた後、`angle_between_vectors` がラジアン値を返します（画面上では `0.808 rad`、ラベルはベクトル間の隙間へ移動したので弧や `v1` ベクトル、ラベルを覆いません）。弧の開始角と終了角は `angle_of_vector` で各ベクトルの極角を測定して配置しています — 角度は最大 `[0, π]` なので順序は関係ありません。左下の4つの赤い点が不規則四角形に結ばれ、金色の `center_of_mass` は「重心」（4点の算術平均、ラベルは四角形の左側の隙間）に、緑の `midpoint` は底辺のちょうど中央（ラベルは図形の外、下へ移動）に位置します — 重心は不規則な形状でも機能します。
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-angle_centroid.mp4" controls width="560"></video>
 
@@ -163,9 +173,14 @@ class AngleCentroidDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Polygon, PURPLE, GREEN, \
-    TEAL, YELLOW, GREY_B, GOLD, UP, DOWN, PI, regular_vertices, shoelace, \
-    shoelace_direction, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
@@ -183,8 +198,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #左図のタイトル
         area = shoelace(np.array(list(verts) + [verts[0]]))   #靴紐公式: 符号付き面積（np.arrayを渡し、最初の点を追加して閉じる）
         dire = shoelace_direction(np.array(verts))   #巻き方向: "CW" か "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #面積の値
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #方向
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #面積の値
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #方向
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #五角形全体が現れる
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #面積と方向の行
 
@@ -195,17 +210,17 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #右図のタイトル
         sarea = shoelace(np.array(sq + [sq[0]]))   #時計回り順 + 最初の点で閉じる → 符号付き面積は正
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #時計回り正方形
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #その面積と方向
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #下部注記: 閉じる必要、np.array 必須
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #下部注記をフェードイン
         win.play(Wait(1.6))   #1.6秒待機
         win.close()   #RTMウィンドウを閉じる
 ```
 
-このコードの動作: 左側では `regular_vertices` が五角形の5つの頂点を生成し、それらを結んで最初の点を再度追加することで `shoelace` が全面積（`-4.660`、`½·n·r²·sin(2π/n)` のちょうど負の値）を計算します。右側では正方形の頂点を意図的に時計回り順にしているため、面積は正の `4.0` となり、`shoelace_direction` は `CW` と表示されます。2つの例を合わせると結論が得られます: 面積の**絶対値**が多角形の大きさで、**符号**は巻き方向によって決まります。
+このコードの動作: 左側では `regular_vertices` が五角形の5つの頂点を生成し、それらを結んで最初の点を再度追加することで `shoelace` が全面積（`-4.660`、`½·n·r²·sin(2π/n)` のちょうど負の値）を計算します。右側では正方形の頂点を意図的に時計回り順にしているため、面積は正の `4.0` となり、`shoelace_direction` は `CW` と表示されます。2つの例を合わせると結論が得られます: 面積の**絶対値**が多角形の大きさで、**符号**は巻き方向によって決まります。両列の面積/方向の行は下の共通ベースラインに揃えられ、下部の注も安全な余白内に収まっているため、2つの `shoelace_direction` 行と注が重ならなくなりました。
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-polygon.mp4" controls width="560"></video>
 

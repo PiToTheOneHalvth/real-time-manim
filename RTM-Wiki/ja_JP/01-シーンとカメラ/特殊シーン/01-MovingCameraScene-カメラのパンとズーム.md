@@ -31,8 +31,13 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 ビューフレーム `self.camera.frame` は `camera_class` が `MovingCamera`（既定）のときのみ存在する。普通の `Camera` に切り替えると `frame` がなくなり、パンとズーム全体が動作しなくなる。
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -62,11 +67,11 @@ class CameraClassDemo(MovingCameraScene):
 
 このコードの動作: まず RTM ウィンドウを開いて現在のシーンをバインドし、フレームの左右に1つずつ四角形を配置し、左の四角形の内側に「どのカメラを使っているか」と「このカメラにビューフレームがあるか」の2行のテキストを置く。
 
-再生中は左の四角形をフェードインし、`self.camera` に `frame` があるかどうかを確認する。あれば、フレームを幅4に縮めて左の四角形へ移動させ（ズームイン）、次に幅14に拡大して中央へ戻す（ズームアウト）。なければ何もせず0.5秒待つだけである。つまり `CAM` を `Camera` に変更して再実行するとパンとズームは起こらず、2行の表示が `frame=True` から `frame=False` に変わる。
+再生中は左の四角形をフェードインし、`self.camera` に `frame` があるかどうかを確認する。あれば、フレームを幅4に縮めて左の四角形へ移動させ（ズームイン）、次に幅14に拡大して中央へ戻す（ズームアウト）。なければ何もせず1.6秒待つだけである。つまり `CAM` を `Camera` に変更して再実行するとパンとズームは起こらず、2行の表示が `frame=True` から `frame=False` に変わる。
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 注意: `MLWindow(1920, 1080)` は強制的に1920×1080に補正され、1行出力される。これはエラーではないのでサイズを変更しないこと。
+> 注意: `MLWindow(w, h)` は要求したサイズのまま出力されます。合法でも未テストの組み合わせでは1行の通知が表示され、範囲外のサイズは `OutputFormatError` を送出します。
 >
 > 2つのラベルは四角形の**内側**（ワールド座標）に置かれるため、カメラがズームインすると四角形と一緒に拡大される。これはまさに「カメラが本当に動いている」ことの証明である。
 >
@@ -78,9 +83,14 @@ class CameraClassDemo(MovingCameraScene):
 
 ```python
 import random
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -142,8 +152,13 @@ class RandomSeedDemo(MovingCameraScene):
 `set(width=...)` はズームのみを変更し、`move_to(...)` は中心のみを変更する。2つの役割は明確に分離されている。`save_state()` + `Restore(...)` でカメラを初期の全体表示に戻す。
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):

@@ -40,8 +40,11 @@ Cube(side_length: float = 2, fill_opacity: float = 0.75, fill_color: ParsableMan
 既定の半透明の青い立方体と、太いストロークを持つ小さな不透明の緑の立方体を対比させ、`move_camera` で90度回転させて反対側を見せます。
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Text, \
-    BLUE, GREEN, GREY_B, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
@@ -71,7 +74,7 @@ class CubeDemo(ThreeDScene):
 
 次に2つの立方体を配置します。左側は既定値（辺長2、半透明の青、ストロークなし）、右側は調整版（辺長1.2、不透明の緑、ストローク6）で、それぞれに地面ラベルを付けます。
 
-`set_camera_orientation` で1フレームで斜めからの視点に切り替え、0.8秒停止します。その後 `move_camera` で90度の周回アニメーションを行い、回転するにつれて立方体の側面の明るさが変化するのが見えます。これが3Dライティングシェーディングの効果です。
+`set_camera_orientation` で1フレームで斜めからの視点に切り替え、1.5秒停止します。その後 `move_camera` で90度の周回アニメーションを行い、回転するにつれて立方体の側面の明るさが変化するのが見えます。これが3Dライティングシェーディングの効果です。
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
@@ -99,8 +102,11 @@ Prism(dimensions: Vector3DLike = [3, 2, 1], **kwargs)
 既定の平らな `[3, 2, 1]` 直方体と、背が高く細い赤の `[1, 1, 3]` プリズムを対比させ、90度周回して3つの辺の比率を示します。
 
 ```python
-from real_time_manim import ThreeDScene, Prism, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
@@ -126,7 +132,7 @@ class PrismDemo(ThreeDScene):
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作：2つのプリズムを配置します。左側は既定の `[3, 2, 1]`（幅広で平ら）、右側は色を変えた半透明の赤 `[1, 1, 3]`（細くて高い）で、それぞれに辺長を表示する地面ラベルを付けます。斜めからの視点で0.8秒停止した後、90度周回し、側面に達すると `[1, 1, 3]` の「高い柱」が直立しているのがはっきり見えます。
+このコードの動作：2つのプリズムを配置します。左側は既定の `[3, 2, 1]`（幅広で平ら）、右側は色を変えた半透明の赤 `[1, 1, 3]`（細くて高い）で、それぞれに辺長を表示する地面ラベルを付けます。斜めからの視点で1.5秒停止した後、90度周回し、側面に達すると `[1, 1, 3]` の「高い柱」が直立しているのがはっきり見えます。
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
@@ -153,8 +159,11 @@ Dot3D(point: Point3D = ORIGIN, radius: float = DEFAULT_DOT_RADIUS, color: Parsab
 3つの拡大された球：大きな赤い球は点をマークし、2つの緑の球は非常に低い解像度 `(4, 2)` と既定の `(8, 8)` の滑らかさを比較します。
 
 ```python
-from real_time_manim import ThreeDScene, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):

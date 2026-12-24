@@ -26,8 +26,12 @@ Polyhedron(vertex_coords: Point3DLike_Array, faces_list: list[list[int]], faces_
 手書きの5頂点の四角錐(側面4面+底面1面)です。3番目の側面が黄色、頂点が赤に色付けされ、その後 `graph[4].animate` が頂点をドラッグします — updater が立体全体の変形を担います。
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,14 +50,18 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # 3番目の面(側面)の色を変更
         pyramid.graph[4].set_color(RED)   # 頂点(最上部)の色を赤にする
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # コンソールで構造を確認
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 斜めからの視点を設定
-        win.play(Wait(1.5))   # 色付きの面と頂点を見るために0.8秒停止
+        win.play(Wait(1.5))   # 色付きの面と頂点を見るために1.5秒停止
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # 頂点をドラッグ: updaterが立体全体を変形させる
         win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 最初に頂点テーブルと面テーブルから半透明の青い四角錐を構築し、変形の余地を残すために左に移動します。`faces[2]` を黄色、`graph[4]`(頂点)を赤に色付けし、面と頂点の数を出力して構造を確認します。斜めからの視点で0.8秒停止した後、`graph[4].animate.shift(...)` が頂点を右下に1秒間ドラッグします — 面が updater を介して頂点に追従するため、ピラミッド全体がリアルタイムで斜円錐に崩れます。
+このコードの動作: 最初に頂点テーブルと面テーブルから半透明の青い四角錐を構築し、変形の余地を残すために左に移動します。`faces[2]` を黄色、`graph[4]`(頂点)を赤に色付けし、面と頂点の数を出力して構造を確認します。斜めからの視点で1.5秒停止した後、`graph[4].animate.shift(...)` が頂点を右下に1.7秒間ドラッグします — 面が updater を介して頂点に追従するため、ピラミッド全体がリアルタイムで斜円錐に崩れます。
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ Dodecahedron(edge_length: float = 1, **kwargs)
 四面体/八面体/二十面体/十二面体を一列に並べ、八面体の1つの頂点を赤、1つの面を黄色に色付けし、90°回転させて4つの形状を表示します。
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -111,13 +122,13 @@ class PlatonicDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-30 * DEGREES)   # 斜めからの視点を設定
-        win.play(Wait(1.5))   # 4つの立体を見るために0.8秒停止
+        win.play(Wait(1.5))   # 4つの立体を見るために1.5秒停止
         self.move_camera(theta=-120 * DEGREES, run_time=2.3)   # 90°の軌道回転をアニメーション
         win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 4つのプラトン立体を、辺の長さを短くしながらフレーム下部に一列に配置し、地面ラベルを追加します。次に2番目(八面体)を取って構造アクセスのデモを行います — `graph[0]` は赤、`faces[2]` は黄色に色付けされます。斜めからの視点で0.8秒停止した後、90°回転し、二十面体のほぼ球形の形状と、回転に伴う十二面体の大きな五角形の面の陰影の変化を示します。
+このコードの動作: 4つのプラトン立体を、辺の長さを短くしながらフレーム下部に一列に配置し、地面ラベルを追加します。次に2番目(八面体)を取って構造アクセスのデモを行います — `graph[0]` は赤、`faces[2]` は黄色に色付けされます。斜めからの視点で1.5秒停止した後、90°回転し、二十面体のほぼ球形の形状と、回転に伴う十二面体の大きな五角形の面の陰影の変化を示します。
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ ConvexHull3D(*points: Point3D, tolerance: float = 1e-5, **kwargs)
 6つの散在する点(小さな赤い球でマーク)を、半透明の緑の凸包で自動的に包み、90°回転させて包絡面を表示します。
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -162,13 +177,13 @@ class HullDemo(ThreeDScene):
         self.add_fixed_in_frame_mobjects(tag)   #pin labels to the screen: no tilt, never hidden by solids
         tag.move_to([0, -3.1, 0])   #bottom centre
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 斜めからの視点を設定
-        win.play(Wait(1.5))   # 凸包の包絡面を見るために0.8秒停止
+        win.play(Wait(1.5))   # 凸包の包絡面を見るために1.5秒停止
         self.move_camera(theta=-135 * DEGREES, run_time=2.3)   # 90°の軌道回転をアニメーション
         win.play(Wait(1.6))   # 1.6秒停止して終了
         win.close()   # RTMウィンドウを閉じる
 ```
 
-このコードの動作: 空間に6つの点を散在させ、小さな赤い球でマークします。`ConvexHull3D(*pts)` は1ステップでそれらすべてを包む凸包を計算します(半透明の緑で、内部の赤い点が見えます)。さらに地面ラベルを追加します。斜めからの視点で0.8秒停止した後、90°回転し、横から見ると凸包が最外点を「抱きしめて」膨らんでいるのがわかります。一方、内部の点は半透明の面の背後に包まれています。
+このコードの動作: 空間に6つの点を散在させ、小さな赤い球でマークします。`ConvexHull3D(*pts)` は1ステップでそれらすべてを包む凸包を計算します(半透明の緑で、内部の赤い点が見えます)。さらに地面ラベルを追加します。斜めからの視点で1.5秒停止した後、90°回転し、横から見ると凸包が最外点を「抱きしめて」膨らんでいるのがわかります。一方、内部の点は半透明の面の背後に包まれています。
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 

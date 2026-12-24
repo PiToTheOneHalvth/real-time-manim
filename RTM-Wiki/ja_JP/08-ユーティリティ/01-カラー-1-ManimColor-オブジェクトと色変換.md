@@ -51,8 +51,12 @@ ManimColor(value: ParsableManimColor | None, alpha: float = 1.0)
 5つのブロックが一列に並び、それぞれ異なる `value` の形式で構築されています。各ブロックの上にはソースの形式、下には `to_hex()` の出力が表示されます。最後のブロックは `alpha` 引数による半透明効果も示しています。
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, WHITE, \
-    GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
@@ -124,8 +128,12 @@ ManimColor.lighter(blend: float = 0.2) -> Self
 `RED` を起点に、2段階明るく、2段階暗くし、元の色を中央に置きます。白方向/黒方向へのグラデーションが一目でわかります。
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, GREY_B, \
-    UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
@@ -178,8 +186,12 @@ color_gradient(reference_colors: Iterable[ParsableManimColor], length_of_output:
 3つの参照色 `RED → YELLOW → BLUE` を、6色と14色の2つのランプに展開します。異なるのは数だけです。
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, color_gradient, RED, YELLOW, \
-    BLUE, GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):

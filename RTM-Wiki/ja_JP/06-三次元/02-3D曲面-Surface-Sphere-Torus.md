@@ -34,9 +34,12 @@ Surface(func: Callable[[float, float], np.ndarray], u_range: tuple[float, float]
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -51,9 +54,9 @@ class SurfaceDemo(ThreeDScene):
                        resolution=(16, 8))   # 低解像度：面が読みやすいままレンダリング時間を抑える
         self.add(surf)   # 曲面をシーンに追加
         self.set_camera_orientation(phi=60 * DEGREES, theta=-60 * DEGREES)   # 斜めの視点を設定
-        win.play(Wait(1.5))   # デフォルトの青いチェッカーボードを見るために0.8秒待機
+        win.play(Wait(1.5))   # デフォルトの青いチェッカーボードを見るために1.5秒待機
         surf.set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)   # メソッド：チェッカーボードをその場で再着色
-        win.play(Wait(1.2))   # 新しい色を見るために0.6秒待機
+        win.play(Wait(1.2))   # 新しい色を見るために1.2秒待機
         self.move_camera(theta=-150 * DEGREES, run_time=2.0)   # 90°の回転をアニメーション
         win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
@@ -61,7 +64,7 @@ class SurfaceDemo(ThreeDScene):
 
 このコードの動作：`lambda u, v` で螺旋ランプを定義します。`u` は方位角を設定して1回転し、高さは `u * 0.5` で上昇します。`v` は内側半径0.3から外側半径1.8までの「スポーク」の長さを設定します。`resolution=(16, 8)` で低解像度のセルに分割されるため、セルがはっきりと読み取れ、レンダリングが高速に保たれます。
 
-デフォルトの青いチェッカーボードを表示するために0.8秒待機し、その後 `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` でその場で緑/黄色の交互配色に再着色し、最後にランプの3D形状を示すために90°回転します。
+デフォルトの青いチェッカーボードを表示するために1.5秒待機し、その後 `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` でその場で緑/黄色の交互配色に再着色して1.2秒保持し、最後にランプの3D形状を示すために90°回転します。
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Sphere(center: Point3DLike = ORIGIN, radius: float = 1, resolution: int | Sequen
 完全な球体と、`v_range=(0, PI/2)` で切り取られた上半球（球冠）の比較。90°回転して切り取り境界を示します。
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -126,7 +132,7 @@ class SphereDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 斜めの視点を設定
-        win.play(Wait(1.5))   # 球冠の形状を見るために0.8秒待機
+        win.play(Wait(1.5))   # 球冠の形状を見るために1.5秒待機
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90°の回転をアニメーション
         win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
@@ -160,8 +166,11 @@ Torus(major_radius: float = 3, minor_radius: float = 1, u_range: tuple[float, fl
 完全なリングと、`v_range=(0, PI)` で切り取られたハーフチューブ（チューブ断面で半分にスライス）の比較。90°回転して断面を示します。
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -183,7 +192,7 @@ class TorusDemo(ThreeDScene):
         tag1.move_to([-4.0, -2.9, 0])   #bottom-left
         tag2.move_to([4.0, -2.9, 0])   #bottom-right
         self.set_camera_orientation(phi=60 * DEGREES, theta=-45 * DEGREES)   # 斜めの視点を設定
-        win.play(Wait(1.5))   # ハーフチューブの断面を見るために0.8秒待機
+        win.play(Wait(1.5))   # ハーフチューブの断面を見るために1.5秒待機
         self.move_camera(theta=-135 * DEGREES, run_time=2.0)   # 90°の回転をアニメーション
         win.play(Wait(1.6))   # 1.6秒待機して終了
         win.close()   # RTMウィンドウを閉じる
@@ -360,6 +369,10 @@ img.set_shade_in_3d(True)
 ### 自動深度（実験的）
 
 RTM 2.0.3以降、適格な `Surface` は手動で `MeshBatch` を書くことなく深度バッファを使用できます。
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

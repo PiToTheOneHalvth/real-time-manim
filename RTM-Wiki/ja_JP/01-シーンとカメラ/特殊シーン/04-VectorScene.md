@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 コンストラクタ引数 `basis_vector_stroke_width` だけを入れ替えて同じシーンを2回実行する。まずグリッドを `Create` で描き、次に軸描画に切り替え、最後に基底ベクトルを画面に置いてストローク幅の違いを確認する。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # アニメーション時間を消費せずに上部キャプションを瞬時に置換する
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 1つのグリッド上で、`add_vector` が自動的に登場する黄色いベクトルを追加し、`get_vector` が別のベクトルを構築して手動で `self.add` する。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # アニメーション時間を消費せずに上部キャプションを瞬時に置換する
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 1つのベクトルが順番に3つのことを行う。列行列 `[2, 1]` を書き、`label_vector` でラベルを付ける（1文字は矢印付きの文字として組版される）、そして `get_vector_label` で先端に別のラベルを構築して手動で追加する。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # アニメーション時間を消費せずに上部キャプションを瞬時に置換する
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 1つの画面上で、まず既定色（`X_COLOR` / `Y_COLOR`）の基底ベクトルとラベルを表示し、次に比較のために `GREEN` / `RED` に交換する。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # アニメーション時間を消費せずに上部キャプションを瞬時に置換する
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 1つのシーンで連続して2回分解する。整数ベクトル `[-1, 2]`（`integer_labels=True`）と小数ベクトル `[1.5, -1]`（`integer_labels=False`）。
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # アニメーション時間を消費せずに上部キャプションを瞬時に置換する
@@ -365,7 +370,7 @@ class CoordsDemo(VectorScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> 注意: `vector_to_coords` は2つのアニメーションを連続して再生し、**`run_time` 引数を持たない**（シグネチャは固定）。1回の呼び出しにつき約6秒。13秒の動画全体はここから来ている。
+> 注意: `vector_to_coords` は複数のアニメーションを順に再生し（ベクトルが伸び、成分線とラベルが描かれ、最後に列行列が書かれます）、**`run_time` 引数を持たない**（シグネチャは固定）— 1回の呼び出しに約5〜6秒かかるため、2回呼ぶクリップは最後のホールドを除いて10秒強になります。
 >
 > `clean_up=True` は分解線と行列を最後に取り除く。画面上にプロセスを残すには `False` を渡す。
 >

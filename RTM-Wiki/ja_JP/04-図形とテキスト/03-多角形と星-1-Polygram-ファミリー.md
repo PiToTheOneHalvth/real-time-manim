@@ -37,9 +37,12 @@ def __init__(self, **kwargs: Any) -> None:  # Triangle
 上段には 3 つの形状があります: `Polygram` は意図的に 4 つの頂点を「左上 → 右下 → 右上 → 左下」の順でインターリーブし、その辺が**自己交差**して蝶ネクタイになります（順序が形状を決定します）。`Polygon` は通常の順序で 4 つの頂点を取り、塗りつぶされた四角形になります。`Triangle()` は正三角形を返します。下段では `RegularPolygon` の `n` のみを変更し、n=4 / 6 / 8 のセットを描画します。
 
 ```python
-from real_time_manim import Scene, Polygram, Polygon, RegularPolygon, Triangle, Text, \
-    TEAL, GREEN, PURPLE, ORANGE, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
@@ -129,9 +132,12 @@ def round_corners(self, radius: float = 0.5,
 上段には 3 つの星があります: 手動で内側半径を与えた金色の五芒星、`RegularPolygram(density=2)` による五芒星**ワイヤーフレーム**（交差線が組み込まれています）、そして `inner_radius=None` のまま `density=3` に導出を任せた七芒星です。下段には同一の台形が 1 組あり、`round_corners` の半径のみを変更しています（0.15 対 0.55）。右端の六角形は `get_vertices()` を使用して各頂点に黄色のドットを配置します。
 
 ```python
-from real_time_manim import Scene, Polygon, RegularPolygon, Star, RegularPolygram, \
-    Dot, VGroup, Text, GOLD, TEAL, ORANGE, PURPLE, BLUE, YELLOW, GREY_B, \
-    UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):

@@ -45,18 +45,14 @@ def __init__(self, table: Iterable[Iterable[Any]], row_labels: Iterable[VMobject
 #### サンプル: 15個のコンストラクタ引数 + 6つのメソッドを巡回
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TableDemo(Scene):
     def construct(self):
@@ -124,7 +120,7 @@ class TableDemo(Scene):
                    background_rectangle_color=GREEN,
                    element_to_mobject=Text, element_to_mobject_config={"font_size": 32}).scale(0.8).move_to([-2.6, 0.2, 0])
         win.play(FadeOut(stage), run_time=0.7)
-        win.play(Write(t7), FadeIn(Text("whole-table bg GREEN", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.3)), run_time=0.6)
+        win.play(Write(t7), FadeIn(Text("whole-table bg GREEN", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.3)), run_time=1.2)
 
         # —— メソッド：行・列・セルの読み取り、行と列の色付け、枠と内側の線分、後から背景を追加 ——
         info = VGroup(
@@ -179,18 +175,14 @@ def __init__(self, table: Iterable[Iterable[str]], element_to_mobject: type[Sing
 #### サンプル: 数式セル / `Text` に切り替え / ラベル + 線スタイル + 間隔 + 背景
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MathTableDemo(Scene):
     def construct(self):
@@ -203,7 +195,7 @@ class MathTableDemo(Scene):
         mt = MathTable([[r"x^2", r"\sqrt{y}"], [r"\frac{a}{b}", r"\sum_{i=1}^{n} i"]],
                        include_outer_lines=True, fill_opacity=0)   # the "table" parameter
         mt.scale(0.9).move_to([-3.4, 1.0, 0])
-        win.play(Write(mt), FadeIn(Text("MathTable (LaTeX cells)", font_size=18, color=GREY_B).next_to(mt, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(mt), FadeIn(Text("MathTable (LaTeX cells)", font_size=18, color=GREY_B).next_to(mt, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject：Textに切り替え（テキストとして読めるセルに対してのみ意味がある） ——
         mt2 = MathTable([["x", "y"], ["a", "b"]],
@@ -223,9 +215,9 @@ class MathTableDemo(Scene):
                         line_config={"stroke_width": 3, "color": ORANGE},
                         v_buff=1.0, h_buff=1.6,
                         add_background_rectangles_to_entries=True,
-                        entries_background_color=BLUE)
-        mt3.scale(0.8).move_to([0, -2.0, 0])
-        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+                        entries_background_color=GREY_D)
+        mt3.scale(0.8).move_to([0, -1.15, 0])
+        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=19, color=GREY_B).move_to([0, -3.4, 0])), run_time=1.5)
         win.play(Wait(1.6))   # 結果を見るために待機
         win.close()   # RTMウィンドウを閉じる
 
@@ -237,7 +229,7 @@ class MathTableDemo(Scene):
 
 - 左側では、4つの数式が `MathTex` でレンダリングされます（`x^2`、`\sqrt{y}`、`\frac{a}{b}`、`\sum`）。LaTeX数学モードの組版を示しています。
 - 右側では、`element_to_mobject` が `Text` に切り替えられ、同じセル内容が通常のテキストとして組版されます。
-- 下部は完全な設定です：行と列のラベル + `top_left_entry` すべて `MathTex`、太いオレンジの `line_config`、`v_buff`/`h_buff` を引き離し、`BLUE` のセルごとの背景。
+- 下部は完全な設定です：行と列のラベル + `top_left_entry` すべて `MathTex`、太いオレンジの `line_config`、`v_buff`/`h_buff` を引き離し、`GREY_D` のセルごとの背景。
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14-Tables-mathtable.mp4" controls width="560"></video>
 
@@ -258,18 +250,14 @@ def __init__(self, table: Iterable[Iterable[Mobject]], element_to_mobject: Calla
 #### サンプル: 既製オブジェクトの配置 / 変換関数で縮小 / 図形とテキストの混在
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MobjectTableDemo(Scene):
     def construct(self):
@@ -300,8 +288,8 @@ class MobjectTableDemo(Scene):
                            [Text("square", font_size=30, color=GREEN), Square(side_length=0.55, color=GREEN)]],
                           include_outer_lines=True, v_buff=1.0, h_buff=1.4,
                           line_config={"stroke_width": 3, "color": GREY_B})
-        m3.scale(0.9).move_to([0, -2.0, 0])
-        win.play(Create(m3), FadeIn(Text("shapes and text mixed", font_size=18, color=GREY_B).next_to(m3, DOWN, buff=0.35)), run_time=0.9)
+        m3.scale(0.9).move_to([0, -1.7, 0])
+        win.play(Create(m3), FadeIn(Text("shapes and text mixed", font_size=18, color=GREY_B).next_to(m3, DOWN, buff=0.35)), run_time=1.6)
         win.play(Wait(1.6))   # 結果を見るために待機
         win.close()   # RTMウィンドウを閉じる
 
@@ -334,18 +322,14 @@ def __init__(self, table: Iterable[Iterable[int]], element_to_mobject: type[Inte
 #### サンプル: デフォルト / `DecimalNumber` に切り替え / ラベル付きで色付け
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class IntegerTableDemo(Scene):
     def construct(self):
@@ -374,8 +358,8 @@ class IntegerTableDemo(Scene):
                            col_labels=[Text("c1", font_size=26), Text("c2", font_size=26)],
                            include_outer_lines=True, v_buff=1.2, h_buff=2.0,
                            color=TEAL)
-        it3.scale(0.85).move_to([0, -2.0, 0])
-        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+        it3.scale(0.72).move_to([0, -1.75, 0])
+        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.68, 0])), run_time=1.5)
         win.play(Wait(1.6))   # 結果を見るために待機
         win.close()   # RTMウィンドウを閉じる
 
@@ -409,18 +393,14 @@ def __init__(self, table: Iterable[Iterable[float]], element_to_mobject: type[De
 #### サンプル: デフォルトの小数第1位 / 小数第3位 / `Integer` に切り替え
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DecimalTableDemo(Scene):
     def construct(self):
@@ -432,7 +412,7 @@ class DecimalTableDemo(Scene):
         # —— デフォルトの num_decimal_places=1 ——
         dt = DecimalTable([[1.25, 3.5], [7.75, 9.0]], include_outer_lines=True)   # "table"引数
         dt.scale(0.9).move_to([-3.2, 1.0, 0])
-        win.play(Write(dt), FadeIn(Text("default 1 decimal", font_size=18, color=GREY_B).next_to(dt, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(dt), FadeIn(Text("default 1 decimal", font_size=18, color=GREY_B).next_to(dt, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject_config：小数第3位 ——
         dt2 = DecimalTable([[1.2345, 3.4567], [5.6789, 7.891]],
