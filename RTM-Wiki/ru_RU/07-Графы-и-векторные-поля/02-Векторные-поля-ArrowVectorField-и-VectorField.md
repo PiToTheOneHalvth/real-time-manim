@@ -38,9 +38,11 @@ ArrowVectorField(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimC
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, \
-    RED, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowVectorFieldDemo(Scene):
@@ -71,12 +73,13 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # параметр "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # сетка сэмплирования
             )
+        vf.shift(DOWN * 0.75)   # shift the field down, so the top arrows clear the parameter caption
         win.play(FadeIn(vf), run_time=1.5)   # всё поле стрелок появляется с растворением
         win.play(Wait(1.6))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: он строит функцию поля «позиция→вектор» с помощью `sin/cos` и сэмплирует по одной стрелке на каждую 1 единицу на сетке по `x∈[-4,4]`, `y∈[-2.5,2.5]`.
+Что делает этот код: он строит функцию поля «позиция→вектор» с помощью `sin/cos` и сэмплирует по одной стрелке на каждую 1 единицу на сетке по `x∈[-4,4]`, `y∈[-2.5,2.5]`; `vf.shift(DOWN * 0.75)` сдвигает всё поле вниз, чтобы верхний ряд стрелок оставлял зазор под заголовком.
 
 В первом варианте используется поведение конструктора по умолчанию: стрелки получают градиент синий-зелёный-жёлтый-красный по величине, а длины сжимаются сигмоидой.
 
@@ -128,9 +131,11 @@ VectorField(func: Callable[[Point3D], Vector3D], color: ParsableManimColor | Non
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Line, ArrowVectorField, \
-    RED, ORANGE, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
@@ -144,13 +149,13 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
+            Text("red dot flows along the arrows; orange line = one step", font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # двухстрочная подпись с сигнатурой
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # функция поля
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-3.3, 0.7, 0.8],
                               opacity=0.4)   # полупрозрачное поле как фон
-        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
-        dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # начальная точка
+        dot = Dot(radius=0.12, color=RED).move_to([1.5, -2.2, 0])   # starting point where the arrows point up-left
         win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # поле и красная точка появляются с растворением
         start = dot.get_center().copy()   # запомнить начальную точку
         vf.nudge(dot, dt=1, substeps=20)   # параметры "dt" / "substeps": один большой шаг RK4 (мгновенно, без анимации)
@@ -158,17 +163,17 @@ class NudgeDemo(Scene):
         win.play(Create(step), run_time=0.9)   # оранжевый отрезок отмечает смещение за один шаг
         win.play(Wait(0.8))   # подождать 0,4.6 с
         dot.add_updater(vf.get_nudge_updater(speed=1))   # параметр "speed": переключиться на непрерывное течение вдоль поля
-        win.play(Wait(3.2))   # красная точка течёт вдоль поля 3.2 секунды
+        win.play(Wait(2.0))   # красная точка течёт вдоль поля 3.2 секунды
         dot.clear_updaters()   # отсоединить updater; точка останавливается
         win.play(Wait(1.6))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: стрелочная сетка с `opacity=0.4` служит фоном, а в левом нижнем углу находится красная точка.
+Что делает этот код: стрелочная сетка с `opacity=0.4` служит фоном, сдвинутая вниз с `y_range=[-3.3, 0.7, 0.8]`, чтобы оставить место для трёх строк заголовка; красная точка находится в `[1.5, -2.2]`, где стрелки устойчиво указывают вверх-влево, так что за потоком легко следить.
 
-`vf.nudge(dot, dt=1, substeps=20)` работает **однократно**: точка сразу прыгает в новую позицию, поэтому вручную рисуется оранжевый отрезок от начальной точки, отмечающий смещение этого шага.
+`vf.nudge(dot, dt=1, substeps=20)` работает **однократно**: точка сразу прыгает по стрелкам в новую позицию вверху слева, поэтому вручную рисуется оранжевый отрезок от начальной точки, отмечающий смещение этого шага.
 
-Затем `add_updater(vf.get_nudge_updater(speed=1))` переключает режим на непрерывный; красная точка петляет вдоль линий поля в течение 2 секунд, и один вызов `clear_updaters()` замораживает её.
+Затем `add_updater(vf.get_nudge_updater(speed=1))` переключает режим на непрерывный; красная точка продолжает двигаться вверх-влево вдоль тех же линий поля (в соответствии с направлением стрелок и не выходя за кадр), и один вызов `clear_updaters()` замораживает её.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-nudge.mp4" controls width="560"></video>
 
@@ -180,17 +185,19 @@ class NudgeDemo(Scene):
 
 ### start_submobject_movement / stop_submobject_movement — групповой дрейф
 
-Вызовите `start_submobject_movement(speed=1.5)` для `ArrowVectorField` целиком (`StreamLines` ведёт себя так же), и каждая его стрелка начнёт дрейфовать вдоль поля индивидуально; `stop_submobject_movement()` замораживает их в текущих позициях.
+Вызовите `start_submobject_movement(speed=...)` для `ArrowVectorField` целиком (`StreamLines` ведёт себя так же), и каждая его стрелка начнёт дрейфовать вдоль поля индивидуально; `stop_submobject_movement()` замораживает их в текущих позициях. В примере поле сдвинуто вниз и используется `speed=0.6`, чтобы дрейф оставался ниже подписей и внутри кадра.
 
 #### Пример: групповой дрейф submobject
 
-Слегка более разреженная сетка зелёных стрелок: после `start_submobject_movement(speed=1.5)` все стрелки дрейфуют вдоль поля вместе в течение 2 секунд, затем `stop_submobject_movement()` замораживает их.
+Слегка более разреженная сетка зелёных стрелок (`y_range=[-2.6, 0.4, 1.0]`, сдвинутая вниз целиком): после `start_submobject_movement(speed=0.6)` все стрелки дрейфуют вдоль поля вместе в течение 2 секунд, затем `stop_submobject_movement()` замораживает их.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, ArrowVectorField, \
-    GREEN, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
@@ -199,21 +206,21 @@ class SubmobjectMoveDemo(Scene):
         win.scene = self   # привязать manim-сцену с именем "self" к окну RTM с именем "win"
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # заголовок страницы
         win.play(Write(title), run_time=1.0)   # вывести заголовок
-        lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
+        lab = Text("vf.start_submobject_movement(speed=0.6) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # подпись с сигнатурой
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # подпись появляется снизу
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # функция поля
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.6, 0.4, 1.0],
                               color=GREEN)   # слегка более разреженная сетка зелёных стрелок
         win.play(FadeIn(vf), run_time=1.0)   # всё поле стрелок появляется с растворением
-        vf.start_submobject_movement(speed=1.5)   # параметр "speed": все стрелки дрейфуют вдоль поля вместе
-        win.play(Wait(3.2))   # дрейф в течение 3.2 секунд
+        vf.start_submobject_movement(speed=0.6)   # параметр "speed": все стрелки дрейфуют вдоль поля вместе
+        win.play(Wait(2.0))   # дрейф в течение 3.2 секунд
         vf.stop_submobject_movement()   # остановиться в текущей позиции
-        win.play(Wait(1.6))   # подождать 0,1.6 с
+        win.play(Wait(2.8))   # подождать 0,1.6 с
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: он увеличивает шаг сетки до 1.5 и делает всё поле зелёным, получая разреженный массив стрелок. `start_submobject_movement(speed=1.5)` прикрепляет updater вдоль поля к **каждой стрелке**, поэтому за 2 секунды всё поле дрейфует синхронно, как будто его сдувает ветром, а один вызов `stop_submobject_movement()` замораживает их все.
+Что делает этот код: он увеличивает шаг сетки до 1.5 и делает всё поле зелёным, получая разреженный массив стрелок. `start_submobject_movement(speed=0.6)` прикрепляет updater вдоль поля к **каждой стрелке**, поэтому за 2 секунды всё поле дрейфует синхронно, как будто его сдувает ветром, а один вызов `stop_submobject_movement()` замораживает их все.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-submobject.mp4" controls width="560"></video>
 

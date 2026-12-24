@@ -42,8 +42,13 @@ Create(mobject, run_time=1.0, lag_ratio=1.0, **kwargs)
 Один Text принимает весь набор общих параметров `Animation`: `lag_ratio=0.3` заставляет буквы смещаться и появляться одна за другой, а остальные называются по одному.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
@@ -112,8 +117,13 @@ Write(mobject, rate_func=linear, reverse=False, run_time=None, lag_ratio=None, *
 «Hello Manim» пишется с помощью `Write`, где `run_time=1.5` / `lag_ratio=0.2` переопределяют значение по умолчанию, основанное на длине.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
@@ -176,8 +186,13 @@ DrawBorderThenFill(mobject, run_time=2.0, stroke_width=2, stroke_color=None,
 Оранжевый сплошной квадрат проходит оба этапа: сначала обводится толстый контур с `stroke_width=6`, `stroke_color=BLUE`, затем следует пауза перед заливкой оранжевым.
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, ORANGE, YELLOW, GREY_B, \
-    UP, DOWN, double_smooth, DrawBorderThenFill, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
@@ -241,8 +256,13 @@ ShowPartial(mobject, **kwargs)
 `ShowPartial(obj4, run_time=1.3, introducer=True)` создаётся и воспроизводится один раз, чтобы увидеть эффект «рисования части», общий с `Create` (воспроизводимый под RTM благодаря патчу совместимости).
 
 ```python
-from real_time_manim import Scene, Text, Circle, YELLOW, GREY_B, UP, DOWN, \
-    FadeIn, ShowPartial, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):

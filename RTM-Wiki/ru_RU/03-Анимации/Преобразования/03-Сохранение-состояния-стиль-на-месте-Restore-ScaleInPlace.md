@@ -42,7 +42,6 @@ ScaleInPlace(mobject, scale_factor, **kwargs)
 Пример для этой страницы (`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`): сначала `sq.save_state()`, затем с помощью `.animate` квадрат становится фиолетовым и увеличивается, а `Restore` с `run_time` / `rate_func` возвращает его обратно; `ScaleInPlace` использует два нестандартных коэффициента 1.8 / 0.6, чтобы показать увеличение и уменьшение на месте.
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace отсутствуют в списке экспорта RTM; импортируйте их из real_time_manim вместе с поставляемым ManimCE; проверено и работает
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # параметр win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Что делает этот код: сначала создаётся синий квадрат и вызывается `save_state()`, пока он ещё «нормальный»; затем с помощью `.animate` он становится фиолетовым и увеличивается в 1.8 раза (фаза порчи); после чего один вызов `Restore(sq)` возвращает квадрату его сохранённые размер, цвет и позицию. В третьем фрагменте используется `ScaleInPlace` на зелёном тексте: сначала он увеличивается в 1.8 раза, а затем уменьшается до 0.6 — коэффициент записывается прямо в аргумент, так что целевой размер вычислять вручную не нужно.

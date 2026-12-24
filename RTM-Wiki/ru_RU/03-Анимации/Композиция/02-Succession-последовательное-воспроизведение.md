@@ -29,8 +29,12 @@ Succession(*animations, lag_ratio=1, **kwargs)
 Три квадрата выстраиваются в ряд, и один `play` планирует все четыре сегмента «move → move → `Wait` пауза → перекраска» в последовательный таймлайн.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREEN, GREY_B, RED, YELLOW, \
-    UP, DOWN, LEFT, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
@@ -71,8 +75,12 @@ class SuccessionDemo(Scene):
 Два круга поднимаются один за другим; `rate_func=smooth` уровня группы применяется ко всей последовательной оси.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, RED, BLUE, GREY_B, YELLOW, UP, \
-    DOWN, LEFT, RIGHT, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):

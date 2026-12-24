@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 Маленький жёлтый квадрат (подмобъект), вложенный в большой синий квадрат: `set_color(ORANGE)` по умолчанию изменяет всю группу, включая подмобъекты; `set_color(GREEN, family=False)` изменяет только собственные атрибуты группы — подмобъект остаётся оранжевым (сама группа не отрисовывается, поэтому картинка не меняется).
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 Четыре ряда маленьких фигур, по одному методу на ряд: линейный градиент (синий→красный, зелёный→фиолетовый) и радиальный градиент (белый внутри / синий снаружи, жёлтый внутри / красный снаружи) — каждый ряд берёт цвета из порядка подмобъектов или их расстояния от центра.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 Два синих квадрата: `fade_to(RED, 0.7)` левого смешивает его с красным; `fade(darkness=0.6)` правого делает его бледнее (`get_color` по-прежнему синий).
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 Красный квадрат с помощью `match_color` получает цвет зелёного квадрата; у белого текста только первые две буквы окрашены в красный, и `to_original_color()` одним разом очищает индивидуальные цвета глифов.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 Два перекрывающихся красный и синий квадраты: по умолчанию синий, добавленный позже, находится сверху; после `zA.set_z_index(2)` красный обгоняет его; затем `set_z(3.0)` для синего и следующий за ним `set_z_index_by_z_Point3D()` устанавливает его уровень в 3 из его z-координаты, и он снова закрывает красный.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 Белый текст на полосатом фоне: один блок позади всего слова через `add_background_rectangle`; буквы `A B` получают собственные через второй вариант; два круга получают собственные через третий вариант — всё на пёстром фоне читается.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   #создать окно RTM
         win.scene = self   #привязать окно manim с именем "self" к окну RTM с именем "win"
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   #три цветные вертикальные полосы
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   #пёстрый фон
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   #белый текст
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   #поместить позади него полупрозрачный чёрный блок
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   #плавно показать фон и текст вместе
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   #дать каждой букве собственный блок
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   #дать каждому члену с вершинами собственный блок
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   #плавно показать две группы
-        win.play(Wait(1.6))   #ждать 0,1.6 с
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   #закрыть окно RTM
 ```
 
-Что делает этот код: три вертикальные полосы — красная, синяя и зелёная — укладываются как «пёстрый фон», затем сверху идёт белый текст `READABLE` — позади него полупрозрачный чёрный блок (`add_background_rectangle`), поэтому части, пересекающие яркие полосы, всё равно хорошо читаются; `A B` посередине использует второй вариант, с блоком позади **каждой буквы**; два круга внизу используют третий вариант, подкладывая блок под каждого члена семейства, имеющего вершины. Все три способа показаны сразу, и каждый даёт эффект «тёмная подложка заставляет передний план выделяться».
+Что делает этот код: сначала верхний заголовок сообщает, что этот раздел — о трёх вариантах `add_background_rectangle`; затем три вертикальные полосы — красная, синяя и зелёная — укладываются как «пёстрый фон», а сверху идёт белый текст `READABLE` — позади него чёрный блок (`add_background_rectangle(color=BLACK, opacity=0.95)`), поэтому части, пересекающие яркие полосы, всё равно хорошо читаются; `A B` посередине использует второй вариант `add_background_rectangle_to_submobjects`, подкладывая блок позади **каждой буквы**; два круга внизу используют третий вариант `add_background_rectangle_to_family_members_with_points`, подкладывая блок под каждого члена семейства, имеющего вершины. Три строки подписи внизу (`1.` / `2.` / `3.`) сопоставляют каждый вызов с его объектами, а роль подложки — заставить передний план выделяться на пёстром фоне.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

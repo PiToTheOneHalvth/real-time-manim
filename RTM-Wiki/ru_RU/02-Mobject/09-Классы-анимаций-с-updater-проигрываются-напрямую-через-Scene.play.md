@@ -25,10 +25,13 @@ def UpdateFromFunc(mobject: Mobject, update_function: Callable[[Mobject], Any],
 Жёлтая точка пересекает экран. Во втором play точка движется обратно, а `UpdateFromFunc(lab, follow)` удерживает метку **прямо над точкой**, показывая её x-координату в реальном времени — колбэк останавливается, как только анимация заканчивается.
 
 ```python
-from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromFunc
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
@@ -87,10 +90,13 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 Синий квадрат перемещается из центра вправо за 1 секунду, а его цвет интерполируется от синего к красному по `alpha` — сам прогресс приходит из аргумента `alpha` и является определённым значением на каждом кадре.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, UpdateFromAlphaFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromAlphaFunc, interpolate_color
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
@@ -141,10 +147,13 @@ def MaintainPositionRelativeTo(mobject: Mobject, tracked_mobject: Mobject,
 Маленький фиолетовый круг сначала расположен над зелёным квадратом; запуск `MaintainPositionRelativeTo(sat, ref)` вместе со сдвигом квадрата вправо сохраняет смещение, поэтому круг движется следом, как спутник.
 
 ```python
-from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import MaintainPositionRelativeTo
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):

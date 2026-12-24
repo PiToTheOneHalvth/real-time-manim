@@ -22,9 +22,14 @@ path_along_arc(arc_angle: float, axis: Vector3DLike = OUT) -> PathFuncType
 У трёх дорожек одинаковые начальная и конечная точки (одна и та же хорда), и они стартуют вместе: верхняя дорожка `path_along_arc(-TAU / 2)` выгибается над хордой, средняя — прямой путь по умолчанию, а нижняя `path_along_arc(TAU / 2)` выгибается под хордой — дуга пол-оборота представляет собой ровно полуокружность с хордой в качестве диаметра.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, Circle, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, TAU, path_along_arc, Transform, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
@@ -110,12 +115,17 @@ class PathArcDemo(Scene):
 
 #### Пример: замкнутые рёбра `adjacent_pairs` и три небольшие математические функции
 
-Слева четыре точки соединяются рёбрами по одному с помощью `adjacent_pairs` — обратите внимание, что четвёртое ребро автоматически идёт от последней точки **обратно к первой**, замыкая четырёхугольник; справа три строки дают фактические значения `choose(5, 2)`, `clip(3.7, 0, 1)` и `sigmoid(0)`, а нижняя строка — результат дедупликации `remove_list_redundancies`.
+Слева четыре точки соединяются рёбрами по одному с помощью `adjacent_pairs` — обратите внимание, что четвёртое ребро автоматически идёт от последней точки **обратно к первой**, замыкая четырёхугольник; справа три строки дают фактические значения `choose(5, 2)` (набрано как `\binom{5}{2} = 10`), `clip(3.7, 0, 1)` и `sigmoid(0)`. Заголовок, три математические строки и нижнее примечание — всё набрано с помощью `MathTex` (маршрут Typst) со стрелками `\to` вместо обычного ASCII `->`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, RED, \
-    YELLOW, GREY_B, TEAL, WHITE, UP, DOWN, LEFT, adjacent_pairs, choose, \
-    clip, sigmoid, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
@@ -127,7 +137,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   # четыре точки слева (неправильный четырёхугольник)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   # заголовок левого рисунка
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   # четыре вершины
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   # сначала заголовок и вершины
@@ -137,14 +148,14 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   # рисовать четыре ребра по одному (четвёртое возвращается к началу)
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   # три строки значений справа
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   # три строки значений появляются
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   # дедупликация с сохранением последнего вхождения
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
         win.play(FadeIn(note), run_time=0.8)   # нижняя заметка появляется
         win.play(Wait(1.6))   # ждать 1.6s
         win.close()   # закрыть окно RTM

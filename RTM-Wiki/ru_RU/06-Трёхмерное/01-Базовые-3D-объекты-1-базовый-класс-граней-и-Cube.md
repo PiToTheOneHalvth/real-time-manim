@@ -40,8 +40,11 @@ Cube(side_length: float = 2, fill_opacity: float = 0.75, fill_color: ParsableMan
 Полупрозрачный синий куб по умолчанию сравнивается с маленьким непрозрачным зелёным кубом с более толстой обводкой; `move_camera` поворачивает камеру на 90°, чтобы показать другую сторону.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Text, \
-    BLUE, GREEN, GREY_B, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
@@ -71,7 +74,7 @@ class CubeDemo(ThreeDScene):
 
 Затем размещаются два куба: слева — со значениями по умолчанию (длина стороны 2, полупрозрачный синий, без обводки), справа — изменённый (длина стороны 1.2, непрозрачный зелёный, обводка 6); у каждого есть подпись на «полу».
 
-`set_camera_orientation` мгновенно переводит камеру в наклонный вид за один кадр и делает паузу 0,8 с; затем `move_camera` анимирует поворот на 90°, и видно, как при вращении меняется яркость боковых граней куба — так работает трёхмерное освещение.
+`set_camera_orientation` мгновенно переводит камеру в наклонный вид за один кадр и делает паузу 1.5 с; затем `move_camera` анимирует поворот на 90°, и видно, как при вращении меняется яркость боковых граней куба — так работает трёхмерное освещение.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
@@ -99,8 +102,11 @@ Prism(dimensions: Vector3DLike = [3, 2, 1], **kwargs)
 Плоский параллелепипед `[3, 2, 1]` по умолчанию сравнивается с высокой тонкой красной призмой `[1, 1, 3]`; камера поворачивается на 90°, чтобы показать соотношение трёх сторон.
 
 ```python
-from real_time_manim import ThreeDScene, Prism, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
@@ -126,7 +132,7 @@ class PrismDemo(ThreeDScene):
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: размещаются две призмы: слева — призма по умолчанию `[3, 2, 1]` (широкая и плоская), справа — `[1, 1, 3]`, перекрашенная в полупрозрачный красный (тонкая и высокая); у каждой есть подпись на «полу» с длинами сторон. После паузы 0,8 с в наклонном виде камера поворачивается на 90°, и при взгляде сбоку хорошо видно, что `[1, 1, 3]` стоит как «высокая колонна».
+Что делает этот код: размещаются две призмы: слева — призма по умолчанию `[3, 2, 1]` (широкая и плоская), справа — `[1, 1, 3]`, перекрашенная в полупрозрачный красный (тонкая и высокая); у каждой есть подпись на «полу» с длинами сторон. После паузы 1.5 с в наклонном виде камера поворачивается на 90°, и при взгляде сбоку хорошо видно, что `[1, 1, 3]` стоит как «высокая колонна».
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
@@ -153,8 +159,11 @@ Dot3D(point: Point3D = ORIGIN, radius: float = DEFAULT_DOT_RADIUS, color: Parsab
 Три увеличенные сферы: большая красная отмечает точку, а две зелёные сравнивают гладкость очень низкого разрешения `(4, 2)` с разрешением по умолчанию `(8, 8)`.
 
 ```python
-from real_time_manim import ThreeDScene, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):

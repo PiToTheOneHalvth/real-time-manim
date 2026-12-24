@@ -60,7 +60,7 @@
 
 > Примечание: в RTM эта таблица не «заполнена, но неэффективна» — скорее, **этих точек входа попросту не существует** — команда `manim` **доступна только в окружении, где ManimCE установлен отдельно** (сам RTM её не предоставляет: в `real_time_manim/manim/` удалены `cli/` и `__main__.py`, а в `pyproject.toml` нет ни console script).
 >
-> Имея только RTM, вы не получите команду `manim`; после отдельной установки ManimCE она всё равно будет работать, только рендерить она будет картинку CE. Чтобы рендерить через RTM, напишите скрипт на Python, который вызывает `fast_record_scene` / `record_scene`. Сравнение картинок обеих сторон см. в `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
+> Имея только RTM, вы не получите команду `manim`; после отдельной установки ManimCE она всё равно будет работать, только рендерить она будет картинку CE. Чтобы рендерить через RTM, напишите скрипт на Python, который вызывает `fast_record_scene` / `record_scene`; чтобы сравнить обе стороны, адаптируйте пример из `assets/RTM code/` под ManimCE и отрендерите его самостоятельно.
 
 ### Команда manim <-> вызов RTM
 
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):

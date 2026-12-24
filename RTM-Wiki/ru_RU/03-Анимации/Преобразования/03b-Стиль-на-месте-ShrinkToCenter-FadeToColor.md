@@ -42,7 +42,6 @@ FadeToColor(mobject, color, **kwargs)
 Пример для этой страницы (`../../../en_US/03-Animations/Transforms/assets/RTM code/03b-Shrink-and-Recolor.py`): после того как `ShrinkToCenter` схлопывает объект к центру, сразу следует строка `self.remove(word)` (показывая, что это не средство удаления); `FadeToColor` переводит один и тот же фрагмент текста в два разных целевых цвета (белый → красный → жёлтый).
 
 ```python
-import os
 
 from real_time_manim import (
     GREY_B,
@@ -57,7 +56,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    FadeToColor, ShrinkToCenter,
 )
 # ShrinkToCenter / FadeToColor отсутствуют в списке экспорта RTM; импортируйте их из real_time_manim вместе с поставляемым ManimCE; проверено и работает
 from real_time_manim import FadeToColor, ShrinkToCenter
@@ -68,7 +66,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03b_Shrink_and_Recolor(Scene):
@@ -103,13 +100,6 @@ class Page_03b_Shrink_and_Recolor(Scene):
         win.play(Wait(0.9))
         win.play(FadeOut(VGroup(title, lab2, msg)), run_time=1.2)
         win.close()                                 # параметр win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03b_Shrink_and_Recolor,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03b-Shrink-and-Recolor.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Что делает этот код: первый сегмент пишет `Bye`, затем проигрывает `ShrinkToCenter` — текст сжимается до 0 относительно собственного центра и исчезает; следующая строка `self.remove(word)` демонстрирует, что «это не средство удаления»: без этой строки объект по-прежнему занимал бы место в сцене.

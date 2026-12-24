@@ -36,8 +36,14 @@ rotate_vector(vector: Vector3DLike, angle: float, axis: Vector3DLike = OUT) -> V
 Начиная с `RIGHT`, рисуется серая стрелка; `rotate_vector(RIGHT, PI / 4)` даёт жёлтую стрелку на 45°, а `rotate_vector(RIGHT, PI / 2)` — зелёную стрелку на 90° (попадающую точно в `UP`), при этом две дуги отмечают углы поворота.
 
 ```python
-from real_time_manim import Scene, Text, Vector, Arc, Dot, GREY_B, YELLOW, GREEN, \
-    WHITE, UP, DOWN, RIGHT, ORIGIN, PI, rotate_vector, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -95,10 +101,14 @@ class RotateDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Vector, Arc, Polygon, RED, \
-    BLUE, YELLOW, GREEN, GREY_B, GOLD, UP, DOWN, RIGHT, ORIGIN, \
-    angle_between_vectors, angle_of_vector, center_of_mass, midpoint, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
@@ -116,7 +126,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #их полярные углы, используются для размещения дуги
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #дуга между двумя стрелками
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #значение угла
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #значение угла
         win.play(Create(a), FadeIn(la), run_time=1.0)   #сначала рисуем v1
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #затем рисуем v2
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #измеряем угол
@@ -127,10 +137,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #четыре вершины
         com = center_of_mass(pts)   #центроид = арифметическое среднее точек
         star = Dot(com, radius=0.12, color=GOLD)   #точка центроида
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #середина нижнего ребра
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #неправильный четырёхугольник
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #маркер центроида
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #маркер середины
@@ -140,7 +150,7 @@ class AngleCentroidDemo(Scene):
         win.close()   #закрываем окно RTM
 ```
 
-Что делает этот код: после отрисовки двух векторов справа `angle_between_vectors` даёт значение в радианах (на экране `0.643 rad`), а начальный и конечный углы дуги размещаются с помощью `angle_of_vector`, измеряющего полярный угол каждого вектора — угол всегда лежит в `[0, π]`, поэтому порядок неважен. Четыре красные точки слева внизу соединяются в неправильный четырёхугольник; золотой `center_of_mass` попадает в «центр тяжести» (арифметическое среднее четырёх точек), а зелёный `midpoint` находится точно посередине нижнего ребра — центроид работает и для неправильных фигур.
+Что делает этот код: после отрисовки двух векторов справа `angle_between_vectors` даёт значение в радианах (`0.808 rad` на экране; подпись перенесена в промежуток между векторами, поэтому больше не перекрывает дугу, вектор `v1` и подписи), а начальный и конечный углы дуги размещаются с помощью `angle_of_vector`, измеряющего полярный угол каждого вектора — угол всегда лежит в `[0, π]`, поэтому порядок неважен. Четыре красные точки слева внизу соединяются в неправильный четырёхугольник; золотой `center_of_mass` попадает в «центр тяжести» (арифметическое среднее четырёх точек, подпись в промежутке слева от четырёхугольника), а зелёный `midpoint` находится точно посередине нижнего ребра (подпись вынесена наружу, под фигуру) — центроид работает и для неправильных фигур.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-angle_centroid.mp4" controls width="560"></video>
 
@@ -163,9 +173,14 @@ class AngleCentroidDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Polygon, PURPLE, GREEN, \
-    TEAL, YELLOW, GREY_B, GOLD, UP, DOWN, PI, regular_vertices, shoelace, \
-    shoelace_direction, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
@@ -183,8 +198,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #заголовок левой фигуры
         area = shoelace(np.array(list(verts) + [verts[0]]))   #формула шнурков: знаковая площадь (подаём np.array, добавляем первую точку для замыкания)
         dire = shoelace_direction(np.array(verts))   #направление обхода: "CW" или "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #значение площади
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #направление
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #значение площади
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #направление
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #появляется весь пятиугольник
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #строки площади и направления
 
@@ -195,17 +210,17 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #заголовок правой фигуры
         sarea = shoelace(np.array(sq + [sq[0]]))   #порядок по часовой стрелке + замкнутая первая точка → знаковая площадь положительна
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #квадрат с обходом по часовой стрелке
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #его площадь и направление
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #нижнее примечание: должен быть замкнут, должен быть np.array
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #нижнее примечание: должен быть замкнут, должен быть np.array
         win.play(Wait(1.6))   #ждём 1.6 с
         win.close()   #закрываем окно RTM
 ```
 
-Что делает этот код: слева `regular_vertices` выдаёт пять вершин пятиугольника; после их соединения добавление первой точки снова позволяет `shoelace` вычислить полную площадь (`-4.660`, ровно отрицание `½·n·r²·sin(2π/n)`). Справа квадрат намеренно получает вершины в порядке по часовой стрелке, поэтому площадь становится положительной `4.0`, а `shoelace_direction` помечается как `CW`. Вместе два примера дают вывод: **абсолютное значение** площади — это размер многоугольника, а **знак** определяется направлением обхода.
+Что делает этот код: слева `regular_vertices` выдаёт пять вершин пятиугольника; после их соединения добавление первой точки снова позволяет `shoelace` вычислить полную площадь (`-4.660`, ровно отрицание `½·n·r²·sin(2π/n)`). Справа квадрат намеренно получает вершины в порядке по часовой стрелке, поэтому площадь становится положительной `4.0`, а `shoelace_direction` помечается как `CW`. Вместе два примера дают вывод: **абсолютное значение** площади — это размер многоугольника, а **знак** определяется направлением обхода. Строки площади/направления в обеих колонках выровнены по общей базовой линии ниже, а нижнее примечание находится внутри безопасного поля, поэтому две строки `shoelace_direction` и примечание больше не перекрываются.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-polygon.mp4" controls width="560"></video>
 

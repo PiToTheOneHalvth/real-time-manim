@@ -21,11 +21,14 @@ def add_updater(update_function: _Updater, index: int | None = None,
 
 #### Пример: с зависимостью от времени vs. без зависимости от времени
 
-Вращающийся квадрат несёт один updater с зависимостью от времени (`f(mob, dt)`); метка несёт две updater-функции без зависимости от времени — одна каждый кадр читает ширину, чтобы записать число, другая использует `index=0, call_updater=True`, чтобы сразу пристыковаться к нижней стороне квадрата и следовать за ним всё время.
+Вращающийся квадрат несёт один updater с зависимостью от времени (`f(mob, dt)`); метка несёт две updater-функции без зависимости от времени — одна каждый кадр записывает фиксированную длину стороны `1.00` (она не читает ширину ограничивающего прямоугольника, меняющуюся при вращении, поэтому число остаётся стабильным и не дрожит), другая использует `index=0, call_updater=True`, чтобы сразу пристыковаться к нижней стороне квадрата и следовать за ним всё время.
 
 ```python
-from real_time_manim import Scene, Square, DecimalNumber, \
-    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
@@ -36,8 +39,8 @@ class AddUpdaterDemo(Scene):
         self.add(sq)   #добавить в сцену (объект с updater должен быть в сцене, чтобы управляться)
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #с зависимостью от времени f(mob, dt): поворот на 90° в секунду
         sq.add_updater(spin)   #прикрепить updater
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #метка показаний
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #без зависимости от времени f(mob): каждый кадр читать ширину ограничивающего прямоугольника квадрата
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #метка показаний
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #без зависимости от времени: метка следует за квадратом
         lbl.add_updater(val)   #по умолчанию добавляется в конец списка
         lbl.add_updater(pos, index=0, call_updater=True)   #вставить в начало и сразу выполнить один раз при прикреплении
@@ -48,11 +51,11 @@ class AddUpdaterDemo(Scene):
         win.close()   #закрыть окно RTM
 ```
 
-Что делает этот код: синий квадрат несёт **updater с зависимостью от времени** — `f(mob, dt)`, поворачивающий на `dt × 90°` за кадр (ровно 90° за секунду), — и вращается с заметно постоянной скоростью во время `Wait` длительностью 1 секунда.
+Что делает этот код: синий квадрат несёт **updater с зависимостью от времени** — `f(mob, dt)`, поворачивающий на `dt × 90°` за кадр (ровно 90° за секунду), — и вращается с заметно постоянной скоростью во время `Wait` длительностью 1.7 секунды.
 
-Пока он вращается, ширина его ограничивающего прямоугольника постоянно меняется; жёлтая числовая метка ниже (две **updater-функции без зависимости от времени**) показывает эту ширину в реальном времени и следует за квадратом, будучи прикреплённой к его нижней стороне. `index=0` вставляет updater позиции в начало списка выполнения, а `call_updater=True` ставит его на место сразу при прикреплении.
+Пока квадрат вращается, ширина его ограничивающего прямоугольника могла бы постоянно меняться, но updater жёлтой числовой метки каждый кадр записывает фиксированную `sq.side_length` (`1.00`), поэтому число стоит на месте и больше не скачет; другой updater без зависимости от времени удерживает метку прикреплённой под квадратом. `index=0` вставляет updater позиции в начало списка выполнения, а `call_updater=True` ставит его на место сразу при прикреплении.
 
-Во время финальной анимации `animate.shift` вращение и показ продолжаются как обычно.
+Во время финальной анимации `animate.shift` вращение продолжается, метка перемещается вместе с квадратом, а число остаётся стабильным `1.00`.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-add_updater.mp4" controls width="560"></video>
 
@@ -79,8 +82,11 @@ def clear_updaters(recursive: bool = True) -> Self
 Именованная `spin` прикрепляется и вращает; `remove_updater(spin)` снимает её по тому же объекту функции; анонимная функция подставляется, чтобы заставить квадрат падать, и наконец `clear_updaters()` стирает всё разом — каждый шаг проверяется выводом количества.
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
@@ -103,7 +109,7 @@ class RemoveClearDemo(Scene):
         win.close()   #закрыть окно RTM
 ```
 
-Что делает этот код: зелёный квадрат сначала прикрепляет именованную `spin` и вращается 0,6 с (в консоли `updaters after attach = 1`); `remove_updater(spin)` передаёт **тот же объект функции**, чтобы снять её, и квадрат сразу останавливается (`0`); затем прикрепляется анонимная функция, заставляющая его равномерно падать в течение 0,5 с; наконец `clear_updaters()` очищает всё, и падение тоже прекращается (`0`).
+Что делает этот код: зелёный квадрат сначала прикрепляет именованную `spin` и вращается 1.2 с (в консоли `updaters after attach = 1`); `remove_updater(spin)` передаёт **тот же объект функции**, чтобы снять её, и квадрат сразу останавливается (`0`); затем прикрепляется анонимная функция, заставляющая его равномерно падать в течение 1.0 с; наконец `clear_updaters()` очищает всё, и падение тоже прекращается (`0`).
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-remove_clear.mp4" controls width="560"></video>
 
@@ -128,11 +134,14 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 
 #### Пример: вращение → остановка → снова вращение → запуск вручную
 
-Вращающийся квадрат работает 0,5 с, затем приостанавливается (стоит 0,5 с), снова вращается после возобновления и наконец один раз запускается вручную через `update(dt=0)`.
+Вращающийся квадрат работает 1.0 с, затем приостанавливается (стоит 1.0 с), снова вращается после возобновления 0.8 с и наконец один раз запускается вручную через `update(dt=0)`.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, UP, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
@@ -184,8 +193,11 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 Одна строка, `tag.always.next_to(sq, UP, buff=0.3)`, настраивает следование — пока квадрат движется, метка всё время остаётся приклеенной над ним.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    BLUE, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
@@ -202,7 +214,7 @@ class AlwaysDemo(Scene):
         win.close()   #закрыть окно RTM
 ```
 
-Что делает этот код: одна строка, `tag.always.next_to(sq, UP, buff=0.3)`, прикрепляет «метка всегда на 0,3 прямо над квадратом» как updater (она выполняется один раз при прикреплении, поэтому с самого начала находится в нужном месте); в течение 0,8 с квадрат движется вправо, а жёлтая `tag` всё время остаётся приклеенной к нему. Это синтаксический сахар для `add_updater(lambda m: m.next_to(...), call_updater=True)`.
+Что делает этот код: одна строка, `tag.always.next_to(sq, UP, buff=0.3)`, прикрепляет «метка всегда на 0,3 прямо над квадратом» как updater (она выполняется один раз при прикреплении, поэтому с самого начала находится в нужном месте); в течение 1.5 с квадрат движется вправо, а жёлтая `tag` всё время остаётся приклеенной к нему. Это синтаксический сахар для `add_updater(lambda m: m.next_to(...), call_updater=True)`.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -230,8 +242,11 @@ def match_updaters(mobject: Mobject) -> Self
 После того как квадрат прикрепляет вращение, выводятся три результата запросов; после того как `match_updaters(square)` красной точки копирует их, она тоже вращается.
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    GREEN, RED, RIGHT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):

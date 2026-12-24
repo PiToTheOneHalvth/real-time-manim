@@ -27,8 +27,12 @@ def __init__(self, color: ParsableManimColor | list[ParsableManimColor] = WHITE,
 Два одинаковых квадрата, смещённых так, чтобы перекрываться: тот, что добавлен в сцену позже, — синий, но у красного больше `z_index=2`, поэтому в области перекрытия красный всегда лежит поверх синего — вот что делает `z_index`. `name` не меняет кадр, только имя объекта в выводе консоли. `dim` / `target` — внутренние параметры; пример просто выводит их текущие значения для наглядности.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
@@ -76,8 +80,12 @@ def Group(*mobjects: Mobject, **kwargs: Any) -> None:
 Квадрат, текст и точка — три объекта разных типов — помещаются в один `Group`, затем размещаются и появляются как единый объект; пример также показывает, что повторное добавление игнорируется, а `VGroup` отвергает не векторные объекты.
 
 ```python
-from real_time_manim import Scene, Mobject, Group, VGroup, Square, Circle, Text, Dot, \
-    BLUE, YELLOW, GREEN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
@@ -136,8 +144,12 @@ def insert(index: int, mobject: Mobject) -> Self
 Красный квадрат и синий диск многократно меняют порядок слоёв: добавленный в хвост покрывает квадрат, `remove` убирает его, оставляя только квадрат, `add_to_back` добавляет в голову, и он уходит под квадрат, а `insert(1, ...)` возвращает его в хвост.
 
 ```python
-from real_time_manim import Scene, Group, Square, Circle, \
-    RED, BLUE, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
@@ -167,7 +179,7 @@ class AddRemoveDemo(Scene):
 - `add_to_back` добавляет его в голову, так что он уходит под квадрат (его центр закрыт красным квадратом).
 - Наконец, сначала `remove`, а затем `insert(1, disc)` вставляет его по индексу в хвост, и диск снова поверх квадрата.
 
-Три `Wait` дают паузу по 0.4 секунды, просто чтобы вы увидели результат каждого шага.
+Первые два `Wait` дают паузу по 0.9 секунды каждый, а последний — 1.6 секунды, просто чтобы вы увидели результат каждого шага.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/01-Construction-and-Containers-add_remove.mp4" controls width="560"></video>
 
@@ -196,8 +208,12 @@ def __len__() -> int
 Пять квадратов выстроены в ряд: индекс вытаскивает 3-й и поднимает его вверх, срез берёт два средних и перекрашивает их, и наконец вся группа итерируется для вывода типов.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, ORANGE, RIGHT, UP
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):

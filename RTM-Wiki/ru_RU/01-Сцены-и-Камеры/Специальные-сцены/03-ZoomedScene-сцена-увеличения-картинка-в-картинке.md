@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 Одна и та же сцена и один и тот же набор анимаций, только с четырьмя изменёнными параметрами конструктора: вариант по умолчанию (`0.15`, `3×3`, верхний правый) и более резкий (`0.08`, `4×2.5`, нижний левый).
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming
@@ -106,8 +108,10 @@ def activate_zooming(self, animate: bool = False) -> None:
 Одна и та же сцена с изменённым только параметром `animate`, выполненная как два клипа: мгновенное появление против появления с входными анимациями.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming
@@ -178,8 +182,10 @@ def get_zoom_factor(self) -> float:
 Выполните три шага из `activate_zooming(animate=True)` вручную, полностью контролируя темп, и выведите `get_zoom_factor()` в конце.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # a "small and dense" target: small text and dots, unreadable without zooming

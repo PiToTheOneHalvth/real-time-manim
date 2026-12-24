@@ -38,13 +38,15 @@ StreamLines(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimColor 
 
 #### Пример: create рисует линии по одной в случайном порядке
 
-Поле `sx*sin + sy*cos` с сеткой порождения `x∈[-4,4]`, `y∈[-2.5,2.5]`, шаг 1. Синий цвет, толщина линии 3, опорные точки прорежены до 15, а `virtual_time=1`, чтобы построение было дешёвым; `sl.create(run_time=1.4)` рисует линии по одной в случайном порядке.
+Поле `sx*sin + sy*cos` с сеткой порождения `x∈[-5.4,5.4]`, `y∈[-2.7,0.9]`, шаг 0.9, сдвинутое вниз целиком, чтобы не пересекаться с заголовком. Однородный бирюзовый цвет, толщина линии 4, `padding=0.45`, ограничение опорных точек 50 и `virtual_time=3.0` дают более длинные, гладкие непрерывные линии тока; `sl.create(run_time=2.3)` рисует линии по одной в случайном порядке.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesCreateDemo(Scene):
@@ -59,20 +61,21 @@ class StreamLinesCreateDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # функция поля
         sl = StreamLines(
             func,                                   # параметр "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # сетка порождения
-            color=BLUE,                             # параметр "color": всё поле синее
-            stroke_width=3,                         # параметр "stroke_width"
-            max_anchors_per_line=15,                # проредить опорные точки: быстрее построение, плавнее линии
-            virtual_time=1,                         # параметр "virtual_time": моделируемая длительность следа
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width": thicker lines
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time": longer continuous streamlines
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=2.3), run_time=2.3)   # нарисовать линии по одной в случайном порядке
         win.play(Wait(1.6))   # подождать 1.6 с
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: во время построения траектория каждой линии тока уже полностью проинтегрирована. `virtual_time=1` моделирует только 1 виртуальную секунду, и вместе с прореживанием `max_anchors_per_line=15` построение получается быстрым.
+Что делает этот код: во время построения траектория каждой линии тока уже полностью проинтегрирована. `virtual_time=3.0` моделирует 3 виртуальные секунды для более длинных траекторий, а `max_anchors_per_line=50` сохраняет гладкость дуг (больше опорных точек — медленнее построение); `padding=0.45` позволяет линиям выходить немного за пределы поля порождения, а не обрезаться по его краю.
 
-Затем `sl.create(run_time=1.4)` рисует эти кривые по одной в **случайном порядке** — значение `lag_ratio` по умолчанию автоматически распределяет их как `run_time/2/line count`, придавая всему фрагменту ритм ступенчатого роста.
+Затем `sl.create(run_time=2.3)` рисует эти кривые по одной в **случайном порядке** — значение `lag_ratio` по умолчанию автоматически распределяет их как `run_time/2/line count`, придавая всему фрагменту ритм ступенчатого роста.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02b-StreamLines-create.mp4" controls width="560"></video>
 
@@ -83,13 +86,15 @@ class StreamLinesCreateDemo(Scene):
 
 #### Пример: start_animation / end_animation — непрерывный поток
 
-Те же линии тока сначала рисуются с помощью `create`, затем `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` прикрепляет непрерывный поток, а через 2 секунды `win.play(sl.end_animation(), ...)` плавно его гасит.
+Те же линии тока сначала рисуются с помощью `create`, затем `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)` прикрепляет непрерывный поток, а через 3.2 секунды `win.play(sl.end_animation(), ...)` плавно его гасит.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesFlowDemo(Scene):
@@ -104,11 +109,12 @@ class StreamLinesFlowDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # функция поля
         sl = StreamLines(
             func,                                   # параметр "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # сетка порождения
-            color=BLUE,                             # параметр "color": всё поле синее
-            stroke_width=3,                         # параметр "stroke_width"
-            max_anchors_per_line=15,                # проредить опорные точки
-            virtual_time=1,                         # параметр "virtual_time"
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width"
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time"
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=1.5), run_time=1.5)   # сначала нарисовать линии тока
         self.add(sl)   # поместить сам "sl" в сцену: updater живёт на нём, и без add всё поле будет чёрным
@@ -118,7 +124,7 @@ class StreamLinesFlowDemo(Scene):
         win.close()   # закрыть окно RTM
 ```
 
-Что делает этот код: `start_animation` **прикрепляет updater напрямую** (у него нет возвращаемого значения, и его нельзя проиграть через `play` отдельно), поэтому просто вызовите его перед `win.play(Wait(2.0))`.
+Что делает этот код: `start_animation` **прикрепляет updater напрямую** (у него нет возвращаемого значения, и его нельзя проиграть через `play` отдельно), поэтому просто вызовите его перед `win.play(Wait(3.2))`.
 
 Каждый из трёх параметров отвечает за одно:
 
