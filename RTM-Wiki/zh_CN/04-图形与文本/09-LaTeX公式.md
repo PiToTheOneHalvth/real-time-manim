@@ -24,9 +24,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### 样例：字号 / 颜色 / 换环境
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -34,7 +31,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TexDemo(Scene):
     def construct(self):
@@ -84,9 +84,6 @@ def __init__(self, *tex_strings: str, font_size: float = 48, color: ParsableMani
 #### 样例：整串公式 / 显式分片上色 / 整体样式
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -94,7 +91,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class MathTexDemo(Scene):
     def construct(self):
@@ -143,9 +143,6 @@ def __init__(self, tex_string: str, font_size: float = 48, color: ParsableManimC
 #### 样例：求和 / 整串上色 / 放大字号
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Tex, MathTex, SingleStringMathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -153,7 +150,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class SingleStringDemo(Scene):
     def construct(self):

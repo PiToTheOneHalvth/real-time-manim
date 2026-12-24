@@ -36,17 +36,12 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 `vertex_config` / `edge_config` 都是"公共参数 + 逐个覆盖"两用 dict：公共键作用于所有顶点/边，键写成顶点名或 `(u, v)` 边元组的项只覆盖那一个。
 
 ```python
-import os
-import subprocess
-import sys
-import networkx as nx
 from real_time_manim import (
     Scene, Graph, DiGraph, Text, VGroup, MathTex,
     BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
     UP, DOWN, Write, FadeIn, Create,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class GraphConfigDemo(Scene):
     def construct(self):
@@ -78,9 +73,6 @@ class GraphConfigDemo(Scene):
         win.play(Create(g), run_time=1.7)   #逐笔画出整张图
         win.play(Wait(1.6))   #进行 1.6s 的等待
         win.close()   #关闭 RTM 窗口
-
-
-# ===== 样例 3：DiGraph 的 tip_config =======================================
 ```
 
 这段代码在做什么：造一个五顶点六边的环形图，所有顶点是半径 0.16 的黄色圆点（顶点 3 单独覆盖成更大的红点），所有边是 5 号粗的蓝线（`(1, 3)` 这条单独覆盖成 10 号粗的橙线）。`labels` 传入 `{顶点: MathTex(..., font_size=20)}` 自定义小号黑色数字标签，数字清楚落在圆点里而不糊到边上；`g.move_to(DOWN * 0.75)` 把整图下移，避开顶部两行参数说明。`Create` 逐笔画出整张图。
@@ -116,17 +108,12 @@ class GraphConfigDemo(Scene):
 同一张图只换 `layout`：`"circular"` 环形、`"spring"` 力导向（配 `layout_config={"seed": 7}` 固定随机结果，两引擎才能逐帧对上）、`"partite"` 按 `partitions` 分成两栏。
 
 ```python
-import os
-import subprocess
-import sys
-import networkx as nx
 from real_time_manim import (
     Scene, Graph, DiGraph, Text, VGroup, MathTex,
     BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
     UP, DOWN, Write, FadeIn, Create,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class GraphLayoutDemo(Scene):
     LAYOUT = "circular"   #布局名：换成 “spring” 力导向散开，“partite” 见下方变体
@@ -191,17 +178,12 @@ DiGraph 独有的只有 `edge_config` 里的 `tip_config`：
 同一张有向图渲两遍：默认箭头尖 vs `tip_config={"tip_length": 0.3, "tip_width": 0.26}` 放大一号的箭头尖。
 
 ```python
-import os
-import subprocess
-import sys
-import networkx as nx
 from real_time_manim import (
     Scene, Graph, DiGraph, Text, VGroup, MathTex,
     BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
     UP, DOWN, Write, FadeIn, Create,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DiGraphTipDemo(Scene):
     TIP = None   #箭头尖配置：None 用默认大小，{...} 把箭头放大一号
@@ -263,9 +245,6 @@ GenericGraph.from_networkx(nxgraph: nx.Graph | nx.DiGraph, **kwargs)  # classmet
 `nx.wheel_graph(7)` 是 networkx 自带的轮状图（中心 0 号连外圈 1~6 号），直接转成 manim 图并用带种子的 spring 布局摆开。
 
 ```python
-import os
-import subprocess
-import sys
 import networkx as nx
 from real_time_manim import (
     Scene, Graph, DiGraph, Text, VGroup, MathTex,
@@ -273,7 +252,6 @@ from real_time_manim import (
     UP, DOWN, Write, FadeIn, Create,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class FromNetworkxDemo(Scene):
     def construct(self):

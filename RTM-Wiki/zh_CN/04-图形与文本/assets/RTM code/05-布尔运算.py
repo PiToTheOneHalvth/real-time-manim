@@ -63,7 +63,7 @@ class UnionDemo(Scene):
         win.play(FadeIn(styled), FadeIn(Text("color=GOLD stroke_width=6 fill=0.85", font_size=18, color=GREY_B).next_to(styled, DOWN, buff=0.25)), run_time=1.2)
 
         # —— 原对象不受影响：把 a / b 原样摆出来对比 ——
-        originals = VGroup(a.copy(), b.copy()).move_to([2.7, -1.7, 0])
+        originals = VGroup(a.copy(), b.copy()).move_to([3.35, -1.7, 0])
         win.play(FadeIn(originals), FadeIn(Text("原来的 a / b 没被改动", font_size=18, color=GREY_B).next_to(originals, DOWN, buff=0.25)), run_time=1.2)
         win.play(Wait(1.6))   #停留看结果
         win.close()   #关闭 RTM 窗口
@@ -99,8 +99,8 @@ class DifferenceDemo(Scene):
                  FadeIn(Text("color=PURPLE stroke_width=6 fill=0.8", font_size=18, color=GREY_B).next_to(diff3, DOWN, buff=0.25)), run_time=1.3)
 
         # —— 挖空：clip 完全在 subject 内部时，结果是一个“洞” ——
-        ring = Difference(Circle(radius=0.95, color=RED).move_to([2.7, -1.7, 0]),
-                          Circle(radius=0.5, color=RED).move_to([2.7, -1.7, 0]),
+        ring = Difference(Circle(radius=0.95, color=RED).move_to([3.45, -1.7, 0]),
+                          Circle(radius=0.5, color=RED).move_to([3.45, -1.7, 0]),
                           color=RED).set_fill(RED, 0.7)   #内圈留空 = 圆环
         win.play(FadeIn(ring), FadeIn(Text("内部挖空（圆环）", font_size=18, color=GREY_B).next_to(ring, DOWN, buff=0.25)), run_time=1.3)
         win.play(Wait(1.6))   #停留看结果

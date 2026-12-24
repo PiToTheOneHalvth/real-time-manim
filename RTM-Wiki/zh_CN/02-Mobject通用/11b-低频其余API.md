@@ -51,9 +51,11 @@ def invert(recursive: bool = False) -> Self
 
 ```python
 import random
-
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, UP, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SortShuffleInvertDemo(Scene):
@@ -108,8 +110,11 @@ def apply_to_family(func: Callable[[Mobject], None]) -> Self
 三个方块和两个圆各用一行 `apply_to_family` 批量改描边——比 `for m in ...` 循环少写三行。
 
 ```python
-from real_time_manim import Scene, VGroup, Group, Square, Circle, \
-    BLUE, RED, UP, DOWN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyFamilyDemo(Scene):
@@ -159,8 +164,11 @@ def proportion_from_point(point: Point3DLike) -> float
 直线的首尾顶点、25% 处打红点、`get_pieces(4)` 切四段渐变色；圆上取 25% 点并 `proportion_from_point` 反算回比例（`0.25`）。
 
 ```python
-from real_time_manim import Scene, Line, Circle, Dot, \
-    BLUE, RED, YELLOW, ORANGE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathDemo(Scene):

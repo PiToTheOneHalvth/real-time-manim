@@ -41,8 +41,10 @@ def increment_value(d_value: float) -> Self
 顶部读数实时显示 tracker 的值：动画 0→5、动画 -2、`+= 2` 瞬间改值；再打印各种算术运算的结果（全是**新对象**）。
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
@@ -92,8 +94,10 @@ def interpolate(mobject1: Mobject, mobject2: Mobject, alpha: float,
 动画到 4 后，`interpolate(ValueTracker(0), ValueTracker(2), 0.5)` 瞬间把值设为 1.0（0 与 2 的中点）——读数一帧跳变。
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP, straight_path
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -142,8 +146,10 @@ def ComplexValueTracker(value: float = 0, **kwargs: Any) -> None
 `ComplexValueTracker(-2 + 1j)` 起步，一个蓝点用 updater 直接跟着 `ct.points`；`animate.set_value(3 + 2j)` 让点从 (-2, 1) 平滑走到 (3, 2)。
 
 ```python
-from real_time_manim import Scene, Dot, ComplexValueTracker, \
-    BLUE
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
@@ -169,7 +175,7 @@ class ComplexDemo(Scene):
 
 这段代码在做什么：`ComplexValueTracker(-2 + 1j)` 的值以 `[实部, 虚部, 0]` 存在点坐标里，蓝点的 updater 直接 `move_to(ct.points)`——复数就是画面坐标。
 
-`ct.animate.set_value(3 + 2j)` 在 1 秒里把实部从 -2 拖到 3、虚部从 1 拖到 2，蓝点沿直线平滑飞到右上；改值完成后停掉跟随、打印 `ct.get_value()`（`3+2j`）。
+`ct.animate.set_value(3 + 2j)` 在 1.7 秒里把实部从 -2 拖到 3、虚部从 1 拖到 2，蓝点沿直线平滑飞到右上；改值完成后停掉跟随、打印 `ct.get_value()`（`3+2j`）。
 
 <video src="assets/RTM output/10-ValueTracker-complex.mp4" controls width="560"></video>
 

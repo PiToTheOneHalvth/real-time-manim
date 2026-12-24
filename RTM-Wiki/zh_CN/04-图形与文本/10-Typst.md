@@ -29,9 +29,6 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 #### 样例：字号 / 颜色描边 / 前置定义 / 不居中 + 高度
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -39,7 +36,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TypstDemo(Scene):
     def construct(self):
@@ -96,9 +96,6 @@ def __init__(self, math_expression: str, **kwargs) -> None:
 #### 样例：求和 / 积分 / 矩阵 / 根号
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -106,7 +103,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class TypstMathDemo(Scene):
     def construct(self):
@@ -158,9 +158,6 @@ MathTex(r"\frac{a}{b} + \sqrt{x}")   # RTM 下内部转 Typst 排版
 #### 样例：`MathTex` / `TypstMath` 同式对照 / 片段上色
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -168,7 +165,10 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
+
 
 class AutoRouteDemo(Scene):
     def construct(self):

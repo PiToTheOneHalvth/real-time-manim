@@ -34,21 +34,23 @@ def set_to_default_angled_camera_orientation(self, **kwargs: Any) -> None:
 什么都不传时的起始视角其实是**正面**（`phi=0°`、`theta=0°`，经典斜角并不会自动出现）。两个视角类构造参数都只存不用 —— `default_angled_camera_orientation_kwargs` 要等 `set_to_default_angled_camera_orientation()` 才应用，`ambient_camera_rotation` 上游根本没人读。
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+    cap.become(caption(text))
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
-
-def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
-
-
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
-    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -113,21 +115,23 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 `set_camera_orientation` 一步到位、`move_camera` 平滑绕过去；一个样例连着演示 `phi`/`theta` → `gamma` → `zoom` → `frame_center` 五个入口，最后一步全部复位。
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+    cap.become(caption(text))
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
-
-def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
-
-
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
-    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -205,21 +209,23 @@ def stop_3dillusion_camera_rotation(self) -> None:
 环境旋转匀速绕轴，转的时候画面必须在"播放中"（RTM 里就是 `win.play(Wait(...))` 期间）；3D 错觉在当前视角附近小幅晃动。
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+
+def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
+    cap.become(caption(text))
+
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
-
-def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
-
-
-def say(cap, text):   #瞬间换掉顶部说明文字，不占动画时间
-    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -285,14 +291,16 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 同一个场景里放两个对象：标题用 `fixed_in_frame`（位置+朝向全锁），标签用 `fixed_orientation`（只锁朝向）；环绕一周后解除，两者立刻变回普通 3D 对象。
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
-
 
 def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
     return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
@@ -323,19 +331,6 @@ class FixedDemo(ThreeDScene):
         self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #再环绕一次：两个对象都变成普通 3D 对象，跟着视角一起歪
         win.play(Wait(1.6))   #停 1.6s 收工
         win.close()   #关闭 RTM 窗口
-
-
-# ===== 样例 5：SpecialThreeDScene ==========================================
-#上游 manim 0.21 bug 2：默认 three_d_axes_config 里的 tick_frequency
-#在 0.21 的 NumberLine 里已不存在，原样传进去 TypeError，删掉这一项
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
 ```
 
 这段代码在做什么：先摆好斜视角看两个对象的初始状态 —— 黄色标题贴在屏幕顶端，绿色标签悬在立方体正上方（z 轴方向）的 3D 空间里。标题和标签都垫了半透明黑底，3D 坐标轴和立方体不会再穿字，前后都看得清。
@@ -386,30 +381,19 @@ def set_camera_to_default_position(self) -> None:
 
 ```python
 from types import SimpleNamespace
-
-from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-#上游 manim 0.21 bug 2：默认 three_d_axes_config 里的 tick_frequency
-#在 0.21 的 NumberLine 里已不存在，原样传进去 TypeError，删掉这一项
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
-
+def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):   #给文字垫一层黑底，避免 3D 坐标轴/物体穿字
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
-
-
-def caption(text, font_size=30, color=YELLOW):   #统一格式的顶部说明文字（带黑底）
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -459,7 +443,7 @@ class SpecialDemo(SpecialThreeDScene):
 
 这段代码在做什么：先用三处绕法把上游 bug 垫掉（替身 `renderer`、删 `tick_frequency`、覆写 `get_axes`），然后按配置生成"在球面半径处截断"的坐标轴和半透明球体，钉上标题。
 
-`set_camera_to_default_position()` 回到这个子类专属的默认斜视角（控制台同时打印 `get_default_camera_position()` 的内容），停 0.8 秒后再 `move_camera` 环绕一圈展示立体感。
+`set_camera_to_default_position()` 回到这个子类专属的默认斜视角（控制台同时打印 `get_default_camera_position()` 的内容），停 1.5 秒后再 `move_camera` 环绕一圈展示立体感。
 
 <video src="assets/RTM output/02-ThreeDScene-special.mp4" controls width="560"></video>
 

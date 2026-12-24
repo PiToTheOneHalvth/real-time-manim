@@ -28,13 +28,12 @@ def __init__(self, renderer: CairoRenderer | OpenGLRenderer | None = None, camer
 
 ```python
 import random
-
 from real_time_manim import (
     Scene,
-    Square, Text, VGroup,
+    Square, Text, MathTex, VGroup,
     BLUE, RED, GREEN, YELLOW, WHITE,
     UP, DOWN, LEFT, RIGHT,
-    FadeIn,
+    FadeIn, Create, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -93,7 +92,13 @@ def tear_down(self) -> None:
 `setup` 里准备的方块在 `construct` 里被画出来，就证明 `setup` 确实先跑；`tear_down` 里的打印会在场景收尾时出现。
 
 ```python
-from real_time_manim import Scene, Square, Text, MathTex, Create
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LifeDemo(Scene):
@@ -113,7 +118,7 @@ class LifeDemo(Scene):
         win.close()   #关闭 RTM 窗口
 ```
 
-这段代码在做什么：`setup()` 里创建一个蓝色方块，挂在 `self.square` 上；`construct()` 里开一个 RTM 窗口、放一行标题，然后用 `Create` 把那个方块画出来，最后等 0.5 秒收工。
+这段代码在做什么：`setup()` 里创建一个蓝色方块，挂在 `self.square` 上；`construct()` 里开一个 RTM 窗口、放一行标题，然后用 `Create` 把那个方块画出来，最后等 1.6 秒收工。
 
 方块能被画出来，就说明 `setup()` 先于 `construct()` 执行。`tear_down()` 在场景收尾时跑，控制台会打出 `tear_down ran`——想验证，跑一次看控制台。标题里的箭头改用 `MathTex(r"\text{setup} \to \text{construct}")`：RTM 会自动路由到内置 Typst 排版（无需安装 LaTeX）。
 
@@ -156,7 +161,13 @@ def time(self) -> float: ...
 方块在动、时间在流逝，标签跟着每帧刷新——这就是 `self.time` 随出帧累加的直接证据。
 
 ```python
-from real_time_manim import Scene, Square, Text, UP, DOWN, RIGHT, linear
+from real_time_manim import (
+    Scene,
+    Square, Text, MathTex, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Create, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TimeDemo(Scene):

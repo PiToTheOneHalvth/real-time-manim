@@ -28,8 +28,6 @@ def __init__(self, filename_or_array: StrPath | np.ndarray, scale_to_resolution:
 
 ```python
 import os
-import sys
-import svgelements as se
 from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
@@ -39,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ImageDemo(Scene):
     def construct(self):
@@ -111,10 +108,6 @@ def __init__(self, camera: MovingCamera, default_display_frame_config: dict | No
 #### 样例：`capture_mobject` + 构造参数外框 + `add_display_frame`
 
 ```python
-import os
-import sys
-import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -123,7 +116,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ImageFromCameraDemo(Scene):
     def construct(self):
@@ -178,8 +170,6 @@ def __init__(self, scale_to_resolution: int, pixel_array_dtype: str = "uint8", r
 
 ```python
 import os
-import sys
-import svgelements as se
 from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
@@ -189,7 +179,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class AbstractImageDemo(Scene):
     def construct(self):
@@ -261,9 +250,6 @@ def __init__(self, file_name: str | Path | None = None, should_center: bool = Tr
 
 ```python
 import os
-import sys
-import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -272,7 +258,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SVGDemo(Scene):
     def construct(self):
@@ -354,10 +339,7 @@ def __init__(self, path_obj: svgelements.Path, long_lines: bool = False, should_
 #### 样例：三角形 / `long_lines` / 三个开关 / 从 SVG 文件抄来的 `d`
 
 ```python
-import os
-import sys
 import svgelements as se
-from PIL import Image
 from real_time_manim import (
     Scene, ImageMobject, ImageMobjectFromCamera, SVGMobject, VMobjectFromSVGPath,
     Square, Circle, Triangle, Dot, Text, VGroup,
@@ -366,7 +348,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SVGPathDemo(Scene):
     def construct(self):

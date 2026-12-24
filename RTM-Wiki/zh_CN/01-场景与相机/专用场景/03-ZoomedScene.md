@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 同一个场景、同一套动画，只换四个构造参数：默认档（`0.15`、`3×3`、右上角）和狠档（`0.08`、`4×2.5`、左下角）。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   #一个“小而密”的目标：字小、点也小，不放大看不清
@@ -45,6 +47,7 @@ def make_target():   #一个“小而密”的目标：字小、点也小，不�
         Dot(radius=0.04, color=GREEN),              #两个小圆点
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   #摆到画面左下偏中的位置
+
 
 class ZoomBase(ZoomedScene):
     LABEL = ""   #子类填本段的标题文字
@@ -102,8 +105,10 @@ def activate_zooming(self, animate: bool = False) -> None:
 同一场景只换 `animate` 一个参数，各跑一段：瞬间出现 vs 带入场动画。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   #一个“小而密”的目标：字小、点也小，不放大看不清
@@ -112,6 +117,7 @@ def make_target():   #一个“小而密”的目标：字小、点也小，不�
         Dot(radius=0.04, color=GREEN),              #两个小圆点
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   #摆到画面左下偏中的位置
+
 
 class ZoomActivateBase(ZoomedScene):
     ANIMATE = False   #子类改 True，看小窗的入场动画
@@ -172,8 +178,10 @@ def get_zoom_factor(self) -> float:
 手动完成 `activate_zooming(animate=True)` 内部的三步，节奏完全自己控制，最后打印 `get_zoom_factor()`。
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   #一个“小而密”的目标：字小、点也小，不放大看不清
@@ -182,6 +190,7 @@ def make_target():   #一个“小而密”的目标：字小、点也小，不�
         Dot(radius=0.04, color=GREEN),              #两个小圆点
         Dot(radius=0.04, color=RED).shift(RIGHT * 0.18),
     ).arrange(DOWN, buff=0.1).shift(LEFT * 2 + DOWN * 0.8)   #摆到画面左下偏中的位置
+
 
 class ManualZoomDemo(ZoomedScene):
     def __init__(self, **kwargs):
