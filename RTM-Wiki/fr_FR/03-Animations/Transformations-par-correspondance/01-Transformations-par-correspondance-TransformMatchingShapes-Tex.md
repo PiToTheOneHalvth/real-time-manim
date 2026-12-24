@@ -33,8 +33,27 @@ Un usage typique consiste à réarranger des lettres comme `Text("abcdef")` → 
 `abcdef` est réarrangé en `uvwxyz`. Avec les paramètres par défaut, les lettres de même forme s'échangent le long d'un arc tandis que les parties de forme différente disparaissent en fondu et les nouvelles lettres apparaissent en fondu.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesDefaultDemo(Scene):
     def construct(self):
@@ -76,8 +95,27 @@ Ce que fait ce code : la phrase source `src` est d'abord ajoutée à la scène a
 La même phrase est rejouée avec une seule différence : `transform_mismatches=True`, de sorte que les parties qui ne correspondent pas ne disparaissent plus et n'apparaissent plus en fondu, mais sont déformées de force avec `Transform`.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesMismatchDemo(Scene):
     def construct(self):
@@ -116,8 +154,27 @@ Ce que fait ce code : même source et même cible que la précédente, seule la 
 `cat` → `hat` : `key_map` apparie manuellement la source `"c"` de forme différente avec la cible `"h"`, de sorte que seule la première lettre s'échange et se transforme.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, LEFT, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesKeyMapDemo(Scene):
     def construct(self):
@@ -183,9 +240,27 @@ Correspond par le **`tex_string` du fragment LaTeX** : tant que la chaîne sourc
 MathTex correspond par `tex_string` ; la même formule est exécutée deux fois, `x²+y²=z²` → `x²=z²−y²`, d'abord avec `fade_transform_mismatches=True`, puis de nouveau avec le comportement par défaut pour comparaison.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, MathTex, Scene, Text, VGroup, \
-    FadeIn, FadeOut, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingTex, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class MatchingTexDemo(Scene):
     def construct(self):

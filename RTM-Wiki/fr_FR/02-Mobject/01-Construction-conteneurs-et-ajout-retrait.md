@@ -27,8 +27,12 @@ def __init__(self, color: ParsableManimColor | list[ParsableManimColor] = WHITE,
 Deux carrés de même taille décalés pour se chevaucher : celui ajouté à la scène plus tard est bleu, mais le rouge a le `z_index=2` plus grand, donc au niveau du chevauchement, le rouge est toujours au-dessus du bleu — voilà ce que fait `z_index`. `name` ne change pas l'image, seulement le nom de l'objet dans la sortie console. `dim` / `target` sont des paramètres internes ; l'exemple affiche simplement leurs valeurs actuelles pour observation.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorDemo(Scene):
@@ -76,8 +80,12 @@ def Group(*mobjects: Mobject, **kwargs: Any) -> None:
 Un carré, un texte et un point — trois objets de types différents — sont placés dans un seul `Group`, puis positionnés et apparus comme un seul objet ; l'exemple montre aussi qu'un ajout en double est ignoré et que `VGroup` rejette les objets non vectoriels.
 
 ```python
-from real_time_manim import Scene, Mobject, Group, VGroup, Square, Circle, Text, Dot, \
-    BLUE, YELLOW, GREEN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GroupDemo(Scene):
@@ -136,8 +144,12 @@ def insert(index: int, mobject: Mobject) -> Self
 Un carré rouge et un disque bleu ajustent plusieurs fois leur empilement : ajouté à la queue, le disque couvre le carré ; `remove` le retire, ne laissant que le carré ; `add_to_back` le place en tête et il passe sous le carré ; et `insert(1, ...)` le remet à la queue.
 
 ```python
-from real_time_manim import Scene, Group, Square, Circle, \
-    RED, BLUE, FadeIn
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddRemoveDemo(Scene):
@@ -167,7 +179,7 @@ Ce que fait ce code : un carré rouge et un disque bleu entrent dans un `Group`,
 - `add_to_back` le place en tête, il passe donc sous le carré (son centre est couvert par le carré rouge).
 - Enfin, `remove` d'abord, puis `insert(1, disc)` l'insère par index à la queue, et le disque repasse au-dessus du carré.
 
-Les trois `Wait` marquent chacun une pause de 0,4 seconde, juste pour vous laisser voir le résultat de chaque étape.
+Les deux premiers `Wait` marquent chacun une pause de 0,9 seconde et le dernier une pause de 1,6 seconde, juste pour vous laisser voir le résultat de chaque étape.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/01-Construction-and-Containers-add_remove.mp4" controls width="560"></video>
 
@@ -196,8 +208,12 @@ def __len__() -> int
 Cinq carrés s'alignent en rangée : un index extrait le 3e et le déplace vers le haut, une tranche prend les deux du milieu et les recolore, et enfin tout le groupe est parcouru pour afficher les types.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, ORANGE, RIGHT, UP
+from real_time_manim import (
+    Scene, Mobject, Group, VGroup,
+    Square, Circle, Text, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE,
+    RIGHT, UP, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IndexingDemo(Scene):

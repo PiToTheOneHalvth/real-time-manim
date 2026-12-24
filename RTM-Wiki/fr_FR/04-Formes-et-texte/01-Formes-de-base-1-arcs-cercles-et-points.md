@@ -46,9 +46,13 @@ Dessiner trois classes d’arc dans une même vidéo :
 - `TangentialArc` dessine d’abord deux lignes pointillées qui se croisent, puis construit un arc de raccordement à l’intersection.
 
 ```python
-from real_time_manim import Scene, Arc, ArcBetweenPoints, TangentialArc, DashedLine, \
-    Dot, Text, BLUE, GREEN, ORANGE, TEAL, YELLOW, GREY_B, UP, DOWN, PI, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArcDemo(Scene):
@@ -124,8 +128,13 @@ def __init__(self, start_point: Point3DLike, end_point: Point3DLike,
 Trois flèches courbes côte à côte : la courbure par défaut (`angle` positif, descendant en formant une vallée), un `angle` négatif courbant dans l’autre sens (remontant en formant une colline), et une `CurvedDoubleArrow` avec une pointe aux deux extrémités.
 
 ```python
-from real_time_manim import Scene, CurvedArrow, CurvedDoubleArrow, Text, \
-    BLUE, RED, GREEN, YELLOW, GREY_B, UP, TAU, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CurvedArrowDemo(Scene):
@@ -190,12 +199,16 @@ def __init__(self, point: Point3DLike = ORIGIN, radius: float = 0.08,
 
 #### Exemple : `surround` et sélection d’un point sur un cercle, le cercle rouge par défaut et trois points
 
-À gauche, un petit cercle appelle `animate.surround()` sur un carré et un point jaune est placé à 45° sur le cercle ; au milieu, un `Circle()` nu montre « rayon 1, contour rouge » par défaut ; à droite, trois `Dot` illustrent le style par défaut, un point redimensionné et recoloré, et un point semi-transparent.
+À gauche, un petit cercle appelle `animate.surround(sq, buffer_factor=1.4)` et englobe le carré sans le serrer (la valeur par défaut 1,2 le serre davantage ; 1,4 laisse un espace net), et un point jaune est placé à 45° sur le cercle ; au milieu, un `Circle()` nu montre « rayon 1, contour rouge » par défaut ; à droite, trois `Dot` illustrent le style par défaut, un point redimensionné et recoloré, et un point semi-transparent.
 
 ```python
-from real_time_manim import Scene, Circle, Dot, Square, Text, GREEN, BLUE, \
-    YELLOW, ORANGE, TEAL, GREY_B, UP, DOWN, LEFT, RIGHT, DEGREES, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Arc, ArcBetweenPoints, TangentialArc, CurvedArrow, CurvedDoubleArrow,
+    Circle, Dot, Square, Text, VGroup, DashedLine,
+    BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CircleDotDemo(Scene):
@@ -208,11 +221,13 @@ class CircleDotDemo(Scene):
         # —— Circle.surround() : redimensionner un cercle jusqu’à englober n’importe quel objet ——
         sq = Square(side_length=1.3, color=GREEN, fill_opacity=0.4).shift(LEFT * 4.2)   # le carré à englober
         cir = Circle(radius=0.55, color=BLUE, stroke_width=7).shift(LEFT * 4.2 + UP * 1.7)   # le cercle ne l’englobe pas au départ
-        l1 = Text("Circle.surround()", font_size=24, color=GREY_B)
-        l1.next_to(sq, DOWN, buff=0.5)   # placer l’étiquette sous le carré
+        l1 = VGroup(
+            Text("Circle.surround(sq,", font_size=22, color=GREY_B),
+            Text("buffer_factor=1.4)", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(sq, DOWN, buff=1.0)   # two label lines below the circle, clear of the ring and left edge
         self.add(sq)   # ajouter d’abord le carré à la scène de manière statique
         win.play(FadeIn(cir), run_time=1.0)   # voir d’abord le petit cercle qui n’englobe rien
-        win.play(cir.animate.surround(sq), run_time=1.5)   # le cercle se déplace et se redimensionne jusqu’à englober juste le carré (marge de 1,2×)
+        win.play(cir.animate.surround(sq, buffer_factor=1.4), run_time=1.5)   # the circle moves and scales until it just encloses the square (1.2x margin)
         win.play(FadeIn(l1), run_time=0.8)   # faire apparaître l’étiquette
         pdot = Dot(cir.point_at_angle(45 * DEGREES), radius=0.07, color=YELLOW)   # prendre un point à 45° sur le cercle
         win.play(FadeIn(pdot), run_time=0.8)   # marquer ce point sur le cercle
@@ -237,7 +252,7 @@ class CircleDotDemo(Scene):
 
 Ce que fait ce code : l’image est divisée en trois blocs de gauche à droite.
 
-- À gauche, le carré entre d’abord, un petit cercle qui « n’englobe rien » apparaît par le haut, puis `surround()` déplace et redimensionne le cercle jusqu’à ce qu’il englobe juste le carré (en laissant la marge par défaut de 1,2×) ; `point_at_angle(45°)` place ensuite un point jaune sur la circonférence.
+- À gauche, le carré entre d’abord, un petit cercle qui « n’englobe rien » apparaît par le haut, puis `surround(sq, buffer_factor=1.4)` déplace et redimensionne le cercle jusqu’à ce qu’il englobe le carré sans le serrer (la valeur par défaut `buffer_factor=1.2` le serre davantage, tandis que 1,4 laisse un espace net entre les coins du carré et le cercle) ; `point_at_angle(45°)` place ensuite un point jaune sur la circonférence.
 - Le `Circle()` du milieu ne passe aucun argument, montrant l’apparence par défaut « rayon 1, contour rouge, sans remplissage ».
 - À droite, trois points vont de gauche à droite : le point blanc par défaut, un point orange plus grand et recoloré, et un point sarcelle semi-transparent.
 
@@ -245,6 +260,7 @@ Ce que fait ce code : l’image est divisée en trois blocs de gauche à droite.
 
 > Remarque :
 >
+> - `Circle.surround` prend `buffer_factor` (par défaut `1.2` ; plus grand laisse plus d'espace, comme `1.4` dans l'exemple), et non `buff` ; il englobe l'objet lui-même, pas son étiquette de légende.
 > - `Circle` n’a **aucun remplissage** par défaut, seulement un contour ; pour un cercle rempli, appelez vous-même `.set_fill(colour, opacity)`.
 > - La couleur par défaut de `Circle` est **rouge**, ne la confondez donc pas avec « blanc par défaut ».
 > - Le rayon par défaut de `Dot` n’est que de 0,08, minuscule sur une image 1080p ; pour les extrémités et les annotations de nœuds, partez de `radius=0.12`.

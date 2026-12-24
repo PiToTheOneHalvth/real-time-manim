@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 La même scène exécutée deux fois en ne changeant que le paramètre de constructeur `basis_vector_stroke_width` : on `Create` d'abord la grille, puis on passe au dessin des axes, et enfin on affiche les vecteurs de base pour voir la différence de largeur de contour.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # échange instantanément le texte de la légende supérieure sans dépenser de temps d'animation
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 Sur une même grille : `add_vector` ajoute un vecteur jaune qui entre automatiquement, tandis que `get_vector` en construit un autre que vous ajoutez à la main avec `self.add`.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # échange instantanément le texte de la légende supérieure sans dépenser de temps d'animation
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 Un vecteur fait trois choses successivement : écrire la matrice colonne `[2, 1]`, poser une étiquette avec `label_vector` (un caractère unique composé comme une lettre avec une flèche), et construire une autre étiquette à la pointe avec `get_vector_label` puis l'ajouter à la main.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # échange instantanément le texte de la légende supérieure sans dépenser de temps d'animation
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 Sur un même écran, d'abord les vecteurs de base + étiquettes dans les couleurs par défaut (`X_COLOR` / `Y_COLOR`), puis remplacés par `GREEN` / `RED` pour comparaison.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # échange instantanément le texte de la légende supérieure sans dépenser de temps d'animation
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 Une scène qui décompose deux fois de suite : le vecteur entier `[-1, 2]` (`integer_labels=True`) et le vecteur décimal `[1.5, -1]` (`integer_labels=False`).
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # échange instantanément le texte de la légende supérieure sans dépenser de temps d'animation
@@ -365,7 +370,7 @@ La seconde fois, il remplace par le vecteur décimal `[1.5, -1]` et désactive `
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> Remarque : `vector_to_coords` joue deux animations à la suite et **n'a pas de paramètre `run_time`** (la signature est fixe), environ 6 secondes par appel, d'où viennent les 13 secondes de la vidéo complète.
+> Remarque : `vector_to_coords` joue plusieurs animations à la suite (le vecteur se déploie, les lignes de composantes et les étiquettes sont tracées, puis la matrice colonne est écrite) et **n'a pas de paramètre `run_time`** (la signature est fixe) — chaque appel prend environ 5–6 secondes, donc un clip qui l'appelle deux fois dure un peu plus de 10 secondes, plus la pause finale.
 >
 > `clean_up=True` retire les lignes de décomposition et la matrice à la fin ; passez `False` pour garder le processus à l'écran.
 >

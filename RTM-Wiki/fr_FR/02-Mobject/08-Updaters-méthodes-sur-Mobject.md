@@ -21,11 +21,14 @@ def add_updater(update_function: _Updater, index: int | None = None,
 
 #### Exemple : basé sur le temps vs. non basé sur le temps
 
-Un carré en rotation porte un updater basé sur le temps (`f(mob, dt)`), une étiquette en porte deux non basés sur le temps : l'un lit la largeur à chaque image pour écrire le nombre, l'autre utilise `index=0, call_updater=True` pour s'aligner immédiatement sous le carré et le suivre tout du long.
+Un carré en rotation porte un updater basé sur le temps (`f(mob, dt)`), une étiquette en porte deux non basés sur le temps : l'un écrit à chaque image la longueur de côté fixe `1.00` (il ne lit pas la largeur de la boîte englobante qui change avec la rotation, si bien que le nombre reste stable au lieu de trembler), l'autre utilise `index=0, call_updater=True` pour s'aligner immédiatement sous le carré et le suivre tout du long.
 
 ```python
-from real_time_manim import Scene, Square, DecimalNumber, \
-    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
@@ -36,8 +39,8 @@ class AddUpdaterDemo(Scene):
         self.add(sq)   #ajout à la scène (un objet avec un updater doit être dans la scène pour être piloté)
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #f(mob, dt) basé sur le temps : tourne de 90° par seconde
         sq.add_updater(spin)   #attache l'updater
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #étiquette d'affichage
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #f(mob) non basé sur le temps : lit à chaque image la largeur de la boîte englobante du carré
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #étiquette d'affichage
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #non basé sur le temps : l'étiquette suit le carré
         lbl.add_updater(val)   #ajouté par défaut à la fin de la liste
         lbl.add_updater(pos, index=0, call_updater=True)   #inséré en tête et exécuté une fois immédiatement à l'attachement
@@ -48,11 +51,11 @@ class AddUpdaterDemo(Scene):
         win.close()   #ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : le carré bleu porte un updater **basé sur le temps** — `f(mob, dt)` tournant de `dt × 90°` à chaque image (exactement 90° en une seconde) — et tourne à une vitesse visiblement constante pendant le `Wait` d'une seconde.
+Ce que fait ce code : le carré bleu porte un updater **basé sur le temps** — `f(mob, dt)` tournant de `dt × 90°` à chaque image (exactement 90° en une seconde) — et tourne à une vitesse visiblement constante pendant le `Wait` de 1,7 seconde.
 
-Tandis qu'il tourne, la largeur de sa boîte englobante ne cesse de changer ; l'étiquette numérique jaune en dessous (deux updaters **non basés sur le temps**) affiche cette largeur en temps réel et suit le carré, attachée à son bas. `index=0` insère l'updater de position en tête de la liste d'exécution, et `call_updater=True` le met en place à l'instant même de son attachement.
+Tandis que le carré tourne, la largeur de sa boîte englobante ne cesserait de changer, mais l'updater de l'étiquette numérique jaune écrit à chaque image la valeur fixe `sq.side_length` (`1.00`), donc le nombre reste en place et ne saute plus ; l'autre updater non basé sur le temps maintient l'étiquette attachée sous le carré. `index=0` insère l'updater de position en tête de la liste d'exécution, et `call_updater=True` le met en place à l'instant même de son attachement.
 
-Pendant l'animation finale `animate.shift`, la rotation et l'affichage continuent comme d'habitude.
+Pendant l'animation finale `animate.shift`, la rotation continue, l'étiquette se translate avec le carré et le nombre reste un `1.00` stable.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-add_updater.mp4" controls width="560"></video>
 
@@ -79,8 +82,11 @@ def clear_updaters(recursive: bool = True) -> Self
 Un `spin` nommé est attaché et fait tourner ; `remove_updater(spin)` le retire par le même objet fonction ; une fonction anonyme est substituée pour le faire tomber, et enfin `clear_updaters()` efface tout d'un coup — chaque étape étant vérifiée par l'affichage du compte.
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
@@ -103,7 +109,7 @@ class RemoveClearDemo(Scene):
         win.close()   #ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : le carré vert attache d'abord le `spin` nommé et tourne pendant 0,6 s (console `updaters after attach = 1`) ; `remove_updater(spin)` passe **le même objet fonction** pour le retirer et le carré s'arrête aussitôt (`0`) ; puis une fonction anonyme est attachée pour le faire tomber régulièrement pendant 0,5 s ; enfin `clear_updaters()` vide tout et la chute s'arrête aussi (`0`).
+Ce que fait ce code : le carré vert attache d'abord le `spin` nommé et tourne pendant 1,2 s (console `updaters after attach = 1`) ; `remove_updater(spin)` passe **le même objet fonction** pour le retirer et le carré s'arrête aussitôt (`0`) ; puis une fonction anonyme est attachée pour le faire tomber régulièrement pendant 1,0 s ; enfin `clear_updaters()` vide tout et la chute s'arrête aussi (`0`).
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-remove_clear.mp4" controls width="560"></video>
 
@@ -128,11 +134,14 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 
 #### Exemple : tourner → arrêter → tourner encore → déclencher à la main
 
-Un carré en rotation joue pendant 0,5 s puis se met en pause (arrêté pendant 0,5 s), tourne de nouveau après la reprise, et est enfin déclenché une fois à la main avec `update(dt=0)`.
+Un carré en rotation joue pendant 1,0 s puis se met en pause (arrêté pendant 1,0 s), tourne de nouveau après la reprise pendant 0,8 s, et est enfin déclenché une fois à la main avec `update(dt=0)`.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, UP, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
@@ -184,8 +193,11 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 Une seule ligne, `tag.always.next_to(sq, UP, buff=0.3)`, met en place le suivi — tandis que le carré se déplace, l'étiquette reste collée au-dessus de lui tout le temps.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    BLUE, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
@@ -202,7 +214,7 @@ class AlwaysDemo(Scene):
         win.close()   #ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : une seule ligne, `tag.always.next_to(sq, UP, buff=0.3)`, attache « l'étiquette toujours à 0,3 directement au-dessus du carré » comme updater (il s'exécute une fois au moment de l'attachement, donc elle est au bon endroit dès le départ) ; pendant les 0,8 s où le carré se déplace vers la droite, le `tag` jaune reste collé à lui tout du long. C'est du sucre syntaxique pour `add_updater(lambda m: m.next_to(...), call_updater=True)`.
+Ce que fait ce code : une seule ligne, `tag.always.next_to(sq, UP, buff=0.3)`, attache « l'étiquette toujours à 0,3 directement au-dessus du carré » comme updater (il s'exécute une fois au moment de l'attachement, donc elle est au bon endroit dès le départ) ; pendant les 1,5 s où le carré se déplace vers la droite, le `tag` jaune reste collé à lui tout du long. C'est du sucre syntaxique pour `add_updater(lambda m: m.next_to(...), call_updater=True)`.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -230,8 +242,11 @@ def match_updaters(mobject: Mobject) -> Self
 Après que le carré a attaché une rotation, trois résultats d'interrogation sont affichés ; après que `match_updaters(square)` du point rouge les a copiés, il tourne lui aussi.
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    GREEN, RED, RIGHT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):

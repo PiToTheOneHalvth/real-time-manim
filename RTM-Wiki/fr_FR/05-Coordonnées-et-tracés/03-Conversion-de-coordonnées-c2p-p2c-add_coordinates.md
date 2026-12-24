@@ -63,11 +63,12 @@ Cet exemple illustre trois ensembles d’utilisation :
 - trois points bleus illustrent « passer deux tableaux pour convertir un lot en une fois ».
 
 ```python
-import numpy as np
+from real_time_manim import (
+    Scene, Axes, Dot, Text, VGroup, np,
+    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL,
+    Create, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Axes, Dot, Text, VGroup, \
-    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL, \
-    Create, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class C2PDemo(Scene):

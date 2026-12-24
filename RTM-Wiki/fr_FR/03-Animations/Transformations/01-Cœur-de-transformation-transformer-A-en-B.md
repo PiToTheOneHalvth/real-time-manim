@@ -77,9 +77,7 @@ Transforme `mobject` en `mobject.target` — la copie que vous avez modifiée à
 Exemple propre à la page (`../../../en_US/03-Animations/Transforms/assets/RTM code/01-Transform-Core.py`) : un segment pour chacun du chemin en arc `path_arc` de `Transform` et d'un `path_func` personnalisé, du « la source disparaît, la cible prend la main » de `ReplacementTransform`, et du flux `generate_target()` de `MoveToTarget`. La source et la cible diffèrent par la forme / la position / la couleur, de sorte que vous voyez exactement ce qui change à chaque étape.
 
 ```python
-import os
 
-import numpy as np
 from real_time_manim import (
     BLUE,
     GREEN,
@@ -112,13 +110,8 @@ from real_time_manim.vulkan_bind import (
     Wait,  # noqa: F401
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
-def arc_up(start_pts, end_pts, alpha):
-    """Custom path_func: (start_pts, end_pts, alpha) -> pts; the points arc upward while interpolating."""
-    pts = start_pts + (end_pts - start_pts) * alpha
-    return pts + np.array([0.0, 1.1 * np.sin(np.pi * alpha), 0.0])
 
 
 class Page_01_Transform_Core(Scene):
@@ -193,13 +186,6 @@ class Page_01_Transform_Core(Scene):
 
         win.play(FadeOut(VGroup(title, lab4, sq3)), run_time=1.2)
         win.close()                                 # paramètre win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01_Transform_Core,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Transform-Core.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Ce que fait ce code : quatre segments.

@@ -21,10 +21,14 @@ def always_redraw(func: Callable[[], M]) -> M
 Un `ValueTracker` se déplace le long d'une piste et `always_redraw` redessine un point à partir de la valeur courante à chaque image — la position du point suit le nombre en temps réel.
 
 ```python
-from real_time_manim import Scene, Line, Dot, ValueTracker, \
-    RED, GREY, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Triangle, Line, Dot, Text, ValueTracker,
+    BLUE, RED, GREEN, YELLOW, GREY, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, FadeIn, Rotate,
+    always_redraw, always, f_always, always_shift, always_rotate,
+    turn_animation_into_updater, cycle_animation, assert_is_mobject_method,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import always_redraw
 
 class AlwaysRedrawDemo(Scene):
     def construct(self):
@@ -70,10 +74,14 @@ def f_always(method: Callable[[M], None], *arg_generators, **kwargs) -> M
 `always(tag.next_to, sq, UP, ...)` maintient l'étiquette jaune en permanence au-dessus du carré ; `f_always(tag2.next_to, lambda: sq, lambda: DOWN, ...)` utilise des générateurs d'arguments pour maintenir l'étiquette verte en dessous.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    BLUE, YELLOW, GREEN, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Triangle, Line, Dot, Text, ValueTracker,
+    BLUE, RED, GREEN, YELLOW, GREY, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, FadeIn, Rotate,
+    always_redraw, always, f_always, always_shift, always_rotate,
+    turn_animation_into_updater, cycle_animation, assert_is_mobject_method,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import always, f_always
 
 class AlwaysFnDemo(Scene):
     def construct(self):
@@ -127,10 +135,14 @@ def always_rotate(mobject: M, rate: float = 20 * DEGREES, **kwargs) -> M
 Un triangle vert attache à la fois `always_shift` (déplacement vers la droite de 1 par seconde) et `always_rotate` (90° par seconde), se déplace et tourne en même temps pendant 1,2 s, et `clear_updaters()` arrête les deux ensemble.
 
 ```python
-from real_time_manim import Scene, Triangle, \
-    GREEN, UP, DOWN, LEFT, RIGHT, PI
+from real_time_manim import (
+    Scene, Square, Triangle, Line, Dot, Text, ValueTracker,
+    BLUE, RED, GREEN, YELLOW, GREY, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, FadeIn, Rotate,
+    always_redraw, always, f_always, always_shift, always_rotate,
+    turn_animation_into_updater, cycle_animation, assert_is_mobject_method,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import always_shift, always_rotate, assert_is_mobject_method
 
 class AlwaysShiftRotateDemo(Scene):
     def construct(self):
@@ -179,10 +191,14 @@ def cycle_animation(animation: Animation, **kwargs) -> Mobject
 Le bloc de gauche, `turn_animation_into_updater(Rotate(..., angle=TAU), cycle=False)`, s'arrête de lui-même après un tour complet ; celui de droite, `cycle_animation(...)`, continue de tourner jusqu'à ce qu'il soit arrêté à la main.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, ORANGE, UP, LEFT, RIGHT, TAU, Rotate
+from real_time_manim import (
+    Scene, Square, Triangle, Line, Dot, Text, ValueTracker,
+    BLUE, RED, GREEN, YELLOW, GREY, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, TAU, FadeIn, Rotate,
+    always_redraw, always, f_always, always_shift, always_rotate,
+    turn_animation_into_updater, cycle_animation, assert_is_mobject_method,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import turn_animation_into_updater, cycle_animation
 
 class AnimUpdaterDemo(Scene):
     def construct(self):

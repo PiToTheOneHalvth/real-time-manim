@@ -18,10 +18,6 @@ def set_opacity(self, opacity: float, family: bool = True) -> Self:
 #### Exemple : trois niveaux d’opacité + les deux valeurs de `family`
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -29,7 +25,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class OpacityDemo(Scene):
     def construct(self):
@@ -92,10 +87,6 @@ def set_sheen_direction(self, direction: Vector3DLike, family: bool = True) -> S
 #### Exemple : trois niveaux d’intensité + deux directions + changement de direction seul
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -103,7 +94,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SheenDemo(Scene):
     def construct(self):
@@ -158,10 +148,6 @@ Aucun paramètre ; appelez-la directement sur un objet. Elle transforme les poin
 #### Exemple : la même polyligne, intacte et lissée, côte à côte
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -169,7 +155,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MakeSmoothDemo(Scene):
     def construct(self):
@@ -212,10 +197,6 @@ Aucun paramètre. L’inverse de `make_smooth()` : elle retransforme les ancres 
 #### Exemple : le même cercle, intact et dans sa « version polyligne »
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -223,7 +204,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MakeJaggedDemo(Scene):
     def construct(self):
@@ -269,10 +249,6 @@ def pointwise_become_partial(self, vmobject: VMobject, a: float, b: float) -> Se
 #### Exemple : quatre quarts de chemin + le chemin entier
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -280,7 +256,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PartialDemo(Scene):
     def construct(self):
@@ -335,10 +310,6 @@ Renvoie un `float`.
 #### Exemple : lire la largeur de contour → la modifier → la relire
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -346,7 +317,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class GetWidthDemo(Scene):
     def construct(self):
@@ -396,10 +366,6 @@ def set_cap_style(self, cap_style: CapStyleType) -> Self:
 #### Exemple : trois styles d’extrémité, visibles seulement sur une ligne épaisse
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -407,7 +373,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class CapStyleDemo(Scene):
     def construct(self):
@@ -451,10 +416,6 @@ def change_anchor_mode(self, mode: Literal["jagged", "smooth"]) -> Self:
 #### Exemple : le même ensemble de sommets en mode lissé et en mode anguleux
 
 ```python
-import os
-import subprocess
-import sys
-import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
@@ -462,7 +423,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class AnchorModeDemo(Scene):
     def construct(self):
@@ -510,9 +470,6 @@ def apply_function(self, function: MappingFunction, *, about_point: Point3DLike 
 #### Exemple : quatre transformations point par point
 
 ```python
-import os
-import subprocess
-import sys
 import numpy as np
 from real_time_manim import (
     Scene, Square, Circle, Polygon, Line, Dot, Triangle, Text, VGroup,
@@ -521,7 +478,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ApplyFunctionDemo(Scene):
     def construct(self):

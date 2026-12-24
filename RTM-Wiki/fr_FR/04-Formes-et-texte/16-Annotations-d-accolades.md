@@ -29,9 +29,6 @@ Méthodes : `get_text(*text, **kwargs)` (place un `Tex` à la pointe et le renvo
 #### Exemple : les quatre directions / `buff` + `sharpness` / contour et remplissage / cinq méthodes
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -40,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceDemo(Scene):
     def construct(self):
@@ -52,19 +48,19 @@ class BraceDemo(Scene):
         # —— direction : de quel côté de l'objet se trouve l'accolade ——
         group = VGroup()
         for i, (d, name) in enumerate([(DOWN, "DOWN"), (UP, "UP"), (LEFT, "LEFT"), (RIGHT, "RIGHT")]):   # le paramètre "direction"
-            sq = Square(side_length=1.2, color=BLUE).move_to([-4.8 + i * 3.2, 1.1, 0])
+            sq = Square(side_length=1.2, color=BLUE).move_to([-4.7 + i * 3.0, 0.8, 0])
             br = Brace(sq, direction=d, color=GREEN)   # les paramètres "mobject / direction"
-            lbl = br.get_text(name, buff=0.06)   # la méthode "get_text" : les kwargs vont uniquement à put_at_tip (c.-à-d. le buff de next_to)
-            lbl.scale(0.55).set_color(GREY_B)   # la taille de police/la couleur d'un Tex doivent être définies après coup (get_text ne prend pas ces kwargs)
+            lbl = br.get_text(name, buff=0.08)   # la méthode "get_text" : les kwargs vont uniquement à put_at_tip (c.-à-d. le buff de next_to)
+            lbl.scale(0.65).set_color(GREY_B)   # la taille de police/la couleur d'un Tex doivent être définies après coup (get_text ne prend pas ces kwargs)
             group.add(sq, br, lbl)
             win.play(Create(sq), GrowFromCenter(br), FadeIn(lbl), run_time=1.0)   # les quatre directions apparaissent l'une après l'autre
         win.play(FadeOut(group), run_time=0.8)
 
         # —— buff / sharpness : espacement par rapport à l'objet, netteté de l'angle ——
-        sq2 = Square(side_length=1.4, color=BLUE).move_to([-2.0, 0.6, 0])
+        sq2 = Square(side_length=1.4, color=BLUE).move_to([0, 0.4, 0])
         br2 = Brace(sq2, direction=DOWN, buff=0.9, sharpness=6, color=ORANGE)   # les paramètres "buff / sharpness"
         lbl2 = br2.get_text("buff=0.9  sharpness=6")   # la méthode "get_text"
-        lbl2.scale(0.6).set_color(GREY_B)
+        lbl2.scale(0.75).set_color(GREY_B)
         win.play(Create(sq2), GrowFromCenter(br2), FadeIn(lbl2), run_time=1.2)
         win.play(FadeOut(sq2), FadeOut(br2), FadeOut(lbl2), run_time=0.7)
 
@@ -73,24 +69,23 @@ class BraceDemo(Scene):
         br3 = Brace(ln, direction=DOWN, stroke_width=2, fill_opacity=0.5,
                     background_stroke_width=10, background_stroke_color=RED)   # les paramètres "stroke_width / fill_opacity / background_*"
         lbl3 = br3.get_text("stroke 2 - fill 0.5 - bg 10 - RED")   # la méthode "get_text" (Tex est en mode math : ne pas mettre de tirets bas dans la chaîne)
-        lbl3.scale(0.5).set_color(GREY_B)
+        lbl3.scale(0.65).set_color(GREY_B)
         win.play(Create(ln), GrowFromCenter(br3), FadeIn(lbl3), run_time=1.3)
         win.play(FadeOut(ln), FadeOut(lbl3), run_time=0.7)
 
         # —— méthodes : get_tex / put_at_tip / get_tip / get_direction ——
         lbl4 = br3.get_tex(r"x^2+y^2=r^2")   # la méthode "get_tex" : passer à une étiquette MathTex
-        lbl4.scale(0.7).set_color(TEAL)
+        lbl4.scale(0.8).set_color(TEAL)
         win.play(FadeIn(lbl4), run_time=0.9)
         tip = br3.get_tip()   # la méthode "get_tip()" : obtenir les coordonnées de la pointe
         dot = Dot(tip, color=YELLOW, radius=0.07)
         dirn = br3.get_direction()   # la méthode "get_direction()" : obtenir le vecteur d'orientation
         cap = Text("tip + direction = (%d, %d)" % (round(dirn[0]), round(dirn[1])),
-                   font_size=20, color=GREY_B).next_to(lbl4, DOWN, buff=0.25)
+                   font_size=24, color=GREY_B).next_to(lbl4, DOWN, buff=0.3)
         win.play(FadeIn(dot), FadeIn(cap), run_time=0.9)
-        win.play(FadeOut(lbl4), run_time=0.7)   # l'étiquette de pointe et l'étiquette get_tex partagent une position ; retirer d'abord l'ancienne
-        tag = Text("put_at_tip", font_size=22, color=PURPLE)
+        tag = Text("put_at_tip", font_size=28, color=PURPLE)
         br3.put_at_tip(tag)   # la méthode "put_at_tip(mob)" : placer l'objet à la pointe
-        win.play(FadeIn(tag), run_time=0.9)
+        win.play(FadeOut(lbl4), FadeIn(tag), run_time=0.8)
         win.play(Wait(1.6))   # maintenir pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
@@ -121,8 +116,8 @@ def __init__(self, obj: Mobject, text: str, label_constructor: type[SingleString
 | `text` | `str \| Mobject` | requis | le texte de l'annotation |
 | `label_constructor` | `class` | `Text` | la classe de rendu du texte ; l'exemple la bascule vers `MathTex` pour comparaison (`MathTex` passe par LaTeX, donc les formules sont plus nettes) |
 | `brace_direction` | `array-like` | `DOWN` | l'orientation de l'accolade ; l'exemple utilise `RIGHT` / `UP` |
-| `font_size` | `float` | `DEFAULT_FONT_SIZE` | taille de police de l'étiquette ; l'exemple utilise `24` / `60` |
-| `buff` | `float` | `0.2` | espacement entre l'accolade et l'objet ; l'exemple utilise `0.7` |
+| `font_size` | `float` | `DEFAULT_FONT_SIZE` | taille de police de l'étiquette ; l'exemple utilise `24` / `32` |
+| `buff` | `float` | `0.2` | espacement entre l'accolade et l'objet ; l'exemple utilise `0.7` (vers la droite) / `0.38` (vers le haut avec la police plus grande) |
 | `brace_config` | `dict \| None` | `None` | le style transmis au `Brace` interne ; l'exemple utilise `{"color": ORANGE}` |
 
 C'est la version `Text` de `BraceLabel` : elle construit « accolade + texte ordinaire » en une seule fois, avec le texte automatiquement placé juste à l'extérieur de la pointe.
@@ -130,9 +125,6 @@ C'est la version `Text` de `BraceLabel` : elle construit « accolade + texte ord
 #### Exemple : par défaut / passage à `MathTex` / direction + espacement + style / une grande police
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -141,7 +133,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceTextDemo(Scene):
     def construct(self):
@@ -151,24 +142,24 @@ class BraceTextDemo(Scene):
         win.play(Write(title), run_time=1.0)   # écrire le titre
 
         # —— par défaut : label_constructor=Text, l'accolade en dessous ——
-        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 0.9, 0])
+        sq = Square(side_length=1.6, color=BLUE).move_to([-3.4, 1.05, 0])
         bt = BraceText(sq, "square", font_size=28)   # les paramètres "obj / text"
         win.play(Create(sq), GrowFromCenter(bt), run_time=1.2)   # le texte est automatiquement placé juste à l'extérieur de la pointe
 
         # —— label_constructor : basculer l'étiquette vers MathTex ——
-        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.0, 0])
+        sq2 = Square(side_length=1.6, color=TEAL).move_to([1.0, 1.05, 0])
         bt2 = BraceText(sq2, r"a^2", label_constructor=MathTex, font_size=40)   # le paramètre "label_constructor"
         win.play(Create(sq2), GrowFromCenter(bt2), run_time=1.2)
 
         # —— brace_direction / buff / brace_config : direction, espacement, style d'accolade ——
-        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -1.8, 0])
+        sq3 = Square(side_length=1.6, color=GOLD).move_to([-3.6, -2.25, 0])
         bt3 = BraceText(sq3, "buff & config", brace_direction=RIGHT, font_size=24,
                         buff=0.7, brace_config={"color": ORANGE})   # les paramètres "brace_direction / buff / brace_config"
         win.play(Create(sq3), GrowFromCenter(bt3), run_time=1.3)
 
         # —— l'accolade au-dessus, avec une police plus grande ——
-        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.6, -2.2, 0])
-        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32)   # le paramètre "font_size"
+        sq4 = Square(side_length=1.6, color=PURPLE).move_to([3.7, -2.35, 0])
+        bt4 = BraceText(sq4, "font_size=32", brace_direction=UP, font_size=32, buff=0.38)   # the "font_size / buff" parameters
         win.play(Create(sq4), GrowFromCenter(bt4), run_time=1.3)
         win.play(Wait(1.6))   # maintenir pour voir le résultat
         win.close()   # fermer la fenêtre RTM
@@ -182,7 +173,7 @@ Ce que fait ce code : quatre carrés avec chacun un `BraceText`.
 - Le premier est celui par défaut : une étiquette `Text`, accolade en dessous.
 - Le deuxième bascule `label_constructor` vers `MathTex` et lui donne `a^2`.
 - Le troisième passe à `brace_direction=RIGHT`, `buff=0.7`, `brace_config={"color": ORANGE}`.
-- Le quatrième monte `font_size` à 60 et oriente l'accolade vers le haut.
+- Le quatrième monte `font_size` à 32 et oriente l'accolade vers le haut ; `buff=0.38` maintient l'étiquette à l'écart du haut du carré violet.
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracetext.mp4" controls width="560"></video>
 
@@ -209,9 +200,6 @@ Méthodes : `creation_anim(label_anim=FadeIn, brace_anim=GrowFromCenter)` (un gr
 #### Exemple : par défaut / `creation_anim` / `change_label` / `shift_brace` / `change_brace_label`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -220,7 +208,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceLabelDemo(Scene):
     def construct(self):
@@ -246,7 +233,7 @@ class BraceLabelDemo(Scene):
         win.play(GrowFromCenter(bl2), run_time=1.2)   # une de plus à gauche pour comparaison
 
         # —— change_brace_label : changer l'objet + l'étiquette ——
-        sq2 = Square(side_length=1.4, color=GREEN).move_to([-4.4, -2.0, 0])
+        sq2 = Square(side_length=1.4, color=GREEN).move_to([-2.2, -2.0, 0])
         bl2.change_brace_label(sq2, "moved")   # la méthode "change_brace_label(obj, *text)"
         win.play(Create(sq2), run_time=1.0)
         win.play(Wait(1.6))   # maintenir pour voir le résultat
@@ -283,9 +270,6 @@ Il ne dépend pas d'un Mobject et dessine une accolade directement entre deux po
 #### Exemple : horizontal `DOWN`/`UP` + une étiquette de formule + vertical `LEFT`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -294,7 +278,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BraceBetweenDemo(Scene):
     def construct(self):
@@ -322,7 +305,7 @@ class BraceBetweenDemo(Scene):
         win.play(FadeIn(lbl2), run_time=1.0)
 
         # —— deux points verticaux + une direction LEFT ——
-        c, d = LEFT * 1.0 + DOWN * 2.4, LEFT * 1.0 + UP * 0.4
+        c, d = RIGHT * 3.4 + DOWN * 2.4, RIGHT * 3.4 + UP * 0.4
         bb3 = BraceBetweenPoints(c, d, direction=LEFT, color=PURPLE)
         lbl3 = bb3.get_text("dy")
         lbl3.scale(0.6).set_color(GREY_B)
@@ -339,7 +322,7 @@ Ce que fait ce code : il dessine des accolades entre deux points bleus à gauche
 
 - D'abord en dessous (`direction=DOWN`), étiquetée avec `get_text("distance")`.
 - Puis une au-dessus de la même paire de points (`direction=UP`), en passant à `get_tex(r"\Delta x")`.
-- Enfin une à gauche de deux points disposés verticalement avec `direction=LEFT`, étiquetée `dy`.
+- Enfin une à gauche de deux points disposés verticalement sur le côté droit de l'image avec `direction=LEFT`, étiquetée `dy` (décalée par rapport à l'accolade `distance` de gauche).
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/16-Braces-bracebetween.mp4" controls width="560"></video>
 
@@ -361,9 +344,6 @@ Une accolade courbe dessinée le long d'un arc, utilisée pour annoter un angle/
 #### Exemple : les deux directions `RIGHT`/`LEFT` + un arc personnalisé + `arc=None`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Brace, BraceText, BraceLabel, BraceBetweenPoints, ArcBrace,
     Square, Line, Dot, Text, Arc, VGroup, MathTex, DEGREES,
@@ -372,7 +352,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, GrowFromCenter, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ArcBraceDemo(Scene):
     def construct(self):

@@ -25,18 +25,14 @@ def __init__(self, color: ParsableManimColor = WHITE, height: float = 2.0, width
 Trois rectangles côte à côte : le 4×2 par défaut, des `width` / `height` explicites, et une grille interne avec `grid_xstep` / `grid_ystep`. Les valeurs des paramètres sont imprimées sur chaque légende.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Rectangle, Square, RoundedRectangle, Cutout, ConvexHull, Circle,
     Triangle, Dot, VGroup, Text,
     BLUE, GREEN, TEAL, PURPLE, ORANGE, YELLOW, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, Write,
+    Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class RectangleDemo(Scene):
     def construct(self):
@@ -91,18 +87,14 @@ def __init__(self, side_length: float = 2.0, **kwargs) -> None:
 L'un utilise la valeur par défaut 2,0, un autre reçoit 1,2 à la construction, et le troisième écrit directement `side_length = 2.6` après son dessin.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Rectangle, Square, RoundedRectangle, Cutout, ConvexHull, Circle,
     Triangle, Dot, VGroup, Text,
     BLUE, GREEN, TEAL, PURPLE, ORANGE, YELLOW, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, Write,
+    Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SquareDemo(Scene):
     def construct(self):
@@ -156,18 +148,14 @@ def __init__(self, corner_radius: float | list[float] = 0.5, **kwargs) -> None:
 En haut, `corner_radius=0.5` (les quatre coins identiques), en bas, `corner_radius=[0.05, 0.35, 0.65, 1.0]` (de plus en plus arrondi du haut-gauche au bas-gauche).
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Rectangle, Square, RoundedRectangle, Cutout, ConvexHull, Circle,
     Triangle, Dot, VGroup, Text,
     BLUE, GREEN, TEAL, PURPLE, ORANGE, YELLOW, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, Write,
+    Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class RoundedDemo(Scene):
     def construct(self):
@@ -219,18 +207,14 @@ def __init__(self, main_shape: VMobject, *mobjects: VMobject, **kwargs) -> None:
 Le rectangle principal est d'abord dessiné, puis remplacé par `Cutout(main, Circle, Triangle)` — chacune des trois formes conserve sa propre couleur / son propre contour (les trous ne reçoivent qu'un contour).
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Rectangle, Square, RoundedRectangle, Cutout, ConvexHull, Circle,
     Triangle, Dot, VGroup, Text,
     BLUE, GREEN, TEAL, PURPLE, ORANGE, YELLOW, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, Write,
+    Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class CutoutDemo(Scene):
     def construct(self):
@@ -279,18 +263,14 @@ def __init__(self, *points: Point3DLike, tolerance: float = 1e-05, **kwargs) -> 
 D'abord, les sept points sont dessinés comme des points jaunes, puis le polygone convexe minimal issu de `ConvexHull(*pts)` (vert, semi-transparent) est superposé.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Rectangle, Square, RoundedRectangle, Cutout, ConvexHull, Circle,
     Triangle, Dot, VGroup, Text,
     BLUE, GREEN, TEAL, PURPLE, ORANGE, YELLOW, GREY_B, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
-    Create, FadeIn, Write,
+    Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ConvexHullDemo(Scene):
     def construct(self):

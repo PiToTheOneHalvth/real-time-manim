@@ -126,7 +126,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  utilisé par __main__ à la fin du fichier
 
 
 class Page_02_Circumscribe_and_Focus(Scene):
@@ -228,11 +227,6 @@ class Page_02_Circumscribe_and_Focus(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_Circumscribe_and_Focus,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Circumscribe-and-Focus.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Ce que fait ce code : il écrit le titre, place un texte vert « Circumscribe », puis démontre quatre segments.

@@ -46,9 +46,13 @@ Cinq lignes :
 - à droite, un arc reçoit lui aussi un embout à sa queue.
 
 ```python
-from real_time_manim import Scene, Line, Arc, Text, \
-    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B, UP, DOWN, PI, \
-    ArrowSquareTip, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipsBaseDemo(Scene):
@@ -141,10 +145,13 @@ ArrowSquareFilledTip(fill_opacity=1, stroke_width=0, **kwargs)
 Sept flèches bleues avec les mêmes paramètres (`buff=0`, `stroke_width=6`), chacune ne changeant que `tip_shape=`, avec les noms de classes listés sur le côté droit. Noter que `tip_shape` prend une **classe** (sans parenthèses) ; `StealthTip` est un embout court et rempli, et les trois groupes `Arrow*Tip` associent chacun une version creuse et une version remplie.
 
 ```python
-from real_time_manim import Scene, Arrow, Text, \
-    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip, \
-    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip, \
-    YELLOW, GREY_B, UP, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipShapesDemo(Scene):

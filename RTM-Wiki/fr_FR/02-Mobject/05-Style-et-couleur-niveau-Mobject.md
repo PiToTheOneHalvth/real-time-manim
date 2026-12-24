@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 Un petit carré jaune (un sous-mobject) imbriqué dans un grand carré bleu : `set_color(ORANGE)` modifie par défaut tout le groupe, sous-mobjects compris ; `set_color(GREEN, family=False)` ne modifie que les attributs propres au groupe — le sous-mobject reste orange (le groupe lui-même n'est pas dessiné, donc l'image ne change pas).
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 Quatre rangées de petites formes, une méthode par rangée : dégradé linéaire (bleu→rouge, vert→violet) et dégradé radial (blanc à l'intérieur / bleu à l'extérieur, jaune à l'intérieur / rouge à l'extérieur) — chaque rangée tire ses couleurs de l'ordre des sous-mobjects ou de leur distance au centre.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 Deux carrés bleus : le `fade_to(RED, 0.7)` de celui de gauche le mélange vers le rouge ; le `fade(darkness=0.6)` de celui de droite le fait pâlir (`get_color` est toujours bleu).
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 Un carré rouge `match_color` sur la couleur du carré vert ; un texte blanc n'a que ses deux premières lettres colorées en rouge, et `to_original_color()` efface d'un coup les couleurs individuelles des glyphes.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 Deux carrés rouges et bleus qui se chevauchent : par défaut, le bleu ajouté plus tard est au-dessus ; après `zA.set_z_index(2)`, le rouge le dépasse ; puis `set_z(3.0)` sur le bleu suivi de `set_z_index_by_z_Point3D()` fixe son niveau à 3 à partir de sa coordonnée z, et il recouvre à nouveau le rouge.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 Texte blanc sur un fond rayé : un bloc derrière le mot entier via `add_background_rectangle` ; les lettres `A B` reçoivent chacune le leur via la variante deux ; les deux cercles reçoivent chacun le leur via la variante trois — tout est lisible sur l'arrière-plan chargé.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # créer une fenêtre RTM
         win.scene = self   # lier la fenêtre manim nommée « self » à la fenêtre RTM nommée « win »
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   # trois barres verticales colorées
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   # arrière-plan chargé
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   # texte blanc
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   # placer un bloc noir semi-transparent derrière
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   # faire apparaître ensemble l'arrière-plan et le texte en fondu
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   # donner à chaque lettre son propre bloc
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   # donner à chaque membre avec des sommets son propre bloc
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   # faire apparaître les deux groupes en fondu
-        win.play(Wait(1.6))   # attendre 0,1.6 s
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : trois barres verticales rouges, bleues et vertes sont posées comme « arrière-plan chargé », puis le texte blanc `READABLE` passe dessus — il a un bloc noir semi-transparent derrière lui (`add_background_rectangle`), donc les parties qui traversent les rayures vives restent clairement lisibles ; le `A B` du milieu utilise la variante deux, avec un bloc derrière **chaque lettre** ; les deux cercles du bas utilisent la variante trois, en donnant un fond à chaque membre de la famille qui a des sommets. Les trois manières sont montrées en même temps, et chacune a pour effet « un fond sombre qui fait ressortir le premier plan ».
+Ce que fait ce code : un titre en haut indique d’abord que cette section porte sur les trois variantes de `add_background_rectangle` ; puis trois barres verticales rouges, bleues et vertes sont posées comme « arrière-plan chargé », avec le texte blanc `READABLE` par-dessus — il a un bloc noir derrière lui (`add_background_rectangle(color=BLACK, opacity=0.95)`), donc les parties qui traversent les rayures vives restent clairement lisibles ; le `A B` du milieu utilise la variante deux `add_background_rectangle_to_submobjects`, avec un bloc derrière **chaque lettre** ; les deux cercles du bas utilisent la variante trois `add_background_rectangle_to_family_members_with_points`, en donnant un fond à chaque membre de la famille qui a des sommets. Trois lignes de légende en bas (`1.` / `2.` / `3.`) associent chaque appel à ses objets, et le rôle du fond est de faire ressortir le premier plan sur un arrière-plan chargé.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

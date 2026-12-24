@@ -1,6 +1,6 @@
 # Options d’enregistrement et de fenêtre de RTM
 
-RTM n’a pas de ligne de commande `manim` et ne lit pas le `config` de manim : **l’enregistrement** est assuré par les deux fonctions de `real_time_manim.record` (`fast_record_scene` hors ligne à pleine vitesse / `record_scene` en direct et visible), et **la fenêtre, l’image et la fréquence d’images** sont déterminées par `MLWindow(w, h, fps=...)` : par défaut 1920×1080@60, tout nombre pair de côté entre 320 et 7680 px (surface ≤ 33,2 Mpx) et tout entier de 1 à 240 fps sont acceptés. Cette page couvre les paramètres propres à RTM, avec un clip pour chacun.
+RTM n’a pas de ligne de commande `manim` et ne lit pas le `config` de manim : **l’enregistrement** est assuré par les deux fonctions de `real_time_manim.record` (`fast_record_scene` hors ligne à pleine vitesse / `record_scene` en direct et visible), et **la fenêtre, l’image et la fréquence d’images** sont déterminées ensemble par `MLWindow(w, h, hidden, fps=)` : par défaut 1920×1080@60, tout nombre pair de côté entre 320 et 7680 px et tout entier de 1 à 240 fps sont acceptés. Cette page couvre les paramètres propres à RTM, avec un clip pour chacun.
 
 ## Paramètres
 
@@ -28,7 +28,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS` change la valeur par défaut) | nombre de processus worker, voir « Enregistrements parallèles » ci-dessous |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | voir « Paramètres d’encodeur » | encodeur et qualité/débit ; par défaut x264 `-crf 18 -preset fast` |
 
-**Retourne** : `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}` ; `files` est la sortie qui existe réellement sur le disque (vide lorsque `count_only`).
+**Retourne** : `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}` ; `files` est la sortie qui existe réellement sur le disque (vide lorsque `count_only`), `elapsed` est le temps mural de cette exécution en secondes et `frames` le nombre d'images de sortie (`record_scene` ne renvoie que les quatre premières clés).
 
 **Enregistrements parallèles** (`jobs=N`) répartissent la scène sur plusieurs processus. Chaque worker doit encore reconstruire les mobjects (les scènes manim ne sont pas picklables), mais les données pures coûteuses peuvent être préparées une seule fois : placez-les dans un `@classmethod prepare()` et lisez-les avec `prepared()`. Le parent les calcule une fois et chaque worker charge le pickle.
 
@@ -36,7 +36,7 @@ Pour éviter de passer `jobs=` à chaque appel, définissez la variable d’envi
 
 Une passe unique n’utilise qu’un cœur Python plus l’encodeur (~3 cœurs sur une machine à 16 cœurs), donc **le découpage est le seul levier qui utilise plus de cœurs**. Mesuré sur une scène de 1080 images : 14,0 s / 3,4 cœurs en une passe, 8,9 s / 8,5 cœurs avec `RTM_JOBS=auto`.
 
-**Mais n’activez pas `jobs` pour un court clip (mesuré)** : chaque worker doit réimporter et reconstruire la scène (environ 2–4 s), et `jobs="auto"` paie déjà le coût de la sonde (création d’un `FrameServer`, essai de quelques images pour chronométrer) même lorsqu’il finit par décider de ne pas découper. Un film de 4 s / 240 images est donc plus lent :
+**Mais n’activez pas `jobs` pour un court clip (mesuré)** : chaque worker doit réimporter et reconstruire la scène (environ 2–4 s), et `jobs="auto"` ne découpe qu’à partir de 480 images (8 s à 60 fps), mais paie quand même sa sonde (création d’un `FrameServer`, essai de quelques images pour chronométrer) même lorsqu’il finit par décider de ne pas découper. Un film de 4 s / 240 images est donc plus lent :
 
 | Configuration | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Une passe unique n’utilise qu’un cœur Python plus l’encodeur (~3 cœurs s
 | `jobs="auto"` | 14 | 20 | 12 |
 | `jobs=4` | 16 | 19 | 15 |
 
-Le basculement n’a lieu qu’à partir d’un film de 20 s : heavy passe de 20,9 s en une passe à 17,2 s avec `jobs=4` (1,21×). Règle empirique : **< 8 s, utilisez `jobs=None` ; au-delà de 8 s, utilisez `auto` ; pour un long film, ou pour re-rendre plusieurs fois la même scène, utilisez un `jobs=4` fixe.**
+Un clip de 20 s fait basculer la balance : heavy passe de 20,9 s en une passe à 17,2 s avec `jobs=4` (1,21×). Règle empirique : **< 8 s, utilisez `jobs=None` ; au-delà de 8 s, utilisez `auto` ; pour un long film, ou pour re-rendre plusieurs fois la même scène, utilisez un `jobs=4` fixe.**
 
 **Les paramètres d’encodage n’ont presque aucun effet sur la vitesse** : l’écart entre `crf` 18 (défaut) et 23 reste dans le bruit (clip de 4 s : text 3,24 vs 3,07 s, heavy 4,25 vs 4,41 s), et `preset` vaut `fast` par défaut. Pour comparer la vitesse avec ManimCE, utilisez `RTM_CRF=23` afin de vous aligner sur le 23 codé en dur dans CE, et ne comparez pas le 18 de RTM au 23 de CE.
 
@@ -72,11 +72,9 @@ class Film(Scene):
 La même scène enregistrée trois fois avec trois styles de passage différents : passer la classe (RTM construit lui-même une instance et exécute `setup()`+`construct()`), passer une instance, passer une fonction sans argument.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   # étiquette du passage : classe / instance / callable sans argument
@@ -114,11 +112,9 @@ Lorsque vous passez une classe, RTM construit une instance pour vous et exécute
 `out_path` est simplement « où le fichier atterrit » : donnez directement le chemin du fichier, les sous-répertoires inexistants sont créés automatiquement, et il ne passe pas par l’ensemble de modèles de répertoires `media_dir`.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -134,8 +130,6 @@ class OutPathDemo(Scene):
         win.close()   # fermer la fenêtre RTM
 
 
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   # out_path donne directement le chemin du fichier, les sous-répertoires sont créés automatiquement
 ```
 
 Ce que fait ce code : le contenu de la scène est le même que dans l’exemple précédent, sauf que l’appel contient `out_path="clips/demo.mp4"` — la sortie atterrit directement dans `demo.mp4` sous le sous-répertoire `clips/`, et `clips/` est créé automatiquement s’il n’existe pas.
@@ -154,11 +148,9 @@ La vidéo intégrée à la page est ce fichier lui-même (finalement publié sel
 La même scène demande `fps=30` et `fps=60` et enregistre un clip à chaque fois : **les deux clips sont produits à la fréquence demandée** — 30 fps donne 57 images et 60 fps en donne 114, pour une durée de 1,90 s dans les deux cas. La grille d’images (`ce_frame_count`) suit aussi cette fréquence, donc l’avancement de `scene.time` et le rythme de l’animation suivent la fréquence d’images ; il ne s’agit pas d’un ralenti ou d’une accélération du film à 60 fps.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   # fréquence demandée : 30 produit réellement 30 fps (moitié du nombre d’images de 60 fps)
@@ -249,7 +241,6 @@ La seule différence avec `fast_record_scene` est une chose : **la fenêtre doit
 La même animation passe par l’enregistrement en direct : une fenêtre visible s’affiche, elle est lue jusqu’au bout selon l’horloge murale, et un thread en arrière-plan capture l’écran et compose un mp4.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -269,18 +260,6 @@ class RecordSceneDemo(Scene):
         win.close()   # fermer la fenêtre RTM
 
 
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # enregistrement en direct avec fenêtre visible : afficher une fenêtre, exécuter en temps réel
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
-    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
-    except FileExistsError as exc:
-        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 Ce que fait ce code : le contenu de la scène est le même qu’avant (l’étiquette est remplacée par `record_scene = live window`), mais l’enregistrement passe par `record_scene` — vous verrez la fenêtre s’afficher réellement et jouer l’animation jusqu’au bout, la console affiche `[Record] Recording to ... at 60 fps`, et à la fin elle rapporte `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -323,19 +302,19 @@ Sous macOS, l’enregistrement hors ligne **ne passe plus par le pipeline ffmpeg
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`** revient au pipeline x264 ; les « Paramètres d’encodeur » ci-dessus ne s’appliquent qu’au pipeline et n’ont aucun effet sur VT.
-- **`RTM_VT_BITRATE`** (défaut `12000000`) définit le débit cible du moteur multimédia.
+- **`RTM_VT_BITRATE`** (entier en bits/s, défaut `12000000`, soit 12 Mbit/s) définit le débit cible du moteur multimédia.
 - Si la build ne contient pas `Vulkan_VTStart` (ancienne dylib) ou si la machine n’a pas d’encodeur matériel, **repli automatique** vers le pipeline, sans erreur.
 - Contrôle de régression : `python scripts/bench/mac_vt_verify.py` (maintien figé de 240 images, framemd5 identique avec/sans présentation, pipe identique octet pour octet).
 
 ### Interrupteurs d’exécution (diagnostic / couche d’images fixes / invite de compilation)
 
-Ces interrupteurs n’entrent pas dans la signature des fonctions : définissez directement les variables d’environnement ; une valeur non vide les active :
+Ce sont des variables d’environnement, pas des arguments ; utilisez les valeurs du tableau ci-dessous.
 
-| Variable d’environnement | Défaut | Rôle |
+| Variable | Défaut | Effet |
 | --- | --- | --- |
-| `RTM_DIAGNOSTICS` | non défini | non vide : imprime une ligne de statistiques à la fin de chaque `play` (voir ci-dessous) |
+| `RTM_DIAGNOSTICS` | non défini | non vide : imprime une ligne de synthèse par `play` (voir ci-dessous) |
 | `RTM_NO_STATIC_LAYER` | non défini (couche d’images fixes active) | non vide : désactive la couche d’images fixes et redessine tout à chaque image |
-| `RTM_NO_PRESENT` | activé automatiquement en enregistrement caché + macOS | `1` / `0` force l’activation ou la désactivation (sous X11 et Windows, pas de forçage par défaut) |
+| `RTM_NO_PRESENT` | activé pour les enregistrements cachés sous macOS | `1` / `0` force l’activation ou la désactivation (X11 et Windows ne l’activent pas par défaut) |
 | `RTM_WAIT_POPUP` | `1` | `0` : désactive la fenêtre d’attente de compilation des formules |
 | `RTM_WAIT_POPUP_DELAY` | `0.35` | délai avant l’apparition de la fenêtre d’attente (secondes) |
 | `RTM_WAIT_ICON` | `wait.ico` intégré | icône personnalisée de la fenêtre d’attente |
@@ -344,15 +323,17 @@ Ces interrupteurs n’entrent pas dans la signature des fonctions : définissez 
 #### `RTM_DIAGNOSTICS=1` : une ligne par `play`
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | Champ | Signification |
 | --- | --- |
-| `240f` / `1.79s` | nombre d’images et temps mural de ce `play` |
-| `static=on` / `off` | la couche d’images fixes a-t-elle pris effet pendant ce segment |
-| `mesh=0v` | nombre de sommets du plus grand lot de maillage 3D de ce segment |
-| `tex_uploads` | nombre de textures nouvellement téléversées pendant ce segment |
+| `240f` / `4.04s` | nombre d’images et temps mural de ce `play` |
+| `render=15.3ms` | temps de rendu moyen par image (`tl.render_at` : évaluation de la scène + dessin) |
+| `write=1.5ms` | temps d’écriture moyen par image (relecture / alimentation de l’encodeur / écriture BMP) |
+| `static=on` / `off` | la couche d’images fixes a-t-elle pris effet pendant ce `play` |
+| `mesh=0v` | nombre de sommets du plus grand lot de maillage 3D de ce `play` |
+| `tex_uploads` | nombre de textures téléversées pendant ce `play` |
 | `post=off` | le halo / le mappage de tons (`set_post`) est-il activé |
 
 C’est le moyen le plus direct de localiser « quel segment est lent » : regardez `static` si le rendu est lent, `tex_uploads` si les textures changent souvent, et `mesh` pour une scène 3D.
@@ -370,14 +351,13 @@ Référence static sur cette machine (1200 carrés + 8 étiquettes + un carré e
 ### `MLWindow(w, h, hidden, device)` (fenêtre et image)
 
 ```python
-def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | Paramètre | Type | Défaut | Description |
 | --- | --- | --- | --- |
-| `w` | `int \| None` | `None` → 1920 | largeur de sortie (pixels). Tout nombre pair de 320 à 7680 est accepté ; un nombre impair, <320, >7680 ou une surface >33,2 Mpx lève `OutputFormatError` |
-| `h` | `int \| None` | `None` → 1080 | hauteur de sortie, idem ci-dessus ; `w*h` détermine `config.frame_width = frame_height * w / h` |
-| `fps` | `int \| None` | `None` → 60 | fréquence d’images de sortie, entier de 1 à 240 (paramètre nommé) |
+| `w` | `int \| None` | `None` → 1920 | largeur de sortie en pixels ; tout nombre pair de 320 à 7680 est accepté (un nombre impair, <320, >7680 ou une surface >33,2 Mpx lève `OutputFormatError`) |
+| `h` | `int` | `1080` | hauteur de la fenêtre / du framebuffer, idem ci-dessus |
 | `hidden` | `bool \| None` | `None` → suit l’attribut de classe `_hidden_default` | **Peut recevoir** `True` (construire comme fenêtre cachée) / `False` / `None` (suivre le défaut). Généralement non passé directement : `fast_record_scene(hidden=...)` l’a déjà défini pour vous |
 | `device` | `int \| str \| None` | `None` → automatique | quelle carte graphique utiliser, voir « Choix de la carte graphique » ci-dessous |
 
@@ -413,14 +393,12 @@ Une fois la fenêtre créée, `win.scene = self` y lie la scène manim, `win.pla
 Les deux clips demandent chacun une taille (960×540 / 1080×1080), et la sortie fait exactement ces tailles — la fenêtre ne participe plus à la détermination de la taille de sortie, et la visibilité n’affecte que l’apparition ou non d’une fenêtre sur le bureau. Le segment 1:1 démontre aussi la nouvelle règle de rapport d’aspect : `frame_width` devient 8, et le centrage ainsi que la position de `to_edge(UP)` correspondent à ManimCE.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   # paramètres de fenêtre : taille + caractère caché
+    SIZE = "MLWindow(960, 540)"   # la taille de la fenêtre est la taille de sortie (côtés pairs, 320–7680)
     W, H = 960, 540   # taille de fenêtre : produite exactement comme demandé (côté pair, 320–7680)
 
     def construct(self):

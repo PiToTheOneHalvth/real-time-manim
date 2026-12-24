@@ -35,8 +35,11 @@ Hérite de `Broadcast(LaggedStart) ← AnimationGroup`, depuis `animation/specia
 Un anneau teal est copié 6 fois ; les copies grandissent de façon décalée depuis un petit cercle et s'estompent, donnant anneau après anneau une onde qui se propage vers l'extérieur.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, UP, \
-    DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
@@ -73,8 +76,11 @@ Ce que fait ce code : il place un grand anneau sur un point focal teal en bas de
 Le second jeu de paramètres : 4 anneaux, un départ plus large, une fin à 40 % d'opacité, un décalage plus large, et `rate_func=smooth`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, LEFT, \
-    UP, DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):

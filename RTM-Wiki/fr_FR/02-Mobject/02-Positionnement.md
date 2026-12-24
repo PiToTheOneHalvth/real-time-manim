@@ -21,8 +21,11 @@ def shift(*vectors: Vector3DLike) -> Self
 Le carré se déplace d’abord vers la droite selon un vecteur, puis reçoit deux vecteurs d’un coup (additionnés en interne pour un déplacement de 4 vers la gauche et de 1,2 vers le haut), et enfin est translaté d’un cran instantanément sans `animate`.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, UP, DOWN, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShiftDemo(Scene):
@@ -66,9 +69,12 @@ Le carré vise un point cible en haut à gauche : d’abord le centrage par déf
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Square, Dot, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MoveToDemo(Scene):
@@ -120,9 +126,11 @@ def next_to(mobject_or_point: Mobject | Point3DLike,
 Un carré bleu est au centre, et chaque côté illustre un type d’alignement : le voisin de droite reçoit `buff=0.3` (centré verticalement), le voisin du haut `direction=UP` (centré horizontalement), et un autre voisin de droite utilise `aligned_edge=DOWN` pour montrer l’alignement sur le bord inférieur. Le groupe de gauche utilise `submobject_to_align` pour s’accrocher par son deuxième enfant ; le bas illustre `index_of_submobject_to_align`, en prenant un enfant des deux côtés au même index.
 
 ```python
-from real_time_manim import Scene, Square, VGroup, \
-    BLUE, RED, GREEN, PURPLE, ORANGE, TEAL, YELLOW, WHITE, \
-    UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NextToDemo(Scene):
@@ -190,14 +198,20 @@ def to_corner(corner: Vector3DLike = DL, buff: float = 0.5) -> Self
 Quatre petits carrés s’accrochent aux bords supérieur, inférieur et gauche ainsi qu’au coin supérieur droit ; celui qui s’accroche à gauche est d’abord remonté de 1,2, pour vérifier que sa coordonnée y n’est pas modifiée.
 
 ```python
-from real_time_manim import Scene, Square, ScreenRectangle, \
-    RED, BLUE, GREEN, YELLOW, GREY, UP, LEFT, DOWN, UR, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgeCornerDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène manim nommée "self" à la fenêtre RTM nommée "win"
+        title = Text("to_edge / to_corner", font_size=26, color=YELLOW)
+        title.to_corner(UL, buff=0.15)   # top-left title, clear of the top square and frame
+        win.play(Write(title), run_time=1.0)
         frame = ScreenRectangle(height=6.8, color=GREY)   # un repère pour le bord de l’image
         self.add(frame)   # l’ajoute à la scène
         top = Square(color=RED, side_length=0.9)   # le carré sur le bord supérieur
@@ -209,13 +223,18 @@ class EdgeCornerDemo(Scene):
         side.shift(UP * 1.2)   # le remonte un peu d’abord
         side.to_edge(LEFT, buff=0.3)   # s’accroche au bord gauche : la coordonnée y n’est pas affectée
         corner.to_corner(UR, buff=0.5)   # s’accroche au coin supérieur droit, marge 0,5
+        l_top = Text("top: to_edge(UP, buff=0.3)", font_size=20, color=RED).next_to(top, DOWN, buff=0.2)
+        l_bottom = Text("bottom: to_edge(DOWN, buff=0.3)", font_size=20, color=BLUE).next_to(bottom, UP, buff=0.2)
+        l_side = Text("left: to_edge(LEFT, buff=0.3)", font_size=20, color=GREEN).next_to(side, RIGHT, buff=0.25)
+        l_corner = Text("top-right: to_corner(UR, buff=0.5)", font_size=20, color=YELLOW).next_to(corner, LEFT, buff=0.25)
         self.add(top, bottom, side, corner)   # les ajoute tous à la scène
-        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner), run_time=1.2)   # fait apparaître les quatre carrés
-        win.play(Wait(1.6))   # pause de 0,1.6 s
+        win.play(FadeIn(top), FadeIn(bottom), FadeIn(side), FadeIn(corner),
+                 FadeIn(l_top), FadeIn(l_bottom), FadeIn(l_side), FadeIn(l_corner), run_time=1.2)   # fade in the four squares with their labels
+        win.play(Wait(2.2))
         win.close()   # ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : un `ScreenRectangle` gris est dessiné pour suggérer le bord de l’image (ce à quoi les carrés s’accrochent réellement est le bord de toute l’image, pas cette boîte), puis les quatre petits carrés prennent leur place — rouge sur le bord supérieur, bleu sur le bord inférieur, jaune au coin supérieur droit, chacun décalé de la marge ; le vert est **d’abord remonté de 1,2** puis passe par `to_edge(LEFT)`, et l’on voit qu’il conserve sa hauteur après l’accrochage à gauche, ce qui prouve que `to_edge` ne déplace que l’axe du bord.
+Ce que fait ce code : un titre `to_edge / to_corner` en haut à gauche (taille de police 26, au-dessus de l’image pour ne jamais franchir le bord) est d’abord écrit, puis un `ScreenRectangle` gris suggère le bord de l’image (ce à quoi les carrés s’accrochent réellement est le bord de toute l’image, pas cette boîte), et les quatre petits carrés prennent leur place — rouge sur le bord supérieur, bleu sur le bord inférieur, vert sur le bord gauche, jaune au coin supérieur droit, chacun avec son appel écrit juste à côté (`to_edge(UP/DOWN/LEFT, buff=0.3)`, `to_corner(UR, buff=0.5)`) pour que vous n’ayez pas à deviner ce que démontrent les quatre blocs colorés ; le vert est **d’abord remonté de 1,2** puis passe par `to_edge(LEFT)`, et l’on voit qu’il conserve sa hauteur après l’accrochage à gauche, ce qui prouve que `to_edge` ne déplace que l’axe du bord.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/02-Positioning-edge_corner.mp4" controls width="560"></video>
 
@@ -242,8 +261,11 @@ def align_to(mobject_or_point: Mobject | Point3DLike,
 Le carré bleu revient du coin supérieur gauche vers l’origine ; le carré jaune vient à ras du bord supérieur du grand carré rouge via `align_to(big, UP)`, en gardant sa coordonnée x inchangée.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, VGroup, ScreenRectangle, Text,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, TEAL, WHITE, GREY,
+    UP, DOWN, LEFT, RIGHT, UL, UR, DL, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CenterAlignDemo(Scene):

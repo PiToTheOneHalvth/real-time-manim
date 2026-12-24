@@ -24,8 +24,12 @@ Un cylindre avec une épaisseur, utilisé comme « ligne » dans l'espace 3D ; `
 Un segment principal jaune plus épais, dessiné pièce par pièce avec `Create`, avec deux segments de référence construits par les méthodes de classe `parallel_to` / `perpendicular_to`, et une orbite de 90° pour montrer la relation spatiale.
 
 ```python
-from real_time_manim import ThreeDScene, Line3D, Text, \
-    GREY_B, YELLOW, UP, DOWN, DEGREES, Create
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Line3DDemo(ThreeDScene):
@@ -52,7 +56,7 @@ Ce que fait ce code : il place d'abord les deux segments de référence.
 - L'un est construit avec `Line3D.parallel_to(segment principal, point=..., length=4)`, passant par le point donné et parallèle au segment principal.
 - L'autre est construit avec `perpendicular_to` et est perpendiculaire au segment principal.
 
-Ensuite, `Create` dessine le segment principal jaune pièce par pièce du début à la fin ; après une pause de 0,5 s, il effectue une orbite de 90°, confirmant de côté que la relation parallèle/perpendiculaire des trois segments tient dans l'espace 3D.
+Ensuite, `Create` dessine le segment principal jaune pièce par pièce du début à la fin ; après une pause de 1,0 s, il effectue une orbite de 90°, confirmant de côté que la relation parallèle/perpendiculaire des trois segments tient dans l'espace 3D.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01b-Basic-3D-Objects-Advanced-line3d.mp4" controls width="560"></video>
 
@@ -86,8 +90,12 @@ Une flèche 3D composée d'un fût cylindrique + d'une pointe conique (sous-clas
 La flèche blanche par défaut est mise en contraste avec une flèche rouge à « grand cône » (`height=0.6`, `base_radius=0.18`), avec une étiquette suiveuse créée à partir des coordonnées de la pointe lues par `get_end()`.
 
 ```python
-from real_time_manim import ThreeDScene, Arrow3D, Text, \
-    GREY_B, RED, YELLOW, UP, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Arrow3DDemo(ThreeDScene):
@@ -150,8 +158,12 @@ Un cône défini par un rayon de base et une hauteur (sous-classe de `Surface`),
 À gauche, un cône standard avec le disque de base (`show_base=True`) ; à droite, un cône en éventail découpé par `u_min=0.5` (sommet tronqué) + `v_range=(0, PI)` (seulement un demi-tour).
 
 ```python
-from real_time_manim import ThreeDScene, Cone, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ConeDemo(ThreeDScene):
@@ -219,8 +231,12 @@ Un cylindre avec `direction` comme axe central (sous-classe de `Surface`), avec 
 À gauche, le cylindre par défaut (avec couvercles en haut et en bas) ; à droite, `show_ends=False` + `v_range=(0, PI)` un demi-tour de paroi + `direction=RIGHT` couché à l'horizontale.
 
 ```python
-from real_time_manim import ThreeDScene, Cylinder, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Line3D, Arrow3D, Cone, Cylinder, Text,
+    GREEN, GREY_B, RED, YELLOW, PI,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+    Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CylinderDemo(ThreeDScene):

@@ -34,9 +34,12 @@ Une surface paramétrique en rampe spirale, avec damier bleu par défaut ; à mi
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -61,7 +64,7 @@ class SurfaceDemo(ThreeDScene):
 
 Ce que fait ce code : il définit une rampe spirale avec `lambda u, v` — `u` effectue un tour complet en réglant l'azimut tandis que la hauteur augmente en `u * 0.5`, et `v` règle la longueur du segment radial depuis le rayon intérieur 0,3 jusqu'au rayon extérieur 1,8. Avec `resolution=(16, 8)`, elle est découpée en cellules de basse résolution, de sorte que les cellules restent clairement lisibles et le rendu reste rapide.
 
-Elle marque une pause de 0,8 s pour montrer le damier bleu par défaut, puis `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` la recolore sur place en un schéma alterné vert/jaune, et effectue enfin une orbite de 90° pour montrer la forme 3D de la rampe.
+Elle marque une pause de 1,5 s pour montrer le damier bleu par défaut, puis `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)` la recolore sur place en un schéma alterné vert/jaune (en marquant une pause de 1,2 s), et effectue enfin une orbite de 90° pour montrer la forme 3D de la rampe.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Une sphère standard ; modifiez `u_range` (azimut) / `v_range` (angle polaire) p
 Une sphère complète vs l'hémisphère supérieur (calotte sphérique) découpé par `v_range=(0, PI/2)`, avec une orbite de 90° pour montrer la frontière de coupe.
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -160,8 +166,11 @@ Un anneau/tore en forme de bouée ; `major_radius` est le rayon de l'anneau et `
 Un anneau complet vs le demi-tube découpé par `v_range=(0, PI)` (tranché en deux sur la section du tube), avec une orbite de 90° pour montrer la section.
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -360,6 +369,10 @@ Sa profondeur d'unité de peinture (la même clé en espace caméra que manim ut
 ### Profondeur automatique (expérimental)
 
 Depuis RTM 2.0.3, une `Surface` éligible peut utiliser le tampon de profondeur sans écrire `MeshBatch` à la main :
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

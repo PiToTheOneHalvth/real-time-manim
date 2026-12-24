@@ -1,6 +1,6 @@
 # Guide d'utilisation de ManimGL
 
-Si vous avez déjà écrit des animations avec **ManimGL** (la version interactive `manimgl` de 3b1b), cette page fait correspondre ses fonctions à leurs équivalents dans real-time-manim. RTM est un **moteur de rendu en temps réel** comme manimGL (manimGL utilise OpenGL ; RTM utilise Vulkan et est 1,8 à 2,8 fois plus rapide), mais le modèle d'interaction est complètement différent : RTM n'a **pas de ligne de commande `manimgl`, pas d'`embed` en cours d'animation et pas de rechargement du code à chaud** — l'interaction est remplacée par la « fenêtre d'aperçu d'image ».
+Si vous avez déjà écrit des animations avec **ManimGL** (la version interactive `manimgl` de 3b1b), cette page fait correspondre ses fonctions à leurs équivalents dans real-time-manim. RTM est un **moteur de rendu en temps réel** comme manimGL (manimGL utilise OpenGL ; RTM utilise Vulkan et est environ 1,9 à 2,8 fois plus rapide), mais le modèle d'interaction est complètement différent : RTM n'a **pas de ligne de commande `manimgl`, pas d'`embed` en cours d'animation et pas de rechargement du code à chaud** — l'interaction est remplacée par la « fenêtre d'aperçu d'image ».
 
 ## Table de correspondance des fonctions
 
@@ -9,7 +9,7 @@ Si vous avez déjà écrit des animations avec **ManimGL** (la version interacti
 | `manimgl scene.py` (ouvre une fenêtre et joue l'animation) | exécute directement le `construct` du script, ou `FramePreview(S).run()` | Dans RTM la fenêtre est créée par `MLWindow` à l'intérieur de `construct` |
 | `manimgl scene.py -w` (écrit la vidéo) | `fast_record_scene(S, out_path="out.mp4")` | Rendu hors ligne rapide, image exacte |
 | `manimgl scene.py -w -o` (ouverture automatique après écriture) | ouvrez vous-même le mp4 | Pas d'ouverture automatique |
-| options de qualité `-l / -m / -h` | aucune | La seule qualité est 1920×1080@60 |
+| options de qualité `-l / -m / -h` | aucune | RTM n'a pas de paliers : par défaut 1920×1080@60 ; choisissez une autre taille ou fréquence avec `MLWindow(w, h, fps=)` ou `fast_record_scene(..., width=, height=, fps=)` |
 | `self.embed()` (passer dans un REPL Python en cours d'animation) | aucune | Pour « s'arrêter sur une image », utilisez le défilement de `FramePreview` |
 | boîte de saisie contextuelle de `self.wait()` | `p` (play) / `s` (enregistrer PNG) / `q` (quitter) de `FramePreview` | Pas de boîte de saisie dans la scène |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | Conservé ; mais ne prend effet que pendant la lecture en avant (risqué lors du défilement) |

@@ -182,9 +182,9 @@ Dans la vidéo, on voit clairement ces quatre ancrages toucher exactement les ce
 > Remarque :
 >
 > - `top` / `bottom` / `left_side` / `right_side` sont des propriétés calculées en lecture seule ; n'essayez pas de leur assigner une valeur. Pour placer quelque chose au bord, `move_to(config.top)` ou `to_edge(UP, buff=...)` fonctionnent tous les deux.
-> - `aspect_ratio` / `frame_size` sont également en lecture seule — pour « changer le frame », modifiez `MLWindow(w, h)` : le rapport d'aspect en pixels détermine `frame_width = frame_height * w / h` (démonstration dans l'exemple `MLWindow` de [05-Options-d-enregistrement-et-de-fenêtre-de-RTM](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md)).
+> - `aspect_ratio` / `frame_size` sont également en lecture seule — pour « changer le frame », passez par `MLWindow(w, h)` : le rapport d'aspect en pixels détermine `frame_width = frame_height * w / h` (voir l'exemple `MLWindow` de [05-Options-d-enregistrement-et-de-fenêtre-de-RTM](05-Options-d-enregistrement-et-de-fenêtre-de-RTM.md)).
 
-Parmi les trois exemples, `frame_layout` et `edge_points` sont identiques pixel pour pixel (114 images / 1,90 s, 156 images / 2,60 s) ; `frame_override` a le même nombre d'images (114 images), et les deux côtés finissent par être cohérents (le bogue d'incohérence de conversion courbes/lignes droites a été corrigé le 2026-10-16, clip re-rendu le 2026-10-17) ; pour la comparaison, voir `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
+Parmi les trois exemples, `frame_layout` et `edge_points` sont identiques pixel pour pixel (114 images / 1,90 s, 156 images / 2,60 s) ; `frame_override` a le même nombre d'images (114 images), et les deux côtés finissent par être cohérents (le bogue d'incohérence de conversion courbes/lignes droites a été corrigé le 2026-10-16, clip re-rendu le 2026-10-17).
 
 ---
 

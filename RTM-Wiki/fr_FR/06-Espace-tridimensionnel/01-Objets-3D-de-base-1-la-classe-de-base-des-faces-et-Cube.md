@@ -40,8 +40,11 @@ Un cube constitué de 6 faces `Square` (une sous-classe de `VGroup`), bleu trans
 Un cube bleu translucide par défaut, mis en contraste avec un petit cube vert opaque doté d'un contour plus épais ; `move_camera` effectue une orbite de 90° pour montrer l'autre côté.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Text, \
-    BLUE, GREEN, GREY_B, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
@@ -71,7 +74,7 @@ Ce que fait ce code : il ouvre d'abord une fenêtre RTM, y lie la scène et fixe
 
 Ensuite, il place deux cubes : à gauche celui par défaut (longueur d'arête 2, bleu translucide, aucun contour), à droite celui modifié (longueur d'arête 1,2, vert opaque, contour 6), chacun avec une étiquette au sol.
 
-`set_camera_orientation` bascule sur la vue oblique en une seule image et effectue une pause de 0,8 s ; puis `move_camera` anime une orbite de 90°, et l'on voit la luminosité des faces latérales du cube changer au fil de la rotation — c'est l'ombrage par éclairage 3D à l'œuvre.
+`set_camera_orientation` bascule sur la vue oblique en une seule image et effectue une pause de 1,5 s ; puis `move_camera` anime une orbite de 90°, et l'on voit la luminosité des faces latérales du cube changer au fil de la rotation — c'est l'ombrage par éclairage 3D à l'œuvre.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
@@ -99,8 +102,11 @@ Généralisation de `Cube` : un pavé droit étiré selon les trois longueurs de
 Le pavé droit plat `[3, 2, 1]` par défaut, contrasté avec un prisme rouge fin et haut `[1, 1, 3]`, avec une orbite de 90° pour montrer les trois rapports de côtés.
 
 ```python
-from real_time_manim import ThreeDScene, Prism, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
@@ -126,7 +132,7 @@ class PrismDemo(ThreeDScene):
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : il place deux prismes — celui par défaut `[3, 2, 1]` à gauche (large et plat), et `[1, 1, 3]` recoloré en rouge translucide à droite (fin et haut) — chacun avec une étiquette au sol indiquant ses longueurs de côté. Après une pause de 0,8 s sur la vue oblique, il effectue une orbite de 90°, et lorsqu'il arrive sur le côté, on voit clairement que le « pilier haut » `[1, 1, 3]` se tient droit.
+Ce que fait ce code : il place deux prismes — celui par défaut `[3, 2, 1]` à gauche (large et plat), et `[1, 1, 3]` recoloré en rouge translucide à droite (fin et haut) — chacun avec une étiquette au sol indiquant ses longueurs de côté. Après une pause de 1,5 s sur la vue oblique, il effectue une orbite de 90°, et lorsqu'il arrive sur le côté, on voit clairement que le « pilier haut » `[1, 1, 3]` se tient droit.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
@@ -153,8 +159,11 @@ Une spécialisation de `Sphere` : une petite sphère à faible résolution serva
 Trois sphères agrandies : une grande rouge marque un point, et deux vertes comparent la qualité de lissage entre la très faible résolution `(4, 2)` et la résolution par défaut `(8, 8)`.
 
 ```python
-from real_time_manim import ThreeDScene, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):

@@ -33,9 +33,14 @@ Hérite de `Uncreate(Create)`. C'est `Create` joué à l'envers : il **efface le
 D'abord `Create` dessine un carré bleu, puis les cinq paramètres de `Uncreate` sont nommés un par un pour le jouer à l'envers et l'effacer, en le retirant de la scène une fois terminé.
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Uncreate, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UncreateDemo(Scene):
     def construct(self):
@@ -99,9 +104,14 @@ Le `DrawBorderThenFill.interpolate` hérité **lit `reverse_rate_function`** (il
 Écrire d'abord « Goodbye Manim », puis utiliser le `reverse=False` non par défaut pour effacer à la main depuis la première lettre, avec `run_time`/`lag_ratio` qui remplacent explicitement les valeurs automatiques.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Unwrite, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UnwriteDemo(Scene):
     def construct(self):
@@ -160,8 +170,13 @@ Hérite de `Add(Animation)`. C'est la version animée de l'insertion d'un ou plu
 Trois points dans une boîte jaune entrent dans la scène en deux lots : le point vert `run_time=0.0` est ajouté instantanément, et après 0,4 seconde les points rouge et bleu sont regroupés dans un `Group`, ajoutés ensemble et maintenus pendant une demi-seconde — le tout séquencé sur une seule chronologie `Succession`.
 
 ```python
-from real_time_manim import Scene, Text, Rectangle, Circle, BLUE, GREEN, RED, YELLOW, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class AddDemo(Scene):

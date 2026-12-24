@@ -26,8 +26,12 @@ Un polyèdre convexe défini par une « table de coordonnées de sommets + table
 Une pyramide à base carrée de 5 sommets écrite à la main (4 faces latérales + 1 base) ; la 3e face latérale est colorée en jaune et le sommet en rouge, puis `graph[4].animate` déplace le sommet — l’updater entraîne la déformation de tout le solide.
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,6 +50,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # recolorer la 3e face (une face latérale)
         pyramid.graph[4].set_color(RED)   # colorer le sommet apical
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # confirmer la structure dans la console
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # définir une vue oblique
         win.play(Wait(1.5))   # pause de 0,8 s pour voir la face et le sommet colorés
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # déplacer le sommet : l’updater déforme tout le solide
@@ -53,7 +61,7 @@ class PolyhedronDemo(ThreeDScene):
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : il construit d’abord une pyramide à base carrée bleue translucide à partir des tables de sommets et de faces, puis la décale vers la gauche pour laisser de la place à la déformation ; il colore `faces[2]` en jaune et `graph[4]` (le sommet) en rouge, et affiche les nombres de faces et de sommets pour confirmer la structure. Après une pause de 0,8 s en vue oblique, `graph[4].animate.shift(...)` déplace le sommet vers le bas à droite pendant 1 s — comme les faces suivent les sommets via l’updater, toute la pyramide s’affaisse en temps réel en un cône oblique.
+Ce que fait ce code : il construit d’abord une pyramide à base carrée bleue translucide à partir des tables de sommets et de faces, puis la décale vers la gauche pour laisser de la place à la déformation ; il colore `faces[2]` en jaune et `graph[4]` (le sommet) en rouge, et affiche les nombres de faces et de sommets pour confirmer la structure. Après une pause de 1,5 s en vue oblique, `graph[4].animate.shift(...)` déplace le sommet vers le bas à droite pendant 1,7 s — comme les faces suivent les sommets via l’updater, toute la pyramide s’affaisse en temps réel en un cône oblique.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ Les quatre solides de Platon (4 / 8 / 20 / 12 faces), tous des préréglages `Po
 Tétraèdre / octaèdre / icosaèdre / dodécaèdre alignés, avec un sommet de l’octaèdre coloré en rouge et une face en jaune, puis une orbite de 90° pour montrer les quatre formes.
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -117,7 +128,7 @@ class PlatonicDemo(ThreeDScene):
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : il dispose les quatre solides de Platon en ligne le long du bas de l’image avec une longueur d’arête décroissante et ajoute une étiquette au sol ; il prend ensuite le deuxième (l’octaèdre) pour illustrer l’accès à la structure — `graph[0]` est coloré en rouge et `faces[2]` en jaune. Après une pause de 0,8 s en vue oblique, il effectue une orbite de 90°, montrant la forme quasi sphérique de l’icosaèdre et le décalage d’ombrage des grandes faces pentagonales du dodécaèdre pendant la rotation.
+Ce que fait ce code : il dispose les quatre solides de Platon en ligne le long du bas de l’image avec une longueur d’arête décroissante et ajoute une étiquette au sol ; il prend ensuite le deuxième (l’octaèdre) pour illustrer l’accès à la structure — `graph[0]` est coloré en rouge et `faces[2]` en jaune. Après une pause de 1,5 s en vue oblique, il effectue une orbite de 90°, montrant la forme quasi sphérique de l’icosaèdre et le décalage d’ombrage des grandes faces pentagonales du dodécaèdre pendant la rotation.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ ConvexHull3D(*points: Point3D, tolerance: float = 1e-5, **kwargs)
 6 points dispersés (marqués par de petites sphères rouges), automatiquement englobés dans une enveloppe convexe verte translucide, puis une orbite de 90° pour montrer l’enveloppe.
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -168,7 +183,7 @@ class HullDemo(ThreeDScene):
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : il disperse 6 points dans l’espace et les marque avec de petites sphères rouges ; `ConvexHull3D(*pts)` calcule en une étape l’enveloppe qui les englobe tous (vert translucide, avec les points rouges intérieurs visibles), plus une étiquette au sol. Après une pause de 0,8 s en vue oblique, il effectue une orbite de 90°, et de côté on voit l’enveloppe « épouser » les points les plus externes et bomber, tandis que les points intérieurs sont enveloppés derrière les faces translucides.
+Ce que fait ce code : il disperse 6 points dans l’espace et les marque avec de petites sphères rouges ; `ConvexHull3D(*pts)` calcule en une étape l’enveloppe qui les englobe tous (vert translucide, avec les points rouges intérieurs visibles), plus une étiquette au sol. Après une pause de 1,5 s en vue oblique, il effectue une orbite de 90°, et de côté on voit l’enveloppe « épouser » les points les plus externes et bomber, tandis que les points intérieurs sont enveloppés derrière les faces translucides.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 
