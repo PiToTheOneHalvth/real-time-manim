@@ -34,9 +34,13 @@ RTM은 **프레임별 베이킹**을 사용합니다 — 명시적 `about_point`
 주황색 점이 회전 중심입니다; 파란 사각형이 그 주위를 120° 궤도로 회전합니다; `rate_func=smooth`는 부드럽게 가속/감속합니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, Dot, BLUE, GREY_B, ORANGE, YELLOW, \
-    UP, DOWN, RIGHT, ORIGIN, PI, FadeIn, Write, smooth
-from real_time_manim.vulkan_bind import MLWindow, Rotate, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotateDemo(Scene):
     def construct(self):
@@ -97,9 +101,13 @@ Rotating(mobject, angle=TAU, axis=None, about_point=None, about_edge=None,
 금색 화살표가 `Rotating`으로 180° 연속 회전하며, `axis=IN`이 2D 프레임에서 회전 방향을 반전시킵니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, GOLD, GREY_B, YELLOW, UP, DOWN, \
-    RIGHT, ORIGIN, IN, DEGREES, FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotatingAxisDemo(Scene):
     def construct(self):
@@ -128,9 +136,13 @@ class RotatingAxisDemo(Scene):
 청록색 삼각형이 상단 가장자리를 경첩으로 90° 뒤집습니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Triangle, TEAL, GREY_B, YELLOW, UP, DOWN, \
-    DEGREES, FadeIn, Write, rush_into
-from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotatingEdgeDemo(Scene):
     def construct(self):

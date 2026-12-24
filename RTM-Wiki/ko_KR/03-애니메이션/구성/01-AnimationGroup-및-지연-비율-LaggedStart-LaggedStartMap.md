@@ -38,8 +38,13 @@ AnimationGroup(*animations, group=None, run_time=None, rate_func=linear, lag_rat
 빨간 사각형, 파란 원, 초록 삼각형 각각 `.animate.shift`가 `AnimationGroup`으로 묶입니다. `lag_ratio=0.5`는 세 동작이 순차적으로 시작하게 하며, 속성 할당 `ag.run_time = 1.8`은 전체 타임라인을 1.8초로 늘립니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, Circle, Triangle, RED, BLUE, GREEN, \
-    GREY_B, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, Write, linear
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
 from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class AnimationGroupDemo(Scene):
@@ -103,9 +108,14 @@ LaggedStart(*animations, lag_ratio=0.05, **kwargs)
 서로 다른 색의 `FadeIn` 다섯 개가 `LaggedStart`에 전달되고, 지연 비율이 0.3으로 높아집니다. 점들이 스트림처럼 차례로 페이드 인됩니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, RED, YELLOW, GREEN, BLUE, PURPLE, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, FadeIn, LaggedStart, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
+from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class LaggedStartDemo(Scene):
     def construct(self):
@@ -160,9 +170,14 @@ LaggedStartMap(animation_class, mobject, arg_creator=None, run_time=2, lag_ratio
 `arg_creator`는 "manim"의 각 글자를 `ApplyMethod(set_color)`로 변환합니다. 각 글자가 노란색으로 칠해진 후 `there_and_back`을 통해 원래 색으로 돌아갑니다.
 
 ```python
-from real_time_manim import Scene, Text, GREY_B, YELLOW, UP, DOWN, FadeIn, LaggedStartMap, \
-    ApplyMethod, Write, there_and_back
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle, Triangle, Dot,
+    RED, BLUE, GREEN, PURPLE, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    ApplyMethod, FadeIn, LaggedStart, LaggedStartMap, Write,
+    linear, there_and_back,
+)
+from real_time_manim.vulkan_bind import MLWindow, AnimationGroup, Wait
 
 class LaggedStartMapDemo(Scene):
     def construct(self):

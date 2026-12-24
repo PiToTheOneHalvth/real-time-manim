@@ -29,9 +29,6 @@ def __init__(self, typst_code: str, *, font_size: float = 48, typst_preamble: st
 #### 예제: 글꼴 크기 / 색상 및 획 / 프리앰블 / 중앙 정렬 안 함 + 높이
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -39,7 +36,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class TypstDemo(Scene):
     def construct(self):
@@ -61,7 +59,7 @@ class TypstDemo(Scene):
         t3 = Typst("#let hot = rgb(\"#ff6600\")\nA #text(fill: hot)[hot] word",
                    font_size=36, typst_preamble='#set text(size: 12pt)')   # "typst_preamble" 매개변수
         t3.move_to([0, -1.8, 0])
-        win.play(Write(t3), FadeIn(cap("typst_preamble definitions", t3)), run_time=0.7)
+        win.play(Write(t3), FadeIn(cap("typst_preamble definitions", t3)), run_time=1.3)
 
         # —— should_center / height: 중앙 정렬 안 함, 높이로 크기 조정 ——
         t4 = Typst("H", font_size=72, should_center=False, height=1.2)   # "should_center / height" 매개변수
@@ -99,9 +97,6 @@ def __init__(self, math_expression: str, **kwargs) -> None:
 #### 예제: 합 / 적분 / 행렬 / 제곱근
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -109,7 +104,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class TypstMathDemo(Scene):
     def construct(self):
@@ -120,7 +116,7 @@ class TypstMathDemo(Scene):
 
         # —— 기본값: 표현식을 직접 작성 (자동으로 $ ... $로 감쌈) ——
         m1 = TypstMath("sum_(i=1)^n i = (n(n+1))/2", font_size=44).move_to([0, 1.4, 0])   # "math_expression" 매개변수
-        win.play(Write(m1), FadeIn(cap("TypstMath(sum formula)", m1)), run_time=0.8)
+        win.play(Write(m1), FadeIn(cap("TypstMath(display sum formula)", m1)), run_time=1.5)
 
         # —— 나머지 매개변수는 Typst로 전달: color / font_size ——
         m2 = TypstMath("integral_0^1 x^2 dif x = 1/3", font_size=44,
@@ -164,9 +160,6 @@ MathTex(r"\frac{a}{b} + \sqrt{x}")   # RTM에서는 내부적으로 Typst 조판
 #### 예제: 동일한 수식에 대한 `MathTex` / `TypstMath` 나란히 비교 / 부분 색칠
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Typst, TypstMath, MathTex, Text,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -174,7 +167,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class AutoRouteDemo(Scene):
     def construct(self):
@@ -194,7 +188,7 @@ class AutoRouteDemo(Scene):
         # —— MathTex의 부분 색칠 및 다른 인터페이스도 평소대로 작동 ——
         mt2 = MathTex(r"E = mc^2").move_to([0, -2.2, 0])
         mt2[0].set_color(YELLOW)
-        win.play(Write(mt2), FadeIn(cap("MathTex part colouring as usual", mt2)), run_time=0.8)
+        win.play(Write(mt2), FadeIn(cap("MathTex part colouring as usual", mt2)), run_time=1.5)
         win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 ```

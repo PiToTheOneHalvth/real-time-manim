@@ -57,7 +57,6 @@ def wait_until(stop_condition, max_time=60) -> None:
 하나의 `play`가 여러 애니메이션을 재생합니다. play 수준의 `run_time=1.6` / `rate_func=linear`가 각 애니메이션에 차례로 setattr됩니다. 그런 다음 `win.play(*[FadeIn(m) for m in dots])`로 리스트가 언패킹됩니다. 마지막으로 `win.play(Wait(1.2))`가 1.2초 동안 정지 상태를 유지합니다.
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -87,7 +86,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_02_play_and_wait_Parameters(Scene):
     def construct(self):
@@ -136,11 +134,6 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_play_and_wait_Parameters,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-play-and-wait-Parameters.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: 세 단계 —

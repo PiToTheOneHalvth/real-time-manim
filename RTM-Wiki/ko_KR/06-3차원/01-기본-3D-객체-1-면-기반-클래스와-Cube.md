@@ -40,8 +40,11 @@ Cube(side_length: float = 2, fill_opacity: float = 0.75, fill_color: ParsableMan
 기본 반투명 파란 큐브와, 획이 두꺼운 작고 불투명한 초록 큐브를 대비시켜 보여줘요. `move_camera`가 90° 회전해서 반대쪽 면을 보여줘요.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Text, \
-    BLUE, GREEN, GREY_B, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CubeDemo(ThreeDScene):
@@ -71,7 +74,7 @@ class CubeDemo(ThreeDScene):
 
 그다음 큐브 두 개를 배치해요. 왼쪽은 기본값(모서리 길이 2, 반투명 파란색, 획 없음), 오른쪽은 조정한 값(모서리 길이 1.2, 불투명 초록색, 획 6)이고, 각각 바닥에 라벨이 붙어 있어요.
 
-`set_camera_orientation`은 한 프레임 만에 비스듬한 시점으로 전환하고 0.8초 멈춰요. 그다음 `move_camera`가 90° 회전을 애니메이션으로 보여주는데, 큐브가 돌아가면서 옆면의 밝기가 변하는 것을 볼 수 있어요 — 이것이 바로 3D 조명 셰이딩이 동작하는 모습이에요.
+`set_camera_orientation`은 한 프레임 만에 비스듬한 시점으로 전환하고 1.5초 멈춰요. 그다음 `move_camera`가 90° 회전을 애니메이션으로 보여주는데, 큐브가 돌아가면서 옆면의 밝기가 변하는 것을 볼 수 있어요 — 이것이 바로 3D 조명 셰이딩이 동작하는 모습이에요.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-cube.mp4" controls width="560"></video>
 
@@ -99,8 +102,11 @@ Prism(dimensions: Vector3DLike = [3, 2, 1], **kwargs)
 기본 납작한 `[3, 2, 1]` 직육면체와, 길쭉하고 얇은 빨간 `[1, 1, 3]` 프리즘을 대비시켜 보여주며, 90° 회전해서 세 변의 비율을 보여줘요.
 
 ```python
-from real_time_manim import ThreeDScene, Prism, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PrismDemo(ThreeDScene):
@@ -126,7 +132,7 @@ class PrismDemo(ThreeDScene):
         win.close()   # RTM 창 닫기
 ```
 
-이 코드가 하는 일: 프리즘 두 개를 배치해요. 왼쪽은 기본 `[3, 2, 1]`(넓고 납작함), 오른쪽은 `[1, 1, 3]`에 반투명 빨간색을 입힌 것(가늘고 높음)이고, 각각 변 길이를 적은 바닥 라벨이 붙어 있어요. 비스듬한 시점에서 0.8초 멈춘 뒤 90° 회전하는데, 옆면에 도달하면 `[1, 1, 3]` "높은 기둥"이 똑바로 서 있는 것이 뚜렷하게 보여요.
+이 코드가 하는 일: 프리즘 두 개를 배치해요. 왼쪽은 기본 `[3, 2, 1]`(넓고 납작함), 오른쪽은 `[1, 1, 3]`에 반투명 빨간색을 입힌 것(가늘고 높음)이고, 각각 변 길이를 적은 바닥 라벨이 붙어 있어요. 비스듬한 시점에서 1.5초 멈춘 뒤 90° 회전하는데, 옆면에 도달하면 `[1, 1, 3]` "높은 기둥"이 똑바로 서 있는 것이 뚜렷하게 보여요.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/01-Basic-3D-Objects-prism.mp4" controls width="560"></video>
 
@@ -153,8 +159,11 @@ Dot3D(point: Point3D = ORIGIN, radius: float = DEFAULT_DOT_RADIUS, color: Parsab
 확대한 구 세 개: 큰 빨간 구가 한 점을 표시하고, 초록 구 두 개가 아주 낮은 해상도 `(4, 2)`와 기본 `(8, 8)`의 매끄러움을 비교해요.
 
 ```python
-from real_time_manim import ThreeDScene, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, LEFT, RIGHT, UR, DEGREES
+from real_time_manim import (
+    ThreeDScene, Cube, Prism, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, UR, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class Dot3DDemo(ThreeDScene):

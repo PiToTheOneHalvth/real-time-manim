@@ -29,8 +29,11 @@ SmoothedVectorizedHomotopy(homotopy, mobject, run_time=3, apply_function_kwargs=
 파란 원이 `squash(x, y, z, t)`에 의해 점별로 매핑됩니다: `t`가 진행됨에 따라 x축으로 늘어나고 y축으로 찌그러지며, 윤곽선은 내내 매끄럽게 유지됩니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, SmoothedVectorizedHomotopy, Write, linear
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SmoothedHomotopyDemo(Scene):
@@ -87,9 +90,12 @@ ComplexHomotopy(complex_homotopy, mobject, **kwargs)
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Square, RED, GREY_B, YELLOW, UP, DOWN, \
-    ComplexHomotopy, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexHomotopyDemo(Scene):
@@ -142,9 +148,12 @@ PhaseFlow(function, mobject, virtual_time=1, suspend_mobject_updating=False,
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Dot, GREY_B, YELLOW, LEFT, UP, DOWN, \
-    FadeIn, PhaseFlow, Write, linear
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PhaseFlowDemo(Scene):

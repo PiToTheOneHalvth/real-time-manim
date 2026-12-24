@@ -24,9 +24,6 @@ def __init__(self, *vmobjects: VMobject, **kwargs) -> None:
 #### 예제: 생성 / 그룹 전체 변환 / `add`+`remove` / 인덱스별 색상 / 그룹 전체 그라데이션
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -35,7 +32,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VGroupDemo(Scene):
     def construct(self):
@@ -107,9 +103,6 @@ def __init__(self, mapping_or_iterable: Mapping[Hashable, VMobject] | Iterable[t
 #### 예제: 딕셔너리 형태 / 리스트 형태 / 키로 가져오기 / 세 가지 추가-제거 메서드
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -118,7 +111,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VDictDemo(Scene):
     def construct(self):
@@ -131,7 +123,7 @@ class VDictDemo(Scene):
         vd = VDict({"c": Circle(radius=0.55, color=BLUE),
                     "s": Square(side_length=0.9, color=GREEN)},
                    show_keys=True)   # "mapping_or_iterable / show_keys" 매개변수
-        vd.arrange(RIGHT, buff=1.1).move_to([-3.2, 1.2, 0])
+        vd.arrange(RIGHT, buff=1.1).move_to([-3.6, 1.2, 0])
         cap = Text('VDict({"c":…, "s":…}, show_keys=True)', font_size=18, color=GREY_B).next_to(vd, DOWN, buff=0.4)
         win.play(FadeIn(vd), FadeIn(cap), run_time=1.2)
 
@@ -139,7 +131,7 @@ class VDictDemo(Scene):
         vd2 = VDict([("tri", Triangle(color=ORANGE).scale(0.55)),
                      ("dot", Dot([0.5, 0, 0], color=RED, radius=0.16))],
                     show_keys=False)   # "mapping_or_iterable" 매개변수에 반복 가능한 객체를 전달
-        vd2.arrange(RIGHT, buff=1.0).move_to([1.6, 1.2, 0])
+        vd2.arrange(RIGHT, buff=1.0).move_to([2.2, 1.2, 0])
         win.play(FadeIn(vd2), FadeIn(Text('[("tri",…), ("dot",…)] show_keys=False', font_size=18, color=GREY_B).next_to(vd2, DOWN, buff=0.4)), run_time=1.2)
 
         # —— 키로 가져오기: vd["c"]가 해당 하위 객체를 가져옴 ——
@@ -200,9 +192,6 @@ def __init__(self, vmobject: VMobject, num_dashes: int = 15, dashed_ratio: float
 #### 예제: `num_dashes` / `dashed_ratio` / `dash_offset` / `equal_lengths` / 다른 도형
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -211,7 +200,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DashedDemo(Scene):
     def construct(self):
@@ -229,9 +217,9 @@ class DashedDemo(Scene):
 
         # —— dashed_ratio: 실선 비율 (0.5 대 0.1) ——
         d50 = DashedVMobject(base, num_dashes=20, dashed_ratio=0.5, color=ORANGE).move_to([1.2, 1.3, 0])   # "dashed_ratio" 매개변수
-        ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.0, 1.3, 0])
+        ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.35, 1.3, 0])
         win.play(FadeIn(d50), FadeIn(Text("dashed_ratio=0.5", font_size=18, color=GREY_B).next_to(d50, DOWN, buff=0.25)), run_time=1.0)
-        win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=1.0)
 
         # —— dash_offset: 시작 오프셋 (경로에서 점선이 시작되는 위치) ——
         off0 = DashedVMobject(base, num_dashes=12, color=GREEN).move_to([-4.6, -1.6, 0])   # "dash_offset" 매개변수, 기본값 0
@@ -241,13 +229,13 @@ class DashedDemo(Scene):
 
         # —— equal_lengths=False: 조각들의 길이가 균등하지 않음 (긴 조각은 여전히 호 길이 비례) ——
         circle = Circle(radius=0.85, color=BLUE).move_to([1.2, -1.6, 0])
-        eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([1.2, -1.6, 0])   # "equal_lengths" 매개변수
+        eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([0.95, -1.6, 0])   # "equal_lengths" 매개변수
         win.play(FadeIn(eq), FadeIn(Text("equal_lengths=False", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.25)), run_time=1.0)
 
         # —— 원에만 국한되지 않음: 어떤 벡터 객체도 점선으로 만들 수 있음 ——
         rr = DashedVMobject(Rectangle(width=2.4, height=1.2, color=RED), num_dashes=24,
-                            dashed_ratio=0.6, color=RED).move_to([4.0, -1.6, 0])
-        win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=0.5)
+                            dashed_ratio=0.6, color=RED).move_to([4.55, -1.6, 0])
+        win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=1.0)
         win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기
         win.close()   # RTM 창 닫기
 
@@ -287,9 +275,6 @@ def __init__(self, location: Point3DLike = ORIGIN, color: ManimColor = BLACK, fi
 #### 예제: 기본적으로 보이지 않음 / 보고된 크기 확대 / 보이는 점이 됨 / 앵커로 이동
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -298,7 +283,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VectorizedPointDemo(Scene):
     def construct(self):
@@ -371,9 +355,6 @@ def __init__(self, vmobject: VMobject, **kwargs) -> None:
 #### 예제: 원 분할 + 조각별 색상 + 조각별 이동 + `Star`에서 조각별 색상
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -382,7 +363,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class CurvesDemo(Scene):
     def construct(self):
@@ -404,7 +384,6 @@ class CurvesDemo(Scene):
             win.play(part.animate.set_color(colors[i % len(colors)]), run_time=0.5)
         win.play(*[part.animate.shift(DR * 0.22 * (i % 3)) for i, part in enumerate(cs)],
                  run_time=1.2)
-        cap.become(Text("per-segment set_color", font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8))
 
         # —— 조각별 애니메이션: 각 조각을 약간 떨어뜨려 독립적임을 증명 ——
 

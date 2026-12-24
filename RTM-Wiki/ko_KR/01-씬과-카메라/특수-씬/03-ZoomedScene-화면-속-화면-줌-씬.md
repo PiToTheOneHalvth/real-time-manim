@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 같은 씬과 같은 애니메이션 세트에서 생성자 매개변수 네 개만 바꿔요. 기본 단계(`0.15`, `3×3`, 오른쪽 위)와 더 강한 단계(`0.08`, `4×2.5`, 왼쪽 아래)예요.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # 작고 밀도 높은 대상: 작은 텍스트와 점들이라 줌 없이는 읽을 수 없어요
@@ -106,8 +108,10 @@ def activate_zooming(self, animate: bool = False) -> None:
 같은 씬에서 `animate` 매개변수만 바꾼 두 클립을 실행해요. 즉시 나타나기와 진입 애니메이션 포함이에요.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # 작고 밀도 높은 대상: 작은 텍스트와 점들이라 줌 없이는 읽을 수 없어요
@@ -178,8 +182,10 @@ def get_zoom_factor(self) -> float:
 `activate_zooming(animate=True)` 안의 세 단계를 직접 수행하며 속도를 완전히 제어하고, 마지막에 `get_zoom_factor()`를 출력해요.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # 작고 밀도 높은 대상: 작은 텍스트와 점들이라 줌 없이는 읽을 수 없어요

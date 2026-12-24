@@ -30,9 +30,6 @@ def __init__(self, code_file: StrPath | None = None, code_string: str | None = N
 #### 예제: 언어 / 줄 번호 / 탭 / 배경 스타일 / 색 구성표 / 두 설정 모두
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Code, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -40,7 +37,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class CodeDemo(Scene):
     def construct(self):
@@ -62,7 +60,6 @@ class CodeDemo(Scene):
         c2.scale(0.75).move_to([-3.6, -1.9, 0])
         cap2 = Text("tab_width=8, numbering from 10", font_size=18, color=GREY_B).next_to(c2, UP, buff=0.3)
         win.play(Write(c2), FadeIn(cap2), run_time=1.3)
-        win.play(Write(c2), FadeIn(cap("tab_width=8, line numbers from 10", c2)), run_time=0.7)
 
         # —— background="window" + formatter_style: 창 스타일 배경과 색 구성표 ——
         c3 = Code(code_string="x = [1, 2, 3]\nprint(sum(x))",
@@ -112,9 +109,6 @@ def get_styles_list() -> list[str]:
 #### 예제: 처음 6개 나열 + 동일 코드를 세 가지 색 구성표로
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Code, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -122,7 +116,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class StylesDemo(Scene):
     def construct(self):

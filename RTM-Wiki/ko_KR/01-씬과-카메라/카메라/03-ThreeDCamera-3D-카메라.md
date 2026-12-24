@@ -84,7 +84,7 @@ class CtorAngleDemo(ThreeDScene):
 > - 프레임 추출로 검증한 결론: `ThreeDCamera` 자체의 `phi`/`theta`/`gamma`/`zoom` 생성자 매개변수는 RTM과 ManimCE 모두에서 **효과가 있어요**(세그먼트 1). 실제로 "저장만 되고 사용되지 않는" 것은 `ThreeDScene` 쪽의 `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation`이에요.
 > - 그렇더라도 실사용에서는 `construct`에서 `self.set_camera_orientation(...)`을 명시적으로 호출하는 게 여전히 가장 좋아요 — 생성자 체인에 의존하지 않고, 가장 직접적이며 바꾸기도 쉬워요.
 > - `shading_factor`/`default_distance`는 0.21에서 죽은 매개변수이므로 조정할 필요가 없어요.
-> - `MLWindow(1920, 1080)`이 강제로 1920×1080으로 보정되는 것은 정상적인 힌트예요.
+> - `MLWindow(w, h)`는 요청한 크기를 정확히 렌더링해요; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
 
 ### ThreeDCamera 뷰 매개변수 (get_* / set_* / get_value_trackers)
 
@@ -111,7 +111,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### 예제: get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -185,7 +184,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### 예제: add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -247,7 +245,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### 예제: project_point / project_points, exponential_projection
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,

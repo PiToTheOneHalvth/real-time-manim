@@ -29,8 +29,12 @@ def animate(**play_kwargs) -> _AnimationBuilder
 주황색 직사각형은 `animate`와 함께 `set`을 보여줍니다.
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 왼쪽 블록은 직접 호출되어 즉시 커지고, 오른쪽 블록은 `.animate`를 통해 호출되어 부드럽게 커집니다.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   # 사용자 정의 하위 클래스: 일반 메서드를 전용 애니메이션과 짝지음
     def pulse(self, scale_factor):   # 일반 호출: 직접(즉시) 크기 조절
@@ -134,9 +141,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 `FlashSquare`에 대해 '`FadeIn`이 `FadeOut`이 되도록' 등록합니다. 레지스트리 조회 결과를 출력하고, `FadeIn(sq)`을 재생하면 실제로는 페이드아웃이 수행되어 보이던 사각형이 그 자리에서 사라집니다.
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   # 레지스트리를 위한 단순 전달 클래스
     pass

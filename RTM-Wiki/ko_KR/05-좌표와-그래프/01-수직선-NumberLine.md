@@ -57,8 +57,11 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 가장 자주 쓰는 네 매개변수를 한 번에: 데이터 범위 `[-4,4]`, 총 길이 `8`, 화살표와 숫자 포함; 빨간 점이 `n2p`로 축을 따라 움직입니다.
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
@@ -116,8 +119,11 @@ def __init__(self, unit_size: float = 10, numbers_with_elongated_ticks: list[flo
 기본값만으로 바로 동작합니다: 0~1이 10 단위를 채우고, 눈금 간격 0.1, 소수 한 자리 라벨, 양 끝 눈금이 길게 표시됩니다.
 
 ```python
-from real_time_manim import Scene, UnitInterval, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):

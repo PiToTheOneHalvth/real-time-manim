@@ -35,8 +35,11 @@ Broadcast(mobject, focal_point=ORIGIN, n_mobs=5, initial_opacity=1, final_opacit
 청록색 고리가 6번 복사됩니다; 사본들은 작은 원에서부터 지연 방식으로 확대되며 페이드 아웃되어, 고리마다 파동이 바깥으로 퍼져 나가는 것을 보여줍니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, UP, \
-    DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastDemo(Scene):
@@ -73,8 +76,11 @@ class BroadcastDemo(Scene):
 두 번째 매개변수 세트: 고리 4개, 더 넓은 시작, 40% 불투명도로 마무리, 더 넓은 지연, 그리고 `rate_func=smooth`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Dot, TEAL_A, GREY_B, YELLOW, LEFT, \
-    UP, DOWN, Broadcast, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Dot,
+    TEAL_A, GREY_B, YELLOW, LEFT, UP, DOWN,
+    Broadcast, FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BroadcastTunedDemo(Scene):

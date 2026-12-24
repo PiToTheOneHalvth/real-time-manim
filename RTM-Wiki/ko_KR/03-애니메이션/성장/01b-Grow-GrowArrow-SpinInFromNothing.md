@@ -42,7 +42,6 @@ SpinInFromNothing(mobject, angle=PI / 2, point_color=None, **kwargs)
 `GrowArrow` (`point_color=RED`, 화살표가 시작점에서 끝점 방향으로 자람) 및 `SpinInFromNothing` (`angle=2*PI` 추가 완전 한 바퀴 + `point_color=BLUE`, 기본값 `angle=PI/2`에서의 작은 회전과 대조).
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     GOLD,
@@ -72,7 +71,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_01b_Arrows_and_Spin_In(Scene):
     def construct(self):
@@ -127,12 +125,6 @@ class Page_01b_Arrows_and_Spin_In(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_01b_Arrows_and_Spin_In,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Arrows-and-Spin-In.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: 세 부분이 순서대로 진행됩니다.

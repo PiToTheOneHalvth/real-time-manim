@@ -36,8 +36,14 @@ rotate_vector(vector: Vector3DLike, angle: float, axis: Vector3DLike = OUT) -> V
 `RIGHT`에서 시작하는 회색 화살표가 그려집니다. `rotate_vector(RIGHT, PI / 4)`는 노란색 45° 화살표를, `rotate_vector(RIGHT, PI / 2)`는 녹색 90° 화살표를 제공합니다(정확히 `UP`에 도달). 두 개의 호가 회전 각도를 표시합니다.
 
 ```python
-from real_time_manim import Scene, Text, Vector, Arc, Dot, GREY_B, YELLOW, GREEN, \
-    WHITE, UP, DOWN, RIGHT, ORIGIN, PI, rotate_vector, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -95,10 +101,14 @@ class RotateDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Vector, Arc, Polygon, RED, \
-    BLUE, YELLOW, GREEN, GREY_B, GOLD, UP, DOWN, RIGHT, ORIGIN, \
-    angle_between_vectors, angle_of_vector, center_of_mass, midpoint, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
@@ -116,7 +126,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #their polar angles, used to place the arc
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #arc between the two arrows
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #angle value
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #angle value
         win.play(Create(a), FadeIn(la), run_time=1.0)   #draw v1 first
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #then draw v2
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #measure the angle
@@ -127,10 +137,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #four vertices
         com = center_of_mass(pts)   #centroid = arithmetic mean of the points
         star = Dot(com, radius=0.12, color=GOLD)   #centroid dot
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #midpoint of the bottom edge
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #the irregular quadrilateral
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #centroid marker
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #midpoint marker
@@ -140,7 +150,7 @@ class AngleCentroidDemo(Scene):
         win.close()   #close the RTM window
 ```
 
-이 코드가 하는 일: 오른쪽의 두 벡터가 그려진 후, `angle_between_vectors`가 라디안 값(화면에 `0.643 rad`)을 제공하고, 호의 시작과 끝 각도는 `angle_of_vector`를 사용해 각 벡터의 극각을 측정하여 배치합니다. 각도는 최대 `[0, π]`이므로 순서는 중요하지 않습니다. 왼쪽 아래의 네 빨간 점들은 불규칙 사각형으로 연결되고, 금색 `center_of_mass`는 "무게 중심"(네 점의 산술 평균)에 위치하며, 녹색 `midpoint`는 아래쪽 변의 정확히 중앙에 위치합니다 — 중심점은 불규칙한 도형에도 적용됩니다.
+이 코드가 하는 일: 오른쪽의 두 벡터가 그려진 후, `angle_between_vectors`가 라디안 값(화면에 `0.808 rad`, 레이블은 벡터 사이의 틈으로 옮겨져 더 이상 호나 `v1` 벡터, 레이블을 덮지 않음)을 제공하고, 호의 시작과 끝 각도는 `angle_of_vector`를 사용해 각 벡터의 극각을 측정하여 배치합니다 — 각도는 최대 `[0, π]`이므로 순서는 중요하지 않습니다. 왼쪽 아래의 네 빨간 점들은 불규칙 사각형으로 연결되고, 금색 `center_of_mass`는 "무게 중심"(네 점의 산술 평균, 레이블은 사각형 왼쪽 틈)에 위치하며, 녹색 `midpoint`는 아래쪽 변의 정확히 중앙(레이블은 도형 바깥, 아래로 이동)에 위치합니다 — 중심점은 불규칙한 도형에도 적용됩니다.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-angle_centroid.mp4" controls width="560"></video>
 
@@ -163,9 +173,14 @@ class AngleCentroidDemo(Scene):
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Polygon, PURPLE, GREEN, \
-    TEAL, YELLOW, GREY_B, GOLD, UP, DOWN, PI, regular_vertices, shoelace, \
-    shoelace_direction, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
@@ -183,8 +198,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #left figure title
         area = shoelace(np.array(list(verts) + [verts[0]]))   #shoelace formula: signed area (feed np.array, append the first point to close)
         dire = shoelace_direction(np.array(verts))   #winding direction: "CW" or "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #area value
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #direction
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #area value
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #direction
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #the whole pentagon appears
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #the area and direction lines
 
@@ -195,17 +210,17 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #right figure title
         sarea = shoelace(np.array(sq + [sq[0]]))   #clockwise order + closed first point → signed area is positive
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #the clockwise square
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #its area and direction
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #bottom note: must be closed, must be np.array
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #bottom note: must be closed, must be np.array
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   #close the RTM window
 ```
 
-이 코드가 하는 일: 왼쪽에서 `regular_vertices`가 오각형의 다섯 꼭짓점을 생성합니다. 이를 연결한 후 첫 점을 다시 추가하면 `shoelace`가 전체 면적(`-4.660`, 정확히 `½·n·r²·sin(2π/n)`의 음수)을 계산합니다. 오른쪽의 정사각형은 의도적으로 꼭짓점을 시계 방향으로 배치하여 면적이 양의 `4.0`이 되고 `shoelace_direction`이 `CW`로 표시됩니다. 두 예제를 종합하면: 면적의 **절댓값**은 다각형의 크기이고, **부호**는 감긴 방향에 의해 결정됩니다.
+이 코드가 하는 일: 왼쪽에서 `regular_vertices`가 오각형의 다섯 꼭짓점을 생성합니다. 이를 연결한 후 첫 점을 다시 추가하면 `shoelace`가 전체 면적(`-4.660`, 정확히 `½·n·r²·sin(2π/n)`의 음수)을 계산합니다. 오른쪽의 정사각형은 의도적으로 꼭짓점을 시계 방향으로 배치하여 면적이 양의 `4.0`이 되고 `shoelace_direction`이 `CW`로 표시됩니다. 두 예제를 종합하면: 면적의 **절댓값**은 다각형의 크기이고, **부호**는 감긴 방향에 의해 결정됩니다. 두 열의 면적/방향 줄은 아래쪽의 공통 기준선에 맞춰 정렬되고 하단 메모도 안전한 여백 안에 들어가 있어, 두 `shoelace_direction` 줄과 메모가 더 이상 겹치지 않습니다.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-polygon.mp4" controls width="560"></video>
 

@@ -32,13 +32,17 @@ Wait(run_time=1, stop_condition=None, frozen_frame=None, rate_func=linear, **kwa
 
 > **반환값**: `Animation` (`play`에 전달하거나 `Succession`/`AnimationGroup` 타임라인에 배치).
 
-#### 예제: 1초 run_time 순수 대기
+#### 예제: 1.7초 run_time 순수 대기
 
-파란 사각형이 `Wait(run_time=1.0)`로 1초 동안 멈추고, 주위에 `FadeIn`/`FadeOut`으로 씬에 들어오고 나갑니다.
+파란 사각형이 `Wait(1.7)`로 1.7초 동안 멈추고, 주위에 `FadeIn`/`FadeOut`으로 씬에 들어오고 나갑니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WaitDemo(Scene):
@@ -59,9 +63,9 @@ class WaitDemo(Scene):
         win.close()   # RTM 창 닫기
 ```
 
-이 코드가 하는 일: 라벨이 페이드 인된 후, `win.play(Wait(1.0))`가 1초 동안 정지합니다 — `run_time`이 정지하는 초 수이며, 화면은 정지되고 아무 일도 일어나지 않습니다. 그런 다음 전체 그룹이 페이드 아웃되어 마무리됩니다.
+이 코드가 하는 일: 라벨이 페이드 인된 후, `win.play(Wait(1.7))`가 1.7초 동안 정지합니다 — `run_time`이 정지하는 초 수이며, 화면은 정지되고 아무 일도 일어나지 않습니다. 그런 다음 전체 그룹이 페이드 아웃되어 마무리됩니다.
 
-대기 전후에 0.6초가 남아 결과가 안정적으로 보입니다.
+대기 전후의 0.9초 페이드 인/아웃이 결과가 안정적으로 보이게 합니다.
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-wait.mp4" controls width="560"></video>
 
@@ -94,8 +98,16 @@ ChangeSpeed(anim, speedinfo, rate_func=None, affects_speed_updaters=True, **kwar
 두 개의 충돌하는 점이 각각 1초 이동을 실행하고 (`AnimationGroup`이 동시에 시작), `ChangeSpeed`로 감싸 진행 백분율에 따라 속도를 조절합니다: 처음 30%는 보통 속도, 중간은 0.25배 슬로 모션, 끝은 2배 빨리 감기.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, RED, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, AnimationGroup, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedDemo(Scene):
@@ -133,11 +145,15 @@ class ChangeSpeedDemo(Scene):
 
 #### 예제: add_updater로 부착된 업데이터가 속도 변경을 따릅니다
 
-노란 점의 변위는 애니메이션으로 재생되지 않고 `ChangeSpeed.add_updater`로 부착된 업데이터가 `dt`에 따라 누적합니다; `ChangeSpeed(Wait(1.6), ...)`로 감싸면 **업데이터조차 속도 변경을 따릅니다** — 0.15배 중간 구간 동안 노란 점이 거의 멈춥니다.
+노란 점의 변위는 애니메이션으로 재생되지 않고 `ChangeSpeed.add_updater`로 부착된 업데이터가 `dt`에 따라 누적합니다; `ChangeSpeed(Wait(2.5), ...)`로 감싸면 **업데이터조차 속도 변경을 따릅니다** — 0.15배 중간 구간 동안 노란 점이 거의 멈춥니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, YELLOW, GREY_B, UP, DOWN, \
-    LEFT, RIGHT, ChangeSpeed, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ChangeSpeedUpdaterDemo(Scene):
@@ -164,7 +180,7 @@ class ChangeSpeedUpdaterDemo(Scene):
         win.close()   # RTM 창 닫기
 ```
 
-이 코드가 하는 일: 노란 점의 변위는 `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))`로 부착된 업데이터가 `dt`에 따라 누적하며, `ChangeSpeed(Wait(1.6), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})`로 감쌉니다 — 처음 30%는 보통 속도 활주, 중간에 0.15배로 거의 정지, 그런 다음 다시 보통 속도로 끝까지 갑니다.
+이 코드가 하는 일: 노란 점의 변위는 `ChangeSpeed.add_updater(m, lambda mob, dt: mob.shift(RIGHT * 3.4 * dt))`로 부착된 업데이터가 `dt`에 따라 누적하며, `ChangeSpeed(Wait(2.5), speedinfo={0.3: 1, 0.55: 0.15, 1: 1})`로 감쌉니다 — 처음 30%는 보통 속도 활주, 중간에 0.15배로 거의 정지, 그런 다음 다시 보통 속도로 끝까지 갑니다.
 
 재생 후 `clear_updaters`가 업데이터를 제거합니다.
 
@@ -202,13 +218,21 @@ Animation(mobject, lag_ratio=0.0, run_time=1.0, rate_func=smooth, reverse_rate_f
 
 > **반환값**: `Animation`. 베어 `Animation`은 화면을 변경하지 않습니다; `name` / `lag_ratio` / `suspend_mobject_updating` / `introducer` / `use_override` / `reverse_rate_function`은 가시적 효과가 없습니다 ("시연 불가" 참조).
 
-#### 예제: 1.2초 동안 기본 클래스 자리 표시자
+#### 예제: 2.0초 동안 기본 클래스 자리 표시자
 
-베어 `Animation`은 아무것도 바꾸지 않고 1.2초를 차지합니다 — 초록 사각형은 전혀 움직이지 않으며, 이것이 타임라인에서 자리 표시자로 사용되는 방식입니다.
+베어 `Animation`은 아무것도 바꾸지 않고 2.0초를 차지합니다 — 초록 사각형은 전혀 움직이지 않으며, 이것이 타임라인에서 자리 표시자로 사용되는 방식입니다.
 
 ```python
-from real_time_manim import Scene, Text, Square, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    Animation, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimationDemo(Scene):
@@ -227,7 +251,7 @@ class AnimationDemo(Scene):
         win.close()   # RTM 창 닫기
 ```
 
-이 코드가 하는 일: `Animation(sq, run_time=1.2, rate_func=linear)`가 매 프레임 초록 사각형을 자기 자신으로 보간합니다 — 화면에는 아무 일도 일어나지 않으며, 타임라인은 실제로 1.2초 경과합니다.
+이 코드가 하는 일: `Animation(sq, run_time=2.0, rate_func=linear)`가 매 프레임 초록 사각형을 자기 자신으로 보간합니다 — 화면에는 아무 일도 일어나지 않으며, 타임라인은 실제로 2.0초 경과합니다.
 
 <video src="../../../en_US/03-Animations/Waiting-and-Rate/assets/RTM output/01-Wait-Rate-and-Speed-animation.mp4" controls width="560"></video>
 
@@ -242,10 +266,16 @@ class AnimationDemo(Scene):
 네 개의 색 점이 동일한 `dot.animate(run_time=1.8, rate_func=F).shift(RIGHT*6.4)`를 실행하며, `rate_func`만 변경합니다: 첫 번째 배치는 `linear` / `smooth` / `rush_into` / `rush_from`이고, 재설정 후 두 번째 배치는 `there_and_back` / `exponential_decay` / `squish(.35,.65)` / `wiggle`입니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, GREY_B, ORANGE, \
-    RED, YELLOW, UP, DOWN, LEFT, RIGHT, FadeIn, FadeOut, Write
-from real_time_manim import exponential_decay, linear, rush_from, \
-    rush_into, smooth, squish_rate_func, there_and_back, wiggle
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Dot, Line,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    Animation, AnimationGroup, ChangeSpeed, FadeIn, FadeOut, Write,
+)
+from real_time_manim import (
+    exponential_decay, linear, rush_from, rush_into, smooth,
+    squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateFuncDemo(Scene):

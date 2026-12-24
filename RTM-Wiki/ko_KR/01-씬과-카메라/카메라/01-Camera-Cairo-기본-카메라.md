@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | Cairo 선 너비 배수; **연결되지 않음**: RTM은 획을 자체적으로 래스터화하며 이 계수를 사용하지 않아요 |
 | `use_z_index` | `bool` | `True` | `z_index` 기준으로 정렬해 그릴지 여부; `True`/`False`를 **받아들임**, 두 엔진 모두에서 유효 (런타임에 속성을 바꿔도 동작, 예제 3 참고) |
 | `background` | `PixelArray \| None` | `None` | 초기 배경 픽셀 배열; **연결되지 않음**, 픽셀 배열 전용 |
-| `pixel_height` | `int \| None` | `None` → `config`에서 가져옴 | 출력 픽셀 높이; **변경 권장하지 않음**: RTM의 출력 크기는 `MLWindow(w, h)`가 정하며, 이 매개변수를 채워도 화면이 바뀌지 않아요 |
-| `pixel_width` | `int \| None` | `None` → `config`에서 가져옴 | 출력 픽셀 너비; 위와 같음 |
-| `frame_height` | `float \| None` | `None` → `config`에서 가져옴 | 논리 프레임 높이 (기본값 8.0); **변경 권장하지 않음**: 좌표 변환은 항상 `config` 프레임을 따르므로 바꿔도 효과가 없어요 |
-| `frame_width` | `float \| None` | `None` → `config`에서 가져옴 | 논리 프레임 너비 (기본값 14.222); 위와 같음 |
-| `frame_rate` | `float \| None` | `None` → `config`에서 가져옴 | 프레임 레이트; **변경 권장하지 않음**: RTM은 60fps로 고정되어 있어요 |
+| `pixel_height` | `int \| None` | `None` → `config`에서 가져옴 | Cairo 카메라가 기록하는 픽셀 높이; **RTM의 출력을 결정하지 않아요**: 출력 높이는 `MLWindow(w, h)` / 레코더의 `width=`/`height=`(기본 1080)에서 정해지므로 바꿔도 화면은 그대로예요 |
+| `pixel_width` | `int \| None` | `None` → `config`에서 가져옴 | Cairo 카메라가 기록하는 픽셀 너비; 마찬가지로 출력 너비는 `MLWindow(w, h)`(기본 1920)에서 정해져요 |
+| `frame_height` | `float \| None` | `None` → `config`에서 가져옴 | 논리 프레임 높이(기본 8.0); **변경 권장하지 않음**: 좌표는 `config` 프레임을 따르며, 생성자 매개변수는 어차피 카메라에 전달되지 않아요 |
+| `frame_width` | `float \| None` | `None` → `config`에서 가져옴 | 논리 프레임 너비(기본 14.222, `MLWindow`의 픽셀 종횡비로 갱신됨); 위와 같음 |
+| `frame_rate` | `float \| None` | `None` → `config`에서 가져옴 | Cairo 카메라가 기록하는 프레임 레이트; **RTM의 출력을 결정하지 않아요**: 프레임 레이트는 `MLWindow(..., fps=)` / 레코더의 `fps=`(기본 60)에서 정해져요 |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | 배경색; 어떤 색이든 받아들이지만 생성자 매개변수는 전달되지 않으므로 (아래 참고) 프로퍼티가 더 직접적이에요 (예제 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | 배경 불투명도 0–1; 읽고 쓸 수 있지만 출력은 바뀌지 않아요 (예제 1) |
 | `**kwargs` | `Any` | — | 추가 키워드 매개변수 (시그니처에 나열됨) |
@@ -98,7 +98,7 @@ class BackgroundDemo(Scene):
 >
 > - 배경색은 언제든 바꿀 수 있고 즉시 적용되므로 "색 전환"에는 별도 애니메이션이 필요 없어요.
 > - `background_opacity`는 카메라에 기록된 숫자일 뿐이며 영상 내보낼 때 버려져요 — 반투명 효과를 원하면 mobject 자체에 `fill_opacity`를 설정하고, 배경이 흐려지기를 기대하지 마세요.
-> - `MLWindow(1920, 1080)`은 요청한 크기 그대로 출력해요; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄만 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
+> - `MLWindow(w, h)`는 요청한 크기를 정확히 렌더링해요; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | 검사할 객체; 어떤 mobject든 **받아들임** (자식은 별도로 계산되지 않음) |
 
-**반환**: `bool`. 뷰파인더 경계에 대한 순수한 수학적 검사예요: 객체 전체가 화면 밖에 있으면 `False`를 반환하고, **일부라도 보이면 `True`로 간주해요** (RTM에서 뷰파인더는 중심이 `ORIGIN`인 기본 14.222×8 프레임으로 고정되어 있고, `MovingCamera`에서는 해당 `frame`으로부터 계산돼요).
+**반환**: `bool`. 뷰파인더 경계에 대한 순수한 수학적 검사예요: 객체 전체가 화면 밖에 있으면 `False`를 반환하고, **일부라도 보이면 `True`로 간주해요** (RTM에서 뷰파인더는 현재 프레임을 따릅니다: 기본 1920×1080은 14.222×8에 해당하고, `config.frame_width`는 `MLWindow(w, h)`의 종횡비에 따라 바뀌며, 중심은 `ORIGIN`입니다; `MovingCamera`에서는 해당 `frame`에서 계산돼요).
 
 #### 예제: is_in_frame
 
@@ -150,7 +150,7 @@ class IsInFrameDemo(Scene):
 > 참고:
 >
 > - 판정 기준은 "뷰파인더와 교차하는가"이며, 화면 절반이 벗어난 객체도 여전히 `True`를 반환해요; `RIGHT * 10`에 놓고 씬에 추가한 원은 완전히 보이지 않는데, 이것이 바로 `False`의 효과예요 — 무언가가 화면에 있는지 추측할 필요 없이 물어보면 돼요.
-> - 일반 `Camera`의 뷰파인더는 항상 기본 프레임이에요; `frame_center`가 바뀌면 그것도 바뀌지만 (화면은 움직이지 않아요, 위 표 참고), 확실하지 않다면 `frame_center`를 그대로 두세요.
+> - 일반 `Camera`의 뷰파인더는 현재 프레임을 따릅니다(기본 14.222×8, `MLWindow`의 종횡비로 갱신됨); `frame_center`는 테스트 중심도 옮기지만(화면은 움직이지 않아요, 위 표 참고), 확실하지 않다면 `frame_center`를 그대로 두세요.
 
 ### Camera.use_z_index
 

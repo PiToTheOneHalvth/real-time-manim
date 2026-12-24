@@ -56,14 +56,13 @@ win.play(ChangeDecimalToValue(number, 10, run_time=3))
 
 > 팁: **장기간**에 걸쳐 값을 표시하는 **`ValueTracker`를 따라가려면** 업데이터가 더 적합합니다: `number.add_updater(lambda n: n.set_value(tracker.get_value()))` — 이것이 바로 이 페이지 클립의 세 번째 세그먼트입니다.
 >
-> 이 설명서의 이 섹션은 위의 두 클래스만 다룹니다. RTM은 `TextDecimalNumber`도 내보내지만 (이미 지원됨, `real_time_manim.animations.text`), 설명서에 시그니처가 문서화되어 있지 않으므로 이 페이지에서는 다루지 않습니다.
+> 이 설명서의 이 섹션은 위의 두 클래스만 다룹니다. RTM은 `TextDecimalNumber`도 내보내지만 (이미 지원됨, `real_time_manim.animations.text`), 시그니처와 예제는 [숫자와 변수](../../04-도형과-텍스트/12-숫자와-변수.md)를 참고하세요.
 
 #### 예제: ChangingDecimal / ChangeDecimalToValue / ValueTracker 따라가기
 
 페이지 클립은 ChangingDecimal → ChangeDecimalToValue → ValueTracker+업데이터 순서로, 각각 한 세그먼트씩, 모든 매개변수가 화면에 표시된 상태로 보여줍니다.
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -88,7 +87,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  파일 끝의 __main__에서 사용됨
 
 
 class Page_02_Number_Animations(Scene):
@@ -160,11 +158,6 @@ class Page_02_Number_Animations(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_Number_Animations,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Number-Animations.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: 세 세그먼트 모두 "숫자가 변하는" 것입니다.

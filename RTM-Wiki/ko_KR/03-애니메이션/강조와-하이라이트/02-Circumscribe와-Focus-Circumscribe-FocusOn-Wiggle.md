@@ -126,7 +126,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  파일 끝의 __main__에서 사용됨
 
 
 class Page_02_Circumscribe_and_Focus(Scene):
@@ -228,11 +227,6 @@ class Page_02_Circumscribe_and_Focus(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_Circumscribe_and_Focus,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Circumscribe-and-Focus.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: 제목을 쓰고, 초록색 "Circumscribe" 텍스트를 배치한 다음 네 개의 세그먼트를 시연합니다.

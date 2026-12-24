@@ -36,9 +36,11 @@ Graph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]], 
 `vertex_config` / `edge_config`는 둘 다 "공통 매개변수 + 항목별 재정의"의 이중 용도 dict예요. 공통 키는 모든 정점/간선에 적용되고, 정점 이름이나 `(u, v)` 간선 튜플을 키로 하는 항목은 해당 항목만 재정의해요.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # two-line parameter summary
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # five vertices
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # six edges
             layout="circular", layout_scale=2.4,               # circular layout, scaled up a bit
-            labels=True,                                       # parameter "labels"
-            label_fill_color=BLACK,                            # parameter "label_fill_color"
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # common vertex style
                            3: {"color": RED, "radius": 0.26}}, # vertex 3 overridden individually
             edge_config={"stroke_width": 5, "color": BLUE,     # common edge style
                          (1, 3): {"stroke_width": 10,          # this edge overridden individually
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 ```
 
-이 코드가 하는 일: 정점 다섯 개, 간선 여섯 개의 고리 그래프를 만들어요 — 모든 정점은 반지름 0.16의 노란 점이고(정점 3은 더 큰 빨간 점으로 재정의), 모든 간선은 너비 5의 파란 선이에요(`(1, 3)` 간선은 너비 10의 주황 선으로 재정의). `labels=True`는 각 정점에 검은 숫자 레이블을 새겨 넣어요. `Create`는 그래프 전체를 획 단위로 그려요.
+이 코드가 하는 일: 정점 다섯 개, 간선 여섯 개의 고리 그래프를 만들어요 — 모든 정점은 반지름 0.16의 노란 점이고(정점 3은 더 큰 빨간 점으로 재정의), 모든 간선은 너비 5의 파란 선이에요(`(1, 3)` 간선은 너비 10의 주황 선으로 재정의). `labels`에는 작은 검은 숫자 레이블용으로 `{vertex: MathTex(..., font_size=20)}`을 전달해 숫자가 정점의 가장자리를 번지리지 않고 정점 안에 또렷이 들어가요; `g.move_to(DOWN * 0.75)`는 그래프 전체를 아래로 옮겨 두 헤더 줄과 겹치지 않게 해요. `Create`는 그래프 전체를 획 단위로 그려요.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > 참고:
 >
 > - `vertex_config`/`edge_config`의 "항목별 재정의" 항목은 **병합이 아니라 전체 교체**예요 — 어떤 정점에 `{color: RED}`를 쓰면 공통 `radius`가 더 이상 그 정점에 적용되지 않아요.
-> - `labels=True` 레이블은 `MathTex`를 거쳐요. 흰 점 위의 검은 텍스트가 가장 읽기 좋으니, `label_fill_color`를 정점과 같은 색으로 설정하지 마세요.
+> - `labels=True`의 기본값은 큰 `MathTex` 숫자라서 정점이 작으면 간선을 덮거나 캡션과 충돌할 수 있어요; 예제처럼 `labels={vertex: MathTex(..., font_size=20)}`을 전달해 작은 레이블로 만들고, 밝은 점 위에는 검은 텍스트를 쓰며, 레이블 색을 정점 색과 같게 설정하지 마세요.
 
 ### layout — 레이아웃(12개 값 치트 시트)
 
@@ -105,9 +108,11 @@ class GraphConfigDemo(Scene):
 같은 그래프에서 `layout`만 바꾼 것: `"circular"`는 고리, `"spring"`은 힘 기반(`layout_config={"seed": 7}`로 무작위 결과를 고정해 두 엔진이 프레임 단위로 일치), `"partite"`는 `partitions`에 따라 두 열로 분할.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ DiGraph(vertices: Sequence[Hashable], edges: Sequence[tuple[Hashable, Hashable]]
 같은 방향 그래프를 두 번 렌더링: 기본 화살촉과 `tip_config={"tip_length": 0.3, "tip_width": 0.26}`으로 한 단계 키운 화살촉.
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,12 @@ GenericGraph.from_networkx(nxgraph: nx.Graph | nx.DiGraph, **kwargs)  # classmet
 
 ```python
 import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +264,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # parameter summary
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # label fades in from below
         nxg = nx.wheel_graph(7)   # networkx wheel graph: center 0 plus outer ring 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # the existing networkx graph
             layout="spring", layout_config={"seed": 5},          # layout name and random seed
-            labels=True, label_fill_color=BLACK,                # parameter "labels"
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # common vertex style
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # close the RTM window
 ```
 
-이 코드가 하는 일: 먼저 networkx로 정점 7개, 간선 12개의 바퀴 그래프를 만들어요(중심점 하나 더하기 바깥 고리 여섯 점). 그런 다음 `Graph.from_networkx(...)`로 한 번에 manim 그래프로 변환해요: spring 레이아웃(시드 5로 결과 고정), 작은 초록 정점, 검은 숫자 레이블. `Create`가 획 단위로 그려요.
+이 코드가 하는 일: 먼저 networkx로 정점 7개, 간선 12개의 바퀴 그래프를 만들어요(중심점 하나 더하기 바깥 고리 여섯 점). 그런 다음 `Graph.from_networkx(...)`로 한 번에 manim 그래프로 변환해요: spring 레이아웃(시드 5로 결과 고정), 작은 초록 정점, 0–6의 작은 검은 숫자 레이블; `g.move_to(DOWN * 0.65)`는 그래프 전체를 아래로 옮겨 숫자가 이웃 정점을 붐비거나 헤더에 닿지 않게 해요. `Create`가 획 단위로 그려요.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

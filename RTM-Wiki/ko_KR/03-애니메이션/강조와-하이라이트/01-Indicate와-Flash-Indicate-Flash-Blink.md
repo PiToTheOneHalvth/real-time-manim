@@ -114,7 +114,6 @@ from real_time_manim.vulkan_bind import (
     Indicate,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  파일 끝의 __main__에서 사용됨
 
 
 class Page_01_Indicate_and_Flash(Scene):
@@ -187,11 +186,6 @@ class Page_01_Indicate_and_Flash(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01_Indicate_and_Flash,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Indicate-and-Flash.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: RTM 창을 열고, 씬을 바인딩하고, 먼저 제목을 써 내려간 뒤, 세 개의 세그먼트를 시연합니다.

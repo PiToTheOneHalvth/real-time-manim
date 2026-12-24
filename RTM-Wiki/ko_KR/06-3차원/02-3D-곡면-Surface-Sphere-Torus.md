@@ -34,9 +34,12 @@ Surface(func: Callable[[float, float], np.ndarray], u_range: tuple[float, float]
 
 ```python
 import numpy as np
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 
-from real_time_manim import ThreeDScene, Surface, Text, \
-    GREEN, GREY_B, YELLOW, TAU, UP, DOWN, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SurfaceDemo(ThreeDScene):
@@ -61,7 +64,7 @@ class SurfaceDemo(ThreeDScene):
 
 이 코드가 하는 일: `lambda u, v`로 나선형 경사로를 정의합니다 — `u`는 방위각을 설정하며 한 바퀴 돌면서 높이는 `u * 0.5`로 상승하고, `v`는 "살" 길이를 내부 반지름 0.3에서 외부 반지름 1.8까지 설정합니다. `resolution=(16, 8)`로 저해상도 셀로 잘라서 셀이 명확하게 읽히고 렌더링이 빠르게 유지됩니다.
 
-기본 파란색 체커보드를 보여주기 위해 0.8초 대기한 후, `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)`로 녹색/노란색 교대 구성으로 제자리에서 다시 색칠하고, 마지막으로 90° 궤도 회전하여 경사로의 3D 모양을 보여줍니다.
+기본 파란색 체커보드를 보여주기 위해 1.5초 대기한 후, `set_fill_by_checkerboard([GREEN, YELLOW], opacity=0.85)`로 녹색/노란색 교대 구성으로 제자리에서 다시 색칠하여 1.2초 유지하고, 마지막으로 90° 궤도 회전하여 경사로의 3D 모양을 보여줍니다.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/02-Surfaces-surface.mp4" controls width="560"></video>
 
@@ -103,8 +106,11 @@ Sphere(center: Point3DLike = ORIGIN, radius: float = 1, resolution: int | Sequen
 완전한 구 vs `v_range=(0, PI/2)`로 잘라낸 위쪽 반구(구면 캡), 90° 궤도 회전하여 잘린 경계를 보여줍니다.
 
 ```python
-from real_time_manim import ThreeDScene, Sphere, Text, \
-    GREY_B, RED, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SphereDemo(ThreeDScene):
@@ -160,8 +166,11 @@ Torus(major_radius: float = 3, minor_radius: float = 1, u_range: tuple[float, fl
 완전한 링 vs `v_range=(0, PI)`로 잘라낸 반쪽 튜브(튜브 단면을 따라 반으로 잘림), 90° 궤도 회전하여 단면을 보여줍니다.
 
 ```python
-from real_time_manim import ThreeDScene, Torus, Text, \
-    GREEN, GREY_B, YELLOW, PI, UP, DOWN, LEFT, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Surface, Sphere, Torus, Text,
+    GREEN, GREY_B, RED, YELLOW, PI, TAU,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TorusDemo(ThreeDScene):
@@ -360,6 +369,10 @@ img.set_shade_in_3d(True)
 ### 자동 깊이 (실험적)
 
 RTM 2.0.3부터 적격 `Surface`는 손으로 `MeshBatch`를 작성하지 않고도 깊이 버퍼를 사용할 수 있습니다:
+
+```bash
+export RTM_AUTO_DEPTH=1
+```
 
 ```powershell
 $env:RTM_AUTO_DEPTH = "1"

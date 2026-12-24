@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 범위 `[-4,4]×[-3,3]`, 화면 `8×5`, 축 끝 화살표 없음, 축 위 폰트 크기 더 작게, 그리고 눈금 숫자, 축 이름, 포물선.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ def add_coordinates(self, *axes_numbers: Iterable[float] | None | dict, **kwargs
 x축은 dict를 사용해 값 1/2를 "Mon"/"Tue"에 매핑하고, y축은 list를 사용해 -2/0/2 세 숫자만 표시하며, 인자가 주어지지 않은 축은 기본 숫자를 유지합니다.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

@@ -28,7 +28,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS`로 기본값 변경) | 병렬 녹화 워커 프로세스 수, 아래 "병렬 녹화" 참고 |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | 「인코더 매개변수」 참고 | 인코더와 품질/비트레이트; 기본값은 x264 `-crf 18 -preset fast` |
 
-**반환**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files`는 디스크에 실제로 존재하는 출력물이에요(`count_only`일 때는 비어 있음).
+**반환**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`; `files`는 디스크에 실제로 존재하는 출력물이에요(`count_only`일 때는 비어 있음), `elapsed`는 이번 실행의 벽시계 시간(초), `frames`는 출력 프레임 수입니다(`record_scene`은 앞의 네 키만 반환해요).
 
 **병렬 녹화**(`jobs=N`)는 씬을 여러 프로세스에서 실행해요. 각 워커는 여전히 mobject를 다시 만들어야 하지만(manim 씬은 피클할 수 없음), 비용이 큰 순수 데이터는 한 번만 준비할 수 있어요: `@classmethod prepare()`에 넣고 `prepared()`로 읽으면 돼요. 부모가 한 번 계산하고 각 워커가 피클을 로드해요.
 
@@ -36,7 +36,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 
 단일 패스는 Python 코어 1개와 인코더(16코어 머신에서 약 3코어)만 사용하므로, **멀티코어를 쓰는 유일한 스위치는 병렬화**입니다. 1080프레임 씬 실측: 단일 패스 14.0 s / 3.4코어, `RTM_JOBS=auto` 8.9 s / 8.5코어.
 
-**하지만 짧은 영상에는 `jobs`를 켜지 마세요(실측)**: 워커마다 다시 import하고 씬을 재구성해야 하며(약 2–4 s), `jobs="auto"`는 마지막에 「분할하지 않음」으로 판정되더라도 이미 탐색 비용(`FrameServer` 한 번 생성, 몇 프레임 시험 실행으로 시간 측정)을 치렀어요. 그래서 4 s / 240프레임 영상은 오히려 더 느려져요:
+**하지만 짧은 영상에는 `jobs`를 켜지 마세요(실측)**: 워커마다 다시 import하고 씬을 재구성해야 하며(약 2–4 s), `jobs="auto"`는 480프레임(60 fps에서 8초) 이상일 때만 분할하지만, 마지막에 「분할하지 않음」으로 판정되더라도 이미 탐색 비용(`FrameServer` 한 번 생성, 몇 프레임 시험 실행으로 시간 측정)을 치렀어요. 그래서 4 s / 240프레임 영상은 오히려 더 느려져요:
 
 | 설정 | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -72,11 +72,9 @@ class Film(Scene):
 같은 씬을 세 가지 전달 방식으로 세 번 녹화해요: 클래스를 전달하면(RTM이 직접 인스턴스를 만들고 `setup()`+`construct()`를 실행), 인스턴스를 전달하고, 인수를 받지 않는 함수를 전달해요.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   # 전달 방식: 클래스 / 인스턴스 / 인수 없는 호출 가능 객체
@@ -114,11 +112,9 @@ class SceneFormDemo(Scene):
 `out_path`는 간단히 말해 "파일이 떨어지는 위치"예요: 파일 경로를 직접 주면 되고, 없는 하위 디렉터리는 자동으로 만들어지며, `media_dir` 디렉터리 템플릿 세트를 거치지 않아요.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -134,8 +130,6 @@ class OutPathDemo(Scene):
         win.close()   # RTM 창 닫기
 
 
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   # out_path는 파일 경로를 직접 주고, 하위 디렉터리는 자동 생성
 ```
 
 이 코드가 하는 일: 씬 내용은 이전 예제와 같고, 호출에 `out_path="clips/demo.mp4"`가 들어간 것만 달라요 — 출력은 `clips/` 하위 디렉터리의 `demo.mp4`로 바로 떨어지고, `clips/`가 없으면 자동으로 만들어져요.
@@ -154,11 +148,9 @@ if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
 같은 씬에서 `fps=30`과 `fps=60`을 각각 요청해 클립을 하나씩 녹화해요: **두 클립 모두 요청한 대로 출력돼요** — 30 fps는 57프레임, 60 fps는 114프레임이고 길이는 모두 1.90 s예요. 프레임 그리드(`ce_frame_count`)도 그 프레임 레이트로 배치되므로 `scene.time`의 진행과 애니메이션 리듬이 프레임 레이트를 따라가요; 60 fps 영상을 빠르게/느리게 재생하는 것이 아니에요.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   # 요청 프레임 레이트: 30이면 정말 30 fps로 출력 (60 fps의 절반 프레임 수)
@@ -249,7 +241,6 @@ def record_scene(scene, out_path=None, *, fps=None, width=None, height=None,
 같은 애니메이션을 실시간 녹화로 돌려요: 보이는 창이 뜨고, 벽시계 시간에 맞춰 끝까지 재생되며, 백그라운드 스레드가 화면을 캡처해 mp4로 합성해요.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -269,18 +260,6 @@ class RecordSceneDemo(Scene):
         win.close()   # RTM 창 닫기
 
 
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # 보이는 창에서 실시간 녹화: 창을 띄우고 실제 시간으로 실행
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
-    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
-    except FileExistsError as exc:
-        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 이 코드가 하는 일: 씬 내용은 이전과 같고(레이블만 `record_scene = live window`로 바뀜), 녹화는 `record_scene`으로 진행해요 — 창이 실제로 뜨고 애니메이션이 끝까지 재생되는 걸 볼 수 있으며, 콘솔에는 `[Record] Recording to ... at 60 fps`가 출력되고, 마지막에 `Captured N frames in X.Xs (... fps), encoding ...`을 보고해요.
@@ -323,13 +302,13 @@ macOS의 오프라인 녹화는 **더 이상 기본적으로 ffmpeg 파이프라
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`**은 x264 파이프라인으로 돌아가요; 위의 「인코더 매개변수」는 파이프에만 적용되고 VT에는 효과가 없어요.
-- **`RTM_VT_BITRATE`**(기본 `12000000`)는 미디어 엔진의 목표 비트레이트를 정해요.
+- **`RTM_VT_BITRATE`**(정수 bits/s, 기본 `12000000`, 즉 12 Mbit/s)는 미디어 엔진의 목표 비트레이트를 정해요.
 - 빌드에 `Vulkan_VTStart`가 없으면(구 dylib) 또는 머신에 하드웨어 인코더가 없으면 **자동으로 파이프로 대체**되며 오류가 나지 않아요.
 - 회귀 검사: `python scripts/bench/mac_vt_verify.py`(frozen hold 240프레임, present/no-present의 framemd5 일치, pipe 바이트 단위 일치).
 
 ### 실행 스위치(진단 / 정적 프레임 레이어 / 컴파일 힌트)
 
-이 스위치들은 함수 시그니처에 들어가지 않고 환경 변수로 직접 설정하며, 비어 있지 않은 값이면 적용돼요:
+이 스위치들은 함수 시그니처에 들어가지 않고 환경 변수로 직접 설정하며, 아래 표의 값을 사용하세요:
 
 | 환경 변수 | 기본 | 역할 |
 | --- | --- | --- |
@@ -344,12 +323,14 @@ macOS의 오프라인 녹화는 **더 이상 기본적으로 ffmpeg 파이프라
 #### `RTM_DIAGNOSTICS=1`: `play`마다 한 줄
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | 필드 | 의미 |
 | --- | --- |
-| `240f` / `1.79s` | 이 `play` 구간의 프레임 수와 실제 시간 |
+| `240f` / `4.04s` | 이 `play` 구간의 프레임 수와 실제 시간 |
+| `render=15.3ms` | 프레임당 평균 렌더링 시간(`tl.render_at`: 씬 평가 + 그리기) |
+| `write=1.5ms` | 프레임당 평균 쓰기 시간(읽기 / 인코더 공급 / BMP 쓰기) |
 | `static=on` / `off` | 정적 프레임 레이어가 이 구간에서 동작했는지 |
 | `mesh=0v` | 이 구간에서 가장 큰 3D 메시 배치의 정점 수 |
 | `tex_uploads` | 이 구간에 새로 업로드한 텍스처 장수 |
@@ -370,14 +351,13 @@ macOS의 오프라인 녹화는 **더 이상 기본적으로 ffmpeg 파이프라
 ### `MLWindow(w, h, hidden, device)` (창과 프레임)
 
 ```python
-def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | 매개변수 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `w` | `int \| None` | `None` → 1920 | 출력 너비(픽셀). 임의의 짝수 320–7680을 받아요; 홀수, <320, >7680, 면적 >33.2 Mpx이면 `OutputFormatError`를 발생시켜요 |
-| `h` | `int \| None` | `None` → 1080 | 출력 높이, 위와 같아요; `w*h`가 `config.frame_width = frame_height * w / h`를 결정해요 |
-| `fps` | `int \| None` | `None` → 60 | 출력 프레임 레이트, 정수 1–240(키워드 매개변수) |
+| `w` | `int \| None` | `None` → 1920 | 출력 너비(픽셀). 임의의 짝수 320–7680을 받아요(홀수, <320, >7680, 면적 >33.2 Mpx은 `OutputFormatError`를 발생시켜요) |
+| `h` | `int` | `1080` | 창/프레임버퍼 높이, 위와 같아요 |
 | `hidden` | `bool \| None` | `None` → 클래스 속성 `_hidden_default`를 따름 | **넣을 수 있는 값** `True`(숨겨진 창으로 생성) / `False` / `None`(기본값을 따름). 보통 직접 전달하지 않아요: `fast_record_scene(hidden=...)`가 이미 설정해 줘요 |
 | `device` | `int \| str \| None` | `None` → 자동 | 어느 그래픽 카드를 쓸지, 아래 「그래픽 카드 선택」 참고 |
 
@@ -413,14 +393,12 @@ record_scene(MyScene, "live.mp4", device="discrete")    #유형으로
 두 클립은 각각 다른 크기(960×540 / 1080×1080)를 요청하고, 출력도 그 두 크기예요 — 창은 더 이상 출력 크기를 결정하지 않고, 표시 여부는 데스크톱에 창이 뜨는지에만 영향을 줘요. 1:1 구간은 새로운 종횡비 규칙도 보여 줘요: `frame_width`가 8이 되고 중앙 정렬과 `to_edge(UP)` 위치가 ManimCE와 일치해요.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   # 창 매개변수: 크기 + 숨김 여부
+    SIZE = "MLWindow(960, 540)"   # 창 크기가 그대로 출력 크기가 됨(짝수 변, 320–7680)
     W, H = 960, 540   # 창 크기: 요청한 만큼 출력(짝수 변, 320–7680)
 
     def construct(self):
