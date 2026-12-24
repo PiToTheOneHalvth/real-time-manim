@@ -26,7 +26,7 @@ def __init__(self, number: float = 0, num_decimal_places: int = 2, mob_class: ty
 | `mob_class` | `class` | `MathTex` | la classe qui rend le nombre ; l'exemple la remplace par `Text` (sans besoin de LaTeX) |
 | `include_sign` | `bool` | `False` | si les nombres positifs affichent aussi un signe `+` |
 | `group_with_commas` | `bool` | `True` | séparateurs de milliers (`1,234,567.89`) ; l'exemple compare `True`/`False` |
-| `digit_buff_per_font_unit` | `float` | `0.001` | facteur d'espacement des chiffres (évolue avec la taille de police) ; la valeur `0.06` de l'exemple les écarte nettement |
+| `digit_buff_per_font_unit` | `float` | `0.001` | facteur d'espacement des chiffres (évolue avec la taille de police) ; la valeur `0.02` de l'exemple les écarte nettement |
 | `show_ellipsis` | `bool` | `False` | ajoute `...` lorsque le nombre est tronqué par arrondi |
 | `unit` | `str \| None` | `None` | suffixe d'unité (la chaîne passe par LaTeX, l'exemple utilise `r"\pi"`) |
 | `unit_buff_per_font_unit` | `float` | `0` | espacement entre l'unité et le nombre ; l'exemple utilise `0.02` |
@@ -41,9 +41,6 @@ Méthodes : `set_value(number)`, `get_value()`, `increment_value(delta_t=1)` ; `
 #### Exemple : parcours des 13 paramètres du constructeur + trois méthodes
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, DecimalNumber, Integer, Variable, ValueTracker,
     Text, MathTex, Square, Dot, VGroup,
@@ -52,8 +49,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
-from real_time_manim.animations.text import TextDecimalNumber
 
 class DecimalNumberDemo(Scene):
     def construct(self):
@@ -61,64 +56,74 @@ class DecimalNumberDemo(Scene):
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("12-DecimalNumber", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.9)   # écrire le titre
-        caps = VGroup()   # toutes les légendes de cette section : elles disparaissent avec les nombres au changement de section, pour éviter tout chevauchement
-        def c(text, mob, buff=0.3):
-            m = cap(text, mob, buff)
-            caps.add(m)
-            return m
+        def row(items, run_time=0.55):
+            """Fade in one (number, caption) pair at a time, hold, then fade the row out together so nothing overlaps."""
+            grp = VGroup(*[
+                VGroup(mob, Text(text, font_size=18, color=GREY_B).next_to(mob, DOWN, buff=0.3))
+                for mob, text in items
 
         # —— 2 décimales par défaut / un num_decimal_places plus long / show_ellipsis suggérant la troncature ——
-        d1 = DecimalNumber(3.14159).move_to([-5.2, 2.0, 0])   # le paramètre « number »
-        d2 = DecimalNumber(3.14159, num_decimal_places=5).move_to([-2.2, 2.0, 0])   # le paramètre « num_decimal_places »
-        d3 = DecimalNumber(3.14159, num_decimal_places=2, show_ellipsis=True).move_to([1.2, 2.0, 0])   # le paramètre « show_ellipsis »
-        win.play(Write(d1), FadeIn(c("default 2 places", d1)), run_time=0.5)
-        win.play(Write(d2), FadeIn(c("num_decimal_places=5", d2)), run_time=1.0)
-        win.play(Write(d3), FadeIn(c("show_ellipsis=True", d3)), run_time=1.0)
+            ])
+            grp.arrange(RIGHT, buff=1.2).move_to(UP * 0.35)
+            for pair in grp:
+                win.play(FadeIn(pair), run_time=run_time)
+            win.play(Wait(0.75))
+            win.play(FadeOut(grp), run_time=0.5)
 
         # —— include_sign / group_with_commas : signe et séparateurs de milliers ——
-        d4 = DecimalNumber(3.14, include_sign=True).move_to([-5.2, 0.6, 0])   # le paramètre « include_sign »
-        d5 = DecimalNumber(1234567.89, group_with_commas=True).move_to([-2.0, 0.6, 0])   # le paramètre « group_with_commas=True »
-        d6 = DecimalNumber(1234567.89, group_with_commas=False).move_to([2.0, 0.6, 0])
-        win.play(Write(d4), FadeIn(c("include_sign=True", d4)), run_time=1.0)
-        win.play(Write(d5), FadeIn(c("commas=True", d5)), run_time=1.0)
-        win.play(Write(d6), FadeIn(c("commas=False", d6)), run_time=1.0)
+        d1 = DecimalNumber(3.14159)
+        d2 = DecimalNumber(3.14159, num_decimal_places=5)
+        d3 = DecimalNumber(3.14159, num_decimal_places=2, show_ellipsis=True)
+        row([(d1, "default 2 places"), (d2, "num_decimal_places=5"), (d3, "show_ellipsis=True")])
+        d4 = DecimalNumber(3.14, include_sign=True)
+        d5 = DecimalNumber(1234567.89, group_with_commas=True)
 
         # —— digit_buff_per_font_unit / unit + unit_buff_per_font_unit ——
-        d7 = DecimalNumber(2024, num_decimal_places=0, digit_buff_per_font_unit=0.06,
-                           font_size=60).move_to([-5.0, -1.0, 0])   # les paramètres « digit_buff_per_font_unit / font_size »
-        d8 = DecimalNumber(3.14, unit=r"\pi", unit_buff_per_font_unit=0.02).move_to([-1.6, -1.0, 0])   # les paramètres « unit / unit_buff_per_font_unit »
-        win.play(Write(d7), FadeIn(c("digit_buff=0.06", d7)), run_time=1.0)
-        win.play(Write(d8), FadeIn(c("unit=pi", d8)), run_time=1.0)
+        d6 = DecimalNumber(1234567.89, group_with_commas=False)
+        row([(d4, "include_sign=True"), (d5, "commas=True"), (d6, "commas=False")])
+        d7 = DecimalNumber(2024, num_decimal_places=0, digit_buff_per_font_unit=0.02, font_size=60)
+        d8 = DecimalNumber(3.14, unit=r"\pi", unit_buff_per_font_unit=0.02)
+        row([(d7, "digit_buff=0.02"), (d8, "unit=pi")])
 
         # —— mob_class / include_background_rectangle / stroke_width / fill_opacity ——
-        d9 = DecimalNumber(42, num_decimal_places=0, mob_class=Text).move_to([2.0, -1.0, 0])   # le paramètre « mob_class »
+        d9 = DecimalNumber(42, num_decimal_places=0, mob_class=Text)
         d10 = DecimalNumber(7, num_decimal_places=0, include_background_rectangle=True,
-                            stroke_width=2, fill_opacity=0.6,
-                            color=ORANGE).move_to([4.6, -1.0, 0])   # les paramètres « include_background_rectangle / stroke_width / fill_opacity »
-        win.play(Write(d9), FadeIn(c("mob_class=Text", d9)), run_time=1.0)
-        win.play(Write(d10), FadeIn(c("bg rect + stroke + fill", d10)), run_time=0.5)
-        win.play(FadeOut(VGroup(d1, d2, d3, d4, d5, d6, d7, d8, d9, d10)), FadeOut(caps), run_time=0.9)
+                            stroke_width=2, fill_opacity=0.6, color=ORANGE)
+        row([(d9, "mob_class=Text"), (d10, "bg rect + stroke + fill")])
+        head_edge = Text("edge_to_fix: which edge stays fixed", font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.35)
+        left = DecimalNumber(9.99, edge_to_fix=LEFT, font_size=60).move_to([-2.9, 0.9, 0])
+        right = DecimalNumber(9.99, edge_to_fix=RIGHT, font_size=60).move_to([2.9, 0.9, 0])
+        cap_l = VGroup(
+            Text("edge_to_fix=LEFT", font_size=22, color=GREY_B),
+            Text("left edge fixed", font_size=18, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(left, DOWN, buff=0.35)
+        cap_r = VGroup(
+            Text("edge_to_fix=RIGHT", font_size=22, color=GREY_B),
+            Text("right edge fixed", font_size=18, color=GREY_B),
+        ).arrange(DOWN, buff=0.06).next_to(right, DOWN, buff=0.35)
+        win.play(FadeIn(head_edge), FadeIn(left), FadeIn(right), FadeIn(cap_l), FadeIn(cap_r), run_time=0.9)
+        win.play(Wait(0.8))
 
         # —— edge_to_fix : quel bord reste fixe quand la valeur change (le nombre ne « tremble » pas) ——
-        left = DecimalNumber(9.99, edge_to_fix=LEFT, font_size=60).move_to([-3.2, 1.4, 0])   # le paramètre « edge_to_fix=LEFT »
-        right = DecimalNumber(9.99, edge_to_fix=RIGHT, font_size=60).move_to([1.6, 1.4, 0]).align_to([1.6, 0, 0], RIGHT)
-        win.play(Write(left), Write(right),
-                 FadeIn(cap("edge_to_fix=LEFT", left)), FadeIn(cap("edge_to_fix=RIGHT", right)), run_time=1.2)
         left.set_value(100.0)   # la méthode « set_value(number) »
         right.set_value(100.0)
-        win.play(Write(left), Write(right), run_time=1.2)   # voir quel bord n'a pas bougé
+        win.play(Wait(1.2))   # see which edge did not move
+        win.play(FadeOut(VGroup(head_edge, left, right, cap_l, cap_r)), run_time=0.6)
+        head_inc = Text("get_value / increment_value", font_size=24, color=GREY_B).next_to(title, DOWN, buff=0.35)
+        n = DecimalNumber(5, num_decimal_places=0, font_size=72).move_to(UP * 0.4)
+        cap_n = Text("get_value() = 5", font_size=24, color=GREY_B).next_to(n, DOWN, buff=0.4)
+        win.play(FadeIn(head_inc), FadeIn(n), FadeIn(cap_n), run_time=0.8)
+        win.play(Wait(0.8))
 
         # —— get_value / increment_value ——
-        n = DecimalNumber(5, num_decimal_places=0, font_size=60).move_to([-1.0, -1.6, 0])
-        c7 = cap("get_value()=%s" % n.get_value(), n)
-        win.play(FadeIn(n), FadeIn(c7), run_time=1.0)   # la méthode « get_value() »
         n.increment_value(3)   # la méthode « increment_value(delta_t) »
-        c7.become(cap("increment_value(3) -> %s" % n.get_value(), n))
-        win.play(Write(n), run_time=1.0)
+        cap_n2 = Text("increment_value(3) = 8", font_size=24, color=GREY_B).next_to(n, DOWN, buff=0.4)
+        win.play(FadeOut(cap_n), FadeIn(cap_n2), run_time=0.6)
+        win.play(Wait(0.9))
         n.increment_value(-1)
-        c7.become(cap("increment_value(-1) -> %s" % n.get_value(), n))
-        win.play(Write(n), run_time=1.0)
-        win.play(Wait(1.6))   # attendre pour voir le résultat
+        cap_n3 = Text("increment_value(-1) = 7", font_size=24, color=GREY_B).next_to(n, DOWN, buff=0.4)
+        win.play(FadeOut(cap_n2), FadeIn(cap_n3), run_time=0.6)
+        win.play(Wait(1.4))   # attendre pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
 
@@ -157,9 +162,6 @@ Méthodes : `get_value()` (héritée de `DecimalNumber`).
 #### Exemple : défaut / négatif / `include_sign` / comparé à la version décimale / comptage avec `ValueTracker`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, DecimalNumber, Integer, Variable, ValueTracker,
     Text, MathTex, Square, Dot, VGroup,
@@ -168,8 +170,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
-from real_time_manim.animations.text import TextDecimalNumber
+def cap(text, mob, buff=0.3, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class IntegerDemo(Scene):
     def construct(self):
@@ -196,7 +198,7 @@ class IntegerDemo(Scene):
         t = ValueTracker(0)   # le nombre animable
         counter = Integer(0, font_size=72, color=TEAL).move_to([3.6, -0.6, 0])
         counter.add_updater(lambda m: m.set_value(int(t.get_value())))   # la méthode « set_value »
-        win.play(FadeIn(counter), FadeIn(t), FadeIn(cap("tracker drives counter 0 -> 100", counter, buff=0.6)), run_time=0.6)
+        win.play(FadeIn(counter), FadeIn(t), FadeIn(cap("tracker drives counter 0 -> 100", counter, buff=0.6)), run_time=1.2)
         win.play(t.animate.set_value(100), run_time=3.2)   # le nombre évolue et l'affichage suit
         win.play(FadeIn(cap("get_value()=%s" % counter.get_value(), counter, buff=1.3)), run_time=0.9)   # la méthode « get_value() »
         win.play(Wait(1.6))   # attendre pour voir le résultat
@@ -234,9 +236,6 @@ Renvoie un objet `Variable` (un `VGroup`) ; les attributs `variable.label` (le l
 #### Exemple : défaut / libellé formule + décimales / `var_type=Integer` / mise à jour du `tracker` / les trois attributs
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, DecimalNumber, Integer, Variable, ValueTracker,
     Text, MathTex, Square, Dot, VGroup,
@@ -245,8 +244,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
-from real_time_manim.animations.text import TextDecimalNumber
+def cap(text, mob, buff=0.3, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class VariableDemo(Scene):
     def construct(self):
@@ -254,30 +253,39 @@ class VariableDemo(Scene):
         win.scene = self   # lier la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("12-Variable", font_size=30, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=0.9)   # écrire le titre
+        v1 = Variable(2.5, "v").move_to([-4.4, 1.7, 0])   # the "var / label" parameters
+        c1 = cap('Variable(2.5, "v")', v1, buff=0.35)
+        win.play(FadeIn(v1), FadeIn(c1), run_time=0.9)
+        v2 = Variable(3.14159, r"{a}_{i}", num_decimal_places=4).move_to([-0.6, 1.7, 0])   # the "label (LaTeX) / num_decimal_places" parameters
+        c2 = cap("num_decimal_places=4", v2, buff=0.35)
+        win.play(FadeIn(v2), FadeIn(c2), run_time=0.9)
+        v3 = Variable(2024, Text("count", font_size=30), var_type=Integer).move_to([3.4, 1.7, 0])   # the "var_type" parameter
+        c3 = cap("var_type=Integer", v3, buff=0.35)
+        win.play(FadeIn(v3), FadeIn(c3), run_time=0.9)
 
         # —— par défaut : var_type=DecimalNumber, num_decimal_places=2 ——
-        v1 = Variable(2.5, "v").move_to([-4.4, 1.6, 0])   # les paramètres « var / label »
-        win.play(Write(v1), FadeIn(cap('Variable(2.5, "v")', v1)), run_time=1.2)
 
         # —— num_decimal_places + un libellé formule ——
-        v2 = Variable(3.14159, r"{a}_{i}", num_decimal_places=4).move_to([-0.6, 1.6, 0])   # les paramètres « label (LaTeX) / num_decimal_places »
-        win.play(Write(v2), FadeIn(cap("num_decimal_places=4", v2)), run_time=1.2)
 
         # —— var_type : rendre la valeur avec Integer ; le libellé peut aussi être donné directement en Text ——
-        v3 = Variable(2024, Text("count", font_size=30), var_type=Integer).move_to([3.4, 1.6, 0])   # le paramètre « var_type »
-        win.play(Write(v3), FadeIn(cap("var_type=Integer", v3)), run_time=1.2)
 
         # —— tracker : animer la valeur affichée ——
         win.play(v1.tracker.animate.set_value(8.75), run_time=2.0)   # l'attribut « tracker » : un ValueTracker
-        win.play(FadeIn(cap("v1.tracker.animate.set_value(8.75)", v1)), run_time=1.0)
+        c4 = VGroup(
+            Text("v1.tracker.animate", font_size=18, color=GREY_B),
+            Text("set_value(8.75)", font_size=18, color=GREY_B),
+        ).arrange(DOWN, buff=0.08).next_to(v1, DOWN, buff=0.35)
+        win.play(FadeOut(c1), FadeIn(c4), run_time=0.7)
+        info = VGroup(
+            Text("label = %s" % type(v1.label).__name__, font_size=24, color=GREY_B),
+            Text("value = %s" % type(v1.value).__name__, font_size=24, color=GREY_B),
+            Text("tracker = %s" % type(v1.tracker).__name__, font_size=24, color=GREY_B),
+            Text("value.get_value() = %s" % v1.value.get_value(), font_size=24, color=GREY_B),
+        ).arrange(DOWN, buff=0.2).move_to([0, -1.45, 0])
+        win.play(FadeIn(info), run_time=1.0)
+        win.play(Wait(1.5))   # hold to see the result
 
         # —— les trois attributs : label / value / tracker ——
-        info = VGroup(cap("label=%s" % type(v1.label).__name__, v1, buff=1.0),
-                      cap("value=%s" % type(v1.value).__name__, v1, buff=1.5),
-                      cap("tracker=%s" % type(v1.tracker).__name__, v1, buff=2.0))
-        win.play(FadeIn(info), run_time=1.2)
-        win.play(FadeIn(cap("value.get_value()=%s" % v1.value.get_value(), v1, buff=2.5)), run_time=1.0)
-        win.play(Wait(1.6))   # attendre pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 
 
@@ -310,16 +318,13 @@ def __init__(self, number: float = 0, font_size: float = 48, font: str = "Times 
 | `num_decimal_places` | `int` | `2` | décimales ; l'exemple fait 2 / 4 / 0 une fois chacun |
 | `**kwargs` | — | — | le reste est transmis à `Text` (comme `color`) |
 
-**ManimCE 0.21 ne possède pas cette classe** (elle vit uniquement dans `real_time_manim.animations.text`). C'est une sous-classe de `Text`, et sa méthode `set_value(number)` réutilise les glyphes du cache interne `_value_cache`, donc changer la valeur ne recompose pas le texte.
+**ManimCE 0.21 ne possède pas cette classe** (elle vit uniquement dans `real_time_manim.animations.text` ; ce clip n’a donc pas de contrepartie officielle ManimCE comparable octet pour octet, et les calques de compatibilité d’autres versions peuvent différer par la police ou la classe parente — fiez-vous ici à la sortie RTM). C'est une sous-classe de `Text`, et sa méthode `set_value(number)` réutilise les glyphes du cache interne `_value_cache`, donc changer la valeur ne recompose pas le texte.
 
 Comme elle a besoin d'une chaîne, elle **n'accepte que des nombres** ; elle n'a aucun des paramètres `unit`/`edge_to_fix`/`include_sign` de `DecimalNumber`.
 
-#### Exemple : `number` / `num_decimal_places` / `font_size`+`font` / piloté par un `tracker` / classe parente
+#### Exemple : `number` / `num_decimal_places` / `font_size`+`font` / piloté par un `tracker`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, DecimalNumber, Integer, Variable, ValueTracker,
     Text, MathTex, Square, Dot, VGroup,
@@ -328,8 +333,9 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 from real_time_manim.animations.text import TextDecimalNumber
+def cap(text, mob, buff=0.3, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class TextDecimalDemo(Scene):
     def construct(self):
@@ -356,21 +362,25 @@ class TextDecimalDemo(Scene):
         t4.add_updater(lambda m: m.set_value(tracker.get_value()))   # la méthode « set_value »
         win.play(FadeIn(t4), FadeIn(tracker), FadeIn(cap("tracker 0 -> 9.5", t4, buff=0.6)), run_time=1.2)
         win.play(tracker.animate.set_value(9.5), run_time=2.5)   # le nombre change en continu
+        t5 = TextDecimalNumber(12.5, num_decimal_places=1).move_to([3.6, 1.6, 0])
+        c5a = Text("RTM-only: Text subclass, no LaTeX", font_size=18, color=GREY_B).next_to(t5, DOWN, buff=0.3)
+        c5b = VGroup(
+            Text("args: number / font_size", font_size=15, color=GREY_B),
+            Text("font / num_decimal_places", font_size=15, color=GREY_B),
+        ).arrange(DOWN, buff=0.12).next_to(c5a, DOWN, buff=0.15)
+        win.play(FadeIn(t5), FadeIn(c5a), FadeIn(c5b), run_time=1.2)
 
         # —— c'est vraiment un Text : tous les attributs de Text fonctionnent ——
-        t5 = TextDecimalNumber(12.5, num_decimal_places=1).move_to([4.4, 1.6, 0])
-        win.play(FadeIn(t5), FadeIn(cap("parent = %s" % type(t5).__mro__[1].__name__, t5)), run_time=0.6)
-        win.play(FadeIn(cap("accepts only number/font_size/font/num_decimal_places", t5, buff=0.8, size=16)), run_time=0.5)
         win.play(Wait(1.6))   # attendre pour voir le résultat
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : quatre sections.
+Ce que fait ce code : quatre sections (c'est une classe propre à RTM — ManimCE ne possède pas `TextDecimalNumber`, cette section est donc un exemple isolé).
 
 - D'abord `TextDecimalNumber(3.14159)` (les 2 décimales par défaut) et `num_decimal_places=4` (deux décimales de plus).
 - Ensuite `font_size=72` et `font="Arial"` sont donnés ensemble, montrant que la taille de police et la police peuvent toutes deux être changées et que **LaTeX n'est pas nécessaire**.
 - Puis un `ValueTracker(0)` est relié à son `set_value`, faisant évoluer le nombre en continu de 0 à 9.5 (en interne, elle échange des glyphes en cache au lieu de recompiler LaTeX, donc le défilement est très léger).
-- Enfin le nom de sa classe parente est imprimé à l'écran, avec le libellé « n'accepte que `number/font_size/font/num_decimal_places` ».
+- Enfin `12.5` est affiché avec une note indiquant que c'est une sous-classe de `Text` qui n'a pas besoin de LaTeX, et que ses paramètres se limitent à `number/font_size/font/num_decimal_places`.
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/12-Numbers-and-Variables-textdecimal.mp4" controls width="560"></video>
 

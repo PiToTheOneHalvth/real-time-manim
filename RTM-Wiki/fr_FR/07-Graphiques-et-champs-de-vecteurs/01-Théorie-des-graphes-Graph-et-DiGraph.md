@@ -36,9 +36,11 @@ Les sommets peuvent être n'importe quel objet hachable et les arêtes sont des 
 `vertex_config` / `edge_config` sont tous deux des dicts à double usage de « paramètres communs + surcharges par élément » : les clés communes s'appliquent à chaque sommet/arête, tandis que les entrées ayant pour clé un nom de sommet ou un tuple d'arête `(u, v)` ne surchargent que celui-ci.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, RED, BLUE, ORANGE, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphConfigDemo(Scene):
@@ -54,32 +56,33 @@ class GraphConfigDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # résumé des paramètres en deux lignes
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu par le bas
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5],                                   # cinq sommets
             [(1, 2), (2, 3), (3, 4), (4, 5), (1, 5), (1, 3)],  # six arêtes
             layout="circular", layout_scale=2.4,               # disposition circulaire, légèrement agrandie
-            labels=True,                                       # paramètre « labels »
-            label_fill_color=BLACK,                            # paramètre « label_fill_color »
+            labels=labels,                                     # parameter "labels"
             vertex_config={"radius": 0.16, "color": YELLOW,    # style commun des sommets
                            3: {"color": RED, "radius": 0.26}}, # sommet 3 surchargé individuellement
             edge_config={"stroke_width": 5, "color": BLUE,     # style commun des arêtes
                          (1, 3): {"stroke_width": 10,          # cette arête surchargée individuellement
                                   "color": ORANGE}},
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.75)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.7)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : il construit un graphe en anneau à cinq sommets et six arêtes — chaque sommet est un point jaune de rayon 0.16 (le sommet 3 est surchargé en un point rouge plus grand), chaque arête est une ligne bleue de largeur 5 (l'arête `(1, 3)` est surchargée en une ligne orange de largeur 10), et `labels=True` appose une étiquette numérique noire sur chaque sommet. `Create` dessine tout le graphe trait par trait.
+Ce que fait ce code : il construit un graphe en anneau à cinq sommets et six arêtes — chaque sommet est un point jaune de rayon 0.16 (le sommet 3 est surchargé en un point rouge plus grand), chaque arête est une ligne bleue de largeur 5 (l'arête `(1, 3)` est surchargée en une ligne orange de largeur 10). `labels` reçoit `{vertex: MathTex(..., font_size=20)}` pour de petites étiquettes numériques noires personnalisées, afin que les chiffres tiennent nettement à l'intérieur des sommets au lieu de brouiller leurs bords ; `g.move_to(DOWN * 0.75)` décale tout le graphe vers le bas, à l'écart des deux lignes d'en-tête. `Create` dessine tout le graphe trait par trait.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-config.mp4" controls width="560"></video>
 
 > Remarque :
 >
 > - Les entrées de « surcharge par élément » de `vertex_config`/`edge_config` sont des **remplacements complets, pas des fusions** — écrire `{color: RED}` pour un sommet signifie que le `radius` commun ne s'y applique plus.
-> - Les étiquettes de `labels=True` passent par `MathTex` ; un texte noir sur des points blancs reste lisible, donc ne réglez pas `label_fill_color` sur la même couleur que les sommets.
+> - `labels=True` utilise par défaut de grands chiffres `MathTex`, qui peuvent recouvrir les arêtes ou entrer en collision avec les légendes lorsque les sommets sont petits ; passez `labels={vertex: MathTex(..., font_size=20)}` comme dans l'exemple pour de petites étiquettes, gardez un texte noir sur des points clairs, et ne réglez pas la couleur de l'étiquette sur celle des sommets.
 
 ### layout — dispositions (aide-mémoire des 12 valeurs)
 
@@ -105,9 +108,11 @@ Ce que fait ce code : il construit un graphe en anneau à cinq sommets et six ar
 Le même graphe en changeant uniquement `layout` : `"circular"` un anneau, `"spring"` force-directed (avec `layout_config={"seed": 7}` fixant le résultat aléatoire pour que les deux moteurs concordent image par image), `"partite"` découpé en deux colonnes selon `partitions`.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphLayoutDemo(Scene):
@@ -173,9 +178,11 @@ La seule particularité de `DiGraph` est `tip_config` dans `edge_config` :
 Le même graphe orienté rendu deux fois : la pointe par défaut contre une pointe agrandie d'un cran avec `tip_config={"tip_length": 0.3, "tip_width": 0.26}`.
 
 ```python
-from real_time_manim import Scene, DiGraph, Text, \
-    BLACK, YELLOW, GREY_B, BLUE_E, UP, DOWN, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DiGraphTipDemo(Scene):
@@ -239,10 +246,12 @@ Transforme un graphe networkx existant directement en `Graph`/`DiGraph` (`Graph.
 
 ```python
 import networkx as nx
+from real_time_manim import (
+    Scene, Graph, DiGraph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, RED, BLUE, BLUE_E, GREEN, ORANGE,
+    UP, DOWN, Write, FadeIn, Create,
+)
 
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, GREEN, UP, DOWN, \
-    Write, FadeIn, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FromNetworkxDemo(Scene):
@@ -255,19 +264,21 @@ class FromNetworkxDemo(Scene):
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.35)   # résumé des paramètres
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu par le bas
         nxg = nx.wheel_graph(7)   # graphe roue networkx : centre 0 plus anneau extérieur 1..6
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in range(7)}
         g = Graph.from_networkx(
             nxg,                                                 # le graphe networkx existant
             layout="spring", layout_config={"seed": 5},          # nom de la disposition et graine aléatoire
-            labels=True, label_fill_color=BLACK,                # paramètre « labels »
+            labels=labels,                                       # parameter "labels"
             vertex_config={"color": GREEN, "radius": 0.15},      # style commun des sommets
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=2.0)   #draw the whole graph
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : il construit d'abord un graphe roue à 7 sommets et 12 arêtes avec networkx (un point central plus un anneau extérieur de six points), puis le convertit en graphe manim en une étape avec `Graph.from_networkx(...)` : disposition spring (graine 5 fixant le résultat), petits sommets verts, étiquettes numériques noires. `Create` le dessine trait par trait.
+Ce que fait ce code : il construit d'abord un graphe roue à 7 sommets et 12 arêtes avec networkx (un point central plus un anneau extérieur de six points), puis le convertit en graphe manim en une étape avec `Graph.from_networkx(...)` : disposition spring (graine 5 fixant le résultat), petits sommets verts, petites étiquettes numériques noires pour 0–6 ; `g.move_to(DOWN * 0.65)` décale tout le graphe vers le bas pour que les chiffres ne serrent ni les sommets voisins ni l'en-tête. `Create` le dessine trait par trait.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/01-Graph-and-DiGraph-from_networkx.mp4" controls width="560"></video>
 

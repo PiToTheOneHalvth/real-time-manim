@@ -42,7 +42,6 @@ Un wrapper d'animation pour la mise à l'échelle sur place (équivalent à `App
 Exemple propre à cette page (`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`) : d'abord `sq.save_state()`, puis utilisation de `.animate` pour rendre le carré violet et l'agrandir, et `Restore` avec `run_time` / `rate_func` le remet en place ; `ScaleInPlace` utilise les deux facteurs non par défaut 1.8 / 0.6 pour montrer l'agrandissement et la réduction sur place.
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace ne figurent pas dans la liste d'export de RTM ; importez-les depuis real_time_manim avec le ManimCE fourni ; testé et fonctionnel
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # paramètre win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Ce que fait ce code : il construit d'abord un carré bleu et appelle `save_state()` tant qu'il est encore « normal » ; puis utilise `.animate` pour le rendre violet et l'agrandir de 1.8x (la phase de dégradation) ; puis un seul `Restore(sq)` ramène le carré à sa taille, sa couleur et sa position archivées. Le troisième segment utilise `ScaleInPlace` sur un texte vert, d'abord en l'agrandissant de 1.8x puis en le réduisant à 0.6x — le facteur est écrit directement dans l'argument, si bien que vous ne calculez jamais vous-même la taille cible.

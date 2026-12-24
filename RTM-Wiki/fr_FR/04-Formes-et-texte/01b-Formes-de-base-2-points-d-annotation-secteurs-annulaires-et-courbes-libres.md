@@ -47,8 +47,13 @@ def __init__(self, width: float = 2, height: float = 1,
 De gauche à droite, il compare d'abord `AnnotationDot` avec le `Dot` par défaut (lequel est « le point d'emphase » saute aux yeux) ; au milieu, il place un `LabeledDot` dont le rayon s'adapte à son étiquette et un autre avec un `radius` manuel ; à droite, il dessine deux ellipses, une plate et une haute, à l'aide de `width` / `height`.
 
 ```python
-from real_time_manim import Scene, AnnotationDot, LabeledDot, Ellipse, Dot, Text, \
-    PURPLE, TEAL, YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, AnnotationDot, LabeledDot, Ellipse, AnnularSector, Sector, Annulus,
+    CubicBezier, ArcPolygon, ArcPolygonFromArcs, ArcBetweenPoints, Dot, Text,
+    ORANGE, RED, GREEN, BLUE, TEAL, PURPLE, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DotsEllipseDemo(Scene):
@@ -157,10 +162,13 @@ Courbes dessinées à la main et polygones à arcs :
 La rangée du haut comporte trois formes remplies de gauche à droite : un `AnnularSector` avec rayon intérieur et extérieur réglables, un `Sector` de diagramme circulaire et un `Annulus` en forme de beignet ; la rangée du bas comporte trois « lignes » : une `CubicBezier` en forme de S tirée depuis quatre points, un `ArcPolygon` dont les trois sommets sont reliés par des bords courbés de `PI/6`, et un `ArcPolygonFromArcs` constitué de deux arcs joints bout à bout.
 
 ```python
-from real_time_manim import Scene, AnnularSector, Sector, Annulus, CubicBezier, \
-    ArcPolygon, ArcPolygonFromArcs, ArcBetweenPoints, Text, \
-    ORANGE, RED, GREEN, BLUE, TEAL, PURPLE, YELLOW, GREY_B, \
-    UP, DOWN, LEFT, RIGHT, PI, TAU, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, AnnotationDot, LabeledDot, Ellipse, AnnularSector, Sector, Annulus,
+    CubicBezier, ArcPolygon, ArcPolygonFromArcs, ArcBetweenPoints, Dot, Text,
+    ORANGE, RED, GREEN, BLUE, TEAL, PURPLE, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SectorsDemo(Scene):

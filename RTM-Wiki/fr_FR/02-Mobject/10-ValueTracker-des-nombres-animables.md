@@ -41,8 +41,10 @@ def increment_value(d_value: float) -> Self
 Un affichage en haut montre la valeur du tracker en temps réel : animer 0→5, animer -2, `+= 2` pour changer instantanément ; puis divers résultats arithmétiques sont affichés (tous sont de **nouveaux objets**).
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
@@ -92,8 +94,10 @@ def interpolate(mobject1: Mobject, mobject2: Mobject, alpha: float,
 Après une animation vers 4, `interpolate(ValueTracker(0), ValueTracker(2), 0.5)` fixe instantanément la valeur à 1.0 (le point milieu de 0 et 2) — l'affichage saute en une seule image.
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP, straight_path
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -142,8 +146,10 @@ def ComplexValueTracker(value: float = 0, **kwargs: Any) -> None
 En partant de `ComplexValueTracker(-2 + 1j)`, un point bleu suit directement `ct.points` via un updater ; `animate.set_value(3 + 2j)` déplace le point en douceur de (-2, 1) à (3, 2).
 
 ```python
-from real_time_manim import Scene, Dot, ComplexValueTracker, \
-    BLUE
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
@@ -169,7 +175,7 @@ class ComplexDemo(Scene):
 
 Ce que fait ce code : `ComplexValueTracker(-2 + 1j)` stocke sa valeur dans les coordonnées de points sous la forme `[real, imaginary, 0]`, et l'updater du point bleu appelle directement `move_to(ct.points)` — le nombre complexe est littéralement la coordonnée à l'écran.
 
-`ct.animate.set_value(3 + 2j)` entraîne la partie réelle de -2 à 3 et la partie imaginaire de 1 à 2 en 1 seconde, et le point bleu vole en douceur vers le haut et la droite le long d'une ligne droite ; une fois le changement de valeur terminé, le suivi est arrêté et `ct.get_value()` (`3+2j`) est affiché.
+`ct.animate.set_value(3 + 2j)` entraîne la partie réelle de -2 à 3 et la partie imaginaire de 1 à 2 en 1,7 seconde, et le point bleu vole en douceur vers le haut et la droite le long d'une ligne droite ; une fois le changement de valeur terminé, le suivi est arrêté et `ct.get_value()` (`3+2j`) est affiché.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/10-ValueTracker-complex.mp4" controls width="560"></video>
 

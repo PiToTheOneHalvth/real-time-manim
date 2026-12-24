@@ -22,9 +22,11 @@ GenericGraph.__getitem__(k: Hashable | tuple[Hashable, Hashable]) -> Mobject
 Quatre sommets sur un anneau : d'abord `g[2].animate.shift(...)` déplace le sommet 2 (ses arêtes suivent automatiquement), puis `g[(1, 2)].animate.set_stroke(...)` épaissit l'arête (1,2) et la colore en orange.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetItemDemo(Scene):
@@ -36,20 +38,22 @@ class GetItemDemo(Scene):
         lab = Text("g[2].animate.shift(...)   g[(1,2)].animate.set_stroke(...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # étiquette de signature
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu depuis le bas
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4]}
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1)],   # quatre sommets sur un anneau
-            layout="circular", layout_scale=2.2,             # disposition circulaire
-            labels=True, label_fill_color=BLACK,             # étiquettes numériques des sommets
+            layout="circular", layout_scale=1.9,             # disposition circulaire
+            labels=labels,                                   # numeric vertex labels
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.5)   #draw the whole graph
-        win.play(g[2].animate.shift(UP + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
+        win.play(g[2].animate.shift(UP * 0.6 + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
         win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=1.0)   #param "k": thicken and recolour edge (1,2)
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : il dessine d'abord le graphe en anneau à quatre sommets trait par trait, puis déplace le sommet 2 d'un cran vers le haut-gauche — les quatre arêtes, chacune portant un updater, suivent automatiquement leurs extrémités.
+Ce que fait ce code : il dessine d'abord le graphe en anneau à quatre sommets trait par trait (petites étiquettes numériques noires, tout le graphe décalé vers le bas de 0,65 pour laisser de la place en haut), puis déplace le sommet 2 d'un court pas vers le haut-gauche (`UP * 0.6 + LEFT`) — les quatre arêtes, chacune portant un updater, suivent automatiquement leurs extrémités tandis que le sommet 2 reste sous l'en-tête.
 
 Ensuite, il épaissit l'arête `(1, 2)` à une largeur de 8 et la colore en orange, montrant que les arêtes peuvent être indexées précisément et animées individuellement.
 
@@ -89,9 +93,11 @@ GenericGraph.add_edges(*edges: tuple[Hashable, Hashable], edge_type: type[Mobjec
 Le graphe en anneau à trois sommets et deux arêtes fait d'abord pousser une arête reliée au nouveau sommet 4, puis ajoute un sommet isolé 5, et enfin relie 4 et 5.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphAddDemo(Scene):
@@ -153,9 +159,11 @@ Supprimer un sommet supprime aussi toutes les arêtes qui y sont reliées ; supp
 Quatre sommets sur un anneau plus une corde `(1, 3)` : d'abord `remove_edges((1, 3))` supprime uniquement la corde (elle disparaît en fondu d'un bloc), puis `remove_vertices(4)` supprime le sommet 4 (ses deux arêtes disparaissent avec lui).
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphRemoveDemo(Scene):
@@ -209,12 +217,14 @@ Applique un `move_to` à chaque sommet vers sa nouvelle position selon la nouvel
 
 #### Exemple : change_layout transforme la disposition de façon répétée
 
-Un graphe en anneau à cinq sommets enchaîne deux transformations de disposition : une répartition force-directed `"spring"` (graine 7 fixée), puis un dictionnaire de coordonnées écrit à la main `{1: [-3.2, 0, 0], ...}` les alignant horizontalement.
+Un graphe en anneau à cinq sommets enchaîne deux transformations de disposition : une répartition force-directed `"spring"` (graine 7 fixée, centrée sur `[0, -0.85]`), puis un dictionnaire de coordonnées écrit à la main `{1: [-3.2, -0.85, 0], ...}` les alignant horizontalement. De petites étiquettes noires et le décalage vertical `-0.85` dans les dispositions initiale, spring et manuelle gardent tout à l'écart des deux lignes d'en-tête.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphChangeLayoutDemo(Scene):
@@ -231,17 +241,20 @@ class GraphChangeLayoutDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # étiquette de signature sur deux lignes
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # l'étiquette apparaît en fondu depuis le bas
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5], [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)],   # cinq sommets sur un anneau
             layout="circular", layout_scale=2.2,   # disposition circulaire initiale
-            labels=True, label_fill_color=BLACK,   # étiquettes numériques des sommets
+            layout_config={"center": [0, -0.85]},   # move the layout centre down, clear of the two header lines
+            labels=labels,                         # numeric vertex labels
         )
         win.play(Create(g), run_time=1.2)   # dessine tout le graphe trait par trait
-        win.play(g.animate.change_layout("spring", layout_config={"seed": 7}),   # paramètre "layout"
+        win.play(g.animate.change_layout("spring", layout_config={"seed": 7, "center": [0, -0.85]}),   # parameter "layout"
                  run_time=1.7)   # chaque sommet se déplace vers la nouvelle disposition, les arêtes suivent
         win.play(g.animate.change_layout(
-            {1: [-3.2, 0, 0], 2: [-1.6, 0, 0], 3: [0, 0, 0],   # un dictionnaire de coordonnées écrit à la main est aussi une disposition valide
-             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.7)   # cette fois, aligne les cinq sommets horizontalement
+            {1: [-3.2, -0.85, 0], 2: [-1.6, -0.85, 0], 3: [0, -0.85, 0],   # a hand-written coordinate dict is a valid layout too
+             4: [1.6, -0.85, 0], 5: [3.2, -0.85, 0]}), run_time=1.7)   # this time line up the five vertices horizontally
         win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```

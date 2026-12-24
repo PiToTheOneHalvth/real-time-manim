@@ -53,16 +53,12 @@ Plan polaire : cercles concentriques = graduations de rayon, droites radiales = 
 `PolarPlane(size=6)` étiquette les angles en fractions de π, `add_coordinates()` ajoute les nombres de graduation ; `plot_polar_graph(lambda th: 2*sin(5θ))` dessine une rose à cinq pétales.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class PolarDemo(Scene):
     def construct(self):
@@ -138,16 +134,12 @@ Système de coordonnées 3D (la version 3D de `Axes`) : axes x/y/z + conversion 
 Après avoir configuré les graduations sur `ThreeDAxes`, placez deux points de l'espace `c2p(1,1,2)` / `c2p(-2,2,-3)` ; `move_camera(theta=-0.6, phi=1.1)` fait tourner vers une vue 3D et la différence de profondeur entre les deux points devient immédiatement visible.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class ThreeDAxesDemo(ThreeDScene):
     def construct(self):
@@ -204,16 +196,12 @@ Ce que fait ce code :
 Tracez `sin(u)*cos(v)` sur les mêmes `ThreeDAxes` ; `resolution=(12, 12)` garde les facettes bien visibles ; enfin `move_camera` tourne vers une vue 3D pour montrer l'ondulation.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, ThreeDScene, ThreeDAxes, PolarPlane, Dot, MathTex, Text, VGroup, np,
     YELLOW, TEAL, BLUE, ORANGE, RED, GREEN, GREY_B, UP, DOWN, RIGHT, UR, TAU,
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SurfaceDemo(ThreeDScene):
     def construct(self):

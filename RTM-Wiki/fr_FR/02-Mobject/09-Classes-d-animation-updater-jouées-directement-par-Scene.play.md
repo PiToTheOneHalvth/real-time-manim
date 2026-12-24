@@ -25,10 +25,13 @@ def UpdateFromFunc(mobject: Mobject, update_function: Callable[[Mobject], Any],
 Un point jaune traverse l'écran. Dans le second play, le point revient en arrière et `UpdateFromFunc(lab, follow)` maintient l'étiquette **juste au-dessus du point**, en affichant sa coordonnée x en temps réel — le callback s'arrête dès que l'animation se termine.
 
 ```python
-from real_time_manim import Scene, Dot, DecimalNumber, \
-    WHITE, YELLOW, UP, LEFT, RIGHT, UpdateFromFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromFunc
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateFromFuncDemo(Scene):
     def construct(self):
@@ -87,10 +90,13 @@ def UpdateFromAlphaFunc(mobject: Mobject, update_function: Callable[[Mobject, An
 Un carré bleu se déplace du centre vers la droite en 1 seconde pendant que sa couleur interpole du bleu au rouge selon `alpha` — la progression elle-même provient de l'argument `alpha` et est une valeur définie à chaque image.
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, RIGHT, UpdateFromAlphaFunc
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import UpdateFromAlphaFunc, interpolate_color
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class UpdateAlphaDemo(Scene):
     def construct(self):
@@ -141,10 +147,13 @@ def MaintainPositionRelativeTo(mobject: Mobject, tracked_mobject: Mobject,
 Un petit cercle violet se trouve d'abord au-dessus d'un carré vert ; jouer `MaintainPositionRelativeTo(sat, ref)` en même temps qu'un déplacement du carré vers la droite conserve le décalage, de sorte que le cercle se déplace comme un satellite.
 
 ```python
-from real_time_manim import Scene, Square, Circle, \
-    GREEN, PURPLE, UP, LEFT, RIGHT, MaintainPositionRelativeTo
+from real_time_manim import (
+    Scene, Square, Circle, Dot, DecimalNumber, Text,
+    BLUE, RED, GREEN, GREY_B, YELLOW, PURPLE, WHITE,
+    UP, DOWN, LEFT, RIGHT, FadeIn, interpolate_color,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim import MaintainPositionRelativeTo
+from real_time_manim import UpdateFromFunc, UpdateFromAlphaFunc, MaintainPositionRelativeTo
 
 class MaintainDemo(Scene):
     def construct(self):

@@ -60,9 +60,11 @@ Tangentes et angles droits :
 La colonne de gauche comporte quatre lignes de haut en bas : la ligne droite par défaut, un arc courbé à partir des mêmes extrémités avec `path_arc=0.6`, et une ligne pointillée sarcelle avec `dash_length=0.15` ; en haut à droite, un arc porte une tangente rouge en son milieu, et en bas à droite, deux `Elbow` sont dessinés avec `angle=0` et `angle=PI/2`.
 
 ```python
-from real_time_manim import Scene, Line, DashedLine, TangentLine, Elbow, Arc, Text, \
-    BLUE, YELLOW, ORANGE, TEAL, GREEN, RED, GREY_B, UP, DOWN, PI, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, DashedLine, TangentLine, Elbow, Arc, Arrow, Vector, DoubleArrow,
+    Text, BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, PURPLE, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, UR, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LinesDemo(Scene):
@@ -157,9 +159,11 @@ Quatre groupes de flèches :
 - deux `Vector` en dessous, celui de droite étiquetant `(2, 1)` à côté de son extrémité avec `coordinate_label()`.
 
 ```python
-from real_time_manim import Scene, Arrow, Vector, DoubleArrow, Text, \
-    BLUE, RED, GREEN, TEAL, PURPLE, YELLOW, WHITE, GREY_B, UP, DOWN, UR, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, DashedLine, TangentLine, Elbow, Arc, Arrow, Vector, DoubleArrow,
+    Text, BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, PURPLE, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, UR, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowsDemo(Scene):

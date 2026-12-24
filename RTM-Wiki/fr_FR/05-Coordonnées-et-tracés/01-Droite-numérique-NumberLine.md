@@ -57,8 +57,11 @@ def __init__(self, x_range: Sequence[float] | None = None, length: float | None 
 Les quatre paramètres les plus utilisés en une seule fois : plage de données `[-4,4]`, longueur totale `8`, avec une flèche et avec des nombres ; le point rouge se déplace le long de l'axe grâce à `n2p`.
 
 ```python
-from real_time_manim import Scene, NumberLine, Dot, Text, \
-    YELLOW, RED, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NumberLineBasicDemo(Scene):
@@ -116,8 +119,11 @@ Une droite numérique spécialisée pour l'intervalle `[0, 1]` ; c'est une sous-
 Les valeurs par défaut fonctionnent immédiatement : 0~1 remplissant 10 unités, un pas de graduation de 0,1, des étiquettes à une décimale et des graduations allongées aux deux extrémités.
 
 ```python
-from real_time_manim import Scene, UnitInterval, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, NumberLine, UnitInterval, Dot, Text, VGroup,
+    YELLOW, RED, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class UnitIntervalDemo(Scene):

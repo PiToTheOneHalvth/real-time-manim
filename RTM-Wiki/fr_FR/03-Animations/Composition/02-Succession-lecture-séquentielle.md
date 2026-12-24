@@ -29,8 +29,12 @@ Hérite de `Succession(AnimationGroup)`, source `animation/composition.py`. **Un
 Trois carrés sont alignés, et un seul `play` planifie les quatre segments « move → move → blanc `Wait` → recoloriage » dans la chronologie séquentielle.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREEN, GREY_B, RED, YELLOW, \
-    UP, DOWN, LEFT, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
@@ -71,8 +75,12 @@ Les quatre segments sont rassemblés dans un seul `play` ; un seul petit segment
 Deux cercles montent l'un après l'autre ; le `rate_func=smooth` au niveau du groupe s'applique à toute la chronologie séquentielle.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, RED, BLUE, GREY_B, YELLOW, UP, \
-    DOWN, LEFT, RIGHT, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):

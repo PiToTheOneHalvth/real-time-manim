@@ -42,7 +42,6 @@ FadeToColor(mobject, color, **kwargs)
 Exemple propre à la page (`../../../en_US/03-Animations/Transforms/assets/RTM code/03b-Shrink-and-Recolor.py`) : après que `ShrinkToCenter` a effondré l'objet vers le centre, une ligne `self.remove(word)` suit immédiatement (ce qui montre que ce n'est pas un suppresseur) ; `FadeToColor` fait passer le même texte en fondu vers deux couleurs cibles différentes (blanc → rouge → jaune).
 
 ```python
-import os
 
 from real_time_manim import (
     GREY_B,
@@ -57,7 +56,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    FadeToColor, ShrinkToCenter,
 )
 # ShrinkToCenter / FadeToColor ne figurent pas dans la liste d'export de RTM ; importez-les depuis real_time_manim avec le ManimCE fourni ; testé et fonctionnel
 from real_time_manim import FadeToColor, ShrinkToCenter
@@ -68,7 +66,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03b_Shrink_and_Recolor(Scene):
@@ -103,13 +100,6 @@ class Page_03b_Shrink_and_Recolor(Scene):
         win.play(Wait(0.9))
         win.play(FadeOut(VGroup(title, lab2, msg)), run_time=1.2)
         win.close()                                 # paramètre win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03b_Shrink_and_Recolor,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03b-Shrink-and-Recolor.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Ce que fait ce code : le premier segment écrit `Bye`, puis joue `ShrinkToCenter` — le texte est réduit à 0 autour de son propre centre et disparaît ; la ligne `self.remove(word)` qui suit illustre le fait que « ce n'est pas un suppresseur » : sans cette ligne, l'objet resterait dans la scène en occupant de la place.

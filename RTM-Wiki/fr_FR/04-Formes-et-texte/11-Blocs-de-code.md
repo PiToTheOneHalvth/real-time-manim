@@ -30,9 +30,6 @@ Renvoie un `Code` (un `VGroup` : l’arrière-plan et chaque ligne de texte), qu
 #### Exemple : langage / numéros de ligne / tabulations / style d’arrière-plan / jeu de couleurs / les deux configs
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Code, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -40,7 +37,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class CodeDemo(Scene):
     def construct(self):
@@ -62,7 +60,6 @@ class CodeDemo(Scene):
         c2.scale(0.75).move_to([-3.6, -1.9, 0])
         cap2 = Text("tab_width=8, numbering from 10", font_size=18, color=GREY_B).next_to(c2, UP, buff=0.3)
         win.play(Write(c2), FadeIn(cap2), run_time=1.3)
-        win.play(Write(c2), FadeIn(cap("tab_width=8, line numbers from 10", c2)), run_time=0.7)
 
         # —— background="window" + formatter_style : un arrière-plan de style fenêtre et un jeu de couleurs ——
         c3 = Code(code_string="x = [1, 2, 3]\nprint(sum(x))",
@@ -112,9 +109,6 @@ C’est une **méthode de classe** : appelez-la directement avec `Code.get_style
 #### Exemple : lister les 6 premiers + le même code dans trois jeux de couleurs
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Code, Text, VGroup,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B,
@@ -122,7 +116,8 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class StylesDemo(Scene):
     def construct(self):

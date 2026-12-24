@@ -47,8 +47,11 @@ La version générale derrière les deux méthodes ci-dessus : trace une ligne d
 Trois types de lignes de repère tracées l'une après l'autre sur le même système de coordonnées : une ligne verticale bleue en pointillés depuis l'axe des x jusqu'à un point, une paire grise de lignes horizontale et verticale, et une ligne verte **pleine** depuis l'axe des y jusqu'à un point (la version générale avec `line_func=Line`).
 
 ```python
-from real_time_manim import Scene, Axes, Dot, Line, Text, \
-    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GuideLinesDemo(Scene):
@@ -116,8 +119,11 @@ Trace un graphique linéaire à partir de **points de données discrets** (et no
 Quatre points de données discrets reliés en une polyligne dorée (épaisseur de trait 4), puis les points aux sommets apparaissent en fondu — le « coin » entre les deux segments est le point de données lui-même.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, GOLD_E, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LineGraphDemo(Scene):

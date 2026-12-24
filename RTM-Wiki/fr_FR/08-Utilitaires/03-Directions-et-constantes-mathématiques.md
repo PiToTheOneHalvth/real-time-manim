@@ -30,9 +30,13 @@ Les deux exemples — construction des directions et division du cercle — ont 
 Un point marque l'origine ; les quatre flèches cardinales sont tracées droite → haut → gauche → bas à tour de rôle, puis les quatre flèches diagonales apparaissent en fondu toutes à la fois ; la remarque en bas explique comment les diagonales sont construites et la signification sur l'axe Z de `IN` / `OUT`.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Arrow, BLUE, GREEN, RED, \
-    ORANGE, PURPLE, YELLOW, GREY_B, WHITE, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    UL, UR, DL, DR, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class DirectionDemo(Scene):
@@ -90,9 +94,13 @@ Ce que fait ce code : il place un point blanc à l'origine étiqueté « ORIGIN 
 La moitié gauche utilise `compass_directions(8, start_vect=RIGHT)` pour placer 8 points de direction régulièrement espacés sur un cercle auxiliaire (le 0e est marqué comme direction de départ) ; la moitié droite superpose trois arcs de même centre — `TAU` (tour complet), `PI` (demi-tour) et `45 * DEGREES` (un arc de 45°) — et liste les trois valeurs en dessous.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Circle, Arc, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, PI, TAU, DEGREES, \
-    compass_directions, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Arrow, Circle, Arc,
+    BLUE, GREEN, RED, ORANGE, PURPLE, YELLOW, GREY_B, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UL, UR, DL, DR,
+    PI, TAU, DEGREES, compass_directions,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CompassMathDemo(Scene):

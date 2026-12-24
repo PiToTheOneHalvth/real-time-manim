@@ -38,9 +38,11 @@ Le même champ rendu deux fois. Le premier segment utilise la coloration par dé
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, \
-    RED, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowVectorFieldDemo(Scene):
@@ -71,12 +73,13 @@ class ArrowVectorFieldDemo(Scene):
                 func,                                   # paramètre "func"
                 x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # grille d'échantillonnage
             )
+        vf.shift(DOWN * 0.75)   # shift the field down, so the top arrows clear the parameter caption
         win.play(FadeIn(vf), run_time=1.5)   # tout le champ de flèches apparaît en fondu
         win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : il construit une fonction de champ position→vecteur avec `sin`/`cos` et échantillonne une flèche par unité sur une grille couvrant `x∈[-4,4]`, `y∈[-2.5,2.5]`.
+Ce que fait ce code : il construit une fonction de champ position→vecteur avec `sin`/`cos` et échantillonne une flèche par unité sur une grille couvrant `x∈[-4,4]`, `y∈[-2.5,2.5]` ; `vf.shift(DOWN * 0.75)` décale tout le champ vers le bas pour que la rangée supérieure de flèches laisse un espace sous le titre d'en-tête.
 
 Le premier segment utilise le comportement par défaut du constructeur : les flèches forment un dégradé bleu-vert-jaune-rouge selon la norme, avec des longueurs compressées par la sigmoïde.
 
@@ -128,9 +131,11 @@ Un champ semi-transparent en arrière-plan ; le point rouge est d'abord poussé 
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Line, ArrowVectorField, \
-    RED, ORANGE, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class NudgeDemo(Scene):
@@ -144,13 +149,13 @@ class NudgeDemo(Scene):
                  font_size=26, color=GREY_B),
             Text("dot.add_updater(vf.get_nudge_updater(speed=1))",
                  font_size=26, color=GREY_B),
+            Text("red dot flows along the arrows; orange line = one step", font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # libellé de signature sur deux lignes
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # le libellé apparaît en fondu depuis le bas
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # fonction du champ
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1], y_range=[-3.3, 0.7, 0.8],
                               opacity=0.4)   # un champ semi-transparent en arrière-plan
-        vf.scale(0.8).move_to(DOWN * 0.45)   #scale down and move down, clear of the header
-        dot = Dot(radius=0.12, color=RED).move_to([-3.5, -1.4, 0])   # point de départ
+        dot = Dot(radius=0.12, color=RED).move_to([1.5, -2.2, 0])   # starting point where the arrows point up-left
         win.play(FadeIn(vf), FadeIn(dot), run_time=1.0)   # le champ et le point rouge apparaissent en fondu
         start = dot.get_center().copy()   # mémorise le point de départ
         vf.nudge(dot, dt=1, substeps=20)   # paramètres "dt" / "substeps" : une grande étape RK4 (instantanée, sans animation)
@@ -158,17 +163,17 @@ class NudgeDemo(Scene):
         win.play(Create(step), run_time=0.9)   # le segment orange marque le déplacement d'un pas
         win.play(Wait(0.8))   # attend 0,4.6 s
         dot.add_updater(vf.get_nudge_updater(speed=1))   # paramètre "speed" : passage à un écoulement continu le long du champ
-        win.play(Wait(3.2))   # le point rouge s'écoule le long du champ pendant 3.2 secondes
+        win.play(Wait(2.0))   # le point rouge s'écoule le long du champ pendant 3.2 secondes
         dot.clear_updaters()   # détache l'updater ; le point s'arrête
         win.play(Wait(1.6))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : une grille de flèches avec `opacity=0.4` en arrière-plan, avec un point rouge dans le coin inférieur gauche.
+Ce que fait ce code : une grille de flèches avec `opacity=0.4` en arrière-plan, décalée vers le bas avec `y_range=[-3.3, 0.7, 0.8]` pour laisser la place aux trois lignes d'en-tête ; le point rouge est placé à `[1.5, -2.2]`, où les flèches pointent régulièrement vers le haut-gauche, ce qui rend le flux facile à suivre.
 
-`vf.nudge(dot, dt=1, substeps=20)` est **ponctuel** : le point saute directement à la nouvelle position, c'est pourquoi le code dessine manuellement un segment orange depuis le point de départ pour marquer le déplacement de cette étape.
+`vf.nudge(dot, dt=1, substeps=20)` est **ponctuel** : le point saute le long des flèches directement vers la nouvelle position en haut à gauche, c'est pourquoi un segment orange est dessiné manuellement depuis le point de départ pour marquer le déplacement de cette étape.
 
-Ensuite, `add_updater(vf.get_nudge_updater(speed=1))` bascule en mode continu ; le point rouge serpente le long des lignes de courant pendant 2 secondes, et un seul appel à `clear_updaters()` le fige.
+Ensuite, `add_updater(vf.get_nudge_updater(speed=1))` bascule en mode continu ; le point rouge continue de suivre les mêmes lignes de courant vers le haut-gauche (dans le sens des flèches et sans jamais sortir de l'image), et un seul appel à `clear_updaters()` le fige.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-nudge.mp4" controls width="560"></video>
 
@@ -180,17 +185,19 @@ Ensuite, `add_updater(vf.get_nudge_updater(speed=1))` bascule en mode continu ; 
 
 ### start_submobject_movement / stop_submobject_movement — dérive du groupe
 
-Appelez `start_submobject_movement(speed=1.5)` sur un `ArrowVectorField` entier (`StreamLines` se comporte de la même manière) et chacune de ses flèches dérive individuellement le long du champ ; `stop_submobject_movement()` les fige à leurs positions actuelles.
+Appelez `start_submobject_movement(speed=...)` sur un `ArrowVectorField` entier (`StreamLines` se comporte de la même manière) et chacune de ses flèches dérive individuellement le long du champ ; `stop_submobject_movement()` les fige à leurs positions actuelles. L'exemple décale le champ vers le bas et utilise `speed=0.6`, ce qui garde la dérive sous les légendes et dans l'image.
 
 #### Exemple : dérive d'un groupe de sous-mobjects
 
-Une grille de flèches verte un peu plus espacée : après `start_submobject_movement(speed=1.5)`, toutes les flèches dérivent ensemble le long du champ pendant 2 secondes, puis `stop_submobject_movement()` les fige.
+Une grille de flèches verte un peu plus espacée (`y_range=[-2.6, 0.4, 1.0]`, décalée vers le bas dans son ensemble) : après `start_submobject_movement(speed=0.6)`, toutes les flèches dérivent ensemble le long du champ pendant 2 secondes, puis `stop_submobject_movement()` les fige.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, ArrowVectorField, \
-    GREEN, YELLOW, GREY_B, UP, DOWN, RIGHT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Line, ArrowVectorField,
+    RED, ORANGE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SubmobjectMoveDemo(Scene):
@@ -199,21 +206,21 @@ class SubmobjectMoveDemo(Scene):
         win.scene = self   # lie la scène manim nommée « self » à la fenêtre RTM nommée « win »
         title = Text("02-VectorField-submobjects", font_size=34, color=YELLOW).to_edge(UP)   # titre de la page
         win.play(Write(title), run_time=1.0)   # écrit le titre
-        lab = Text("vf.start_submobject_movement(speed=1.5) ... stop_...()",
+        lab = Text("vf.start_submobject_movement(speed=0.6) ... stop_...()",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # libellé de signature
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # le libellé apparaît en fondu depuis le bas
         func = lambda pos: np.sin(pos[1] / 2) * RIGHT + np.cos(pos[0] / 2) * UP   # fonction du champ
-        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.25, 2.25, 1.5],
+        vf = ArrowVectorField(func, x_range=[-4, 4, 1.5], y_range=[-2.6, 0.4, 1.0],
                               color=GREEN)   # une grille de flèches verte un peu plus espacée
         win.play(FadeIn(vf), run_time=1.0)   # tout le champ de flèches apparaît en fondu
-        vf.start_submobject_movement(speed=1.5)   # paramètre "speed" : toutes les flèches dérivent ensemble le long du champ
-        win.play(Wait(3.2))   # dérive pendant 3.2 secondes
+        vf.start_submobject_movement(speed=0.6)   # paramètre "speed" : toutes les flèches dérivent ensemble le long du champ
+        win.play(Wait(2.0))   # dérive pendant 3.2 secondes
         vf.stop_submobject_movement()   # arrête à la position actuelle
-        win.play(Wait(1.6))   # attend 0,1.6 s
+        win.play(Wait(2.8))   # attend 0,1.6 s
         win.close()   # ferme la fenêtre RTM
 ```
 
-Ce que fait ce code : il élargit le pas de la grille à 1.5 et colore tout le champ en vert, ce qui donne un ensemble clairsemé de flèches. `start_submobject_movement(speed=1.5)` attache un updater d'écoulement le long du champ à **chaque flèche**, si bien qu'en 2 secondes tout le champ dérive à l'unisson comme soufflé par le vent, et un seul appel à `stop_submobject_movement()` les fige toutes.
+Ce que fait ce code : il élargit le pas de la grille à 1.5 et colore tout le champ en vert, ce qui donne un ensemble clairsemé de flèches. `start_submobject_movement(speed=0.6)` attache un updater d'écoulement le long du champ à **chaque flèche**, si bien qu'en 2 secondes tout le champ dérive à l'unisson comme soufflé par le vent, et un seul appel à `stop_submobject_movement()` les fige toutes.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02-Vector-Fields-and-Streamlines-submobject.mp4" controls width="560"></video>
 

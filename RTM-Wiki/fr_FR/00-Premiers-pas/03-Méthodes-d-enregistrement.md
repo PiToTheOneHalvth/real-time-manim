@@ -22,9 +22,9 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène à la fenêtre
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1.7 seconde
+        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1 seconde
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # déplace le cercle vers la droite
-        win.play(Wait(0.5))   # attend 0,0.5 seconde
+        win.play(Wait(0.5))   # attend 0,5 seconde
         win.close()   # ferme la fenêtre
 
 fast_record_scene(Demo, "demo.mp4")# exporte vers demo.mp4 dans le répertoire du projet
@@ -57,9 +57,9 @@ class Demo(Scene):
         win = MLWindow(1920, 1080)   # crée une fenêtre RTM
         win.scene = self   # lie la scène à la fenêtre
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1.7 seconde
+        win.play(FadeIn(circle), run_time=1.0)   # fait apparaître un cercle en fondu sur 1 seconde
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # déplace le cercle vers la droite
-        win.play(Wait(0.5))   # attend 0,0.5 seconde
+        win.play(Wait(0.5))   # attend 0,5 seconde
         win.close()   # ferme la fenêtre
 
 record_scene(Demo, "demo_live.mp4")# ouvre la fenêtre et joue en direct, en enregistrant vers demo_live.mp4
@@ -67,11 +67,11 @@ record_scene(Demo, "demo_live.mp4")# ouvre la fenêtre et joue en direct, en enr
 
 **Ce que vous verrez** : une vraie fenêtre s'ouvre et joue l'animation jusqu'au bout (`[Record] Recording to ... at 60 fps` au début, `[Record] Captured N frames in X.Xs ... encoding ...` à la fin). La durée du mp4 enregistré correspond à la lecture réelle.
 
-> Remarque : `record_scene` capture **image par image** — le thread de rendu lit le framebuffer une fois par image dessinée et l'envoie directement à l'encodeur ; le nombre d'images correspond donc au rendu hors ligne (mesuré sur cette machine : 114 images / 1,90 s). Il faut une fenêtre visible ; pour une sortie exacte et reproductible sans fenêtre, utilisez `fast_record_scene`.
+> Remarque : `record_scene` capture **image par image** — le thread de rendu lit le framebuffer une fois par image dessinée et l'envoie directement à l'encodeur ; le nombre d'images correspond donc au rendu hors ligne (mesuré sur cette machine : 150 images / 2,50 s, la même durée que le clip hors ligne ci-dessus). Il faut une fenêtre visible et la lecture se fait en temps réel ; pour une sortie exacte et sans tête, utilisez `fast_record_scene`.
 
 ## 3. `FramePreview` — aperçu image par image (navigation, sans vidéo)
 
-Ouvre une **fenêtre statique + une barre de contrôle** qui, par défaut, ne joue rien. Saisissez un numéro d'image ou un temps quelconque dans la barre de contrôle et cette image apparaît **immédiatement** dans la fenêtre — pas de relecture depuis l'image 0, pas de pré-rendu de toute la vidéo.
+Ouvre une **fenêtre statique + une barre de contrôle** qui, par défaut, ne joue rien. Faites glisser le curseur (ou passez en mode saisie, tapez un numéro d'image ou un temps, ou saisissez au terminal) et cette image apparaît **immédiatement** dans la fenêtre — pas de relecture depuis l'image 0, pas de pré-rendu de toute la vidéo.
 
 Reprenez le fichier de la section 1, remplacez la dernière ligne `fast_record_scene(Demo, "demo.mp4")` par l'extrait ci-dessous (laissez la scène `Demo` telle quelle), et ajoutez un import en haut du fichier :
 
@@ -81,7 +81,7 @@ from real_time_manim import FramePreview   # à ajouter en haut du fichier
 FramePreview(Demo).run()   # ouvre la fenêtre d'aperçu image par image (curseur par défaut)
 ```
 
-**Ce que vous verrez** : une fenêtre vidéo avec une barre de contrôle juste en dessous (une barre de progression déplaçable + deux boutons Save PNG / Quit), et la barre de titre affiche `frame 0/150   t=0.000s` en direct. Faites glisser la barre de progression pour échantillonner n'importe quelle image ; passez en mode zone de texte (`controls="input"`, une zone de texte + Jump / Save PNG / Quit) pour saisir :
+**Ce que vous verrez** : une fenêtre vidéo avec une barre de contrôle monochrome aux arêtes nettes de 64 px juste en dessous (marque RTM blanc transparent, curseur carré, SAVE PNG blanc, QUIT sombre), et sa rangée inférieure affiche `Frame 0 / 150  ·  t = 0.000 s` en direct ainsi que la destination des PNG `SAVE → <out_dir>` à droite. Faites glisser le curseur pour échantillonner n'importe quelle image ; le mode curseur gère aussi le clavier (`←/→` pas à pas, `Space` lecture, `S` enregistrer le PNG, `Q` quitter). En mode zone de texte (`controls="input"`, une zone de texte + Jump / Save PNG / Quit) vous pouvez saisir :
 
 | Saisie | Signification |
 | --- | --- |
@@ -104,7 +104,7 @@ python -m real_time_manim.preview my_scene:Hello --at 300   # s'arrêter directe
 python -m real_time_manim.preview my_scene:Hello --controls input --pos 40,40
 ```
 
-`--out DIR` est le répertoire où `s` enregistre les PNG (par défaut `frames/`), `--fps` détermine la conversion entre numéros d'image et secondes, et `--quiet` réduit les impressions.
+`--out DIR` est le répertoire où `s` / `Save PNG` enregistre les PNG (par défaut `frames/`, relatif au répertoire courant ; la barre affiche le chemin résolu), `--fps` détermine la conversion entre numéros d'image et secondes, et `--quiet` réduit les impressions.
 
 Pour récupérer et enregistrer une image précise directement depuis un script (sans barre de contrôle), branchez le `FrameServer` qui se trouve derrière sur la scène `Demo` de la section 1 (là encore, ajoutez l'import en haut du fichier) :
 
@@ -112,7 +112,7 @@ Pour récupérer et enregistrer une image précise directement depuis un script 
 from real_time_manim import FrameServer   # à ajouter en haut du fichier
 
 fs = FrameServer(Demo)            # exécute construct() une fois, sans rien dessiner
-fs.save_frame(1.5, "frame_1.5.png")# enregistre l'image à 1,7.0 seconde en PNG (~10 ms, toute image est aussi rapide)
+fs.save_frame(1.5, "frame_1.5.png")# enregistre l'image à 1,5 seconde en PNG (~10 ms, toute image est aussi rapide)
 fs.close()
 ```
 

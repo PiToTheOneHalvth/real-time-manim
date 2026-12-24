@@ -79,7 +79,6 @@ win.play(UntypeWithCursor(text, cursor))
 Le clip de la page illustre TypeWithCursor (y compris le curseur clignotant deux fois après la fin) → UntypeWithCursor dans cet ordre, un segment chacun, avec chaque paramètre étiqueté à l'écran.
 
 ```python
-import os
 
 from real_time_manim import (
     GREEN,
@@ -103,7 +102,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  utilisé par __main__ en fin de fichier
 
 
 class Page_01b_Typing_with_a_Cursor(Scene):
@@ -185,11 +183,6 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Typing_with_a_Cursor,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Typing-with-a-Cursor.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Ce que fait ce code : deux segments, un pour la saisie en avant et un pour la suppression en inverse.

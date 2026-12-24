@@ -71,7 +71,6 @@ Exemple propre à cette page (`../../../en_US/03-Animations/Transforms/assets/RT
 - `CyclicReplace` fait tourner trois nombres à travers les emplacements les uns des autres.
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -109,7 +108,6 @@ from real_time_manim.vulkan_bind import (
     Wait,  # noqa: F401
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_04_Swapping_and_Copy_Transforms(Scene):
@@ -181,13 +179,6 @@ class Page_04_Swapping_and_Copy_Transforms(Scene):
         win.play(FadeOut(title), FadeOut(lab5),
                  FadeOut(c1), FadeOut(c2), FadeOut(c3), run_time=1.2)
         win.close()                                 # paramètre win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_04_Swapping_and_Copy_Transforms,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "04-Swapping-and-Copy-Transforms.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Ce que fait ce code : cinq segments illustrant cinq types de « permutation / copie ».

@@ -60,7 +60,7 @@ Autres sous-commandes (toutes non prises en charge) : **`manim cfg`** gère `man
 
 > Remarque : dans RTM, ce tableau n'est pas « rempli mais inopérant » — au contraire, **ces points d'entrée n'existent tout simplement pas** — la commande `manim` **n'est disponible que dans un environnement où ManimCE est installé séparément** (RTM lui-même ne la fournit pas : `real_time_manim/manim/` a `cli/` et `__main__.py` supprimés, et `pyproject.toml` n'a pas non plus de script console).
 >
-> Si seul RTM est installé, vous ne pouvez pas produire la commande `manim` ; après avoir installé ManimCE séparément, elle fonctionnera quand même, sauf que ce qui est rendu est l'image CE. Pour rendre avec RTM, écrivez un script Python qui appelle `fast_record_scene` / `record_scene`. Pour une comparaison visuelle des deux côtés, voir `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`.
+> Si seul RTM est installé, vous ne pouvez pas produire la commande `manim` ; après avoir installé ManimCE séparément, elle fonctionnera quand même, sauf que ce qui est rendu est l'image CE. Pour rendre avec RTM, écrivez un script Python qui appelle `fast_record_scene` / `record_scene` ; pour comparer les deux côtés, adaptez un exemple de `assets/RTM code/` à ManimCE et effectuez le rendu vous-même.
 
 ### Commande manim <-> appel RTM
 
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):

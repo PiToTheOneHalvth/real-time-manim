@@ -84,7 +84,7 @@ Ce que fait ce code : trois segments contrastés.
 > - une conclusion vérifiée par extraction d'images : les paramètres de constructeur `phi`/`theta`/`gamma`/`zoom` propres à `ThreeDCamera` **prennent bien effet** sous RTM et ManimCE (segment 1) ; ce qui est réellement « stocké mais inutilisé » est `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` du côté de `ThreeDScene`.
 > - malgré cela, dans l'usage quotidien, il reste préférable d'appeler explicitement `self.set_camera_orientation(...)` dans `construct` — cela ne dépend pas de la chaîne de constructeurs et c'est le plus direct et le plus facile à modifier.
 > - `shading_factor`/`default_distance` sont des paramètres morts en 0.21, donc ne vous embêtez pas à les régler.
-> - `MLWindow(w, h)` produit exactement la taille demandée ; une combinaison valide mais non testée imprime une ligne d’indication.
+> - `MLWindow(w, h)` produit la taille demandée ; une combinaison valide mais non testée imprime une ligne d’indication, et une taille hors limites lève `OutputFormatError`.
 
 ### Paramètres de vue de ThreeDCamera (get_* / set_* / get_value_trackers)
 
@@ -111,7 +111,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### Exemple : get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -185,7 +184,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### Exemple : add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -247,7 +245,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### Exemple : project_point / project_points, exponential_projection
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,

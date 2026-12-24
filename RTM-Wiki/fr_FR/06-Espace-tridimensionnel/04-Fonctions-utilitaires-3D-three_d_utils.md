@@ -26,12 +26,16 @@ Quatre fonctions d'interrogation de coin/extrémité : les coordonnées du coin 
 Prend une face d'un cube translucide, marque son coin de départ (sphère rouge) et son coin d'arrivée (sphère jaune), et affiche les extrémités du dégradé ainsi que les normales de départ/d'arrivée dans la console.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, Dot3D, Arrow3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_start_corner, get_3d_vmob_end_corner, \
-    get_3d_vmob_end_corner_index, \
-    get_3d_vmob_gradient_start_and_end_points, \
-    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CornersDemo(ThreeDScene):
@@ -99,9 +103,16 @@ Récupère la normale unitaire à n'importe quelle position via un index d'ancra
 Prend les ancrages de départ / milieu / arrivée d'une face latérale de cube et trace à chacun une flèche verte de normale perpendiculaire à la face.
 
 ```python
-from real_time_manim import ThreeDScene, Cube, VGroup, Arrow3D, Text, \
-    GREEN, GREY_B, YELLOW, UP, DOWN, DEGREES, \
-    get_3d_vmob_end_corner_index, get_3d_vmob_unit_normal
+from real_time_manim import (
+    ThreeDScene, Cube, VGroup, Dot3D, Arrow3D, Text,
+    GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, DEGREES,
+    get_3d_vmob_start_corner, get_3d_vmob_end_corner,
+    get_3d_vmob_end_corner_index,
+    get_3d_vmob_gradient_start_and_end_points,
+    get_3d_vmob_start_corner_unit_normal, get_3d_vmob_end_corner_unit_normal,
+    get_3d_vmob_unit_normal,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FaceNormalsDemo(ThreeDScene):

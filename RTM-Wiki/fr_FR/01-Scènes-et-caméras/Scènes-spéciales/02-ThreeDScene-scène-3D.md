@@ -34,21 +34,24 @@ Elle transmet à `set_camera_orientation` le dictionnaire de vue inclinée stock
 Sans rien passer, la vue de départ est en fait **de face** (`phi=0°`, `theta=0°` ; l'angle oblique classique n'apparaît pas de lui-même). Les deux paramètres de constructeur de vue sont stockés mais inutilisés — `default_angled_camera_orientation_kwargs` attend `set_to_default_angled_camera_orientation()` avant de s'appliquer, et en amont personne ne lit simplement `ambient_camera_rotation`.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # échange instantanément le texte de la légende du haut sans consommer de temps d'animation
-    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -119,21 +122,24 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 `set_camera_orientation` y arrive en une étape et `move_camera` glisse en douceur ; un seul exemple parcourt cinq points d'entrée — `phi`/`theta` → `gamma` → `zoom` → `frame_center` — et réinitialise tout à la fin.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # échange instantanément le texte de la légende du haut sans consommer de temps d'animation
-    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -211,21 +217,24 @@ def stop_3dillusion_camera_rotation(self) -> None:
 La rotation ambiante tourne régulièrement autour d'un axe, et pendant qu'elle tourne l'image doit être « en lecture » (sous RTM, cela signifie pendant `win.play(Wait(...))`) ; l'illusion 3D oscille légèrement autour de la vue courante.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # échange instantanément le texte de la légende du haut sans consommer de temps d'animation
-    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -291,8 +300,11 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 Deux objets dans la même scène : le titre utilise `fixed_in_frame` (position et orientation toutes deux verrouillées) et l'étiquette utilise `fixed_orientation` (orientation seule) ; après une orbite, elles sont libérées et redeviennent aussitôt des objets 3D ordinaires.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
@@ -329,14 +341,6 @@ class FixedDemo(ThreeDScene):
         self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # orbite encore : les deux objets redeviennent des objets 3D ordinaires et s'inclinent avec la vue
         win.play(Wait(1.6))   # pause de 0,1.6 s et termine
         win.close()   # ferme la fenêtre RTM
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
 ```
 
 Ce que fait ce code : il fixe d'abord une vue oblique pour voir l'état initial des deux objets — le titre jaune collé en haut de l'écran, l'étiquette verte suspendue au-dessus du cube dans l'espace 3D.
@@ -385,21 +389,18 @@ def set_camera_to_default_position(self) -> None:
 
 ```python
 from types import SimpleNamespace
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 
-from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 # bug 2 de manim 0.21 en amont : le tick_frequency du three_d_axes_config par défaut
 # n'existe plus dans le NumberLine de 0.21, donc le passer tel quel lève une TypeError ; supprimez cette entrée
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
 
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
@@ -407,8 +408,6 @@ def with_backdrop(mob, opacity=0.95, buff=0.15):
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -458,7 +457,7 @@ class SpecialDemo(SpecialThreeDScene):
 
 Ce que fait ce code : il masque d'abord les bugs en amont avec trois contournements (un remplaçant `renderer`, la suppression de `tick_frequency`, la surcharge de `get_axes`), puis construit les axes « coupés au rayon de la sphère » et la sphère translucide à partir de la config, et épingle le titre.
 
-`set_camera_to_default_position()` revient à la vue oblique par défaut propre à cette sous-classe (la console affiche aussi le contenu de `get_default_camera_position()`), et après une pause de 0,8 seconde `move_camera` orbite une fois pour montrer la sensation de profondeur.
+`set_camera_to_default_position()` revient à la vue oblique par défaut propre à cette sous-classe (la console affiche aussi le contenu de `get_default_camera_position()`), et après une pause de 1,5 seconde `move_camera` orbite une fois pour montrer la sensation de profondeur.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/02-ThreeDScene-special.mp4" controls width="560"></video>
 

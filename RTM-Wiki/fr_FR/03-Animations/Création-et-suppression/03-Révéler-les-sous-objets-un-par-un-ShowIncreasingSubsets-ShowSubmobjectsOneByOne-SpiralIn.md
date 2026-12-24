@@ -35,9 +35,12 @@ Une rangée de quatre formes est d'abord ajoutée à la scène avec `self.add`, 
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, \
-    ShowIncreasingSubsets, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class IncreasingSubsetsDemo(Scene):
@@ -101,9 +104,12 @@ Le même lot de formes est basculé sur `ShowSubmobjectsOneByOne(g2, int_func=np
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    RED, YELLOW, GREEN, GREY_B, UP, DOWN, RIGHT, FadeIn, \
-    ShowSubmobjectsOneByOne, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class OneByOneDemo(Scene):
@@ -165,9 +171,12 @@ Hérite de `SpiralIn(Animation)`. **Chaque sous-objet** de `shapes` arrive à sa
 Dans les `samples`, `scale_factor=6` est non par défaut (défaut 8), et `fade_in_fraction=0.3` fait apparaître en fondu pendant les 30 % initiaux ; ce segment ne fait **pas** de `self.add` au préalable.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, Square, Triangle, BLUE, \
-    GREEN, GREY_B, ORANGE, RED, YELLOW, UP, DOWN, RIGHT, FadeIn, SpiralIn, \
-    Write
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Triangle,
+    BLUE, GREEN, GREY_B, ORANGE, RED, YELLOW,
+    UP, DOWN, RIGHT,
+    FadeIn, ShowIncreasingSubsets, ShowSubmobjectsOneByOne, SpiralIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SpiralInDemo(Scene):

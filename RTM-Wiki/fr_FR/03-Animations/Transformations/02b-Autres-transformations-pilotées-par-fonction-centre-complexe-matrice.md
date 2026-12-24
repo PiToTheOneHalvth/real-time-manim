@@ -64,7 +64,6 @@ Exemple propre à cette page (`../../../en_US/03-Animations/Transforms/assets/RT
 - une matrice de cisaillement 2x2 : `[[1, 1], [0, 2 / 3]]` plus l'ancre non par défaut `about_point=DOWN * 2.6`.
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -83,7 +82,6 @@ from real_time_manim import (
     Text,
     VGroup,
     Write,
-    ApplyComplexFunction, ApplyMatrix, ApplyPointwiseFunctionToCenter,
 )
 # Les trois classes ci-dessous ne figurent pas dans la liste d'export de RTM ; importez-les depuis real_time_manim avec le ManimCE fourni ; testées et fonctionnelles
 # (le __init__ d'ApplyPointwiseFunctionToCenter est corrigé par real_time_manim.compat au moment de l'import)
@@ -95,7 +93,6 @@ from real_time_manim.vulkan_bind import (
     FadeOut,
     Wait,  # noqa: F401
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_02b_More_Function_Driven(Scene):
@@ -150,13 +147,6 @@ class Page_02b_More_Function_Driven(Scene):
 
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # param win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_02b_More_Function_Driven,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "02b-More-Function-Driven.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 Ce que fait ce code : trois segments, chacun avec un type de transformation « pilotée par fonction ».

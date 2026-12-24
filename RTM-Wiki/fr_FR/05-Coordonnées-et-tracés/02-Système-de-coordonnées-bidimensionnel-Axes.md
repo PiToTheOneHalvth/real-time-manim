@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 Plage `[-4,4]×[-3,3]`, écran `8×5`, pas de flèches aux extrémités des axes, une taille de police plus petite sur les axes, puis les numéros de graduation, les noms des axes et une parabole.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -98,8 +101,11 @@ Récupérez les étiquettes avec `ax.coordinate_labels` (un `VGroup`).
 L'axe x utilise un dict pour associer les valeurs 1/2 à « Mon »/« Tue » ; l'axe y utilise une liste pour n'afficher que les trois nombres -2/0/2 ; un axe sans argument conserve ses numéros par défaut.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):

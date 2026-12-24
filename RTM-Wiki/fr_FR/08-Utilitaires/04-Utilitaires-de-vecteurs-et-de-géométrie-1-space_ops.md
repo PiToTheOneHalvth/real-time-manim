@@ -36,8 +36,14 @@ Fait tourner un vecteur de `angle` radians autour de `axis`, en renvoyant un nou
 En partant de `RIGHT`, une flèche grise est dessinée ; `rotate_vector(RIGHT, PI / 4)` donne une flèche jaune à 45° et `rotate_vector(RIGHT, PI / 2)` une flèche verte à 90° (arrivant exactement sur `UP`), avec deux arcs marquant les angles de rotation.
 
 ```python
-from real_time_manim import Scene, Text, Vector, Arc, Dot, GREY_B, YELLOW, GREEN, \
-    WHITE, UP, DOWN, RIGHT, ORIGIN, PI, rotate_vector, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -95,10 +101,14 @@ Ce que fait ce code : la flèche grise `RIGHT` est le vecteur non tourné, la ja
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Vector, Arc, Polygon, RED, \
-    BLUE, YELLOW, GREEN, GREY_B, GOLD, UP, DOWN, RIGHT, ORIGIN, \
-    angle_between_vectors, angle_of_vector, center_of_mass, midpoint, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
@@ -116,7 +126,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #leurs angles polaires, utilisés pour placer l'arc
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #arc entre les deux flèches
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #valeur de l'angle
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #valeur de l'angle
         win.play(Create(a), FadeIn(la), run_time=1.0)   #dessiner d'abord v1
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #dessiner ensuite v2
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #mesurer l'angle
@@ -127,10 +137,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #quatre sommets
         com = center_of_mass(pts)   #centroïde = moyenne arithmétique des points
         star = Dot(com, radius=0.12, color=GOLD)   #point de centroïde
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #milieu du bord inférieur
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #le quadrilatère irrégulier
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #marqueur de centroïde
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #marqueur de milieu
@@ -140,7 +150,7 @@ class AngleCentroidDemo(Scene):
         win.close()   #fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : une fois les deux vecteurs de droite dessinés, `angle_between_vectors` donne une valeur en radians (`0.643 rad` à l’écran), et les angles de début et de fin de l’arc sont placés à l’aide de `angle_of_vector` pour mesurer l’angle polaire de chaque vecteur — l’angle reste dans `[0, π]`, donc l’ordre n’a pas d’importance. Les quatre points rouges en bas à gauche forment un quadrilatère irrégulier ; le `center_of_mass` doré tombe au « centre de gravité » (la moyenne arithmétique des quatre points) et le `midpoint` vert se place exactement au milieu du bord inférieur — le centroïde fonctionne aussi pour les formes irrégulières.
+Ce que fait ce code : une fois les deux vecteurs de droite dessinés, `angle_between_vectors` donne une valeur en radians (`0.808 rad` à l’écran, l’étiquette étant déplacée dans l’espace entre les vecteurs pour ne plus recouvrir l’arc, le vecteur `v1` ni les étiquettes), et les angles de début et de fin de l’arc sont placés à l’aide de `angle_of_vector` pour mesurer l’angle polaire de chaque vecteur — l’angle reste dans `[0, π]`, donc l’ordre n’a pas d’importance. Les quatre points rouges en bas à gauche forment un quadrilatère irrégulier ; le `center_of_mass` doré tombe au « centre de gravité » (la moyenne arithmétique des quatre points, étiquette dans l’espace à gauche du quadrilatère) et le `midpoint` vert se place exactement au milieu du bord inférieur (étiquette déplacée à l’extérieur, sous la forme) — le centroïde fonctionne aussi pour les formes irrégulières.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-angle_centroid.mp4" controls width="560"></video>
 
@@ -163,9 +173,14 @@ Ce que fait ce code : une fois les deux vecteurs de droite dessinés, `angle_bet
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Polygon, PURPLE, GREEN, \
-    TEAL, YELLOW, GREY_B, GOLD, UP, DOWN, PI, regular_vertices, shoelace, \
-    shoelace_direction, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
@@ -183,8 +198,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #titre de la figure de gauche
         area = shoelace(np.array(list(verts) + [verts[0]]))   #formule du lacet : aire signée (fournir np.array, ajouter le premier point pour fermer)
         dire = shoelace_direction(np.array(verts))   #sens d'enroulement : "CW" ou "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #valeur de l'aire
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #direction
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #valeur de l'aire
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #direction
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #le pentagone entier apparaît
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #les lignes d'aire et de direction
 
@@ -195,17 +210,17 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #titre de la figure de droite
         sarea = shoelace(np.array(sq + [sq[0]]))   #ordre horaire + premier point fermé → l'aire signée est positive
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #le carré dans le sens horaire
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #son aire et sa direction
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #note du bas : doit être fermé, doit être np.array
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #note du bas : doit être fermé, doit être np.array
         win.play(Wait(1.6))   #attendre 0,1.6 s
         win.close()   #fermer la fenêtre RTM
 ```
 
-Ce que fait ce code : à gauche, `regular_vertices` produit les cinq sommets du pentagone ; après les avoir reliés, ajouter à nouveau le premier point permet à `shoelace` de calculer l’aire complète (`-4.660`, exactement l’opposé de `½·n·r²·sin(2π/n)`). À droite, le carré reçoit délibérément ses sommets dans l’ordre horaire, si bien que l’aire devient le `4.0` positif et que `shoelace_direction` indique `CW`. Ensemble, les deux exemples donnent la conclusion : la **valeur absolue** de l’aire est la taille du polygone et le **signe** est décidé par le sens d’enroulement.
+Ce que fait ce code : à gauche, `regular_vertices` produit les cinq sommets du pentagone ; après les avoir reliés, ajouter à nouveau le premier point permet à `shoelace` de calculer l’aire complète (`-4.660`, exactement l’opposé de `½·n·r²·sin(2π/n)`). À droite, le carré reçoit délibérément ses sommets dans l’ordre horaire, si bien que l’aire devient le `4.0` positif et que `shoelace_direction` indique `CW`. Ensemble, les deux exemples donnent la conclusion : la **valeur absolue** de l’aire est la taille du polygone et le **signe** est décidé par le sens d’enroulement. Les lignes d'aire et de direction des deux colonnes sont alignées sur une ligne de base commune plus bas, et la note du bas reste dans une marge de sécurité, de sorte que les deux lignes `shoelace_direction` et la note ne se chevauchent plus.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-polygon.mp4" controls width="560"></video>
 

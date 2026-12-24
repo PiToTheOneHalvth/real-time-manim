@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | multiple de largeur de trait Cairo ; **non pris en charge** : RTM rastérise lui-même les contours et n’utilise pas ce facteur |
 | `use_z_index` | `bool` | `True` | faut-il dessiner trié par `z_index` ; **accepte** `True`/`False`, effectif dans les deux moteurs (modifier l’attribut à l’exécution fonctionne aussi, voir exemple 3) |
 | `background` | `PixelArray \| None` | `None` | tableau de pixels d’arrière-plan initial ; **non pris en charge**, réservé au tableau de pixels |
-| `pixel_height` | `int \| None` | `None` → prend `config` | hauteur de sortie en pixels ; **déconseillé de modifier** : RTM ne sort qu’en 1920×1080, donc rien de ce que vous passez ne change l’image |
-| `pixel_width` | `int \| None` | `None` → prend `config` | largeur de sortie en pixels ; comme ci-dessus |
-| `frame_height` | `float \| None` | `None` → prend `config` | hauteur logique de l’image (8.0 par défaut) ; **déconseillé de modifier** : la conversion de coordonnées suit toujours l’image de `config`, donc la modifier n’a aucun effet |
-| `frame_width` | `float \| None` | `None` → prend `config` | largeur logique de l’image (14.222 par défaut) ; comme ci-dessus |
-| `frame_rate` | `float \| None` | `None` → prend `config` | fréquence d’images ; **déconseillé de modifier** : RTM est fixé à 60 fps |
+| `pixel_height` | `int \| None` | `None` → prend `config` | hauteur en pixels enregistrée par la caméra Cairo ; **ne décide pas de la sortie RTM** : la hauteur de sortie vient de `MLWindow(w, h)` / du `height=` de l'enregistreur (1080 par défaut), donc la modifier ne change pas l'image |
+| `pixel_width` | `int \| None` | `None` → prend `config` | largeur en pixels enregistrée par la caméra Cairo ; de même, la largeur de sortie vient de `MLWindow(w, h)` (1920 par défaut) |
+| `frame_height` | `float \| None` | `None` → prend `config` | hauteur logique de l'image (8.0 par défaut) ; **déconseillé de modifier** : les coordonnées suivent l'image de `config`, et les paramètres du constructeur n'atteignent de toute façon pas la caméra |
+| `frame_width` | `float \| None` | `None` → prend `config` | largeur logique de l'image (14.222 par défaut, mise à jour d'après le rapport d'aspect en pixels de `MLWindow`) ; comme ci-dessus |
+| `frame_rate` | `float \| None` | `None` → prend `config` | fréquence d'images enregistrée par la caméra Cairo ; **ne décide pas de la sortie RTM** : la fréquence vient de `MLWindow(..., fps=)` / du `fps=` de l'enregistreur (60 par défaut) |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | couleur d’arrière-plan ; toute couleur est acceptée, mais le paramètre du constructeur ne peut pas passer (voir ci-dessous), la propriété est donc plus directe (exemple 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | opacité d’arrière-plan 0–1 ; lisible et modifiable, mais la sortie ne change pas (exemple 1) |
 | `**kwargs` | `Any` | — | paramètres nommés supplémentaires (listés dans la signature) |
@@ -98,7 +98,7 @@ Ensuite, il écrit `background_opacity = 0.6` et affiche la valeur courante à l
 >
 > - la couleur d’arrière-plan peut être changée à tout moment et prend effet immédiatement, donc une « transition par changement de couleur » ne nécessite aucune animation supplémentaire.
 > - `background_opacity` n’est qu’un nombre enregistré sur la caméra et il est ignoré à l’export de la vidéo — pour un effet translucide, réglez `fill_opacity` sur le mobject lui-même, et n’attendez pas que l’arrière-plan s’estompe.
-> - `MLWindow(w, h)` produit exactement la taille demandée ; une combinaison valide mais non testée imprime seulement une ligne d’indication, et une taille hors limites lève `OutputFormatError`.
+> - `MLWindow(w, h)` produit exactement la taille demandée ; une combinaison valide mais non testée imprime une ligne d’indication, et une taille hors limites lève `OutputFormatError`.
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | l’objet à tester ; **accepte** n’importe quel mobject (ses enfants ne sont pas comptés séparément) |
 
-**Renvoie** : `bool`. Un test purement mathématique sur les limites du viseur : si l’objet entier est hors écran, il renvoie `False`, et **le simple fait d’en montrer une infime partie compte comme `True`** (avec RTM, le viseur est fixé à l’image par défaut 14.222×8 avec le centre `ORIGIN` ; avec `MovingCamera`, il est calculé à partir de son `frame`).
+**Renvoie** : `bool`. Un test purement mathématique sur les limites du viseur : si l’objet entier est hors écran, il renvoie `False`, et **le simple fait d’en montrer une infime partie compte comme `True`** (avec RTM, le viseur suit l’image courante : par défaut 1920×1080 correspond à 14.222×8, `config.frame_width` évolue avec le rapport d’aspect de `MLWindow(w, h)`, centre `ORIGIN` ; avec `MovingCamera`, il est calculé à partir de son `frame`).
 
 #### Exemple : is_in_frame
 
@@ -150,7 +150,7 @@ Le test entier est un calcul purement géométrique qui ne touche pas au rendu, 
 > Remarque :
 >
 > - le critère est « intersecte-t-il le viseur », et un objet à moitié hors écran renvoie encore `True` ; le cercle placé à `RIGHT * 10` et ajouté à la scène est totalement invisible, ce qui est exactement l’effet de `False` — pas besoin de deviner si quelque chose est à l’écran, il suffit de le lui demander.
-> - le viseur d’une `Camera` simple est toujours l’image par défaut ; si `frame_center` change, il change aussi (mais l’image ne bouge pas, voir le tableau ci-dessus), donc en cas de doute, ne touchez pas à `frame_center`.
+> - le viseur d’une `Camera` simple suit l’image courante (par défaut 14.222×8, mis à jour avec le rapport d’aspect de `MLWindow`) ; `frame_center` décale aussi le centre du test (mais l’image ne bouge pas, voir le tableau ci-dessus), donc en cas de doute, ne touchez pas à `frame_center`.
 
 ### Camera.use_z_index
 

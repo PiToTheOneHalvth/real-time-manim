@@ -51,7 +51,6 @@ L'exemple illustre trois formes de `.animate`, plus la forme explicite `generate
 - le `ci.generate_target()` explicite + `MoveToTarget(ci, run_time=1.2)`.
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -78,7 +77,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_03_animate_Syntax(Scene):
     def construct(self):
@@ -133,11 +131,6 @@ class Page_03_animate_Syntax(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_03_animate_Syntax,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "03-animate-Syntax.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Ce que fait ce code : quatre étapes —

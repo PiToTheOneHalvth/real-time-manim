@@ -19,11 +19,16 @@ Les trois exemples dessinent respectivement « quatre courbes courantes », « q
 Quatre voies dessinent exactement la même piste de mouvement ; dans une petite boîte à gauche de chaque piste se trouve une vignette de la courbe de rate de cette voie, et quatre points de même couleur partent ensemble — seul `rate_func` diffère, et leurs positions se séparent immédiatement ; le point `there_and_back` revient même au départ à la fin.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, \
-    FunctionGraph, BLUE, GREEN, RED, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    FadeIn, Write, Create
-from real_time_manim import linear, rush_into, smooth, \
-    there_and_back
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateMotionDemo(Scene):
@@ -106,9 +111,16 @@ La courbe de même couleur dans chaque petite boîte est la forme `f(t)` de cett
 Dans un système de coordonnées avec la progression `t` sur l'axe des x et la progression réelle `f(t)` sur l'axe des y, on dessine une à une les quatre courbes `linear`, `smooth`, `rush_into`, `rush_from`, avec une légende de même couleur à droite — quand `f(t)` est au-dessus de la diagonale, l'animation est en avance, en dessous elle est en retard.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, BLUE, \
-    GREEN, RED, YELLOW, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create
-from real_time_manim import linear, rush_from, rush_into, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveCommonDemo(Scene):
@@ -118,7 +130,7 @@ class RateCurveCommonDemo(Scene):
         title = Text("02-common rate_funcs", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
         win.play(Write(title), run_time=1.0)   #écrire le titre
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #zone de tracé : t de gauche à droite, f(t) de bas en haut
+        x0, x1, y0, y1 = -4.25, 2.45, -2.95, 0.45   #zone de tracé : t de gauche à droite, f(t) de bas en haut
         lo, hi = -0.05, 1.05   #plage d'affichage verticale (5 % de marge à chaque extrémité)
 
         def plot(f, color):   #dessiner une rate function sous forme de courbe : reconvertir x écran en t, puis projeter f(t) dans la zone de tracé
@@ -146,7 +158,8 @@ class RateCurveCommonDemo(Scene):
         cols = [GREY_B, BLUE, GREEN, RED]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #la i-ème courbe
-            lab = Text(nm, font_size=17, color=c).move_to([3.2, 1.2 - i * 0.8, 0])   #légende de même couleur à droite
+            lab = Text(nm, font_size=17, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #dessiner chaque courbe l'une après l'autre
             win.play(FadeIn(lab), run_time=0.7)   #puis ajouter son nom
         win.play(Wait(1.6))   #attendre 0,1.6 s
@@ -160,7 +173,7 @@ Ce que fait ce code : il installe d'abord le système de coordonnées « t en ab
 - le `rush_into` vert reste sous la diagonale tout du long (départ lent, rattrape ensuite) ;
 - le `rush_from` rouge est l'opposé (départ rapide, fin en traîne).
 
-Les quatre courbes partagent le même wrapper `plot` : la coordonnée x écran est reconvertie en `t`, puis `f(t)` est projeté linéairement dans la zone de tracé.
+Les quatre courbes partagent le même wrapper `plot` : la coordonnée x écran est reconvertie en `t`, puis `f(t)` est projeté linéairement dans la zone de tracé. Le système de coordonnées est resserré à `(-4.25..2.45) × (-2.95..0.45)`, et la légende de droite est alignée de manière cohérente avec un espace par rapport aux extrémités des courbes, si bien que la composition entière est centrée et ne touche plus les bords ni ne repose sur les courbes.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/02-Rate-Functions-curves_common.mp4" controls width="560"></video>
 
@@ -191,11 +204,17 @@ Quatre rate functions « décorées » dans le même système de coordonnées :
 Ce groupe dépasse 0-1, la plage de l'axe des y est donc élargie à −1.1-1.4.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, FunctionGraph, RED, \
-    YELLOW, TEAL, PURPLE, GREY_B, UP, DOWN, LEFT, FadeIn, Write, Create, rate_functions
+from real_time_manim import (
+    Scene, Text, VGroup, Line, Dot, Arrow, Rectangle, FunctionGraph,
+    BLUE, GREEN, RED, YELLOW, TEAL, PURPLE, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, Create,
+)
 from real_time_manim import rate_functions
-from real_time_manim import lingering, smooth, squish_rate_func, \
-    wiggle
+from real_time_manim import (
+    exponential_decay, linear, lingering, rush_from, rush_into,
+    smooth, squish_rate_func, there_and_back, wiggle,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RateCurveFactoryDemo(Scene):
@@ -205,7 +224,7 @@ class RateCurveFactoryDemo(Scene):
         title = Text("02-squish / wiggle / ease", font_size=34, color=YELLOW).to_edge(UP)   #titre de la page
         win.play(Write(title), run_time=1.0)   #écrire le titre
 
-        x0, x1, y0, y1 = -6.0, 2.6, -2.4, 1.8   #zone de tracé
+        x0, x1, y0, y1 = -4.85, 1.85, -2.95, 0.45   #zone de tracé
         lo, hi = -1.1, 1.4   #ce groupe dépasse 0-1 (wiggle oscille, ease tire en arrière), on élargit donc la plage
 
         def ypos(v):   #convertir une valeur f en coordonnée y de la scène (pour les graduations)
@@ -237,7 +256,8 @@ class RateCurveFactoryDemo(Scene):
         cols = [PURPLE, RED, YELLOW, TEAL]
         for i, (nm, f, c) in enumerate(zip(names, funcs, cols)):
             g = plot(f, c)   #la i-ème courbe
-            lab = Text(nm, font_size=16, color=c).move_to([3.4, 1.2 - i * 0.8, 0])   #légende de même couleur à droite
+            lab = Text(nm, font_size=16, color=c)
+            lab.move_to([x1 + 0.9 + lab.width / 2, 0.25 - i * 0.75, 0])   #same-color legend on the right
             win.play(Create(g), run_time=1.2)   #dessiner chaque courbe l'une après l'autre
             win.play(FadeIn(lab), run_time=0.7)   #puis ajouter son nom
         win.play(Wait(1.6))   #attendre 0,1.6 s
@@ -251,7 +271,7 @@ Ce que fait ce code : chacune des quatre courbes est une « décoration ».
 - la jaune `lingering` accomplit 80 % puis reste sur place ;
 - la turquoise `ease_out_bounce` est le rebond d'atterrissage parmi les easings standard : elle dépasse 1 puis rebondit en arrière.
 
-Ensemble, les quatre montrent qu'une rate function n'a pas besoin d'être un nom prédéfini : on peut en fabriquer une sur place avec une factory, et elle peut même dépasser 0-1.
+Ensemble, les quatre montrent qu'une rate function n'a pas besoin d'être un nom prédéfini : on peut en fabriquer une sur place avec une factory, et elle peut même dépasser 0-1. La disposition est également recentrée pour les noms plus longs à droite (`(-4.85..1.85) × (-2.95..0.45)`), les noms étant alignés à gauche avec un espace par rapport aux extrémités des courbes, pour que rien ne chevauche une courbe ni ne sorte de l'écran.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/02-Rate-Functions-curves_factory.mp4" controls width="560"></video>
 

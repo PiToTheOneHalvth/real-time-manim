@@ -29,8 +29,12 @@ Un carré rouge effectue un simple décalage, chaîne « mise à l'échelle + ro
 Un rectangle orange illustre `set` avec `animate`.
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 Le bloc de gauche est appelé directement et grandit instantanément ; le bloc de droite est appelé via `.animate` et grandit en douceur.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   #une sous-classe personnalisée : associer une méthode simple à une animation dédiée
     def pulse(self, scale_factor):   #appel simple : mettre à l'échelle directement (instantanément)
@@ -134,9 +141,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 Enregistrez « `FadeIn` devient `FadeOut` » pour `FlashSquare` : affichez la recherche dans le registre, et jouer `FadeIn(sq)` effectue en réalité un fondu de sortie — le carré visible disparaît sur place.
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   #une simple classe porteuse pour le registre
     pass
