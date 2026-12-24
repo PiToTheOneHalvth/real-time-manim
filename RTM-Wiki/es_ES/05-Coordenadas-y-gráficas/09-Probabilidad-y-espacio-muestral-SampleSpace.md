@@ -60,7 +60,8 @@ Un bloque rectangular 2D de "espacio muestral" (la caja que se usa en los vídeo
 import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -108,10 +109,10 @@ Qué hace este código:
 `divide_horizontally` es la versión horizontal de la misma lógica; el resultado se guarda en `grid.horizontal_parts`. El ejemplo solo da `[0.4, 0.25]`; el 0.35 restante se rellena automáticamente como tercer bloque.
 
 ```python
-import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

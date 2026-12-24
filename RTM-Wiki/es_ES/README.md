@@ -1,8 +1,6 @@
 # RTM-Wiki (manual en español)
 
-> **Esta traducción va una revisión por detrás.** Para lo nuevo (el formato de salida: 1920×1080@60 por defecto, configurable hasta 320–7680 px / 1–240 fps) manda la versión inglesa [en_US](../en_US/README.md) y el árbol de código.
-
-Una instantánea del manual en español para Real-Time-Manim (RTM): **123 páginas**, 9 capítulos, **354** clips de ejemplo.
+Una instantánea del manual en español para Real-Time-Manim (RTM): **123 páginas**, 9 capítulos, **352** clips de ejemplo distintos (**353** inserciones de vídeo en total en las páginas).
 
 Cada API tiene su propia sección, cada una con un vídeo de ejemplo; las tablas de parámetros detallan «qué puede pasar / qué no debería / por qué no tiene efecto».
 
@@ -41,17 +39,17 @@ Dentro de un capítulo:
 
 ## Cómo producir los ejemplos
 
-Los scripts de ejemplo dependen solo de RTM (`fast_record_scene` renderiza offline, sin ventana):
+Los scripts de ejemplo dependen solo de RTM (`fast_record_scene` renderiza offline, sin mostrar ninguna ventana visible):
 
-```powershell
-# una página: renderiza todos los ejemplos de la página y los concatena en el vídeo de la página (escrito en ../en_US/<chapter>/assets/RTM output)
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
+```bash
+# una página: renderiza todos los ejemplos de la página y los concatena en el vídeo de la página (escrito en assets/RTM output/)
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py"
 
 # renderizar un solo ejemplo
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py" decimal
 ```
 
-- La salida es **1920×1080@60** por defecto (`MLWindow(w, h, fps=)` elige otra: lados pares de 320–7680 px, una tasa entera de 1–240 fps; una combinación legal pero no probada imprime una línea de aviso, y un valor fuera de rango lanza `OutputFormatError`);
+- La salida es **1920×1080@60** por defecto (`MLWindow(w, h, fps=)` elige otra: cualquier lado par de 320–7680 px, una tasa entera de 1–240 fps; una combinación legal pero no probada imprime una línea de aviso, y un valor fuera de rango lanza `OutputFormatError`);
 - Para ejecutar un script se necesita `PYTHONPATH` apuntando a la raíz del repositorio real-time-manim (o ejecutarlo desde dentro de ese repositorio);
 - El `<video>` de cada página está en `../en_US/<chapter>/assets/RTM output`, con el nombre `<page>-<sample>.mp4`.
 

@@ -51,9 +51,12 @@ Cinco cuadrados de colores dispersos: `sort` (por posición) → `invert` (inver
 
 ```python
 import random
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, UP, RIGHT
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SortShuffleInvertDemo(Scene):
@@ -108,8 +111,11 @@ def apply_to_family(func: Callable[[Mobject], None]) -> Self
 Tres cuadrados y dos círculos cambian el estilo de sus trazos en bloque con una sola línea de `apply_to_family`, tres líneas menos que un bucle `for m in ...`.
 
 ```python
-from real_time_manim import Scene, VGroup, Group, Square, Circle, \
-    BLUE, RED, UP, DOWN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyFamilyDemo(Scene):
@@ -159,8 +165,11 @@ def proportion_from_point(point: Point3DLike) -> float
 El primer y el último vértice de la línea, un punto rojo al 25 %, `get_pieces(4)` cortado en cuatro segmentos con colores degradados; en el círculo, se toma el punto al 25 % y se invierte de nuevo a una proporción con `proportion_from_point` (`0.25`).
 
 ```python
-from real_time_manim import Scene, Line, Circle, Dot, \
-    BLUE, RED, YELLOW, ORANGE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathDemo(Scene):

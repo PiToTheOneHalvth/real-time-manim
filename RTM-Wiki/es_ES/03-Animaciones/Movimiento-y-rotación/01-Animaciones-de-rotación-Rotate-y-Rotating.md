@@ -34,9 +34,13 @@ Cuando no se da `about_point` se usa el centro del objeto; `about_edge` permite 
 El punto naranja es el centro de rotación; el cuadrado azul orbita a su alrededor 120°; `rate_func=smooth` suaviza la entrada y la salida.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, Dot, BLUE, GREY_B, ORANGE, YELLOW, \
-    UP, DOWN, RIGHT, ORIGIN, PI, FadeIn, Write, smooth
-from real_time_manim.vulkan_bind import MLWindow, Rotate, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotateDemo(Scene):
     def construct(self):
@@ -97,9 +101,13 @@ Así "realmente rota" y no se distorsiona a través de la interpolación. Por de
 Una flecha dorada gira continuamente 180° con `Rotating`, y `axis=IN` invierte la dirección del giro en el fotograma 2D.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Arrow, GOLD, GREY_B, YELLOW, UP, DOWN, \
-    RIGHT, ORIGIN, IN, DEGREES, FadeIn, Write, linear
-from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotatingAxisDemo(Scene):
     def construct(self):
@@ -128,9 +136,13 @@ Qué hace este código: `Rotating` restablece el objeto a su estado inicial en c
 Un triángulo verde azulado se voltea 90° alrededor de su borde superior como bisagra.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Triangle, TEAL, GREY_B, YELLOW, UP, DOWN, \
-    DEGREES, FadeIn, Write, rush_into
-from real_time_manim.vulkan_bind import MLWindow, Rotating, Wait
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Arrow, Dot, Triangle,
+    BLUE, GOLD, GREY_B, TEAL, ORANGE, YELLOW,
+    UP, DOWN, RIGHT, ORIGIN, PI, IN, DEGREES,
+    FadeIn, Write, linear, rush_into, smooth,
+)
+from real_time_manim.vulkan_bind import MLWindow, Rotate, Rotating, Wait
 
 class RotatingEdgeDemo(Scene):
     def construct(self):

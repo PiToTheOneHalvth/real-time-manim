@@ -24,9 +24,6 @@ Métodos de uso frecuente: `add(*vmobjects)`, `remove(*vmobjects)`, `arrange(dir
 #### Ejemplo: construcción / una transformación de todo el grupo / `add`+`remove` / coloreado por índice / un degradado de todo el grupo
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -35,7 +32,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VGroupDemo(Scene):
     def construct(self):
@@ -107,9 +103,6 @@ Métodos de uso frecuente: `add(mapping)`, `remove(key)`, `add_key_value_pair(ke
 #### Ejemplo: forma de diccionario / forma de lista / obtención por clave / los tres métodos para añadir y quitar
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -118,7 +111,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VDictDemo(Scene):
     def construct(self):
@@ -131,7 +123,7 @@ class VDictDemo(Scene):
         vd = VDict({"c": Circle(radius=0.55, color=BLUE),
                     "s": Square(side_length=0.9, color=GREEN)},
                    show_keys=True)   # los parámetros "mapping_or_iterable / show_keys"
-        vd.arrange(RIGHT, buff=1.1).move_to([-3.2, 1.2, 0])
+        vd.arrange(RIGHT, buff=1.1).move_to([-3.6, 1.2, 0])
         cap = Text('VDict({"c":…, "s":…}, show_keys=True)', font_size=18, color=GREY_B).next_to(vd, DOWN, buff=0.4)
         win.play(FadeIn(vd), FadeIn(cap), run_time=1.2)
 
@@ -139,7 +131,7 @@ class VDictDemo(Scene):
         vd2 = VDict([("tri", Triangle(color=ORANGE).scale(0.55)),
                      ("dot", Dot([0.5, 0, 0], color=RED, radius=0.16))],
                     show_keys=False)   # el parámetro "mapping_or_iterable" con un iterable
-        vd2.arrange(RIGHT, buff=1.0).move_to([1.6, 1.2, 0])
+        vd2.arrange(RIGHT, buff=1.0).move_to([2.2, 1.2, 0])
         win.play(FadeIn(vd2), FadeIn(Text('[("tri",…), ("dot",…)] show_keys=False', font_size=18, color=GREY_B).next_to(vd2, DOWN, buff=0.4)), run_time=1.2)
 
         # —— obtención por clave: vd["c"] obtiene ese submobject ——
@@ -200,9 +192,6 @@ def __init__(self, vmobject: VMobject, num_dashes: int = 15, dashed_ratio: float
 #### Ejemplo: `num_dashes` / `dashed_ratio` / `dash_offset` / `equal_lengths` / una forma diferente
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -211,7 +200,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DashedDemo(Scene):
     def construct(self):
@@ -229,9 +217,9 @@ class DashedDemo(Scene):
 
         # —— dashed_ratio: la fracción sólida (0.5 frente a 0.1) ——
         d50 = DashedVMobject(base, num_dashes=20, dashed_ratio=0.5, color=ORANGE).move_to([1.2, 1.3, 0])   # el parámetro "dashed_ratio"
-        ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.0, 1.3, 0])
+        ddot = DashedVMobject(base, num_dashes=20, dashed_ratio=0.1, color=YELLOW).move_to([4.35, 1.3, 0])
         win.play(FadeIn(d50), FadeIn(Text("dashed_ratio=0.5", font_size=18, color=GREY_B).next_to(d50, DOWN, buff=0.25)), run_time=1.0)
-        win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=0.5)
+        win.play(FadeIn(ddot), FadeIn(Text("dashed_ratio=0.1 (dotted)", font_size=18, color=GREY_B).next_to(ddot, DOWN, buff=0.25)), run_time=1.0)
 
         # —— dash_offset: el desplazamiento inicial (dónde comienzan los trazos a lo largo del trazado) ——
         off0 = DashedVMobject(base, num_dashes=12, color=GREEN).move_to([-4.6, -1.6, 0])   # el parámetro "dash_offset", 0 por defecto
@@ -241,13 +229,13 @@ class DashedDemo(Scene):
 
         # —— equal_lengths=False: los segmentos son desiguales (los largos siguen la proporción de longitud de arco) ——
         circle = Circle(radius=0.85, color=BLUE).move_to([1.2, -1.6, 0])
-        eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([1.2, -1.6, 0])   # el parámetro "equal_lengths"
+        eq = DashedVMobject(circle, num_dashes=12, equal_lengths=False, color=GOLD).move_to([0.95, -1.6, 0])   # el parámetro "equal_lengths"
         win.play(FadeIn(eq), FadeIn(Text("equal_lengths=False", font_size=18, color=GREY_B).next_to(eq, DOWN, buff=0.25)), run_time=1.0)
 
         # —— no se limita a círculos: cualquier objeto vectorial puede tener trazos discontinuos ——
         rr = DashedVMobject(Rectangle(width=2.4, height=1.2, color=RED), num_dashes=24,
-                            dashed_ratio=0.6, color=RED).move_to([4.0, -1.6, 0])
-        win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=0.5)
+                            dashed_ratio=0.6, color=RED).move_to([4.55, -1.6, 0])
+        win.play(FadeIn(rr), FadeIn(Text("a rectangle can be dashed too", font_size=18, color=GREY_B).next_to(rr, DOWN, buff=0.25)), run_time=1.0)
         win.play(Wait(1.6))   # mantener para ver el resultado
         win.close()   # cerrar la ventana RTM
 
@@ -287,9 +275,6 @@ Métodos: `get_location()`, `set_location(new_loc)`. A menudo se usa como ancla 
 #### Ejemplo: invisible por defecto / inflar el tamaño reportado / convertirse en un punto visible / moverlo como ancla
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -298,7 +283,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class VectorizedPointDemo(Scene):
     def construct(self):
@@ -371,9 +355,6 @@ Divide cada segmento de subcurva de un objeto de trazado compuesto en un submobj
 #### Ejemplo: dividir un círculo + colorear por segmentos + mover por segmentos + color por segmentos en una `Star`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, VGroup, VDict, DashedVMobject, VectorizedPoint, CurvesAsSubmobjects,
     Circle, Square, Triangle, Dot, Line, Rectangle, Text, Arc, Star,
@@ -382,7 +363,6 @@ from real_time_manim import (
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class CurvesDemo(Scene):
     def construct(self):
@@ -404,7 +384,6 @@ class CurvesDemo(Scene):
             win.play(part.animate.set_color(colors[i % len(colors)]), run_time=0.5)
         win.play(*[part.animate.shift(DR * 0.22 * (i % 3)) for i, part in enumerate(cs)],
                  run_time=1.2)
-        cap.become(Text("per-segment set_color", font_size=18, color=GREY_B).next_to(cs, DOWN, buff=0.8))
 
         # —— animación por segmentos: separar un poco cada segmento, lo que demuestra que son independientes ——
 

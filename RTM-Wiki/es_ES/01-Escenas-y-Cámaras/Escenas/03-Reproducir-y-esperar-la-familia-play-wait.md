@@ -28,7 +28,7 @@ Poner dos animaciones en un solo `play` es paralelo; `rate_func=linear` es veloc
 from real_time_manim import (
     Scene,
     Square, Circle, Text,
-    YELLOW,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Write, linear,
 )
@@ -65,11 +65,15 @@ Aumente `RUN_TIME` y los cuatro segmentos de animación se ralentizan juntos.
 # Wait de RTM (importado de real_time_manim.vulkan_bind), mismos parámetros que el Wait de manim
 class Wait(Animation):
     def __init__(self, run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs):
+        ...
 
 # las formas de espera de manim (todas se convierten internamente en una reproducción, así que primero vincule self.play = win.play)
 def wait(self, duration: float = DEFAULT_WAIT_TIME, stop_condition: Callable[[], bool] | None = None, frozen_frame: bool | None = None) -> None:
+    ...
 def pause(self, duration: float = DEFAULT_WAIT_TIME) -> None:
+    ...
 def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -> None:
+    ...
 ```
 
 | Parámetro | Tipo | Por defecto | Descripción |
@@ -86,10 +90,10 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, YELLOW,
-    UP, DOWN,
-    FadeIn,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -160,9 +164,10 @@ En la misma espera `wait`, el cuadrado azul (updater a nivel de mobject) y el cu
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, RED,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

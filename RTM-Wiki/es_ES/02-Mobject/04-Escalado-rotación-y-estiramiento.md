@@ -24,8 +24,12 @@ def scale(scale_factor: float, *, about_point: Point3DLike | None = None,
 El cuadrado azul se escala primero 1,6× respecto a su propio centro, luego se reduce respecto a un punto rojo (el punto permanece quieto) y, por último, se escala respecto al borde inferior (el borde inferior permanece fijo).
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    BLUE, RED, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScaleDemo(Scene):
@@ -79,8 +83,12 @@ def rotate_about_origin(angle: float, axis: Vector3DLike = OUT) -> Self
 El rectángulo primero gira 90° con `animate.rotate` (tenga en cuenta que esto es una interpolación, no un giro continuo), luego gira 60° respecto a un punto dado, después gira 180° de forma continua con la animación `Rotate` y, finalmente, gira 90° respecto al origen con `rotate_about_origin`.
 
 ```python
-from real_time_manim import Scene, Rectangle, \
-    GREEN, UP, LEFT, DEGREES, FadeIn, Rotate
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -128,8 +136,12 @@ def flip(axis: Vector3DLike = UP, *, about_point: Point3DLike | None = None,
 Una línea alta a la derecha y baja a la izquierda: `axis=UP` la voltea a alta-izquierda/baja-derecha (un espejo izquierda-derecha), luego `axis=RIGHT, about_point=RIGHT * 2` la vuelve a voltear a alta-derecha/baja-izquierda (un espejo arriba-abajo respecto a un pivote a la derecha).
 
 ```python
-from real_time_manim import Scene, Line, \
-    YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FlipDemo(Scene):
@@ -173,8 +185,12 @@ def stretch_about_point(factor: float, dim: int, point: Point3DLike) -> Self
 El cuadrado morado se estira primero 2,2× horizontalmente, luego se aplasta a la mitad verticalmente respecto al origen y, por último, se estira hacia la derecha con `stretch_about_point`, manteniendo fijo el extremo izquierdo.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, UP, DOWN, ORIGIN
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StretchDemo(Scene):

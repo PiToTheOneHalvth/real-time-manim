@@ -37,9 +37,12 @@ def __init__(self, **kwargs: Any) -> None:  # Triangle
 La fila superior tiene tres formas: `Polygram` intercala deliberadamente sus cuatro vértices como «arriba-izquierda → abajo-derecha → arriba-derecha → abajo-izquierda» y sus aristas **se autointersecan** formando un lazo (el orden decide la forma); `Polygon` toma cuatro vértices en el orden habitual para un cuadrilátero relleno; `Triangle()` da un triángulo equilátero. La fila inferior solo cambia `n` en `RegularPolygon`, dibujando un conjunto de n=4 / 6 / 8.
 
 ```python
-from real_time_manim import Scene, Polygram, Polygon, RegularPolygon, Triangle, Text, \
-    TEAL, GREEN, PURPLE, ORANGE, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
@@ -129,9 +132,12 @@ def round_corners(self, radius: float = 0.5,
 La fila superior tiene tres estrellas: un pentagrama dorado con un radio interior dado manualmente, la **estructura de líneas** del pentagrama de `RegularPolygram(density=2)` (con sus propias líneas cruzadas incorporadas) y una estrella de siete puntas con `inner_radius=None` dejado a `density=3` para que lo derive. La fila inferior tiene un par de trapecios idénticos que solo cambian el radio de `round_corners` (0.15 frente a 0.55), y el hexágono del extremo derecho coloca un punto amarillo en cada vértice usando `get_vertices()`.
 
 ```python
-from real_time_manim import Scene, Polygon, RegularPolygon, Star, RegularPolygram, \
-    Dot, VGroup, Text, GOLD, TEAL, ORANGE, PURPLE, BLUE, YELLOW, GREY_B, \
-    UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):

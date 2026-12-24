@@ -1,6 +1,6 @@
 # Guía para usuarios de ManimGL
 
-Si ya ha escrito animaciones con **ManimGL** (la versión interactiva `manimgl` de 3b1b), esta página asigna sus funciones a sus equivalentes en real-time-manim. RTM es un **motor de renderizado en tiempo real** como manimGL (manimGL usa OpenGL; RTM usa Vulkan y es entre 1,8 y 2,8 veces más rápido), pero el modelo de interacción es completamente distinto: RTM **no tiene línea de comandos `manimgl`, ni `embed` durante la animación, ni recarga de código en vivo** — la interacción se sustituye por la «ventana de vista previa de fotogramas».
+Si ya has creado animaciones con **ManimGL** (la versión interactiva `manimgl` de 3b1b), en esta página se establecen las correspondencias entre sus funciones y las de real-time-manim. RTM es un **motor de renderizado en tiempo real** como manimGL (manimGL utiliza OpenGL; RTM utiliza Vulkan y es aproximadamente 1.9-2.8 veces más rápido), pero el modelo de interacción es completamente diferente: RTM **no tiene línea de comandos `manimgl`, ni `embed` de animación intermedia, ni recarga de código en tiempo real**: la interacción se sustituye por la «ventana de vista previa de fotogramas».
 
 ## Tabla de correspondencia de funciones
 
@@ -9,7 +9,7 @@ Si ya ha escrito animaciones con **ManimGL** (la versión interactiva `manimgl` 
 | `manimgl scene.py` (abre una ventana y reproduce la animación) | ejecutar directamente el `construct` del script, o `FramePreview(S).run()` | En RTM la ventana la crea `MLWindow` dentro de `construct` |
 | `manimgl scene.py -w` (escribir vídeo) | `fast_record_scene(S, out_path="out.mp4")` | Renderizado rápido sin conexión, exacto por fotograma |
 | `manimgl scene.py -w -o` (abrir automáticamente después de escribir) | abrir el mp4 usted mismo | Sin apertura automática |
-| `-l / -m / -h` opciones de calidad | ninguna | La única calidad es 1920×1080@60 |
+| Indicadores de calidad `-l / -m / -h` | Ninguno | El RTM no tiene niveles: por defecto 1920×1080@60; elegir otro tamaño/velocidad con `MLWindow(w, h, fps=)` o `fast_record_scene(..., width=, height=, fps=)` |
 | `self.embed()` (entrar en un REPL de Python en mitad de la animación) | ninguna | Para «detenerse en un fotograma», utilice el desplazamiento de `FramePreview` |
 | `self.wait()` cuadro de entrada emergente | `p` (reproducir) / `s` (guardar PNG) / `q` (salir) de `FramePreview` | Sin cuadro de entrada en la escena |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | Se mantiene; pero solo tiene efecto durante la reproducción hacia delante (no es seguro al desplazarse) |

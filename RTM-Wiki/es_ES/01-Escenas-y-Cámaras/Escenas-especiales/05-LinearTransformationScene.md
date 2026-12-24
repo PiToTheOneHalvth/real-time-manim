@@ -33,8 +33,15 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 Cuatro clips, cada uno cambiando un paso de los parámetros del constructor: la puesta en escena por defecto, `show_coordinates=True`, ambos planos desactivados (solo quedan los vectores base) y `leave_ghost_vectors=True` (con un cizallamiento para ver el fantasma).
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorBase(LinearTransformationScene):
@@ -115,8 +122,15 @@ def apply_inverse_transpose(self, t_matrix: np.ndarray | list | tuple, **kwargs:
 Una matriz de cizallamiento recorre cuatro pasos: aplicar (cizallamiento horizontal) → invertir para deshacer → trasponer (convirtiéndose en un cizallamiento vertical) → inversa de la traspuesta para deshacer. Cuatro reproducciones seguidas, y la dirección en la que cambia la cuadrícula es visible a simple vista.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # cambia al instante el texto de la leyenda superior sin gastar tiempo de animación
@@ -191,9 +205,16 @@ Dos funciones punto por punto reproducidas seguidas: `swirl` (cuanto más lejos 
 ```python
 import math
 import numpy as np
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # cambia al instante el texto de la leyenda superior sin gastar tiempo de animación
@@ -287,17 +308,17 @@ def add_transformable_label(self, vector: Vector, label: MathTex | str, transfor
 Los métodos anteriores se encadenan en una completa «clase de álgebra lineal»: título → cuadrado unitario → vector → matriz de coordenadas → etiqueta reescribible → rotar 90°, todo enlazado.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, DOWN, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # cambia al instante el texto de la leyenda superior sin gastar tiempo de animación
-    old_bg = getattr(cap, "background_rectangle", None)
-    if old_bg is not None:
-        cap.remove(old_bg)
-    cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # solo para ComposeDemo: coloca la leyenda abajo para dejar sitio a add_title arriba
     old_bg = getattr(cap, "background_rectangle", None)

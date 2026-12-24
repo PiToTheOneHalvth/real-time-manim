@@ -47,8 +47,11 @@ La versión general que hay detrás de los dos métodos anteriores: dibuja una l
 Tres tipos de línea guía dibujados uno tras otro sobre el mismo sistema de coordenadas: una línea vertical discontinua azul desde el eje x hasta un punto, un par de líneas horizontal y vertical en gris, y una línea **sólida** verde desde el eje y hasta un punto (la versión general con `line_func=Line`).
 
 ```python
-from real_time_manim import Scene, Axes, Dot, Line, Text, \
-    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GuideLinesDemo(Scene):
@@ -116,8 +119,11 @@ Dibuja un gráfico de líneas a partir de **puntos de datos discretos** (no de u
 Cuatro puntos de datos discretos unidos en una polilínea dorada (ancho del trazo 4); después aparecen con un fundido los puntos de los vértices: el «codo» entre los dos segmentos es el propio punto de datos.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, GOLD_E, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Dot, Line, Text, VGroup,
+    YELLOW, RED, BLUE, GREEN, GREY, GREY_B, GOLD_E, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LineGraphDemo(Scene):

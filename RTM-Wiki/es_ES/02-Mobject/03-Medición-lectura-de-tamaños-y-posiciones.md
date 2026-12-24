@@ -22,8 +22,10 @@ mob.width / mob.height / mob.depth -> float
 Un rectángulo de 4×2: primero se imprimen los tres tamaños, luego se asigna `width` = 2.0 (el alto escala uniformemente a 1.0) y después se asigna `height` = 3.0 (el ancho escala uniformemente a 6.0).
 
 ```python
-from real_time_manim import Scene, Rectangle, \
-    BLUE
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SizeDemo(Scene):
@@ -65,8 +67,10 @@ def get_top() -> Point3D   # get_bottom / get_left / get_right misma forma
 Un cuadrado de 2.4 por 2.4; cinco puntos rojos marcan `get_center` / `get_top` / `get_bottom` / `get_left` / `get_right`, y las coordenadas también se imprimen.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Dot, \
-    BLUE, RED, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class EdgesDemo(Scene):
@@ -119,8 +123,10 @@ def get_critical_point(direction: Vector3DLike) -> Point3D
 Un cuadrado desplazado a la derecha 1.5: imprime `get_x` / `get_x(LEFT)` / `get_y` / `get_z` / `get_coord`, y luego coloca puntos rojos en `get_corner(UR)` / `get_edge_center(DOWN)` / `get_critical_point(LEFT)`.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Dot, \
-    GREEN, RED, UR, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CoordsGetDemo(Scene):
@@ -167,11 +173,13 @@ def get_all_points() -> Point3D_Array
 
 #### Ejemplo: longitudes por dimensión y la nube de puntos
 
-Un círculo de radio 1.2: imprime las tres longitudes por dimensión (2.4 / 2.4 / 0.0), y luego coloca un pequeño punto rojo en cada uno de los 32 vértices de `get_all_points()` — la distribución de los puntos de control de Bézier se ve a simple vista.
+Un círculo de radio 1.2: imprime las longitudes de las tres dimensiones (2.4 / 2.4 / 0.0) y luego coloca un punto rojo de radio `0.07` en cada uno de los 32 vértices de `get_all_points()` (de aproximadamente 19 px de ancho a 1080p, ya no demasiado pequeño para verlo). La distribución de los puntos de control de Bézier se ve claramente.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, Dot, \
-    YELLOW, RED, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class MeasurePointsDemo(Scene):
@@ -183,7 +191,7 @@ class MeasurePointsDemo(Scene):
         print("length_over_dim(0/1/2) =", [float(circ.length_over_dim(i)) for i in range(3)])   # 2.4 2.4 0.0
         pts = circ.get_all_points()   # todos los vértices propios y de cada descendiente
         print("get_all_points =", pts.shape)   # (32, 3)
-        cloud = VGroup(*[Dot(color=RED, radius=0.03).move_to(p) for p in pts])   # un pequeño punto rojo en cada vértice
+        cloud = VGroup(*[Dot(color=RED, radius=0.07).move_to(p) for p in pts])   # un pequeño punto rojo en cada vértice
         self.add(cloud)   # añade la nube de puntos a la escena
         cap = VGroup(
             Text("length_over_dim = 2.40 / 2.40 / 0 (width / height / depth)", font_size=24, color=GREY_B),
@@ -195,7 +203,7 @@ class MeasurePointsDemo(Scene):
         win.close()   # cierra la ventana RTM
 ```
 
-Qué hace este código: para un círculo de radio 1.2, `length_over_dim` sobre las tres dimensiones da ancho 2.4, alto 2.4, fondo 0.0 (un objeto plano); `get_all_points()` extrae los 32 puntos de control de Bézier del círculo (forma `(32, 3)`), y se coloca un pequeño punto rojo en cada uno — en pantalla puede verse que los anclajes caen sobre el círculo mientras que los manejadores quedan ligeramente fuera de él, que es lo que realmente significa «vértices».
+Qué hace este código: para un círculo de radio 1.2, `length_over_dim` en las tres dimensiones es ancho 2.4, alto 2.4, profundidad 0.0 (un objeto plano); `get_all_points()` extrae los 32 puntos de control Bézier del círculo (forma `(32, 3)`), y se coloca un punto rojo de radio 0.07 en cada uno de ellos. En la pantalla se puede ver claramente cómo los puntos de anclaje caen sobre el círculo mientras que los controladores quedan ligeramente fuera de él, que es lo que realmente significa «vértices».
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/03-Measurement-points.mp4" controls width="560"></video>
 
@@ -231,8 +239,10 @@ def reduce_across_dimension(reduce_func, dim) -> float | None
 Un círculo de radio 1.4: cinco puntos rojos marcan la media de vértices, el punto medio del trazado, el punto más lejano en la dirección UR, el cenit y el punto de referencia de ordenación; luego se imprimen en consola los valores de `get_extremum_along_dim` / `reduce_across_dimension` / `get_merged_array` / `get_points_defining_boundary`.
 
 ```python
-from real_time_manim import Scene, VGroup, Circle, Dot, \
-    BLUE, RED, UR, FadeIn
+from real_time_manim import (
+    Scene, VGroup, Square, Rectangle, Circle, Dot,
+    BLUE, GREEN, GREY_B, YELLOW, RED, UR, DOWN, LEFT, RIGHT, FadeIn, Text,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StatsDemo(Scene):

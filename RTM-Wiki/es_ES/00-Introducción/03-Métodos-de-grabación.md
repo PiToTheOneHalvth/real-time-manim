@@ -67,11 +67,11 @@ record_scene(Demo, "demo_live.mp4")# abrir la ventana y reproducir en vivo, grab
 
 **Qué verá**: aparece una ventana real y reproduce la animación hasta el final (`[Record] Recording to ... at 60 fps` al empezar, `[Record] Captured N frames in X.Xs ... encoding ...` al terminar). La duración del mp4 grabado coincide con la reproducción real.
 
-> Nota: `record_scene` captura **fotograma a fotograma** — el hilo de render lee el framebuffer una vez por fotograma dibujado y lo envía directo al codificador; así el número de fotogramas coincide con el renderizado sin ventana (medido en esta máquina: 114 fotogramas / 1,90 s). Necesita una ventana visible; para una salida exacta y reproducible sin ventana, usa `fast_record_scene`.
+> Nota: `record_scene` captura **fotograma a fotograma** — el hilo de render lee el framebuffer una vez por fotograma dibujado y lo envía directo al codificador; así el número de fotogramas coincide con el renderizado sin ventana (medido en esta máquina: 150 fotogramas / 2,50 s, la misma duración que el clip offline de arriba). Necesita una ventana visible y se reproduce en tiempo real; para una salida exacta y sin ventana, usa `fast_record_scene`.
 
 ## 3. `FramePreview` — vista previa por fotograma (recorrer, sin vídeo)
 
-Abre una **ventana estática + una barra de control** que por defecto no reproduce nada. Escriba cualquier número de fotograma o tiempo en la barra de control y ese fotograma **aparece inmediatamente** en la ventana: sin reproducir desde el fotograma 0 ni pre-renderizar todo el vídeo.
+Abre una **ventana estática + una barra de control** que por defecto no reproduce nada. Arrastre el deslizador (o cambie al modo de entrada, escriba un número de fotograma/tiempo, o escriba en la terminal) y ese fotograma **aparece inmediatamente** en la ventana: sin reproducir desde el fotograma 0 ni pre-renderizar todo el vídeo.
 
 Tome el archivo de la sección 1, reemplace la última línea `fast_record_scene(Demo, "demo.mp4")` por el fragmento siguiente (deje la escena `Demo` tal cual) y añada un import al principio del archivo:
 
@@ -81,7 +81,7 @@ from real_time_manim import FramePreview   # añadir al principio del archivo
 FramePreview(Demo).run()   # abrir la ventana de vista previa por fotograma (deslizador por defecto)
 ```
 
-**Qué verá**: una ventana de vídeo con una barra de control justo debajo (una barra de progreso arrastrable + dos botones Save PNG / Quit), y la barra de título muestra en vivo `frame 0/150   t=0.000s`. Arrastre la barra de progreso para muestrear cualquier fotograma; si cambia al modo caja de texto (`controls="input"`: caja de texto + Jump / Save PNG / Quit), puede escribir:
+**Qué verá**: una ventana de vídeo con una barra de control monocroma de bordes duros de 64 px pegada justo debajo (marca RTM blanca transparente, deslizador cuadrado, SAVE PNG blanco, QUIT oscuro), y su fila inferior muestra en vivo `Frame 0 / 150  ·  t = 0.000 s` y el destino del PNG `SAVE → <out_dir>` a la derecha. Arrastre el deslizador para muestrear cualquier fotograma; el modo deslizador también admite teclado (`←/→` paso, `Space` reproducir, `S` guardar PNG, `Q` salir). Si cambia al modo caja de texto (`controls="input"`: caja de texto + Jump / Save PNG / Quit), puede escribir:
 
 | Entrada | Significado |
 | --- | --- |

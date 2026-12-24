@@ -1,6 +1,6 @@
 # Instalación
 
-Esta página le guía por la instalación de todas las dependencias de real-time-manim. real-time-manim funciona en **Windows 10/11**, **macOS** y **Linux** (X11, o un escritorio Wayland a través de XWayland). El wheel es específico de plataforma y ya incluye la librería nativa en Windows y en Linux x86-64; en macOS —y en cualquier plataforma sin wheel— se compila una vez, como se explica abajo. Se requiere Python 3.11 o posterior.
+Esta página le guía por la instalación de todas las dependencias de real-time-manim. real-time-manim funciona en **Windows 10/11**, **macOS** y **Linux** (X11, o un escritorio Wayland a través de XWayland). Los paquetes son específicos de plataforma: los wheels de Windows y macOS (Apple Silicon) incluyen la librería nativa; en Linux, PyPI instala desde el sdist, que ya contiene un `vulkan_core.so` x86-64 precompilado (también se adjunta un wheel Linux x86-64 en cada GitHub Release); en otras plataformas o arquitecturas se compila una vez como se explica abajo. Se requiere Python 3.11 o posterior.
 
 Cuando haya instalado todo lo que aparece aquí, lea [Inicio rápido](02-Inicio-rápido.md) para renderizar su primera animación.
 
@@ -68,7 +68,7 @@ macOS no tiene Vulkan nativo; RTM se ejecuta mediante **MoltenVK** (una capa de 
 brew install molten-vk   # instalar MoltenVK con Homebrew
 ```
 
-PyPI publica un wheel macOS arm64 precompilado, que `pip install` usa directamente. Si pip recurre al sdist (Mac Intel, o una etiqueta de plataforma no coincidente), el sdist incluye las fuentes nativas y un `vulkan_core.dylib` precompilado, y compila el wheel localmente. En Apple Silicon, si esa compilación falla, vuelva a intentarlo con esta variable de entorno:
+PyPI publica un wheel macOS arm64 (Apple Silicon) precompilado, que `pip install` usa directamente. En un Mac Intel o con una etiqueta de plataforma que no coincida, pip puede recurrir al sdist: el sdist incluye las fuentes nativas y un `vulkan_core.dylib` arm64 precompilado, así que Apple Silicon puede compilar el wheel localmente; en un Mac Intel recompile el `vulkan_core.dylib` x86_64 con `bash native/build_mac.sh` antes de instalar. En Apple Silicon, si esa compilación falla, vuelva a intentarlo con esta variable de entorno:
 
 ```bash
 MACOSX_DEPLOYMENT_TARGET=12 python3 -m pip install real-time-manim
@@ -92,7 +92,7 @@ sudo dnf install vulkan-loader libxcb
 sudo pacman -S vulkan-icd-loader libxcb
 ```
 
-El wheel de Linux x86-64 ya incluye `vulkan_core.so`, así que no hay que compilar. Solo en otra arquitectura, o si modifica el propio renderizador, hay que compilar una vez:
+Todavía no hay wheel de Linux en PyPI: `pip install` usa el sdist, que ya incluye un `vulkan_core.so` x86-64 precompilado, así que basta con instalar las librerías de ejecución de arriba — no hace falta compilar. Cada GitHub Release también adjunta un wheel Linux x86-64. Solo hay que compilar el objeto compartido en otra arquitectura, o si modifica el propio renderizador:
 
 ```bash
 sudo apt install build-essential libvulkan-dev libxcb1-dev   # compilador + cabeceras
@@ -184,7 +184,7 @@ Si funciona, `hello.mp4` aparece en el directorio del proyecto y la consola impr
 
 | Error | Causa | Solución |
 | --- | --- | --- |
-| `FileNotFoundError: vulkan_core.dll not found...` | Falta la biblioteca nativa | Windows: reinstale el wheel; macOS: ejecute `bash native/build_mac.sh` y luego reinstale |
+| `FileNotFoundError: vulkan_core.dll / .so / .dylib not found...` | Falta la biblioteca nativa | Windows / Linux: reinstale el paquete (en Linux también puede ejecutar `bash native/build_linux.sh --install`); macOS: ejecute `bash native/build_mac.sh` y luego reinstale |
 | `RuntimeError: Vulkan_Init failed` | Falló la inicialización del dispositivo/controlador de Vulkan | Actualice el controlador de la GPU (macOS: confirme que `brew install molten-vk` se completó correctamente) |
 | `[Record] ffmpeg not found` | ffmpeg no está en el PATH | Instale ffmpeg como en la sección 4 |
 | `latex error converting to dvi` | Se usó `Tex`/`MathTex` sin LaTeX | Instale LaTeX, o instale typst para `MathTex` (sección 3) |

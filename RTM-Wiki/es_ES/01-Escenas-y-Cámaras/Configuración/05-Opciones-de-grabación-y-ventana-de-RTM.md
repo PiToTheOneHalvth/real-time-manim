@@ -28,7 +28,7 @@ def fast_record_scene(scene, out_path=None, *, fps=None, width=None, height=None
 | `jobs` | `int \| "auto" \| None` | `None` (`RTM_JOBS` cambia el valor por defecto) | procesos worker, ver «Grabaciones en paralelo» |
 | `encoder` / `crf` / `preset` / `bitrate` / `threads` / `vaapi_device` | — | véase «Parámetros del codificador» | codificador y calidad/tasa; por defecto x264 `-crf 18 -preset fast` |
 
-**Devuelve**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...]}`; `files` es la salida que existe realmente en disco (vacía cuando `count_only`).
+**Devuelve**: `dict` — `{"out_path": ..., "windows": [...], "files": [...], "with_audio": [...], "elapsed": ..., "frames": ...}`; `files` es la salida que existe realmente en disco (vacía cuando `count_only`), `elapsed` es el tiempo de reloj de esta ejecución en segundos y `frames` el número de fotogramas de salida (`record_scene` devuelve solo las cuatro primeras claves).
 
 **Grabaciones en paralelo** (`jobs=N`) ejecutan la escena en varios procesos. Cada worker sigue teniendo que reconstruir los mobjects (las escenas de manim no se pueden serializar con pickle), pero los datos puros costosos se pueden preparar una vez: colóquelos en un `@classmethod prepare()` y léalos con `prepared()`. El proceso padre los calcula una vez y cada worker carga el pickle.
 
@@ -36,7 +36,7 @@ Para no pasar `jobs=` en cada llamada, define la variable de entorno: `export RT
 
 Una sola pasada usa un núcleo de Python más el codificador (~3 núcleos en una máquina de 16), así que **repartir es el único interruptor que usa más núcleos**. Medido en una escena de 1080 fotogramas: 14,0 s / 3,4 núcleos en una pasada, 8,9 s / 8,5 núcleos con `RTM_JOBS=auto`.
 
-**Pero no active `jobs` en clips cortos (medido)**: cada worker tiene que volver a importar y reconstruir la escena (~2–4 s), y `jobs="auto"` ya paga el coste del sondeo aunque acabe decidiendo «no dividir» (construye un `FrameServer` y cronometra unos fotogramas). Por eso un clip de 4 s / 240 fotogramas resulta más lento:
+**Pero no active `jobs` en clips cortos (medido)**: cada worker tiene que volver a importar y reconstruir la escena (~2–4 s), y `jobs="auto"` solo divide a partir de 480 fotogramas o más (8 s a 60 fps), pero aun así paga el coste del sondeo aunque acabe decidiendo «no dividir» (construye un `FrameServer` y cronometra unos fotogramas). Por eso un clip de 4 s / 240 fotogramas resulta más lento:
 
 | Configuración | vector | heavy | static |
 | --- | --- | --- | --- |
@@ -72,11 +72,9 @@ class Film(Scene):
 La misma escena grabada tres veces con tres estilos de paso diferentes: pase la clase (RTM construye una instancia por sí mismo y ejecuta `setup()`+`construct()`), pase una instancia, pase una función que no reciba argumentos.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class SceneFormDemo(Scene):
     TAG = "scene = class"   # estilo de paso: clase / instancia / invocable sin argumentos
@@ -114,11 +112,9 @@ Cuando pasa una clase, RTM construye una instancia por usted y ejecuta `setup()`
 `out_path` es simplemente «dónde queda el archivo»: indique la ruta del archivo directamente, los subdirectorios inexistentes se crean automáticamente y no pasa por la plantilla de directorios de `media_dir`.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class OutPathDemo(Scene):
     def construct(self):
@@ -134,8 +130,6 @@ class OutPathDemo(Scene):
         win.close()   # cerrar la ventana RTM
 
 
-if __name__ == "__main__" and ("out_path" in sys.argv[1:] or not sys.argv[1:]):
-    fast_record_scene(OutPathDemo, out_path="clips/demo.mp4", verbose=True)   # out_path da la ruta del archivo directamente, los subdirectorios se crean automáticamente
 ```
 
 Qué hace este código: el contenido de la escena es el mismo que el del ejemplo anterior, salvo que la llamada tiene `out_path="clips/demo.mp4"` — la salida queda directamente en `demo.mp4` dentro del subdirectorio `clips/`, y `clips/` se crea automáticamente si no existe.
@@ -154,11 +148,9 @@ El video incrustado en la página es este mismo archivo (finalmente publicado, s
 La misma escena solicita `fps=30` y `fps=60` y graba un clip con cada una: **las dos salen con la tasa pedida** — 30 fps da 57 fotogramas y 60 fps da 114, y ambas duran 1,90 s. La rejilla de fotogramas (`ce_frame_count`) también se ordena según esa tasa, así que el avance de `scene.time` y el ritmo de la animación siguen a la tasa; no se acelera ni se ralentiza un clip de 60 fps.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class FpsDemo(Scene):
     FPS = 30   # tasa de fotogramas solicitada: con 30 salen de verdad 30 fps (la mitad de fotogramas que 60 fps)
@@ -249,7 +241,6 @@ La única diferencia con `fast_record_scene` es una cosa: **la ventana debe ser 
 La misma animación pasa por grabación en vivo: aparece una ventana visible, se reproduce hasta el final según el reloj real y un hilo en segundo plano captura la pantalla y compone un mp4.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
@@ -269,18 +260,6 @@ class RecordSceneDemo(Scene):
         win.close()   # cerrar la ventana RTM
 
 
-if __name__ == "__main__" and ("record_scene" in sys.argv[1:] or not sys.argv[1:]):
-    record_scene(RecordSceneDemo, out_path="record_scene.mp4", fps=60, verbose=True)   # grabación en vivo con ventana visible: aparece una ventana, se ejecuta en tiempo real
-if __name__ == "__main__" and "probes" in sys.argv[1:]:
-    result = fast_record_scene(FpsDemo, out_path="probe_count.mp4", count_only=True, verbose=True)   # count_only: count frames only, no capture and no file
-    print("count_only return value: ", result)   # out_path is returned as usual, but the file is not on disk
-    fast_record_scene(FpsDemo, out_path="probe_bmp", segment=(0, 30), verbose=True)   # segment: export a BMP directory by frame range, not an MP4
-    fast_record_scene(FpsDemo, out_path="probe_clean.mp4", cleanup=False, verbose=True)   # cleanup=False: keep this run's transient output
-    try:
-        fast_record_scene(FpsDemo, out_path="probe_clean.mp4", overwrite=False, verbose=True)   # overwrite=False: error if the target already exists
-    except FileExistsError as exc:
-        print("overwrite=False error: ", exc)   # FileExistsError: target already exists
-    fast_record_scene(FpsDemo, out_path="probe_quiet.mp4", verbose=False)   # verbose=False: don't print progress lines
 ```
 
 Qué hace este código: el contenido de la escena es el mismo que antes (la etiqueta cambia a `record_scene = live window`), pero la grabación pasa por `record_scene` — verá que la ventana aparece de verdad y reproduce la animación hasta el final, la consola imprime `[Record] Recording to ... at 60 fps`, y al final informa `Captured N frames in X.Xs (... fps), encoding ...`.
@@ -323,13 +302,13 @@ En macOS la grabación sin ventana **ya no pasa por la tubería de ffmpeg por de
 | static | 8 | **8** | 8 |
 
 - **`RTM_MAC_VT=0`** vuelve a la tubería x264; los «Parámetros del codificador» de arriba solo afectan a la tubería y no a VT.
-- **`RTM_VT_BITRATE`** (por defecto `12000000`) fija la tasa de bits objetivo del motor multimedia.
+- **`RTM_VT_BITRATE`** (entero bits/s, por defecto `12000000`, es decir 12 Mbit/s) fija la tasa de bits objetivo del motor multimedia.
 - Si la compilación no tiene `Vulkan_VTStart` (dylib antigua) o la máquina no tiene codificador por hardware, **se vuelve a la tubería automáticamente**, sin error.
 - Comprobación de regresión: `python scripts/bench/mac_vt_verify.py` (hold congelado de 240 fotogramas, framemd5 idéntico con y sin present, tubería idéntica byte a byte).
 
 ### Interruptores de ejecución (diagnóstico / capa estática / avisos de compilación)
 
-Estos interruptores no están en la firma de ninguna función: se activan definiendo la variable de entorno con un valor no vacío.
+Estos interruptores no están en la firma de ninguna función: se activan definiendo la variable de entorno; use los valores de la tabla siguiente.
 
 | Variable de entorno | Por defecto | Efecto |
 | --- | --- | --- |
@@ -344,12 +323,14 @@ Estos interruptores no están en la firma de ninguna función: se activan defini
 #### `RTM_DIAGNOSTICS=1`: una línea por cada `play`
 
 ```text
-[rtm] play 1: 240f 1.79s | static=on mesh=0v tex_uploads=0 post=off
+[rtm] play 1: 240f 4.04s | render=15.3ms write=1.5ms static=off mesh=0v tex_uploads=0 post=off
 ```
 
 | Campo | Significado |
 | --- | --- |
-| `240f` / `1.79s` | fotogramas y tiempo de reloj real de ese `play` |
+| `240f` / `4.04s` | fotogramas y tiempo de reloj real de ese `play` |
+| `render=15.3ms` | tiempo medio de render por fotograma (`tl.render_at`: evaluación de la escena + dibujo) |
+| `write=1.5ms` | tiempo medio de escritura por fotograma (lectura / alimentación del codificador / escritura BMP) |
 | `static=on` / `off` | si la capa estática estuvo activa en ese tramo |
 | `mesh=0v` | número de vértices del mayor lote de malla 3D de ese tramo |
 | `tex_uploads` | texturas nuevas subidas en ese tramo |
@@ -370,14 +351,13 @@ Referencia de static en esta máquina (1200 cuadrados + 8 etiquetas + un cuadrad
 ### `MLWindow(w, h, hidden, device)` (ventana y fotograma)
 
 ```python
-def __init__(self, w=None, h=None, hidden=None, *, fps=None, device=None):
+def __init__(self, w=1920, h=1080, hidden=None, device=None):
 ```
 
 | Parámetro | Tipo | Por defecto | Descripción |
 | --- | --- | --- | --- |
-| `w` | `int \| None` | `None` → 1920 | ancho de salida (píxeles). Se acepta cualquier valor par de 320–7680; un valor impar, <320, >7680 o un área >33,2 Mpx lanza `OutputFormatError` |
-| `h` | `int \| None` | `None` → 1080 | alto de salida, igual que antes; `w*h` determina `config.frame_width = frame_height * w / h` |
-| `fps` | `int \| None` | `None` → 60 | tasa de fotogramas de salida, entero de 1–240 (argumento de palabra clave) |
+| `w` | `int \| None` | `None` → 1920 | ancho de salida (píxeles). Se acepta cualquier valor par de 320–7680 (un valor impar, <320, >7680 o un área >33,2 Mpx lanza `OutputFormatError`) |
+| `h` | `int` | `1080` | alto de la ventana/framebuffer, igual que antes |
 | `hidden` | `bool \| None` | `None` → sigue el atributo de clase `_hidden_default` | **Se puede indicar** `True` (construir como ventana oculta) / `False` / `None` (seguir el valor por defecto). Normalmente no se pasa directamente: `fast_record_scene(hidden=...)` ya lo ha establecido por usted |
 | `device` | `int \| str \| None` | `None` → automático | qué tarjeta gráfica usar, véase «Elegir la tarjeta gráfica» abajo |
 
@@ -413,14 +393,12 @@ Después de crear la ventana, `win.scene = self` vincula la escena de manim a el
 Los dos clips solicitan cada uno un tamaño (960×540 / 1080×1080) y la salida tiene exactamente esos tamaños — la ventana deja de participar en la decisión del tamaño de salida, y mostrarla u ocultarla solo afecta a si aparece en el escritorio. El clip 1:1 demuestra además la nueva regla de relación de aspecto: `frame_width` pasa a 8, y el centrado y la posición de `to_edge(UP)` coinciden con ManimCE.
 
 ```python
-import sys
 
 from real_time_manim import Scene, Square, Text, BLUE, YELLOW, UP, Create
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene, record_scene
 
 class MLWindowDemo(Scene):
-    SIZE = "MLWindow(1920, 1080)  hidden=True"   # parámetros de ventana: tamaño + si está oculta
+    SIZE = "MLWindow(960, 540)"   # el tamaño de la ventana es el tamaño de salida (lados pares, 320–7680)
     W, H = 960, 540   # tamaño de ventana: sale exactamente lo que se pide (lado par, 320–7680)
 
     def construct(self):

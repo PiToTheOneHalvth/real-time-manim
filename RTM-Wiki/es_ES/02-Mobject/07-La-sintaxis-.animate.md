@@ -29,8 +29,12 @@ Un cuadrado rojo hace un desplazamiento simple, encadena "escalar + rotar" en un
 Un rectángulo naranja demuestra `set` con `animate`.
 
 ```python
-from real_time_manim import Scene, Square, Rectangle, \
-    RED, ORANGE, DOWN, LEFT, RIGHT, PI, FadeIn
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AnimateBasicDemo(Scene):
@@ -84,9 +88,12 @@ def override_animate(method: types.MethodType) -> Callable[[types.MethodType], t
 El bloque de la izquierda se llama directamente y crece al instante; el bloque de la derecha se llama a través de `.animate` y crece suavemente.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, LEFT, RIGHT, Transform, override_animate
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class PulseSquare(Square):   #una subclase personalizada: emparejar un método normal con una animación dedicada
     def pulse(self, scale_factor):   #llamada normal: escalar directamente (al instante)
@@ -134,9 +141,12 @@ def animation_override_for(animation_class: type[Animation]) -> FunctionOverride
 Registre "`FadeIn` pasa a ser `FadeOut`" para `FlashSquare`: imprima la consulta al registro y reproduzca `FadeIn(sq)`, que en realidad ejecuta un fundido de salida — el cuadrado visible desaparece en el sitio.
 
 ```python
-from real_time_manim import Scene, Square, \
-    TEAL, FadeIn, FadeOut, Transform
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Square, Rectangle,
+    PURPLE, TEAL, RED, ORANGE,
+    UP, DOWN, LEFT, RIGHT, PI, FadeIn, FadeOut, Transform,
+    there_and_back, override_animate,
+)
 
 class FlashSquare(Square):   #solo una clase portadora para el registro
     pass

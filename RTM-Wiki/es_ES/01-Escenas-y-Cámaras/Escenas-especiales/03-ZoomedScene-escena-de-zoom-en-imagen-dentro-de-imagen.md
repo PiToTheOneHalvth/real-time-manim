@@ -35,8 +35,10 @@ def __init__(self, camera_class: type[Camera] = MultiCamera, zoomed_display_heig
 La misma escena y el mismo conjunto de animaciones, cambiando solo cuatro parámetros del constructor: el paso por defecto (`0.15`, `3×3`, arriba a la derecha) y uno más agresivo (`0.08`, `4×2.5`, abajo a la izquierda).
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # un objetivo "pequeño y denso": texto y puntos pequeños, ilegibles sin zoom
@@ -106,8 +108,10 @@ Activa el zoom: registra la ventana pequeña en la cámara principal, la coloca 
 La misma escena cambiando solo el parámetro `animate`, ejecutada como dos clips: aparición instantánea frente a con animaciones de entrada.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # un objetivo "pequeño y denso": texto y puntos pequeños, ilegibles sin zoom
@@ -178,8 +182,10 @@ def get_zoom_factor(self) -> float:
 Realice a mano los tres pasos de `activate_zooming(animate=True)`, controlando completamente el ritmo, e imprima `get_zoom_factor()` al final.
 
 ```python
-from real_time_manim import ZoomedScene, Text, VGroup, Dot, \
-    UP, DOWN, LEFT, RIGHT, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, YELLOW, UP, DOWN, LEFT, RIGHT, Dot, Text, VGroup,
+    ZoomedScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def make_target():   # un objetivo "pequeño y denso": texto y puntos pequeños, ilegibles sin zoom

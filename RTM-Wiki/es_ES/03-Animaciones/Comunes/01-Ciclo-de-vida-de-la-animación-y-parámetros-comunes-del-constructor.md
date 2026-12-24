@@ -66,7 +66,6 @@ def set_rate_func(self, rate_func: Callable[[float], float]) -> "Animation":
 Pasa los parámetros del constructor explícitamente uno por uno: `run_time` / `lag_ratio` / `rate_func` / `reverse_rate_function` / `introducer` / `remover`, además de los valores predeterminados en bloque de `set_default` y el método encadenado `set_rate_func`.
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -95,7 +94,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_01_Lifecycle_and_Common_Parameters(Scene):
     def construct(self):
@@ -165,11 +163,6 @@ class Page_01_Lifecycle_and_Common_Parameters(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01_Lifecycle_and_Common_Parameters,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01-Lifecycle-and-Common-Parameters.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 Qué hace este código: comienza escribiendo el título y toda la firma de `Animation(...)`, y después demuestra en cinco pasos —

@@ -53,8 +53,9 @@ Esta es la versión realmente renderizada del `Example` de la página: `Axes` ca
 
 ```python
 from real_time_manim import (
-    Axes, Create, DOWN, FadeIn, GREY_B, LEFT, LinearBase, LogBase,
-    NumberLine, Scene, Text, UP, YELLOW, Write,
+    Axes, BLUE, Create, DecimalNumber, DOWN, FadeIn, GREY_B, LEFT, LinearBase,
+    LogBase, NumberLine, Scene, Text, UP, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -99,8 +100,9 @@ Qué hace este código:
 
 ```python
 from real_time_manim import (
-    Axes, Create, DOWN, FadeIn, GREY_B, LEFT, LinearBase, LogBase,
-    NumberLine, Scene, Text, UP, YELLOW, Write,
+    Axes, BLUE, Create, DecimalNumber, DOWN, FadeIn, GREY_B, LEFT, LinearBase,
+    LogBase, NumberLine, Scene, Text, UP, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

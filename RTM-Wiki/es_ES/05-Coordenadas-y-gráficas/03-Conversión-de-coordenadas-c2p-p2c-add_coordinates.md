@@ -63,11 +63,12 @@ Este ejemplo demuestra tres usos:
 - tres puntos azules demuestran cómo "pasar dos arreglos para convertir un lote de una vez".
 
 ```python
-import numpy as np
+from real_time_manim import (
+    Scene, Axes, Dot, Text, VGroup, np,
+    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL,
+    Create, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Axes, Dot, Text, VGroup, \
-    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL, \
-    Create, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class C2PDemo(Scene):
