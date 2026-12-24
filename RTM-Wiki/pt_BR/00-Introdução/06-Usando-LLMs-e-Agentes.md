@@ -87,7 +87,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM (padrão 1920×1080@60; w, h, fps= aceitam outros valores)
         win.scene = self   # vincula a cena à janela (obrigatório)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.0)   # desenha o quadrado em 1.7 segundo
+        win.play(Create(sq), run_time=1.0)   # desenha o quadrado em 1.0 segundo
         win.play(Wait(0.5))   # espera 0.5 segundos
         win.close()   # fecha a janela (obrigatório, caso contrário nada é enviado)
 

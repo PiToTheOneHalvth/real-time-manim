@@ -64,7 +64,6 @@ Exemplo específico da página (`../../../en_US/03-Animations/Transforms/assets/
 - uma matriz de cisalhamento 2x2: `[[1, 1], [0, 2 / 3]]` mais a âncora não padrão `about_point=DOWN * 2.6`.
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -83,7 +82,6 @@ from real_time_manim import (
     Text,
     VGroup,
     Write,
-    ApplyComplexFunction, ApplyMatrix, ApplyPointwiseFunctionToCenter,
 )
 # As três classes abaixo não estão na lista de exportação do RTM; importe-as de real_time_manim com o ManimCE incluído; testadas e funcionando
 # (o __init__ de ApplyPointwiseFunctionToCenter é corrigido por real_time_manim.compat no momento da importação)
@@ -95,7 +93,6 @@ from real_time_manim.vulkan_bind import (
     FadeOut,
     Wait,  # noqa: F401
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_02b_More_Function_Driven(Scene):
@@ -150,13 +147,6 @@ class Page_02b_More_Function_Driven(Scene):
 
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # parâmetro win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_02b_More_Function_Driven,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "02b-More-Function-Driven.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 O que este código faz: três segmentos, cada um com um tipo de transformação "orientada por função".

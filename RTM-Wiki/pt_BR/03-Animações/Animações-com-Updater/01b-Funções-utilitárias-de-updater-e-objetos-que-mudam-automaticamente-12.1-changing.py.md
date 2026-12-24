@@ -105,7 +105,6 @@ win.play(Wait(2))
 O clipe final desta página demonstra um segmento de cada, na ordem always_redraw → always/f_always → always_shift/always_rotate → turn_animation_into_updater/cycle_animation → TracedPath → AnimatedBoundary, com cada parâmetro rotulado na tela.
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -148,7 +147,6 @@ from real_time_manim.vulkan_bind import (
     FadeOut,
     Wait,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  usado por __main__ no final do arquivo
 
 
 class Page_01b_Updater_Tools(Scene):
@@ -277,11 +275,6 @@ class Page_01b_Updater_Tools(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Updater_Tools,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Updater-Tools.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 O que este código faz: seis segmentos de "ele se move sem play".

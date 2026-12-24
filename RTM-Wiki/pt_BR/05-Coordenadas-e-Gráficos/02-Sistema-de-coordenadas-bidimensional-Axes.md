@@ -34,8 +34,11 @@ def __init__(self, x_range: Sequence[float] | None = None, y_range: Sequence[flo
 Intervalo `[-4,4]×[-3,3]`, tela `8×5`, sem setas nas extremidades dos eixos, uma fonte menor nos eixos, depois os números das marcações, os nomes dos eixos e uma parábola.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, BLUE, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesCtorDemo(Scene):
@@ -56,7 +59,7 @@ class AxesCtorDemo(Scene):
         win.play(Create(ax), run_time=1.7)   # desenha o sistema de coordenadas (incluindo os números das marcações)
         win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # os nomes dos eixos e o rótulo de descrição surgem com fade
         win.play(Create(curve), run_time=1.7)   # desenha a parábola
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -98,8 +101,11 @@ Recupere os rótulos com `ax.coordinate_labels` (um `VGroup`).
 O eixo x usa um dict para mapear os valores 1/2 para "Mon"/"Tue"; o eixo y usa uma list para mostrar apenas os três números -2/0/2; um eixo sem argumento mantém seus números padrão.
 
 ```python
-from real_time_manim import Scene, Axes, Text, \
-    YELLOW, GREY_B, UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Axes, Text,
+    YELLOW, BLUE, GREY_B, UP, DOWN,
+    Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AxesAddCoordDemo(Scene):
@@ -116,7 +122,7 @@ class AxesAddCoordDemo(Scene):
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo de descrição dos parâmetros
         win.play(Create(ax), run_time=1.6)   # desenha o sistema de coordenadas (incluindo setas e rótulos personalizados)
         win.play(FadeIn(labels), FadeIn(lab), run_time=0.9)   # os nomes dos eixos e o rótulo de descrição surgem com fade
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

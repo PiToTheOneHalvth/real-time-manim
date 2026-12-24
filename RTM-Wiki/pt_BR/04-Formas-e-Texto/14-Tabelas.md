@@ -45,18 +45,14 @@ Métodos: `get_rows()` / `get_columns()` / `get_entries()` (retornam as subestru
 #### Exemplo: percorrendo os 15 parâmetros do construtor + seis métodos
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TableDemo(Scene):
     def construct(self):
@@ -124,7 +120,7 @@ class TableDemo(Scene):
                    background_rectangle_color=GREEN,
                    element_to_mobject=Text, element_to_mobject_config={"font_size": 32}).scale(0.8).move_to([-2.6, 0.2, 0])
         win.play(FadeOut(stage), run_time=0.7)
-        win.play(Write(t7), FadeIn(Text("whole-table bg GREEN", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.3)), run_time=0.6)
+        win.play(Write(t7), FadeIn(Text("whole-table bg GREEN", font_size=18, color=GREY_B).next_to(t7, DOWN, buff=0.3)), run_time=1.2)
 
         # —— métodos: leitura de linhas/colunas/células, coloração de linhas e colunas, moldura e segmentos internos, adição de fundo depois ——
         info = VGroup(
@@ -179,18 +175,14 @@ def __init__(self, table: Iterable[Iterable[str]], element_to_mobject: type[Sing
 #### Exemplo: células de fórmula / trocado para `Text` / rótulos + estilo de linha + espaçamento + fundo
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MathTableDemo(Scene):
     def construct(self):
@@ -203,7 +195,7 @@ class MathTableDemo(Scene):
         mt = MathTable([[r"x^2", r"\sqrt{y}"], [r"\frac{a}{b}", r"\sum_{i=1}^{n} i"]],
                        include_outer_lines=True, fill_opacity=0)   # the "table" parameter
         mt.scale(0.9).move_to([-3.4, 1.0, 0])
-        win.play(Write(mt), FadeIn(Text("MathTable (LaTeX cells)", font_size=18, color=GREY_B).next_to(mt, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(mt), FadeIn(Text("MathTable (LaTeX cells)", font_size=18, color=GREY_B).next_to(mt, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject: troca para Text (só faz sentido para células que podem ser lidas como texto) ——
         mt2 = MathTable([["x", "y"], ["a", "b"]],
@@ -223,9 +215,9 @@ class MathTableDemo(Scene):
                         line_config={"stroke_width": 3, "color": ORANGE},
                         v_buff=1.0, h_buff=1.6,
                         add_background_rectangles_to_entries=True,
-                        entries_background_color=BLUE)
-        mt3.scale(0.8).move_to([0, -2.0, 0])
-        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+                        entries_background_color=GREY_D)
+        mt3.scale(0.8).move_to([0, -1.15, 0])
+        win.play(Write(mt3), FadeIn(Text("labels + line style + spacing + per-cell bg", font_size=19, color=GREY_B).move_to([0, -3.4, 0])), run_time=1.5)
         win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
@@ -237,7 +229,7 @@ O que este código faz: três blocos.
 
 - À esquerda, quatro fórmulas são renderizadas com `MathTex` (`x^2`, `\sqrt{y}`, `\frac{a}{b}`, `\sum`), mostrando a composição do modo matemático do LaTeX.
 - À direita, `element_to_mobject` é trocado por `Text`, e o mesmo conteúdo de célula é composto como texto comum.
-- O de baixo é uma configuração completa: rótulos de linha e de coluna + `top_left_entry`, todos com `MathTex`, um `line_config` laranja grosso, `v_buff`/`h_buff` afastados e um fundo por célula `BLUE`.
+- O de baixo é uma configuração completa: rótulos de linha e de coluna + `top_left_entry`, todos com `MathTex`, um `line_config` laranja grosso, `v_buff`/`h_buff` afastados e um fundo por célula `GREY_D`.
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/14-Tables-mathtable.mp4" controls width="560"></video>
 
@@ -258,18 +250,14 @@ def __init__(self, table: Iterable[Iterable[Mobject]], element_to_mobject: Calla
 #### Exemplo: posicionando objetos prontos / reduzindo com uma função de conversão / misturando formas e texto
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class MobjectTableDemo(Scene):
     def construct(self):
@@ -300,8 +288,8 @@ class MobjectTableDemo(Scene):
                            [Text("square", font_size=30, color=GREEN), Square(side_length=0.55, color=GREEN)]],
                           include_outer_lines=True, v_buff=1.0, h_buff=1.4,
                           line_config={"stroke_width": 3, "color": GREY_B})
-        m3.scale(0.9).move_to([0, -2.0, 0])
-        win.play(Create(m3), FadeIn(Text("shapes and text mixed", font_size=18, color=GREY_B).next_to(m3, DOWN, buff=0.35)), run_time=0.9)
+        m3.scale(0.9).move_to([0, -1.7, 0])
+        win.play(Create(m3), FadeIn(Text("shapes and text mixed", font_size=18, color=GREY_B).next_to(m3, DOWN, buff=0.35)), run_time=1.6)
         win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
@@ -334,18 +322,14 @@ def __init__(self, table: Iterable[Iterable[int]], element_to_mobject: type[Inte
 #### Exemplo: padrão / troca para `DecimalNumber` / com rótulos e colorido
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class IntegerTableDemo(Scene):
     def construct(self):
@@ -374,8 +358,8 @@ class IntegerTableDemo(Scene):
                            col_labels=[Text("c1", font_size=26), Text("c2", font_size=26)],
                            include_outer_lines=True, v_buff=1.2, h_buff=2.0,
                            color=TEAL)
-        it3.scale(0.85).move_to([0, -2.0, 0])
-        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.6, 0])), run_time=0.8)
+        it3.scale(0.72).move_to([0, -1.75, 0])
+        win.play(Write(it3), FadeIn(Text("labels + color=TEAL", font_size=18, color=GREY_B).move_to([0, -3.68, 0])), run_time=1.5)
         win.play(Wait(1.6))   # mantém para ver o resultado
         win.close()   # fecha a janela RTM
 
@@ -409,18 +393,14 @@ def __init__(self, table: Iterable[Iterable[float]], element_to_mobject: type[De
 #### Exemplo: 1 casa padrão / 3 casas / troca para `Integer`
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Table, MathTable, MobjectTable, IntegerTable, DecimalTable, Integer,
     DecimalNumber, Text, MathTex, Square, Circle, Dot, Arrow, Star, VGroup,
-    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, WHITE,
+    BLUE, GREEN, RED, ORANGE, YELLOW, PURPLE, TEAL, GOLD, GREY_B, GREY_D, WHITE,
     UP, DOWN, LEFT, RIGHT, ORIGIN,
     Create, FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class DecimalTableDemo(Scene):
     def construct(self):
@@ -432,7 +412,7 @@ class DecimalTableDemo(Scene):
         # —— num_decimal_places=1 padrão ——
         dt = DecimalTable([[1.25, 3.5], [7.75, 9.0]], include_outer_lines=True)   # o parâmetro "table"
         dt.scale(0.9).move_to([-3.2, 1.0, 0])
-        win.play(Write(dt), FadeIn(Text("default 1 decimal", font_size=18, color=GREY_B).next_to(dt, DOWN, buff=0.35)), run_time=0.8)
+        win.play(Write(dt), FadeIn(Text("default 1 decimal", font_size=18, color=GREY_B).next_to(dt, DOWN, buff=0.35)), run_time=1.5)
 
         # —— element_to_mobject_config: 3 casas decimais ——
         dt2 = DecimalTable([[1.2345, 3.4567], [5.6789, 7.891]],

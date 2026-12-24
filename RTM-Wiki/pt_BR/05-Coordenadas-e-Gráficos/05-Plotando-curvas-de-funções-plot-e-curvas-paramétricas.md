@@ -62,7 +62,7 @@ class PlotDemo(Scene):
         good = ax.plot(f, discontinuities=[-2, 2], dt=0.1,   # parâmetros "discontinuities"/"dt": declare os pontos de descontinuidade e a tolerância
                        color=GREEN, use_smoothing=False)   # parâmetro "use_smoothing": desligar a suavização em trechos íngremes é mais fiel
         win.play(Create(good), run_time=2.0)   # agora veja o jeito certo
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -117,7 +117,7 @@ class FunctionGraphDemo(Scene):
         win.play(Create(g1), run_time=1.6)   # desenha a curva do cosseno
         win.play(Create(g2), run_time=1.6)   # desenha a curva do seno (defasada em meia célula da grade)
         win.play(FadeIn(lab), run_time=0.9)   # o rótulo de resumo aparece com fade in
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -195,7 +195,7 @@ class ParametricCurveDemo(Scene):
         win.play(Create(ax), run_time=1.2)   # desenha o sistema de coordenadas
         win.play(Create(curve), run_time=2.3)   # desenha a curva de Lissajous
         win.play(FadeIn(lab), run_time=0.9)   # o rótulo de resumo aparece com fade in
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

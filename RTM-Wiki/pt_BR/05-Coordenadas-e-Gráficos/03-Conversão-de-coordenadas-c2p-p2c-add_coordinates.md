@@ -63,11 +63,12 @@ Este exemplo demonstra três conjuntos de uso:
 - três pontos azuis demonstram "passar dois arrays para converter um lote de uma vez".
 
 ```python
-import numpy as np
+from real_time_manim import (
+    Scene, Axes, Dot, Text, VGroup, np,
+    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL,
+    Create, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Axes, Dot, Text, VGroup, \
-    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL, \
-    Create, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class C2PDemo(Scene):
@@ -91,7 +92,7 @@ class C2PDemo(Scene):
         readout = Text("p2c=(%.1f, %.1f)" % (coords[0], coords[1]),   # mostra o resultado da leitura de volta na tela
                        font_size=28, color=GREEN).to_corner(UR, buff=0.7)   #top-right corner, clear of the tick numbers
         win.play(FadeIn(dot), FadeIn(readout), run_time=1.0)   # o ponto verde e o texto de leitura aparecem com fade in
-        win.play(Wait(1.2))   # pausa de 2.0s para ver o resultado da leitura de volta
+        win.play(Wait(1.2))   # pausa de 1.2s para ver o resultado da leitura de volta
 
         q = ax @ (1, -2)   # a forma "@": equivalente a ax.c2p(1, -2)
         assert np.allclose(ax.p2c(q), [1, -2], atol=1e-6)   # autoverificação de ida e volta: p2c(c2p(x)) == x

@@ -29,9 +29,6 @@ def __init__(self, line1: Line, line2: Line, radius: float | None = None, quadra
 Quatro valores de `quadrant` em uma linha, depois `other_angle=True`, a família `dot` e `elbow=True` por sua vez, cada célula com uma legenda de parâmetro.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Line, Arrow, Dot, Square, Circle, Triangle, Text, VGroup,
     Angle, RightAngle, SurroundingRectangle, BackgroundRectangle, Cross, Underline,
@@ -40,7 +37,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class AngleDemo(Scene):
     def construct(self):
@@ -115,16 +111,13 @@ def from_three_points(cls, A: Point3DLike, B: Point3DLike, C: Point3DLike, **kwa
 | `A` | `Point3DLike` | obrigatório | ponto final do primeiro lado (não o vértice) |
 | `B` | `Point3DLike` | obrigatório | o **vértice**: o ângulo é marcado em B, e os dois lados são B→A e B→C |
 | `C` | `Point3DLike` | obrigatório | ponto final do segundo lado |
-| `**kwargs` | — | — | os demais parâmetros são os mesmos de `Angle` (o exemplo fornece `radius=0.7, color=GOLD`) |
+| `**kwargs` | — | — | os demais parâmetros são os mesmos de `Angle` (o exemplo fornece `radius=0.7, other_angle=True, color=GOLD`) |
 
 #### Exemplo: marcar um ângulo a partir de três pontos
 
 Três pontos brancos posicionam A/B/C na tela e o ângulo é marcado no ponto do meio B — você não precisa desenhar uma `Line` primeiro.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Line, Arrow, Dot, Square, Circle, Triangle, Text, VGroup,
     Angle, RightAngle, SurroundingRectangle, BackgroundRectangle, Cross, Underline,
@@ -133,7 +126,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class AngleThreePointsDemo(Scene):
     def construct(self):
@@ -147,7 +139,7 @@ class AngleThreePointsDemo(Scene):
         c = ORIGIN + RIGHT * 0.6 + UP * 0.8   # o parâmetro "C": ponto final
         dots = VGroup(Dot(a, radius=0.07, color=WHITE), Dot(b, radius=0.07, color=WHITE),
                       Dot(c, radius=0.07, color=WHITE))   # marca os três vértices com pequenos pontos
-        ang = Angle.from_three_points(a, b, c, radius=0.7, color=GOLD)   # um ângulo a partir de três pontos (B é o vértice)
+        ang = Angle.from_three_points(a, b, c, radius=0.7, other_angle=True, color=GOLD)   # an angle from three points (B is the vertex)
         names = VGroup(
             Text("A", font_size=24, color=WHITE).next_to(dots[0], DOWN, buff=0.2),
             Text("B", font_size=24, color=GOLD).next_to(dots[1], DOWN, buff=0.2),
@@ -163,7 +155,7 @@ class AngleThreePointsDemo(Scene):
 # ===== Exemplo 3: RightAngle —— comprimento e cor da marca de ângulo reto =====
 ```
 
-O que este código faz: `a`/`b`/`c` são três coordenadas de tela; primeiro `FadeIn(dots)` desenha os três pontos (para você conferir as posições), depois `Angle.from_three_points(a, b, c, radius=0.7, color=GOLD)` — observe que **o ângulo é marcado no ponto do meio B**, com os dois lados sendo B→A e B→C. `**kwargs` é exatamente o mesmo de `Angle`, então raio, cor, `dot` e similares continuam funcionando.
+O que este código faz: `a`/`b`/`c` são três coordenadas de tela; primeiro `FadeIn(dots)` desenha os três pontos (para você conferir as posições), depois `Angle.from_three_points(a, b, c, radius=0.7, other_angle=True, color=GOLD)` — observe que **o ângulo é marcado no ponto do meio B**, com os dois lados sendo B→A e B→C. B→A aponta para 180° e B→C para cerca de 68°, então o `other_angle=False` padrão varre o ângulo reentrante de 248° no sentido anti-horário; passar `other_angle=True` escolhe o ângulo interno de ~112° no sentido horário, com o arco ficando exatamente entre BA e BC. `**kwargs` é exatamente o mesmo de `Angle`, então raio, cor, `dot` e similares continuam funcionando.
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/04-Angles-and-Callout-Boxes-angle3p.mp4" controls width="560"></video>
 
@@ -187,9 +179,6 @@ def __init__(self, line1: Line, line2: Line, length: float | None = None, **kwar
 Três ângulos retos idênticos alterando apenas `length` e a cor: `0.25`, `0.6` e sem passá-lo (automático).
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Line, Arrow, Dot, Square, Circle, Triangle, Text, VGroup,
     Angle, RightAngle, SurroundingRectangle, BackgroundRectangle, Cross, Underline,
@@ -198,7 +187,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class RightAngleDemo(Scene):
     def construct(self):
@@ -260,9 +248,6 @@ def __init__(self, *mobjects: Mobject, color: ParsableManimColor = PURE_YELLOW, 
 Da esquerda para a direita: a moldura padrão, `buff=0.45` com cantos arredondados e "emoldurar dois objetos juntos" (a caixa delimitadora geral).
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Line, Arrow, Dot, Square, Circle, Triangle, Text, VGroup,
     Angle, RightAngle, SurroundingRectangle, BackgroundRectangle, Cross, Underline,
@@ -271,7 +256,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class SurroundingDemo(Scene):
     def construct(self):
@@ -338,9 +322,6 @@ def __init__(self, *mobjects: Mobject, color: ParsableManimColor | None = None, 
 Três fundos: o padrão (75% preto), um roxo com contorno semitransparente e um azul-petróleo com `buff` maior, um anel maior que o texto.
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Line, Arrow, Dot, Square, Circle, Triangle, Text, VGroup,
     Angle, RightAngle, SurroundingRectangle, BackgroundRectangle, Cross, Underline,
@@ -349,7 +330,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class BackgroundDemo(Scene):
     def construct(self):
@@ -415,9 +395,6 @@ def __init__(self, mobject: Mobject, buff: float = SMALL_BUFF, **kwargs) -> None
 Duas cruzes à esquerda (padrão vs uma amarela espessa escalada em 1,4x), dois sublinhados à direita (colado ao texto vs longe dele).
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Line, Arrow, Dot, Square, Circle, Triangle, Text, VGroup,
     Angle, RightAngle, SurroundingRectangle, BackgroundRectangle, Cross, Underline,
@@ -426,7 +403,6 @@ from real_time_manim import (
     Create, FadeIn, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class CrossUnderlineDemo(Scene):
     def construct(self):

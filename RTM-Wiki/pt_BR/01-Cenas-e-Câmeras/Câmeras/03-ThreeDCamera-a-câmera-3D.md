@@ -84,7 +84,7 @@ O que este código faz: três trechos contrastantes.
 > - uma conclusão verificada por extração de quadros: os parâmetros de construtor `phi`/`theta`/`gamma`/`zoom` próprios do `ThreeDCamera` **também têm efeito** sob RTM e ManimCE (trecho 1); o que é realmente "armazenado mas não utilizado" é `default_angled_camera_orientation_kwargs`/`ambient_camera_rotation` do lado do `ThreeDScene`.
 > - mesmo assim, no uso cotidiano ainda é melhor chamar explicitamente `self.set_camera_orientation(...)` em `construct` — isso não depende da cadeia de construtores e é o mais direto e fácil de alterar.
 > - `shading_factor`/`default_distance` são parâmetros mortos em 0.21, então não se preocupe em ajustá-los.
-> - `MLWindow(w, h)` entrega exatamente o tamanho pedido; combinações válidas mas não testadas imprimem uma linha de aviso.
+> - `MLWindow(w, h)` renderiza o tamanho pedido; uma combinação válida mas não testada imprime uma linha de aviso, e um tamanho fora do intervalo levanta `OutputFormatError`.
 
 ### Parâmetros de visão do ThreeDCamera (get_* / set_* / get_value_trackers)
 
@@ -111,7 +111,6 @@ def get_value_trackers(self) -> list[ValueTracker]:
 #### Exemplo: get_* / set_* / get_value_trackers
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -185,7 +184,6 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 #### Exemplo: add_fixed_in_frame_mobjects / add_fixed_orientation_mobjects
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,
@@ -210,9 +208,9 @@ class FixedDemo(ThreeDScene):
         cam.add_fixed_orientation_mobjects(tag)   #rótulo: apenas a orientação é travada, a posição permanece no espaço 3D
         self.add(axes, cube, tag, title)   #adiciona os quatro objetos à cena: o add_fixed_* da câmera só registra o modo de desenho, ele não adiciona por você
         self.set_camera_orientation(phi=65 * DEGREES, theta=-50 * DEGREES)   #define a visão explicitamente
-        win.play(Wait(1.5))   #segura 2.4s para ver as posições dos dois objetos
+        win.play(Wait(1.5))   #segura 1.5s para ver as posições dos dois objetos
         self.move_camera(theta=-140 * DEGREES, run_time=2.5)   #orbita 90°: o título não se mexe, o rótulo se move com o cubo pela imagem
-        win.play(Wait(0.9))   #segura 1.6s
+        win.play(Wait(0.9))   #segura 0.9s
         cam.remove_fixed_in_frame_mobjects(title)   #desfaz a fixação à tela
         cam.remove_fixed_orientation_mobjects(tag)   #desfaz o travamento de orientação
         self.move_camera(theta=-190 * DEGREES, run_time=2.3)   #orbita mais uma vez: ambos os objetos se tornam objetos 3D comuns
@@ -247,7 +245,6 @@ def project_points(self, points: Point3D_Array) -> Point3D_Array:
 #### Exemplo: project_point / project_points, exponential_projection
 
 ```python
-from functools import partial
 
 from real_time_manim import (
     BLUE, GREEN, WHITE, YELLOW,

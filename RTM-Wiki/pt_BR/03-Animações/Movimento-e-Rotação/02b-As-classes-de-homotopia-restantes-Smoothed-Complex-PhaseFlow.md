@@ -29,8 +29,11 @@ Herda de `SmoothedVectorizedHomotopy(Homotopy)` (**sem `__init__` próprio**; a 
 Um círculo azul é mapeado ponto a ponto por `squash(x, y, z, t)`: ele se estica ao longo de x e se comprime ao longo de y conforme `t` avança, e seu contorno permanece suave o tempo todo.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, BLUE, GREY_B, YELLOW, UP, DOWN, \
-    FadeIn, SmoothedVectorizedHomotopy, Write, linear
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SmoothedHomotopyDemo(Scene):
@@ -87,9 +90,12 @@ Cada ponto do quadrado vermelho é tratado como um número complexo; após a mul
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Square, RED, GREY_B, YELLOW, UP, DOWN, \
-    ComplexHomotopy, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexHomotopyDemo(Scene):
@@ -142,9 +148,12 @@ Um ponto cinza é empurrado por um campo vetorial rotativo para traçar um arco 
 
 ```python
 import numpy as np
+from real_time_manim import (
+    Scene, Text, VGroup, Circle, Square, Dot,
+    BLUE, RED, GREY_B, YELLOW, LEFT, UP, DOWN,
+    ComplexHomotopy, FadeIn, PhaseFlow, SmoothedVectorizedHomotopy, Write, linear,
+)
 
-from real_time_manim import Scene, Text, VGroup, Dot, GREY_B, YELLOW, LEFT, UP, DOWN, \
-    FadeIn, PhaseFlow, Write, linear
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PhaseFlowDemo(Scene):

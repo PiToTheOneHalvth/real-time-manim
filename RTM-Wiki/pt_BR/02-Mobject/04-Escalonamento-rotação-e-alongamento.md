@@ -24,8 +24,12 @@ def scale(scale_factor: float, *, about_point: Point3DLike | None = None,
 O quadrado azul é primeiro ampliado 1,6× em relação ao próprio centro, depois reduzido em relação a um ponto vermelho (o ponto permanece no lugar) e, por fim, ampliado em relação à borda inferior (a borda inferior permanece fixa).
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    BLUE, RED, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ScaleDemo(Scene):
@@ -38,7 +42,7 @@ class ScaleDemo(Scene):
         win.play(sq.animate.scale(1.6), run_time=1.2)   # por padrão, escala em relação ao próprio centro
         win.play(sq.animate.scale(0.6, about_point=RIGHT * 2.5), run_time=1.2)   # escala em relação ao ponto vermelho: a posição do ponto não muda
         win.play(sq.animate.scale(1.8, about_edge=DOWN), run_time=1.2)   # escala em relação à borda inferior: a borda inferior permanece fixa
-        win.play(Wait(1.6))   # pausa de 0,1.6s
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -79,8 +83,12 @@ def rotate_about_origin(angle: float, axis: Vector3DLike = OUT) -> Self
 O retângulo primeiro gira 90° com `animate.rotate` (note que isto é interpolação, não um giro contínuo), depois gira 60° em relação a um ponto dado, em seguida gira 180° continuamente com a animação `Rotate`, e por fim gira 90° em relação à origem com `rotate_about_origin`.
 
 ```python
-from real_time_manim import Scene, Rectangle, \
-    GREEN, UP, LEFT, DEGREES, FadeIn, Rotate
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -93,7 +101,7 @@ class RotateDemo(Scene):
         win.play(rect.animate.rotate(60 * DEGREES, about_point=LEFT * 2), run_time=1.2)   # gira em relação a um ponto dado
         win.play(Rotate(rect, angle=180 * DEGREES), run_time=1.5)   # "animate.rotate" apenas interpola; para um giro contínuo use a animação Rotate
         win.play(rect.animate.rotate_about_origin(90 * DEGREES), run_time=1.2)   # rotaciona em relação à origem da cena (0, 0, 0)
-        win.play(Wait(1.6))   # pausa de 0,1.6s
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -128,8 +136,12 @@ def flip(axis: Vector3DLike = UP, *, about_point: Point3DLike | None = None,
 Uma linha alta à direita e baixa à esquerda: `axis=UP` a inverte para alta à esquerda/baixa à direita (um espelhamento esquerda-direita), depois `axis=RIGHT, about_point=RIGHT * 2` a inverte de volta para alta à direita/baixa à esquerda (um espelhamento cima-baixo em relação a um pivô à direita).
 
 ```python
-from real_time_manim import Scene, Line, \
-    YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FlipDemo(Scene):
@@ -140,7 +152,7 @@ class FlipDemo(Scene):
         self.add(s)   # adiciona-a à cena
         win.play(s.animate.flip(axis=UP), run_time=1.2)   # gira 180° em relação ao eixo vertical = um espelhamento esquerda-direita
         win.play(s.animate.flip(axis=RIGHT, about_point=RIGHT * 2), run_time=1.2)   # gira 180° em relação ao eixo horizontal = um espelhamento cima-baixo, pivô à direita
-        win.play(Wait(1.6))   # pausa de 0,1.6s
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 
@@ -173,8 +185,12 @@ def stretch_about_point(factor: float, dim: int, point: Point3DLike) -> Self
 O quadrado roxo é primeiro alongado 2,2× na horizontal, depois achatado à metade na vertical em relação à origem e, por fim, alongado para a direita com `stretch_about_point`, mantendo a extremidade esquerda fixa.
 
 ```python
-from real_time_manim import Scene, Square, \
-    PURPLE, UP, DOWN, ORIGIN
+from real_time_manim import (
+    Scene, Square, Rectangle, Line, Arrow, Dot,
+    BLUE, GREEN, YELLOW, PURPLE, RED,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    DEGREES, PI, FadeIn, Rotate,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StretchDemo(Scene):
@@ -186,7 +202,7 @@ class StretchDemo(Scene):
         win.play(sq.animate.stretch(2.2, 0), run_time=1.2)   # alonga apenas na horizontal: dim=0
         win.play(sq.animate.stretch(0.5, 1, about_point=ORIGIN), run_time=1.2)   # achatamento em dim=1, em relação à origem
         win.play(sq.animate.stretch_about_point(1.8, 0, sq.get_left()), run_time=1.2)   # alonga para a direita, extremidade esquerda fixa
-        win.play(Wait(1.6))   # pausa de 0,1.6s
+        win.play(Wait(1.6))   # pausa de 1.6s
         win.close()   # fecha a janela RTM
 ```
 

@@ -72,7 +72,7 @@ class TakePointDemo(Scene):
         tag2 = MathTex(r"\mathrm{i2gc}(2.0)=(%.1f,\, %.1f)" % tuple(coords),   # mostra as coordenadas de dados lidas de volta
                        font_size=32, color=GREEN).next_to(ax.c2p(2, 4), DR, buff=0.3)
         win.play(FadeIn(tag2), run_time=0.9)   # as coordenadas de dados lidas de volta aparecem com fade in
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -156,7 +156,7 @@ class DerivativeDemo(Scene):
         c3 = ax.plot_antiderivative_graph(c1, y_intercept=0,   # "plot_antiderivative_graph": a regra do trapézio integrando de 0 a x
                                            color=ORANGE)   # parâmetro "y_intercept": a constante de integração (o intercepto no eixo y)
         win.play(Create(c3), run_time=1.6)   # desenha a antiderivada x³/3
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -260,7 +260,7 @@ class TangentDemo(Scene):
             readouts.add(tag)
             readouts.arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_corner(UR, buff=0.35).shift(DOWN * 0.9)   #readouts in the free right column, clear of the curve
             win.play(Create(tline), FadeIn(tag), run_time=1.0)   # a tangente e a leitura entram
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

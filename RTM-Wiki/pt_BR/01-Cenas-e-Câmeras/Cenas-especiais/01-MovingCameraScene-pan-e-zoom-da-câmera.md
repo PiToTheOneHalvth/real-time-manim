@@ -31,8 +31,13 @@ As quatro palavras-chave que `**kwargs` aceita:
 O quadro de visão `self.camera.frame` só existe quando `camera_class` é `MovingCamera` (o padrão); troque para um `Camera` simples e `frame` some, então todo o pan e zoom deixa de funcionar.
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -66,7 +71,7 @@ Durante a reprodução, ele faz o fade in do quadrado esquerdo, depois verifica 
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> Nota: `MLWindow(1920, 1080)` é forcadamente corrigido para 1920×1080 e imprime uma linha; não é um erro, então não mude o tamanho.
+> Nota: `MLWindow(w, h)` renderiza exatamente o tamanho solicitado; uma combinação válida mas não testada imprime uma linha de aviso, e um tamanho fora do intervalo levanta `OutputFormatError`.
 >
 > Os dois rótulos ficam **dentro** do quadrado (coordenadas de mundo), então eles aumentam junto com ele quando a câmera dá zoom — o que é exatamente a prova de que "a câmera realmente está se movendo".
 >
@@ -78,9 +83,14 @@ Durante a reprodução, ele faz o fade in do quadrado esquerdo, depois verifica 
 
 ```python
 import random
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -142,8 +152,13 @@ As propriedades que você pode ler e escrever diretamente estão abaixo (mudá-l
 `set(width=...)` só muda o zoom e `move_to(...)` só muda o centro — as duas tarefas são claramente separadas; `save_state()` + `Restore(...)` traz a câmera de volta à visão completa inicial.
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):

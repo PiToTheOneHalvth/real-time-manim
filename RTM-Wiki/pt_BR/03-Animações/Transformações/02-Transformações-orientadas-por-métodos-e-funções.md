@@ -64,7 +64,6 @@ O exemplo específico desta página (`../../../en_US/03-Animations/Transforms/as
 - `ApplyFunction`, um segmento: uma função pura, cópia -> novo objeto.
 
 ```python
-import os
 
 import numpy as np
 from real_time_manim import (
@@ -82,7 +81,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    ApplyFunction, ApplyMethod, ApplyPointwiseFunction,
 )
 # ApplyMethod / ApplyFunction / ApplyPointwiseFunction não estão na lista de exportação do RTM;
 # importe-os de real_time_manim (= a versão nativa do ManimCE incluída); testado e win.play os reproduz sem problemas
@@ -95,7 +93,6 @@ from real_time_manim.vulkan_bind import (
     Wait,  # noqa: F401
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_02_Method_and_Function_Driven(Scene):
@@ -161,13 +158,6 @@ class Page_02_Method_and_Function_Driven(Scene):
 
         win.play(FadeOut(VGroup(title, lab4, m)), run_time=1.2)
         win.close()                                 # parâmetro win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_02_Method_and_Function_Driven,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "02-Method-and-Function-Driven.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 O que este código faz: o mesmo quadrado azul é "transformado em outra forma" de quatro maneiras diferentes.

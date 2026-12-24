@@ -1,6 +1,6 @@
 # Guia do usuário do ManimGL
 
-Se você já escreveu animações com o **ManimGL** (a versão interativa `manimgl` do 3b1b), esta página mapeia suas funções para as equivalentes no real-time-manim. O RTM é um **motor de renderização em tempo real** como o manimGL (o manimGL usa OpenGL; o RTM usa Vulkan e é 1,8–2,8× mais rápido), mas o modelo de interação é completamente diferente: o RTM **não tem linha de comando `manimgl`, nem `embed` no meio da animação, nem recarregamento de código ao vivo** — a interação é substituída pela "janela de pré-visualização de quadros".
+Se você já escreveu animações com o **ManimGL** (a versão interativa `manimgl` do 3b1b) antes, esta página mapeia suas funções para as equivalentes no real-time-manim. O RTM é um **motor de renderização em tempo real** como o manimGL (o manimGL usa OpenGL; o RTM usa Vulkan e é cerca de 1.9–2.8× mais rápido), mas o modelo de interação é completamente diferente: o RTM **não tem linha de comando `manimgl`, nem `embed` no meio da animação, nem recarregamento de código ao vivo** — a interação é substituída pela "janela de pré-visualização de quadros".
 
 ## Tabela de mapeamento de funções
 
@@ -9,7 +9,7 @@ Se você já escreveu animações com o **ManimGL** (a versão interativa `manim
 | `manimgl scene.py` (abre uma janela e reproduz a animação) | execute o `construct` do script diretamente, ou `FramePreview(S).run()` | No RTM a janela é criada por `MLWindow` dentro de `construct` |
 | `manimgl scene.py -w` (grava vídeo) | `fast_record_scene(S, out_path="out.mp4")` | Renderização offline rápida, exata por quadro |
 | `manimgl scene.py -w -o` (abre automaticamente após gravar) | abra o mp4 você mesmo | Sem abertura automática |
-| flags de qualidade -l / -m / -h | nenhuma | A única qualidade é 1920×1080@60 |
+| Flags de qualidade `-l / -m / -h` | nenhuma | O RTM não tem níveis: padrão 1920×1080@60; escolha outro tamanho/taxa com `MLWindow(w, h, fps=)` ou `fast_record_scene(..., width=, height=, fps=)` |
 | `self.embed()` (entra em um REPL Python no meio da animação) | nenhum | Para "parar em um quadro", use o controle de quadros do `FramePreview` |
 | caixa de entrada popup de `self.wait()` | `p` (play) / `s` (save PNG) / `q` (quit) do `FramePreview` | Sem caixa de entrada na cena |
 | `self.wait(stop_condition=...)` | `win.play(Wait(..., stop_condition=...))` | Mantido; mas só tem efeito durante a reprodução para frente (inseguro ao percorrer quadros) |
@@ -34,9 +34,9 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # cria uma janela RTM (padrão 1920×1080@60; w, h, fps= aceitam outros valores)
         win.scene = self   # vincula a cena à janela (obrigatório)
         circle = Circle(color=YELLOW).set_fill(YELLOW, 0.5)
-        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.7 segundo
+        win.play(FadeIn(circle), run_time=1.0)   # faz um círculo aparecer em 1.0 segundo
         win.play(circle.animate.shift(RIGHT * 3), run_time=1.0)   # move o círculo para a direita
-        win.play(Wait(0.5))   # espera 0,0.5 segundos
+        win.play(Wait(0.5))   # espera 0.5 segundos
         win.close()   # fecha a janela (obrigatório, caso contrário o vídeo nunca é gravado em disco)
 
 fast_record_scene(MyScene, "my_scene.mp4")# exporta para my_scene.mp4 no diretório do projeto

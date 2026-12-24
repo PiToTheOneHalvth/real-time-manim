@@ -22,11 +22,11 @@ def __init__(self, background_image: str | None = None, frame_center: Point3D = 
 | `cairo_line_width_multiple` | `float` | `0.01` | múltiplo da largura de linha do Cairo; **não conectado**: o RTM rasteriza os contornos por conta própria e não usa esse fator |
 | `use_z_index` | `bool` | `True` | se deve desenhar ordenado por `z_index`; **aceita** `True`/`False`, efetivo nos dois motores (alterar o atributo em tempo de execução também funciona, veja o exemplo 3) |
 | `background` | `PixelArray \| None` | `None` | pixel-array de fundo inicial; **não conectado**, apenas pixel-array |
-| `pixel_height` | `int \| None` | `None` → usa `config` | altura em pixels da saída; **não é aconselhável alterar**: o RTM só gera 1920×1080, então nada que você passe muda o quadro |
-| `pixel_width` | `int \| None` | `None` → usa `config` | largura em pixels da saída; como acima |
-| `frame_height` | `float \| None` | `None` → usa `config` | altura lógica do quadro (padrão 8.0); **não é aconselhável alterar**: a conversão de coordenadas sempre segue o quadro do `config`, então alterá-la não tem efeito |
-| `frame_width` | `float \| None` | `None` → usa `config` | largura lógica do quadro (padrão 14.222); como acima |
-| `frame_rate` | `float \| None` | `None` → usa `config` | taxa de quadros; **não é aconselhável alterar**: o RTM é fixo em 60fps |
+| `pixel_height` | `int \| None` | `None` → usa `config` | altura em pixels registrada pela câmera Cairo; **não determina a saída do RTM**: a altura da saída vem de `MLWindow(w, h)` / do `width=`/`height=` do gravador (padrão 1080), então alterar isso não modifica a imagem |
+| `pixel_width` | `int \| None` | `None` → usa `config` | largura em pixels registrada pela câmera Cairo; da mesma forma, a largura da saída vem de `MLWindow(w, h)` (padrão 1920) |
+| `frame_height` | `float \| None` | `None` → usa `config` | altura lógica do quadro (padrão 8.0); **não é aconselhável alterar**: as coordenadas seguem o quadro do `config`, e os parâmetros do construtor não chegam à câmera de qualquer maneira |
+| `frame_width` | `float \| None` | `None` → usa `config` | largura lógica do quadro (padrão 14.222, atualizada pela proporção de pixels de `MLWindow`); como acima |
+| `frame_rate` | `float \| None` | `None` → usa `config` | taxa de quadros registrada pela câmera Cairo; **não determina a saída do RTM**: a taxa de quadros vem de `MLWindow(..., fps=)` / do `fps=` do gravador (padrão 60) |
 | `background_color` | `ParsableManimColor \| None` | `None` → `config.background_color` | cor de fundo; qualquer cor é aceita, mas o parâmetro do construtor não consegue passar (veja abaixo), então a propriedade é mais direta (exemplo 1) |
 | `background_opacity` | `float \| None` | `None` → `config.background_opacity` | opacidade do fundo 0–1; legível e gravável, mas a saída não muda (exemplo 1) |
 | `**kwargs` | `Any` | — | parâmetros de palavra-chave extras (listados na assinatura) |
@@ -75,10 +75,10 @@ class BackgroundDemo(Scene):
         cap = Text("default background", font_size=32, color=YELLOW).to_edge(UP)   #legenda no topo
         self.add(sq, cap)   #adiciona o quadrado e a legenda à cena
         win.play(FadeIn(sq), run_time=1.0)   #o quadrado surge com fade: neste momento ainda o fundo preto padrão
-        win.play(Wait(0.9))   #segura 1.6s
+        win.play(Wait(0.9))   #segura 0.9s
         self.camera.background_color = "#1E3A5F"   #muda a cor de fundo: a atribuição tem efeito imediato
         cap.become(Text("background_color = '#1E3A5F'", font_size=32, color=YELLOW).to_edge(UP))   #troca o texto da legenda pela cor de fundo
-        win.play(Wait(1.5))   #segura 2.4s para ver o fundo azul-marinho
+        win.play(Wait(1.5))   #segura 1.5s para ver o fundo azul-marinho
         self.camera.background_opacity = 0.6   #muda a opacidade do fundo: legível e gravável
         info = Text("background_opacity = 0.6 (video unchanged)", font_size=26, color=WHITE).next_to(cap, DOWN)   #lê a opacidade de volta: a saída é um MP4 opaco
         self.add(info)   #adiciona a leitura à cena
@@ -98,7 +98,7 @@ Em seguida ele grava `background_opacity = 0.6` e imprime o valor atual na tela:
 >
 > - a cor de fundo pode ser alterada a qualquer momento e tem efeito imediato, então uma "transição de troca de cor" não precisa de animação extra.
 > - `background_opacity` é apenas um número registrado na câmera e é descartado ao exportar o vídeo — para um efeito translúcido defina `fill_opacity` no próprio mobject, e não espere que o fundo desbote.
-> - `MLWindow(1920, 1080)` é corrigido à força para 1920×1080 e imprime uma linha de aviso; isso não é um erro.
+> - `MLWindow(w, h)` renderiza exatamente o tamanho solicitado; uma combinação válida mas não testada imprime uma linha de aviso, e um tamanho fora do intervalo levanta `OutputFormatError`.
 
 ### Camera.is_in_frame(mobject)
 
@@ -110,7 +110,7 @@ def is_in_frame(self, mobject: Mobject) -> bool:
 | --- | --- | --- | --- |
 | `mobject` | `Mobject` | — | o objeto a testar; **aceita** qualquer mobject (seus filhos não são contados separadamente) |
 
-**Retorna**: `bool`. Um teste puramente matemático contra os limites do visor: se o objeto estiver inteiramente fora da tela retorna `False`, e **mostrar nem que seja um fio conta como `True`** (no RTM o visor é fixo no quadro padrão 14.222×8 com centro `ORIGIN`; no `MovingCamera` ele é calculado a partir do seu `frame`).
+**Retorna**: `bool`. Um teste puramente matemático contra os limites do visor: se o objeto estiver inteiramente fora da tela retorna `False`, e **mostrar nem que seja um fio conta como `True`** (no RTM o visor segue o quadro atual: o padrão 1920×1080 corresponde a 14.222×8, `config.frame_width` muda com a proporção de `MLWindow(w, h)`, centro `ORIGIN`; no `MovingCamera` ele é calculado a partir do seu `frame`).
 
 #### Exemplo: is_in_frame
 
@@ -133,7 +133,7 @@ class IsInFrameDemo(Scene):
                     font_size=28, color=WHITE).next_to(cap, DOWN)   #primeiro conjunto de leituras: quadrado True, círculo False
         self.add(near, far, cap, info)   #adiciona os quatro objetos à cena
         win.play(FadeIn(near), run_time=1.0)   #o quadrado surge com fade
-        win.play(Wait(1.0))   #segura 1.7s
+        win.play(Wait(1.0))   #segura 1.0s
         win.play(near.animate.shift(RIGHT * 8.5), run_time=1.5)   #empurra o quadrado para fora do visor
         info.become(Text("after move: square=%s" % self.camera.is_in_frame(near),
                     font_size=28, color=WHITE).next_to(cap, DOWN))   #segundo conjunto de leituras: o quadrado passa a False
@@ -150,7 +150,7 @@ O teste inteiro é um cálculo puramente geométrico que não toca na renderiza�
 > Nota:
 >
 > - o critério é "ele intersecta o visor", e um objeto metade fora da tela ainda retorna `True`; o círculo colocado em `RIGHT * 10` e adicionado à cena é completamente invisível, que é exatamente o efeito de `False` — você não precisa adivinhar se algo está na tela, basta perguntar a ele.
-> - o visor de uma `Camera` simples é sempre o quadro padrão; se `frame_center` mudar ele também muda (mas o quadro não se move, veja a tabela acima), então em caso de dúvida, deixe `frame_center` em paz.
+> - o visor de uma `Camera` simples acompanha o quadro atual (padrão 14.222×8, atualizado com a proporção de `MLWindow`); `frame_center` também desloca o centro do teste (mas a imagem não se move, veja a tabela acima), então em caso de dúvida, deixe `frame_center` em paz.
 
 ### Camera.use_z_index
 
@@ -182,7 +182,7 @@ class UseZIndexDemo(Scene):
         b.z_index = 0   #ordem z baixa: desenhado por cima apenas quando desenhando puramente na ordem de adição
         cap = Text("use_z_index=True", font_size=32, color=YELLOW).to_edge(UP)   #legenda no topo
         self.add(a, b, cap)   #adiciona a depois b à cena
-        win.play(Wait(1.7))   #segura 2.6s: azul por cima (desenhado ordenado por z_index)
+        win.play(Wait(1.7))   #segura 1.7s: azul por cima (desenhado ordenado por z_index)
         self.camera.use_z_index = False   #desliga a ordem z: muda para desenhar na ordem de adição
         cap.become(Text("use_z_index=False", font_size=32, color=YELLOW).to_edge(UP))   #troca o texto da legenda de acordo
         win.play(Wait(1.7))   #segura 1.7s: vermelho por cima (adições posteriores desenhadas por cima)

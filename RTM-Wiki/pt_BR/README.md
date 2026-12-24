@@ -1,8 +1,6 @@
 # RTM-Wiki (Manual em português)
 
-> **Esta tradução está uma revisão atrás.** Para o que é novo (o formato de saída: 1920×1080@60 por padrão, configurável até 320–7680 px / 1–240 fps) valem a versão inglesa [en_US](../en_US/README.md) e a árvore de código.
-
-Um snapshot do manual em português para o Real-Time-Manim (RTM): **123 páginas**, 9 capítulos, **354** clipes de exemplo.
+Um snapshot do manual em português para o Real-Time-Manim (RTM): **123 páginas**, 9 capítulos, **352** clipes de exemplo distintos (**353** incorporações de vídeo nas páginas).
 
 Cada API tem sua própria seção, cada uma com um vídeo de exemplo; as tabelas de parâmetros detalham "o que você pode passar / o que você não deve passar / por que não tem efeito".
 
@@ -41,17 +39,17 @@ Dentro de um capítulo:
 
 ## Como produzir os exemplos
 
-Os scripts de exemplo dependem apenas do próprio RTM (`fast_record_scene` renderiza offline, sem necessidade de janela):
+Os scripts de exemplo dependem apenas do próprio RTM (`fast_record_scene` renderiza offline, sem mostrar nenhuma janela):
 
-```powershell
-# uma página: renderiza todos os exemplos da página e os concatena no vídeo da página (gravado em ../en_US/<chapter>/assets/RTM output)
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
+```bash
+# uma página: renderiza todos os exemplos da página e os concatena no vídeo da página (gravado em assets/RTM output/)
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py"
 
 # renderiza um único exemplo
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py" decimal
 ```
 
-- A saída é fixada em **1920×1080@60** (um script que grava `MLWindow(1920, 1080)` é corrigido e imprime um aviso; isso é esperado);
+- A saída padrão é **1920×1080@60** (`MLWindow(w, h, fps=)` escolhe outra: qualquer lado par de 320–7680 px, fps inteiro de 1–240; um par legal mas não testado imprime um aviso, um valor absurdo levanta `OutputFormatError`);
 - Executar um script precisa de `PYTHONPATH` apontando para a raiz do repositório real-time-manim (ou execute de dentro desse repositório);
 - O `<video>` de cada página fica em `../en_US/<chapter>/assets/RTM output`, nomeado `<page>-<sample>.mp4`.
 

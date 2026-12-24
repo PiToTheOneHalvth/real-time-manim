@@ -38,9 +38,13 @@ O quadrado `FadeIn(sq, shift=DOWN, scale=0.5, ...)` cresce de volta ao lugar vin
 A mesma linha também nomeia, um a um, os parâmetros comuns de `Animation` `run_time` / `lag_ratio` / `name` etc., e coloca os dois `FadeIn` em um único `win.play` para terminarem juntos.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    smooth, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeInDemo(Scene):
@@ -74,7 +78,7 @@ class FadeInDemo(Scene):
                    run_time=1.8),                    # parâmetro "run_time"
             run_time=1.8, rate_func=smooth,          # "rate_func" no nível do play
         )
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -121,9 +125,13 @@ Este segmento coloca estaticamente na cena o rótulo contendo apenas chamadas `F
 O rótulo mostra apenas as chamadas `FadeOut`; ele fica 0,9 s antes de os fade-outs começarem.
 
 ```python
-from real_time_manim import Scene, Square, Circle, Text, VGroup, \
-    BLUE, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, ORIGIN, \
-    linear, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeOutDemo(Scene):
@@ -153,7 +161,7 @@ class FadeOutDemo(Scene):
             run_time=1.7, rate_func=linear,          # "rate_func" no nível do play
         )
         win.play(FadeOut(lab), run_time=0.9)   # o rótulo também faz fade out
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -176,9 +184,13 @@ O `AnimationGroup` importado do nível superior de `real_time_manim` funciona no
 Um quadrado vermelho é desenhado primeiro com `Create`, depois um `AnimationGroup(FadeOut(x, shift=UP), FadeIn(ya, yb, shift=UP), lag_ratio=0.0)` o troca por um "círculo amarelo + triângulo verde".
 
 ```python
-from real_time_manim import Scene, Square, Circle, Triangle, Text, \
-    RED, GREEN, YELLOW, GREY_B, UP, DOWN, LEFT, RIGHT, \
-    AnimationGroup, Create, FadeIn, FadeOut, Write
+from real_time_manim import (
+    Scene, Square, Circle, Triangle, Text, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    smooth, linear,
+    AnimationGroup, Create, FadeIn, FadeOut, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SwapGroupDemo(Scene):
@@ -205,7 +217,7 @@ class SwapGroupDemo(Scene):
             ),
             run_time=2.0,
         )
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

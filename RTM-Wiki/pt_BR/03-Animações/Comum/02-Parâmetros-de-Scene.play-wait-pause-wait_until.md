@@ -57,7 +57,6 @@ def wait_until(stop_condition, max_time=60) -> None:
 Um `play` reproduz várias animações; `run_time=1.6` / `rate_func=linear` no nível do play recebem setattr em cada animação, uma após a outra; em seguida, uma lista é desempacotada com `win.play(*[FadeIn(m) for m in dots])`. Por fim, `win.play(Wait(1.2))` mantém a imagem parada por 1,2 segundos.
 
 ```python
-import os
 from real_time_manim import (
     BLUE,
     DOWN,
@@ -87,7 +86,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 class Page_02_play_and_wait_Parameters(Scene):
     def construct(self):
@@ -107,7 +105,7 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.play(
             Create(sq),                          # parâmetro *anims: Create
             FadeIn(ci, scale=0.5),               # parâmetro *anims: FadeIn(scale)
-            run_time=2.5,                        # parâmetro **kwargs: run_time (ambas as animações estendidas para 1,6 s)
+            run_time=2.5,                        # parâmetro **kwargs: run_time (ambas as animações estendidas para 2.5 s)
             rate_func=linear,                    # parâmetro **kwargs: rate_func
         )
         win.play(FadeOut(VGroup(sig1, sq, ci)), run_time=0.9)
@@ -136,11 +134,6 @@ class Page_02_play_and_wait_Parameters(Scene):
         win.close()
 
 
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_02_play_and_wait_Parameters,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "02-play-and-wait-Parameters.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 O que este código faz: três etapas —

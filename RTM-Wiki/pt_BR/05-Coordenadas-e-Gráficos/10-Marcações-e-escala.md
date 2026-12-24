@@ -53,8 +53,9 @@ Esta é a versão efetivamente renderizada do `Example` da página: `Axes` muda 
 
 ```python
 from real_time_manim import (
-    Axes, Create, DOWN, FadeIn, GREY_B, LEFT, LinearBase, LogBase,
-    NumberLine, Scene, Text, UP, YELLOW, Write,
+    Axes, BLUE, Create, DecimalNumber, DOWN, FadeIn, GREY_B, LEFT, LinearBase,
+    LogBase, NumberLine, Scene, Text, UP, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -75,7 +76,7 @@ class LogBaseDemo(Scene):
                    font_size=24, color=GREY_B).to_edge(UP).shift(DOWN * 0.9)   #coloca a legenda abaixo do título
         win.play(Create(ax), FadeIn(lab), run_time=1.5)   #os eixos e a legenda aparecem juntos
         win.play(Create(graph), run_time=1.5)   #desenha a curva
-        win.play(Wait(1.6))   #espera 0,1.6s
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
@@ -99,8 +100,9 @@ O que este código faz:
 
 ```python
 from real_time_manim import (
-    Axes, Create, DOWN, FadeIn, GREY_B, LEFT, LinearBase, LogBase,
-    NumberLine, Scene, Text, UP, YELLOW, Write,
+    Axes, BLUE, Create, DecimalNumber, DOWN, FadeIn, GREY_B, LEFT, LinearBase,
+    LogBase, NumberLine, Scene, Text, UP, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -121,7 +123,7 @@ class LinearBaseDemo(Scene):
         lb = Text("LinearBase(scale_factor=1.5)", font_size=22,
                   color=GREY_B).next_to(wide, DOWN, buff=0.25)
         win.play(Create(base), Create(wide), FadeIn(la), FadeIn(lb), run_time=1.5)   #as duas retas numéricas aparecem juntas
-        win.play(Wait(1.6))   #espera 0,1.6s
+        win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 

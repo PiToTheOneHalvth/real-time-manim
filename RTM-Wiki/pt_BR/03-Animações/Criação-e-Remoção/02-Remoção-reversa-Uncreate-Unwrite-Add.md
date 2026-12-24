@@ -33,9 +33,14 @@ Herda `Uncreate(Create)`. É `Create` reproduzido ao contrário: **apaga ao long
 Primeiro `Create` desenha um quadrado azul; em seguida, os cinco parâmetros de `Uncreate` são nomeados um a um para reproduzi-lo ao contrário e apagá-lo, removendo-o da cena ao terminar.
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Uncreate, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UncreateDemo(Scene):
     def construct(self):
@@ -61,7 +66,7 @@ class UncreateDemo(Scene):
                      rate_func=smooth),             # parâmetro "rate_func"
             run_time=2.0,
         )
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -99,9 +104,14 @@ O `DrawBorderThenFill.interpolate` herdado **lê `reverse_rate_function`** (ele 
 Escreva "Goodbye Manim" primeiro e depois use o `reverse=False` não padrão para apagar à mão desde a primeira letra, com `run_time`/`lag_ratio` substituindo explicitamente os valores automáticos.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Unwrite, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UnwriteDemo(Scene):
     def construct(self):
@@ -126,7 +136,7 @@ class UnwriteDemo(Scene):
                     lag_ratio=0.2),                 # parâmetro "lag_ratio"
             run_time=2.3,
         )
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -160,8 +170,13 @@ Herda `Add(Animation)`. É a versão animada de colocar um ou mais mobjects **in
 Três pontos em uma caixa amarela entram na cena em dois lotes: o ponto verde com `run_time=0.0` é adicionado instantaneamente e, após 0,4 segundos, os pontos vermelho e azul são encapsulados em um `Group`, adicionados juntos e mantidos por meio segundo — tudo sequenciado em uma única linha do tempo `Succession`.
 
 ```python
-from real_time_manim import Scene, Text, Rectangle, Circle, BLUE, GREEN, RED, YELLOW, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class AddDemo(Scene):
@@ -183,11 +198,11 @@ class AddDemo(Scene):
         win.play(
             Succession(
                 Add(dot_a, run_time=0.0),           # parâmetro "run_time=0.0": adicionado instantaneamente
-                Wait(0.9),                          # intervalo de 0,5.5 s
+                Wait(0.9),                          # intervalo de 0.9 s
                 Add(dot_b, dot_c, run_time=1.0),    # mais de 1 é encapsulado em um Group; run_time=0.5 mantém por meio segundo
             ),
         )
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

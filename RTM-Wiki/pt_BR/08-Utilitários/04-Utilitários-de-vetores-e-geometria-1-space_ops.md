@@ -36,8 +36,14 @@ Rotaciona um vetor por `angle` radianos em torno de `axis`, retornando um novo v
 Partindo de `RIGHT`, uma seta cinza é desenhada; `rotate_vector(RIGHT, PI / 4)` produz uma seta amarela de 45° e `rotate_vector(RIGHT, PI / 2)` uma seta verde de 90° (terminando exatamente em `UP`), com dois arcos marcando os ângulos rotacionados.
 
 ```python
-from real_time_manim import Scene, Text, Vector, Arc, Dot, GREY_B, YELLOW, GREEN, \
-    WHITE, UP, DOWN, RIGHT, ORIGIN, PI, rotate_vector, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RotateDemo(Scene):
@@ -95,10 +101,14 @@ O que este código faz: a seta cinza de `RIGHT` é o vetor não rotacionado, a a
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Vector, Arc, Polygon, RED, \
-    BLUE, YELLOW, GREEN, GREY_B, GOLD, UP, DOWN, RIGHT, ORIGIN, \
-    angle_between_vectors, angle_of_vector, center_of_mass, midpoint, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AngleCentroidDemo(Scene):
@@ -116,7 +126,7 @@ class AngleCentroidDemo(Scene):
         aa, ab = angle_of_vector(a.get_end()), angle_of_vector(b.get_end())   #seus ângulos polares, usados para posicionar o arco
         arc = Arc(radius=1.15, start_angle=aa, angle=ab - aa, arc_center=ORIGIN,
                   color=YELLOW, stroke_width=6)   #arco entre as duas setas
-        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([1.62, 0.62, 0])   #valor do ângulo
+        lt = Text("%.3f rad" % ang, font_size=17, color=YELLOW).move_to([2.35, 1.55, 0])   #valor do ângulo
         win.play(Create(a), FadeIn(la), run_time=1.0)   #desenha v1 primeiro
         win.play(Create(b), FadeIn(lb), run_time=1.0)   #depois desenha v2
         win.play(Create(arc), FadeIn(lt), run_time=1.0)   #mede o ângulo
@@ -127,10 +137,10 @@ class AngleCentroidDemo(Scene):
         pdots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #quatro vértices
         com = center_of_mass(pts)   #centroide = média aritmética dos pontos
         star = Dot(com, radius=0.12, color=GOLD)   #ponto do centroide
-        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(star, DOWN, buff=0.18)
+        lc = Text("center_of_mass", font_size=16, color=GOLD).next_to(quad, LEFT, buff=0.3)
         mid = midpoint(pts[0], pts[1])   #ponto médio da aresta inferior
         mdot = Dot(mid, radius=0.09, color=GREEN)
-        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.15)
+        lm = Text("midpoint", font_size=15, color=GREEN).next_to(mdot, DOWN, buff=0.5)
         win.play(Create(quad), FadeIn(pdots), run_time=1.3)   #o quadrilátero irregular
         win.play(FadeIn(star), FadeIn(lc), run_time=0.9)   #marcador do centroide
         win.play(FadeIn(mdot), FadeIn(lm), run_time=0.9)   #marcador do ponto médio
@@ -140,7 +150,7 @@ class AngleCentroidDemo(Scene):
         win.close()   #fecha a janela RTM
 ```
 
-O que este código faz: depois que os dois vetores à direita são desenhados, `angle_between_vectors` fornece um valor em radianos (`0.643 rad` na tela), e os ângulos inicial e final do arco são posicionados usando `angle_of_vector` para medir o ângulo polar de cada vetor — o ângulo pode ser no máximo `[0, π]`, então a ordem não importa. Os quatro pontos vermelhos no canto inferior esquerdo se unem em um quadrilátero irregular; o `center_of_mass` dourado cai no "centro de gravidade" (a média aritmética dos quatro pontos) e o `midpoint` verde fica exatamente no meio da aresta inferior — o centroide funciona também para formas irregulares.
+O que este código faz: depois que os dois vetores à direita são desenhados, `angle_between_vectors` fornece um valor em radianos (`0.808 rad` na tela, com o rótulo movido para o espaço entre os vetores, de modo que não cobre mais o arco, o vetor `v1` nem os rótulos), e os ângulos inicial e final do arco são posicionados usando `angle_of_vector` para medir o ângulo polar de cada vetor — o ângulo pode ser no máximo `[0, π]`, então a ordem não importa. Os quatro pontos vermelhos no canto inferior esquerdo se unem em um quadrilátero irregular; o `center_of_mass` dourado cai no "centro de gravidade" (a média aritmética dos quatro pontos, com o rótulo no espaço à esquerda do quadrilátero) e o `midpoint` verde fica exatamente no meio da aresta inferior (rótulo movido para fora, abaixo da forma) — o centroide funciona também para formas irregulares.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-angle_centroid.mp4" controls width="560"></video>
 
@@ -163,9 +173,14 @@ O que este código faz: depois que os dois vetores à direita são desenhados, `
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, VGroup, Dot, Polygon, PURPLE, GREEN, \
-    TEAL, YELLOW, GREY_B, GOLD, UP, DOWN, PI, regular_vertices, shoelace, \
-    shoelace_direction, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, VGroup, Dot, Vector, Line, Arc, Polygon, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, WHITE, PURPLE, GOLD, TEAL,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, UR, PI, TAU,
+    rotate_vector, angle_between_vectors, angle_of_vector,
+    center_of_mass, midpoint, regular_vertices, shoelace, shoelace_direction,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonDemo(Scene):
@@ -183,8 +198,8 @@ class PolygonDemo(Scene):
         lv.move_to([-2.3, 2.4, 0])   #título da figura esquerda
         area = shoelace(np.array(list(verts) + [verts[0]]))   #fórmula shoelace: área com sinal (passe np.array, acrescente o primeiro ponto para fechar)
         dire = shoelace_direction(np.array(verts))   #direção de enrolamento: "CW" ou "CCW"
-        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.75, 0])   #valor da área
-        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -3.2, 0])   #direção
+        la = Text("shoelace = %.3f" % area, font_size=16, color=PURPLE).move_to([-2.3, -2.35, 0])   #valor da área
+        ld = Text("shoelace_direction = " + dire, font_size=16, color=YELLOW).move_to([-2.3, -2.8, 0])   #direção
         win.play(FadeIn(lv), Create(poly), FadeIn(vdots), run_time=1.6)   #o pentágono inteiro aparece
         win.play(FadeIn(la), FadeIn(ld), run_time=1.0)   #as linhas de área e direção
 
@@ -195,17 +210,17 @@ class PolygonDemo(Scene):
         ls = Text("clockwise order (4 pts)", font_size=15, color=GREY_B).move_to([2.0, 2.4, 0])   #título da figura direita
         sarea = shoelace(np.array(sq + [sq[0]]))   #ordem horária + primeiro ponto fechado → área com sinal positiva
         sdir = shoelace_direction(np.array(sq))
-        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -1.6, 0])
-        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.05, 0])
+        lsa = Text("shoelace = %.1f" % sarea, font_size=16, color=TEAL).move_to([2.0, -2.35, 0])
+        lsd = Text("shoelace_direction = " + sdir, font_size=16, color=YELLOW).move_to([2.0, -2.8, 0])
         win.play(Create(sqp), FadeIn(sqdots), FadeIn(ls), run_time=1.3)   #o quadrado em sentido horário
         win.play(FadeIn(lsa), FadeIn(lsd), run_time=1.0)   #sua área e direção
-        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN)   #nota inferior: deve ser fechado, deve ser np.array
+        note = Text("shoelace(np.array) + close the loop", font_size=18, color=YELLOW).to_edge(DOWN, buff=0.35)   #bottom note: must be closed, must be np.array
         win.play(FadeIn(note), run_time=0.8)   #nota inferior: deve ser fechado, deve ser np.array
         win.play(Wait(1.6))   #espera 1.6s
         win.close()   #fecha a janela RTM
 ```
 
-O que este código faz: à esquerda, `regular_vertices` gera os cinco vértices do pentágono; após uni-los, acrescentar o primeiro ponto novamente permite que `shoelace` calcule a área completa (`-4.660`, exatamente o negativo de `½·n·r²·sin(2π/n)`). À direita, o quadrado recebe deliberadamente seus vértices em ordem horária, então a área se torna o valor positivo `4.0` e `shoelace_direction` é marcado como `CW`. Juntos, os dois exemplos dão a conclusão: o **valor absoluto** da área é o tamanho do polígono e o **sinal** é decidido pelo sentido de enrolamento.
+O que este código faz: à esquerda, `regular_vertices` gera os cinco vértices do pentágono; após uni-los, acrescentar o primeiro ponto novamente permite que `shoelace` calcule a área completa (`-4.660`, exatamente o negativo de `½·n·r²·sin(2π/n)`). À direita, o quadrado recebe deliberadamente seus vértices em ordem horária, então a área se torna o valor positivo `4.0` e `shoelace_direction` é marcado como `CW`. Juntos, os dois exemplos dão a conclusão: o **valor absoluto** da área é o tamanho do polígono e o **sinal** é decidido pelo sentido de enrolamento. As linhas de área/direção das duas colunas estão alinhadas a uma base comum mais abaixo, e a nota inferior fica dentro de uma margem segura, de modo que as duas linhas de `shoelace_direction` e a nota não se sobrepõem mais.
 
 <video src="../../en_US/08-Utilities/assets/RTM output/04-Vector-and-Geometry-Utilities-polygon.mp4" controls width="560"></video>
 

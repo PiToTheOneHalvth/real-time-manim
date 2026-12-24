@@ -33,8 +33,15 @@ def __init__(self, include_background_plane: bool = True, include_foreground_pla
 Quatro clipes, cada um alterando uma etapa dos parâmetros do construtor: a montagem padrão, `show_coordinates=True`, ambos os planos desligados (restando apenas os vetores de base) e `leave_ghost_vectors=True` (com um cisalhamento para ver o fantasma).
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CtorBase(LinearTransformationScene):
@@ -115,8 +122,15 @@ def apply_inverse_transpose(self, t_matrix: np.ndarray | list | tuple, **kwargs:
 Uma matriz de cisalhamento percorre quatro etapas: aplicar (cisalhamento horizontal) → inverter para desfazer → transpor (tornando-se um cisalhamento vertical) → inversa da transposta para desfazer. Quatro plays em sequência, e a direção em que a grade muda é visível a olho nu.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
@@ -138,15 +152,15 @@ class ApplyDemo(LinearTransformationScene):
 
         say(cap, "apply_matrix([[1, 1], [0, 1]])")
         self.apply_matrix([[1, 1], [0, 1]], run_time=2.0)   # cisalhamento horizontal: toda a grade se inclina para cima e para a direita
-        win.play(Wait(1.0))   # pausa de 1.7s
+        win.play(Wait(1.0))   # pausa de 1.0s
 
         say(cap, "apply_inverse([[1, 1], [0, 1]])")
         self.apply_inverse([[1, 1], [0, 1]], run_time=2.0)   # inverte M e a aplica, desfazendo a etapa anterior
-        win.play(Wait(1.0))   # pausa de 1.7s
+        win.play(Wait(1.0))   # pausa de 1.0s
 
         say(cap, "apply_transposed_matrix([[1, 1], [0, 1]])")
         self.apply_transposed_matrix([[1, 1], [0, 1]], run_time=2.0)   # passa M, aplica sua transposta (um cisalhamento vertical)
-        win.play(Wait(1.0))   # pausa de 1.7s
+        win.play(Wait(1.0))   # pausa de 1.0s
 
         say(cap, "apply_inverse_transpose([[1, 1], [0, 1]])")
         self.apply_inverse_transpose([[1, 1], [0, 1]], run_time=2.0)   # aplica a inversa da transposta, voltando à grade original
@@ -191,9 +205,16 @@ Duas funções ponto a ponto reproduzidas em sequência: `swirl` (quanto mais lo
 ```python
 import math
 import numpy as np
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, YELLOW, Wait
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
@@ -225,7 +246,7 @@ class NonlinearDemo(LinearTransformationScene):
 
         say(cap, "apply_nonlinear_transformation(swirl)")
         self.apply_nonlinear_transformation(swirl, run_time=2.5)   # subdivide o plano primeiro, depois aplica a função
-        win.play(Wait(1.2))   # pausa de 2.0s
+        win.play(Wait(1.2))   # pausa de 1.2s
 
         say(cap, "apply_function(squash)")
         self.apply_function(squash, run_time=2.5)   # aplica a função a cada ponto diretamente
@@ -287,17 +308,17 @@ def add_transformable_label(self, vector: Vector, label: MathTex | str, transfor
 Os métodos acima são encadeados em uma "aula de álgebra linear" completa: título → quadrado unitário → vetor → matriz de coordenadas → rótulo reescrevível → girar 90°, tudo conectado.
 
 ```python
-from real_time_manim import LinearTransformationScene, Text, \
-    UP, DOWN, YELLOW, Wait
+from real_time_manim import (  # noqa: E402
+    DOWN,
+    GREY_B,
+    UP,
+    YELLOW,
+    LinearTransformationScene,
+    Text,
+    Wait,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
-def say(cap, text):   # troca instantaneamente o texto da legenda superior sem gastar tempo de animação
-    old_bg = getattr(cap, "background_rectangle", None)
-    if old_bg is not None:
-        cap.remove(old_bg)
-    cap.become(Text(text, font_size=26, color=YELLOW).to_edge(UP))
-    cap.add_background_rectangle(color="#000000", opacity=1.0, buff=0.12)
-    cap.set_z_index(10, family=True)
 
 def say_low(cap, text):   # apenas para ComposeDemo: coloca a legenda embaixo para abrir espaço para add_title no topo
     old_bg = getattr(cap, "background_rectangle", None)
@@ -320,25 +341,25 @@ class ComposeDemo(LinearTransformationScene):
         self.add_title("Linear Transformation",   # o grande título superior (ganha automaticamente uma barra de fundo e entra na camada de primeiro plano)
                        scale_factor=0.9, animate=True)   # com animate=True ele reproduz Write internamente
         self.title.background_rectangle.set_fill(opacity=1.0)
-        win.play(Wait(1.3))   # pausa de 2.1s
+        win.play(Wait(1.3))   # pausa de 1.3s
 
         say_low(cap, "add_unit_square(animate=True)")
         self.add_unit_square(animate=True)   # desenha o quadrado unitário (DrawBorderThenFill)
-        win.play(Wait(1.0))   # pausa de 1.7s
+        win.play(Wait(1.0))   # pausa de 1.0s
 
         say_low(cap, "add_vector([2, 1], color=YELLOW, animate=True)")
         v = self.add_vector([2, 1], color=YELLOW, animate=True)   # adiciona um vetor e o registra em moving_vectors
-        win.play(Wait(1.2))   # pausa de 2.0s
+        win.play(Wait(1.2))   # pausa de 1.2s
 
         say_low(cap, "write_vector_coordinates(v)")
         self.write_vector_coordinates(v)   # escreve as coordenadas como matriz coluna
-        win.play(Wait(1.2))   # pausa de 2.0s
+        win.play(Wait(1.2))   # pausa de 1.2s
 
         say_low(cap, "add_transformable_label(v, 'w', ...)")
         self.add_transformable_label(v, "w",   # um rótulo reescrito automaticamente em uma transformação
                                      transformation_name="L",
                                      label_scale_factor=0.8)
-        win.play(Wait(1.2))   # pausa de 2.0s
+        win.play(Wait(1.2))   # pausa de 1.2s
 
         say_low(cap, "apply_matrix([[0, -1], [1, 0]])  rotate 90°")
         self.apply_matrix([[0, -1], [1, 0]], run_time=2.3)   # gira 90°: o quadrado fica vertical, o rótulo é reescrito com a matriz

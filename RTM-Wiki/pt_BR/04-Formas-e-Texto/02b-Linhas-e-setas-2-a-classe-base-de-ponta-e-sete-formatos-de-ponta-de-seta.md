@@ -46,9 +46,13 @@ Cinco linhas:
 - à direita, um arco também tem uma ponta instalada em sua cauda.
 
 ```python
-from real_time_manim import Scene, Line, Arc, Text, \
-    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B, UP, DOWN, PI, \
-    ArrowSquareTip, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipsBaseDemo(Scene):
@@ -92,7 +96,7 @@ class TipsBaseDemo(Scene):
         c5 = Text("arc.add_tip(tip_length=0.3)", font_size=22, color=GREY_B).move_to([4.6, -0.6, 0])
         win.play(Create(arc), run_time=1.0)   # desenha o arco primeiro
         win.play(arc.animate.add_tip(tip_length=0.3), FadeIn(c5), run_time=1.0)   # instala uma ponta na cauda do arco + legenda
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -141,10 +145,13 @@ ArrowSquareFilledTip(fill_opacity=1, stroke_width=0, **kwargs)
 Sete setas azuis com os mesmos parâmetros (`buff=0`, `stroke_width=6`), cada uma alterando apenas `tip_shape=`, com os nomes das classes listados à direita. Observe que `tip_shape` recebe uma **classe** (sem parênteses); `StealthTip` é uma ponta curta preenchida, e os três grupos `Arrow*Tip` trazem cada um um par vazado e preenchido.
 
 ```python
-from real_time_manim import Scene, Arrow, Text, \
-    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip, \
-    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip, \
-    YELLOW, GREY_B, UP, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, Arc, Arrow, Text,
+    StealthTip, ArrowTriangleTip, ArrowTriangleFilledTip,
+    ArrowCircleTip, ArrowCircleFilledTip, ArrowSquareTip, ArrowSquareFilledTip,
+    BLUE, RED, GREEN, TEAL, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class TipShapesDemo(Scene):
@@ -167,7 +174,7 @@ class TipShapesDemo(Scene):
                       tip_shape=shape)   # tip_shape recebe uma "classe", sem parênteses
             lab = Text(name, font_size=22, color=GREY_B).next_to(a, RIGHT, buff=0.3)
             win.play(Create(a), FadeIn(lab), run_time=1.0)   # desenha a seta + a legenda com o nome da classe
-        win.play(Wait(1.6))   # pausa de 0,1.6 s
+        win.play(Wait(1.6))   # pausa de 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

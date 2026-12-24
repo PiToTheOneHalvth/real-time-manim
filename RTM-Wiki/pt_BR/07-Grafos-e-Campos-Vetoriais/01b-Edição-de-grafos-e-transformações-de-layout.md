@@ -22,9 +22,11 @@ GenericGraph.__getitem__(k: Hashable | tuple[Hashable, Hashable]) -> Mobject
 Quatro vértices em um anel: primeiro `g[2].animate.shift(...)` move o vértice 2 (suas arestas acompanham automaticamente), depois `g[(1, 2)].animate.set_stroke(...)` engrossa a aresta (1,2) e a deixa laranja.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetItemDemo(Scene):
@@ -36,20 +38,22 @@ class GetItemDemo(Scene):
         lab = Text("g[2].animate.shift(...)   g[(1,2)].animate.set_stroke(...)",
                    font_size=26, color=GREY_B).next_to(title, DOWN, buff=0.3)   # rótulo da assinatura
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4]}
         g = Graph(
             [1, 2, 3, 4], [(1, 2), (2, 3), (3, 4), (4, 1)],   # quatro vértices em um anel
-            layout="circular", layout_scale=2.2,             # layout circular
-            labels=True, label_fill_color=BLACK,             # rótulos numéricos dos vértices
+            layout="circular", layout_scale=1.9,             # layout circular
+            labels=labels,                                   # numeric vertex labels
         )
-        g.move_to(DOWN * 0.55)   #shift down: the top belongs to the title and signature
+        g.move_to(DOWN * 0.65)   #shift down: the top belongs to the title and signature
         win.play(Create(g), run_time=1.5)   #draw the whole graph
-        win.play(g[2].animate.shift(UP + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
+        win.play(g[2].animate.shift(UP * 0.6 + LEFT), run_time=1.5)   #param "k": move vertex 2; its edges follow
         win.play(g[(1, 2)].animate.set_stroke(ORANGE, width=8), run_time=1.0)   #param "k": thicken and recolour edge (1,2)
         win.play(Wait(1.6))   #wait 1.6s
         win.close()   # fecha a janela RTM
 ```
 
-O que este código faz: primeiro desenha o grafo em anel de quatro vértices traço a traço, depois move o vértice 2 um passo para cima e para a esquerda — as quatro arestas, cada uma carregando um updater, acompanham automaticamente suas extremidades.
+O que este código faz: primeiro desenha o grafo em anel de quatro vértices traço a traço (pequenos rótulos numéricos pretos, todo o grafo deslocado 0.65 para baixo para deixar espaço), depois move o vértice 2 um pouco para cima e para a esquerda (`UP * 0.6 + LEFT`) — as quatro arestas, cada uma carregando um updater, acompanham automaticamente suas extremidades, enquanto o vértice 2 permanece abaixo do cabeçalho.
 
 Em seguida, engrossa a aresta `(1, 2)` para largura 8 e a deixa laranja, mostrando que as arestas podem ser indexadas com precisão e animadas individualmente.
 
@@ -89,9 +93,11 @@ GenericGraph.add_edges(*edges: tuple[Hashable, Hashable], edge_type: type[Mobjec
 O grafo em anel de três vértices e duas arestas primeiro faz crescer uma aresta conectada ao novo vértice 4, depois adiciona um vértice isolado 5 e, por fim, conecta 4 e 5.
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphAddDemo(Scene):
@@ -115,7 +121,7 @@ class GraphAddDemo(Scene):
         win.play(g.animate.add_vertices(5, positions={5: [3.2, -1.4, 0]},   # parâmetro "*vertices"
                                          labels=True), run_time=1.2)   # adiciona apenas um único vértice isolado 5
         win.play(g.animate.add_edges((4, 5)), run_time=1.0)   # em seguida conecta os dois novos vértices 4 e 5
-        win.play(Wait(1.6))   # espera 0,1.6 s
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -153,9 +159,11 @@ Remover um vértice também remove todas as arestas conectadas a ele; remover um
 Quatro vértices em um anel mais uma corda `(1, 3)`: primeiro `remove_edges((1, 3))` remove apenas a corda (ela desaparece por inteiro), depois `remove_vertices(4)` remove o vértice 4 (suas duas arestas desaparecem junto com ele).
 
 ```python
-from real_time_manim import Scene, Graph, Text, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphRemoveDemo(Scene):
@@ -209,12 +217,14 @@ Aplica `move_to` a cada vértice para sua nova posição sob o novo layout; na m
 
 #### Exemplo: change_layout transformando o layout repetidamente
 
-Um grafo em anel de cinco vértices passa por duas transformações de layout em sequência: a dispersão force-directed `"spring"` (seed 7 fixada) e depois um dicionário de coordenadas escrito à mão `{1: [-3.2, 0, 0], ...}`, alinhando-os horizontalmente.
+Um grafo em anel de cinco vértices passa por duas transformações de layout em sequência: a dispersão force-directed `"spring"` (seed 7 fixada, centralizada em `[0, -0.85]`) e depois um dicionário de coordenadas escrito à mão `{1: [-3.2, -0.85, 0], ...}`, alinhando-os horizontalmente. Os pequenos rótulos pretos e o deslocamento vertical `-0.85` nos layouts inicial, spring e manual mantêm tudo afastado das duas linhas do cabeçalho.
 
 ```python
-from real_time_manim import Scene, Graph, Text, VGroup, \
-    BLACK, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn, Create
+from real_time_manim import (
+    Scene, Graph, Text, VGroup, MathTex,
+    BLACK, YELLOW, GREY_B, ORANGE, UP, DOWN, LEFT,
+    Write, FadeIn, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GraphChangeLayoutDemo(Scene):
@@ -231,18 +241,21 @@ class GraphChangeLayoutDemo(Scene):
                  font_size=26, color=GREY_B),
         ).arrange(DOWN, buff=0.06).next_to(title, DOWN, buff=0.3)   # rótulo da assinatura em duas linhas
         win.play(FadeIn(lab, shift=DOWN), run_time=0.8)   # o rótulo surge com fade vindo de baixo
+        labels = {v: MathTex(str(v), color=BLACK, font_size=20)
+                  for v in [1, 2, 3, 4, 5]}
         g = Graph(
             [1, 2, 3, 4, 5], [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)],   # cinco vértices em um anel
             layout="circular", layout_scale=2.2,   # layout circular inicial
-            labels=True, label_fill_color=BLACK,   # rótulos numéricos dos vértices
+            layout_config={"center": [0, -0.85]},   # move the layout centre down, clear of the two header lines
+            labels=labels,                         # numeric vertex labels
         )
         win.play(Create(g), run_time=1.2)   # desenha o grafo inteiro traço a traço
-        win.play(g.animate.change_layout("spring", layout_config={"seed": 7}),   # parâmetro "layout"
+        win.play(g.animate.change_layout("spring", layout_config={"seed": 7, "center": [0, -0.85]}),   # parameter "layout"
                  run_time=1.7)   # cada vértice se move para o novo layout, as arestas acompanham
         win.play(g.animate.change_layout(
-            {1: [-3.2, 0, 0], 2: [-1.6, 0, 0], 3: [0, 0, 0],   # um dicionário de coordenadas escrito à mão também é um layout válido
-             4: [1.6, 0, 0], 5: [3.2, 0, 0]}), run_time=1.7)   # desta vez alinha os cinco vértices horizontalmente
-        win.play(Wait(1.6))   # espera 0,1.6 s
+            {1: [-3.2, -0.85, 0], 2: [-1.6, -0.85, 0], 3: [0, -0.85, 0],   # a hand-written coordinate dict is a valid layout too
+             4: [1.6, -0.85, 0], 5: [3.2, -0.85, 0]}), run_time=1.7)   # this time line up the five vertices horizontally
+        win.play(Wait(1.6))   # espera 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

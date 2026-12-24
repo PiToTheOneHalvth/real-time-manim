@@ -97,7 +97,7 @@ class BackgroundColorDemo(Scene):
         self.add(label)   # coloca o rótulo na cena
         win.play(Create(sq), run_time=1.5)   # desenha o quadrado branco
         win.play(sq.animate.scale(1.25), run_time=1.2)   # aumenta um pouco o quadrado
-        win.play(Wait(1.6))   # espera 0,1.6s
+        win.play(Wait(1.6))   # espera 1.6s
         win.close()   # fecha a janela RTM
 
 

@@ -53,7 +53,7 @@ class NumberPlaneDemo(Scene):
                    font_size=24, color=GREY_B).to_edge(DOWN)   # rótulo de resumo dos parâmetros
         win.play(Create(plane), run_time=2.0)   # desenha a grade principal + as linhas de subdivisão esmaecidas
         win.play(FadeIn(lab), run_time=0.8)   # o rótulo de resumo surge com fade
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 
@@ -110,7 +110,7 @@ class ComplexPlaneDemo(Scene):
         win.play(FadeIn(lab), run_time=0.8)   # o rótulo de resumo surge com fade
         win.play(FadeIn(d1), Write(label), run_time=1.2)   # o ponto amarelo e o rótulo "2+i" entram
         win.play(GrowArrow(vec), run_time=1.2)   # a seta verde cresce a partir da origem
-        win.play(Wait(1.6))   # aguarda 0,1.6 s
+        win.play(Wait(1.6))   # aguarda 1.6 s
         win.close()   # fecha a janela RTM
 ```
 

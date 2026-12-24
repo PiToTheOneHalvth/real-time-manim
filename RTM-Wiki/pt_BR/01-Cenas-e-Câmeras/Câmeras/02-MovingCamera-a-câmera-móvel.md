@@ -48,7 +48,7 @@ def frame_center(self, frame_center: Point3DLike | Mobject) -> None:
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -66,7 +66,7 @@ class FrameScaleDemo(MovingCameraScene):
                        font_size=44, color=WHITE).move_to(UP * 1.6)   #frame height and width (math typesetting; inside the frame so zooming in doesn't clip it)
         self.add(a, b, info)   #adiciona os dois quadrados e a leitura à cena
         win.play(FadeIn(a, b), run_time=1.0)   #os dois quadrados aparecem com fade: neste momento ainda o quadro padrão
-        win.play(Wait(0.9))   #mantém por 1.6s
+        win.play(Wait(0.9))   #mantém por 0.9s
         cam.frame_height = self.HEIGHT   #altera a altura
         cam.frame_width = self.HEIGHT * 16 / 9   #altera a largura para combinar em 16:9: só uma atribuição em par dá um zoom proporcional
         info.become(MathTex(r"\text{frame: } %.2f \times %.2f"
@@ -113,7 +113,7 @@ Aponta automaticamente a câmera para um grupo de objetos e dá zoom para enquad
 from real_time_manim import (
     BLUE, RED, WHITE, YELLOW,
     DOWN, LEFT, RIGHT, UP,
-    Circle, Dot, FadeIn, MovingCameraScene, Square, Text, VGroup,
+    Circle, Dot, FadeIn, MathTex, MovingCameraScene, Square, Text, VGroup,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

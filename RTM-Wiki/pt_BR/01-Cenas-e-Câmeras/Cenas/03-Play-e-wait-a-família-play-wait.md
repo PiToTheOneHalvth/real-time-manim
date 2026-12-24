@@ -28,7 +28,7 @@ Colocar duas animações em um único `play` resulta em paralelo; `rate_func=lin
 from real_time_manim import (
     Scene,
     Square, Circle, Text,
-    YELLOW,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Write, linear,
 )
@@ -47,7 +47,7 @@ class PlayDemo(Scene):
         win.play(a.animate.shift(RIGHT * 1.2), run_time=self.RUN_TIME, rate_func=linear)   #construtor ".animate" + taxa linear
         win.play(a.animate.shift(LEFT * 1.2), run_time=self.RUN_TIME)   #taxa suave padrão: lenta nas pontas, rápida no meio
         win.play(Write(Text("win.play", font_size=42, color=YELLOW).to_edge(DOWN)), run_time=self.RUN_TIME)   #animação de escrita Write
-        win.play(Wait(0.4))   #espera 0,0.4 s
+        win.play(Wait(0.4))   #espera 0.4 s
         win.close()   #fecha a janela RTM
 ```
 
@@ -65,11 +65,15 @@ Aumente `RUN_TIME` e todos os quatro segmentos de animação ficam mais lentos j
 # Wait do RTM (importado de real_time_manim.vulkan_bind), mesmos parâmetros do Wait do manim
 class Wait(Animation):
     def __init__(self, run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs):
+        ...
 
 # as formas de wait do manim (todas viram uma reprodução internamente, então faça self.play = win.play primeiro)
 def wait(self, duration: float = DEFAULT_WAIT_TIME, stop_condition: Callable[[], bool] | None = None, frozen_frame: bool | None = None) -> None:
+    ...
 def pause(self, duration: float = DEFAULT_WAIT_TIME) -> None:
+    ...
 def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -> None:
+    ...
 ```
 
 | Parâmetro | Tipo | Padrão | Descrição |
@@ -86,10 +90,10 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, YELLOW,
-    UP, DOWN,
-    FadeIn,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -103,7 +107,7 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #mostra a forma atual no topo da tela
         sq = Square(color=BLUE).shift(DOWN)   #um quadrado estático, para deixar claro que a imagem realmente não se move durante a espera
         self.add(tag, sq)   #adiciona o rótulo e o quadrado à cena
-        win.play(FadeIn(sq), run_time=0.3)   #fade in de 0,4.6 s primeiro
+        win.play(FadeIn(sq), run_time=0.3)   #fade in de 0.3 s primeiro
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #forma RTM: win.play(Wait(segundos))
         elif self.FLAVOR == "self_wait":
@@ -160,9 +164,10 @@ No mesmo `wait`, o quadrado azul (updater de nível de mobject) e o quadrado ver
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, RED,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -184,7 +189,7 @@ class UpdaterDemo(Scene):
             lbl2.shift(UP * 1.8 * dt)   #caption moves with the square
 
         self.add_updater(scene_updater)   #registra a função na cena
-        win.play(Wait(0.5))   #espera 0,5 s: o quadrado azul e seu rótulo sobem, o vermelho e seu rótulo também
+        win.play(Wait(0.5))   #espera 0.5 s: o quadrado azul e seu rótulo sobem, o vermelho e seu rótulo também
         self.remove_updater(scene_updater)   #remove the scene-level updater (the red square and right caption stop together)
         mob.clear_updaters()   #remove the mobject-level updater, the blue square stops
         lbl1.clear_updaters()   #also remove the left caption's updater so it does not keep drifting after its square stops

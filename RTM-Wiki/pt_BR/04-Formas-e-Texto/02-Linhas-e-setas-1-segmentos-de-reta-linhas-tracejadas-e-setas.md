@@ -60,9 +60,11 @@ Tangentes e ângulos retos:
 A coluna da esquerda tem quatro linhas, de cima para baixo: a linha reta padrão, um arco curvado a partir dos mesmos pontos extremos com `path_arc=0.6`, e uma linha tracejada azul-petróleo com `dash_length=0.15`; no canto superior direito, um arco carrega uma tangente vermelha em seu ponto médio, e no canto inferior direito dois `Elbow`s são desenhados com `angle=0` e `angle=PI/2`.
 
 ```python
-from real_time_manim import Scene, Line, DashedLine, TangentLine, Elbow, Arc, Text, \
-    BLUE, YELLOW, ORANGE, TEAL, GREEN, RED, GREY_B, UP, DOWN, PI, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, DashedLine, TangentLine, Elbow, Arc, Arrow, Vector, DoubleArrow,
+    Text, BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, PURPLE, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, UR, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class LinesDemo(Scene):
@@ -157,9 +159,11 @@ Quatro grupos de setas:
 - dois `Vector`s abaixo, o da direita rotulando `(2, 1)` ao lado de sua extremidade com `coordinate_label()`.
 
 ```python
-from real_time_manim import Scene, Arrow, Vector, DoubleArrow, Text, \
-    BLUE, RED, GREEN, TEAL, PURPLE, YELLOW, WHITE, GREY_B, UP, DOWN, UR, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Line, DashedLine, TangentLine, Elbow, Arc, Arrow, Vector, DoubleArrow,
+    Text, BLUE, RED, GREEN, YELLOW, ORANGE, TEAL, PURPLE, WHITE, GREY_B,
+    UP, DOWN, LEFT, RIGHT, UR, PI, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ArrowsDemo(Scene):
