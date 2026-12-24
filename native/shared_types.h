@@ -39,11 +39,10 @@
    "13 scenes within |d|<2" bucket).  The swapchain image is the resolve
    target, so nothing downstream changes. */
 #ifndef MSAA_SAMPLE_COUNT
-#ifdef _WIN32
-#define MSAA_SAMPLE_COUNT 8
-#else
+/* 4x everywhere: 8x on Windows doubled the resolve bandwidth on integrated
+   GPUs for little visible gain; Linux/macOS already used 4x.  RTM_MSAA=1/2/4/8
+   can still override at runtime. */
 #define MSAA_SAMPLE_COUNT 4  /* Metal ceiling: 8x asserts at MTLTexture creation */
-#endif
 #endif
 
 /* --- circle/arc/ellipse tessellation ------------------------------------

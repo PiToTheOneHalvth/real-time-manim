@@ -16,6 +16,7 @@ __all__ = [
     "Torus",
 ]
 
+import gc
 from collections.abc import Callable, Iterable, Sequence
 from typing import TYPE_CHECKING, Any, Literal, Self
 
@@ -40,6 +41,24 @@ from manim.utils.color import (
     interpolate_color,
 )
 from manim.utils.space_ops import normalize, perpendicular_bisector, z_to_vector
+
+def _surface_face_probe(faces, idx):
+    """Cheap identity/colour probe for the fast Surface GPU cache."""
+    out = []
+    for i in idx:
+        face = faces[i]
+        frgb = np.asarray(face.fill_rgbas)
+        srgb = np.asarray(face.stroke_rgbas)
+        out.append((
+            frgb.shape, frgb.tobytes(),
+            srgb.shape, srgb.tobytes(),
+            float(getattr(face, "stroke_width", 0.0)),
+            bool(getattr(face, "shade_in_3d", False)),
+            int(getattr(face, "z_index", 0)),
+            float(face.get_fill_opacity()),
+        ))
+    return tuple(out)
+
 
 if TYPE_CHECKING:
     from manim.mobject.graphing.coordinate_systems import ThreeDAxes
@@ -152,7 +171,8 @@ class Surface(VGroup, metaclass=ConvertToOpenGL):
         self.list_of_faces: list[ThreeDVMobject] = []
         self._func = func
         self._setup_in_uv_space()
-        self.apply_function(lambda p: func(p[0], p[1]))
+        if not self.__dict__.pop("_rtm_surface_func_applied", False):
+            self.apply_function(lambda p: func(p[0], p[1]))
         if self.should_make_jagged:
             self.make_jagged()
 
@@ -172,39 +192,153 @@ class Surface(VGroup, metaclass=ConvertToOpenGL):
 
     def _setup_in_uv_space(self) -> None:
         u_values, v_values = self._get_u_values_and_v_values()
-        faces = VGroup()
-        self.list_of_faces = []
-        for i in range(len(u_values) - 1):
-            for j in range(len(v_values) - 1):
-                u1, u2 = u_values[i : i + 2]
-                v1, v2 = v_values[j : j + 2]
-                face = ThreeDVMobject()
-                face.set_points_as_corners(
-                    [
-                        [u1, v1, 0],
-                        [u2, v1, 0],
-                        [u2, v2, 0],
-                        [u1, v2, 0],
-                        [u1, v1, 0],
-                    ],
-                )
-                faces.add(face)
-                face.u_index = i
-                face.v_index = j
-                face.u1 = u1
-                face.u2 = u2
-                face.v1 = v1
-                face.v2 = v2
-                self.list_of_faces.append(face)
-        faces.set_fill(color=self.fill_color, opacity=self.fill_opacity)
-        faces.set_stroke(
-            color=self.stroke_color,
-            width=self.stroke_width,
-            opacity=self.stroke_opacity,
-        )
-        self.add(*faces)
+        nu = len(u_values) - 1
+        nv = len(v_values) - 1
+        if nu <= 0 or nv <= 0:
+            self.list_of_faces = []
+            return
+        fcount = nu * nv
+        u_idx = np.repeat(np.arange(nu, dtype=np.int64), nv)
+        v_idx = np.tile(np.arange(nv, dtype=np.int64), nu)
+        u1 = np.repeat(u_values[:-1], nv)
+        u2 = np.repeat(u_values[1:], nv)
+        v1 = np.tile(v_values[:-1], nu)
+        v2 = np.tile(v_values[1:], nu)
+
+        # Same 16-point straight-edge bezier layout set_points_as_corners
+        # builds, generated for all faces at once.  The old per-face Python
+        # loop (9800 ThreeDVMobject constructions + O(n^2) VGroup.add calls +
+        # 156k scalar apply_function calls) took ~2 s in construct().
+        q = np.empty((fcount, 4, 3), dtype=np.float64)
+        q[:, 0, 0] = u1; q[:, 0, 1] = v1
+        q[:, 1, 0] = u2; q[:, 1, 1] = v1
+        q[:, 2, 0] = u2; q[:, 2, 1] = v2
+        q[:, 3, 0] = u1; q[:, 3, 1] = v2
+        qe = np.roll(q, -1, axis=1)
+        t = np.asarray(self._bezier_t_values, dtype=np.float64)
+        t1, t2 = float(t[1]), float(t[2])
+        h1 = q + t1 * (qe - q)
+        h2 = q + t2 * (qe - q)
+        base = np.empty((fcount, 4, 4, 3), dtype=np.float64)
+        base[:, :, 0, :] = q
+        base[:, :, 1, :] = h1
+        base[:, :, 2, :] = h2
+        base[:, :, 3, :] = qe
+
+        world = None
+        factor = float(self.pre_function_handle_to_anchor_scale_factor)
+        if factor != 0.0:
+            try:
+                ph1 = q + factor * (h1 - q)
+                ph2 = qe + factor * (h2 - qe)
+                pre = np.empty_like(base)
+                pre[:, :, 0, :] = q
+                pre[:, :, 1, :] = ph1
+                pre[:, :, 2, :] = ph2
+                pre[:, :, 3, :] = qe
+                flat = pre.reshape(-1, 3)
+                res = np.asarray(self._func(flat[:, 0], flat[:, 1]),
+                                 dtype=np.float64)
+                if res.shape == (3, len(flat)):
+                    res = res.T
+                if res.shape != (len(flat), 3):
+                    raise ValueError("non-vectorised Surface.func result")
+                # A scalar probe guards functions that only work for scalar
+                # inputs or use branchy logic.
+                for probe in (0, len(flat) // 2, len(flat) - 1):
+                    ref = np.asarray(
+                        self._func(float(flat[probe, 0]),
+                                   float(flat[probe, 1])),
+                        dtype=np.float64)
+                    if ref.shape != (3,) or not np.array_equal(res[probe], ref):
+                        raise ValueError("Surface.func not elementwise")
+                world = res.reshape(fcount, 4, 4, 3)
+                inv = 1.0 / factor
+                a1 = world[:, :, 0, :].copy()
+                a2 = world[:, :, 3, :].copy()
+                w1 = world[:, :, 1, :]
+                w2 = world[:, :, 2, :]
+                world[:, :, 1, :] = a1 + inv * (w1 - a1)
+                world[:, :, 2, :] = a2 + inv * (w2 - a2)
+            except Exception:
+                world = None
+        if world is None:
+            Q = np.ascontiguousarray(base.reshape(fcount, 16, 3))
+        else:
+            Q = np.ascontiguousarray(world.reshape(fcount, 16, 3))
+            self.__dict__["_rtm_surface_func_applied"] = True
+
+        proto = ThreeDVMobject()
+        proto_dict = proto.__dict__
+        static = proto_dict.copy()
+        fill_mat = np.empty((fcount, 1, 4), dtype=np.float64)
+        stroke_mat = np.empty((fcount, 1, 4), dtype=np.float64)
+        bg_mat = np.empty((fcount, 1, 4), dtype=np.float64)
         if self.checkerboard_colors:
-            self.set_fill_by_checkerboard(*self.checkerboard_colors)
+            chk = [ManimColor(c) for c in self.checkerboard_colors]
+            chk_rgba = np.asarray(
+                [c.to_rgba_with_alpha(self.fill_opacity) for c in chk],
+                dtype=np.float64)
+            fill_mat[:, 0, :] = chk_rgba[(u_idx + v_idx) % len(chk)]
+        else:
+            fill_mat[:, 0, :] = np.asarray(
+                ManimColor(self.fill_color).to_rgba_with_alpha(
+                    self.fill_opacity), dtype=np.float64)
+        stroke_mat[:, 0, :] = np.asarray(
+            ManimColor(self.stroke_color).to_rgba_with_alpha(
+                self.stroke_opacity), dtype=np.float64)
+        bg_mat[:, 0, :] = np.asarray(proto_dict["background_stroke_rgbas"],
+                                     dtype=np.float64)
+
+        faces = [None] * fcount
+        # 9,800 fresh dicts trip cyclic GC several times; none of them can
+        # form a cycle, so pause GC for the construction loop.
+        gc_was_enabled = gc.isenabled()
+        if gc_was_enabled:
+            gc.disable()
+        try:
+            for k in range(fcount):
+                face = object.__new__(ThreeDVMobject)
+                d = static.copy()
+                d["submobjects"] = []
+                d["updaters"] = []
+                d["points"] = Q[k]
+                d["fill_rgbas"] = fill_mat[k]
+                d["stroke_rgbas"] = stroke_mat[k]
+                d["background_stroke_rgbas"] = bg_mat[k]
+                d["fill_opacity"] = self.fill_opacity
+                d["stroke_opacity"] = self.stroke_opacity
+                d["stroke_width"] = self.stroke_width
+                face.__dict__ = d
+                face.u_index = int(u_idx[k])
+                face.v_index = int(v_idx[k])
+                face.u1 = u1[k]
+                face.u2 = u2[k]
+                face.v1 = v1[k]
+                face.v2 = v2[k]
+                faces[k] = face
+        finally:
+            if gc_was_enabled:
+                gc.enable()
+        self.list_of_faces = faces
+        self.submobjects = faces
+        self.__dict__["_rtm_fill_matrix"] = fill_mat
+        self.__dict__["_rtm_fill_color_index"] = (u_idx + v_idx)
+        self.__dict__["_rtm_grid_dims"] = (nu, nv)
+        pidx = (0, fcount // 2, fcount - 1)
+        self.__dict__["_rtm_surface_summary"] = {
+            "fill": fill_mat,
+            "stroke": stroke_mat,
+            "bg": bg_mat,
+            "shade": bool(proto_dict.get("shade_in_3d", False)),
+            "stroke_width": float(self.stroke_width),
+            "stroke_opacity": float(self.stroke_opacity),
+            "fill_opacity": float(self.fill_opacity),
+            "grid": (nu, nv),
+            "probe": _surface_face_probe(faces, pidx),
+        }
+        if world is not None:
+            self.__dict__["_rtm_shared_face_points"] = Q
 
     def set_fill_by_checkerboard(
         self, *colors: ParsableManimColor, opacity: float | None = None
@@ -226,7 +360,29 @@ class Surface(VGroup, metaclass=ConvertToOpenGL):
             The parametric surface with an alternating pattern.
         """
         n_colors = len(colors)
-        for face in self.list_of_faces:
+        faces = self.list_of_faces
+        fill_mat = self.__dict__.get("_rtm_fill_matrix")
+        idx = self.__dict__.get("_rtm_fill_color_index")
+        if (fill_mat is not None and idx is not None and faces
+                and faces[0].fill_rgbas.base is fill_mat
+                and faces[len(faces) // 2].fill_rgbas.base is fill_mat
+                and faces[-1].fill_rgbas.base is fill_mat):
+            cols = [ManimColor(c).to_rgb() for c in colors]
+            col_arr = np.asarray(cols, dtype=np.float64)
+            rows = col_arr[idx % n_colors]
+            fill_mat[:, 0, :3] = rows
+            if opacity is not None:
+                fill_mat[:, 0, 3] = opacity
+                for face in faces:
+                    face.fill_opacity = opacity
+            summary = self.__dict__.get("_rtm_surface_summary")
+            if summary is not None:
+                pidx = (0, len(faces) // 2, len(faces) - 1)
+                summary["probe"] = _surface_face_probe(faces, pidx)
+                if opacity is not None:
+                    summary["fill_opacity"] = float(opacity)
+            return self
+        for face in faces:
             c_index = (face.u_index + face.v_index) % n_colors
             face.set_fill(colors[c_index], opacity=opacity)
         return self

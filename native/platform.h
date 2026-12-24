@@ -8,10 +8,14 @@ extern "C" {
 #endif
 
 RTM_EXPORT int Vulkan_Init(int w, int h);
+// Warm the Vulkan loader/ICD without creating a window (import-time preload).
+RTM_EXPORT void Vulkan_Preload(void);
 // Same as Vulkan_Init, but the window is created WITHOUT being shown, so
 // offline work (frame export, fast record) never pops a window up.  Use
 // Vulkan_SetWindowVisible(1) later to reveal it.
 RTM_EXPORT int Vulkan_InitEx(int w, int h, int hidden);
+// Hidden offline record: offscreen image target, no Win32 swapchain/present.
+RTM_EXPORT int Vulkan_InitHeadless(int w, int h);
 // Show/hide the window after creation (SW_SHOW / SW_HIDE).
 RTM_EXPORT void Vulkan_SetWindowVisible(int visible);
 // Present without waiting for the display (1) or with vsync (0).  Offline
@@ -94,6 +98,23 @@ RTM_EXPORT void AddImageQuad(unsigned long long token, unsigned long long digest
 // Depth-tested mesh: x,y,z,r,g,b,a per vertex, already in NDC.  The indexed
 // variant uses 4 vertices + 6 uint32 indices per quad instead of 6 vertices.
 RTM_EXPORT void AddMesh(int vertex_count, const float *verts);
+RTM_EXPORT int AddQuadMesh(
+    int quad_count, const double *quads, const float *colors,
+    double scale, double width, double height,
+    const double *rot, double ox, double oy, double oz,
+    double focal, int exponential);
+RTM_EXPORT void RotatePoints3D(double *dst, const double *src, int count,
+                               const double *R,
+                               double px, double py, double pz);
+RTM_EXPORT int AddSurfaceMesh(
+    int face_count, int grid_nu, int grid_nv,
+    const double *points, const double *base_rgb,
+    const double *base_alpha, int shaded, const double *light,
+    double scale, double width, double height,
+    const double *rot, double ox, double oy, double oz,
+    double focal, int exponential, int has_stroke,
+    double stroke_r, double stroke_g, double stroke_b,
+    double wire_half, double wire_alpha);
 RTM_EXPORT void AddMeshIndexed(int vertex_count, const float *verts,
                                           int index_count,
                                           const unsigned int *indices);

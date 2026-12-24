@@ -265,6 +265,23 @@ def rotation_matrix(
         # updaters called it 800 times a frame.
         inhomogeneous_rotation_matrix = rotation_about_z(
             angle * np.sign(axis_arr[2]))
+    elif (axis_arr.shape == (3,) and axis_arr[1] == 0
+          and axis_arr[2] == 0 and axis_arr[0] != 0):
+        # Right-handed rotation about ±x (ThreeDScene camera phi).  Keeping
+        # the common camera axes out of scipy avoids a ~170 ms lazy import of
+        # scipy.spatial.transform after the recorder timer has started; MGL
+        # pays that at module import, which fair timing excludes.
+        a = angle * np.sign(axis_arr[0])
+        c, s = np.cos(a), np.sin(a)
+        inhomogeneous_rotation_matrix = np.array(
+            [[1.0, 0.0, 0.0], [0.0, c, -s], [0.0, s, c]])
+    elif (axis_arr.shape == (3,) and axis_arr[0] == 0
+          and axis_arr[2] == 0 and axis_arr[1] != 0):
+        # Right-handed rotation about ±y (Rotate(..., axis=UP) / DOWN).
+        a = angle * np.sign(axis_arr[1])
+        c, s = np.cos(a), np.sin(a)
+        inhomogeneous_rotation_matrix = np.array(
+            [[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]])
     else:
         # Imported here, not at module scope: `scipy.spatial.transform` costs
         # ~112 ms of the 398 ms `import real_time_manim` (measured with

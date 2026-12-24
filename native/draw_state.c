@@ -18,6 +18,7 @@
 #include "vulkan_render.h"
 #include "vulkan_texture.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -505,6 +506,445 @@ RTM_EXPORT void AddMesh(int vertex_count, const float *verts) {
     g_mesh_vertex_count = (uint32_t)vertex_count;
     g_mesh_lit_count = 0;
     g_mesh_index_count = 0;
+    g_mesh_line_count = 0;
+    g_mesh_line_first = 0;
+}
+
+
+/* Dense Surface batch built directly into g_mesh_vertices in C.
+ *
+ * Mirrors window/fast_surface.py::build_vertices: project each face's four
+ * corners, apply Manim's per-corner 3D shading, emit two triangles per fill
+ * (6 vertices) plus optional 1-px wire ribbons (24 vertices), all into the
+ * shared mesh vertex array without a Python 8 MB buffer + memcpy.  Returns the
+ * number of vertices written, or 0 to tell Python to use its fallback. */
+static void surface_project_point(
+        double x, double y, double z,
+        double scale, double width, double height,
+        const double *rot, double ox, double oy, double oz,
+        double focal, int exponential,
+        float *px, float *py, float *dep) {
+    double qx, qy, rz;
+    if (rot != NULL) {
+        double dx = x - ox, dy = y - oy, dz = z - oz;
+        qx = dx * rot[0] + dy * rot[1] + dz * rot[2];
+        qy = dx * rot[3] + dy * rot[4] + dz * rot[5];
+        rz = dx * rot[6] + dy * rot[7] + dz * rot[8];
+        if (focal > 1e-6) {
+            double factor;
+            if (exponential) {
+                factor = exp(rz / focal);
+                if (rz < 0.0) {
+                    double denom = focal - rz;
+                    factor = fabs(denom) > 1e-6 ? focal / denom : 1.0;
+                }
+            } else {
+                double denom = focal - rz;
+                factor = fabs(denom) > 1e-6 ? focal / denom : 1.0;
+            }
+            qx *= factor;
+            qy *= factor;
+        }
+        double zscale = focal > 1e-6 ? fabs(focal)
+                       : (height > 1.0 ? height : 1.0);
+        double d = 0.5 - 0.5 * rz / zscale;
+        if (d < 0.0) d = 0.0;
+        if (d > 1.0) d = 1.0;
+        *dep = (float)d;
+    } else {
+        qx = x - ox;
+        qy = y - oy;
+        *dep = 0.5f;
+    }
+    *px = (float)(width * 0.5 + qx * scale);
+    *py = (float)(height * 0.5 - qy * scale);
+}
+
+static double surface_shade_term(
+        double px, double py, double pz,
+        double nx, double ny, double nz,
+        const double *light) {
+    double tx = light[0] - px;
+    double ty = light[1] - py;
+    double tz = light[2] - pz;
+    double norm = sqrt(tx * tx + ty * ty + tz * tz);
+    double dot = 0.0;
+    if (norm > 1e-12) dot = (nx * tx + ny * ty + nz * tz) / norm;
+    double term = 0.5 * dot * dot * dot;
+    if (term < 0.0) term *= 0.5;
+    return term;
+}
+
+static void surface_unit_normal(
+        double ax, double ay, double az,
+        double bx, double by, double bz,
+        double *nx, double *ny, double *nz) {
+    double cx = ay * bz - az * by;
+    double cy = az * bx - ax * bz;
+    double cz = ax * by - ay * bx;
+    double mag = sqrt(cx * cx + cy * cy + cz * cz);
+    double d1 = fabs(ax); if (fabs(ay) > d1) d1 = fabs(ay); if (fabs(az) > d1) d1 = fabs(az);
+    double d2 = fabs(bx); if (fabs(by) > d2) d2 = fabs(by); if (fabs(bz) > d2) d2 = fabs(bz);
+    if (mag > 1e-6 * d1 * d2 && d1 > 0.0 && d2 > 0.0) {
+        *nx = cx / mag; *ny = cy / mag; *nz = cz / mag;
+    } else {
+        *nx = 0.0; *ny = 0.0; *nz = 0.0;
+    }
+}
+
+static void surface_emit_wire_proj_line(
+        float *dst, float x0, float y0, float d0,
+        float x1, float y1, float d1,
+        float width, float height,
+        float sr, float sg, float sb, float sa) {
+    const float wf = (float)width, hf = (float)height;
+    float *o = dst;
+    o[0] = (x0 / wf) * 2.0f - 1.0f;
+    o[1] = (y0 / hf) * 2.0f - 1.0f;
+    o[2] = d0 - 0.00045f;
+    o[3] = sr; o[4] = sg; o[5] = sb; o[6] = sa;
+    o = dst + 7;
+    o[0] = (x1 / wf) * 2.0f - 1.0f;
+    o[1] = (y1 / hf) * 2.0f - 1.0f;
+    o[2] = d1 - 0.00045f;
+    o[3] = sr; o[4] = sg; o[5] = sb; o[6] = sa;
+}
+
+static void surface_emit_wire_edge_line(
+        float *dst, const double *pa, const double *pb,
+        double scale, double width, double height,
+        const double *rot, double ox, double oy, double oz,
+        double focal, int exponential,
+        float sr, float sg, float sb, float sa) {
+    float x0, y0, d0, x1, y1, d1;
+    surface_project_point(pa[0], pa[1], pa[2], scale, width, height,
+                          rot, ox, oy, oz, focal, exponential, &x0, &y0, &d0);
+    surface_project_point(pb[0], pb[1], pb[2], scale, width, height,
+                          rot, ox, oy, oz, focal, exponential, &x1, &y1, &d1);
+    surface_emit_wire_proj_line(dst, x0, y0, d0, x1, y1, d1,
+                                width, height, sr, sg, sb, sa);
+}
+
+static const double *surface_grid_node(
+        const double *points, int nu, int nv, int i, int j) {
+    if (i < nu && j < nv)
+        return points + ((size_t)(i * nv + j) * 16 + 0) * 3;
+    if (i == nu && j < nv)
+        return points + ((size_t)((nu - 1) * nv + j) * 16 + 4) * 3;
+    if (i < nu && j == nv)
+        return points + ((size_t)(i * nv + (nv - 1)) * 16 + 12) * 3;
+    return points + ((size_t)((nu - 1) * nv + (nv - 1)) * 16 + 8) * 3;
+}
+
+/* Append-mode MeshBatch native submission: project (Q,4,3) float64 quads
+ * and write four vertices per quad into g_mesh_vertices plus the sequential
+ * two-triangle indices into g_mesh_indices.  Avoids numpy projection of every
+ * corner plus two ~1 MB memcpys per frame.  Returns vertex count, 0 to fall
+ * back to Python. */
+RTM_EXPORT int AddQuadMesh(
+        int quad_count,
+        const double *quads,
+        const float *colors,
+        double scale, double width, double height,
+        const double *rot,
+        double ox, double oy, double oz,
+        double focal, int exponential) {
+    if (quad_count <= 0 || quads == NULL || colors == NULL
+            || width <= 0.0 || height <= 0.0) return 0;
+    if ((long)quad_count * 4 > MAX_MESH_VERTS
+            || (long)quad_count * 6 > MAX_MESH_INDICES) return 0;
+    float *dst = g_mesh_vertices;
+    unsigned int *idx = g_mesh_indices;
+    const double wd = width, hd = height;
+    const float wf = (float)width, hf = (float)height;
+    const double s = scale;
+    int vout = 0, iout = 0;
+    for (int q = 0; q < quad_count; q++) {
+        const double *qp = quads + (size_t)q * 4 * 3;
+        const float *cp = colors + (size_t)q * 4 * 4;
+        unsigned int base = (unsigned int)vout;
+        for (int k = 0; k < 4; k++) {
+            const double *p = qp + (size_t)k * 3;
+            double px, py, dep;
+            if (rot != NULL) {
+                double dx = p[0] - ox, dy = p[1] - oy, dz = p[2] - oz;
+                double qx = dx * rot[0] + dy * rot[1] + dz * rot[2];
+                double qy = dx * rot[3] + dy * rot[4] + dz * rot[5];
+                double rz = dx * rot[6] + dy * rot[7] + dz * rot[8];
+                if (focal > 1e-6 || focal < -1e-6) {
+                    double factor;
+                    if (exponential) {
+                        factor = exp(rz / focal);
+                        if (rz < 0.0) {
+                            double denom = focal - rz;
+                            factor = fabs(denom) > 1e-6 ? focal / denom : 1.0;
+                        }
+                    } else {
+                        double denom = focal - rz;
+                        factor = fabs(denom) > 1e-6 ? focal / denom : 1.0;
+                    }
+                    qx *= factor;
+                    qy *= factor;
+                }
+                px = wd * 0.5 + qx * s;
+                py = hd * 0.5 - qy * s;
+                double zscale = (focal > 1e-6 || focal < -1e-6)
+                              ? fabs(focal)
+                              : (hd > 1.0 ? hd : 1.0);
+                double d = 0.5 - 0.5 * rz / zscale;
+                if (d < 0.0) d = 0.0;
+                if (d > 1.0) d = 1.0;
+                dep = d;
+            } else {
+                px = wd * 0.5 + (p[0] - ox) * s;
+                py = hd * 0.5 - (p[1] - oy) * s;
+                dep = 0.5;
+            }
+            float *o = dst + (size_t)vout * 7;
+            o[0] = (float)((px / wd) * 2.0 - 1.0);
+            o[1] = (float)((py / hd) * 2.0 - 1.0);
+            o[2] = (float)dep;
+            o[3] = cp[k * 4 + 0];
+            o[4] = cp[k * 4 + 1];
+            o[5] = cp[k * 4 + 2];
+            o[6] = cp[k * 4 + 3];
+            vout++;
+        }
+        idx[iout++] = base;
+        idx[iout++] = base + 1;
+        idx[iout++] = base + 2;
+        idx[iout++] = base;
+        idx[iout++] = base + 2;
+        idx[iout++] = base + 3;
+    }
+    g_mesh_vertex_count = (uint32_t)vout;
+    g_mesh_lit_count = 0;
+    g_mesh_index_count = (uint32_t)iout;
+    g_mesh_line_count = 0;
+    g_mesh_line_first = 0;
+    return vout;
+}
+
+RTM_EXPORT int AddSurfaceMesh(
+        int face_count,
+        int grid_nu, int grid_nv,
+        const double *points,
+        const double *base_rgb,
+        const double *base_alpha,
+        int shaded,
+        const double *light,
+        double scale, double width, double height,
+        const double *rot,
+        double ox, double oy, double oz,
+        double focal, int exponential,
+        int has_stroke,
+        double stroke_r, double stroke_g, double stroke_b,
+        double wire_half, double wire_alpha) {
+    (void)wire_half;
+    if (face_count <= 0 || points == NULL || base_rgb == NULL
+            || base_alpha == NULL || width <= 0.0 || height <= 0.0) return 0;
+    int use_grid = (grid_nu > 0 && grid_nv > 0
+                    && (long)grid_nu * grid_nv == face_count);
+    long wire_edges = use_grid
+        ? ((long)(grid_nu + 1) * grid_nv + (long)grid_nu * (grid_nv + 1))
+        : (long)face_count * 4;
+    long fill_verts = (long)face_count * 4;
+    long total_verts = fill_verts + (has_stroke ? wire_edges * 2 : 0);
+    long total_indices = (long)face_count * 6;
+    if (total_verts > MAX_MESH_VERTS
+            || total_indices > MAX_MESH_INDICES) return 0;
+    float *dst = g_mesh_vertices;
+    unsigned int *idx = g_mesh_indices;
+    int written = 0, iout = 0;
+    const double wd = width, hd = height;
+    const float wf = (float)width, hf = (float)height;
+    float *pnode = NULL;
+    if (use_grid) {
+        long nodes = (long)(grid_nu + 1) * (grid_nv + 1);
+        pnode = (float *)malloc(sizeof(float) * 3 * (size_t)nodes);
+        if (pnode == NULL) return 0;
+        for (int i = 0; i <= grid_nu; i++) {
+            for (int j = 0; j <= grid_nv; j++) {
+                const double *p = surface_grid_node(points, grid_nu, grid_nv, i, j);
+                float *o = pnode + ((size_t)i * (grid_nv + 1) + j) * 3;
+                surface_project_point(p[0], p[1], p[2], scale, wd, hd,
+                                      rot, ox, oy, oz, focal, exponential,
+                                      &o[0], &o[1], &o[2]);
+            }
+        }
+    }
+    for (int f = 0; f < face_count; f++) {
+        const double *Q = points + (size_t)f * 16 * 3;
+        float px[4], py[4], dep[4];
+        double cx[4], cy[4], cz[4];
+        if (use_grid) {
+            int fi = f / grid_nv, fj = f % grid_nv;
+            size_t stride = (size_t)(grid_nv + 1);
+            const size_t ni[4] = {
+                (size_t)fi * stride + fj,
+                (size_t)(fi + 1) * stride + fj,
+                (size_t)(fi + 1) * stride + fj + 1,
+                (size_t)fi * stride + fj + 1,
+            };
+            for (int k = 0; k < 4; k++) {
+                const float *o = pnode + ni[k] * 3;
+                px[k] = o[0]; py[k] = o[1]; dep[k] = o[2];
+                if (shaded && light != NULL) {
+                    const double *p = Q + (size_t)(k * 4) * 3;
+                    cx[k] = p[0]; cy[k] = p[1]; cz[k] = p[2];
+                }
+            }
+        } else {
+            for (int k = 0; k < 4; k++) {
+                const double *p = Q + (size_t)(k * 4) * 3;
+                cx[k] = p[0]; cy[k] = p[1]; cz[k] = p[2];
+                surface_project_point(p[0], p[1], p[2], scale, wd, hd,
+                                      rot, ox, oy, oz, focal, exponential,
+                                      &px[k], &py[k], &dep[k]);
+            }
+        }
+        float cr[4], cg[4], cb[4];
+        if (shaded && light != NULL) {
+            const double *p0 = Q;
+            const double *p6 = Q + 6 * 3;
+            const double *p3 = Q + 3 * 3;
+            const double *p12 = Q + 12 * 3;
+            const double *p9 = Q + 9 * 3;
+            double n0x, n0y, n0z, n1x, n1y, n1z;
+            surface_unit_normal(p3[0] - p0[0], p3[1] - p0[1], p3[2] - p0[2],
+                                p12[0] - p0[0], p12[1] - p0[1], p12[2] - p0[2],
+                                &n0x, &n0y, &n0z);
+            surface_unit_normal(p9[0] - p6[0], p9[1] - p6[1], p9[2] - p6[2],
+                                p3[0] - p6[0], p3[1] - p6[1], p3[2] - p6[2],
+                                &n1x, &n1y, &n1z);
+            double a0 = surface_shade_term(p0[0], p0[1], p0[2],
+                                           n0x, n0y, n0z, light);
+            double a1 = surface_shade_term(p6[0], p6[1], p6[2],
+                                           n1x, n1y, n1z, light);
+            double br = base_rgb[f * 3 + 0] + a0;
+            double bg = base_rgb[f * 3 + 1] + a0;
+            double bb = base_rgb[f * 3 + 2] + a0;
+            double lr = base_rgb[f * 3 + 0] + a1;
+            double lg = base_rgb[f * 3 + 1] + a1;
+            double lb = base_rgb[f * 3 + 2] + a1;
+            if (br < 0.0) br = 0.0; if (br > 1.0) br = 1.0;
+            if (bg < 0.0) bg = 0.0; if (bg > 1.0) bg = 1.0;
+            if (bb < 0.0) bb = 0.0; if (bb > 1.0) bb = 1.0;
+            if (lr < 0.0) lr = 0.0; if (lr > 1.0) lr = 1.0;
+            if (lg < 0.0) lg = 0.0; if (lg > 1.0) lg = 1.0;
+            if (lb < 0.0) lb = 0.0; if (lb > 1.0) lb = 1.0;
+            double axisx = p6[0] - p0[0];
+            double axisy = p6[1] - p0[1];
+            double axisz = p6[2] - p0[2];
+            double den = axisx * axisx + axisy * axisy + axisz * axisz;
+            if (den < 1e-18) den = 1e-18;
+            for (int k = 0; k < 4; k++) {
+                double tx = cx[k] - p0[0];
+                double ty = cy[k] - p0[1];
+                double tz = cz[k] - p0[2];
+                double tt = (tx * axisx + ty * axisy + tz * axisz) / den;
+                if (tt < 0.0) tt = 0.0;
+                if (tt > 1.0) tt = 1.0;
+                double omt = 1.0 - tt;
+                cr[k] = (float)(br * omt + lr * tt);
+                cg[k] = (float)(bg * omt + lg * tt);
+                cb[k] = (float)(bb * omt + lb * tt);
+            }
+        } else {
+            float r = (float)base_rgb[f * 3 + 0];
+            float g = (float)base_rgb[f * 3 + 1];
+            float b = (float)base_rgb[f * 3 + 2];
+            for (int k = 0; k < 4; k++) { cr[k] = r; cg[k] = g; cb[k] = b; }
+        }
+        float alpha = (float)base_alpha[f];
+        int base = written;
+        for (int k = 0; k < 4; k++) {
+            float *o = dst + (size_t)written * 7;
+            o[0] = (px[k] / wf) * 2.0f - 1.0f;
+            o[1] = (py[k] / hf) * 2.0f - 1.0f;
+            o[2] = dep[k];
+            o[3] = cr[k]; o[4] = cg[k]; o[5] = cb[k];
+            o[6] = alpha;
+            written++;
+        }
+        idx[iout++] = (unsigned int)base;
+        idx[iout++] = (unsigned int)(base + 1);
+        idx[iout++] = (unsigned int)(base + 2);
+        idx[iout++] = (unsigned int)base;
+        idx[iout++] = (unsigned int)(base + 2);
+        idx[iout++] = (unsigned int)(base + 3);
+    }
+    if (has_stroke) {
+        const float sr = (float)stroke_r, sg = (float)stroke_g, sb = (float)stroke_b;
+        const float sa = (float)wire_alpha;
+        if (use_grid) {
+            const float sa_inner = (sa >= 1.0f) ? 1.0f
+                : (sa <= 0.0f ? 0.0f : 1.0f - (1.0f - sa) * (1.0f - sa));
+            size_t stride = (size_t)(grid_nv + 1);
+            for (int i = 0; i <= grid_nu; i++) {
+                const float ea = (i > 0 && i < grid_nu) ? sa_inner : sa;
+                for (int j = 0; j < grid_nv; j++) {
+                    const float *a = pnode + ((size_t)i * stride + j) * 3;
+                    const float *b = pnode + ((size_t)i * stride + j + 1) * 3;
+                    surface_emit_wire_proj_line(dst + (size_t)written * 7,
+                        a[0], a[1], a[2], b[0], b[1], b[2],
+                        width, height, sr, sg, sb, ea);
+                    written += 2;
+                }
+            }
+            for (int i = 0; i < grid_nu; i++) {
+                for (int j = 0; j <= grid_nv; j++) {
+                    const float ea = (j > 0 && j < grid_nv) ? sa_inner : sa;
+                    const float *a = pnode + ((size_t)i * stride + j) * 3;
+                    const float *b = pnode + ((size_t)(i + 1) * stride + j) * 3;
+                    surface_emit_wire_proj_line(dst + (size_t)written * 7,
+                        a[0], a[1], a[2], b[0], b[1], b[2],
+                        width, height, sr, sg, sb, ea);
+                    written += 2;
+                }
+            }
+        } else {
+            for (int f = 0; f < face_count; f++) {
+                const double *Q = points + (size_t)f * 16 * 3;
+                const double *c[4] = {Q, Q + 4 * 3, Q + 8 * 3, Q + 12 * 3};
+                for (int k = 0; k < 4; k++) {
+                    surface_emit_wire_edge_line(dst + (size_t)written * 7,
+                        c[k], c[(k + 1) & 3],
+                        scale, wd, hd, rot, ox, oy, oz, focal, exponential,
+                        sr, sg, sb, sa);
+                    written += 2;
+                }
+            }
+        }
+    }
+    if (pnode != NULL) free(pnode);
+    g_mesh_vertex_count = (uint32_t)written;
+    g_mesh_lit_count = 0;
+    g_mesh_index_count = (uint32_t)iout;
+    if (has_stroke) {
+        g_mesh_line_count = (uint32_t)(written - (int)fill_verts);
+        g_mesh_line_first = (uint32_t)fill_verts;
+    } else {
+        g_mesh_line_count = 0;
+        g_mesh_line_first = 0;
+    }
+    return written;
+}
+
+RTM_EXPORT void RotatePoints3D(double *dst, const double *src, int count,
+                               const double *R,
+                               double px, double py, double pz) {
+    if (dst == NULL || src == NULL || R == NULL || count <= 0) return;
+    const double r00 = R[0], r01 = R[1], r02 = R[2];
+    const double r10 = R[3], r11 = R[4], r12 = R[5];
+    const double r20 = R[6], r21 = R[7], r22 = R[8];
+    for (int i = 0; i < count; i++) {
+        const size_t o = (size_t)i * 3;
+        double dx = src[o] - px, dy = src[o + 1] - py, dz = src[o + 2] - pz;
+        dst[o] = dx * r00 + dy * r01 + dz * r02 + px;
+        dst[o + 1] = dx * r10 + dy * r11 + dz * r12 + py;
+        dst[o + 2] = dx * r20 + dy * r21 + dz * r22 + pz;
+    }
 }
 
 RTM_EXPORT void AddMeshLit(int vertex_count, const float *verts) {
@@ -515,6 +955,8 @@ RTM_EXPORT void AddMeshLit(int vertex_count, const float *verts) {
     g_mesh_lit_count = (uint32_t)vertex_count;
     g_mesh_vertex_count = 0;
     g_mesh_index_count = 0;
+    g_mesh_line_count = 0;
+    g_mesh_line_first = 0;
 }
 
 RTM_EXPORT void AddMeshIndexedLit(int vertex_count,
@@ -532,6 +974,8 @@ RTM_EXPORT void AddMeshIndexedLit(int vertex_count,
     g_mesh_lit_count = (uint32_t)vertex_count;
     g_mesh_vertex_count = 0;
     g_mesh_index_count = (uint32_t)index_count;
+    g_mesh_line_count = 0;
+    g_mesh_line_first = 0;
 }
 
 RTM_EXPORT void SetMeshLight(float dx, float dy, float dz,
@@ -563,6 +1007,8 @@ RTM_EXPORT void AddMeshIndexed(int vertex_count, const float *verts,
     g_mesh_vertex_count = (uint32_t)vertex_count;
     g_mesh_lit_count = 0;
     g_mesh_index_count = (uint32_t)index_count;
+    g_mesh_line_count = 0;
+    g_mesh_line_first = 0;
 }
 
 RTM_EXPORT void AddDashedLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float dash_length, float gap_length, float alpha) {
@@ -621,6 +1067,8 @@ RTM_EXPORT void ClearShapes(void) {
     g_mesh_vertex_count = 0;
     g_mesh_lit_count = 0;
     g_mesh_index_count = 0;
+    g_mesh_line_count = 0;
+    g_mesh_line_first = 0;
     g_paint_z = 0.0f;
 }
 

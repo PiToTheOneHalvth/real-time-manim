@@ -1304,11 +1304,16 @@ class PlayMixin:
                     pass
             # ...and drop the per-child stamps the container's split wrote, so
             # the frames of the *next* play see every child at full progress.
-            release_split(getattr(anim, 'mobject', None))
-            # ...and the empty path-window a finished ShowPassingFlash parked
-            # at (1.0, 1.0), so a flashed mobject that re-enters a later frame
-            # is drawn in full, not invisible (CE restores its full path).
-            release_flash_window(getattr(anim, 'mobject', None))
+            # The dense-Surface rigid Rotate path never stamps children, and
+            # both release helpers walk get_family() over 9,800 faces
+            # (~0.05-0.08 s on Windows), so skip them for that animation.
+            if not getattr(anim, '_rtm_fast_surface', False):
+                release_split(getattr(anim, 'mobject', None))
+                # ...and the empty path-window a finished ShowPassingFlash
+                # parked at (1.0, 1.0), so a flashed mobject that re-enters a
+                # later frame is drawn in full, not invisible (CE restores its
+                # full path).
+                release_flash_window(getattr(anim, 'mobject', None))
 
         # manim's Scene.play_internal ends with
         #

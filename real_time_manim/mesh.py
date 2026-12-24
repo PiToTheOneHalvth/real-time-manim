@@ -842,6 +842,73 @@ class MeshBatch:
         idx = self._sequential_indices(q)
         return n, out, len(idx), idx
 
+    _NATIVE_QUAD_FN = None
+
+    def submit_quads_native(self, fn, viewport, width, height):
+        """Submit an append-mode unlit batch through native AddQuadMesh.
+
+        Projects every quad corner and fills the native vertex/index buffers
+        in C, skipping the per-frame numpy projection and two large memcpys.
+        Returns the vertex count written, or 0 for the Python fallback
+        (indexed/lit batches, capacity overflow, unsupported viewport).
+        """
+        if self._indexed or self.lit or len(self.quads) == 0:
+            return 0
+        q = len(self.quads)
+        if q > self.MAX_QUADS_INDEXED:
+            return 0
+        if (self.colors.shape != (len(self.quads), 4, 4)
+                or self.quads.shape != (len(self.quads), 4, 3)):
+            return 0
+        quads = self.quads
+        colors = self.colors
+        if not quads.flags.c_contiguous or quads.dtype != np.float64:
+            quads = np.ascontiguousarray(quads, dtype=np.float64)
+        if not colors.flags.c_contiguous or colors.dtype != np.float32:
+            colors = np.ascontiguousarray(colors, dtype=np.float32)
+        cls = MeshBatch
+        if cls._NATIVE_QUAD_FN is not fn:
+            try:
+                fn.restype = ctypes.c_int
+                fn.argtypes = [
+                    ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p,
+                    ctypes.c_double, ctypes.c_double, ctypes.c_double,
+                    ctypes.c_void_p,
+                    ctypes.c_double, ctypes.c_double, ctypes.c_double,
+                    ctypes.c_double, ctypes.c_int,
+                ]
+                cls._NATIVE_QUAD_FN = fn
+            except Exception:
+                pass
+        if viewport is None:
+            scale = screen_scale(width, height)
+            rot_arr = None
+            rot_addr = 0
+            ox = oy = oz = 0.0
+            focal = 0.0
+        else:
+            scale = screen_scale(width, height, viewport.height)
+            rot = getattr(viewport, "rotation", None)
+            if rot is not None:
+                rot_arr = np.ascontiguousarray(
+                    np.asarray(rot, dtype=np.float64).reshape(3, 3))
+                rot_addr = rot_arr.ctypes.data
+            else:
+                rot_arr = None
+                rot_addr = 0
+            ox, oy, oz = viewport.frame_center
+            focal = float(getattr(viewport, "focal_distance", 0.0) or 0.0)
+        written = fn(
+            q,
+            quads.ctypes.data,
+            colors.ctypes.data,
+            float(scale), float(width), float(height),
+            rot_addr,
+            float(ox), float(oy), float(oz),
+            focal, 0,
+        )
+        return int(written) if (written is not None and int(written) > 0) else 0
+
     def _ensure_lit_out(self, n):
         if self._lit_out is None or self._lit_out.shape[0] < n:
             self._lit_out = np.empty((n, 10), dtype=np.float32)

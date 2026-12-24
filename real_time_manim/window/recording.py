@@ -660,13 +660,32 @@ class RecordingMixin:
                                            video_filter=video_filter,
                                            **self._encoder_kwargs())
         self._ffmpeg_log = capture()
-        try:
-            self._ffmpeg = subprocess.Popen(
-                ffmpeg_cmd, stdin=subprocess.PIPE, stderr=self._ffmpeg_log)
-        except FileNotFoundError:
-            self._ffmpeg_log.close()
-            self._ffmpeg_log = None
-            raise
+        self._ffmpeg_spawn_thread = None
+        self._ffmpeg_spawn_error = None
+        self._ffmpeg = None
+        if sys.platform == "win32" and os.environ.get(
+                "RTM_SYNC_FFMPEG", "0").strip().lower() in ("", "0", "false", "no", "off"):
+            # Windows CreateProcess costs ~20 ms; overlap it with scene setup
+            # (Surface construction etc.) instead of blocking enable_fast_record.
+            def _spawn_ffmpeg():
+                try:
+                    self._ffmpeg = subprocess.Popen(
+                        ffmpeg_cmd, stdin=subprocess.PIPE,
+                        stderr=self._ffmpeg_log)
+                except BaseException as exc:   # noqa: BLE001
+                    self._ffmpeg_spawn_error = exc
+            t = threading.Thread(target=_spawn_ffmpeg,
+                                 name="rtm-ffmpeg-spawn", daemon=True)
+            self._ffmpeg_spawn_thread = t
+            t.start()
+        else:
+            try:
+                self._ffmpeg = subprocess.Popen(
+                    ffmpeg_cmd, stdin=subprocess.PIPE, stderr=self._ffmpeg_log)
+            except FileNotFoundError:
+                self._ffmpeg_log.close()
+                self._ffmpeg_log = None
+                raise
         self._fast_tmp_bmp = os.path.join(tempfile.gettempdir(),
             f"manim_fast_{os.getpid()}_{id(self)}.bmp")
         # A record must not be paced by the display (see _set_unpaced).
@@ -714,8 +733,29 @@ class RecordingMixin:
                              video_filter)
         return True
 
+    def _ensure_fast_pipe_spawned(self):
+        """Join the Windows background ffmpeg spawn and re-raise its error."""
+        t = getattr(self, "_ffmpeg_spawn_thread", None)
+        if t is not None:
+            t.join()
+            self._ffmpeg_spawn_thread = None
+        err = getattr(self, "_ffmpeg_spawn_error", None)
+        if err is not None:
+            self._ffmpeg_spawn_error = None
+            if self._ffmpeg_log is not None:
+                try:
+                    self._ffmpeg_log.close()
+                except OSError:
+                    pass
+                self._ffmpeg_log = None
+            raise err
+
     def _close_fast_pipe(self):
         """Stop the encoder without finishing the file (re-open path only)."""
+        try:
+            self._ensure_fast_pipe_spawned()
+        except Exception:
+            pass
         proc = getattr(self, "_ffmpeg", None)
         log = getattr(self, "_ffmpeg_log", None)
         self._ffmpeg = None
@@ -1031,6 +1071,7 @@ class RecordingMixin:
                     writer.write(data)
             return
         if proc is None:
+            self._ensure_fast_pipe_spawned()
             proc = self._ffmpeg
         if path is None:
             path = self._fast_record_path
@@ -1288,6 +1329,7 @@ class RecordingMixin:
                 print(f"[FastRecord] Count: {self._fast_record_frame_idx} frames")
             elif getattr(self, '_fast_record_pipe_mode', False):
                 try:
+                    self._ensure_fast_pipe_spawned()
                     self._fast_drain_slot()      # the frame nobody follows
                     writer = getattr(self, '_fast_pipe_writer', None)
                     self._fast_pipe_writer = None

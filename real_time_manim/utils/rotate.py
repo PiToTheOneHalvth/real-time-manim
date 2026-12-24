@@ -20,6 +20,7 @@ import ctypes
 import numpy as np
 
 _rotate_z = None
+_rotate_3d = None
 
 
 def _reproduces_numpy(fn):
@@ -62,6 +63,30 @@ def set_rotate_z(fn):
         ok = False
     _rotate_z = fn if ok else None
     return ok
+
+
+def set_rotate_3d(fn):
+    """Register the general 3D rotation helper (RotatePoints3D)."""
+    global _rotate_3d
+    _rotate_3d = fn
+    return True
+
+
+def rotate_points_3d(dst, src, count, rot, pivot):
+    """Write ``(src - pivot) @ rot.T + pivot`` into ``dst`` via native C."""
+    fn = _rotate_3d
+    if fn is None:
+        return False
+    try:
+        if (count <= 0 or dst.dtype != np.float64 or src.dtype != np.float64
+                or not dst.flags.c_contiguous or not src.flags.c_contiguous
+                or rot.dtype != np.float64 or not rot.flags.c_contiguous):
+            return False
+        fn(dst.ctypes.data, src.ctypes.data, int(count), rot.ctypes.data,
+           float(pivot[0]), float(pivot[1]), float(pivot[2]))
+        return True
+    except Exception:
+        return False
 
 
 def rotate_points_z(points, m00, m01, m10, m11):
