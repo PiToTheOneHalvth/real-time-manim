@@ -28,7 +28,7 @@ def play(self, *args: Animation | Mobject | _AnimationBuilder, subcaption: str |
 from real_time_manim import (
     Scene,
     Square, Circle, Text,
-    YELLOW,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
     FadeIn, Write, linear,
 )
@@ -65,11 +65,15 @@ class PlayDemo(Scene):
 # RTM의 Wait (real_time_manim.vulkan_bind에서 import), manim의 Wait와 같은 매개변수
 class Wait(Animation):
     def __init__(self, run_time=1.0, rate_func=None, stop_condition=None, frozen_frame=None, **kwargs):
+        ...
 
 # manim의 wait 형식들 (내부적으로 모두 하나의 재생이 되므로 먼저 self.play = win.play로 연결해야 해요)
 def wait(self, duration: float = DEFAULT_WAIT_TIME, stop_condition: Callable[[], bool] | None = None, frozen_frame: bool | None = None) -> None:
+    ...
 def pause(self, duration: float = DEFAULT_WAIT_TIME) -> None:
+    ...
 def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -> None:
+    ...
 ```
 
 | 매개변수 | 타입 | 기본값 | 설명 |
@@ -86,10 +90,10 @@ def wait_until(self, stop_condition: Callable[[], bool], max_time: float = 60) -
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, YELLOW,
-    UP, DOWN,
-    FadeIn,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -103,13 +107,13 @@ class WaitDemo(Scene):
         tag = Text(self.FLAVOR, font_size=40, color=YELLOW).to_edge(UP)   #화면 상단에 현재 형식을 표시해요
         sq = Square(color=BLUE).shift(DOWN)   #정적인 사각형: 대기 중 화면이 정말 움직이지 않음을 명확히 보여줘요
         self.add(tag, sq)   #레이블과 사각형을 씬에 추가해요
-        win.play(FadeIn(sq), run_time=0.3)   #먼저 0.8초 동안 페이드인해요
+        win.play(FadeIn(sq), run_time=0.3)   #먼저 0.3초 동안 페이드인해요
         if self.FLAVOR == "play_wait":
             win.play(Wait(0.5))   #RTM 형식: win.play(Wait(초))
         elif self.FLAVOR == "self_wait":
-            self.wait(0.5)   #manim 형식: self.play를 통해 전달되며 1.0초 대기해요
+            self.wait(0.5)   #manim 형식: self.play를 통해 전달되며 0.5초 대기해요
         elif self.FLAVOR == "self_pause":
-            self.pause(0.3)   #화면을 정지시키는 일시정지, 0.8초 대기해요
+            self.pause(0.3)   #화면을 정지시키는 일시정지, 0.3초 대기해요
         else:
             self.wait_until(lambda: True, max_time=0.3)   #조건부 대기: 첫 프레임 이후 조건이 참이므로 대기가 즉시 끝나요
         win.close()   #RTM 창을 닫아요
@@ -160,9 +164,10 @@ mobject 수준 updater(`mobject.add_updater`)도 매 프레임 구동돼요, [�
 ```python
 from real_time_manim import (
     Scene,
-    Square, Text,
-    BLUE, RED,
+    Square, Circle, Text,
+    BLUE, RED, GREEN, YELLOW,
     UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, linear,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

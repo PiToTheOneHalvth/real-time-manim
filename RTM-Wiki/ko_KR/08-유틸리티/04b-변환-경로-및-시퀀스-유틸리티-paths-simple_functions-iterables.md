@@ -22,9 +22,14 @@ path_along_arc(arc_angle: float, axis: Vector3DLike = OUT) -> PathFuncType
 세 레인은 시작점과 끝점이 동일(같은 현)하고 함께 출발합니다: 위 레인 `path_along_arc(-TAU / 2)`는 현 위로 볼록하게 부풀고, 중간 레인은 기본 직선, 아래 레인 `path_along_arc(TAU / 2)`는 현 아래로 볼록하게 부풉니다 — 반 바퀴 호는 정확히 현을 지름으로 하는 반원입니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, Circle, BLUE, GREEN, \
-    RED, YELLOW, GREY_B, UP, DOWN, TAU, path_along_arc, Transform, \
-    FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathArcDemo(Scene):
@@ -110,12 +115,17 @@ class PathArcDemo(Scene):
 
 #### 예제: `adjacent_pairs` 닫힌 변과 세 가지 작은 수학 함수
 
-왼쪽에는 네 점이 `adjacent_pairs`로 하나씩 변이 그려집니다 — 네 번째 변은 자동으로 마지막 점에서 **첫 번째 점으로** 돌아가 사각형을 닫습니다; 오른쪽에는 세 줄이 `choose(5, 2)`, `clip(3.7, 0, 1)`, `sigmoid(0)`의 실제 값을 보여주고, 하단 줄은 `remove_list_redundancies`의 중복 제거 결과입니다.
+왼쪽에는 네 점이 `adjacent_pairs`로 하나씩 변이 그려집니다 — 네 번째 변은 자동으로 마지막 점에서 **첫 번째 점으로** 돌아가 사각형을 닫습니다; 오른쪽에는 세 줄이 `choose(5, 2)`(`\binom{5}{2} = 10`로 조판), `clip(3.7, 0, 1)`, `sigmoid(0)`의 실제 값을 보여줍니다. 헤더, 세 수식 줄, 하단 메모는 모두 `MathTex`(Typst 경로)로 `\to` 화살표를 사용해 조판되며, 단순 ASCII `->`가 아닙니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Dot, Line, BLUE, GREEN, RED, \
-    YELLOW, GREY_B, TEAL, WHITE, UP, DOWN, LEFT, adjacent_pairs, choose, \
-    clip, sigmoid, FadeIn, Write, Create
+from real_time_manim import (
+    Scene, Text, MathTex, VGroup, Dot, Line, Circle,
+    BLUE, GREEN, RED, YELLOW, GREY_B, TEAL, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN, PI, TAU,
+    adjacent_pairs, choose, clip, sigmoid, remove_list_redundancies,
+    path_along_arc, Transform,
+    FadeIn, Write, Create,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SequenceDemo(Scene):
@@ -127,7 +137,8 @@ class SequenceDemo(Scene):
 
         pts = [(-3.2, -0.9, 0), (-1.5, -2.0, 0),   #왼쪽의 네 점 (불규칙 사각형)
                (-0.9, 0.5, 0), (-2.9, 1.4, 0)]
-        head = Text("adjacent_pairs: 4 pts -> 4 edges", font_size=15, color=GREY_B)
+        head = MathTex(r"\text{adjacent_pairs: } 4 \text{ pts} \to 4 \text{ edges}",
+                       font_size=24, color=GREY_B)
         head.move_to([-2.1, 2.1, 0])   #왼쪽 그림 제목
         dots = VGroup(*[Dot(p, radius=0.09, color=RED) for p in pts])   #네 꼭짓점
         win.play(FadeIn(head), FadeIn(dots), run_time=1.0)   #제목과 꼭짓점 먼저 표시
@@ -137,14 +148,14 @@ class SequenceDemo(Scene):
             win.play(Create(e), run_time=0.8)   #네 변을 하나씩 그림 (네 번째는 시작점으로 돌아감)
 
         vals = VGroup(
-            Text("choose(5, 2) = %d" % choose(5, 2), font_size=18, color=WHITE),
-            Text("clip(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=18, color=GREEN),
-            Text("sigmoid(0) = %.3f" % sigmoid(0), font_size=18, color=TEAL),
+            MathTex(r"\binom{5}{2} = %d" % choose(5, 2), font_size=27, color=WHITE),
+            MathTex(r"\text{clip}(3.7, 0, 1) = %.1f" % clip(3.7, 0, 1), font_size=27, color=GREEN),
+            MathTex(r"\text{sigmoid}(0) = %.3f" % sigmoid(0), font_size=27, color=TEAL),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)   #오른쪽의 세 값 줄
         vals.move_to([1.9, 0.3, 0])
         win.play(FadeIn(vals), run_time=1.2)   #세 값 줄 페이드 인
-        note = Text("remove_list_redundancies: [1,2,1,3,2] -> [1,3,2]",
-                    font_size=17, color=YELLOW).to_edge(DOWN)   #마지막 발생 유지 중복 제거
+        note = MathTex(r"\text{remove_list_redundancies: } [1,2,1,3,2] \to [1,3,2]",
+                       font_size=26, color=YELLOW).to_edge(DOWN)   #dedup keeping the last occurrence
         win.play(FadeIn(note), run_time=0.8)   #하단 노트 페이드 인
         win.play(Wait(1.6))   #1.6초 대기
         win.close()   #RTM 창 닫기

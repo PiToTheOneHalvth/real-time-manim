@@ -33,9 +33,14 @@ Uncreate(mobject, run_time=1.0, lag_ratio=1.0, remover=True,
 먼저 `Create`가 파란 사각형을 그린 후, 다섯 개의 `Uncreate` 매개변수를 하나씩 명명하여 역방향으로 재생해 지우고, 완료되면 씬에서 제거합니다.
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Uncreate, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UncreateDemo(Scene):
     def construct(self):
@@ -99,9 +104,14 @@ Unwrite(mobject, rate_func=linear, reverse=True, run_time=1.0, **kwargs)
 먼저 "Goodbye Manim"을 쓴 다음, 기본값이 아닌 `reverse=False`를 사용하여 첫 글자부터 손으로 지웁니다. `run_time`/`lag_ratio`는 자동 값을 명시적으로 재정의합니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Unwrite, Write
-from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
+from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class UnwriteDemo(Scene):
     def construct(self):
@@ -160,8 +170,13 @@ Add(*mobjects, run_time=0.0, **kwargs)
 노란 상자 안의 세 점이 두 묶음으로 씬에 들어옵니다: 초록 점 `run_time=0.0`은 즉시 추가되고, 0.4초 후 빨간 점과 파란 점이 `Group`으로 래핑되어 함께 추가되고 0.5초 유지됩니다 — 모두 하나의 `Succession` 타임라인에 순서대로 배치됩니다.
 
 ```python
-from real_time_manim import Scene, Text, Rectangle, Circle, BLUE, GREEN, RED, YELLOW, \
-    GREY_B, UP, DOWN, LEFT, RIGHT, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Square, Rectangle, Circle, VGroup,
+    BLUE, GREEN, RED, YELLOW, GREY_B,
+    UP, DOWN, LEFT, RIGHT,
+    linear, smooth,
+    Create, FadeIn, Uncreate, Unwrite, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait, Succession, Add
 
 class AddDemo(Scene):

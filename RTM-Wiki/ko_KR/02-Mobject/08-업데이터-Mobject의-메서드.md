@@ -21,11 +21,14 @@ def add_updater(update_function: _Updater, index: int | None = None,
 
 #### 예제: 시간 기반 vs 비시간 기반
 
-회전하는 사각형은 시간 기반 업데이터(`f(mob, dt)`)를 하나 가집니다; 라벨은 비시간 기반 업데이터 두 개를 가집니다 — 하나는 매 프레임 폭을 읽어 숫자를 쓰고, 다른 하나는 `index=0, call_updater=True`를 사용하여 사각형 아래쪽에 즉시 붙어 끝까지 따라갑니다.
+회전하는 사각형은 시간 기반 업데이터(`f(mob, dt)`)를 하나 가집니다; 라벨은 비시간 기반 업데이터 두 개를 가집니다 — 하나는 매 프레임 고정 변 길이 `1.00`을 쓰고(회전에 따라 변하는 바운딩 박스 폭을 읽지 않으므로 숫자가 흔들리지 않고 안정적으로 유지됨), 다른 하나는 `index=0, call_updater=True`를 사용하여 사각형 아래쪽에 즉시 붙어 끝까지 따라갑니다.
 
 ```python
-from real_time_manim import Scene, Square, DecimalNumber, \
-    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AddUpdaterDemo(Scene):
@@ -36,8 +39,8 @@ class AddUpdaterDemo(Scene):
         self.add(sq)   #씬에 추가합니다 (업데이터가 있는 객체는 구동되기 위해 씬에 있어야 합니다)
         spin = lambda m, dt: m.rotate(dt * 90 * DEGREES)   #시간 기반 f(mob, dt): 초당 90° 회전
         sq.add_updater(spin)   #업데이터 부착
-        lbl = DecimalNumber(0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #표시 라벨
-        val = lambda d: d.set_value(round(float(sq.get_width()), 2))   #비시간 기반 f(mob): 매 프레임 사각형의 바운딩 박스 폭을 읽습니다
+        lbl = DecimalNumber(1.0, num_decimal_places=2, color=YELLOW).scale(0.7).shift(LEFT * 3.5 + DOWN * 1.6)   #표시 라벨
+        val = lambda d: d.set_value(round(float(sq.side_length), 2))   #non-time-based f(mob): read the square's bounding-box width every frame
         pos = lambda d: d.next_to(sq, DOWN, buff=0.3)   #비시간 기반: 라벨이 사각형을 따라갑니다
         lbl.add_updater(val)   #기본적으로 목록 끝에 추가됩니다
         lbl.add_updater(pos, index=0, call_updater=True)   #목록의 맨 앞에 삽입하고 부착 직후 한 번 즉시 실행합니다
@@ -48,11 +51,11 @@ class AddUpdaterDemo(Scene):
         win.close()   #RTM 윈도우 닫기
 ```
 
-이 코드가 하는 일: 파란 사각형은 **시간 기반** 업데이터(`f(mob, dt)`)를 가지며 매 프레임 `dt × 90°`만큼 회전합니다 (정확히 초당 90°). 1초 `Wait` 동안 눈에 띄게 일정한 속도로 회전합니다.
+이 코드가 하는 일: 파란 사각형은 **시간 기반** 업데이터(`f(mob, dt)`)를 가지며 매 프레임 `dt × 90°`만큼 회전합니다 (정확히 초당 90°). 1.7초 `Wait` 동안 눈에 띄게 일정한 속도로 회전합니다.
 
-회전하면서 바운딩 박스 폭이 계속 변합니다. 아래의 노란 숫자 라벨(두 개의 **비시간 기반** 업데이터)은 그 폭을 실시간으로 표시하고 사각형 아래쪽에 붙어 따라갑니다. `index=0`은 위치 업데이터를 실행 목록의 맨 앞에 삽입하고, `call_updater=True`는 부착되는 순간 즉시 제자리에 배치합니다.
+회전하면서 사각형의 바운딩 박스 폭이 계속 변해야 하지만, 노란 숫자 라벨의 업데이터는 매 프레임 고정된 `sq.side_length`(`1.00`)를 쓰기 때문에 숫자가 제자리에 머물고 더 이상 여기저기 튀지 않습니다; 다른 하나의 비시간 기반 업데이터가 라벨을 사각형 아래에 붙여 둡니다. `index=0`은 위치 업데이터를 실행 목록의 맨 앞에 삽입하고, `call_updater=True`는 부착되는 순간 즉시 제자리에 배치합니다.
 
-마지막 `animate.shift` 애니메이션 동안에도 회전과 표시는 평소처럼 계속됩니다.
+마지막 `animate.shift` 애니메이션 동안 회전은 계속되고, 라벨은 사각형과 함께 이동하며, 숫자는 안정적인 `1.00`으로 유지됩니다.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-add_updater.mp4" controls width="560"></video>
 
@@ -79,8 +82,11 @@ def clear_updaters(recursive: bool = True) -> Self
 이름 있는 `spin`이 부착되어 회전합니다. `remove_updater(spin)`가 동일한 함수 객체로 제거합니다. 익명 함수가 교체되어 하강하게 만들고, 마지막으로 `clear_updaters()`가 한 번에 모든 것을 지웁니다 — 각 단계를 개수를 출력하여 확인합니다.
 
 ```python
-from real_time_manim import Scene, Square, \
-    GREEN, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RemoveClearDemo(Scene):
@@ -103,7 +109,7 @@ class RemoveClearDemo(Scene):
         win.close()   #RTM 윈도우 닫기
 ```
 
-이 코드가 하는 일: 초록 사각형은 먼저 이름 있는 `spin`을 부착하고 0.6초 동안 회전합니다 (콘솔 `updaters after attach = 1`). `remove_updater(spin)`은 **동일한 함수 객체**를 전달하여 제거하고 사각형이 즉시 멈춥니다 (`0`). 그런 다음 익명 함수를 부착하여 0.5초 동안 일정하게 하강시킵니다. 마지막으로 `clear_updaters()`가 모든 것을 비우고 하강도 멈춥니다 (`0`).
+이 코드가 하는 일: 초록 사각형은 먼저 이름 있는 `spin`을 부착하고 1.2초 동안 회전합니다 (콘솔 `updaters after attach = 1`). `remove_updater(spin)`은 **동일한 함수 객체**를 전달하여 제거하고 사각형이 즉시 멈춥니다 (`0`). 그런 다음 익명 함수를 부착하여 1.0초 동안 일정하게 하강시킵니다. 마지막으로 `clear_updaters()`가 모든 것을 비우고 하강도 멈춥니다 (`0`).
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-remove_clear.mp4" controls width="560"></video>
 
@@ -128,11 +134,14 @@ def update(dt: float = 0, recursive: bool = True) -> Self
 
 #### 예제: 회전 → 정지 → 다시 회전 → 수동 트리거
 
-회전하는 사각형이 0.5초 동안 재생되고 잠시 멈춥니다 (0.5초 정지). 재개 후 다시 회전하고, 마지막으로 `update(dt=0)`으로 수동으로 한 번 트리거됩니다.
+회전하는 사각형이 1.0초 동안 재생되고 잠시 멈춥니다 (1.0초 정지). 재개 후 0.8초 동안 다시 회전하고, 마지막으로 `update(dt=0)`으로 수동으로 한 번 트리거됩니다.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, UP, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SuspendDemo(Scene):
@@ -184,8 +193,11 @@ def always.method(*args, **kwargs) -> _UpdaterBuilder
 한 줄의 `tag.always.next_to(sq, UP, buff=0.3)`가 따라가기를 설정합니다 — 사각형이 움직이는 동안 라벨이 내내 그 위에 붙어 있습니다.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    BLUE, YELLOW, UP, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class AlwaysDemo(Scene):
@@ -202,7 +214,7 @@ class AlwaysDemo(Scene):
         win.close()   #RTM 윈도우 닫기
 ```
 
-이 코드가 하는 일: 한 줄의 `tag.always.next_to(sq, UP, buff=0.3)`가 "라벨이 항상 사각형 바로 위 0.3 위치에 있도록" 하는 업데이터를 부착합니다 (부착 시 한 번 실행되므로 처음부터 올바른 위치에 있습니다). 0.8초 동안 사각형이 오른쪽으로 이동하는 동안 노란 `tag`는 내내 붙어 있습니다. 이는 `add_updater(lambda m: m.next_to(...), call_updater=True)`의 슈가입니다.
+이 코드가 하는 일: 한 줄의 `tag.always.next_to(sq, UP, buff=0.3)`가 "라벨이 항상 사각형 바로 위 0.3 위치에 있도록" 하는 업데이터를 부착합니다 (부착 시 한 번 실행되므로 처음부터 올바른 위치에 있습니다). 1.5초 동안 사각형이 오른쪽으로 이동하는 동안 노란 `tag`는 내내 붙어 있습니다. 이는 `add_updater(lambda m: m.next_to(...), call_updater=True)`의 슈가입니다.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/08-Updaters-always.mp4" controls width="560"></video>
 
@@ -230,8 +242,11 @@ def match_updaters(mobject: Mobject) -> Self
 사각형이 회전을 부착한 후 세 가지 조회 결과가 출력됩니다; 빨간 점의 `match_updaters(square)`가 그것들을 복사한 후에도 함께 회전합니다.
 
 ```python
-from real_time_manim import Scene, Square, Dot, \
-    GREEN, RED, RIGHT, DEGREES
+from real_time_manim import (
+    Scene, Square, Dot, Text, DecimalNumber,
+    BLUE, RED, GREEN, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class QueryMatchDemo(Scene):

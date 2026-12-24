@@ -41,8 +41,9 @@ def add_axes(self, animate: bool = False, color: ParsableManimColor | Iterable[P
 동일한 씬을 `basis_vector_stroke_width` 생성자 매개변수만 바꿔 두 번 실행해요. 먼저 그리드를 `Create`하고, 이어서 축 그리기로 전환한 뒤, 마지막으로 기저 벡터를 화면에 올려 획 너비 차이를 확인해요.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
@@ -116,8 +117,9 @@ def get_vector(self, numerical_vector: Vector3DLike, **kwargs: Any) -> Arrow:
 하나의 그리드 위에서: `add_vector`는 자동으로 등장하는 노란색 벡터를 추가하고, `get_vector`는 직접 `self.add`해야 하는 또 다른 벡터를 만들어요.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
@@ -183,8 +185,9 @@ def get_vector_label(self, vector: Vector, label: ManimTextLabel | str, at_tip: 
 하나의 벡터로 세 가지를 차례로 해요: 열 행렬 `[2, 1]`을 쓰고, `label_vector`로 레이블을 붙이고(한 글자는 화살표가 붙은 문자로 조판), `get_vector_label`로 화살표 끝에 또 다른 레이블을 만든 뒤 직접 추가해요.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
@@ -258,8 +261,9 @@ def get_basis_vector_labels(self, **kwargs: Any) -> VGroup:
 한 화면에서 먼저 기본 색상(`X_COLOR` / `Y_COLOR`)의 기저 벡터 + 레이블을 보여 주고, 그다음 `GREEN` / `RED`로 바꿔 비교해요.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW, GREEN, RED
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
@@ -322,8 +326,9 @@ def vector_to_coords(self, vector: Vector3DLike, integer_labels: bool = True, cl
 한 씬에서 연달아 두 번 분해해요: 정수 벡터 `[-1, 2]`(`integer_labels=True`)와 소수 벡터 `[1.5, -1]`(`integer_labels=False`)예요.
 
 ```python
-from real_time_manim import VectorScene, Text, \
-    UP, YELLOW
+from real_time_manim import (
+    GREEN, RED, WHITE, YELLOW, UP, Dot, Text, Vector, VectorScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 바꿔요
@@ -365,7 +370,7 @@ class CoordsDemo(VectorScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/04-VectorScene-coords.mp4" controls width="560"></video>
 
-> 참고: `vector_to_coords`는 애니메이션을 연달아 두 번 재생하고 **`run_time` 매개변수가 없어요**(시그니처가 고정). 호출당 대략 6초라서 전체 13초 영상이 여기서 나와요.
+> 참고: `vector_to_coords`는 여러 애니메이션을 연달아 재생하고(벡터가 늘어나고, 성분 선과 레이블이 그려진 뒤 열 행렬이 작성됨) **`run_time` 매개변수가 없어요**(시그니처가 고정) — 호출당 약 5–6초가 걸리므로 두 번 호출하는 클립은 마지막 홀드를 제외하고 10초 남짓 재생돼요.
 >
 > `clean_up=True`는 마지막에 분해선과 행렬을 치워요. `False`를 넘기면 과정을 화면에 남겨 둬요.
 >

@@ -38,13 +38,15 @@ StreamLines(func: Callable[[np.ndarray], np.ndarray], color: ParsableManimColor 
 
 #### 예제: create는 선을 무작위 순서로 하나씩 그립니다
 
-생성 격자가 `x∈[-4,4]`, `y∈[-2.5,2.5]`, 스텝 1인 `sx*sin + sy*cos` 장입니다. 파란색, 선 너비 3, 앵커를 15로 데시메이션하고, 생성을 가볍게 유지하기 위해 `virtual_time=1`을 사용합니다; `sl.create(run_time=1.4)`가 선을 무작위 순서로 하나씩 그립니다.
+생성 격자가 `x∈[-5.4,5.4]`, `y∈[-2.7,0.9]`, 스텝 0.9인 `sx*sin + sy*cos` 장이며, 헤더와 겹치지 않게 전체를 아래로 옮겼습니다. 균일한 틸색, 선 너비 4, `padding=0.45`, 앵커 상한 50, `virtual_time=3.0`으로 더 길고 매끄러운 연속 유선을 만듭니다; `sl.create(run_time=2.3)`가 선을 무작위 순서로 하나씩 그립니다.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesCreateDemo(Scene):
@@ -59,20 +61,21 @@ class StreamLinesCreateDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 장 함수
         sl = StreamLines(
             func,                                   # 매개변수 "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # 생성 격자
-            color=BLUE,                             # 매개변수 "color": 장 전체를 파란색으로
-            stroke_width=3,                         # 매개변수 "stroke_width"
-            max_anchors_per_line=15,                # 앵커 데시메이션: 생성이 빨라지고 선이 매끄러워짐
-            virtual_time=1,                         # 매개변수 "virtual_time": 시뮬레이션 궤적 지속 시간
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width": thicker lines
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time": longer continuous streamlines
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=2.3), run_time=2.3)   # 선을 무작위 순서로 하나씩 그리기
         win.play(Wait(1.6))   # 1.6초 대기
         win.close()   # RTM 창 닫기
 ```
 
-이 코드가 하는 일: 생성 시점에 모든 유선의 전체 궤적이 이미 적분되어 있습니다. `virtual_time=1`은 가상 1초만 시뮬레이션하고, `max_anchors_per_line=15` 데시메이션과 함께라서 생성이 빠릅니다.
+이 코드가 하는 일: 생성 시점에 모든 유선의 전체 궤적이 이미 적분되어 있습니다. `virtual_time=3.0`은 가상 3초를 시뮬레이션해 궤적을 더 길게 만들고, `max_anchors_per_line=50`이 호를 매끄럽게 유지합니다(앵커를 늘리면 생성이 느려짐); `padding=0.45`는 선이 생성 상자 가장자리에서 잘리지 않고 바깥으로 조금 더 뻗게 합니다.
 
-그런 다음 `sl.create(run_time=1.4)`가 이 곡선들을 **무작위 순서**로 하나씩 그립니다 — 기본 `lag_ratio`가 `run_time/2/line count`로 자동 분산되어 전체 구간에 시차를 둔 성장 리듬을 줍니다.
+그런 다음 `sl.create(run_time=2.3)`가 이 곡선들을 **무작위 순서**로 하나씩 그립니다 — 기본 `lag_ratio`가 `run_time/2/line count`로 자동 분산되어 전체 구간에 시차를 둔 성장 리듬을 줍니다.
 
 <video src="../../en_US/07-Graphs-and-Vector-Fields/assets/RTM output/02b-StreamLines-create.mp4" controls width="560"></video>
 
@@ -83,13 +86,15 @@ class StreamLinesCreateDemo(Scene):
 
 #### 예제: start_animation / end_animation 연속 흐름
 
-같은 유선을 먼저 `create`로 그리고, `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)`로 연속 흐름을 붙인 뒤, 2초 후 `win.play(sl.end_animation(), ...)`로 부드럽게 종료합니다.
+같은 유선을 먼저 `create`로 그리고, `start_animation(warm_up=False, flow_speed=1.5, time_width=0.5)`로 연속 흐름을 붙인 뒤, 3.2초 후 `win.play(sl.end_animation(), ...)`로 부드럽게 종료합니다.
 
 ```python
 import numpy as np
-from real_time_manim import Scene, Text, StreamLines, \
-    BLUE, YELLOW, GREY_B, UP, DOWN, LEFT, \
-    Write, FadeIn
+from real_time_manim import (
+    Scene, Text, StreamLines,
+    YELLOW, GREY_B, TEAL, UP, DOWN, LEFT,
+    Write, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StreamLinesFlowDemo(Scene):
@@ -104,11 +109,12 @@ class StreamLinesFlowDemo(Scene):
         func = lambda pos: np.sin(pos[0] / 2) * UP + np.cos(pos[1] / 2) * LEFT   # 장 함수
         sl = StreamLines(
             func,                                   # 매개변수 "func"
-            x_range=[-4, 4, 1], y_range=[-2.5, 2.5, 1],   # 생성 격자
-            color=BLUE,                             # 매개변수 "color": 장 전체를 파란색으로
-            stroke_width=3,                         # 매개변수 "stroke_width"
-            max_anchors_per_line=15,                # 앵커 데시메이션
-            virtual_time=1,                         # 매개변수 "virtual_time"
+            x_range=[-5.4, 5.4, 0.9], y_range=[-2.7, 0.9, 0.9],   # spawn grid: lower band, clear of the top caption
+            color=TEAL,                             # parameter "color": uniform teal
+            stroke_width=4,                         # parameter "stroke_width"
+            max_anchors_per_line=50,                # keep more anchors for smooth arcs
+            virtual_time=3.0,                       # parameter "virtual_time"
+            padding=0.45,                           # allow lines to extend slightly beyond the spawn box
         )
         win.play(sl.create(run_time=1.5), run_time=1.5)   # 유선을 먼저 그리기
         self.add(sl)   # "sl" 자체를 씬에 추가: updater가 sl에 있으므로 add 없이는 장 전체가 검게 됨
@@ -118,7 +124,7 @@ class StreamLinesFlowDemo(Scene):
         win.close()   # RTM 창 닫기
 ```
 
-이 코드가 하는 일: `start_animation`은 **updater를 직접 붙입니다**(반환값이 없고 단독으로 `play`할 수 없음), 따라서 `win.play(Wait(2.0))` 전에 호출하기만 하면 됩니다.
+이 코드가 하는 일: `start_animation`은 **updater를 직접 붙입니다**(반환값이 없고 단독으로 `play`할 수 없음), 따라서 `win.play(Wait(3.2))` 전에 호출하기만 하면 됩니다.
 
 세 매개변수는 각각 한 가지씩 담당합니다:
 

@@ -33,8 +33,27 @@ TransformMatchingShapes(mobject, target_mobject, transform_mismatches=False,
 `abcdef`가 `uvwxyz`로 재배열됩니다. 기본 매개변수에서는 같은 모양의 글자가 호를 따라 교체되고, 다른 모양의 부분은 페이드아웃되고 새 글자가 페이드인됩니다.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesDefaultDemo(Scene):
     def construct(self):
@@ -76,8 +95,27 @@ class ShapesDefaultDemo(Scene):
 같은 문장을 한 가지 차이만 두고 다시 실행합니다. `transform_mismatches=True`이므로 일치하지 않는 부분이 더 이상 페이드아웃/인하지 않고 `Transform`으로 강제 변형됩니다.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesMismatchDemo(Scene):
     def construct(self):
@@ -116,8 +154,27 @@ class ShapesMismatchDemo(Scene):
 `cat` → `hat`: `key_map`이 모양이 다른 소스 `"c"`와 타겟 `"h"`를 수동으로 짝지어주므로 첫 글자만 교체 및 변환됩니다.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, LEFT, UP, PI, Scene, Text, VGroup, FadeIn, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingShapes, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class ShapesKeyMapDemo(Scene):
     def construct(self):
@@ -183,9 +240,27 @@ TransformMatchingTex(mobject, target_mobject, transform_mismatches=False,
 MathTex는 `tex_string`으로 일치시킵니다. 같은 수식을 두 번 실행합니다. `x²+y²=z²` → `x²=z²−y²`, 처음에는 `fade_transform_mismatches=True`로, 그다음 비교를 위해 기본 동작으로 돌아갑니다.
 
 ```python
-from real_time_manim import GREY_B, YELLOW, DOWN, UP, MathTex, Scene, Text, VGroup, \
-    FadeIn, FadeOut, Write
-from real_time_manim.vulkan_bind import MLWindow, TransformMatchingTex, Wait
+from real_time_manim import (
+    GREY_B,
+    YELLOW,
+    DOWN,
+    LEFT,
+    UP,
+    PI,
+    FadeIn,
+    FadeOut,
+    MathTex,
+    Scene,
+    Text,
+    VGroup,
+    Write,
+)
+from real_time_manim.vulkan_bind import (
+    MLWindow,
+    TransformMatchingShapes,
+    TransformMatchingTex,
+    Wait,
+)
 
 class MatchingTexDemo(Scene):
     def construct(self):

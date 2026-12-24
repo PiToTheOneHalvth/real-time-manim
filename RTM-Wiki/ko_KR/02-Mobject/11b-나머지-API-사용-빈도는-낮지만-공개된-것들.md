@@ -51,9 +51,12 @@ def invert(recursive: bool = False) -> Self
 
 ```python
 import random
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 
-from real_time_manim import Scene, VGroup, Square, \
-    RED, BLUE, GREEN, YELLOW, PURPLE, UP, RIGHT
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SortShuffleInvertDemo(Scene):
@@ -108,8 +111,11 @@ def apply_to_family(func: Callable[[Mobject], None]) -> Self
 세 개의 사각형과 두 개의 원이 각각 한 줄의 `apply_to_family`로 획을 일괄 변경합니다 — `for m in ...` 루프보다 세 줄이 줄어듭니다.
 
 ```python
-from real_time_manim import Scene, VGroup, Group, Square, Circle, \
-    BLUE, RED, UP, DOWN, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ApplyFamilyDemo(Scene):
@@ -159,8 +165,11 @@ def proportion_from_point(point: Point3DLike) -> float
 선의 첫 번째와 마지막 정점, 25% 지점의 빨간 점, `get_pieces(4)`로 네 개의 그라데이션 색상 세그먼트로 자르기; 원에서는 25% 점을 취하고 `proportion_from_point`로 비율을 역산합니다(`0.25`).
 
 ```python
-from real_time_manim import Scene, Line, Circle, Dot, \
-    BLUE, RED, YELLOW, ORANGE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Line, Dot,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, GREY,
+    UP, DOWN, LEFT, RIGHT, FadeIn,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PathDemo(Scene):

@@ -29,8 +29,12 @@ Succession(*animations, lag_ratio=1, **kwargs)
 세 개의 정사각형이 정렬되고, 단일 `play`가 네 세그먼트 모두를 "이동 → 이동 → `Wait` 빈 구간 → 색상 변경"으로 직렬 타임라인에 예약합니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Square, BLUE, GREEN, GREY_B, RED, YELLOW, \
-    UP, DOWN, LEFT, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionDemo(Scene):
@@ -71,8 +75,12 @@ class SuccessionDemo(Scene):
 두 개의 원이 차례로 위로 이동합니다; 그룹 수준 `rate_func=smooth`가 전체 직렬 타임라인에 적용됩니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, Circle, RED, BLUE, GREY_B, YELLOW, UP, \
-    DOWN, LEFT, RIGHT, FadeIn, Write, smooth
+from real_time_manim import (
+    Scene, Text, VGroup, Square, Circle,
+    RED, BLUE, GREEN, GREY_B, YELLOW,
+    UP, DOWN, LEFT, RIGHT,
+    FadeIn, Write, smooth,
+)
 from real_time_manim.vulkan_bind import MLWindow, Succession, Wait
 
 class SuccessionRateFuncDemo(Scene):

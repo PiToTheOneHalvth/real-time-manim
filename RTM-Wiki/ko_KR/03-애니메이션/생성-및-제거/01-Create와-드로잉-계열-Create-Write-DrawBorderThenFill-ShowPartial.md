@@ -42,8 +42,13 @@ Create(mobject, run_time=1.0, lag_ratio=1.0, **kwargs)
 하나의 Text에 `Animation` 공통 매개변수 전체가 전달됩니다. `lag_ratio=0.3`은 글자들이 지연되며 차례로 나타나게 하고, 나머지는 하나씩 명명됩니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    smooth, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CreateDemo(Scene):
@@ -112,8 +117,13 @@ Write(mobject, rate_func=linear, reverse=False, run_time=None, lag_ratio=None, *
 "Hello Manim"이 `Write`로 작성되며, `run_time=1.5` / `lag_ratio=0.2`가 길이 기반 기본값을 덮어씁니다.
 
 ```python
-from real_time_manim import Scene, Text, VGroup, GREEN, YELLOW, GREY_B, UP, DOWN, \
-    linear, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class WriteDemo(Scene):
@@ -176,8 +186,13 @@ DrawBorderThenFill(mobject, run_time=2.0, stroke_width=2, stroke_color=None,
 주황색 단색 정사각형이 두 단계를 거칩니다: 먼저 `stroke_width=6`, `stroke_color=BLUE`로 두꺼운 윤곽선이 그려지고, 잠시 멈춘 후 주황색으로 채워집니다.
 
 ```python
-from real_time_manim import Scene, Text, Square, VGroup, BLUE, ORANGE, YELLOW, GREY_B, \
-    UP, DOWN, double_smooth, DrawBorderThenFill, FadeIn, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BorderFillDemo(Scene):
@@ -241,8 +256,13 @@ RTM **자체의** `Create` / `ShowPassingFlash`는 그 하위 클래스가 **아
 `ShowPartial(obj4, run_time=1.3, introducer=True)`를 구성하여 한 번 재생해 `Create`와 공유하는 "일부 그리기" 효과를 확인합니다 (RTM에서는 compat 패치 덕분에 재생 가능).
 
 ```python
-from real_time_manim import Scene, Text, Circle, YELLOW, GREY_B, UP, DOWN, \
-    FadeIn, ShowPartial, Write
+from real_time_manim import (
+    Scene, Text, Circle, Square, VGroup,
+    BLUE, GREEN, ORANGE, YELLOW, GREY_B,
+    UP, DOWN,
+    double_smooth, linear, smooth,
+    Create, DrawBorderThenFill, FadeIn, ShowPartial, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ShowPartialDemo(Scene):

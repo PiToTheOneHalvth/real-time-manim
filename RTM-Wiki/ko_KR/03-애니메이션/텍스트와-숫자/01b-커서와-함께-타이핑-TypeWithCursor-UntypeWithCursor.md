@@ -79,7 +79,6 @@ win.play(UntypeWithCursor(text, cursor))
 이 페이지 클립은 TypeWithCursor(완료 후 커서가 두 번 깜빡이는 것 포함) → UntypeWithCursor 순서로 각각 한 세그먼트씩 보여주며, 모든 매개변수가 화면에 표시돼요.
 
 ```python
-import os
 
 from real_time_manim import (
     GREEN,
@@ -103,7 +102,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401  used by __main__ at the end of the file
 
 
 class Page_01b_Typing_with_a_Cursor(Scene):
@@ -185,11 +183,6 @@ class Page_01b_Typing_with_a_Cursor(Scene):
 
         win.play(FadeOut(title), run_time=1.0)
         win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(Page_01b_Typing_with_a_Cursor,
-                      out_path=os.path.join(os.path.dirname(here), "RTM output", "01b-Typing-with-a-Cursor.mp4"),
-                      fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True)
 ```
 
 이 코드가 하는 일: 두 개의 세그먼트로, 하나는 정방향 타이핑이고 다른 하나는 역방향 삭제예요.

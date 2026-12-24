@@ -28,9 +28,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### 예제: 글꼴 / 글꼴 크기 / 두께 / 기울임 / 줄 간격 / 부분 문자열별 색상
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -38,7 +35,6 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
 
 class TextDemo(Scene):
     def construct(self):
@@ -114,9 +110,6 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
 #### 예제: `<b>`/`<i>` / 전체 색상 / 줄 간격
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -124,7 +117,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class MarkupDemo(Scene):
     def construct(self):
@@ -176,9 +170,6 @@ def __init__(self, *text: str, line_spacing: float = -1, alignment: str | None =
 #### 예제: 왼쪽 정렬된 세 블록 / 블록 간격 0.6 / 색상과 글꼴 전달
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -186,7 +177,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class ParagraphDemo(Scene):
     def construct(self):
@@ -239,9 +231,6 @@ def register_font(font_file: str | Path) -> Iterator[None]:
 #### 예제: `with` 블록 안에서 등록 + 블록 밖에서 재사용 + 미등록 시 폴백
 
 ```python
-import os
-import subprocess
-import sys
 from real_time_manim import (
     Scene, Text, MarkupText, Paragraph, register_font,
     BLUE, GREEN, RED, ORANGE, YELLOW, TEAL, GREY_B, WHITE,
@@ -249,7 +238,8 @@ from real_time_manim import (
     FadeIn, FadeOut, Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
-from real_time_manim.record import fast_record_scene
+def cap(text, mob, buff=0.35, color=GREY_B, size=18):
+    return Text(text, font_size=size, color=color).next_to(mob, DOWN, buff=buff)
 
 class RegisterFontDemo(Scene):
     def construct(self):
@@ -267,11 +257,11 @@ class RegisterFontDemo(Scene):
         # —— 블록 밖에서 같은 패밀리 이름: 이미 글꼴 캐시에 있으므로 여전히 레이아웃됩니다. ——
         t2 = Text("outside the with-block", font="Arial", font_size=36,
                   color=TEAL).move_to([0, -0.8, 0])
-        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=0.8)
+        win.play(Write(t2), FadeIn(cap("same family name outside the block", t2)), run_time=1.5)
 
         # —— 등록 없이 대조군: 시스템에 없는 패밀리 이름은 경고 후 폴백합니다. ——
         t3 = Text("fallback family", font_size=36, color=GREY_B).move_to([0, -2.2, 0])
-        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=0.8)
+        win.play(Write(t3), FadeIn(cap("an unregistered family falls back to the default font", t3)), run_time=1.5)
         win.play(Wait(1.6))   # 결과를 보기 위해 잠시 대기합니다.
         win.close()   # RTM 창을 닫습니다.
 ```
@@ -280,7 +270,7 @@ class RegisterFontDemo(Scene):
 
 <video src="../../en_US/04-Shapes-and-Text/assets/RTM output/08-Text-registerfont.mp4" controls width="560"></video>
 
-> 참고: 등록은 **글꼴 파일 내부의 패밀리 이름**(파일 이름이 아님)으로 적용됩니다. `with` 블록은 등록 시점에만 영향을 미치며 이후 사용에는 영향을 주지 않습니다(같은 프로세스 내에서 캐시됨). 따라서 다른 프로세스에서는 다시 등록해야 합니다.
+> 참고: 등록은 **글꼴 파일 내부의 패밀리 이름**(파일 이름이 아님)으로 적용됩니다. `with` 블록은 등록 시점에만 영향을 미치며 이후 사용에는 영향을 주지 않습니다(같은 프로세스 내에서 캐시됨). 따라서 다른 프로세스에서는 다시 등록해야 합니다. 예제는 Windows 글꼴 경로 `C:\Windows\Fonts\arial.ttf`를 사용합니다; macOS에서는 예를 들어 `/System/Library/Fonts/Supplemental/Arial.ttf`, Linux에서는 설치된 Arial 또는 Liberation Sans 파일(예: `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf`)을 지정하세요.
 
 ---
 

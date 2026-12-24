@@ -31,8 +31,13 @@ def __init__(self, camera_class: type[Camera] = MovingCamera, **kwargs: Any) -> 
 뷰 프레임 `self.camera.frame`은 `camera_class`가 `MovingCamera`(기본값)일 때만 존재해요. 일반 `Camera`로 바꾸면 `frame`이 없어져서 팬과 줌 전체가 동작하지 않아요.
 
 ```python
-from real_time_manim import MovingCameraScene, MovingCamera, Camera, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, DOWN, LEFT, RIGHT, ORIGIN, FadeIn
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class CameraClassDemo(MovingCameraScene):
@@ -66,7 +71,7 @@ class CameraClassDemo(MovingCameraScene):
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/01-MovingCameraScene-camera_class.mp4" controls width="560"></video>
 
-> 참고: `MLWindow(w, h)`는 요청한 크기 그대로 출력해요(짝수 변 320–7680); 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
+> 참고: `MLWindow(w, h)`는 요청한 크기를 정확히 렌더링해요; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 크기는 `OutputFormatError`를 발생시켜요.
 >
 > 두 레이블은 사각형 **안에**(월드 좌표) 있으므로, 카메라가 줌인하면 사각형과 함께 커져요 — 이것이 바로 "카메라가 정말 움직이고 있다"는 증거예요.
 >
@@ -78,9 +83,14 @@ class CameraClassDemo(MovingCameraScene):
 
 ```python
 import random
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 
-from real_time_manim import MovingCameraScene, Square, Text, VGroup, \
-    BLUE, RED, GREEN, YELLOW, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class RandomSeedDemo(MovingCameraScene):
@@ -142,8 +152,13 @@ class RandomSeedDemo(MovingCameraScene):
 `set(width=...)`는 줌만 바꾸고 `move_to(...)`는 중심만 바꿔요 — 두 일이 명확히 분리되어 있죠. `save_state()` + `Restore(...)`는 카메라를 처음의 전체 뷰로 되돌려요.
 
 ```python
-from real_time_manim import MovingCameraScene, Square, Text, \
-    BLUE, RED, WHITE, UP, DOWN, LEFT, RIGHT, Restore
+from real_time_manim import (
+    MovingCameraScene, MovingCamera, Camera,
+    Square, Text, VGroup,
+    BLUE, RED, GREEN, YELLOW, WHITE,
+    UP, DOWN, LEFT, RIGHT, ORIGIN,
+    FadeIn, Restore,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FrameDemo(MovingCameraScene):

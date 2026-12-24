@@ -42,7 +42,6 @@ ScaleInPlace(mobject, scale_factor, **kwargs)
 페이지 전용 예제 (`../../../en_US/03-Animations/Transforms/assets/RTM code/03-Saving-State-and-Style-Transform.py`): 먼저 `sq.save_state()`를 호출하고, `.animate`로 사각형을 보라색으로 바꾸고 확대한 다음, `run_time` / `rate_func`을 사용한 `Restore`가 다시 되돌려 놓아요. `ScaleInPlace`는 기본값이 아닌 두 배율 1.8 / 0.6을 사용하여 제자리 확대와 축소를 보여줘요.
 
 ```python
-import os
 
 from real_time_manim import (
     BLUE,
@@ -58,7 +57,6 @@ from real_time_manim import (
     Text,
     VGroup,
     smooth,
-    Restore, ScaleInPlace,
 )
 # Restore / ScaleInPlace는 RTM의 내보내기 목록에 없어요. 번들된 ManimCE와 함께 real_time_manim에서 가져와요. 테스트 완료했어요.
 from real_time_manim import Restore, ScaleInPlace
@@ -70,7 +68,6 @@ from real_time_manim.vulkan_bind import (
     Wait,
     Write,
 )
-from real_time_manim.record import fast_record_scene  # noqa: F401
 
 
 class Page_03_Saving_State_and_Style_Transform(Scene):
@@ -114,13 +111,6 @@ class Page_03_Saving_State_and_Style_Transform(Scene):
         win.play(Wait(1.0))
         win.play(FadeOut(VGroup(title, lab3, txt)), run_time=1.2)
         win.close()                                 # 매개변수 win.close()
-if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    fast_record_scene(
-        Page_03_Saving_State_and_Style_Transform,
-        out_path=os.path.join(os.path.dirname(here), "RTM output", "03-Saving-State-and-Style-Transform.mp4"),
-        fps=60, hidden=True, overwrite=True, cleanup=True, verbose=True,
-    )
 ```
 
 이 코드가 하는 일: 먼저 파란색 사각형을 만들고 아직 "정상"인 상태에서 `save_state()`를 호출해요. 그런 다음 `.animate`를 사용하여 보라색으로 바꾸고 1.8배 확대해요 (망쳐 놓는 단계). 그다음 `Restore(sq)` 한 번으로 사각형을 보관된 크기, 색상, 위치로 되돌려요. 세 번째 부분에서는 녹색 텍스트에 `ScaleInPlace`를 사용하여 먼저 1.8배 확대한 후 0.6배로 축소해요 — 배율이 인자에 직접 적혀 있기 때문에 목표 크기를 직접 계산할 필요가 없어요.

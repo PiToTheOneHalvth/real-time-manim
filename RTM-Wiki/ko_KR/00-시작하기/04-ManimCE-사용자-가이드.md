@@ -46,7 +46,7 @@ class MyScene(Scene):
         win = MLWindow(1920, 1080)   # RTM 창 생성 (기본 1920×1080@60; w, h, fps= 로 다른 값 선택)
         win.scene = self   # 씬을 창에 바인딩 (필수)
         sq = Square(color=BLUE).set_fill(BLUE, 0.5)
-        win.play(Create(sq), run_time=1.0)   # 1.7초 동안 사각형 그리기
+        win.play(Create(sq), run_time=1.0)   # 1.0초 동안 사각형 그리기
         win.play(sq.animate.scale(1.5), run_time=1.0)   # 사각형 확대
         win.play(Wait(0.5))   # 0.5초 대기
         win.close()   # 창 닫기 (필수, 그렇지 않으면 비디오가 디스크에 저장되지 않음)

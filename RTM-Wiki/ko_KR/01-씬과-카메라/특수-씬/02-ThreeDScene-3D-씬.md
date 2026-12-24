@@ -34,21 +34,24 @@ def set_to_default_angled_camera_orientation(self, **kwargs: Any) -> None:
 아무것도 넘기지 않으면 시작 뷰는 실제로 **정면**이에요(`phi=0°`, `theta=0°`. 고전적인 사선 각도는 저절로 나타나지 않아요). 두 뷰 생성자 매개변수는 저장만 되고 사용되지 않아요 — `default_angled_camera_orientation_kwargs`는 `set_to_default_angled_camera_orientation()`을 기다렸다가 적용되고, `ambient_camera_rotation`은 업스트림에서 아예 읽는 곳이 없어요.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, FadeIn, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 교체해요
-    cap.become(caption(text))
 
 class CtorDefault(ThreeDScene):
     def construct(self):
@@ -119,21 +122,24 @@ def move_camera(self, phi: float | None = None, theta: float | None = None, gamm
 `set_camera_orientation`은 한 번에 도달하고, `move_camera`는 미끄러지듯 이동해요. 하나의 예제에서 다섯 가지 진입점 — `phi`/`theta` → `gamma` → `zoom` → `frame_center` — 를 차례로 짚고 마지막에 전부 초기화해요.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, ORIGIN, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 교체해요
-    cap.become(caption(text))
 
 class OrientationDemo(ThreeDScene):
     def construct(self):
@@ -152,7 +158,7 @@ class OrientationDemo(ThreeDScene):
         win.play(Wait(1.5))   #hold 2.4s to see the result
         say(cap, "move_camera phi=70° theta=-45°")
         self.move_camera(phi=70 * DEGREES, theta=-45 * DEGREES, run_time=2.0)   #animate to the new phi/theta
-        win.play(Wait(0.8))   # 결과를 보기 위해 1.5초 멈춰요
+        win.play(Wait(0.8))   # 결과를 보기 위해 0.8초 멈춰요
 
 
         say(cap, "move_camera gamma=25°")
@@ -211,21 +217,24 @@ def stop_3dillusion_camera_rotation(self) -> None:
 주변 회전은 축을 중심으로 일정하게 돌아가고, 도는 동안 프레임이 "재생 중"이어야 해요(RTM에서는 `win.play(Wait(...))` 중이라는 뜻). 3D 착시는 현재 뷰 주변에서 살짝 흔들려요.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, YELLOW, UP, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def say(cap, text):   # instantly swap the top caption text without spending animation time
+    cap.become(caption(text))
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
     mob.add_background_rectangle(color=BLACK, opacity=opacity, buff=buff)
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
-def say(cap, text):   # 애니메이션 시간을 쓰지 않고 상단 캡션 텍스트를 즉시 교체해요
-    cap.become(caption(text))
 
 class RotationDemo(ThreeDScene):
     def construct(self):
@@ -291,8 +300,11 @@ def remove_fixed_orientation_mobjects(self, *mobjects: Mobject) -> None:
 같은 씬에 두 객체를 둬요. 제목은 `fixed_in_frame`(위치와 방향 모두 잠금), 라벨은 `fixed_orientation`(방향만 잠금)을 사용하고, 한 바퀴 궤도 회전한 뒤 잠금을 해제하면 둘 다 즉시 평범한 3D 객체로 돌아와요.
 
 ```python
-from real_time_manim import ThreeDScene, ThreeDAxes, Cube, Text, \
-    BLACK, BLUE, GREEN, YELLOW, UP, OUT as Z_AXIS, DEGREES
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
@@ -329,14 +341,6 @@ class FixedDemo(ThreeDScene):
         self.move_camera(theta=-190 * DEGREES, run_time=2.3)   # 한 번 더 궤도 회전: 두 객체 모두 평범한 3D 객체가 되어 뷰와 함께 기울어요
         win.play(Wait(1.6))   # 1.6초 멈추고 마무리해요
         win.close()   # RTM 창을 닫아요
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
 ```
 
 이 코드가 하는 일: 먼저 사선 뷰를 설정해 두 객체의 초기 상태를 보여줘요 — 노란 제목은 화면 상단에 붙어 있고, 초록 라벨은 3D 공간에서 큐브 위에 매달려 있어요.
@@ -385,21 +389,18 @@ def set_camera_to_default_position(self) -> None:
 
 ```python
 from types import SimpleNamespace
+from real_time_manim import (
+    BLACK, BLUE, GREEN, YELLOW, UP, DOWN, OUT as Z_AXIS, DEGREES, ORIGIN, FadeIn,
+    Line, Text, ThreeDAxes, Cube, VGroup, VectorizedPoint, config,
+    ThreeDScene, SpecialThreeDScene,
+)
 
-from real_time_manim import SpecialThreeDScene, ThreeDAxes, VGroup, Line, \
-    VectorizedPoint, Text, config, BLACK, BLUE, YELLOW, UP, DEGREES
 from real_time_manim.vulkan_bind import MLWindow, Wait
+def caption(text, font_size=30, color=YELLOW):   # top caption in the shared style (with black backdrop)
+    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 # 업스트림 manim 0.21 버그 2: 기본 three_d_axes_config의 tick_frequency는
 # 0.21의 NumberLine에 더 이상 없어서 그대로 넘기면 TypeError가 나요. 그 항목을 빼요
-AXIS_CFG = {
-    "num_axis_pieces": 1,
-    "axis_config": {
-        "unit_size": 2,
-        "numbers_with_elongated_ticks": [0, 1, 2],
-        "stroke_width": 2,
-    },
-}
 
 
 def with_backdrop(mob, opacity=0.95, buff=0.15):
@@ -407,8 +408,6 @@ def with_backdrop(mob, opacity=0.95, buff=0.15):
     return mob
 
 
-def caption(text, font_size=30, color=YELLOW):
-    return with_backdrop(Text(text, font_size=font_size, color=color).to_edge(UP))
 
 
 class SpecialDemo(SpecialThreeDScene):
@@ -458,7 +457,7 @@ class SpecialDemo(SpecialThreeDScene):
 
 이 코드가 하는 일: 먼저 세 가지 우회 방법(`renderer` 대역 객체, `tick_frequency` 제거, `get_axes` 오버라이드)으로 업스트림 버그를 메우고, 이어서 설정으로 "구의 반지름에서 잘린" 축과 반투명 구를 만들고 제목을 고정해요.
 
-`set_camera_to_default_position()`이 이 서브클래스 자체의 기본 사선 뷰로 돌아가고(콘솔에도 `get_default_camera_position()`의 내용이 출력돼요), 0.8초 멈춘 뒤 `move_camera`가 한 번 궤도 회전해 깊이감을 보여줘요.
+`set_camera_to_default_position()`이 이 서브클래스 자체의 기본 사선 뷰로 돌아가고(콘솔에도 `get_default_camera_position()`의 내용이 출력돼요), 1.5초 멈춘 뒤 `move_camera`가 한 번 궤도 회전해 깊이감을 보여줘요.
 
 <video src="../../../en_US/01-Scenes-and-Cameras/Special-Scenes/assets/RTM output/02-ThreeDScene-special.mp4" controls width="560"></video>
 

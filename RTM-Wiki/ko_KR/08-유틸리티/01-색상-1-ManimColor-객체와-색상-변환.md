@@ -51,8 +51,12 @@ ManimColor(value: ParsableManimColor | None, alpha: float = 1.0)
 한 줄에 다섯 개의 블록이 있으며, 각각 다른 `value` 형태로 생성되었습니다. 각 블록 위에는 소스 형태가, 아래에는 `to_hex()` 출력이 표시됩니다. 마지막 블록은 `alpha` 매개변수의 반투명 효과도 보여줍니다.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, WHITE, \
-    GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorParseDemo(Scene):
@@ -124,8 +128,12 @@ ManimColor.lighter(blend: float = 0.2) -> Self
 `RED`에서 시작하여 밝은 쪽으로 두 단계, 어두운 쪽으로 두 단계, 원본을 가운데에 두면 — 흰색으로 / 검정으로 향하는 그라데이션이 한눈에 보입니다.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, ManimColor, YELLOW, GREY_B, \
-    UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorDepthDemo(Scene):
@@ -178,8 +186,12 @@ color_gradient(reference_colors: Iterable[ParsableManimColor], length_of_output:
 세 참조 색상 `RED → YELLOW → BLUE`를 6개와 14개 색상의 두 램프로 확장합니다. 개수만 다릅니다.
 
 ```python
-from real_time_manim import Scene, Square, Text, VGroup, color_gradient, RED, YELLOW, \
-    BLUE, GREY_B, UP, DOWN, RIGHT, FadeIn, Write
+from real_time_manim import (
+    Scene, Square, Text, VGroup,
+    ManimColor, color_gradient,
+    RED, YELLOW, BLUE, WHITE, GREY_B,
+    UP, DOWN, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ColorGradientDemo(Scene):

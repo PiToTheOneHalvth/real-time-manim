@@ -24,8 +24,11 @@ def set_color(color: ParsableManimColor = PURE_YELLOW, alpha: Any = None,
 큰 파란색 사각형 안에 작은 노란색 사각형(서브모브젝트)이 들어 있어요. 기본적으로 `set_color(ORANGE)`는 서브모브젝트를 포함해 그룹 전체를 바꿔요. `set_color(GREEN, family=False)`는 그룹 자신의 속성만 바꿔요 — 서브모브젝트는 주황색으로 남아요(그룹 자체는 그려지지 않으므로 화면은 변하지 않아요).
 
 ```python
-from real_time_manim import Scene, Group, Square, \
-    BLUE, YELLOW, ORANGE, GREEN
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class SetColorDemo(Scene):
@@ -75,8 +78,11 @@ def set_submobject_colors_by_radial_gradient(center=None, radius=1,
 작은 도형 네 줄이 각각 하나의 메서드를 보여줘요: 선형 그라디언트(파랑→빨강, 초록→보라)와 방사형 그라디언트(안쪽 흰색/바깥쪽 파랑, 안쪽 노랑/바깥쪽 빨강) — 각 줄은 서브모브젝트의 순서나 중심으로부터의 거리에서 색상을 가져와요.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, \
-    BLUE, RED, GREEN, PURPLE, WHITE, YELLOW, UP, DOWN, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GradientDemo(Scene):
@@ -130,8 +136,11 @@ def fade(darkness: float = 0.5, family: bool = True) -> Self
 파란색 사각형 두 개: 왼쪽의 `fade_to(RED, 0.7)`는 빨강 쪽으로 혼합해요. 오른쪽의 `fade(darkness=0.6)`는 흐리게 해요(`get_color`는 여전히 파랑이에요).
 
 ```python
-from real_time_manim import Scene, Square, \
-    BLUE, RED, LEFT, RIGHT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class FadeDemo(Scene):
@@ -173,8 +182,11 @@ def to_original_color() -> Self
 빨간 사각형이 `match_color`로 초록 사각형의 색을 가져와요. 흰색 텍스트는 처음 두 글자만 빨간색이고, `to_original_color()`가 글리프 개별 색을 한 번에 지워줘요.
 
 ```python
-from real_time_manim import Scene, Square, Text, \
-    RED, GREEN, WHITE, UP, DOWN, LEFT, RIGHT, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class GetMatchDemo(Scene):
@@ -225,8 +237,11 @@ def set_z_index_by_z_Point3D() -> Self
 겹쳐진 빨간 사각형과 파란 사각형 두 개: 기본적으로 나중에 추가된 파란색이 위에 있어요. `zA.set_z_index(2)` 후에는 빨간색이 위로 올라서요. 그다음 파란색에 `set_z(3.0)`을 적용하고 `set_z_index_by_z_Point3D()`를 호출하면 z 좌표에서 레벨이 3으로 설정되어 다시 빨간색을 덮어요.
 
 ```python
-from real_time_manim import Scene, Square, \
-    RED, BLUE, LEFT
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ZIndexDemo(Scene):
@@ -278,34 +293,43 @@ def add_background_rectangle_to_family_members_with_points(**kwargs: Any) -> Sel
 줄무늬 배경 위의 흰색 텍스트: `add_background_rectangle`으로 단어 전체 뒤에 블록 하나를 깔아요. 글자 `A B`는 변형 두 번째로 각자 자기 블록을 받아요. 원 두 개는 변형 세 번째로 각자 자기 블록을 받아요 — 복잡한 배경 위의 모든 요소가 읽기 쉬워요.
 
 ```python
-from real_time_manim import Scene, VGroup, Square, Circle, Text, Rectangle, \
-    RED, BLUE, GREEN, WHITE, BLACK, UP, DOWN, FadeIn
+from real_time_manim import (
+    Scene, Group, VGroup, Square, Circle, Text, Rectangle,
+    BLUE, RED, GREEN, YELLOW, PURPLE, ORANGE, WHITE, GREY_B, BLACK, TEAL,
+    UP, DOWN, LEFT, RIGHT, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BgRectDemo(Scene):
     def construct(self):
         win = MLWindow(1920, 1080)   # RTM 창을 생성해요
         win.scene = self   # "self"라는 manim 창을 "win"이라는 RTM 창에 바인딩해요
+        title = Text("add_background_rectangle variants", font_size=32, color=YELLOW)
+        title.to_edge(UP, buff=0.25)
+        win.play(Write(title), run_time=1.0)
         bg = VGroup(*[Rectangle(width=2.0, height=6.0, color=c, fill_opacity=1.0) for c in (RED, BLUE, GREEN)])   # 색깔 있는 세로 막대 세 개
         bg.arrange(RIGHT, buff=0)
-        self.add(bg)   # 복잡한 배경
         txt = Text("READABLE", font_size=44, color=WHITE).shift(UP * 1.6)   # 흰색 텍스트
         txt.add_background_rectangle(color=BLACK, opacity=0.95)   # 뒤에 반투명 검은 블록을 놓아요
-        self.add(txt)
         win.play(FadeIn(bg), FadeIn(txt), run_time=1.2)   # 배경과 텍스트를 함께 페이드 인해요
         duo = VGroup(Text("A", font_size=36), Text("B", font_size=36)).arrange(RIGHT, buff=0.9)
         duo.shift(UP * 0.1)
         duo.add_background_rectangle_to_submobjects(color=BLACK, opacity=0.95)   # 각 글자에 자기 블록을 줘요
-        self.add(duo)
         rings = VGroup(Circle(radius=0.35), Circle(radius=0.35)).arrange(RIGHT, buff=0.4).shift(DOWN * 1.8)
         rings.add_background_rectangle_to_family_members_with_points(color=BLACK, opacity=0.95)   # 정점이 있는 각 구성원에게 자기 블록을 줘요
-        self.add(rings)
         win.play(FadeIn(duo), FadeIn(rings), run_time=1.0)   # 두 그룹을 페이드 인해요
-        win.play(Wait(1.6))   # 1.6초 대기해요
+        cap = VGroup(
+            Text("1. whole text: add_background_rectangle", font_size=20, color=WHITE),
+            Text("2. each letter: add_background_rectangle_to_submobjects", font_size=20, color=WHITE),
+            Text("3. each member: add_background_rectangle_to_family_members_with_points", font_size=20, color=WHITE),
+        ).arrange(DOWN, buff=0.06, aligned_edge=LEFT).to_edge(DOWN, buff=0.16)
+        cap.add_background_rectangle(color=BLACK, opacity=0.85)
+        win.play(FadeIn(cap), run_time=0.8)
+        win.play(Wait(2.4))
         win.close()   # RTM 창을 닫아요
 ```
 
-이 코드가 하는 일: 빨간색, 파란색, 초록색 세로 막대 세 개를 '복잡한 배경'으로 깔고, 그 위에 흰색 텍스트 `READABLE`을 올려요. 이 텍스트는 뒤에 반투명 검은 블록이 있어서(`add_background_rectangle`) 밝은 줄무늬를 지나는 부분도 여전히 또렷하게 읽혀요. 가운데 `A B`는 두 번째 변형을 사용해 **각 글자** 뒤에 블록이 있어요. 아래쪽 원 두 개는 세 번째 변형을 사용해 정점이 있는 패밀리의 모든 구성원을 받쳐줘요. 세 가지 방법이 한 번에 보여지고, 각각 '어두운 배경이 전경을 돋보이게 하는' 효과를 내요.
+이 코드가 하는 일: 먼저 맨 위 제목이 이 섹션이 세 가지 `add_background_rectangle` 변형에 관한 것임을 알려줍니다; 그다음 빨간색, 파란색, 초록색 세로 막대 세 개를 '복잡한 배경'으로 깔고, 그 위에 흰색 텍스트 `READABLE`을 올려요 — 뒤에 검은 블록(`add_background_rectangle(color=BLACK, opacity=0.95)`)이 있어서 밝은 줄무늬를 지나는 부분도 또렷하게 읽혀요. 가운데 `A B`는 두 번째 변형 `add_background_rectangle_to_submobjects`를 사용해 **각 글자** 뒤에 블록이 있어요. 아래쪽 원 두 개는 세 번째 변형 `add_background_rectangle_to_family_members_with_points`를 사용해 정점이 있는 패밀리의 모든 구성원을 받쳐줘요. 하단의 세 줄 캡션(`1.` / `2.` / `3.`)이 각 호출을 해당 객체에 대응시키며, 배경의 역할은 복잡한 배경 위에서 전경을 돋보이게 하는 것입니다.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/05-Style-and-Color-background.mp4" controls width="560"></video>
 

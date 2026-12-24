@@ -26,8 +26,12 @@ Polyhedron(vertex_coords: Point3DLike_Array, faces_list: list[list[int]], faces_
 직접 작성한 5개 정점의 사각뿔(측면 4개 + 밑면 1개)입니다. 3번째 측면은 노란색, 꼭대기 정점은 빨간색으로 지정한 다음 `graph[4].animate`로 꼭대기를 끌면, updater가 입체 전체의 변형을 전달합니다.
 
 ```python
-from real_time_manim import ThreeDScene, Polyhedron, Text, \
-    BLUE, GREY_B, RED, YELLOW, UP, DOWN, LEFT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolyhedronDemo(ThreeDScene):
@@ -46,6 +50,10 @@ class PolyhedronDemo(ThreeDScene):
         pyramid.faces[2].set_color(YELLOW)   # 3번째 면(측면)의 색을 바꿉니다
         pyramid.graph[4].set_color(RED)   # 꼭대기 정점에 색을 지정합니다
         print("faces:", len(pyramid.faces), "vertices:", len(pyramid.graph))   # 콘솔에서 구조를 확인합니다
+        tag = Text("faces[2] / graph[4]", font_size=24, color=GREY_B).next_to(pyramid, DOWN, buff=1.0)
+        self.add(pyramid)
+        self.add_fixed_in_frame_mobjects(tag)
+        tag.move_to([0, -3.1, 0])
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)   # 비스듬한 시점을 설정합니다
         win.play(Wait(1.5))   # 색이 지정된 면과 정점을 보기 위해 1.5초 일시정지합니다
         win.play(pyramid.graph[4].animate.shift(DOWN + RIGHT * 0.5), run_time=1.7)   # 꼭대기를 끕니다: updater가 입체 전체를 변형합니다
@@ -53,7 +61,7 @@ class PolyhedronDemo(ThreeDScene):
         win.close()   # RTM 창을 닫습니다
 ```
 
-이 코드가 하는 일: 정점 표와 면 표로 반투명 파란색 사각뿔을 만든 뒤 변형할 공간을 남기기 위해 왼쪽으로 이동합니다. `faces[2]`는 노란색, `graph[4]`(꼭대기 정점)는 빨간색으로 지정하고 면/정점 개수를 출력해 구조를 확인합니다. 비스듬한 시점에서 0.8초 일시정지한 후 `graph[4].animate.shift(...)`가 꼭대기를 오른쪽 아래로 1초 동안 끕니다. 면들이 updater를 통해 정점을 따라가므로 사각뿔 전체가 실시간으로 기울어진 원뿔 모양으로 무너집니다.
+이 코드가 하는 일: 정점 표와 면 표로 반투명 파란색 사각뿔을 만든 뒤 변형할 공간을 남기기 위해 왼쪽으로 이동합니다. `faces[2]`는 노란색, `graph[4]`(꼭대기 정점)는 빨간색으로 지정하고 면/정점 개수를 출력해 구조를 확인합니다. 비스듬한 시점에서 1.5초 일시정지한 후 `graph[4].animate.shift(...)`가 꼭대기를 오른쪽 아래로 1.7초 동안 끕니다. 면들이 updater를 통해 정점을 따라가므로 사각뿔 전체가 실시간으로 기울어진 원뿔 모양으로 무너집니다.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-polyhedron.mp4" controls width="560"></video>
 
@@ -84,9 +92,12 @@ Dodecahedron(edge_length: float = 1, **kwargs)
 정사면체 / 팔면체 / 정이십면체 / 정십이면체를 한 줄로 배치하고, 팔면체의 정점 하나는 빨간색, 면 하나는 노란색으로 지정한 뒤 90° 회전시켜 네 가지 모양을 보여줍니다.
 
 ```python
-from real_time_manim import ThreeDScene, VGroup, Tetrahedron, Octahedron, \
-    Icosahedron, Dodecahedron, Text, \
-    GREY_B, RED, YELLOW, UP, DOWN, RIGHT, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PlatonicDemo(ThreeDScene):
@@ -117,7 +128,7 @@ class PlatonicDemo(ThreeDScene):
         win.close()   # RTM 창을 닫습니다
 ```
 
-이 코드가 하는 일: 네 가지 정다면체를 모서리 길이를 점점 줄이면서 프레임 아래쪽에 한 줄로 배치하고 하단 레이블을 추가합니다. 그다음 두 번째 입체(팔면체)를 가져와 구조 접근을 시연합니다. `graph[0]`은 빨간색, `faces[2]`는 노란색으로 지정합니다. 비스듬한 시점에서 0.8초 일시정지한 뒤 90° 회전하며, 정이십면체의 거의 구에 가까운 형태와 회전할 때 정십이면체의 큰 오각형 면의 명암 변화를 보여줍니다.
+이 코드가 하는 일: 네 가지 정다면체를 모서리 길이를 점점 줄이면서 프레임 아래쪽에 한 줄로 배치하고 하단 레이블을 추가합니다. 그다음 두 번째 입체(팔면체)를 가져와 구조 접근을 시연합니다. `graph[0]`은 빨간색, `faces[2]`는 노란색으로 지정합니다. 비스듬한 시점에서 1.5초 일시정지한 뒤 90° 회전하며, 정이십면체의 거의 구에 가까운 형태와 회전할 때 정십이면체의 큰 오각형 면의 명암 변화를 보여줍니다.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-platonic.mp4" controls width="560"></video>
 
@@ -142,8 +153,12 @@ ConvexHull3D(*points: Point3D, tolerance: float = 1e-5, **kwargs)
 흩어진 점 6개(작은 빨간 구로 표시)를 반투명 초록색 볼록 껍질로 자동으로 감싸고, 90° 회전시켜 외피를 보여줍니다.
 
 ```python
-from real_time_manim import ThreeDScene, ConvexHull3D, VGroup, Dot3D, Text, \
-    GREEN, GREY_B, RED, YELLOW, UP, DOWN, DEGREES
+from real_time_manim import (
+    ThreeDScene, Polyhedron, Tetrahedron, Octahedron, Icosahedron,
+    Dodecahedron, ConvexHull3D, VGroup, Dot3D, Text,
+    BLUE, GREEN, GREY_B, RED, YELLOW,
+    UP, DOWN, LEFT, RIGHT, DEGREES,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class HullDemo(ThreeDScene):
@@ -168,7 +183,7 @@ class HullDemo(ThreeDScene):
         win.close()   # RTM 창을 닫습니다
 ```
 
-이 코드가 하는 일: 공간에 점 6개를 흩뿌리고 작은 빨간 구로 표시합니다. `ConvexHull3D(*pts)`는 이들을 모두 감싸는 볼록 껍질을 한 번에 계산합니다(반투명 초록색이며 내부의 빨간 점들이 보입니다). 하단 레이블도 추가합니다. 비스듬한 시점에서 0.8초 일시정지한 뒤 90° 회전하면, 옆에서 볼 때 볼록 껍질이 가장 바깥쪽 점들을 ‘감싸며’ 불룩하게 나온 모습을 볼 수 있고, 내부의 점들은 반투명 면 뒤에 가려집니다.
+이 코드가 하는 일: 공간에 점 6개를 흩뿌리고 작은 빨간 구로 표시합니다. `ConvexHull3D(*pts)`는 이들을 모두 감싸는 볼록 껍질을 한 번에 계산합니다(반투명 초록색이며 내부의 빨간 점들이 보입니다). 하단 레이블도 추가합니다. 비스듬한 시점에서 1.5초 일시정지한 뒤 90° 회전하면, 옆에서 볼 때 볼록 껍질이 가장 바깥쪽 점들을 ‘감싸며’ 불룩하게 나온 모습을 볼 수 있고, 내부의 점들은 반투명 면 뒤에 가려집니다.
 
 <video src="../../en_US/06-Three-Dimensional/assets/RTM output/03-Polyhedra-hull.mp4" controls width="560"></video>
 

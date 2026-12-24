@@ -63,11 +63,12 @@ NumberLine() @ 3        # 수직선 버전: 값 -> 점 (즉, n2p)
 - 파란 점 세 개는 "두 배열을 전달해 배치를 한 번에 변환"하는 방법을 보여줍니다.
 
 ```python
-import numpy as np
+from real_time_manim import (
+    Scene, Axes, Dot, Text, VGroup, np,
+    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL,
+    Create, FadeIn, Write,
+)
 
-from real_time_manim import Scene, Axes, Dot, Text, VGroup, \
-    YELLOW, GREEN, BLUE, GREY_B, UP, DOWN, UR, DL, \
-    Create, FadeIn, Write
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class C2PDemo(Scene):

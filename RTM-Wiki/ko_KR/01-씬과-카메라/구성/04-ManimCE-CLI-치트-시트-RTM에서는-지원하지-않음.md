@@ -60,7 +60,7 @@ RTM에는 **명령줄이 없습니다**: `manim` CLI의 플래그를 설치하�
 
 > 참고: RTM에서 이 표는 "채워졌지만 효과가 없는" 것이 아니라, **이러한 진입점 자체가 존재하지 않습니다** — `manim` 명령은 **ManimCE가 별도로 설치된 환경에서만** 사용할 수 있습니다 (RTM 자체는 제공하지 않습니다: `real_time_manim/manim/`에서 `cli/`와 `__main__.py`가 제거되었고, `pyproject.toml`에도 콘솔 스크립트가 없습니다).
 >
-> RTM만 설치한 상태에서는 `manim` 명령을 만들 수 없으며, ManimCE를 별도로 설치한 후에는 여전히 실행되지만 렌더링되는 것은 CE 화면입니다. RTM으로 렌더링하려면 `fast_record_scene` / `record_scene`을 호출하는 Python 스크립트를 작성하세요. 양쪽 화면 비교는 `../../../en_US/01-Scenes-and-Cameras/Configuration/assets/README.md`를 참조하세요.
+> RTM만 설치한 상태에서는 `manim` 명령을 만들 수 없으며, ManimCE를 별도로 설치한 후에는 여전히 실행되지만 렌더링되는 것은 CE 화면입니다. RTM으로 렌더링하려면 `fast_record_scene` / `record_scene`을 호출하는 Python 스크립트를 작성하세요. 양쪽 화면을 비교하려면 `assets/RTM code/`의 예제를 ManimCE용으로 바꿔 직접 렌더링하세요.
 
 ### manim 명령 <-> RTM 호출
 
@@ -128,6 +128,7 @@ from manim import (
     Write, FadeIn,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
+from real_time_manim.record import fast_record_scene
 
 class CliEquivDemo(Scene):
     def construct(self):

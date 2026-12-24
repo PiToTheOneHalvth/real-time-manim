@@ -37,9 +37,12 @@ def __init__(self, **kwargs: Any) -> None:  # Triangle
 맨 윗줄에는 세 도형이 있습니다: `Polygram`은 네 정점을 일부러 "왼쪽 위 → 오른쪽 아래 → 오른쪽 위 → 왼쪽 아래" 순서로 교차 배치하여 그 모서리가 **자체 교차**하여 보타이 모양이 됩니다(순서가 모양을 결정합니다). `Polygon`은 네 정점을 일반적인 순서로 받아 채워진 사각형을 만듭니다. `Triangle()`은 정삼각형을 만듭니다. 아랫줄은 `RegularPolygon`의 `n`만 바꾸어 n=4 / 6 / 8 집합을 그립니다.
 
 ```python
-from real_time_manim import Scene, Polygram, Polygon, RegularPolygon, Triangle, Text, \
-    TEAL, GREEN, PURPLE, ORANGE, BLUE, YELLOW, GREY_B, UP, DOWN, \
-    Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class PolygonsDemo(Scene):
@@ -129,9 +132,12 @@ def round_corners(self, radius: float = 0.5,
 맨 윗줄에는 세 개의 별이 있습니다: 손으로 지정한 안쪽 반지름을 가진 금색 오각별, 자체 교차 선이 내장된 `RegularPolygram(density=2)`에서 나온 오각별 **와이어프레임**, 그리고 `inner_radius=None`으로 두어 `density=3`이 유도한 일곱 개의 뾰족점을 가진 별입니다. 아랫줄에는 `round_corners` 반지름(0.15 vs 0.55)만 바뀐 동일한 사다리꼴 한 쌍이 있고, 맨 오른쪽의 육각형은 `get_vertices()`를 사용하여 각 정점에 노란 점을 배치합니다.
 
 ```python
-from real_time_manim import Scene, Polygon, RegularPolygon, Star, RegularPolygram, \
-    Dot, VGroup, Text, GOLD, TEAL, ORANGE, PURPLE, BLUE, YELLOW, GREY_B, \
-    UP, DOWN, Create, FadeIn, Write
+from real_time_manim import (
+    Scene, Polygram, Polygon, RegularPolygon, Triangle, Star, RegularPolygram,
+    Dot, VGroup, Text,
+    TEAL, GREEN, PURPLE, ORANGE, BLUE, GOLD, YELLOW, GREY_B,
+    UP, DOWN, Create, FadeIn, Write,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class StarsRoundDemo(Scene):

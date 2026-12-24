@@ -60,7 +60,8 @@ RTM은 일반 벡터 폴백 렌더러를 사용합니다 (2026-10-11 실제 렌�
 import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
@@ -108,10 +109,10 @@ class VerticalDemo(Scene):
 `divide_horizontally`는 동일한 로직의 가로 버전입니다; 결과는 `grid.horizontal_parts`에 저장됩니다. 이 예제는 `[0.4, 0.25]`만 제공하며, 나머지 0.35가 자동으로 세 번째 블록으로 채워집니다.
 
 ```python
-import numpy as np
 from real_time_manim import (
     BLACK, BLUE_E, Brace, Create, DOWN, FadeIn, GRAY, GREEN_E, GREY_B, LEFT,
-    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW, Write,
+    RIGHT, SampleSpace, Scene, Text, UP, WHITE, YELLOW,
+    Write,
 )
 from real_time_manim.vulkan_bind import MLWindow, Wait
 

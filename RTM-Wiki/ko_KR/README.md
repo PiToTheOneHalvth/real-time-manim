@@ -1,8 +1,6 @@
 # RTM-Wiki (한국어 매뉴얼)
 
-> **이 번역은 한 리비전 뒤처져 있습니다.** 출력 형식(기본 1920×1080@60, 320–7680 px / 1–240 fps 설정 가능) 같은 최신 내용은 영어판 [en_US](../en_US/README.md)과 소스 트리가 기준입니다.
-
-Real-Time-Manim (RTM)의 한국어 매뉴얼 스냅샷: **123페이지**, 9개 챕터, **354**개의 예제 클립.
+Real-Time-Manim (RTM)의 한국어 매뉴얼 스냅샷: **123페이지**, 9개 챕터, **352**개의 개별 예제 클립(페이지 전체에서 **353**개의 비디오 임베드).
 
 모든 API는 각각의 섹션을 가지며, 각 섹션에는 예제 비디오가 있습니다. 매개변수 표에는 "전달할 수 있는 값 / 전달하지 말아야 할 값 / 효과가 없는 이유"가 명시되어 있습니다.
 
@@ -41,17 +39,17 @@ RTM-Wiki/
 
 ## 예제 생성 방법
 
-예제 스크립트는 RTM 자체에만 의존합니다 (`fast_record_scene`은 오프라인으로 렌더링하며 창이 필요하지 않습니다):
+예제 스크립트는 RTM 자체에만 의존합니다 (`fast_record_scene`은 오프라인으로 렌더링하며 보이는 창을 띄우지 않습니다):
 
-```powershell
-# 한 페이지: 페이지의 모든 예제를 렌더링하고 페이지 비디오로 연결합니다 (../en_US/<chapter>/assets/RTM output에 기록됨)
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py"
+```bash
+# 한 페이지: 페이지의 모든 예제를 렌더링하고 페이지 비디오로 연결합니다 (assets/RTM output/에 기록됨)
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py"
 
 # 단일 예제 렌더링
-python "...\RTM-Wiki\en_US\04-Shapes-and-Text\assets\RTM code\12-Numbers-and-Variables.py" decimal
+python "RTM-Wiki/en_US/04-Shapes-and-Text/assets/RTM code/12-Numbers-and-Variables.py" decimal
 ```
 
-- 출력 기본값은 **1920×1080@60**이에요(`MLWindow(w, h, fps=)`로 다른 값 선택: 짝수 변 320–7680 px, 정수 1–240 fps; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 값은 `OutputFormatError`를 발생시켜요);
+- 출력 기본값은 **1920×1080@60**이에요(`MLWindow(w, h, fps=)`로 다른 값 선택: 임의의 짝수 변 320–7680 px, 정수 1–240 fps; 유효하지만 테스트되지 않은 조합은 안내 문구 한 줄을 출력하고, 범위를 벗어난 값은 `OutputFormatError`를 발생시켜요);
 - 스크립트를 실행하려면 `PYTHONPATH`가 real-time-manim 저장소 루트를 가리켜야 합니다 (또는 해당 저장소 내부에서 실행해야 합니다);
 - 모든 페이지의 `<video>`는 `../en_US/<chapter>/assets/RTM output` 아래에 있으며, 이름은 `<page>-<sample>.mp4`입니다.
 

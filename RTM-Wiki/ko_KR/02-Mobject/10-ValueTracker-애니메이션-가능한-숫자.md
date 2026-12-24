@@ -41,8 +41,10 @@ def increment_value(d_value: float) -> Self
 상단의 표시기가 트래커의 값을 실시간으로 보여줍니다: 0→5로 애니메이션, -2를 애니메이션, `+= 2`로 즉시 변경; 그런 다음 여러 산술 연산 결과가 출력됩니다 (모두 **새 객체**입니다).
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class BasicDemo(Scene):
@@ -92,8 +94,10 @@ def interpolate(mobject1: Mobject, mobject2: Mobject, alpha: float,
 4로 애니메이션한 후, `interpolate(ValueTracker(0), ValueTracker(2), 0.5)`는 값을 즉시 1.0(0과 2의 중점)으로 설정합니다 — 표시기가 한 프레임에 점프합니다.
 
 ```python
-from real_time_manim import Scene, DecimalNumber, ValueTracker, \
-    YELLOW, UP, straight_path
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class InterpolateDemo(Scene):
@@ -142,8 +146,10 @@ def ComplexValueTracker(value: float = 0, **kwargs: Any) -> None
 `ComplexValueTracker(-2 + 1j)`에서 시작하여 파란 점이 업데이터로 `ct.points`를 직접 따라갑니다; `animate.set_value(3 + 2j)`는 점을 (-2, 1)에서 (3, 2)로 부드럽게 이동시킵니다.
 
 ```python
-from real_time_manim import Scene, Dot, ComplexValueTracker, \
-    BLUE
+from real_time_manim import (
+    Scene, Dot, Text, DecimalNumber, ValueTracker, ComplexValueTracker,
+    BLUE, YELLOW, UP, DOWN, LEFT, RIGHT, ORIGIN, FadeIn, straight_path,
+)
 from real_time_manim.vulkan_bind import MLWindow, Wait
 
 class ComplexDemo(Scene):
@@ -169,7 +175,7 @@ class ComplexDemo(Scene):
 
 이 코드가 하는 일: `ComplexValueTracker(-2 + 1j)`는 값을 점 좌표에 `[실수부, 허수부, 0]`으로 저장하고, 파란 점의 업데이터가 `move_to(ct.points)`를 직접 호출합니다 — 복소수가 말 그대로 화면 좌표입니다.
 
-`ct.animate.set_value(3 + 2j)`는 1초 동안 실수부를 -2에서 3으로, 허수부를 1에서 2로 끌어당기고, 파란 점이 직선을 따라 오른쪽 위로 부드럽게 날아갑니다; 값 변경이 끝나면 따라가기가 중지되고 `ct.get_value()` (`3+2j`)가 출력됩니다.
+`ct.animate.set_value(3 + 2j)`는 1.7초 동안 실수부를 -2에서 3으로, 허수부를 1에서 2로 끌어당기고, 파란 점이 직선을 따라 오른쪽 위로 부드럽게 날아갑니다; 값 변경이 끝나면 따라가기가 중지되고 `ct.get_value()` (`3+2j`)가 출력됩니다.
 
 <video src="../../en_US/02-Mobjects/assets/RTM output/10-ValueTracker-complex.mp4" controls width="560"></video>
 

@@ -18,5 +18,5 @@
 | [08b-업데이터-유틸리티](08b-업데이터-유틸리티-모듈-레벨.md) | always_redraw · always / f_always · always_shift / always_rotate · turn_animation_into_updater / cycle_animation |
 | [09-업데이터-애니메이션](09-업데이터-애니메이션-클래스-Scene.play로-직접-재생.md) | UpdateFromFunc · UpdateFromAlphaFunc · MaintainPositionRelativeTo |
 | [10-ValueTracker-애니메이션-가능한-숫자](10-ValueTracker-애니메이션-가능한-숫자.md) | ValueTracker 생성 · get_value / set_value / increment_value · interpolate · ComplexValueTracker |
-| [11-화면-프레임-및-배너](11-화면-프레임과-브랜드-배너.md) | ScreenRectangle · FullScreenRectangle · ManimBanner |
+| [11-화면-프레임-및-배너](11-화면-프레임과-브랜드-배너.md) | ScreenRectangle · FullScreenRectangle |
 | [11b-기타-API](11b-나머지-API-사용-빈도는-낮지만-공개된-것들.md) | get_image / show / save_image · sort / shuffle / invert · apply_to_family · get_start / get_end / get_start_and_end / get_pieces / point_from_proportion / proportion_from_point · mobject/utils.py 렌더러 베이스 클래스 팩토리 |
