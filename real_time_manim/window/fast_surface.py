@@ -22,6 +22,7 @@ geometry, too many vertices) declines and falls back to the painter.
 """
 from __future__ import annotations
 
+import ctypes
 import math
 import os
 
@@ -57,19 +58,84 @@ class SurfaceData:
                  "has_stroke", "buffer", "total_verts", "n_fill", "n_wire",
                  "uniform_stroke", "stroke_width_scalar",
                  "stroke_alpha_scalar", "stroke_rgb_scalar", "scratch",
-                 "probe_idx", "probe")
+                 "probe_idx", "probe", "grid_nu", "grid_nv")
 
     def __init__(self, root, faces):
         self.root = root
         self.faces = tuple(faces)
         self.face_count = len(self.faces)
         f = self.face_count
+        probe_idx = (0, f // 2, f - 1) if f > 0 else ()
+        summary = root.__dict__.get("_rtm_surface_summary")
+        probe = None
+        if f > 0 and isinstance(summary, dict):
+            try:
+                probe = self._probe(self.faces, probe_idx)
+                fill_m = summary["fill"]
+                stroke_m = summary["stroke"]
+                bg_m = summary["bg"]
+                if (summary.get("probe") == probe
+                        and fill_m.shape == (f, 1, 4)
+                        and stroke_m.shape == (f, 1, 4)
+                        and bg_m.shape == (f, 1, 4)
+                        and self.faces[0].fill_rgbas.base is fill_m
+                        and self.faces[f // 2].fill_rgbas.base is fill_m
+                        and self.faces[-1].fill_rgbas.base is fill_m
+                        and self.faces[0].stroke_rgbas.base is stroke_m
+                        and self.faces[f // 2].stroke_rgbas.base is stroke_m
+                        and self.faces[-1].stroke_rgbas.base is stroke_m):
+                    if float(summary["fill_opacity"]) < 0.999:
+                        raise ValueError("non-opaque Surface face")
+                    self.grid_nu, self.grid_nv = (int(v) for v in summary["grid"])
+                    if self.grid_nu * self.grid_nv != f:
+                        self.grid_nu = self.grid_nv = 0
+                    self.base_rgb = np.ascontiguousarray(
+                        fill_m[:, 0, :3], dtype=np.float64)
+                    self.base_alpha = np.ascontiguousarray(
+                        fill_m[:, 0, 3], dtype=np.float64)
+                    self.shaded = bool(summary["shade"])
+                    self.stroke_rgb = np.ascontiguousarray(
+                        stroke_m[:, 0, :3], dtype=np.float64)
+                    self.stroke_alpha = np.ascontiguousarray(
+                        stroke_m[:, 0, 3], dtype=np.float64)
+                    self.stroke_width = np.full(
+                        f, float(summary["stroke_width"]), dtype=np.float64)
+                    sw = float(summary["stroke_width"])
+                    sa = float(summary["stroke_opacity"])
+                    self.has_stroke = bool(sw > 1e-9 and sa > 1e-9)
+                    self.uniform_stroke = True
+                    self.stroke_width_scalar = sw
+                    self.stroke_alpha_scalar = sa
+                    self.stroke_rgb_scalar = tuple(
+                        float(v) for v in self.stroke_rgb[0])
+                    self.n_fill = f * 6
+                    self.n_wire = f * 24 if self.has_stroke else 0
+                    self.total_verts = self.n_fill + self.n_wire
+                    if self.total_verts > MAX_MESH_VERTS:
+                        raise ValueError("surface exceeds native mesh capacity")
+                    self.buffer = None
+                    self.scratch = None
+                    self.probe_idx = probe_idx
+                    self.probe = probe
+                    return
+            except Exception:
+                probe = None
         base = np.empty((f, 3), dtype=np.float64)
         alpha = np.empty(f, dtype=np.float64)
         shaded = np.empty(f, dtype=bool)
         srgb = np.empty((f, 3), dtype=np.float64)
         salpha = np.empty(f, dtype=np.float64)
         swidth = np.empty(f, dtype=np.float64)
+        gd = root.__dict__.get("_rtm_grid_dims")
+        grid_nu = grid_nv = 0
+        grid_ok = False
+        if gd is not None:
+            try:
+                grid_nu, grid_nv = int(gd[0]), int(gd[1])
+                grid_ok = (grid_nu > 0 and grid_nv > 0
+                           and grid_nu * grid_nv == f)
+            except Exception:
+                grid_ok = False
         for i, face in enumerate(self.faces):
             pts = getattr(face, "points", None)
             if not isinstance(pts, np.ndarray) or pts.shape != (16, 3):
@@ -90,6 +156,11 @@ class SurfaceData:
             srgb[i] = sr[0, :3]
             salpha[i] = sr[0, 3]
             swidth[i] = float(face.stroke_width)
+            if grid_ok and (getattr(face, "u_index", -1) != i // grid_nv
+                            or getattr(face, "v_index", -1) != i % grid_nv):
+                grid_ok = False
+        self.grid_nu = grid_nu if grid_ok else 0
+        self.grid_nv = grid_nv if grid_ok else 0
         if not np.isfinite(base).all() or not np.isfinite(srgb).all():
             raise ValueError("non-finite colours")
         if bool(shaded.any()) and not bool(shaded.all()):
@@ -114,10 +185,10 @@ class SurfaceData:
         self.total_verts = self.n_fill + self.n_wire
         if self.total_verts > MAX_MESH_VERTS:
             raise ValueError("surface exceeds native mesh capacity")
-        self.buffer = np.empty((self.total_verts, 7), dtype=np.float32)
+        self.buffer = None
         self.scratch = None
-        self.probe_idx = (0, f // 2, f - 1)
-        self.probe = self._probe(self.faces, self.probe_idx)
+        self.probe_idx = probe_idx
+        self.probe = probe if probe is not None else self._probe(self.faces, probe_idx)
 
     @staticmethod
     def _probe(faces, idx):
@@ -131,6 +202,7 @@ class SurfaceData:
                 srgb.shape, srgb.tobytes(),
                 float(getattr(face, "stroke_width", 0.0)),
                 bool(getattr(face, "shade_in_3d", False)),
+                int(getattr(face, "z_index", 0)),
                 float(face.get_fill_opacity()),
             ))
         return tuple(out)
@@ -396,6 +468,106 @@ def _get_shared_points(root, data):
                      for face in faces])
 
 
+_NATIVE_SIG_FN = None
+
+
+def submit_native(fn, root, data, viewport, width, height):
+    """Build + submit the dense Surface mesh through native AddSurfaceMesh.
+
+    Returns the native vertex count when native took the frame (vertex buffer
+    already filled in ``g_mesh_vertices``); 0 keeps the Python fallback.
+    Pointer arguments are passed as raw addresses through ``c_void_p`` (
+    cached argtypes are configured once) to keep the ctypes call overhead well
+    below the 0.1 ms render budget.
+    """
+    global _NATIVE_SIG_FN
+    if data.has_stroke and not data.uniform_stroke:
+        return 0
+    Q = _get_shared_points(root, data)
+    if (Q.shape != (data.face_count, 16, 3)
+            or Q.dtype is not np.dtype(np.float64)
+            or not Q.flags.c_contiguous):
+        Q = np.ascontiguousarray(Q, dtype=np.float64)
+    base_rgb = data.base_rgb
+    base_alpha = data.base_alpha
+    if not base_rgb.flags.c_contiguous:
+        base_rgb = np.ascontiguousarray(base_rgb, dtype=np.float64)
+    if not base_alpha.flags.c_contiguous:
+        base_alpha = np.ascontiguousarray(base_alpha, dtype=np.float64)
+    if _NATIVE_SIG_FN is not fn:
+        try:
+            fn.restype = ctypes.c_int
+            fn.argtypes = [
+                ctypes.c_int, ctypes.c_int, ctypes.c_int,
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_int, ctypes.c_void_p,
+                ctypes.c_double, ctypes.c_double, ctypes.c_double,
+                ctypes.c_void_p,
+                ctypes.c_double, ctypes.c_double, ctypes.c_double,
+                ctypes.c_double, ctypes.c_int,
+                ctypes.c_int, ctypes.c_double, ctypes.c_double,
+                ctypes.c_double, ctypes.c_double, ctypes.c_double,
+            ]
+            _NATIVE_SIG_FN = fn
+        except Exception:
+            pass
+    scale = screen_scale(width, height, viewport.height)
+    rot = getattr(viewport, "rotation", None)
+    if rot is not None:
+        rot_arr = np.ascontiguousarray(
+            np.asarray(rot, dtype=np.float64).reshape(3, 3))
+        rot_addr = rot_arr.ctypes.data
+        ox, oy, oz = viewport.frame_center
+    else:
+        rot_arr = None
+        rot_addr = 0
+        cx, cy = viewport.center
+        ox, oy, oz = float(cx), float(cy), 0.0
+    focal = float(getattr(viewport, "focal_distance", 0.0) or 0.0)
+    expflag = 1 if getattr(viewport, "exponential", False) else 0
+    light = getattr(viewport, "light_source", None)
+    shaded = bool(data.shaded and light is not None)
+    if shaded:
+        light_arr = np.ascontiguousarray(
+            np.asarray(light, dtype=np.float64)[:3])
+        light_addr = light_arr.ctypes.data
+    else:
+        light_arr = None
+        light_addr = 0
+    if data.has_stroke:
+        from real_time_manim.render.shapes.stroke import StrokeMixin
+        unit_h = StrokeMixin._unit_frame_height()
+        px_width = data.stroke_width_scalar * 0.01 * (height / unit_h)
+        int_w = max(0.0, math.ceil(px_width - 1e-6) - 1.0)
+        thickness = int_w + 1.0
+        alpha_s = (min(1.0, px_width / thickness)
+                   * data.stroke_alpha_scalar)
+        if data.stroke_width_scalar <= 1e-9:
+            alpha_s = 0.0
+        half = thickness * 0.5
+        sr, sg, sb = data.stroke_rgb_scalar
+    else:
+        alpha_s = half = 0.0
+        sr = sg = sb = 0.0
+    written = fn(
+        data.face_count,
+        data.grid_nu,
+        data.grid_nv,
+        Q.ctypes.data,
+        base_rgb.ctypes.data,
+        base_alpha.ctypes.data,
+        1 if shaded else 0,
+        light_addr,
+        float(scale), float(width), float(height),
+        rot_addr,
+        float(ox), float(oy), float(oz),
+        focal, expflag,
+        1 if data.has_stroke else 0,
+        float(sr), float(sg), float(sb),
+        float(half), float(alpha_s),
+    )
+    return int(written) if (written is not None and int(written) > 0) else 0
+
 def build_vertices(root, data, viewport, width, height):
     """Project and colour the Surface into one native mesh vertex array."""
     faces = data.faces
@@ -452,6 +624,8 @@ def build_vertices(root, data, viewport, width, height):
     else:
         colors = np.broadcast_to(data.base_rgb[:, None, :],
                                  (f, 4, 3))
+    if data.buffer is None:
+        data.buffer = np.empty((data.total_verts, 7), dtype=np.float32)
     buff = data.buffer
     fill = buff[:data.n_fill].reshape(f, 6, 7)
     idx = _TRI_ORDER

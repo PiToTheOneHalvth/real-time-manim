@@ -37,11 +37,16 @@ extern float g_mesh_vertices[MAX_MESH_VERTS * 7];
 extern uint32_t g_mesh_vertex_count;
 extern unsigned int g_mesh_indices[MAX_MESH_INDICES];
 extern uint32_t g_mesh_index_count;
+/* Surface wire edges are drawn as LINE_LIST after the indexed fills using the
+   same vertex buffer (first vertex = fill count). */
+extern uint32_t g_mesh_line_count;
+extern uint32_t g_mesh_line_first;
 extern VkBuffer g_mesh_vert_buf;
 extern VkDeviceMemory g_mesh_vert_buf_mem;
 extern VkBuffer g_mesh_index_buf;
 extern VkDeviceMemory g_mesh_index_buf_mem;
 extern VkPipeline g_mesh_pipeline;
+extern VkPipeline g_mesh_line_pipeline;
 
 /* Lit mesh: x,y,z,nx,ny,nz,r,g,b,a per vertex, camera-space normals. */
 extern float g_mesh_lit_vertices[MAX_MESH_VERTS * MESH_LIT_FLOATS];
@@ -80,6 +85,11 @@ extern int g_xcb_w;
 extern int g_xcb_h;
 #endif
 extern bool g_is_ready;
+/* Hidden offline record: render to an offscreen image instead of a swapchain
+   (no Win32 swapchain create/present; readback copies the offscreen target). */
+extern int g_headless;
+extern VkSampleCountFlagBits g_msaa_samples;
+void Render_EnableHeadlessPresent(void);
 extern uint32_t g_current_frame;
 extern uint32_t g_last_img_idx;
 extern bool g_framebuffer_resized;

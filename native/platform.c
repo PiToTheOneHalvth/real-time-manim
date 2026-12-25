@@ -12,6 +12,8 @@
 #include <string.h>
 #include <windows.h>
 
+extern int g_headless;
+
 static double g_aspect_ratio = 16.0 / 9.0;
 static int g_min_width = 320;
 /* Hidden/offline windows must be able to be larger than the desktop: a small
@@ -143,7 +145,7 @@ RTM_EXPORT void Vulkan_SetUnpaced(int unpaced) {
     if (g_is_ready && g_swapchain) g_framebuffer_resized = true;
 }
 
-RTM_EXPORT int Vulkan_InitEx(int w, int h, int hidden) {
+static int Vulkan_InitCommon(int w, int h, int hidden, int headless) {
     // A SECOND init in the same process used to run `Render_Init` straight over
     // the live one: `CreateInstance`/`CreateLogicalDevice`/`CreateSwapchain`
     // overwrote the existing handles, so the old device, swapchain, window and
@@ -153,6 +155,7 @@ RTM_EXPORT int Vulkan_InitEx(int w, int h, int hidden) {
     if (Render_IsReady() || (g_hwnd && IsWindow(g_hwnd))) {
         Vulkan_Shutdown();
     }
+    g_headless = headless ? 1 : 0;
     // A hidden window is offline work (fast record, frame export): present
     // unpaced so the display cannot cap the frame rate (see ChoosePresentMode).
     g_unpaced_present = hidden ? 1 : 0;
@@ -205,6 +208,14 @@ RTM_EXPORT int Vulkan_InitEx(int w, int h, int hidden) {
     // When hidden, the window exists (and renders/presents) but is never shown,
     // so offline frame export / fast record do not disturb the desktop.
     return 1;
+}
+
+RTM_EXPORT int Vulkan_InitEx(int w, int h, int hidden) {
+    return Vulkan_InitCommon(w, h, hidden, 0);
+}
+
+RTM_EXPORT int Vulkan_InitHeadless(int w, int h) {
+    return Vulkan_InitCommon(w, h, 1, 1);
 }
 
 RTM_EXPORT int Vulkan_Tick(void) {

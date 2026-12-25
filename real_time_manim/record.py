@@ -914,14 +914,20 @@ def _run(scene, out_path: str, on_init, on_close,
     # shown, so nothing pops onto the desktop) -- not merely hidden afterwards.
     from real_time_manim.window import MLWindow
     prev_hidden = MLWindow._hidden_default
+    prev_headless = getattr(MLWindow, "_headless_default", False)
     if hidden is not None:
         MLWindow._hidden_default = bool(hidden)
+        MLWindow._headless_default = bool(hidden)
     try:
         with _private_output_dirs(cleanup):
             with rec:
                 runner()
     finally:
         MLWindow._hidden_default = prev_hidden
+        try:
+            MLWindow._headless_default = prev_headless
+        except Exception:
+            pass
     # A window that was opened but never closed never ran the encoder finish
     # hook (``_finish_fast_record`` / ``stop_record``): the ffmpeg pipe stays
     # open and the file on disk is a 48-byte header.  That used to be reported
@@ -1218,20 +1224,26 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
     if not count_only:
         _t0 = time.perf_counter()
 
-    def _stamp(result: Dict[str, Any]) -> Dict[str, Any]:
+    def _stamp(result: Dict[str, Any], frame_hint=None) -> Dict[str, Any]:
         """Add wall time and frame count to a record's result dict.
 
         Callers used to time the call themselves and re-read the file to know
-        how many frames landed; both are free here.
+        how many frames landed; both are free here.  A single-process pipe/
+        VT record already knows the frame count from the window's counter, so
+        skip the ffprobe subprocess (it cost ~0.1-0.2 s on every 60-frame
+        surface clip) unless the hint is absent/zero.
         """
         try:
             files = result.get("files") or []
             frames = 0
-            for path in files:
-                try:
-                    frames += _frame_count(path)
-                except Exception:
-                    pass
+            if frame_hint:
+                frames = int(frame_hint)
+            else:
+                for path in files:
+                    try:
+                        frames += _frame_count(path)
+                    except Exception:
+                        pass
             result["elapsed"] = time.perf_counter() - _t0
             result["frames"] = frames
         except Exception:
@@ -1259,8 +1271,17 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
                                    bitrate=bitrate, threads=threads,
                                    vaapi_device=vaapi_device)
 
+        frame_hint = [0]
+
         def on_close(win: Any) -> None:
             win._finish_fast_record()
+            try:
+                if (getattr(win, "_fast_record_pipe_mode", False)
+                        or getattr(win, "_vt_mode", False)):
+                    frame_hint[0] = int(
+                        getattr(win, "_fast_record_frame_idx", 0) or 0)
+            except Exception:
+                frame_hint[0] = 0
 
         return _stamp(_run(
             scene,
@@ -1269,4 +1290,5 @@ def fast_record_scene(scene: Union[type, Any, Callable[[], None]],
             count_only=count_only, cleanup=cleanup, hidden=hidden,
             segment=segment, pipe_segment=pipe_segment,
             expect_files=((not count_only)
-                          and (segment is None or pipe_segment))))
+                          and (segment is None or pipe_segment))),
+            frame_hint[0])

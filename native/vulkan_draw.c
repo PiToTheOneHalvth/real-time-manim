@@ -31,6 +31,14 @@ static uint32_t g_held_img[2] = {UINT32_MAX, UINT32_MAX};
 static int g_held_count = 0;
 static int g_held_next = 0;
 
+void Render_EnableHeadlessPresent(void) {
+    g_no_present = 1;
+    g_held_img[0] = 0;
+    g_held_img[1] = UINT32_MAX;
+    g_held_count = 1;
+    g_held_next = 0;
+}
+
 RTM_EXPORT void Vulkan_SetNoPresent(int enabled) {
     int want = enabled ? 1 : 0;
     if (g_no_present == want) return;
@@ -106,6 +114,8 @@ float g_mesh_vertices[MAX_MESH_VERTS * 7];
 uint32_t g_mesh_vertex_count = 0;
 unsigned int g_mesh_indices[MAX_MESH_INDICES];
 uint32_t g_mesh_index_count = 0;
+uint32_t g_mesh_line_count = 0;
+uint32_t g_mesh_line_first = 0;
 
 /* Lit mesh (x,y,z,nx,ny,nz,r,g,b,a); only one of the two batches is drawn. */
 float g_mesh_lit_vertices[MAX_MESH_VERTS * MESH_LIT_FLOATS];
@@ -141,7 +151,8 @@ void Render_DrawScene(const Rect* rects, int rect_count,
        With the CPU array (mapping unavailable) the wait stays in
        update_vertex_buffer, where it always was. */
     if (g_vertex_target != g_vertices) Render_WaitAllInFlight();
-    g_vertex_count = 0;
+    g_vertex_count = 0;
+
     Tex_BeginFrame();
 
     for (int i = 0; i < cmd_count; i++) {
@@ -177,6 +188,9 @@ void Render_DrawScene(const Rect* rects, int rect_count,
                 break;
             case CMD_LINE_STRIP:
                 BuildVerticesFromLineStripAt(idx);
+                break;
+            case CMD_PAINT_TRIANGLES:
+                BuildVerticesFromPaintTriangles(idx);
                 break;
         }
     }
@@ -268,6 +282,14 @@ void RecordCommandBuffer(VkCommandBuffer cmd_buf, uint32_t img_idx,
             vkCmdDrawIndexed(cmd_buf, g_mesh_index_count, 1, 0, 0, 0);
         } else {
             vkCmdDraw(cmd_buf, g_mesh_vertex_count, 1, 0, 0);
+        }
+        if (g_mesh_line_count > 0 && g_mesh_line_pipeline != VK_NULL_HANDLE) {
+            vkCmdBindPipeline(cmd_buf, VK_PIPELINE_BIND_POINT_GRAPHICS,
+                              g_mesh_line_pipeline);
+            VkBuffer line_buffers[] = { g_mesh_vert_buf };
+            VkDeviceSize line_offsets[] = { 0 };
+            vkCmdBindVertexBuffers(cmd_buf, 0, 1, line_buffers, line_offsets);
+            vkCmdDraw(cmd_buf, g_mesh_line_count, 1, g_mesh_line_first, 0);
         }
     }
 

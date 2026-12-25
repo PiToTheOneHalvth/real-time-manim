@@ -63,12 +63,20 @@ class FrameServer:
 
         prev_mode = MLWindow._schedule_mode
         prev_hidden = MLWindow._hidden_default
+        prev_headless = getattr(MLWindow, "_headless_default", False)
         prev_format = MLWindow._format_override
         MLWindow._schedule_mode = True          # play() records, never draws
         # Build the scene's windows hidden: preparing a FrameServer, exporting
         # frames and grabbing pixels are offline work and must not pop a window
         # up.  Only show_frame() reveals it (see set_visible below).
         MLWindow._hidden_default = bool(hidden)
+        # Windows hidden FrameServers use the offscreen target too: it avoids
+        # Win32 swapchain creation for offline exports/probes and works on
+        # drivers (e.g. AMD Vulkan) that reject hidden-window swapchains.
+        try:
+            MLWindow._headless_default = bool(hidden)
+        except Exception:
+            pass
         MLWindow._format_override = (width, height, fps)
         _LAST_WINDOWS.clear()
         try:
@@ -82,6 +90,10 @@ class FrameServer:
         finally:
             MLWindow._schedule_mode = prev_mode
             MLWindow._hidden_default = prev_hidden
+            try:
+                MLWindow._headless_default = prev_headless
+            except Exception:
+                pass
             MLWindow._format_override = prev_format
         if not _LAST_WINDOWS:
             raise RuntimeError("scene did not create an MLWindow")

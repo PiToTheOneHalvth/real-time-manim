@@ -224,15 +224,25 @@ class Rotate(Transform):
         faces = _dense_surface_faces(self.mobject)
         if faces is None:
             raise ValueError("not a dense Surface")
-        Q = np.stack([np.asarray(face.points, dtype=np.float64)
-                      for face in faces])
+        shared = self.mobject.__dict__.get("_rtm_shared_face_points")
+        if (isinstance(shared, np.ndarray)
+                and shared.shape == (len(faces), 16, 3)
+                and shared.dtype is np.dtype(np.float64)
+                and shared.flags.c_contiguous
+                and faces[0].points.base is shared
+                and faces[len(faces) // 2].points.base is shared
+                and faces[-1].points.base is shared
+                and faces[0].points.shape == (16, 3)
+                and faces[-1].points.shape == (16, 3)):
+            Q = shared
+        else:
+            Q = np.stack([np.asarray(face.points, dtype=np.float64)
+                          for face in faces])
         self._rtm_fast_faces = faces
         self._rtm_fast_Q = Q
         self._rtm_fast_Q0 = Q.copy()
-        self._rtm_fast_out = np.empty_like(Q)
         self._rtm_fast_Qf = Q.reshape(-1, 3)
         self._rtm_fast_Q0f = self._rtm_fast_Q0.reshape(-1, 3)
-        self._rtm_fast_outf = self._rtm_fast_out.reshape(-1, 3)
         self._rtm_fast_pivot = np.asarray(
             self.about_point, dtype=np.float64).reshape(3)
         self._rtm_fast_views = [Q[i] for i in range(len(faces))]
@@ -270,8 +280,20 @@ class Rotate(Transform):
         self.target_mobject = self.mobject
         self.target_copy = self.mobject
         if getattr(self, "suspend_mobject_updating", True):
-            self.mobject.suspend_updating()
+            # Dense Surface: setting the root flag is enough for
+            # _run_mobject_updaters (it prunes a suspended subtree).  The
+            # recursive suspend/resume walks 9,800 faces twice per play and
+            # measured ~0.05 s on Windows.
+            self.mobject.updating_suspended = True
         self.interpolate(0)
+
+    def finish(self) -> None:
+        if self._rtm_fast_surface is None:
+            super().finish()
+            return
+        self.interpolate(1)
+        if getattr(self, "suspend_mobject_updating", True):
+            self.mobject.updating_suspended = False
 
     def interpolate_mobject(self, alpha: float) -> None:
         if self._rtm_fast_surface is None:
@@ -281,11 +303,14 @@ class Rotate(Transform):
         sub_alpha = self.get_sub_alpha(alpha, 0, 1)
         R = rotation_matrix(sub_alpha * self.angle, self.axis)
         RT = np.ascontiguousarray(R.T)
-        out = self._rtm_fast_outf
-        np.matmul(self._rtm_fast_Q0f, RT, out=out)
-        shift = self._rtm_fast_pivot - R @ self._rtm_fast_pivot
-        np.add(out, shift, out=out)
-        np.copyto(self._rtm_fast_Qf, out)
+        out = self._rtm_fast_Qf
+        from real_time_manim.utils.rotate import rotate_points_3d
+        Rarr = np.ascontiguousarray(R, dtype=np.float64)
+        piv = np.ascontiguousarray(self._rtm_fast_pivot, dtype=np.float64)
+        if not rotate_points_3d(out, self._rtm_fast_Q0f, len(out), Rarr, piv):
+            np.matmul(self._rtm_fast_Q0f, RT, out=out)
+            shift = self._rtm_fast_pivot - R @ self._rtm_fast_pivot
+            out += shift
 
     def create_target(self) -> Mobject | OpenGLMobject:
         if self._rtm_fast_surface is not None:

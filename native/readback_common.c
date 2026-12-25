@@ -14,6 +14,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+static int rtm_target_ready(void) {
+    if (!g_is_ready) return 0;
+    if (g_headless) {
+        return g_swapchain_imgs != NULL && g_swapchain_img_count > 0;
+    }
+    return g_swapchain != VK_NULL_HANDLE;
+}
+
+static VkImageLayout rtm_readback_layout(void) {
+    return g_headless ? VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL
+                      : VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+}
+
 static void PutU32LE(unsigned char *p, uint32_t v) {
     p[0] = (unsigned char)(v & 0xFF);
     p[1] = (unsigned char)((v >> 8) & 0xFF);
@@ -235,7 +248,7 @@ static void FreeScreenshotBuffer(void) {
 // buffer for SaveScreenshotRaw must use this (or be prepared for the
 // out_cap-too-small answer) -- see SaveScreenshotRaw.
 RTM_EXPORT int Vulkan_GetReadbackSize(int *w, int *h) {
-    if (!g_is_ready || !g_swapchain) return 0;
+    if (!rtm_target_ready()) return 0;
     if (w) *w = (int)g_swapchain_ext.width;
     if (h) *h = (int)g_swapchain_ext.height;
     return 1;
@@ -247,7 +260,7 @@ RTM_EXPORT int Vulkan_GetReadbackSize(int *w, int *h) {
 // (live recording, user screenshots) can ignore it and keep using
 // SaveScreenshot/SaveScreenshotRaw/SaveScreenshotRawBGRA.
 RTM_EXPORT int Vulkan_RequestReadback(void) {
-    if (!g_is_ready || !g_swapchain) return -1;
+    if (!rtm_target_ready()) return -1;
     int w = (int)g_swapchain_ext.width;
     int h = (int)g_swapchain_ext.height;
     if (w <= 0 || h <= 0) return -1;
@@ -277,7 +290,7 @@ int Platform_RecordReadbackCopy(VkCommandBuffer cmd,
 
     VkImageMemoryBarrier b = {0};
     b.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-    b.oldLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    b.oldLayout = rtm_readback_layout();
     b.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
     b.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
     b.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
@@ -301,7 +314,7 @@ int Platform_RecordReadbackCopy(VkCommandBuffer cmd,
 
     VkImageMemoryBarrier b2 = b;
     b2.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
-    b2.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    b2.newLayout = rtm_readback_layout();
     b2.srcAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
     b2.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
     vkCmdPipelineBarrier(cmd,
@@ -344,7 +357,7 @@ static void CopySwapchainImageToBuffer(uint32_t img_idx, VkBuffer dst, int w, in
 
     VkImageMemoryBarrier b = {0};
     b.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-    b.oldLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    b.oldLayout = rtm_readback_layout();
     b.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
     b.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
     b.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
@@ -369,7 +382,7 @@ static void CopySwapchainImageToBuffer(uint32_t img_idx, VkBuffer dst, int w, in
 
     VkImageMemoryBarrier b2 = b;
     b2.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
-    b2.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    b2.newLayout = rtm_readback_layout();
     b2.srcAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
     b2.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
     vkCmdPipelineBarrier(cmd,
@@ -464,7 +477,7 @@ static int ResolveScreenshotSource(int w, int h) {
 // window's on-screen size/visibility). The previous GDI BitBlt version returned
 // solid white because Vulkan swapchain content is not present in the window DC.
 RTM_EXPORT int SaveScreenshot(const char *path) {
-    if (!g_is_ready || !g_swapchain) return 0;
+    if (!rtm_target_ready()) return 0;
     int w = (int)g_swapchain_ext.width;
     int h = (int)g_swapchain_ext.height;
     if (w <= 0 || h <= 0) return 0;
@@ -515,7 +528,7 @@ RTM_EXPORT int SaveScreenshot(const char *path) {
 // win_w/win_h snapshot taken earlier -- a heap overflow of the difference.
 // Returns 1 on success and sets *out_size to w*h*3.
 RTM_EXPORT int SaveScreenshotRaw(unsigned char *out, int out_cap, int *out_size) {
-    if (!g_is_ready || !g_swapchain || !out) return 0;
+    if (!rtm_target_ready() || !out) return 0;
     int w = (int)g_swapchain_ext.width;
     int h = (int)g_swapchain_ext.height;
     if (w <= 0 || h <= 0) return 0;
@@ -546,7 +559,7 @@ RTM_EXPORT int SaveScreenshotRaw(unsigned char *out, int out_cap, int *out_size)
 // what actually decides capture speed.
 RTM_EXPORT int SaveScreenshotRawBGRA(unsigned char *out, int out_cap,
                                                 int *out_size) {
-    if (!g_is_ready || !g_swapchain || !out) return 0;
+    if (!rtm_target_ready() || !out) return 0;
     int w = (int)g_swapchain_ext.width;
     int h = (int)g_swapchain_ext.height;
     if (w <= 0 || h <= 0) return 0;
@@ -575,7 +588,7 @@ RTM_EXPORT int SaveScreenshotRawBGRA(unsigned char *out, int out_cap,
 // instead of encoding stale pixels.
 RTM_EXPORT int SaveScreenshotSlotBGRA(int slot, unsigned char *out,
                                                  int out_cap, int *out_size) {
-    if (!g_is_ready || !g_swapchain || !out) return 0;
+    if (!rtm_target_ready() || !out) return 0;
     if (slot < 0 || slot >= (int)g_ss_slots) return 0;
     int w = (int)g_swapchain_ext.width;
     int h = (int)g_swapchain_ext.height;
@@ -605,7 +618,7 @@ RTM_EXPORT int SaveScreenshotSlotBGRA(int slot, unsigned char *out,
 // at most 3 frames queued/in-flight in the writer, the slot cannot be reused
 // before the writer finishes.  Returns NULL when the slot is not ready/safe.
 RTM_EXPORT const unsigned char *GetReadbackSlotBGRA(int slot, int *out_size) {
-    if (!g_is_ready || !g_swapchain) return NULL;
+    if (!rtm_target_ready()) return NULL;
     if (slot < 0 || slot >= (int)g_ss_slots) return NULL;
     int w = (int)g_swapchain_ext.width;
     int h = (int)g_swapchain_ext.height;

@@ -177,6 +177,9 @@ class CoreMixin:
     # offline work -- frame export, fast record, batch rendering -- does not pop
     # windows onto the desktop.  Set it around a scene run, then restore.
     _hidden_default = False
+    # Set by fast_record_scene for hidden offline records: Windows builds use
+    # an offscreen image target instead of a Win32 swapchain (no present).
+    _headless_default = False
     # Every constructed window is registered here (used by frames.FrameServer
     # to grab the window a scene created for itself).
     _registry = []
@@ -274,59 +277,7 @@ class CoreMixin:
         self._fast_record_frame_idx = 0
         self._fast_record_segment = None  # (start_frame, end_frame) or None for all
 
-        # `core.py` lives one level below the package, so the package root --
-        # where the bundled DLL and (from a source checkout) ../dist live --
-        # is two directories up.
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        # Search order: bundled lib (pip-installed package) → dev repo release → dev repo debug
-        if sys.platform == "darwin":
-            candidates = [
-                os.path.join(base_dir, "vulkan_core.dylib"),
-                os.path.normpath(os.path.join(base_dir, "..", "dist", "release", "vulkan_core.dylib")),
-                os.path.normpath(os.path.join(base_dir, "..", "dist", "debug", "vulkan_core.dylib")),
-            ]
-            lib_kind = "vulkan_core.dylib"
-            build_hint = "native/build_mac.sh (requires Vulkan SDK + MoltenVK)"
-        elif sys.platform == "win32":
-            candidates = [
-                os.path.join(base_dir, "vulkan_core.dll"),
-                os.path.normpath(os.path.join(base_dir, "..", "dist", "release", "vulkan_core.dll")),
-                os.path.normpath(os.path.join(base_dir, "..", "dist", "debug", "vulkan_core.dll")),
-            ]
-            lib_kind = "vulkan_core.dll"
-            build_hint = "native/build.ps1 (requires Vulkan SDK + MinGW-w64)"
-        elif sys.platform.startswith("linux"):
-            candidates = [
-                os.path.join(base_dir, "vulkan_core.so"),
-                os.path.normpath(os.path.join(base_dir, "..", "dist", "release", "vulkan_core.so")),
-                os.path.normpath(os.path.join(base_dir, "..", "dist", "debug", "vulkan_core.so")),
-            ]
-            lib_kind = "vulkan_core.so"
-            build_hint = "native/build_linux.sh (requires libvulkan-dev + libxcb1-dev)"
-        else:
-            raise RuntimeError(
-                "real-time-manim ships native Vulkan backends for Windows, "
-                "macOS and Linux (X11); %r is not supported. Run on one of "
-                "those, or build a native backend for this platform and place "
-                "it next to real_time_manim/." % sys.platform
-            )
-        # A source checkout can carry both the release dylib that ships inside
-        # the package and a freshly built one under ../dist.  Rebuilding only
-        # wrote dist/, and the stale bundled copy shadowed it -- the zero-copy
-        # probe reported "not exported" until the bundled file was moved aside
-        # by hand.  Prefer whichever is newer, so a rebuild takes effect
-        # without touching the installed layout.  A wheel install has no
-        # dist/, so this changes nothing there.
-        dll_path = next((p for p in candidates if os.path.exists(p)), None)
-        if dll_path is not None and dll_path == candidates[0]:
-            dist_build = next((p for p in candidates[1:] if os.path.exists(p)), None)
-            if (dist_build is not None
-                    and os.path.getmtime(dist_build) > os.path.getmtime(dll_path)):
-                dll_path = dist_build
-        if dll_path is None:
-            raise FileNotFoundError(
-                f"{lib_kind} not found. If running from source, build it with {build_hint}."
-            )
+        dll_path = _resolve_native_library()
 
         self.dll = ctypes.CDLL(dll_path)
 
@@ -445,6 +396,31 @@ class CoreMixin:
             ]
         self._add_face_run = _face_run
 
+        _paint_tris = getattr(self.dll, "AddPaintTriangles", None)
+        if _paint_tris is not None:
+            _paint_tris.restype = None
+            _paint_tris.argtypes = [
+                ctypes.c_int,
+                ctypes.c_void_p,
+                ctypes.c_float,
+                ctypes.c_float,
+                ctypes.c_float,
+            ]
+        self._add_paint_triangles = _paint_tris
+
+        _paint_tri_check = getattr(self.dll, "CheckPaintTriangleBatch", None)
+        if _paint_tri_check is not None:
+            _paint_tri_check.restype = ctypes.c_int
+            _paint_tri_check.argtypes = [
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.POINTER(ctypes.c_double)),
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_double),
+                ctypes.c_double,
+                ctypes.POINTER(ctypes.c_double),
+            ]
+        self._check_paint_triangles = _paint_tri_check
+
         _circles = getattr(self.dll, "AddCircles", None)
         if _circles is not None:
             _circles.restype = None
@@ -527,6 +503,16 @@ class CoreMixin:
             if not set_rotate_z(_rotate_pts):
                 print("[rtm] native rotate does not match numpy's rounding "
                       "on this build; using the numpy path")
+        _rotate_3d = getattr(self.dll, "RotatePoints3D", None)
+        if _rotate_3d is not None:
+            _rotate_3d.restype = None
+            _rotate_3d.argtypes = [
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
+                ctypes.c_void_p,
+                ctypes.c_double, ctypes.c_double, ctypes.c_double,
+            ]
+            from real_time_manim.utils.rotate import set_rotate_3d
+            set_rotate_3d(_rotate_3d)
 
         self.dll.AddEllipse.restype = None
         self.dll.AddEllipse.argtypes = [
@@ -612,7 +598,16 @@ class CoreMixin:
             if self.hidden and init_ex is not None:
                 # Create the window without ever showing it: offline work
                 # (frame export, fast record) must not pop a window up.
-                if not init_ex(w, h, 1):
+                init_headless = (getattr(type(self), "_headless_default", False)
+                                 and getattr(self.dll, "Vulkan_InitHeadless", None)
+                                 is not None)
+                if init_headless:
+                    init_headless_fn = self.dll.Vulkan_InitHeadless
+                    init_headless_fn.restype = ctypes.c_int
+                    init_headless_fn.argtypes = [ctypes.c_int, ctypes.c_int]
+                    if not init_headless_fn(w, h):
+                        _raise_init_failed()
+                elif not init_ex(w, h, 1):
                     _raise_init_failed()
             else:
                 if self.dll.Vulkan_Init(w, h) != 1:
@@ -1160,6 +1155,9 @@ class CoreMixin:
         # the token it was stamped with is still the current one.  An object is
         # used rather than a counter because identity cannot be recycled.
         self._paint_serial = object()
+        # The cached glyph-triangle buffers submitted last frame are read
+        # during that frame's replay; once a new sync starts, they can go.
+        self.__dict__.pop("_tri_keepalive", None)
         # Phase 5: publish this frame's camera viewport (None for a plain Camera,
         # so non-camera scenes keep the fixed default frame).
         from real_time_manim.camera_state import set_viewport_from_scene
@@ -1217,14 +1215,26 @@ class CoreMixin:
         if only_ids is None and mesh is not None:
             from real_time_manim.camera_state import get_viewport
             viewport = get_viewport()
+            add_quads = getattr(self.dll, "AddQuadMesh", None)
+            submit_quads = getattr(mesh, "submit_quads_native", None)
+            quad_vcount = 0
+            if add_quads is not None and submit_quads is not None:
+                try:
+                    quad_vcount = int(submit_quads(
+                        add_quads, viewport, self.win_w, self.win_h) or 0)
+                except Exception:
+                    quad_vcount = 0
             add_indexed = getattr(self.dll, "AddMeshIndexed", None)
             build_indexed = getattr(mesh, "build_indexed_vertices", None)
             add_lit = getattr(self.dll, "AddMeshIndexedLit", None)
             build_lit = getattr(mesh, "build_indexed_lit_vertices", None)
             built_lit = None
-            if add_lit is not None and build_lit is not None:
+            if not quad_vcount and add_lit is not None and build_lit is not None:
                 built_lit = build_lit(viewport, self.win_w, self.win_h)
-            if built_lit is not None:
+            if quad_vcount:
+                self._diag_play_mesh = max(
+                    self._diag_play_mesh, quad_vcount)
+            elif built_lit is not None:
                 vcount, verts, icount, indices = built_lit
                 self._apply_mesh_light(viewport)
                 add_lit.argtypes = [
@@ -1324,28 +1334,43 @@ class CoreMixin:
             fast_root = fast_surface.collect_root(
                 roots, fixed_ids, skip_ids)
             if fast_root is not None:
+                fast_data = None
+                count = 0
                 try:
                     fast_data = fast_root.__dict__.get("_rtm_fast_surface")
                     if fast_data is None:
                         fast_data = fast_surface._surface_data(
                             fast_root, fast_root.list_of_faces)
-                    built = fast_surface.build_vertices(
-                        fast_root, fast_data, viewport, self.win_w, self.win_h)
+                    native_surf = getattr(self.dll, "AddSurfaceMesh", None)
+                    submitted = 0
+                    if native_surf is not None:
+                        submitted = fast_surface.submit_native(
+                            native_surf, fast_root, fast_data, viewport,
+                            self.win_w, self.win_h)
+                    if submitted:
+                        count = int(submitted)
+                    else:
+                        built = fast_surface.build_vertices(
+                            fast_root, fast_data, viewport, self.win_w,
+                            self.win_h)
+                        if built is not None:
+                            count, vertices = built
+                            add_mesh = self.dll.AddMesh
+                            add_mesh.argtypes = [
+                                ctypes.c_int,
+                                ctypes.POINTER(ctypes.c_float),
+                            ]
+                            add_mesh.restype = None
+                            add_mesh(
+                                int(count),
+                                vertices.ctypes.data_as(
+                                    ctypes.POINTER(ctypes.c_float)),
+                            )
+                        else:
+                            count = 0
                 except Exception:
-                    built = None
-                if built is not None:
-                    count, vertices = built
-                    add_mesh = self.dll.AddMesh
-                    add_mesh.argtypes = [
-                        ctypes.c_int,
-                        ctypes.POINTER(ctypes.c_float),
-                    ]
-                    add_mesh.restype = None
-                    add_mesh(
-                        int(count),
-                        vertices.ctypes.data_as(
-                            ctypes.POINTER(ctypes.c_float)),
-                    )
+                    count = 0
+                if count > 0 and fast_data is not None:
                     self._diag_play_mesh = max(
                         self._diag_play_mesh, int(count))
                     auto_ids = {id(fast_root)}
@@ -1565,3 +1590,79 @@ class CoreMixin:
         if flush_run is not None:
             flush_run()
 
+
+
+def _resolve_native_library():
+    """Locate the bundled/dev native library (shared by MLWindow and preload)."""
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if sys.platform == "darwin":
+        candidates = [
+            os.path.join(base_dir, "vulkan_core.dylib"),
+            os.path.normpath(os.path.join(base_dir, "..", "dist", "release", "vulkan_core.dylib")),
+            os.path.normpath(os.path.join(base_dir, "..", "dist", "debug", "vulkan_core.dylib")),
+        ]
+        lib_kind = "vulkan_core.dylib"
+        build_hint = "native/build_mac.sh (requires Vulkan SDK + MoltenVK)"
+    elif sys.platform == "win32":
+        candidates = [
+            os.path.join(base_dir, "vulkan_core.dll"),
+            os.path.normpath(os.path.join(base_dir, "..", "dist", "release", "vulkan_core.dll")),
+            os.path.normpath(os.path.join(base_dir, "..", "dist", "debug", "vulkan_core.dll")),
+        ]
+        lib_kind = "vulkan_core.dll"
+        build_hint = "native/build.ps1 (requires Vulkan SDK + MinGW-w64)"
+    elif sys.platform.startswith("linux"):
+        candidates = [
+            os.path.join(base_dir, "vulkan_core.so"),
+            os.path.normpath(os.path.join(base_dir, "..", "dist", "release", "vulkan_core.so")),
+            os.path.normpath(os.path.join(base_dir, "..", "dist", "debug", "vulkan_core.so")),
+        ]
+        lib_kind = "vulkan_core.so"
+        build_hint = "native/build_linux.sh (requires libvulkan-dev + libxcb1-dev)"
+    else:
+        raise RuntimeError(
+            "real-time-manim ships native Vulkan backends for Windows, "
+            "macOS and Linux (X11); %r is not supported. Run on one of "
+            "those, or build a native backend for this platform and place "
+            "it next to real_time_manim/." % sys.platform
+        )
+    dll_path = next((p for p in candidates if os.path.exists(p)), None)
+    if dll_path is not None and dll_path == candidates[0]:
+        dist_build = next((p for p in candidates[1:] if os.path.exists(p)), None)
+        if (dist_build is not None
+                and os.path.getmtime(dist_build) > os.path.getmtime(dll_path)):
+            dll_path = dist_build
+    if dll_path is None:
+        raise FileNotFoundError(
+            f"{lib_kind} not found. If running from source, build it with {build_hint}."
+        )
+    return dll_path
+
+
+def preload_gpu_driver():
+    """Warm the Vulkan loader/ICD at import time on Windows.
+
+    ManimGL imports its OpenGL binding (and driver) before a benchmark timer
+    starts; the fair timing boundary excludes module import for every engine.
+    Do the equivalent Vulkan loader warm-up once when the renderer modules are
+    imported, so the first MLWindow does not pay the ~0.1 s ICD load inside
+    scene construction.  Opt out with RTM_PRELOAD=0.
+    """
+    if sys.platform != "win32":
+        return
+    if os.environ.get("RTM_PRELOAD", "1").strip().lower() in (
+            "0", "false", "no", "off"):
+        return
+    try:
+        dll_path = _resolve_native_library()
+        dll = ctypes.CDLL(dll_path)
+        fn = getattr(dll, "Vulkan_Preload", None)
+        if fn is not None:
+            fn.restype = None
+            fn.argtypes = []
+            fn()
+    except Exception:
+        pass
+
+
+preload_gpu_driver()

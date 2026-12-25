@@ -10,6 +10,11 @@ import math
 
 import numpy as np
 
+try:
+    from mapbox_earcut import triangulate_float32 as _earcut_f32
+except Exception:                                  # pragma: no cover - optional at runtime
+    _earcut_f32 = None
+
 from real_time_manim.camera_state import get_viewport
 from real_time_manim.render.util import (alpha_max, affine_frame_map, get_opacity,
                                          path_center, point_path_bounds,
@@ -700,6 +705,482 @@ def _cut_cubics_at(flat, n, progress):
     return cut, keep * 4
 
 
+#: Cache key on a Text root for pre-triangulated, translation-only glyph fills.
+_TEXT_TRI_KEY = "_rtm_text_tri_cache"
+_TEXT_TRI_ATOL = 1e-6
+_TEXT_TRI_FLAT_TOL = 0.3
+_TEXT_TRI_MIN_SAMPLES = 4
+_TEXT_TRI_MAX_SAMPLES = 32
+
+
+def _tri_point_in_ring(px, py, ring):
+    """Ray-casting containment test for one ring (first vertex of another)."""
+    x = ring[:, 0].astype(np.float64, copy=False)
+    y = ring[:, 1].astype(np.float64, copy=False)
+    x2 = np.roll(x, -1)
+    y2 = np.roll(y, -1)
+    cond = (y > py) != (y2 > py)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        xints = x + (py - y) * (x2 - x) / (y2 - y)
+    return bool(np.count_nonzero(cond & (px < xints)) & 1)
+
+
+def _tri_earcut_group(rings, ends):
+    """Triangulate one outer ring plus its holes, returning (N, 3, 2)."""
+    if ends is None:
+        v_flat = np.ascontiguousarray(rings, dtype=np.float32)
+        ends_arr = np.asarray([len(v_flat)], dtype=np.uint32)
+    else:
+        v_flat = np.ascontiguousarray(np.vstack(rings), dtype=np.float32)
+        ends_arr = np.asarray(ends, dtype=np.uint32)
+    try:
+        idx = _earcut_f32(v_flat, ends_arr)
+    except Exception:
+        return None
+    if len(idx) == 0:
+        return np.zeros((0, 2), dtype=np.float32)
+    return v_flat[idx]
+
+
+def _triangulate_glyph_rings(rings):
+    """Triangulate flattened glyph contours.
+
+    mapbox-earcut takes one outer contour followed by its holes, while a
+    glyph's contours can arrive in any order and include disjoint pieces (the
+    dot and stem of ``i``).  Group each even-depth contour with its direct
+    children and triangulate the groups separately.
+    """
+    nr = len(rings)
+    if nr == 0:
+        return None
+    if nr == 1:
+        return _tri_earcut_group(rings[0], None)
+    areas = []
+    bboxes = []
+    for r in rings:
+        x = r[:, 0].astype(np.float64, copy=False)
+        y = r[:, 1].astype(np.float64, copy=False)
+        areas.append(0.5 * float(np.sum(x * np.roll(y, -1) - y * np.roll(x, -1))))
+        bboxes.append((float(x.min()), float(y.min()),
+                       float(x.max()), float(y.max())))
+    abss = [abs(a) for a in areas]
+    parents = [-1] * nr
+    for i in range(nr):
+        px = float(rings[i][0, 0])
+        py = float(rings[i][0, 1])
+        best = -1
+        best_area = float("inf")
+        for j in range(nr):
+            if i == j or abss[j] <= abss[i] + 1e-9:
+                continue
+            x0, y0, x1, y1 = bboxes[j]
+            if px < x0 or px > x1 or py < y0 or py > y1:
+                continue
+            if _tri_point_in_ring(px, py, rings[j]):
+                if abss[j] < best_area:
+                    best_area = abss[j]
+                    best = j
+        parents[i] = best
+    depths = [0] * nr
+    for i in range(nr):
+        d = 0
+        p = parents[i]
+        while p != -1:
+            d += 1
+            p = parents[p]
+        depths[i] = d
+    out = []
+    for i in range(nr):
+        if depths[i] & 1:
+            continue
+        group = [rings[i]]
+        for j in range(nr):
+            if parents[j] == i and depths[j] == depths[i] + 1:
+                group.append(rings[j])
+        if len(group) == 1:
+            tris = _tri_earcut_group(group[0], None)
+        else:
+            ends = list(np.cumsum([len(g) for g in group]))
+            tris = _tri_earcut_group(group, ends)
+        if tris is None:
+            return None
+        if len(tris):
+            out.append(tris)
+    if not out:
+        return np.zeros((0, 2), dtype=np.float32)
+    return np.concatenate(out, axis=0)
+
+
+def _flatten_glyph_rings(pts, n, sc, ax, ay, offx, offy, bdy):
+    """Project one glyph's cubics to screen pixels and flatten them to rings."""
+    arr = pts if len(pts) == n else pts[:n]
+    sx = (ax + (arr[:, 0] + offx) * sc).astype(np.float32).astype(np.float64)
+    sy = (ay - (arr[:, 1] + offy + bdy) * sc).astype(np.float32).astype(np.float64)
+    segx = sx.reshape(-1, 4)
+    segy = sy.reshape(-1, 4)
+    ns_seg = segx.shape[0]
+    if ns_seg == 0:
+        return []
+    # Same subpath split as AddBezierPath: a gap > sqrt(40) px between the end
+    # of one cubic and the start of the next begins a new contour.
+    if ns_seg > 1:
+        gx = segx[:-1, 3] - segx[1:, 0]
+        gy = segy[:-1, 3] - segy[1:, 0]
+        cuts = np.flatnonzero(gx * gx + gy * gy > 40.0) + 1
+    else:
+        cuts = np.empty(0, dtype=np.intp)
+    starts = [0] + [int(c) for c in cuts] + [ns_seg]
+
+    # Adaptive sample count per cubic, using the native flatness metric.
+    dx = segx[:, 3] - segx[:, 0]
+    dy = segy[:, 3] - segy[:, 0]
+    ln = np.hypot(dx, dy)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        d1 = np.abs(dx * (segy[:, 0] - segy[:, 1])
+                    - (segx[:, 0] - segx[:, 1]) * dy) / ln
+        d2 = np.abs(dx * (segy[:, 0] - segy[:, 2])
+                    - (segx[:, 0] - segx[:, 2]) * dy) / ln
+    small = ln < 1e-6
+    if np.any(small):
+        d1 = np.where(small, np.hypot(segx[:, 1] - segx[:, 0],
+                                      segy[:, 1] - segy[:, 0]), d1)
+        d2 = np.where(small, np.hypot(segx[:, 2] - segx[:, 0],
+                                      segy[:, 2] - segy[:, 0]), d2)
+    flat = np.maximum(d1, d2)
+    flat = np.nan_to_num(flat, nan=0.0, posinf=0.0)
+    counts = np.ceil(np.sqrt(3.0 * flat / (4.0 * _TEXT_TRI_FLAT_TOL)))
+    counts = np.clip(counts, _TEXT_TRI_MIN_SAMPLES, _TEXT_TRI_MAX_SAMPLES)
+    counts = counts.astype(np.intp)
+
+    rings = []
+    for si in range(len(starts) - 1):
+        s0, s1 = starts[si], starts[si + 1]
+        parts = []
+        for j in range(s0, s1):
+            nsub = int(counts[j])
+            t = np.arange(nsub + 1, dtype=np.float64) / nsub
+            u = 1.0 - t
+            x = (u * u * u * segx[j, 0] + 3.0 * u * u * t * segx[j, 1]
+                 + 3.0 * u * t * t * segx[j, 2] + t * t * t * segx[j, 3])
+            y = (u * u * u * segy[j, 0] + 3.0 * u * u * t * segy[j, 1]
+                 + 3.0 * u * t * t * segy[j, 2] + t * t * t * segy[j, 3])
+            if (j > s0 and segx[j, 0] == segx[j - 1, 3]
+                    and segy[j, 0] == segy[j - 1, 3]):
+                x = x[1:]
+                y = y[1:]
+            parts.append(np.column_stack((x, y)))
+        if not parts:
+            continue
+        poly = np.vstack(parts)
+        if len(poly) > 1 and (abs(poly[-1, 0] - poly[0, 0]) < 1e-4
+                              and abs(poly[-1, 1] - poly[0, 1]) < 1e-4):
+            poly = poly[:-1]
+        if len(poly) >= 3:
+            ring = poly.astype(np.float32)
+            # Drop consecutive duplicate vertices (zero-length edges).
+            if len(ring) > 1:
+                keep = np.ones(len(ring), dtype=bool)
+                diff = np.any(ring[1:] != ring[:-1], axis=1)
+                keep[1:] = diff
+                if not keep.all():
+                    ring = ring[keep]
+            if len(ring) >= 3:
+                rings.append(ring)
+    return rings
+
+
+def _text_glyph_tri_style(gd, sub, win):
+    """Validate one glyph for the triangle fast path; return fill rgba or None."""
+    if (gd.get("_grow_scale", 1.0) != 1.0
+            or gd.get("_grow_point") is not None
+            or gd.get("_write_active", False)
+            or "_vulkan_progress_upper" in gd
+            or float(gd.get("_vulkan_progress", 1.0)) < 1.0
+            or gd.get("_transforming", False)
+            or gd.get("shade_in_3d", False)
+            or gd.get("background_image") is not None):
+        return None
+    if float(gd.get("_rtm_anim_opacity", 1.0)) != 1.0:
+        return None
+    fill_rows = gd["fill_rgbas"]
+    stroke_rows = gd["stroke_rgbas"]
+    if not len(fill_rows) or not len(stroke_rows):
+        return None
+    if fill_rows.dtype is not _F64 or stroke_rows.dtype is not _F64:
+        return None
+    if not fill_rows.flags.c_contiguous or not stroke_rows.flags.c_contiguous:
+        return None
+    fvals = fill_rows[0].tolist()
+    fr, fg, fb, fa = fvals[0], fvals[1], fvals[2], fvals[3]
+    if (fr == 0 and fg == 0 and fb == 0) or fa <= 0.01:
+        return None
+    svals = stroke_rows[0].tolist()
+    sr, sg, sb = svals[0], svals[1], svals[2]
+    if sr == 0 and sg == 0 and sb == 0:
+        return None
+    nf = len(fill_rows)
+    if nf != 1:
+        if fill_rows.ndim != 2 or fill_rows.shape[1] < 4:
+            return None
+        fr_ = fg_ = fb_ = 0.0
+        fa_ = 0.0
+        for k in range(nf):
+            row = fill_rows[k]
+            fr_ += float(row[0])
+            fg_ += float(row[1])
+            fb_ += float(row[2])
+            if float(row[3]) > fa_:
+                fa_ = float(row[3])
+        fr, fg, fb, fa = fr_ / nf, fg_ / nf, fb_ / nf, fa_
+    sw = gd["stroke_width"]
+    if sw is not None:
+        if isinstance(sw, (int, float)):
+            if sw != 0.0:
+                return None
+        elif win._stroke_width(sub) != 0.0:
+            return None
+    elif win._stroke_width(sub) != 0.0:
+        return None
+    return (fr, fg, fb, fa)
+
+
+def _glyph_points_n(gd):
+    pts = gd["points"]
+    if (pts.dtype is not _F64 or not pts.flags.c_contiguous
+            or pts.ndim != 2 or pts.shape[1] != 3):
+        return None, None, 0
+    lp = len(pts)
+    n = (lp // 4) * 4
+    if n < 8:
+        return None, None, 0
+    if n > 4096:
+        n = 4096
+    arr = pts if lp == n else pts[:n]
+    return pts, arr, n
+
+
+def _build_text_tri_cache(win, mob, subs, w, h, parent_offset, bdy,
+                          scale, ax, ay, offx, offy):
+    if _earcut_f32 is None:
+        return None
+    sc = float(np.float32(scale))
+    ox = float(np.float32(ax))
+    oy = float(np.float32(ay))
+    ox0 = float(np.float32(offx))
+    oy0 = float(np.float32(offy))
+    by0 = float(np.float32(bdy))
+    base_list = []
+    counts = []
+    styles = []
+    vert_parts = []
+    for sub in subs:
+        gd = sub.__dict__
+        color = _text_glyph_tri_style(gd, sub, win)
+        if color is None:
+            return None
+        _, arr, n = _glyph_points_n(gd)
+        if arr is None:
+            return None
+        base_list.append(arr.copy())
+        counts.append(n)
+        styles.append(color)
+        rings = _flatten_glyph_rings(arr, n, sc, ox, oy, ox0, oy0, by0)
+        tris = _triangulate_glyph_rings(rings) if rings else None
+        if tris is None:
+            return None
+        if len(tris):
+            fr, fg, fb, fa = color
+            if fa > 1.0:
+                fa = 1.0
+            elif fa < 0.0:
+                fa = 0.0
+            fri = int(np.rint(fr * 255.0))
+            fgi = int(np.rint(fg * 255.0))
+            fbi = int(np.rint(fb * 255.0))
+            rr = float(np.float32(np.float32(fri) / np.float32(255.0)))
+            rg = float(np.float32(np.float32(fgi) / np.float32(255.0)))
+            rb = float(np.float32(np.float32(fbi) / np.float32(255.0)))
+            ra = float(np.float32(fa))
+            v = np.empty((len(tris), 6), dtype=np.float32)
+            v[:, 0:2] = tris.astype(np.float32, copy=False)
+            v[:, 2] = rr
+            v[:, 3] = rg
+            v[:, 4] = rb
+            v[:, 5] = ra
+            vert_parts.append(v)
+    if not vert_parts:
+        return None
+    verts = np.ascontiguousarray(np.concatenate(vert_parts, axis=0),
+                                 dtype=np.float32)
+    base_pts = np.concatenate(base_list, axis=0)
+    nsub = len(subs)
+    ptrs = (ctypes.c_void_p * nsub)()
+    return {
+        "subs": tuple(subs),
+        "base_pts": base_pts,
+        "base_c": base_pts.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
+        "ptrs": ptrs,
+        "ptrs_view": ctypes.cast(
+            ptrs, ctypes.POINTER(ctypes.POINTER(ctypes.c_double))),
+        "counts_c": (ctypes.c_int * nsub)(*counts),
+        "delta": (ctypes.c_double * 2)(),
+        "counts": tuple(counts),
+        "styles": tuple(styles),
+        "sc": sc, "ax": ox, "ay": oy,
+        "offx": ox0, "offy": oy0, "bdy": by0,
+        "verts": verts,
+        "addr": int(verts.ctypes.data),
+        "nverts": int(verts.shape[0]),
+    }
+
+
+def _try_text_tri_fast(win, mob, subs, a, w, h, parent_offset, bdy,
+                       scale, ax, ay, offx, offy, tri_fn):
+    """Emit cached glyph triangles when the root only translates.
+
+    The cache stores screen-space triangles built on the first eligible frame.
+    Each later frame validates that the same glyph objects still carry the same
+    styles and only a common world translation, then submits the cached batch
+    with the screen-space offset in one native call.  Anything else returns
+    False so the regular per-glyph path handles it.
+    """
+    if _earcut_f32 is None:
+        return False
+    check_fn = getattr(win, "_check_paint_triangles", None)
+    sc = float(np.float32(scale))
+    ox = float(np.float32(ax))
+    oy = float(np.float32(ay))
+    ox0 = float(np.float32(offx))
+    oy0 = float(np.float32(offy))
+    by0 = float(np.float32(bdy))
+
+    cache = mob.__dict__.get(_TEXT_TRI_KEY)
+    if cache is None:
+        cache = _build_text_tri_cache(win, mob, subs, w, h, parent_offset,
+                                      bdy, scale, ax, ay, offx, offy)
+        if cache is None:
+            return False
+        mob.__dict__[_TEXT_TRI_KEY] = cache
+        dwx = 0.0
+        dwy = 0.0
+    else:
+        if cache["sc"] != sc or cache["ax"] != ox or cache["ay"] != oy:
+            return False
+        cached_subs = cache["subs"]
+        if len(cached_subs) != len(subs):
+            return False
+        counts = cache["counts"]
+        styles = cache["styles"]
+        base_pts = cache["base_pts"]
+        ptrs = cache["ptrs"]
+        cur_list = []
+        add_cur = cur_list.append
+        f64 = _F64
+        for i, sub in enumerate(subs):
+            if sub is not cached_subs[i]:
+                return False
+            gd = sub.__dict__
+            if (gd.get("_grow_scale", 1.0) != 1.0
+                    or gd.get("_grow_point") is not None
+                    or gd.get("_write_active", False)
+                    or "_vulkan_progress_upper" in gd
+                    or float(gd.get("_vulkan_progress", 1.0)) < 1.0
+                    or gd.get("_transforming", False)
+                    or gd.get("shade_in_3d", False)
+                    or gd.get("background_image") is not None
+                    or float(gd.get("_rtm_anim_opacity", 1.0)) != 1.0):
+                return False
+            fill_rows = gd["fill_rgbas"]
+            stroke_rows = gd["stroke_rgbas"]
+            if (not len(fill_rows) or not len(stroke_rows)
+                    or fill_rows.dtype is not f64
+                    or stroke_rows.dtype is not f64
+                    or not fill_rows.flags.c_contiguous
+                    or not stroke_rows.flags.c_contiguous):
+                return False
+            col = styles[i]
+            if len(fill_rows) == 1:
+                row = fill_rows[0]
+                if (float(row[0]) != col[0] or float(row[1]) != col[1]
+                        or float(row[2]) != col[2] or float(row[3]) != col[3]):
+                    return False
+            else:
+                if fill_rows.ndim != 2 or fill_rows.shape[1] < 4:
+                    return False
+                fr = fg = fb = fa = 0.0
+                for k in range(len(fill_rows)):
+                    row = fill_rows[k]
+                    fr += float(row[0])
+                    fg += float(row[1])
+                    fb += float(row[2])
+                    if float(row[3]) > fa:
+                        fa = float(row[3])
+                nf = len(fill_rows)
+                if (fr / nf != col[0] or fg / nf != col[1]
+                        or fb / nf != col[2] or fa != col[3]):
+                    return False
+            srow = stroke_rows[0]
+            if (float(srow[0]) == 0.0 and float(srow[1]) == 0.0
+                    and float(srow[2]) == 0.0):
+                return False
+            sw = gd["stroke_width"]
+            if sw is not None:
+                if isinstance(sw, (int, float)):
+                    if sw != 0.0:
+                        return False
+                elif win._stroke_width(sub) != 0.0:
+                    return False
+            elif win._stroke_width(sub) != 0.0:
+                return False
+            pts = gd["points"]
+            if (pts.dtype is not f64 or not pts.flags.c_contiguous
+                    or pts.ndim != 2 or pts.shape[1] != 3):
+                return False
+            lp = len(pts)
+            n = (lp // 4) * 4
+            if n < 8:
+                return False
+            if n > 4096:
+                n = 4096
+            if n != counts[i]:
+                return False
+            ptrs[i] = int(pts.ctypes.data)
+            if check_fn is None:
+                add_cur(pts if lp == n else pts[:n])
+        if check_fn is not None:
+            delta_out = cache["delta"]
+            if not check_fn(len(subs), cache["ptrs_view"], cache["counts_c"],
+                            cache["base_c"], _TEXT_TRI_ATOL, delta_out):
+                return False
+            dwx = float(delta_out[0])
+            dwy = float(delta_out[1])
+        else:
+            if len(cur_list) == 1:
+                cur = cur_list[0] - base_pts
+            else:
+                cur = np.concatenate(cur_list, axis=0)
+                np.subtract(cur, base_pts, out=cur)
+            delta = cur[0]
+            if not np.allclose(cur, delta, rtol=0.0, atol=_TEXT_TRI_ATOL):
+                return False
+            dwx = float(delta[0])
+            dwy = float(delta[1])
+
+    # Translation in world coordinates plus any change in the parent offset or
+    # baseline, mapped to the cached screen-space vertices.
+    sdx = (dwx + (ox0 - cache["offx"])) * cache["sc"]
+    sdy = -(dwy + (oy0 - cache["offy"]) + (by0 - cache["bdy"])) * cache["sc"]
+    tri_fn(cache["nverts"], cache["addr"], float(sdx), float(sdy), float(a))
+    # Native keeps the vertex pointer until replay later in this sync; hold
+    # the cache (and its numpy buffer) alive until the next sync starts.
+    keep = win.__dict__.get("_tri_keepalive")
+    if keep is None:
+        win.__dict__["_tri_keepalive"] = [cache]
+    else:
+        keep.append(cache)
+    return True
+
+
 class VMobjectMixin:
 
 
@@ -817,6 +1298,15 @@ class VMobjectMixin:
         else:
             offx = float(parent_offset[0])
             offy = float(parent_offset[1])
+        tri_fn = getattr(self, "_add_paint_triangles", None)
+        if tri_fn is not None and not self.__dict__.get("_glyph_run_fast"):
+            try:
+                if _try_text_tri_fast(self, mob, subs, a, w, h,
+                                      parent_offset, bdy, scale, ax, ay,
+                                      offx, offy, tri_fn):
+                    return True
+            except Exception:
+                pass
         pts_list = []
         counts_list = []
         fill_list = []

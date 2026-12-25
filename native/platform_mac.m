@@ -89,6 +89,12 @@ void DrawCmd_Push(int type, int index) {
     }
 }
 
+/* draw_state.c (and its AddPaintTriangles export) is not part of the macOS
+   build; vulkan_draw.c still names this replay handler in its switch, so give
+   the linker a no-op.  The macOS dylib does not export AddPaintTriangles, and
+   Python falls back to the bezier glyph path when the symbol is absent. */
+void BuildVerticesFromPaintTriangles(int i) { (void)i; }
+
 // ── Cocoa state ─────────────────────────────────────────────────────────
 static NSWindow *g_window = nil;
 static NSView *g_view = nil;

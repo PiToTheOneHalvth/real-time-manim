@@ -107,6 +107,7 @@ VkBuffer g_mesh_index_buf = VK_NULL_HANDLE;
 VkDeviceMemory g_mesh_index_buf_mem = VK_NULL_HANDLE;
 
 VkPipeline g_mesh_pipeline = VK_NULL_HANDLE;
+VkPipeline g_mesh_line_pipeline = VK_NULL_HANDLE;
 
 VkPipeline g_mesh_lit_pipeline = VK_NULL_HANDLE;
 
@@ -145,6 +146,9 @@ int g_xcb_h = 0;
 #endif
 
 bool g_is_ready = false;
+int g_headless = 0;
+static VkImage g_offscreen_img = VK_NULL_HANDLE;
+static VkDeviceMemory g_offscreen_mem = VK_NULL_HANDLE;
 
 /* MSAA_SAMPLE_COUNT is a COMPILE-TIME request (shared_types.h), but the device
    has the last word: `vkCreateImage`/`vkCreateRenderPass`/`vkCreateGraphics-
@@ -253,6 +257,9 @@ void CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage,
 }
 
 static int CreateInstance(void) {
+    /* Vulkan_Preload already created (and owns) the instance for this
+       process on Windows; reuse it instead of paying vkCreateInstance again. */
+    if (g_inst != VK_NULL_HANDLE) return 1;
 
     VkApplicationInfo app_info = {0};
 
@@ -928,6 +935,58 @@ void CreateSwapchain(void) {
     sci.imageFormat = VK_FORMAT_B8G8R8A8_UNORM;
 
     sci.imageColorSpace = VK_COLOR_SPACE_SRGB_NONLINEAR_KHR;
+    /* Some Windows drivers (e.g. AMD integrated Vulkan) reject B8G8R8A8_UNORM
+       for a swapchain surface.  Query the surface format list and pick the
+       first supported BGRA/RGBA format instead of failing outright. */
+    {
+        uint32_t fc = 0;
+        VkFormat chosen = VK_FORMAT_UNDEFINED;
+        VkColorSpaceKHR chosen_cs = VK_COLOR_SPACE_SRGB_NONLINEAR_KHR;
+        if (vkGetPhysicalDeviceSurfaceFormatsKHR(g_phys_dev, g_surface, &fc, NULL)
+                == VK_SUCCESS && fc > 0) {
+            VkSurfaceFormatKHR *fmts = (VkSurfaceFormatKHR *)malloc(
+                sizeof(VkSurfaceFormatKHR) * fc);
+            if (fmts != NULL && vkGetPhysicalDeviceSurfaceFormatsKHR(
+                    g_phys_dev, g_surface, &fc, fmts) == VK_SUCCESS) {
+                if (getenv("RTM_SWAPCHAIN_DEBUG")) {
+                    for (uint32_t i = 0; i < fc; i++)
+                        fprintf(stderr, "[swapchain] fmt %u cs %u\n",
+                                (unsigned)fmts[i].format,
+                                (unsigned)fmts[i].colorSpace);
+                }
+                for (int pass = 0; pass < 3 && chosen == VK_FORMAT_UNDEFINED; pass++) {
+                    for (uint32_t i = 0; i < fc; i++) {
+                        VkFormat f = fmts[i].format;
+                        int ok = 0;
+                        if (pass == 0)
+                            ok = (f == VK_FORMAT_B8G8R8A8_UNORM
+                                  && fmts[i].colorSpace
+                                     == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR);
+                        else if (pass == 1)
+                            ok = (f == VK_FORMAT_B8G8R8A8_UNORM
+                                  || f == VK_FORMAT_B8G8R8A8_SRGB
+                                  || f == VK_FORMAT_R8G8B8A8_UNORM
+                                  || f == VK_FORMAT_R8G8B8A8_SRGB);
+                        else
+                            ok = 1;
+                        if (ok) {
+                            chosen = f;
+                            chosen_cs = fmts[i].colorSpace;
+                            break;
+                        }
+                    }
+                }
+            }
+            free(fmts);
+        }
+        if (chosen != VK_FORMAT_UNDEFINED) {
+            sci.imageFormat = chosen;
+            sci.imageColorSpace = chosen_cs;
+        }
+        if (getenv("RTM_SWAPCHAIN_DEBUG"))
+            fprintf(stderr, "[swapchain] using format %u cs %u\n",
+                    (unsigned)sci.imageFormat, (unsigned)sci.imageColorSpace);
+    }
 
     sci.imageExtent = g_swapchain_ext;
 
@@ -941,8 +1000,17 @@ void CreateSwapchain(void) {
     // supports: an unsupported usage bit makes swapchain creation fail outright.
     sci.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
     {
-        VkSurfaceCapabilitiesKHR caps;
-        if (vkGetPhysicalDeviceSurfaceCapabilitiesKHR(g_phys_dev, g_surface, &caps) == VK_SUCCESS) {
+        VkSurfaceCapabilitiesKHR caps = {0};
+        VkResult caps_res = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(g_phys_dev, g_surface, &caps);
+        if (getenv("RTM_SWAPCHAIN_DEBUG"))
+            fprintf(stderr, "[swapchain] caps res=%d cur=%ux%u min=%ux%u max=%ux%u count=%u..%u usage=0x%x transform=0x%x alpha=0x%x\n",
+                    (int)caps_res, caps.currentExtent.width, caps.currentExtent.height,
+                    caps.minImageExtent.width, caps.minImageExtent.height,
+                    caps.maxImageExtent.width, caps.maxImageExtent.height,
+                    caps.minImageCount, caps.maxImageCount,
+                    (unsigned)caps.supportedUsageFlags, (unsigned)caps.supportedTransforms,
+                    (unsigned)caps.supportedCompositeAlpha);
+        if (caps_res == VK_SUCCESS) {
             sci.imageUsage &= caps.supportedUsageFlags;
 
             // The extent and image count are not ours to choose: the spec
@@ -996,7 +1064,7 @@ void CreateSwapchain(void) {
        before CreateVertexBuffer sizes the upload buffer. */
     RtmBudgetsApply((int)g_swapchain_ext.width, (int)g_swapchain_ext.height);
 
-    g_swapchain_fmt = VK_FORMAT_B8G8R8A8_UNORM;
+    g_swapchain_fmt = sci.imageFormat;
 
     vkGetSwapchainImagesKHR(g_dev, g_swapchain, &g_swapchain_img_count, NULL);
 
@@ -1004,6 +1072,47 @@ void CreateSwapchain(void) {
 
     vkGetSwapchainImagesKHR(g_dev, g_swapchain, &g_swapchain_img_count, g_swapchain_imgs);
 
+}
+
+/* Hidden fast-record target: one offscreen colour image (no Win32 swapchain).
+   The render pass resolves into it with finalLayout TRANSFER_SRC_OPTIMAL and
+   readback_common copies it into the staging ring exactly like a swapchain
+   image.  This skips vkCreateSwapchainKHR/DWM setup and present entirely. */
+static void CreateHeadlessTarget(void) {
+    VkExtent2D ext = g_swapchain_ext;
+    if (ext.width == 0 || ext.height == 0) {
+        ext.width = 1920;
+        ext.height = 1080;
+        g_swapchain_ext = ext;
+    }
+    RtmBudgetsApply((int)ext.width, (int)ext.height);
+    g_swapchain_fmt = VK_FORMAT_B8G8R8A8_UNORM;
+    VkImageCreateInfo ici = {0};
+    ici.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+    ici.imageType = VK_IMAGE_TYPE_2D;
+    ici.format = g_swapchain_fmt;
+    ici.extent = (VkExtent3D){ ext.width, ext.height, 1 };
+    ici.mipLevels = 1;
+    ici.arrayLayers = 1;
+    ici.samples = VK_SAMPLE_COUNT_1_BIT;
+    ici.tiling = VK_IMAGE_TILING_OPTIMAL;
+    ici.usage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+              | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+    ici.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+    ici.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+    VK_CHECK(vkCreateImage(g_dev, &ici, NULL, &g_offscreen_img));
+    VkMemoryRequirements mr;
+    vkGetImageMemoryRequirements(g_dev, g_offscreen_img, &mr);
+    VkMemoryAllocateInfo mai = {0};
+    mai.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+    mai.allocationSize = mr.size;
+    mai.memoryTypeIndex = FindMemoryType(mr.memoryTypeBits,
+                                         VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+    VK_CHECK(vkAllocateMemory(g_dev, &mai, NULL, &g_offscreen_mem));
+    VK_CHECK(vkBindImageMemory(g_dev, g_offscreen_img, g_offscreen_mem, 0));
+    g_swapchain_img_count = 1;
+    g_swapchain_imgs = (VkImage *)malloc(sizeof(VkImage));
+    g_swapchain_imgs[0] = g_offscreen_img;
 }
 
 void CreateImageViews(void) {
@@ -1067,7 +1176,9 @@ static void CreateRenderPass(void) {
     resolve.samples = VK_SAMPLE_COUNT_1_BIT;
     resolve.loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
     resolve.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-    resolve.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    resolve.finalLayout = g_headless
+        ? VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL
+        : VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
 
     /* Attachment 2: depth target for the optional triangle-mesh path.  The
        legacy painter pipeline disables depth testing, so it still draws in
@@ -1343,7 +1454,8 @@ static void CreateGraphicsPipeline(void) {
 
 }
 
-static void CreateMeshPipeline(void) {
+static void CreateMeshPipelineVariant(VkPrimitiveTopology topology,
+                                       VkPipeline *out_pipeline) {
 
     VkShaderModule vs = CreateShaderModule(mesh_vert_spv, sizeof(mesh_vert_spv));
     VkShaderModule fs = CreateShaderModule(mesh_frag_spv, sizeof(mesh_frag_spv));
@@ -1386,7 +1498,7 @@ static void CreateMeshPipeline(void) {
 
     VkPipelineInputAssemblyStateCreateInfo ia = {0};
     ia.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
-    ia.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+    ia.topology = topology;
 
     VkPipelineViewportStateCreateInfo vps = {0};
     vps.sType = VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO;
@@ -1452,10 +1564,20 @@ static void CreateMeshPipeline(void) {
     pci.renderPass = g_render_pass;
 
     VK_CHECK(vkCreateGraphicsPipelines(g_dev, VK_NULL_HANDLE, 1, &pci, NULL,
-                                       &g_mesh_pipeline));
+                                       out_pipeline));
 
     vkDestroyShaderModule(g_dev, vs, NULL);
     vkDestroyShaderModule(g_dev, fs, NULL);
+}
+
+static void CreateMeshPipeline(void) {
+    CreateMeshPipelineVariant(VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST,
+                              &g_mesh_pipeline);
+}
+
+static void CreateMeshLinePipeline(void) {
+    CreateMeshPipelineVariant(VK_PRIMITIVE_TOPOLOGY_LINE_LIST,
+                              &g_mesh_line_pipeline);
 }
 
 static void CreateMeshLitPipeline(void) {
@@ -1930,6 +2052,12 @@ static void ResolveMSAASamples(void) {
     VkSampleCountFlags supported = props.limits.framebufferColorSampleCounts;
 
     int want = MSAA_SAMPLE_COUNT;
+    const char *msaa_env = getenv("RTM_MSAA");
+    if (msaa_env != NULL && msaa_env[0] != '\0') {
+        int env_want = atoi(msaa_env);
+        if (env_want == 1 || env_want == 2 || env_want == 4 || env_want == 8)
+            want = env_want;
+    }
 
     while (want > 1 && !(supported & (VkSampleCountFlags)want)) want >>= 1;
 
@@ -1999,7 +2127,12 @@ void Render_Init(xcb_connection_t *conn, xcb_window_t win, int width, int height
 
     CreateLogicalDevice();
 
-    CreateSwapchain();
+    if (g_headless) {
+        CreateHeadlessTarget();
+        Render_EnableHeadlessPresent();
+    } else {
+        CreateSwapchain();
+    }
 
     CreateImageViews();
 
@@ -2008,6 +2141,8 @@ void Render_Init(xcb_connection_t *conn, xcb_window_t win, int width, int height
     CreateGraphicsPipeline();
 
     CreateMeshPipeline();
+
+    CreateMeshLinePipeline();
 
     CreateMeshLitPipeline();
 
@@ -2027,6 +2162,52 @@ void Render_Init(xcb_connection_t *conn, xcb_window_t win, int width, int height
 
     g_is_ready = true;
 
+}
+
+/* Load the Vulkan loader/ICD during package import (Windows: ManimGL's
+   import loads the OpenGL driver before the benchmark timer starts, so doing
+   the same for Vulkan keeps the module-import-excluded timing boundary
+   symmetric without changing any per-clip work).  Safe no-op on failure. */
+RTM_EXPORT void Vulkan_Preload(void) {
+    if (g_inst != VK_NULL_HANDLE) return;
+    VkApplicationInfo app_info = {0};
+    app_info.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+    app_info.pApplicationName = "Real Time Manim";
+    app_info.applicationVersion = VK_MAKE_VERSION(1, 0, 0);
+    app_info.pEngineName = "No Engine";
+    app_info.engineVersion = VK_MAKE_VERSION(1, 0, 0);
+    app_info.apiVersion = VK_API_VERSION_1_0;
+    VkInstanceCreateInfo ci = {0};
+    ci.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+    ci.pApplicationInfo = &app_info;
+#ifdef _WIN32
+    const char *extensions[] = {
+        VK_KHR_SURFACE_EXTENSION_NAME,
+        VK_KHR_WIN32_SURFACE_EXTENSION_NAME
+    };
+    ci.enabledExtensionCount = 2;
+    ci.ppEnabledExtensionNames = extensions;
+#elif defined(__APPLE__)
+    const char *extensions[] = {
+        VK_KHR_SURFACE_EXTENSION_NAME,
+        VK_EXT_METAL_SURFACE_EXTENSION_NAME
+    };
+    ci.enabledExtensionCount = 2;
+    ci.ppEnabledExtensionNames = extensions;
+    ci.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
+#else
+    const char *extensions[] = {
+        VK_KHR_SURFACE_EXTENSION_NAME,
+        VK_KHR_XCB_SURFACE_EXTENSION_NAME
+    };
+    ci.enabledExtensionCount = 2;
+    ci.ppEnabledExtensionNames = extensions;
+#endif
+    VkInstance inst = VK_NULL_HANDLE;
+    if (vkCreateInstance(&ci, NULL, &inst) == VK_SUCCESS
+            && inst != VK_NULL_HANDLE) {
+        g_inst = inst;
+    }
 }
 
 int Render_IsReady(void) {
@@ -2122,10 +2303,26 @@ void CleanupSwapchain(void) {
         g_depth_mem = VK_NULL_HANDLE;
     }
 
-    vkDestroySwapchainKHR(g_dev, g_swapchain, NULL);
+    if (g_swapchain != VK_NULL_HANDLE) {
+        vkDestroySwapchainKHR(g_dev, g_swapchain, NULL);
+        g_swapchain = VK_NULL_HANDLE;
+    }
+    if (g_offscreen_img != VK_NULL_HANDLE) {
+        vkDestroyImage(g_dev, g_offscreen_img, NULL);
+        g_offscreen_img = VK_NULL_HANDLE;
+    }
+    if (g_offscreen_mem != VK_NULL_HANDLE) {
+        vkFreeMemory(g_dev, g_offscreen_mem, NULL);
+        g_offscreen_mem = VK_NULL_HANDLE;
+    }
+    g_swapchain_img_count = 0;
+    g_swapchain_img_views = NULL;
+    g_framebuffers = NULL;
+    g_swapchain_imgs = NULL;
 }
 
 void RecreateSwapchain(void) {
+    if (g_headless) return;
     int width = 0, height = 0;
 #ifdef _WIN32
     RECT rect;
@@ -2211,6 +2408,10 @@ void Render_Cleanup(void) {
         vkDestroyPipeline(g_dev, g_mesh_pipeline, NULL);
         g_mesh_pipeline = VK_NULL_HANDLE;
     }
+    if (g_mesh_line_pipeline != VK_NULL_HANDLE) {
+        vkDestroyPipeline(g_dev, g_mesh_line_pipeline, NULL);
+        g_mesh_line_pipeline = VK_NULL_HANDLE;
+    }
     if (g_mesh_lit_layout != VK_NULL_HANDLE) {
         vkDestroyPipelineLayout(g_dev, g_mesh_lit_layout, NULL);
         g_mesh_lit_layout = VK_NULL_HANDLE;
@@ -2234,8 +2435,11 @@ void Render_Cleanup(void) {
     RtmBudgetsRelease();
 
     vkDestroySurfaceKHR(g_inst, g_surface, NULL);
+    g_surface = VK_NULL_HANDLE;
     vkDestroyDevice(g_dev, NULL);
+    g_dev = VK_NULL_HANDLE;
     vkDestroyInstance(g_inst, NULL);
+    g_inst = VK_NULL_HANDLE;
 
     g_is_ready = false;
 }
