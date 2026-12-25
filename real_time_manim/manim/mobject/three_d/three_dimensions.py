@@ -363,25 +363,32 @@ class Surface(VGroup, metaclass=ConvertToOpenGL):
         faces = self.list_of_faces
         fill_mat = self.__dict__.get("_rtm_fill_matrix")
         idx = self.__dict__.get("_rtm_fill_color_index")
-        if (fill_mat is not None and idx is not None and faces
+        if (n_colors > 0 and fill_mat is not None and idx is not None and faces
                 and faces[0].fill_rgbas.base is fill_mat
                 and faces[len(faces) // 2].fill_rgbas.base is fill_mat
                 and faces[-1].fill_rgbas.base is fill_mat):
-            cols = [ManimColor(c).to_rgb() for c in colors]
-            col_arr = np.asarray(cols, dtype=np.float64)
-            rows = col_arr[idx % n_colors]
-            fill_mat[:, 0, :3] = rows
-            if opacity is not None:
-                fill_mat[:, 0, 3] = opacity
-                for face in faces:
-                    face.fill_opacity = opacity
-            summary = self.__dict__.get("_rtm_surface_summary")
-            if summary is not None:
-                pidx = (0, len(faces) // 2, len(faces) - 1)
-                summary["probe"] = _surface_face_probe(faces, pidx)
+            try:
+                cols = [ManimColor(c).to_rgb() for c in colors]
+            except Exception:
+                # Legacy Manim accepts a single list argument (gradient fill
+                # per face) rather than discrete checkerboard colours.  Let
+                # the per-face path handle it and drop the shared-fill cache.
+                cols = None
+            if cols is not None:
+                col_arr = np.asarray(cols, dtype=np.float64)
+                rows = col_arr[idx % n_colors]
+                fill_mat[:, 0, :3] = rows
                 if opacity is not None:
-                    summary["fill_opacity"] = float(opacity)
-            return self
+                    fill_mat[:, 0, 3] = opacity
+                    for face in faces:
+                        face.fill_opacity = opacity
+                summary = self.__dict__.get("_rtm_surface_summary")
+                if summary is not None:
+                    pidx = (0, len(faces) // 2, len(faces) - 1)
+                    summary["probe"] = _surface_face_probe(faces, pidx)
+                    if opacity is not None:
+                        summary["fill_opacity"] = float(opacity)
+                return self
         for face in faces:
             c_index = (face.u_index + face.v_index) % n_colors
             face.set_fill(colors[c_index], opacity=opacity)

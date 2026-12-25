@@ -67,6 +67,17 @@ def test_eligibility_and_gates(monkeypatch):
     assert fast_surface.collect_root([surf], set()) is None
 
 
+def test_checkerboard_single_list_argument_keeps_legacy_fill():
+    """A list passed as the single colour arg is a per-face gradient in Manim."""
+    surf = make_surface()
+    surf.set_fill_by_checkerboard(["#2aa0a8", "#ffffff"], opacity=0.85)
+    face = surf.list_of_faces[0]
+    assert face.fill_rgbas.shape == (2, 4)
+    assert np.allclose(face.fill_rgbas[:, 3], 0.85)
+    # The shared one-row fill cache no longer applies: decline the fast mesh.
+    assert not fast_surface.eligible(surf, set())
+
+
 def test_shading_matches_shade_face_corners():
     surf = make_surface()
     faces = surf.list_of_faces
