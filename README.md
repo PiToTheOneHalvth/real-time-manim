@@ -134,10 +134,13 @@ the package ships no demo films inside `real_time_manim/`.
 **New in 2.0.14:** Linux support — a native X11/XCB backend, `native/build_linux.sh`, a loader
 for `vulkan_core.so`, and a clear `RuntimeError` where no display exists. Output size and frame
 rate are now configurable (default 1920×1080 @ 60 fps; values outside the tested matrix are
-accepted with a warning), text/image rendering and dense `Surface` rotation have GPU-friendly fast
-paths, and `FramePreview` uses a hard-edged monochrome bar (slider or input; square controls,
-transparent-white RTM mark, and a persistent `SAVE → <out_dir>` label showing where PNGs go).
-Windows and macOS keep their existing behaviour.
+accepted with a warning). Dense opaque `Surface` roots are automatically batched on the GPU
+(`window/fast_surface.py` + native `AddSurfaceMesh`, with a fast rigid `Rotate` path), plain
+translation-only `Text` roots use cached glyph triangles (`AddPaintTriangles` /
+`CheckPaintTriangleBatch`) with automatic fallback to the bezier emitter, images keep
+their GPU texture/quad caches, MSAA defaults to 4× on every platform (`RTM_MSAA`
+overrides), and `FramePreview` uses a hard-edged monochrome bar (slider or input; square controls, transparent-white RTM mark,
+and a persistent `SAVE → <out_dir>` label showing where PNGs go).
 
 ---
 

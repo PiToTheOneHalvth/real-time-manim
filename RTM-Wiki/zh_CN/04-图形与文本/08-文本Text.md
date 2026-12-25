@@ -4,6 +4,8 @@
 
 > **`remove_invisible_chars` 不可用**：当前版本没有从 `real_time_manim` 导出这个函数（`from real_time_manim import remove_invisible_chars` 直接 `ImportError`），需要清理不可见字符时自己按字形过滤。
 
+> 性能提示：纯填充 `Text` 根在只做整体平移、父偏移、基线偏移或根透明度变化时会自动使用缓存的字形三角形路径（`AddPaintTriangles`）；逐字动画、非平移变形、频繁改样式/颜色会回退到逐字形 bezier 路径。文字本身内容不变时不要每帧重新构造 `Text`。
+
 ## 参数
 
 ### `Text` 

@@ -365,6 +365,14 @@ Its paint-unit depth (the same camera-space key manim uses to sort 3D content) i
 - An indexed batch projects each unique vertex once, then gathers four corner vertices per quad (six indices) for the native path; the projection and index buffer are reused until the view or geometry changes (18k quads: ~4.5 ms per rebuild, ~0.04 ms cached). An `append` batch is still re-projected every frame. On a native build without `AddMeshIndexed`, the expanded six-vertex fallback is used instead.
 - A `Surface` with thousands of faces that stays on the painter emits one `RuntimeWarning` pointing at `MeshBatch.from_surface` (`RTM_AUTO_DEPTH=1` is the automatic alternative).
 
+### Automatic dense `Surface` batch (2.0.14)
+
+An opaque dense `Surface` does not need a hand-written `MeshBatch`: when the frame contains one eligible top-level `Surface` root (at least 512 faces, uniform opaque fills, optional uniform stroke and `shade_in_3d` lighting, no other point-bearing children or other depth-bearing roots, and no explicit `win.set_mesh`), `window/fast_surface.py` automatically submits it as the frame's single GPU mesh — fill triangles plus one-pixel outline ribbons with a small depth bias, preserving per-corner lighting. Native `AddSurfaceMesh` projects the faces in C and writes the mesh buffers directly; builds without that export fall back to Python-built vertices through `AddMesh`.
+
+- A rigid `Rotate` uses one shared contiguous face array instead of rebuilding face objects; non-rigid or custom transforms keep the standard `Transform`.
+- Ineligible surfaces keep the legacy painter; `RTM_FAST_SURFACE=0` disables the automatic path and `RTM_FAST_SURFACE_DEBUG=1` prints the decision.
+- `MeshBatch` remains the explicit option when you need to own geometry, edit colours/vertices directly, or mix ordering with other 3D geometry.
+
 ### Automatic depth (experimental)
 
 Since RTM 2.0.3 an eligible `Surface` can use the depth buffer without writing `MeshBatch` by hand:

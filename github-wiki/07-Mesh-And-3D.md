@@ -39,7 +39,7 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` bakes an ordinary `Surface` into an indexed batch; `MeshMobject.from_surface(...)` turns the mesh into a scene mobject, so `shift/rotate/scale/.animate` really move it.
 
-**Dense `Surface` fast path (2.0.14):** dense `Surface` roots can be GPU-batched by `window/fast_surface.py` (`AddMesh`), and a rigid `Rotate` updates one contiguous face array (`manim/animation/rotation.py`); non-rigid or custom paths keep the standard Transform.
+**Dense `Surface` fast path (2.0.14):** `window/fast_surface.py` automatically batches one eligible dense opaque `Surface` root (≥512 faces, uniform opaque fills, optional uniform stroke and 3D shading, no point-bearing siblings and no other depth-bearing roots in the frame) into one GPU mesh: fill triangles plus one-pixel outline ribbons with a small depth bias. Native `AddSurfaceMesh` projects the faces in C (with a grid-node fast path for parametric grids) and writes the indexed mesh buffers in place; if that export is missing, Python builds the same vertices and submits through `AddMesh`. Non-eligible surfaces keep the legacy painter, and `RTM_FAST_SURFACE=0` forces it. A rigid `Rotate` keeps one contiguous `(faces, 16, 3)` array (`_rtm_shared_face_points` in `manim/animation/rotation.py`) instead of rebuilding face objects; non-rigid or custom paths keep the standard Transform.
 
 ## Native indexed submission
 
@@ -49,6 +49,7 @@ The current native path submits **4 vertices + 6 uint32 indices** per quad:
 AddMeshIndexed(vertex_count, x,y,z,rgba, index_count, indices)
 ```
 
+`AddQuadMesh` projects indexed `MeshBatch` quads in C for `MeshMobject`/explicit batches; `AddSurfaceMesh` is the corresponding native builder for dense `Surface` fill + outline vertices. Both fill the frame's single native mesh directly.
 The old path submitted 6 expanded vertices; indexing removes duplicates and raises the capacity to:
 
 - `MAX_MESH_VERTS = 524,288`

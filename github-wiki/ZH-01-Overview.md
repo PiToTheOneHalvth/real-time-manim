@@ -66,6 +66,7 @@ real_time_manim/
     fast_surface.py    # 密集 Surface GPU 批量 + 快速刚体 Rotate
     recording.py       # 截图、ffmpeg pipe、录制生命周期
   render/              # shape/text/image 发送、shading、缓存
+    text/vmobject.py   # 字形发送器 + 缓存纯平移三角形批次
 native/
   vulkan_init.c        # instance/device/swapchain/render pass/pipelines
   vulkan_draw.c        # 命令回放、顶点上传、命令缓冲录制

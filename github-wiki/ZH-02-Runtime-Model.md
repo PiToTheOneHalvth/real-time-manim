@@ -71,8 +71,8 @@ scene.tear_down()
 - 发布背景色；
 - 判断是否可以使用静态层；
 - 收集场景根、计算 paint order；
-- 提交显式 mesh / 场景里的 `MeshMobject`；
-- 把 painter 图元交给 native 命令列表。
+- 如果有满足条件的密集 `Surface` 根，由 `window/fast_surface.py` 自动构建该帧的 mesh；否则提交显式 mesh / 场景里的 `MeshMobject`；
+- 把 painter 图元交给 native 命令列表；仅做平移的纯填充 `Text` 根会通过 `AddPaintTriangles` 提交缓存字形三角形。
 
 `tick()` 触发原生 `Vulkan_Tick`：录制命令缓冲、提交、present（或读回）。
 

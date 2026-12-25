@@ -282,6 +282,8 @@ Three layers, cleared differently. All are transparent; the only thing to rememb
 | LaTeX / Typst formulas | content hash | `media/Tex` + `tex_cache/` | recompiling math | `clear_tex_cache()` (`dry_run=True` to preview); `restore_tex_cache` / `save_tex_cache` for a stash |
 | **text → SVG** (Pango) | sha256 of text + font + size + colour + `t2c/t2f/t2s/t2w` + line spacing + ligatures | `media/texts/<hash>.svg` | Pango layout (~2 ms/string) | `clear_media()`; `cleanup=True` deletes `media/` after every render |
 | parsed SVG → mobjects | `SVG_HASH_TO_MOB_MAP`, keyed on class/config/file | process memory | `svgelements` parse + one `VMobjectFromSVGPath` per glyph (4–20 ms/string) | process exit; `Text(use_svg_cache=False)` per object |
+| glyph triangles (runtime) | `Text._rtm_text_tri_cache` | mobject dict | per-frame CPU bezier fill/scanline AA for translation-only text | non-translation/style/progress/camera change falls back; rebuilt on next eligible root |
+| dense Surface batch | `root._rtm_fast_surface`, `root._rtm_shared_face_points` | mobject dict | per-face painter work on opaque dense `Surface` | face count/identity/probe change; `RTM_FAST_SURFACE=0` opts out |
 
 `Text` caches by default, FIFO-capped at 256 entries, and only stores from the **second** build of a
 string — one-off strings (`DecimalNumber` values) pay nothing extra; repeated labels build ~2.5×
@@ -1063,6 +1065,7 @@ def clear_mesh(self)
   - Build one from a flat `Surface` with `MeshBatch.from_surface(surf)` (`set_shade_in_3d(False)`, `set_stroke(width=0)`); do not also `add` that Surface, the mesh replaces its painter drawing.  The bake is a world-space snapshot: camera moves follow, mobject transforms do not.  `MeshMobject.from_surface(surf)` is the scene-side form: add the mobject and `shift`/`rotate`/`.animate` it; `sync()` collects every `MeshMobject` (also nested) and merges it with this explicit batch into the frame's single mesh.
   - Limits: quads only, `MAX_MESH_VERTS = 524288` vertices (`MeshBatch.MAX_QUADS = 131072` indexed, `MAX_QUADS_LEGACY = 87381`), no per-pixel transparency sort, one native batch per frame.  `append()` raises `ValueError` past that; a builder truncates to whole quads (one `RuntimeWarning`) only if the public arrays were grown directly, so native never receives a partial quad.
   - `RTM_AUTO_DEPTH=1` is the automatic alternative for eligible `Surface` roots; it does not remove per-face `set_fill` cost.
+  - **Automatic dense `Surface` batch** (default, 2.0.14): if exactly one eligible opaque/uniform-fill `Surface` root is in the frame (≥512 faces, no extra point-bearing siblings, no other non-fixed point-bearing roots), `sync()` routes it through the mesh channel as fill triangles + one-pixel outline ribbons; `RTM_FAST_SURFACE=0` disables it. Non-eligible surfaces stay on the painter.
 - `see`: ../zh_CN/06-三维/02-三维表面.md
 
 ### `MLWindow.set_mesh_light`
@@ -1208,6 +1211,7 @@ def sync(self, scene, angle=0.0, only_ids=None)
 
 - `ret`: none. Publishes the frame's camera viewport and walks `scene.mobjects` (+ foreground mobjects) into native draw calls (`ClearShapes` first).
 - `notes`: `render_at` calls `evaluate` → `sync` → `tick` in that order. A custom camera overriding `capture_mobjects`/`get_frame` falls back to per-frame full-screen rasterization (`_rasterise_custom_camera`).
+  `sync()` first tries `window/fast_surface.py` for one eligible dense opaque `Surface` root (submitted as the frame's single mesh via native `AddSurfaceMesh`, or Python-built `AddMesh` if that export is missing); otherwise it uses explicit `win.set_mesh` / `MeshMobject` batches. Plain filled `Text` roots that only translate submit cached glyph triangles through `AddPaintTriangles` (validated by `CheckPaintTriangleBatch`); other text uses `AddBezierRunPacked` / `AddBezierPath`.
 - `only_ids`: internal, used by the static-layer bake — paints only the roots whose `id()` is in the set (no static quad is composited during that pass).
 
 ### Static layer (#85)
@@ -7955,6 +7959,7 @@ def __init__(self, text: str, fill_opacity: float = 1, stroke_width: float = 0, 
   - `t2c`/`t2f`/`t2w`/`t2s` keys are **substrings**, matched in order of appearance.
   - Source signature (RTM, `manim/mobject/text/text_mobject.py`) additionally accepts `t2g`, `gradient`, `tab_width=4`, `warn_missing_font=True`, `height`, `width`, `should_center=True`, `use_svg_cache=True` (not documented in zh_CN).
   - **Construction cost**: one `Text` re-writes and re-parses its SVG (~36 ms for 50 chars; `svgelements` path parsing + one `VMobjectFromSVGPath` per glyph). Identical content+style is served from a capped SVG cache from its *second* build on (~18 ms), so repeated labels are cheaper than one-off strings. `use_svg_cache=False` opts out. Unique strings (every `DecimalNumber` value) still pay the full price — for a fast text counter use `TextDecimalNumber`, which caches glyphs per value.
+  - **Rendering fast path**: a plain filled `Text` root caches flattened screen-space glyph triangles (`mapbox_earcut`) on its first eligible frame in `mob._rtm_text_tri_cache`. Frames that only apply one common world translation, parent offset, baseline shift, or root alpha submit one `AddPaintTriangles` batch per root; native `CheckPaintTriangleBatch` validates the translation in C and the cache keeps its vertex buffer alive through replay. Style/colour changes, per-glyph opacity/progress/grow, non-translation deformation, camera/projection changes, static replay, or a DLL without the exports automatically fall back to the per-glyph `AddBezierRunPacked` / `AddBezierPath` path.
 - `errs`:
   - `ImportError` on `from real_time_manim import remove_invisible_chars` — RTM does **not** export it; filter invisible chars yourself.
 - `see`: ../zh_CN/04-图形与文本/08-文本Text.md
@@ -10510,6 +10515,31 @@ class MeshMobject(Mobject):
   `RTM_AUTO_DEPTH` is off), `window/core.py` emits one `RuntimeWarning` per
   scene pointing at `MeshBatch.from_surface`; it never changes rendering.
 
+### Automatic dense `Surface` batch (2.0.14, default)
+
+`window/fast_surface.py` routes one eligible dense opaque `Surface` root through the
+mesh channel without scene-code changes (no `MeshBatch` needed):
+
+- eligibility: a top-level `Surface` with `>= MIN_FACES = 512` faces, `z_index == 0`,
+  faces directly under the root, every face 16-point, fill opacity 1, one-row uniform
+  fill, finite colours, consistent `shade_in_3d`, and (if stroked) a uniform stroke;
+  the frame must contain no other non-fixed point-bearing roots and no manual
+  `win._mesh`;
+- the batch emits per-face fill triangles plus one-pixel outline ribbons with a small
+  depth bias; fills carry per-corner Manim shading or native light; geometry is read
+  live from face arrays / a shared rigid-rotation array;
+- native `AddSurfaceMesh` projects the faces (with a grid-node fast path for parametric
+  grids) and fills the mesh buffers in place; if the export is missing, Python builds
+  the same vertices and calls `AddMesh`;
+- a rigid `Rotate` fast path (`manim/animation/rotation.py`) keeps one shared
+  `(faces, 16, 3)` array on the root (`_rtm_shared_face_points`) and rotates it in
+  place instead of rebuilding face mobjects; non-rigid/custom transforms stay on
+  `Transform`;
+- `RTM_FAST_SURFACE=0` disables the automatic path; anything ineligible keeps the
+  legacy painter (which batches faces through native `AddFaceRun` when possible).
+  Cache: `root._rtm_fast_surface` (`SurfaceData`), rebuilt when face count/identity or
+  sampled colour/stroke/shade probe changes.
+
 ### Automatic depth (`RTM_AUTO_DEPTH=1`)
 
 Opt-in prototype (2.0.3) that routes eligible `Surface` roots through the same
@@ -12277,6 +12307,7 @@ surf.set_fill_by_checkerboard(YELLOW, "#217AC8")
 
 - `resolution=(u, v)` is the face count; 32×8 = 256 faces is plenty for one object.
 - `color=` is swallowed by `Surface` — colour it after construction.
+- Dense opaque `Surface` roots (≥512 faces, uniform opaque fills, no other depth-bearing roots) are batched automatically through `window/fast_surface.py` / native `AddSurfaceMesh`; this is only a performance/correctness path, not an API change. Rigid `Rotate` keeps a shared face array. Use explicit `MeshBatch` / `MeshMobject` when you need to control geometry or mix with other 3D meshes; `RTM_FAST_SURFACE=0` disables the automatic path.
 - No self-occlusion: if the shape folds through itself, use §4.4 instead.
 
 ### 4.4 A depth-tested mesh (only when the shape needs real occlusion)

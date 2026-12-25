@@ -17,7 +17,7 @@ instance → surface → physical device → logical device
 Key constants:
 
 - swapchain format: `B8G8R8A8_UNORM`
-- MSAA: 8× on Windows, 4× on macOS/MoltenVK (a Metal limit)
+- MSAA: 4× by default on Windows, Linux and macOS/MoltenVK (`RTM_MSAA=1/2/4/8` overrides when the device supports it; Metal caps at 4×)
 - depth: `D32_SFLOAT`
 - output: 1920×1080, 60 fps default (configurable via `MLWindow(w, h, fps=)`)
 
@@ -37,9 +37,9 @@ The painter pipeline never writes depth; the mesh pipeline does. That is what le
 
 | Pipeline | Vertex layout | Depth | Used for |
 | --- | --- | --- | --- |
-| solid painter | `x,y,z,r,g,b,a` (7) | test, no write | rect/circle/line/polygon/bezier/text |
+| solid painter | `x,y,z,r,g,b,a` (7) | test, no write | rect/circle/line/polygon/bezier/text (including cached glyph triangles) |
 | textured | `x,y,z,u,v,alpha` (6) | test, no write | ImageMobject, camera frames |
-| mesh | `x,y,z,r,g,b,a` (7) | test + write | unlit `MeshBatch` |
+| mesh | `x,y,z,r,g,b,a` (7) | test + write | unlit `MeshBatch` and the automatic dense `Surface` batch |
 | lit mesh | `x,y,z,nx,ny,nz,r,g,b,a` (10) | test + write | meshes with `lit=True` |
 | post | full-screen triangle | none | bloom/tonemap |
 
@@ -50,7 +50,7 @@ Solid and textured z come from the Python paint unit's depth; mesh z is normalis
 ```text
 Render_DrawScene(...)         # after Python has submitted its commands
   ├─ replay the CMD_* list
-  ├─ PushVertex / BuildVerticesFromImageQuad
+  ├─ PushVertex / BuildVerticesFromImageQuad / BuildVerticesFromPaintTriangles
   ├─ upload solid / mesh / lit / image vertices
   └─ Tex_EndFrame()
 
@@ -70,6 +70,16 @@ Vulkan_Tick
 ```
 
 `Render_DrawScene` only builds vertices and commands; the actual GPU draw happens in `RecordCommandBuffer`. All geometry can therefore be gathered first and submitted once.
+
+## Batched fast senders
+
+`native/draw_state.c` owns the shared primitive queues and the batched entry points Python uses to avoid per-primitive calls:
+
+- `AddCircleRun` / `AddCircles` and `AddFaceRun`: collapse runs of circles or Surface faces into one crossing; `AddFaceRun` still emits one `AddBezierPath` and one `AddLineStrip` per face in submission order;
+- `AddPaintTriangles` + `CheckPaintTriangleBatch`: cached translation-only `Text` glyph triangles. `AddPaintTriangles` keeps the Python cache buffer pointer and `BuildVerticesFromPaintTriangles` expands it during replay with the current screen offset and alpha; `CheckPaintTriangleBatch` validates in C that every glyph control point moved by one common translation;
+- `AddSurfaceMesh`: projects one dense opaque `Surface` root in C (with a grid-node fast path for parametric grids) and writes the indexed mesh fill/outline buffers directly; `AddQuadMesh` fills the indexed mesh from `MeshBatch` quads without Python expansion.
+
+When an export is missing (an older DLL or a macOS dylib without it), Python falls back to the per-primitive `AddBezierRunPacked` / `AddBezierPath` or `AddMesh` path.
 
 ## Vertex buffers and synchronisation
 
@@ -130,4 +140,4 @@ Readback happens before present because the presentation engine may repurpose th
 - `native/vulkan_texture.c`: image textures and interleaved draws
 - `native/vulkan_post.c`: bloom/tonemap
 - `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`: platform entry points, readback
-- `native/readback_common.c`, `native/draw_state.c`
+- `native/readback_common.c`, `native/draw_state.c`: shared queues, batched senders, native mesh builders

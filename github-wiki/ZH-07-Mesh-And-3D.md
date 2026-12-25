@@ -39,7 +39,7 @@ batch.append_indexed(vertices, quads, colors)
 
 `MeshBatch.from_surface(surface)` 把普通 `Surface` 的面直接烘焙成索引 batch；`MeshMobject.from_surface(...)` 则把 mesh 变成场景 mobject，`shift/rotate/scale/.animate` 会真正移动它。
 
-**密集 `Surface` 快速路径（2.0.14）：** 密集 `Surface` 根对象可由 `window/fast_surface.py` 做 GPU 批量提交（`AddMesh`），刚性 `Rotate` 直接更新一整块连续面数组（`manim/animation/rotation.py`）；非刚性或自定义路径走标准 Transform。
+**密集 `Surface` 快速路径（2.0.14）：** `window/fast_surface.py` 会自动把满足条件的单个密集不透明 `Surface` 根（≥512 面、每面均匀不透明填充、可选统一描边和 3D 光照、没有带点兄弟对象且帧内没有其它带深度的根）合并成一个 GPU mesh：填充三角形 + 带微小深度偏移的 1 像素轮廓线带。native `AddSurfaceMesh` 在 C 里投影面片（参数网格走网格节点快速路径）并原地写入带索引的 mesh 缓冲；缺少该导出时 Python 构建相同顶点再通过 `AddMesh` 提交。不满足条件的曲面保留旧 painter，`RTM_FAST_SURFACE=0` 可强制走 painter。刚性 `Rotate` 保持一整块连续的 `(faces, 16, 3)` 数组（`manim/animation/rotation.py` 里的 `_rtm_shared_face_points`），不再每帧重建面对象；非刚性或自定义路径仍走标准 Transform。
 
 ## 原生索引提交
 
@@ -49,6 +49,7 @@ batch.append_indexed(vertices, quads, colors)
 AddMeshIndexed(vertex_count, x,y,z,rgba, index_count, indices)
 ```
 
+`AddQuadMesh` 在 C 里为 `MeshMobject`/显式 batch 投影带索引的 `MeshBatch` 四边形；`AddSurfaceMesh` 则是密集 `Surface` 的填充+轮廓顶点原生构建入口。两者都直接填充本帧唯一的 native mesh。
 旧路径是 6 个展开顶点；索引路径省掉重复顶点，并把容量提高到：
 
 - `MAX_MESH_VERTS = 524,288`

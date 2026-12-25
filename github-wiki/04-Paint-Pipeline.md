@@ -44,7 +44,8 @@ A "unit" is not necessarily one mobject:
 - `Text` may split into several units per glyph or line;
 - a container may be split so children of different roots interleave by depth;
 - `fixed_in_frame_mobjects` skip depth sorting and stay in screen space;
-- flat Squares / Polygons use batch emission (`_send_quad_batch` / `_send_polygon_batch`) when eligible.
+- flat Squares / Polygons use batch emission (`_send_quad_batch` / `_send_polygon_batch`) when eligible;
+- dense opaque `Surface` roots are routed to the mesh channel before the painter walk (`fast_surface.py`).
 
 ## Emitters → native command list
 
@@ -55,13 +56,15 @@ Each unit eventually calls an emitter in `render/`, appending one native command
 | rect / circle / line / ellipse | `AddRect` / `AddCircle` / ... | `CMD_*` |
 | polygon / bezier fill | `AddPolygon` / `AddBezierPath` | `CMD_POLYGON` / `CMD_BEZIER` |
 | line strip / dashed | `AddLineStripF` / `AddDashedLine` | `CMD_LINE_STRIP` / ... |
+| surface faces (legacy painter) | `AddFaceRun` → `AddBezierPath` + `AddLineStrip` per face | `CMD_BEZIER` / `CMD_LINE_STRIP` |
 | text glyph | `AddBezierRunPacked` → `AddBezierPath`, or cached translation-only triangles via `AddPaintTriangles` | `CMD_BEZIER` / `CMD_PAINT_TRIANGLES` |
 | image | `AddImageQuad` | `CMD_IMAGE` |
-| mesh | `AddMesh` / `AddMeshIndexed` / `...Lit` | separate mesh channel |
+| mesh | `AddMesh` / `AddSurfaceMesh` / `AddQuadMesh` / `AddMeshIndexed` / `...Lit` | separate mesh channel |
 
 The command list records **submission order**; native replay builds vertices in that order, preserving the painter rule that later draws cover earlier ones.
 
 For `Text`, a plain filled root caches its glyph contours as screen-space triangles once (earcut, with MSAA on the 4x target) and submits them with `AddPaintTriangles` while only a common world translation, parent offset, baseline shift, or root alpha changes; the native `CheckPaintTriangleBatch` validates translation cheaply. Any style change, per-glyph opacity/progress/grow state, non-translation deformation, camera/projection change, or DLL without the export falls back to the original per-glyph `AddBezierRunPacked` / `AddBezierPath` path.
+For a dense opaque `Surface`, `window/fast_surface.py` can bypass the painter entirely: one eligible root (≥512 faces, uniform opaque fills, optional uniform stroke and 3D shading, no point-bearing siblings and no other depth-bearing roots in the frame) is sent through the mesh channel as fill triangles plus outline ribbons; native `AddSurfaceMesh` projects the grid/faces in C. Non-eligible surfaces keep the legacy painter, where `AddFaceRun` batches many faces into one native crossing while preserving per-face order; `RTM_FAST_SURFACE=0` forces the painter.
 
 ## The static layer
 

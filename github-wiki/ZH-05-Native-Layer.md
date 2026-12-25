@@ -17,7 +17,7 @@ instance → surface → physical device → logical device
 关键常量：
 
 - swapchain 格式：`B8G8R8A8_UNORM`
-- MSAA：Windows 8×，macOS/MoltenVK 4×（Metal 上限）
+- MSAA：Windows/Linux/macOS 默认均为 4×（`RTM_MSAA=1/2/4/8` 可在设备支持时覆盖；Metal 上限 4×）
 - 深度：`D32_SFLOAT`
 - 输出：默认 1920×1080@60fps（可通过 `MLWindow(w, h, fps=)` 配置）
 
@@ -37,9 +37,9 @@ painter 管线不做深度写入，mesh 管线做；因此“mesh 先画、paint
 
 | 管线 | 顶点布局 | 深度 | 用途 |
 | --- | --- | --- | --- |
-| solid painter | `x,y,z,r,g,b,a` (7) | test，no write | rect/circle/line/polygon/bezier/text |
+| solid painter | `x,y,z,r,g,b,a` (7) | test，no write | rect/circle/line/polygon/bezier/text（含缓存字形三角形） |
 | textured | `x,y,z,u,v,alpha` (6) | test，no write | ImageMobject、相机帧 |
-| mesh | `x,y,z,r,g,b,a` (7) | test + write | 非受光 MeshBatch |
+| mesh | `x,y,z,r,g,b,a` (7) | test + write | 非受光 MeshBatch 与自动密集 Surface 批处理 |
 | lit mesh | `x,y,z,nx,ny,nz,r,g,b,a` (10) | test + write | `lit=True` 的受光网格 |
 | post | 全屏三角形 | 无 | bloom/tonemap |
 
@@ -50,7 +50,7 @@ solid 和 textured 的 z 来自 Python 的 paint unit 深度；mesh 的 z 来自
 ```text
 Render_DrawScene(...)         # Python 提交完命令后
   ├─ 回放 CMD_* 列表
-  ├─ PushVertex / BuildVerticesFromImageQuad
+  ├─ PushVertex / BuildVerticesFromImageQuad / BuildVerticesFromPaintTriangles
   ├─ 上传 solid / mesh / lit / image 顶点
   └─ Tex_EndFrame()
 
@@ -70,6 +70,16 @@ Vulkan_Tick
 ```
 
 `Render_DrawScene` 只构建顶点/命令，不真正 GPU 绘制；真正的绘制在 `RecordCommandBuffer`。这样所有几何可以先汇总，再一次性提交。
+
+## 批量快速发送入口
+
+`native/draw_state.c` 管理共享图元队列以及 Python 用来减少逐图元调用的批量入口：
+
+- `AddCircleRun` / `AddCircles` 与 `AddFaceRun`：把一批圆或 Surface 面片合并成一次 native 调用；`AddFaceRun` 仍按提交顺序为每个面片发一条 `AddBezierPath` 和一条 `AddLineStrip`；
+- `AddPaintTriangles` + `CheckPaintTriangleBatch`：缓存的纯平移 `Text` 字形三角形。`AddPaintTriangles` 保存 Python 缓存缓冲区的指针，回放时由 `BuildVerticesFromPaintTriangles` 加上当前屏幕偏移/透明度展开；`CheckPaintTriangleBatch` 在 C 里验证所有字形控制点只发生同一整体平移；
+- `AddSurfaceMesh`：在 C 里投影一个密集不透明 `Surface` 根（参数网格走网格节点快速路径），并直接写入带索引的 mesh 填充/轮廓缓冲区；`AddQuadMesh` 直接由 `MeshBatch` 四边形填充索引 mesh，无需 Python 展开。
+
+某个导出缺失时（旧 DLL 或没有该导出的 macOS dylib），Python 自动回退到逐图元的 `AddBezierRunPacked` / `AddBezierPath` 或 `AddMesh` 路径。
 
 ## 顶点缓冲与同步
 
@@ -130,4 +140,4 @@ draw solid[n1..n2) → bind texture → draw image 2
 - `native/vulkan_texture.c`：图片纹理与交错绘制
 - `native/vulkan_post.c`：bloom/tonemap
 - `native/platform.c`, `native/platform_linux.c` / `native/platform_mac.m`：平台入口、读回
-- `native/readback_common.c`, `native/draw_state.c`
+- `native/readback_common.c`, `native/draw_state.c`：共享队列、批量发送入口、native mesh 构建

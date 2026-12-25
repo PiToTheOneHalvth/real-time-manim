@@ -346,6 +346,7 @@ surf.set_fill_by_checkerboard(YELLOW, "#217AC8")
 
 - `resolution=(u, v)` is the face count; 32×8 = 256 faces is plenty for one object.
 - `color=` is swallowed by `Surface` — colour it after construction.
+- Dense opaque `Surface` roots (≥512 faces, uniform opaque fills, no other depth-bearing roots) are batched automatically through `window/fast_surface.py` / native `AddSurfaceMesh`; this is only a performance/correctness path, not an API change. Rigid `Rotate` keeps a shared face array. Use explicit `MeshBatch` / `MeshMobject` when you need to control geometry or mix with other 3D meshes; `RTM_FAST_SURFACE=0` disables the automatic path.
 - No self-occlusion: if the shape folds through itself, use §4.4 instead.
 
 ### 4.4 A depth-tested mesh (only when the shape needs real occlusion)

@@ -147,6 +147,8 @@ Three layers, cleared differently. All are transparent; the only thing to rememb
 | LaTeX / Typst formulas | content hash | `media/Tex` + `tex_cache/` | recompiling math | `clear_tex_cache()` (`dry_run=True` to preview); `restore_tex_cache` / `save_tex_cache` for a stash |
 | **text → SVG** (Pango) | sha256 of text + font + size + colour + `t2c/t2f/t2s/t2w` + line spacing + ligatures | `media/texts/<hash>.svg` | Pango layout (~2 ms/string) | `clear_media()`; `cleanup=True` deletes `media/` after every render |
 | parsed SVG → mobjects | `SVG_HASH_TO_MOB_MAP`, keyed on class/config/file | process memory | `svgelements` parse + one `VMobjectFromSVGPath` per glyph (4–20 ms/string) | process exit; `Text(use_svg_cache=False)` per object |
+| glyph triangles (runtime) | `Text._rtm_text_tri_cache` | mobject dict | per-frame CPU bezier fill/scanline AA for translation-only text | non-translation/style/progress/camera change falls back; rebuilt on next eligible root |
+| dense Surface batch | `root._rtm_fast_surface`, `root._rtm_shared_face_points` | mobject dict | per-face painter work on opaque dense `Surface` | face count/identity/probe change; `RTM_FAST_SURFACE=0` opts out |
 
 `Text` caches by default, FIFO-capped at 256 entries, and only stores from the **second** build of a
 string — one-off strings (`DecimalNumber` values) pay nothing extra; repeated labels build ~2.5×

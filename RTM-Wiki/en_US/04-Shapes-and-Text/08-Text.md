@@ -4,6 +4,8 @@ The three text classes `Text` / `MarkupText` / `Paragraph`, plus `register_font`
 
 > **`remove_invisible_chars` is not available**: the current version does not export this function from `real_time_manim` (`from real_time_manim import remove_invisible_chars` raises `ImportError` outright); if you need to strip invisible characters, filter by glyph yourself.
 
+> Performance note: a plain filled `Text` root automatically uses the cached glyph-triangle path (`AddPaintTriangles`) when only a common translation, parent offset, baseline shift or root alpha changes; per-letter animation, non-translation deformation, or frequent style/colour changes fall back to the per-glyph bezier path. Do not rebuild `Text` every frame when its content is unchanged.
+
 ## Parameters
 
 ### `Text`

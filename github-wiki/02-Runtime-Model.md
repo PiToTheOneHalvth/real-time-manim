@@ -71,8 +71,8 @@ scheduled: play → _sched (record only) → build_timeline() → FrameServer.re
 - publishes the background colour;
 - decides whether the static layer can be reused;
 - collects scene roots and computes paint order;
-- submits explicit meshes / `MeshMobject`s found in the scene;
-- hands painter primitives to the native command list.
+- builds the automatic dense `Surface` mesh when one eligible root matches (`window/fast_surface.py`), otherwise submits explicit meshes / `MeshMobject`s found in the scene;
+- hands painter primitives to the native command list; plain filled `Text` roots that only translate submit cached glyph triangles through `AddPaintTriangles`.
 
 `tick()` triggers the native `Vulkan_Tick`: record the command buffer, submit, present (or read back).
 

@@ -447,6 +447,31 @@ class MeshMobject(Mobject):
   `RTM_AUTO_DEPTH` is off), `window/core.py` emits one `RuntimeWarning` per
   scene pointing at `MeshBatch.from_surface`; it never changes rendering.
 
+### Automatic dense `Surface` batch (2.0.14, default)
+
+`window/fast_surface.py` routes one eligible dense opaque `Surface` root through the
+mesh channel without scene-code changes (no `MeshBatch` needed):
+
+- eligibility: a top-level `Surface` with `>= MIN_FACES = 512` faces, `z_index == 0`,
+  faces directly under the root, every face 16-point, fill opacity 1, one-row uniform
+  fill, finite colours, consistent `shade_in_3d`, and (if stroked) a uniform stroke;
+  the frame must contain no other non-fixed point-bearing roots and no manual
+  `win._mesh`;
+- the batch emits per-face fill triangles plus one-pixel outline ribbons with a small
+  depth bias; fills carry per-corner Manim shading or native light; geometry is read
+  live from face arrays / a shared rigid-rotation array;
+- native `AddSurfaceMesh` projects the faces (with a grid-node fast path for parametric
+  grids) and fills the mesh buffers in place; if the export is missing, Python builds
+  the same vertices and calls `AddMesh`;
+- a rigid `Rotate` fast path (`manim/animation/rotation.py`) keeps one shared
+  `(faces, 16, 3)` array on the root (`_rtm_shared_face_points`) and rotates it in
+  place instead of rebuilding face mobjects; non-rigid/custom transforms stay on
+  `Transform`;
+- `RTM_FAST_SURFACE=0` disables the automatic path; anything ineligible keeps the
+  legacy painter (which batches faces through native `AddFaceRun` when possible).
+  Cache: `root._rtm_fast_surface` (`SurfaceData`), rebuilt when face count/identity or
+  sampled colour/stroke/shade probe changes.
+
 ### Automatic depth (`RTM_AUTO_DEPTH=1`)
 
 Opt-in prototype (2.0.3) that routes eligible `Surface` roots through the same

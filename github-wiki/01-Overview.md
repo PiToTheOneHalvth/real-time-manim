@@ -66,6 +66,7 @@ real_time_manim/
     fast_surface.py    # dense Surface GPU batch + fast rigid Rotate
     recording.py       # screenshots, ffmpeg pipe, recording lifecycle
   render/              # shape/text/image emission, shading, caches
+    text/vmobject.py   # glyph emitter + cached translation-only triangle batch
 native/
   vulkan_init.c        # instance/device/swapchain/render pass/pipelines
   vulkan_draw.c        # command replay, vertex upload, command buffer recording

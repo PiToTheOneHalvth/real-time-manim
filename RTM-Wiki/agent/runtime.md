@@ -141,6 +141,7 @@ def clear_mesh(self)
   - Build one from a flat `Surface` with `MeshBatch.from_surface(surf)` (`set_shade_in_3d(False)`, `set_stroke(width=0)`); do not also `add` that Surface, the mesh replaces its painter drawing.  The bake is a world-space snapshot: camera moves follow, mobject transforms do not.  `MeshMobject.from_surface(surf)` is the scene-side form: add the mobject and `shift`/`rotate`/`.animate` it; `sync()` collects every `MeshMobject` (also nested) and merges it with this explicit batch into the frame's single mesh.
   - Limits: quads only, `MAX_MESH_VERTS = 524288` vertices (`MeshBatch.MAX_QUADS = 131072` indexed, `MAX_QUADS_LEGACY = 87381`), no per-pixel transparency sort, one native batch per frame.  `append()` raises `ValueError` past that; a builder truncates to whole quads (one `RuntimeWarning`) only if the public arrays were grown directly, so native never receives a partial quad.
   - `RTM_AUTO_DEPTH=1` is the automatic alternative for eligible `Surface` roots; it does not remove per-face `set_fill` cost.
+  - **Automatic dense `Surface` batch** (default, 2.0.14): if exactly one eligible opaque/uniform-fill `Surface` root is in the frame (≥512 faces, no extra point-bearing siblings, no other non-fixed point-bearing roots), `sync()` routes it through the mesh channel as fill triangles + one-pixel outline ribbons; `RTM_FAST_SURFACE=0` disables it. Non-eligible surfaces stay on the painter.
 - `see`: ../zh_CN/06-三维/02-三维表面.md
 
 ### `MLWindow.set_mesh_light`
@@ -286,6 +287,7 @@ def sync(self, scene, angle=0.0, only_ids=None)
 
 - `ret`: none. Publishes the frame's camera viewport and walks `scene.mobjects` (+ foreground mobjects) into native draw calls (`ClearShapes` first).
 - `notes`: `render_at` calls `evaluate` → `sync` → `tick` in that order. A custom camera overriding `capture_mobjects`/`get_frame` falls back to per-frame full-screen rasterization (`_rasterise_custom_camera`).
+  `sync()` first tries `window/fast_surface.py` for one eligible dense opaque `Surface` root (submitted as the frame's single mesh via native `AddSurfaceMesh`, or Python-built `AddMesh` if that export is missing); otherwise it uses explicit `win.set_mesh` / `MeshMobject` batches. Plain filled `Text` roots that only translate submit cached glyph triangles through `AddPaintTriangles` (validated by `CheckPaintTriangleBatch`); other text uses `AddBezierRunPacked` / `AddBezierPath`.
 - `only_ids`: internal, used by the static-layer bake — paints only the roots whose `id()` is in the set (no static quad is composited during that pass).
 
 ### Static layer (#85)
