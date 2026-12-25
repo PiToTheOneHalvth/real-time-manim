@@ -195,6 +195,10 @@ def _render_dll_call_counts(mathtex, alpha):
 
     renderer.dll.AddBezierPath = _bez
     renderer.dll.AddLineStrip = _ls
+    # Newer builds use the float-width strip when the stroke width is not an
+    # integer; the counter must see both entry points.
+    if hasattr(renderer.dll, "AddLineStripF"):
+        renderer.dll.AddLineStripF = _ls
     try:
         run_write(mathtex, alpha)
         renderer._send(mathtex)

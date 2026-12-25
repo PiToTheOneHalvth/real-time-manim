@@ -175,6 +175,11 @@ def test_plain_arrow_tip_is_not_double_drawn():
         "a plain Arrow emits %d bezier paths, expected exactly 1 (the tip) -- "
         "the label walk must skip `mob.tip`, which `_send_arrow` already drew"
         % whole.get("AddBezierPath", 0))
-    assert whole.get("AddLine", 0) == 2, (
-        "a plain Arrow emits %d AddLine, expected 2 (the shaft)"
-        % whole.get("AddLine", 0))
+    # The shaft goes through the stroke sender, which uses AddLine for
+    # historical builds and AddLineStrip / AddLineStripF for exact-width
+    # strips.  Count the shaft primitives across all three entry points.
+    shaft = sum(whole.get(name, 0)
+                for name in ("AddLine", "AddLineStrip", "AddLineStripF"))
+    assert shaft == 2, (
+        "a plain Arrow emits %d shaft line primitives (%r), expected 2"
+        % (shaft, {k: v for k, v in whole.items() if k.startswith("AddLine")}))
