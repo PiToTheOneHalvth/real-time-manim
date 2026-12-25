@@ -2,7 +2,7 @@
 
 # 09 场景类型性能基准
 
-RTM 的加速不是固定倍数。9,800 个曲面片和 10 行文字压的是完全不同的链路，和 ManimCE、ManimGL 的差距取决于哪一段是瓶颈。这一页给出三台机器上的测量：**主表是最新一次完整测量**（2026-12-25，Linux 笔记本），同时比较 RTM、ManimCE、ManimGL 三个引擎，以及每个引擎的默认与实测最优配置。后面依次是 2026-12-25 Windows 远程全量测试、同一台机器更早的 XWayland 会话、无风扇 Apple M4 Air，以及 Windows/Arc 参考表（RTM 2.0.12）——这些历史测量只含 ManimCE，保留以便对照。每张表都写明是谁除以谁。
+RTM 的加速不是固定倍数。9,800 个曲面片和 10 行文字压的是完全不同的链路，和 ManimCE、ManimGL 的差距取决于哪一段是瓶颈。这一页给出代表性负载的测量：**主表是最新一次完整测量**（2026-12-25，Linux 笔记本），同时比较 RTM、ManimCE、ManimGL 三个引擎，以及每个引擎的默认与实测最优配置。后面依次是 2026-12-25 Windows 远程全量测试、2026-12-26 Windows 严格同 GPU 全量测试、同一台机器更早的 XWayland 会话，以及 Windows/Arc 参考表（RTM 2.0.12）——这些更早的历史测量只含 ManimCE，保留以便对照。macOS（Apple Silicon）在 2.0.14 新 native 路径上**待测**。每张表都写明是谁除以谁。
 
 ## RTM vs. ManimCE vs. ManimGL
 
@@ -45,8 +45,8 @@ RTM 的加速不是固定倍数。9,800 个曲面片和 10 行文字压的是完
 
 - **对 ManimCE，图片收益最大：20.5×，叠蒙版后 37.4×**（32.26 s → 1.58 s、57.76 s → 1.55 s）。纹理只上传一次，之后由 GPU 缩放；ManimCE 的 Cairo 路径每帧在 CPU 上重画并缩放。对 ManimGL，图片行 RTM 默认快 1.4×、最优快 1.3×。
 - **密集 3D 现在端到端快于两个对手。** 9,800 面旋转 `Surface` 的完整 60 帧录制 RTM 默认 **0.64 s**（10.7 ms/帧），对比 ManimGL 默认 0.832 s / 最优 0.721 s、ManimCE 134.09 s。同编码档下 RTM `veryfast+crf23` 只需 **0.46 s**（快于 MGL 最优 0.721 s 1.6×）。显式 `MeshBatch` 走 `AddQuadMesh`，默认 0.67 s / vf23 0.44 s。旧 legacy painter 仅作为回退参考（75.94 s）。
-- **矢量随 GPU 缩放，文字和静态受编码限制。** RTM 在矢量（CE 3.0×、MGL 默认 2.1×）、密集矢量（CE 7.1×、MGL 3.8×）以及文字/静态对 CE（2.8×/2.2×）、对 MGL（默认 1.7×/5.1×）都领先。这些比例与负载和机器强相关——下面 M4 Air 上文字/静态对 CE 只有 0.77×/0.58×，因为画面很轻时快 CPU 能跑赢 GPU 录制链路。
-- **单一“RTM 快 N 倍”会误导。** README 的 1.9–2.8× 是混合 15 秒场景的范围；引用时请给出具体行、配置和机器。
+- **矢量随 GPU 缩放，文字和静态受编码限制。** RTM 在矢量（CE 3.0×、MGL 默认 2.1×）、密集矢量（CE 7.1×、MGL 3.8×）以及文字/静态对 CE（2.8×/2.2×）、对 MGL（默认 1.7×/5.1×）都领先。这些比例与负载和机器强相关；Linux 通过把编码与下一帧重叠消除编码地板，但在画面很轻、CPU 很快的机器上文字/静态的方向仍可能变化。
+- **单一“RTM 快 N 倍”会误导。** README 的 1.9–2.8× 是混合 15 秒场景的范围；数字与机器强相关，引用时请给出具体行、配置和机器。
 
 ## Windows 远程全量三引擎测试（2026-12-25，RTM 2.0.14 / PR #239）
 
@@ -115,26 +115,12 @@ Windows 上 `RTM_JOBS=auto/4` 的 FrameServer probe 与 worker 都走离屏 head
 移除了这个参数，所以 CE 的图片两行在任何系统上都会失败；harness 给 CE 侧固定 Pillow 11.3.0。RTM
 不受影响——Pillow 只用于关键帧和预览滑条。
 
-## 第二台机器：macOS M4（默认设置，历史测量，仅 ManimCE）
+## macOS（Apple Silicon）— 待测
 
-同一套脚本（`scripts/bench/`）、同样的负载，2026-12-03 在 MacBook Air M4 上测得（10 核 CPU、10 核 GPU、16 GB、无风扇、电池供电），macOS 27.3、MoltenVK 1.4.2、Python 3.12。这些数字早于密集 `Surface` 自动 GPU 路径，所以其中「曲面 — painter」是旧的逐面路线，不是今天的默认：
-
-| 行 | RTM 默认 | ManimCE 0.21 默认 | CE 默认 ÷ RTM 默认 |
-| --- | ---: | ---: | ---: |
-| 矢量 | 12 ms/帧 | 16 ms/帧 | **1.33×** |
-| 密集矢量 | 47 ms/帧 | 69 ms/帧 | **1.47×** |
-| 文字 | 13 ms/帧 | 10 ms/帧 | **0.77×** |
-| 静态背景 | 12 ms/帧 | 7 ms/帧 | **0.58×** |
-| 图片 | 10 ms/帧 | 90 ms/帧 | **9.0×** |
-| 图片 + 蒙版 | 10 ms/帧 | 165 ms/帧 | **16.5×** |
-| 曲面 — painter | 1,293 ms/帧 | 1,885 ms/帧 | **1.46×** |
-| 曲面 — mesh | 10.2 ms/帧 | — | — |
-
-哪些结论能跨机器，哪些不能：
-
-- **GPU 密集的行，数量级能跨机器。** 图片保持 9–16×，旧 painter 约 1.5×，密集矢量约 1.5×。新的密集 `Surface` 默认行与 M4 的旧 painter 行不可直接比较，因为自动 GPU 批处理是后来才加入的。
-- **轻负载行的方向不能跨机器。** 在这台 Mac 上，文字的帧率只有 CE 的 **77%**、静态背景只有 **58%**（13 vs 10、12 vs 7 ms/帧）。两者都被“回读并编码一帧 1080p”的固定成本主导；M4 编码 H.264 足够快，而 Cairo 的 CPU 绘制完全不需要回读，于是反超。
-- **绝对值更不能跨机器。** RTM 每一行都比参考笔记本快（矢量 27 → 12 ms/帧），但 CE 在轻负载上提升更多（静态 20 → 7 ms/帧）。
+**状态：待测 / pending test。** macOS 还没有用 2.0.14 的新 native 快速路径重新测过。现有 macOS `vulkan_core.dylib`
+早于这次新增的 native 导出，缺失的批量加速和文字三角形入口会自动回退到 Python/bezier 路径；要刷新本页需要在 macOS
+上重编 dylib，再在 Apple Silicon 上运行 `scripts/bench/run_bench.py --platform mac ...`。在完成这次测试前，本页不引用
+旧 macOS 数字作为 2.0.14 的成绩。
 
 ## Windows 参考表（RTM 2.0.12，历史测量，仅 ManimCE）
 
@@ -174,14 +160,14 @@ Python 3.12.4，2026-11）。两列都是**默认设置**；比例是 **ManimCE 
 
 ## 测试方法
 
-- **机器**：主表是 16 核 Intel Core Ultra 7 356H + Arc/PTL 核显笔记本上的 Linux/X11（`DISPLAY=:1`，ManimGL 走硬件 OpenGL），Python 3.14.10、ffmpeg 9.0.2、`real-time-manim` 2.0.14（PR #239）、ManimCE 0.21.0、ManimGL 1.7.2。2026-12-25 Windows 表是单独一台远程 Windows 11 机器（AMD Ryzen、Radeon 集显 + RTX 5080）；历史 Windows 2.0.12 和 M4 表保留在下方。
+- **机器**：主表是 16 核 Intel Core Ultra 7 356H + Arc/PTL 核显笔记本上的 Linux/X11（`DISPLAY=:1`，ManimGL 走硬件 OpenGL），Python 3.14.10、ffmpeg 9.0.2、`real-time-manim` 2.0.14（PR #239）、ManimCE 0.21.0、ManimGL 1.7.2。2026-12-25 Windows 表是单独一台远程 Windows 11 机器（AMD Ryzen、Radeon 集显 + RTX 5080）；历史 Windows 2.0.12 表保留在下方；macOS 待测。
 - **脚本**：仓库里的 `scripts/bench/`——表中每一行对应的场景类型、图片和曲面用例，可在别的机器上重跑。ManimGL 用同样的场景写法和本地基准目录里的配置（`mgl_config_default/fast/vf.yml`）驱动：`fast` 候选换用 `libx264rgb` + `pixel_format=rgb32`，`vf` 加 `ffmpeg -preset veryfast`。
 - **版本**：主表、2026-12-25 Windows 表和 2026-12-26 Windows 同 GPU 表都是 `real-time-manim` 2.0.14（PR #239 代码）；历史 Windows 参考表是 2.0.12。2026-12-26 那次对每个 RTM 子进程设置 `RTM_VULKAN_DEVICE=integrated`，让 Vulkan 与 ManimGL 的 OpenGL 上下文共用 AMD Radeon 集显。ManimCE 0.21.0（Cairo）和 ManimGL 1.7.2 来自同一份源码树。Linux 的 CE 侧固定 Pillow 11.3.0。
 - **负载**：1920×1080 @ 60 fps，240 帧（4.0 秒），单进程；关闭 ManimCE 的缓存（`disable_caching`），RTM 使用正常的进程内缓存。每个引擎使用相同的图形、字体、颜色和 updater，只有渲染器不同。
 - **录制**：RTM 用 `fast_record_scene`（隐藏窗口，逐帧读回 → ffmpeg）；ManimCE 用 `Scene.render`（Cairo → PyAV）；ManimGL 用其正常 file writer。都以相同分辨率、帧率编码 H.264（MGL `fast` 候选为 `libx264rgb`）。
 - **运行次数**：4 秒行把同一负载的各配置交替背靠背执行，取 2 次中位数；20 秒行跑 1 次。其他任务在跑时，笔记本上较轻的场景波动可达 2–3×，单行数字应视为量级参考。
 - **曲面**：三个引擎都用完整 60 帧片段墙钟时间（构建 + 渲染 + 编码写文件，排除模块 import），3 次重复，同一套 harness。RTM 默认密集 `Surface` 0.64 s，`veryfast+crf23` 0.46 s；`MeshBatch` 默认 0.67 s / vf23 0.44 s；legacy painter 75.94 s。CE 是一次完整 `manim -qh` 60 帧（134.09 s）。ManimGL 是 3 次完整 60 帧同几何 `MGLSurf` 渲染：默认 0.832 s、fast 0.789 s、vf 最快 0.721 s。RTM 自动 GPU 批处理保留逐角 3D 光照和亚像素描边（索引化填充 + LINE_LIST 线框一次提交）；透明/渐变面、混合光照、场景里还有其它 3D 普通几何体、或少于 512 面的 `Surface` 回退到原来的精确 painter；需要去掉描边/光照时仍可显式使用 `MeshBatch`。
-- **历史表**：XWayland/M4/Windows 三节是早于自动密集 `Surface` 路径的旧 ManimCE 测量；其中的 painter/mesh 行是历史基线，不代表今天的默认路径。
+- **历史表**：XWayland 和 Windows 2.0.12 两节是早于自动密集 `Surface` 路径的旧 ManimCE 测量；其中的 painter/mesh 行是历史基线，不代表今天的默认路径。macOS 在完成新一轮 Apple Silicon 测试前标为待测。
 
 ## 边界与注意
 

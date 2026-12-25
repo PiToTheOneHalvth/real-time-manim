@@ -2,7 +2,7 @@
 
 # 09 Performance by Scene Type
 
-RTM is not uniformly N× faster. A scene made of 9,800 surface faces and a scene made of 10 labels stress different parts of the stack, and the gap against ManimCE and ManimGL depends on which part dominates. This page measures one representative workload per scene type on three machines: the **main table** is the latest full run on the Linux laptop (2026-12-25) with all three engines — RTM, ManimCE and ManimGL — and each engine's default and measured best configuration. It is followed by the 2026-12-25 Windows remote full run, the earlier XWayland run on the same laptop, a fanless Apple M4 Air and the Windows/Arc reference table (RTM 2.0.12); those historical runs are ManimCE-only and are kept for continuity. Every table states which number is divided by which.
+RTM is not uniformly N× faster. A scene made of 9,800 surface faces and a scene made of 10 labels stress different parts of the stack, and the gap against ManimCE and ManimGL depends on which part dominates. This page measures one representative workload per scene type. The **main table** is the latest full run on the Linux laptop (2026-12-25) with all three engines — RTM, ManimCE and ManimGL — and each engine's default and measured best configuration. It is followed by the 2026-12-25 Windows remote full run, the 2026-12-26 strict same-GPU Windows full run, the earlier XWayland run on the same laptop and the Windows/Arc reference table (RTM 2.0.12); those earlier historical runs are ManimCE-only and kept for continuity. macOS (Apple Silicon) is **pending a fresh run (待测)** with the 2.0.14 native paths. Every table states which number is divided by which.
 
 ## RTM vs. ManimCE vs. ManimGL
 
@@ -47,8 +47,8 @@ are the median of 3 full 60-frame clip recordings (construct + render + encode +
 
 - **Images are the biggest win against ManimCE: 20.5×, and 37.4× with the scrim** (32.26 s → 1.58 s and 57.76 s → 1.55 s). A texture uploads once and the GPU scales it; ManimCE's Cairo path redraws and rescales the image on the CPU every frame while it grows. The alpha scrim is free after its first upload, so adding a second full-screen layer costs almost nothing. Against ManimGL the same rows are closer: RTM is 1.4× faster at default and 1.3× at best on the image rows.
 - **Dense 3D is now faster than both engines end-to-end.** The automatic GPU batch handles the 9,800-face rotating `Surface` in **0.64 s for the full 60-frame clip** (10.7 ms/frame), versus ManimGL default 0.832 s / best 0.721 s and ManimCE 134.09 s. On the same encoding tier, RTM `veryfast+crf23` takes **0.46 s** (MGL best 0.721 s, 1.6× slower). The explicit `MeshBatch` route drops outlines/lighting through `AddQuadMesh` and takes 0.67 s default / 0.44 s vf23. The old legacy painter is kept only as a fallback reference (75.94 s).
-- **Vector work scales with the GPU; text and static scenes are encode-bound.** RTM leads both competitors on vector (3.0× CE, 2.1× ManimGL default) and dense vector (7.1× CE, 3.8× ManimGL), and on text/static against CE (2.8×/2.2×) and ManimGL (1.7×/5.1× default). Those ratios are workload- and machine-specific — on the M4 Air below, text and static are **0.77×** and **0.58×** CE because a fast CPU can beat the GPU recorder when there is little to draw. Linux removes that floor by overlapping encoding with the next frame, but the sign still depends on the machine.
-- **A single number for "RTM is faster" is misleading.** The README's 1.9–2.8× is a range for mixed 15-second scenes. Per-row numbers are machine-specific (the M4 mix below still averages ~2×, but its light rows invert), so quote the row, the configuration and the machine, not one multiplier.
+- **Vector work scales with the GPU; text and static scenes are encode-bound.** RTM leads both competitors on vector (3.0× CE, 2.1× ManimGL default) and dense vector (7.1× CE, 3.8× ManimGL), and on text/static against CE (2.8×/2.2×) and ManimGL (1.7×/5.1× default). Those ratios are workload- and machine-specific. Linux removes the encode floor by overlapping encoding with the next frame, but on a machine with little to draw and a fast CPU the text/static sign can still differ.
+- **A single number for "RTM is faster" is misleading.** The README's 1.9–2.8× is a range for mixed 15-second scenes. Per-row numbers are machine-specific, so quote the row, the configuration and the machine, not one multiplier.
 
 ## Windows remote full 3-engine run (2026-12-25, RTM 2.0.14 / PR #239)
 
@@ -120,35 +120,13 @@ One dependency note from that run: ManimCE 0.21's image path calls
 regardless of OS. The harness pins Pillow 11.3.0 for CE. RTM is unaffected — it uses Pillow only for
 keyframes and the preview bar.
 
-## A second machine: macOS M4 (default settings, historical ManimCE-only run)
+## macOS (Apple Silicon) — pending test (待测)
 
-The same harness (`scripts/bench/`), the same workloads, measured 2026-12-03 on a MacBook Air M4
-(10-core CPU, 10-core GPU, 16 GB, fanless, battery), macOS 27.3, MoltenVK 1.4.2, Python 3.12.
-These figures predate the automatic GPU dense-Surface path, so its "Surface — painter" row is the old
-face-by-face route, not today's default:
-
-| Row | RTM default | ManimCE 0.21 default | CE default ÷ RTM default |
-| --- | ---: | ---: | ---: |
-| Vector | 12 ms/f | 16 ms/f | **1.33×** |
-| Dense vector | 47 ms/f | 69 ms/f | **1.47×** |
-| Text | 13 ms/f | 10 ms/f | **0.77×** |
-| Static backdrop | 12 ms/f | 7 ms/f | **0.58×** |
-| Image | 10 ms/f | 90 ms/f | **9.0×** |
-| Image + scrim | 10 ms/f | 165 ms/f | **16.5×** |
-| Surface — painter | 1,293 ms/f | 1,885 ms/f | **1.46×** |
-| Surface — mesh | 10.2 ms/f | — | — |
-
-What travels and what does not:
-
-- **The order of magnitude travels for GPU-bound rows.** Images stay at 9–16×, the old painter at
-  ~1.5×, dense vector at ~1.5×. The dense-Surface default row is not comparable to the M4's old
-  painter row because the automatic GPU batch landed later.
-- **The sign does not travel for light rows.** Text and static backdrop run at **77 % and 58 % of
-  CE's frame rate** on this Mac (13 vs 10 and 12 vs 7 ms/frame). Both are dominated by the fixed
-  cost of reading back and encoding a 1080p frame; the M4 encodes H.264 fast enough that Cairo's
-  CPU drawing — which needs no readback at all — wins.
-- **Absolute numbers travel even less.** RTM was faster on every row than on the reference laptop
-  (vector 27 → 12 ms/f), but CE gained more on the light rows (static 20 → 7 ms/f).
+**Status: 待测 / pending test.** macOS has not yet been re-measured with the 2.0.14 native fast paths. The existing macOS
+`vulkan_core.dylib` predates the new native exports, so missing batching helpers and the text-triangle entry fall back to
+the Python/bezier paths automatically; a fresh benchmark requires rebuilding the dylib on macOS and running
+`scripts/bench/run_bench.py --platform mac ...` on Apple Silicon. This page does not quote older macOS figures for 2.0.14
+until that run is available.
 
 ## The Windows reference table (RTM 2.0.12, historical ManimCE-only run)
 
@@ -189,14 +167,14 @@ The surface row is from the 2026-12-25 measurement (full 60-frame clip); the rem
 
 ## Method
 
-- **Machine**: the main table is Linux/X11 on the 16-core Intel Core Ultra 7 356H + Arc/PTL iGPU laptop (`DISPLAY=:1`, hardware OpenGL for ManimGL), Python 3.14.10, ffmpeg 9.0.2, `real-time-manim` 2.0.14 (PR #239), ManimCE 0.21.0 and ManimGL 1.7.2. The Windows 2026-12-25 table is a separate remote Windows 11 machine (AMD Ryzen, Radeon iGPU + RTX 5080); the historical Windows 2.0.12 and macOS M4 tables are kept below.
+- **Machine**: the main table is Linux/X11 on the 16-core Intel Core Ultra 7 356H + Arc/PTL iGPU laptop (`DISPLAY=:1`, hardware OpenGL for ManimGL), Python 3.14.10, ffmpeg 9.0.2, `real-time-manim` 2.0.14 (PR #239), ManimCE 0.21.0 and ManimGL 1.7.2. The Windows 2026-12-25 table is a separate remote Windows 11 machine (AMD Ryzen, Radeon iGPU + RTX 5080); the historical Windows 2.0.12 table is kept below; macOS is pending retest (待测).
 - **Harness**: `scripts/bench/` in the repository — the scene-type, image and surface cases behind every row, so the table can be re-run on another machine. ManimGL is driven through the same scene spellings and config files (`mgl_config_default/fast/vf.yml` in the local benchmark workspace); its `fast` candidate swaps to `libx264rgb` + `pixel_format=rgb32`, and `vf` adds `ffmpeg -preset veryfast`.
 - **Versions**: the main table, the 2026-12-25 Windows table and the 2026-12-26 Windows same-GPU table are `real-time-manim` 2.0.14 (PR #239 code); historical Windows reference is 2.0.12. The 2026-12-26 run sets `RTM_VULKAN_DEVICE=integrated` for every RTM child process so Vulkan and ManimGL's OpenGL context share the AMD Radeon iGPU. ManimCE 0.21.0 (Cairo) and ManimGL 1.7.2 from the same source tree. The Linux CE side pins Pillow 11.3.0: ManimCE 0.21 calls `Image.fromarray(..., mode=...)`, which Pillow 13 removed, so image rows fail on 13 regardless of OS.
 - **Workloads**: 1920×1080 @ 60 fps, 240 frames (4.0 s), single process; ManimCE caching is disabled (`disable_caching`), RTM runs with its normal in-process caches. Each side runs the same shapes, fonts, colours and updaters; only the renderer differs.
 - **Recording**: RTM uses `fast_record_scene` (hidden window, per-frame readback → ffmpeg); ManimCE uses `Scene.render` (Cairo → PyAV); ManimGL uses its normal file writer. All encode H.264 (or `libx264rgb` in the MGL `fast` candidate) at the same resolution and frame rate.
 - **Runs**: the 4 s rows interleave the candidates of one workload back to back in alternating order and report the median of 2 runs; the 20 s row is one run. Spread on a laptop can reach 2–3× for the lighter scenes when other work is running, so treat a single row as indicative rather than exact.
 - **Surface**: all engines are timed by full 60-frame clip wall time (construct + render + encode + write, module import excluded) with 3 reps, using the same harness. RTM default dense-`Surface` is 0.64 s (median of 3) and 0.46 s with `veryfast+crf23`; `MeshBatch` is 0.67 s default / 0.44 s vf23; legacy painter is 75.94 s. CE's figure is one full 60-frame `manim -qh` render of `CESurf` (134.09 s). ManimGL's Surface run is 3 full 60-frame renders of the same-geometry `MGLSurf` scene: default median 0.832 s, fast 0.789 s, vf best 0.721 s. RTM's automatic GPU batch preserves Manim's per-corner 3D shading and subpixel outlines (indexed fill + LINE_LIST wires in one batch); it falls back to the exact legacy painter for transparent/gradient faces, mixed shading, non-uniform geometry with other 3D roots, or fewer than 512 faces. The explicit `MeshBatch` path remains for scenes that can drop outlines/lighting.
-- **Historical tables**: the XWayland/M4/Windows sections are older ManimCE-only runs before the automatic dense-Surface path; their painter/mesh rows are kept as historical baselines, not as today's default.
+- **Historical tables**: the XWayland and Windows 2.0.12 sections are older ManimCE-only runs before the automatic dense-Surface path; their painter/mesh rows are kept as historical baselines, not as today's default. macOS is marked pending test (待测) until a fresh Apple Silicon run is available.
 
 ## Caveats
 

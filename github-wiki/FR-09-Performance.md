@@ -1,62 +1,43 @@
 > [English](09-Performance) · [简体中文](ZH-09-Performance) · [繁體中文](TW-09-Performance) · [日本語](JA-09-Performance) · [한국어](KO-09-Performance) · [हिन्दी](HI-09-Performance) · [Español](ES-09-Performance) · [Português](PT-09-Performance) · **Français** · [Deutsch](DE-09-Performance) · [Русский](RU-09-Performance)
 
-> Le tableau de performances de cette page est l'ancienne version à 2 colonnes. Le tableau principal actuel en a 4 (RTM par défaut / CE par défaut / RTM optimal / CE optimal) ; la version anglaise [English](09-Performance) et l'arbre source font foi.
-
 # 09 Performance par type de scène
 
-RTM n'est pas N× plus rapide de façon uniforme. Une scène de 9 800 faces de surface et une scène de 10 étiquettes n'écrasent pas les mêmes parties du stack, et l'écart face à ManimCE dépend de la partie qui domine. Cette page mesure une charge représentative par type de scène, sur la même machine.
+Dernière mise à jour : 2026-12-26. RTM n’est pas uniformément N× plus rapide ; les derniers runs complets à trois moteurs sont Linux/X11 (2026-12-25) et Windows sur GPU identique (2026-12-26, iGPU AMD Radeon). macOS reste à tester.
 
-## RTM vs. ManimCE
+## Linux/X11, run complet à trois moteurs (2026-12-25)
 
-| Type de scène | Charge (4 s @ 1080p60) | ManimCE 0.21 | RTM 2.0.12 | Accélération |
-| --- | --- | ---: | ---: | ---: |
-| Primitives vectorielles | 120 carrés en rotation + 2 étiquettes | 10.1 s · 42 ms/img | 6.6 s · 27 ms/img | **1.5×** |
-| Vectoriel dense | 800 cercles en rotation | 44.3 s · 184 ms/img | 32.7 s · 136 ms/img | **1.4×** |
-| Texte | 10 étiquettes avec updaters | 6.9 s · 29 ms/img | 5.6 s · 23 ms/img | **1.2×** |
-| Fond statique | 1 200 carrés + 8 étiquettes, un rotor | 4.8 s · 20 ms/img | 3.4 s · 14 ms/img | **1.4×** |
-| Image | fixe 1600×900, croissance lente | 44.9 s · 187 ms/img | 3.3 s · 14 ms/img | **14×** |
-| Image + scrim | image + scrim alpha 480×270 | 83.4 s · 347 ms/img | 2.6 s · 11 ms/img | **32×** |
-| Surface dense — painter | 9 800 faces, 60 images | 4.5 s/image | 3.2 s/image | **1.4×** |
-| Surface dense — mesh | mêmes faces via `MeshBatch` | 4.5 s/image | 2.5 ms/image | **~1 800×** |
+| Scène | RTM défaut (meilleur) | CE défaut / meilleur | MGL défaut / meilleur | Gain défaut |
+| --- | ---: | ---: | ---: | ---: |
+| Vector / 4 s | 2.280 (2.280) | 6.835 / 6.790 | 4.736 / 4.214 | CE 3.00× · MGL 2.08× | CE 2.98× · MGL 1.85× |
+| Dense vector / 4 s | 3.510 (3.510) | 24.775 / 24.545 | 13.197 / 13.161 | CE 7.06× · MGL 3.76× | CE 6.99× · MGL 3.75× |
+| Text / 4 s | 1.780 (1.780) | 5.020 / 5.020 | 3.064 / 2.830 | CE 2.82× · MGL 1.72× | CE 2.82× · MGL 1.59× |
+| Static / 4 s | 1.730 (1.730) | 3.790 / 3.790 | 8.889 / 8.544 | CE 2.19× · MGL 5.14× | CE 2.19× · MGL 4.94× |
+| Image / 4 s | 1.575 (1.575) | 32.255 / 32.050 | 2.194 / 2.045 | CE 20.48× · MGL 1.39× | CE 20.35× · MGL 1.30× |
+| Image + scrim / 4 s | 1.545 (1.545) | 57.760 / 57.670 | 2.279 / 1.971 | CE 37.39× · MGL 1.48× | CE 37.33× · MGL 1.28× |
+| Heavy / 20 s | 16.250 (12.900) | 122.480 / 120.930 | 56.848 / 56.848 | CE 7.54× · MGL 3.50× | CE 9.37× · MGL 4.41× |
 
-Les six premières lignes sont des enregistrements complets de 240 images (médiane de 3 passes). Les deux dernières sont le coût par image sur un clip de 60 : CE en 1080p60 complet, RTM via `FrameServer`.
+Surfaces (clip complet de 60 images): RTM défaut 0,64 s (vf23 0,46 s), MeshBatch 0,67 s (vf23 0,44 s), MGL défaut 0,832 s / meilleur 0,721 s, CE 134,09 s.
 
-## Lire le tableau
+## Windows sur GPU identique, run complet (2026-12-26, iGPU AMD Radeon)
 
-- **Les images sont la plus grosse gagne 2D.** Une texture monte une fois et le GPU la met à l'échelle ; le chemin Cairo de ManimCE redessine et re-échelle l'image sur le CPU à chaque image de sa croissance. Le scrim alpha devient gratuit après sa première montée, donc ajouter une pleine couche d'écran ne coûte presque rien.
-- **Le 3D dense dépend du chemin, pas du moteur.** À 9 800 faces, le chemin painter de RTM ne gagne que ~1,4× sur CE, parce que les deux remplissent des polygones sur le CPU. Le vrai saut vient de `MeshBatch` / `MeshMobject`, qui remet la même géométrie au tampon de profondeur GPU — c'est la ligne à ~1 800×. Pour des milliers de faces, prenez le chemin maillage.
-- **Vectoriel, statique et texte sont limités CPU des deux côtés**, d'où 1,2–1,5× d'écart. La couche statique rend le redessin de RTM quasi gratuit, mais cairo est déjà rapide quand rien ne bouge ; les images texte sont dominées par la rastérisation sur les deux moteurs, et le cache texte aide la construction, pas la rastérisation par image.
-- **Un chiffre unique pour « RTM est plus rapide » égare.** Le 1.9–2.8× du README est une plage pour scènes mixtes de 15 s ; ici les charges sont uniformes, donc les lignes 2D simples tombent à 1,2–1,5× tandis que les lignes image et maillage sont bien au-dessus.
+Avec `RTM_VULKAN_DEVICE=integrated`, Vulkan (RTM) et OpenGL (ManimGL) utilisent le même iGPU AMD Radeon : 1429,5 s, 0 erreur (DONE_OK).
 
-## Avant / après les optimisations
+| Ligne | RTM défaut | RTM meilleur | CE défaut / meilleur | MGL défaut / meilleur |
+| --- | ---: | ---: | ---: | ---: |
+| Vector / 4 s | 2.775 | 2.775 | 5.205 / 5.205 | 3.101 / 2.910 |
+| Dense vector / 4 s | 4.790 | 4.200 | 19.915 / 19.915 | 9.514 / 9.466 |
+| Text / 4 s | 2.240 | 2.240 | 3.980 / 3.980 | 2.385 / 2.319 |
+| Static / 4 s | 2.130 | 2.130 | 2.805 / 2.805 | 5.434 / 5.374 |
+| Image / 4 s | 1.575 | 1.565 | 27.740 / 27.740 | 1.801 / 1.589 |
+| Image + scrim / 4 s | 1.705 | 1.675 | 52.140 / 51.800 | 1.833 / 1.674 |
+| Heavy / 20 s | 22.080 | 12.240 | 98.010 / 98.010 | 41.728 / 41.728 |
 
-Voici les gains internes qui ont produit les chiffres ci-dessus (issus des journaux d'optimisation ; pas tous re-mesurés aujourd'hui) :
+## macOS (Apple Silicon) — à tester (待测)
 
-| Optimisation | Charge | Avant | Après |
-| --- | --- | ---: | ---: |
-| cuisson de la couche statique | 1 200 formes fixes + un rotor | 160 ms/image de redessin | un quad par image |
-| cache texture d'image | 8 images invisibles 1600×900 | 82 ms/image (67 ms d'image) | ~15 ms/image de base |
-| reconstruction de `Text` | étiquette de 50 caractères, 2e construction | 36 ms | 18 ms |
-| construction de batch indexé | 18 432 quads, vue inchangée | 13.4 ms | 0.04 ms (cache) |
-| `MeshMobject` éclairé | tour de 9 800 faces en orbite | 3.4–4.2 s/image | 38–41 ms/image |
-| cuisson de maillage | 9 800 faces | 0.50 s | 0.137 s |
-
-Les deux premières lignes sont des coûts par image et grossissent avec la durée du clip. `Text` et le batch indexé sont des coûts de construction uniques ; la ligne `MeshMobject` éclairé est par image ; la cuisson du maillage n'arrive qu'une fois.
+**Statut : à tester (待测).** Les nouveaux chemins natifs 2.0.14 n’ont pas encore été remesurés sur macOS. Un ancien `vulkan_core.dylib` retombe automatiquement sur les chemins Python/Bezier pour les exports manquants ; pour actualiser, reconstruire le dylib sur macOS puis lancer `run_bench.py --platform mac`.
 
 ## Méthode
 
-- **Machine** : Intel Core Ultra 7 356H (16C), GPU intégré Intel Arc, 31.4 Go RAM, Windows 11 26200, Python 3.12.4.
-- **Versions** : `real-time-manim` 2.0.12, ManimCE 0.21.0 (Cairo), même arbre source.
-- **Charges** : 1920×1080 @ 60 fps, 240 images (4,0 s), un processus ; cache ManimCE désactivé (`disable_caching`), RTM tourne avec ses caches normaux en processus. Les deux côtés utilisent mêmes formes, polices, couleurs et updaters ; seul le moteur diffère.
-- **Enregistrement** : RTM avec `fast_record_scene` (fenêtre cachée, lecture par image → pipe ffmpeg) ; ManimCE avec `Scene.render` (Cairo → PyAV). Les deux encodent du H.264 à même résolution et cadence.
-- **Passes** : trois par charge ; le tableau donne la médiane. Sur ce portable, les charges légères peuvent varier de 2–3× quand d'autres tâches tournent ; prenez une ligne comme indicative, pas comme exacte.
-- **Surfaces** : les temps painter et `MeshBatch` de RTM viennent de `FrameServer.render_frame` (sans encodage, médiane de 3) ; les 4.5 s/image de CE sont un rendu unique complet de 60 images. Cela désavantage un peu RTM (son chiffre exclut l'encodage) et c'est le choix prudent.
+Lignes 4 s : médiane de 2 runs, ligne 20 s : 1 run ; surfaces : médiane de 3 captures complètes de 60 images par moteur. Import exclu, construction + rendu + encodage + écriture inclus. Surfaces même GPU : RTM défaut 0,680 s / vf23 0,600 s, MeshBatch 0,500/0,440 s, MGL défaut 0,692 s / vf 0,675 s, CE 118,630 s.
 
-## Réserves
-
-- Les résultats dépendent de la charge. Densité géométrique, transparence ou volume de texte différents déplacent les chiffres le long des mêmes axes.
-- Les deux moteurs ne produisent pas des images identiques au byte près (antialiasing, MSAA et rastérisation du texte diffèrent) ; ceci est donc une comparaison de débit, pas un pixel-diff.
-- Les horloges du portable et la bande passante du GPU intégré varient avec la thermique ; remesurez sur la machine cible avant de citer un chiffre.
-- `jobs=N` n'est pas dans ce tableau : il échange le lancement de processus et l'overhead d'encodage contre des images parallèles, et sert aux longues scènes, pas aux clips de 4 s.
-
-> Les étages de cache derrière ces chiffres sont décrits dans [08 Caches, performance et limites](FR-08-Caching-and-Limits).
+> Full details: [09 Performance by Scene Type](09-Performance) · [ZH-09-Performance](ZH-09-Performance).
