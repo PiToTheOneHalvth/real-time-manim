@@ -202,15 +202,20 @@ record_scene(MyScene, "live.mp4", device="discrete")    # by type
 
 **Configurable output.** `MLWindow`, `FrameServer` and the recorders accept sizes and frame rates
 beyond 1920×1080 @ 60 fps: any even dimensions from 320 to 7680 (up to 33.2 M pixels) and integer
-rates from 1 to 240 are accepted, with a warning outside the tested matrix. The 1920×1080 @ 60
-default stays byte-identical. `RTM_RESOLUTION` and `RTM_FPS` set process-wide defaults.
+rates from 1 to 240 are accepted, with a warning outside the tested matrix. The default stays
+1920×1080 @ 60 fps; `RTM_RESOLUTION` and `RTM_FPS` set process-wide defaults.
 
-**Faster rendering and recording.** Moving text and images take native senders and glyph fast
-paths; `jobs=N` workers keep the frame grid identical to a single pass; hidden fast-record skips
-window presentation and uses zero-copy readback where available; dense `Surface` roots can be
-GPU-batched, and rigid `Rotate` on a dense `Surface` updates one contiguous face array. On the
-9,800-face Surface benchmark, the GPU-batched path renders 60 frames in ~0.6 s (9.7 ms/frame)
-against 0.729 s for ManimGL and 133.5 s for ManimCE.
+**Faster rendering and recording.** Dense opaque `Surface` roots are batched into one GPU mesh
+(`window/fast_surface.py` + native `AddSurfaceMesh`), and rigid `Rotate` on a dense `Surface`
+updates one contiguous face array. On the 9,800-face 60-frame benchmark, RTM renders in **0.64 s**
+(Linux) / **0.68 s** (strict same-GPU Windows) with the default encoder and **0.46 s** / **0.60 s**
+with `veryfast+crf23`, against ManimGL best 0.721 s / 0.675 s and ManimCE 134.09 s / 118.63 s.
+Plain translation-only `Text` roots cache glyph triangles (`AddPaintTriangles` /
+`CheckPaintTriangleBatch`) with automatic fallback to the bezier emitter; strict same-GPU Windows
+4 s text runs in **2.240 s** vs ManimGL default 2.385 s / best 2.319 s and ManimCE 3.980 s.
+Images keep GPU texture/quad caches; `jobs=N` workers keep the frame grid identical to a single
+pass; hidden fast-record skips window presentation and uses zero-copy readback where available;
+MSAA defaults to 4× on every platform (`RTM_MSAA` overrides).
 
 **FramePreview redesigned.** Both `controls="slider"` and `controls="input"` share a compact 64 px
 hard-edged monochrome bar: pure black/white/grey, square corners, a square scrubber thumb, uppercase
@@ -222,7 +227,8 @@ and Linux share the layout.
 nested submobjects are removed with their remover; 3D fixed-in-frame overlays flush before the
 viewport swap; sub-pixel Write outlines and zero-length/disconnected stroke subpaths stay
 continuous; `MoveToTarget` works without an explicit `.target`; `TextDecimalNumber.text` follows
-`set_value`; malformed inputs are handled without crashes.
+`set_value`; `set_fill_by_checkerboard([c1, c2])` keeps Manim's legacy per-face gradient
+behaviour instead of raising on the fast path; malformed inputs are handled without crashes.
 
 **Verification.** CI builds the native libraries on Linux (X11/XCB, with a headless Xvfb + Mesa
 lavapipe runtime smoke), Windows (MSVC + export checks) and macOS (dylib + wheel). The Linux
