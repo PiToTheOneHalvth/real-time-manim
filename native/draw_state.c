@@ -62,6 +62,21 @@ static DrawCmd *g_draw_cmds = g_draw_cmds_floor;
 static uint32_t g_draw_cmds_capacity = RTM_DRAW_CMDS_FLOOR;
 static int g_draw_cmd_count = 0;
 
+/* Pre-triangulated text fill batches (screen pixel x,y,r,g,b,a per vertex):
+   Python caches glyph triangles and submits one small batch per Text root.
+   The batch keeps the caller's buffer pointer instead of copying every vertex
+   each frame; the Python side keeps the cached array alive until the next
+   sync, and Render_DrawScene expands the batch in submission order. */
+typedef struct {
+    const float *verts;
+    int count;
+    float dx, dy;
+    float alpha_mul;
+} PaintTriBatch;
+#define PAINT_TRI_BATCH_MAX 8192
+static PaintTriBatch g_paint_tri_batches[PAINT_TRI_BATCH_MAX];
+static int g_paint_tri_batch_n = 0;
+
 /* Grow a typed shape pool only when the derived budget needs more room.  The
    seven allocations are all-or-nothing: on failure the old pointers stay valid
    and the budget is pinned to the capacity that exists.  A 1080p run never
@@ -1054,6 +1069,81 @@ RTM_EXPORT void SetPost(int enabled, float threshold, float knee,
     Post_Set(enabled, threshold, knee, strength, exposure, radius, tonemap);
 }
 
+RTM_EXPORT void AddPaintTriangles(int vertex_count, const float *verts, float dx, float dy, float alpha_mul) {
+    if (vertex_count < 3 || verts == NULL) return;
+    if (g_paint_tri_batch_n >= PAINT_TRI_BATCH_MAX) return;
+    if (g_draw_cmd_count >= g_rtm_budgets.max_draw_cmds) return;
+    PaintTriBatch *b = &g_paint_tri_batches[g_paint_tri_batch_n];
+    b->verts = verts;
+    b->count = vertex_count;
+    b->dx = dx;
+    b->dy = dy;
+    b->alpha_mul = alpha_mul;
+    DrawCmd_Push(CMD_PAINT_TRIANGLES, g_paint_tri_batch_n);
+    g_paint_tri_batch_n++;
+}
+
+void BuildVerticesFromPaintTriangles(int i) {
+    if (i < 0 || i >= g_paint_tri_batch_n) return;
+    const PaintTriBatch *b = &g_paint_tri_batches[i];
+    uint32_t maxv = g_rtm_budgets.max_vertices;
+    uint32_t used = g_vertex_count;
+    if (used >= maxv) return;
+    uint32_t room = maxv - used;
+    int n = b->count;
+    if ((uint32_t)n > room) n = (int)room;
+    if (n <= 0) return;
+    float w = (float)g_swapchain_ext.width;
+    float h = (float)g_swapchain_ext.height;
+    if (w <= 0.0f || h <= 0.0f) return;
+    const float inv_x = 2.0f / w;
+    const float inv_y = 2.0f / h;
+    const float dx = b->dx;
+    const float dy = b->dy;
+    const float amul = b->alpha_mul;
+    const float z = g_paint_z;
+    const float *v = b->verts;
+    float *out = g_vertex_target + (size_t)used * 7;
+    for (int k = 0; k < n; k++, v += 6, out += 7) {
+        out[0] = (v[0] + dx) * inv_x - 1.0f;
+        out[1] = (v[1] + dy) * inv_y - 1.0f;
+        out[2] = z;
+        out[3] = v[2];
+        out[4] = v[3];
+        out[5] = v[4];
+        out[6] = v[5] * amul;
+    }
+    g_vertex_count = used + (uint32_t)n;
+}
+
+RTM_EXPORT int CheckPaintTriangleBatch(int count, const double *const *points,
+                                        const int *counts,
+                                        const double *base_pts, double tol,
+                                        double *out_delta) {
+    if (count <= 0 || points == NULL || counts == NULL || base_pts == NULL
+            || out_delta == NULL) return 0;
+    const double *p0 = points[0];
+    if (p0 == NULL || counts[0] < 8) return 0;
+    double dx = p0[0] - base_pts[0];
+    double dy = p0[1] - base_pts[1];
+    const double *bp = base_pts;
+    for (int i = 0; i < count; i++) {
+        const double *p = points[i];
+        int n = counts[i];
+        if (p == NULL || n < 8) return 0;
+        for (int j = 0; j < n; j++) {
+            if (fabs((p[3 * j] - bp[3 * j]) - dx) > tol
+                    || fabs((p[3 * j + 1] - bp[3 * j + 1]) - dy) > tol) {
+                return 0;
+            }
+        }
+        bp += (size_t)n * 3;
+    }
+    out_delta[0] = dx;
+    out_delta[1] = dy;
+    return 1;
+}
+
 RTM_EXPORT void ClearShapes(void) {
     g_rect_count = 0;
     g_circle_count = 0;
@@ -1069,6 +1159,7 @@ RTM_EXPORT void ClearShapes(void) {
     g_mesh_index_count = 0;
     g_mesh_line_count = 0;
     g_mesh_line_first = 0;
+    g_paint_tri_batch_n = 0;
     g_paint_z = 0.0f;
 }
 

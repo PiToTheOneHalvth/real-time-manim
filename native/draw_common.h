@@ -72,6 +72,8 @@ static inline int PushVertex(float px, float py, float r, float g, float b, floa
  * Values 0..9 live in vulkan_render.h. */
 #define CMD_BEZIER 10
 #define CMD_LINE_STRIP 11
+#define CMD_PAINT_TRIANGLES 12
+void BuildVerticesFromPaintTriangles(int i);
 
 /* Implemented by platform.c / platform_mac.m, which own the command list. */
 void DrawCmd_Push(int type, int index);

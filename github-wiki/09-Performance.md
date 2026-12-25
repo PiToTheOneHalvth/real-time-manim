@@ -7,8 +7,8 @@ RTM is not uniformly N× faster. A scene made of 9,800 surface faces and a scene
 ## RTM vs. ManimCE vs. ManimGL
 
 Measured 2026-12-25 on Linux/X11 (`DISPLAY=:1`, 16 cores, Intel PTL iGPU with hardware OpenGL), Python 3.14.10, ffmpeg 9.0.2,
-`real-time-manim` 2.0.14 (PR #239 code: native indexed `Surface` fills + `LINE_LIST` wires, native `AddQuadMesh`, 4x MSAA),
-ManimCE 0.21.0 (Cairo) and ManimGL 1.7.2. Configurations of one workload run back to back in alternating order,
+`real-time-manim` 2.0.14 (PR #239 code: native indexed `Surface` fills + `LINE_LIST` wires, native `AddQuadMesh`, 4x MSAA,
+cached translation-only glyph-triangle text fills via `AddPaintTriangles`), ManimCE 0.21.0 (Cairo) and ManimGL 1.7.2. Configurations of one workload run back to back in alternating order,
 so all engines see the same machine state; 4 s rows are the median of 2 runs, the 20 s row is 1 run, and surface rows
 are the median of 3 full 60-frame clip recordings (construct + render + encode + write, module import excluded) for every engine.
 
@@ -67,6 +67,42 @@ A second full fair run on the available Windows 11 remote machine (AMD Ryzen 16-
 | MeshBatch (60 f) | **0.500 s** (vf23 0.410) | 118.530 s | — | 0.707 s* | 0.677 s* |
 
 Windows `RTM_JOBS=auto/4` runs now use the offscreen headless path for FrameServer probes as well as workers; MSAA default is 4x on Windows (matching Linux/macOS) with `RTM_MSAA` override. Raw logs/results are kept in the Desktop `RTM-Bench-Results/final-20261225-windows` directory.
+
+## Windows same-GPU full 3-engine run (2026-12-26, AMD Radeon integrated)
+
+A second full fair run on the same Windows 11 remote machine forces RTM's Vulkan device to the AMD Radeon integrated GPU
+(`RTM_VULKAN_DEVICE=integrated`), the same GPU ManimGL's standalone OpenGL context uses: **1429.5 s elapsed, 0 errors
+(`DONE_OK`)**. This is the strict same-GPU comparison and includes the cached translation-only glyph-triangle text fast
+path (`AddPaintTriangles` + `CheckPaintTriangleBatch`, with the existing bezier run as automatic fallback). Raw logs and
+results are in the Desktop `RTM-Bench-Results/final-20261226-windows-samegpu` directory.
+
+| Row | RTM default | RTM best | CE default | CE best | MGL default | MGL best |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vector (4 s) | **2.775 s** | 2.775 s | 5.205 s | 5.205 s | 3.101 s | 2.910 s |
+| Dense vector (4 s) | **4.790 s** | **4.200 s** | 19.915 s | 19.915 s | 9.514 s | 9.466 s |
+| Text (4 s) | **2.240 s** | 2.240 s | 3.980 s | 3.980 s | 2.385 s | 2.319 s |
+| Static (4 s) | **2.130 s** | 2.130 s | 2.805 s | 2.805 s | 5.434 s | 5.374 s |
+| Image (4 s) | **1.575 s** | **1.565 s** | 27.740 s | 27.740 s | 1.801 s | 1.589 s |
+| Image + scrim (4 s) | **1.705 s** | **1.675 s** | 52.140 s | 51.800 s | 1.833 s | 1.674 s |
+| Heavy (20 s) | **22.080 s** | **12.240 s** | 98.010 s | 98.010 s | 41.728 s | 41.728 s |
+| Surface default (60 f) | **0.680 s** (vf23 0.600) | **0.600 s** | 118.630 s | — | 0.692 s | 0.675 s |
+| MeshBatch (60 f) | **0.500 s** (vf23 0.440) | **0.440 s** | 118.630 s | — | 0.692 s* | 0.675 s* |
+
+Readings:
+
+- **The strict same-GPU text row is now fastest in both columns.** RTM default 2.240 s beats ManimCE 3.980 s (1.78×),
+  ManimGL default 2.385 s (1.06×) and ManimGL best 2.319 s (1.04×); the previous same-GPU run had RTM text at 2.910 s
+  (slower than ManimGL's 2.38–2.46 s). The first run of a cached root pays the one-off earcut flattening (~30–40 ms for
+  10 labels) and later frames submit one cached triangle batch per root; non-translation animation, style changes,
+  per-glyph progress/opacity, or a DLL without the new export falls back to the exact per-glyph bezier path.
+- **Vector, dense vector, static, image and 20 s heavy rows are fastest at default and best.** Best-vs-best speedups on
+  this run are CE 1.88× / MGL 1.05× (vector), CE 4.74× / MGL 2.25× (dense vector), CE 1.78× / MGL 1.04× (text),
+  CE 1.32× / MGL 2.52× (static), CE 17.7× / MGL 1.02× (image), CE 8.0× / MGL 3.4× (heavy 20 s).
+- **Image + scrim is a best-vs-best tie within 1 ms** (RTM best 1.675 s vs ManimGL vf 1.674 s; RTM default 1.705 s beats
+  ManimGL default 1.833 s by 1.08×; CE is 30.6×/30.9× slower). ManimGL `vf` varied from 1.654 to 1.694 s on this row.
+- **Surfaces stay ahead on both axes**: RTM default 0.680 s beats ManimGL default 0.692 s; RTM `veryfast+crf23`
+  0.600 s beats ManimGL best `vf` 0.675 s by 1.13×; MeshBatch is 0.500 s / 0.440 s vf23 against CE 118.63 s.
+  RTM default is 5 ms behind ManimGL's faster `vf` encoding tier on this run, while winning default-vs-default.
 
 ## The earlier Linux/XWayland run (2026-12-08, same laptop)
 
@@ -140,6 +176,7 @@ These are the internal wins that produced the numbers above (from the optimisati
 | Optimisation | Workload | Before | After |
 | --- | --- | ---: | ---: |
 | **Dense `Surface` automatic GPU batch** | 9,800-face rotating `Surface`, 60 frames | 75.9 s · 1,266 ms/f (legacy painter) | **0.64 s · 10.7 ms/f** full clip (median of 3) |
+| **Cached glyph-triangle `Text` fills** | 10 labels with updaters, 4 s, AMD Radeon same-GPU | 2.91 s (slower than MGL 2.38 s) | **2.24 s** (faster than MGL default 2.385 / best 2.319 s) |
 | Static-layer baking | 1,200 static shapes + one rotor | 160 ms/frame of redraw | one quad per frame |
 | Image texture cache | 8 invisible 1600×900 images | 82 ms/frame (67 ms image work) | baseline ~15 ms/frame |
 | Repeated `Text` build | 50-character label, second build | 36 ms | 18 ms |
@@ -154,7 +191,7 @@ The surface row is from the 2026-12-25 measurement (full 60-frame clip); the rem
 
 - **Machine**: the main table is Linux/X11 on the 16-core Intel Core Ultra 7 356H + Arc/PTL iGPU laptop (`DISPLAY=:1`, hardware OpenGL for ManimGL), Python 3.14.10, ffmpeg 9.0.2, `real-time-manim` 2.0.14 (PR #239), ManimCE 0.21.0 and ManimGL 1.7.2. The Windows 2026-12-25 table is a separate remote Windows 11 machine (AMD Ryzen, Radeon iGPU + RTX 5080); the historical Windows 2.0.12 and macOS M4 tables are kept below.
 - **Harness**: `scripts/bench/` in the repository — the scene-type, image and surface cases behind every row, so the table can be re-run on another machine. ManimGL is driven through the same scene spellings and config files (`mgl_config_default/fast/vf.yml` in the local benchmark workspace); its `fast` candidate swaps to `libx264rgb` + `pixel_format=rgb32`, and `vf` adds `ffmpeg -preset veryfast`.
-- **Versions**: the main table and the 2026-12-25 Windows table are `real-time-manim` 2.0.14 (PR #239 code); historical Windows reference is 2.0.12. ManimCE 0.21.0 (Cairo) and ManimGL 1.7.2 from the same source tree. The Linux CE side pins Pillow 11.3.0: ManimCE 0.21 calls `Image.fromarray(..., mode=...)`, which Pillow 13 removed, so image rows fail on 13 regardless of OS.
+- **Versions**: the main table, the 2026-12-25 Windows table and the 2026-12-26 Windows same-GPU table are `real-time-manim` 2.0.14 (PR #239 code); historical Windows reference is 2.0.12. The 2026-12-26 run sets `RTM_VULKAN_DEVICE=integrated` for every RTM child process so Vulkan and ManimGL's OpenGL context share the AMD Radeon iGPU. ManimCE 0.21.0 (Cairo) and ManimGL 1.7.2 from the same source tree. The Linux CE side pins Pillow 11.3.0: ManimCE 0.21 calls `Image.fromarray(..., mode=...)`, which Pillow 13 removed, so image rows fail on 13 regardless of OS.
 - **Workloads**: 1920×1080 @ 60 fps, 240 frames (4.0 s), single process; ManimCE caching is disabled (`disable_caching`), RTM runs with its normal in-process caches. Each side runs the same shapes, fonts, colours and updaters; only the renderer differs.
 - **Recording**: RTM uses `fast_record_scene` (hidden window, per-frame readback → ffmpeg); ManimCE uses `Scene.render` (Cairo → PyAV); ManimGL uses its normal file writer. All encode H.264 (or `libx264rgb` in the MGL `fast` candidate) at the same resolution and frame rate.
 - **Runs**: the 4 s rows interleave the candidates of one workload back to back in alternating order and report the median of 2 runs; the 20 s row is one run. Spread on a laptop can reach 2–3× for the lighter scenes when other work is running, so treat a single row as indicative rather than exact.

@@ -7,8 +7,8 @@ RTM 的加速不是固定倍数。9,800 个曲面片和 10 行文字压的是完
 ## RTM vs. ManimCE vs. ManimGL
 
 2026-12-25 在 Linux/X11（`DISPLAY=:1`，16 核、Intel PTL 核显、硬件 OpenGL）、Python 3.14.10、ffmpeg 9.0.2、
-`real-time-manim` 2.0.14（PR #239 代码：native 索引化 `Surface` 填充 + `LINE_LIST` 线框、native `AddQuadMesh`、4x MSAA）、
-ManimCE 0.21.0（Cairo）、ManimGL 1.7.2 上测得。同一场景各配置交替背靠背执行；4 秒行取 2 次中位数，
+`real-time-manim` 2.0.14（PR #239 代码：native 索引化 `Surface` 填充 + `LINE_LIST` 线框、native `AddQuadMesh`、4x MSAA、
+纯平移文字字形三角缓存 `AddPaintTriangles`）、ManimCE 0.21.0（Cairo）、ManimGL 1.7.2 上测得。同一场景各配置交替背靠背执行；4 秒行取 2 次中位数，
 20 秒行 1 次，曲面行为三个引擎各自 **60 帧完整录制**（构建 + 渲染 + 编码写文件，排除模块 import）的 3 次中位数。
 
 | 场景类型 | 负载 | RTM 默认（最优） | ManimCE 默认 | ManimCE 最优 | ManimGL 默认 | ManimGL 最优 | 默认加速比<br>（CE ÷ RTM · MGL ÷ RTM） | 最优加速比<br>（CE ÷ RTM · MGL ÷ RTM） |
@@ -65,6 +65,42 @@ ManimCE 0.21.0（Cairo）、ManimGL 1.7.2 上测得。同一场景各配置交�
 | MeshBatch（60 帧） | **0.500 s**（vf23 0.410） | 118.530 s | — | 0.707 s* | 0.677 s* |
 
 Windows 上 `RTM_JOBS=auto/4` 的 FrameServer probe 与 worker 都走离屏 headless 路径；Windows 默认 MSAA 改为 4x（与 Linux/macOS 一致），可用 `RTM_MSAA` 覆盖。原始日志/结果保存在桌面 `RTM-Bench-Results/final-20261225-windows`。
+
+## Windows 同 GPU 全量三引擎测试（2026-12-26，AMD Radeon 集显）
+
+在同一台 Windows 11 远程机器上再跑一次完整公平测试，并强制 RTM Vulkan 使用 AMD Radeon 集显
+（`RTM_VULKAN_DEVICE=integrated`），与 ManimGL standalone OpenGL 使用同一块 GPU：耗时 **1429.5 s，0 errors
+（`DONE_OK`）**。这是严格的同 GPU 对比，包含本次新增的纯平移字形三角缓存快速路径（`AddPaintTriangles` +
+`CheckPaintTriangleBatch`，不满足条件时自动回退原有的 bezier 逐字形路径）。原始日志和结果保存在桌面
+`RTM-Bench-Results/final-20261226-windows-samegpu`。
+
+| 行 | RTM 默认 | RTM 最优 | CE 默认 | CE 最优 | MGL 默认 | MGL 最优 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 矢量（4 s） | **2.775 s** | 2.775 s | 5.205 s | 5.205 s | 3.101 s | 2.910 s |
+| 密集矢量（4 s） | **4.790 s** | **4.200 s** | 19.915 s | 19.915 s | 9.514 s | 9.466 s |
+| 文字（4 s） | **2.240 s** | 2.240 s | 3.980 s | 3.980 s | 2.385 s | 2.319 s |
+| 静态（4 s） | **2.130 s** | 2.130 s | 2.805 s | 2.805 s | 5.434 s | 5.374 s |
+| 图片（4 s） | **1.575 s** | **1.565 s** | 27.740 s | 27.740 s | 1.801 s | 1.589 s |
+| 图片 + 蒙版（4 s） | **1.705 s** | **1.675 s** | 52.140 s | 51.800 s | 1.833 s | 1.674 s |
+| 20 s heavy | **22.080 s** | **12.240 s** | 98.010 s | 98.010 s | 41.728 s | 41.728 s |
+| Surface 默认（60 帧） | **0.680 s**（vf23 0.600） | **0.600 s** | 118.630 s | — | 0.692 s | 0.675 s |
+| MeshBatch（60 帧） | **0.500 s**（vf23 0.440） | **0.440 s** | 118.630 s | — | 0.692 s* | 0.675 s* |
+
+怎么读：
+
+- **严格同 GPU 的文字行现在默认和最优都最快。** RTM 默认 2.240 s 快于 ManimCE 3.980 s（1.78×）、ManimGL 默认
+  2.385 s（1.06×）和 ManimGL 最优 2.319 s（1.04×）；上一次同 GPU 测试 RTM 文字为 2.910 s（慢于 ManimGL 的
+  2.38–2.46 s）。首个可缓存根会付一次性 earcut 展平成本（10 行标签约 30–40 ms），之后每帧每个 Text 根只提交
+  一个缓存三角形批次；发生非平移动画、样式变化、逐字形进度/透明度变化，或 DLL 没有新导出时，自动回退到原来的
+  逐字形 bezier 路径。
+- **矢量、密集矢量、静态、图片和 20 s heavy 行的默认与最优都最快。** 本次最优对最优加速比为：CE 1.88× / MGL 1.05×
+  （矢量）、CE 4.74× / MGL 2.25×（密集矢量）、CE 1.78× / MGL 1.04×（文字）、CE 1.32× / MGL 2.52×（静态）、
+  CE 17.7× / MGL 1.02×（图片）、CE 8.0× / MGL 3.4×（heavy 20 s）。
+- **图片 + 蒙版的最优对最优在 1 ms 内打平**（RTM 最优 1.675 s vs ManimGL vf 1.674 s；RTM 默认 1.705 s 以 1.08×
+  快于 ManimGL 默认 1.833 s；CE 慢 30.6×/30.9×）。ManimGL 该行 `vf` 在 1.654–1.694 s 间波动。
+- **曲面两条轴都保持领先**：RTM 默认 0.680 s 快于 ManimGL 默认 0.692 s；RTM `veryfast+crf23` 0.600 s 以 1.13×
+  快于 ManimGL 最优 `vf` 0.675 s；MeshBatch 为 0.500 s / vf23 0.440 s，CE 118.63 s。本次 RTM 默认比 ManimGL
+  更快的 `vf` 编码档慢 5 ms，但默认对默认获胜。
 
 ## 更早一次 Linux/XWayland 测量（2026-12-08，同一台机器，仅 ManimCE）
 
@@ -125,6 +161,7 @@ Python 3.12.4，2026-11）。两列都是**默认设置**；比例是 **ManimCE 
 | 优化 | 负载 | 之前 | 之后 |
 | --- | --- | ---: | ---: |
 | **密集 `Surface` 自动 GPU 批处理** | 9,800 面旋转 `Surface`，60 帧 | 75.9 s · 1,266 ms/帧（旧 painter） | **0.64 s · 10.7 ms/帧** 完整片段（3 次中位数） |
+| **文字字形三角缓存** | 10 行带 updater 的标签，4 s，AMD Radeon 同 GPU | 2.91 s（慢于 MGL 2.38 s） | **2.24 s**（快于 MGL 默认 2.385 / 最优 2.319 s） |
 | 静态层烘焙 | 1,200 个静态图元 + 一个转子 | 每帧 160 ms 重绘 | 每帧一个 quad |
 | 图片纹理缓存 | 8 张不可见 1600×900 图片 | 82 ms/帧（其中 67 ms 是图片） | 基线 ~15 ms/帧 |
 | `Text` 重复构建 | 50 字符标签，第二次构建 | 36 ms | 18 ms |
@@ -139,7 +176,7 @@ Python 3.12.4，2026-11）。两列都是**默认设置**；比例是 **ManimCE 
 
 - **机器**：主表是 16 核 Intel Core Ultra 7 356H + Arc/PTL 核显笔记本上的 Linux/X11（`DISPLAY=:1`，ManimGL 走硬件 OpenGL），Python 3.14.10、ffmpeg 9.0.2、`real-time-manim` 2.0.14（PR #239）、ManimCE 0.21.0、ManimGL 1.7.2。2026-12-25 Windows 表是单独一台远程 Windows 11 机器（AMD Ryzen、Radeon 集显 + RTX 5080）；历史 Windows 2.0.12 和 M4 表保留在下方。
 - **脚本**：仓库里的 `scripts/bench/`——表中每一行对应的场景类型、图片和曲面用例，可在别的机器上重跑。ManimGL 用同样的场景写法和本地基准目录里的配置（`mgl_config_default/fast/vf.yml`）驱动：`fast` 候选换用 `libx264rgb` + `pixel_format=rgb32`，`vf` 加 `ffmpeg -preset veryfast`。
-- **版本**：主表和 2026-12-25 Windows 表都是 `real-time-manim` 2.0.14（PR #239 代码）；历史 Windows 参考表是 2.0.12。ManimCE 0.21.0（Cairo）和 ManimGL 1.7.2 来自同一份源码树。Linux 的 CE 侧固定 Pillow 11.3.0。
+- **版本**：主表、2026-12-25 Windows 表和 2026-12-26 Windows 同 GPU 表都是 `real-time-manim` 2.0.14（PR #239 代码）；历史 Windows 参考表是 2.0.12。2026-12-26 那次对每个 RTM 子进程设置 `RTM_VULKAN_DEVICE=integrated`，让 Vulkan 与 ManimGL 的 OpenGL 上下文共用 AMD Radeon 集显。ManimCE 0.21.0（Cairo）和 ManimGL 1.7.2 来自同一份源码树。Linux 的 CE 侧固定 Pillow 11.3.0。
 - **负载**：1920×1080 @ 60 fps，240 帧（4.0 秒），单进程；关闭 ManimCE 的缓存（`disable_caching`），RTM 使用正常的进程内缓存。每个引擎使用相同的图形、字体、颜色和 updater，只有渲染器不同。
 - **录制**：RTM 用 `fast_record_scene`（隐藏窗口，逐帧读回 → ffmpeg）；ManimCE 用 `Scene.render`（Cairo → PyAV）；ManimGL 用其正常 file writer。都以相同分辨率、帧率编码 H.264（MGL `fast` 候选为 `libx264rgb`）。
 - **运行次数**：4 秒行把同一负载的各配置交替背靠背执行，取 2 次中位数；20 秒行跑 1 次。其他任务在跑时，笔记本上较轻的场景波动可达 2–3×，单行数字应视为量级参考。

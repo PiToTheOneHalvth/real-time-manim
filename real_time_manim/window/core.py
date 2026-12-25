@@ -396,6 +396,31 @@ class CoreMixin:
             ]
         self._add_face_run = _face_run
 
+        _paint_tris = getattr(self.dll, "AddPaintTriangles", None)
+        if _paint_tris is not None:
+            _paint_tris.restype = None
+            _paint_tris.argtypes = [
+                ctypes.c_int,
+                ctypes.c_void_p,
+                ctypes.c_float,
+                ctypes.c_float,
+                ctypes.c_float,
+            ]
+        self._add_paint_triangles = _paint_tris
+
+        _paint_tri_check = getattr(self.dll, "CheckPaintTriangleBatch", None)
+        if _paint_tri_check is not None:
+            _paint_tri_check.restype = ctypes.c_int
+            _paint_tri_check.argtypes = [
+                ctypes.c_int,
+                ctypes.POINTER(ctypes.POINTER(ctypes.c_double)),
+                ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_double),
+                ctypes.c_double,
+                ctypes.POINTER(ctypes.c_double),
+            ]
+        self._check_paint_triangles = _paint_tri_check
+
         _circles = getattr(self.dll, "AddCircles", None)
         if _circles is not None:
             _circles.restype = None
@@ -1130,6 +1155,9 @@ class CoreMixin:
         # the token it was stamped with is still the current one.  An object is
         # used rather than a counter because identity cannot be recycled.
         self._paint_serial = object()
+        # The cached glyph-triangle buffers submitted last frame are read
+        # during that frame's replay; once a new sync starts, they can go.
+        self.__dict__.pop("_tri_keepalive", None)
         # Phase 5: publish this frame's camera viewport (None for a plain Camera,
         # so non-camera scenes keep the fixed default frame).
         from real_time_manim.camera_state import set_viewport_from_scene

@@ -55,11 +55,13 @@ Each unit eventually calls an emitter in `render/`, appending one native command
 | rect / circle / line / ellipse | `AddRect` / `AddCircle` / ... | `CMD_*` |
 | polygon / bezier fill | `AddPolygon` / `AddBezierPath` | `CMD_POLYGON` / `CMD_BEZIER` |
 | line strip / dashed | `AddLineStripF` / `AddDashedLine` | `CMD_LINE_STRIP` / ... |
-| text glyph | usually a polygon / bezier | same as above |
+| text glyph | `AddBezierRunPacked` → `AddBezierPath`, or cached translation-only triangles via `AddPaintTriangles` | `CMD_BEZIER` / `CMD_PAINT_TRIANGLES` |
 | image | `AddImageQuad` | `CMD_IMAGE` |
 | mesh | `AddMesh` / `AddMeshIndexed` / `...Lit` | separate mesh channel |
 
 The command list records **submission order**; native replay builds vertices in that order, preserving the painter rule that later draws cover earlier ones.
+
+For `Text`, a plain filled root caches its glyph contours as screen-space triangles once (earcut, with MSAA on the 4x target) and submits them with `AddPaintTriangles` while only a common world translation, parent offset, baseline shift, or root alpha changes; the native `CheckPaintTriangleBatch` validates translation cheaply. Any style change, per-glyph opacity/progress/grow state, non-translation deformation, camera/projection change, or DLL without the export falls back to the original per-glyph `AddBezierRunPacked` / `AddBezierPath` path.
 
 ## The static layer
 

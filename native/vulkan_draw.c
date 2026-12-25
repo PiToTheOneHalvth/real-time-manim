@@ -189,6 +189,9 @@ void Render_DrawScene(const Rect* rects, int rect_count,
             case CMD_LINE_STRIP:
                 BuildVerticesFromLineStripAt(idx);
                 break;
+            case CMD_PAINT_TRIANGLES:
+                BuildVerticesFromPaintTriangles(idx);
+                break;
         }
     }
 

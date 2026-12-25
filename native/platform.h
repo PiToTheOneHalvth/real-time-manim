@@ -68,6 +68,8 @@ RTM_EXPORT void AddFaceRun(
 RTM_EXPORT void AddCircle(float x, float y, float radius, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, float stroke_progress, float alpha);
 RTM_EXPORT void AddLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float alpha);
 RTM_EXPORT void AddEllipse(float x, float y, float rx, float ry, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, float stroke_progress, float alpha);
+RTM_EXPORT void AddPaintTriangles(int vertex_count, const float *verts, float dx, float dy, float alpha_mul);
+RTM_EXPORT int CheckPaintTriangleBatch(int count, const double *const *points, const int *counts, const double *base_pts, double tol, double *out_delta);
 RTM_EXPORT void AddPolygon(float x, float y, int r, int g, int b, int border_r, int border_g, int border_b, float border_width, int vert_count, const float* verts, float stroke_progress, float alpha, int close_path);
 RTM_EXPORT void AddDashedLine(float x1, float y1, float x2, float y2, int width, int r, int g, int b, float dash_length, float gap_length, float alpha);
 RTM_EXPORT void AddPoint(float x, float y, int r, int g, int b, float alpha, float radius);

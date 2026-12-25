@@ -55,11 +55,13 @@ sync(scene)
 | rect / circle / line / ellipse | `AddRect` / `AddCircle` / ... | `CMD_*` |
 | polygon / bezier fill | `AddPolygon` / `AddBezierPath` | `CMD_POLYGON` / `CMD_BEZIER` |
 | line strip / dashed | `AddLineStripF` / `AddDashedLine` | `CMD_LINE_STRIP` / ... |
-| text glyph | 通常转成 polygon / bezier | 同上 |
+| text glyph | 通常走 `AddBezierRunPacked` → `AddBezierPath`，纯平移的缓存字形走 `AddPaintTriangles` | `CMD_BEZIER` / `CMD_PAINT_TRIANGLES` |
 | image | `AddImageQuad` | `CMD_IMAGE` |
 | mesh | `AddMesh` / `AddMeshIndexed` / `...Lit` | 独立 mesh 通道 |
 
 命令列表保存的是 **提交顺序**；native 回放时按顺序构建顶点，因此 painter 的“后画覆盖先画”语义被保留。
+
+`Text` 的纯填充根会在首次绘制时把字形轮廓缓存成屏幕空间三角形（earcut，配合 4x MSAA 目标），只要只有整体世界平移、父偏移、基线偏移或根透明度变化，就用 `AddPaintTriangles` 一次提交；native `CheckPaintTriangleBatch` 负责廉价校验平移。样式变化、逐字形透明度/进度/grow 状态、非平移变形、相机/投影变化，或 DLL 没有该导出时，都会回退到原来的逐字形 `AddBezierRunPacked` / `AddBezierPath` 路径。
 
 ## 静态层
 
